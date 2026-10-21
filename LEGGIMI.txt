@@ -1,0 +1,2 @@
+Ramo generato da tools/publish-pages.mjs: non modificarlo a mano.
+Contiene l'app pronta da servire (site/) e la configurazione per Cloudflare Workers (wrangler.jsonc).
