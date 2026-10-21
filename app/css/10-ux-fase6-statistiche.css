@@ -1,0 +1,18 @@
+/* ====== Progetto UX/UI · fase 6 · aiuti per le statistiche ====== */
+:root{--shc:rgba(0,0,0,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--shc:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--shc:rgba(0,0,0,.5)}
+.secx{display:flex;gap:var(--sp-2);overflow-x:auto;margin:2px calc(0px - var(--mx)) 6px;padding:6px var(--mx);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:none}
+.secx::-webkit-scrollbar{display:none}
+.secx .chip{flex:none;max-width:none;white-space:nowrap;min-height:32px;padding:0 12px;font-size:var(--fs-sec);text-align:center}
+.ptab td.best{color:var(--ac);font-weight:800}
+#app .wrap th:first-child::after,#app .wrap td:first-child::after{content:"";position:absolute;top:0;bottom:0;right:-6px;width:6px;background:linear-gradient(90deg,var(--shc),rgba(0,0,0,0));opacity:0;transition:opacity .2s;pointer-events:none}
+#app .wrap.scl th:first-child::after,#app .wrap.scl td:first-child::after{opacity:1}
+.hdb .cv,.lgb .cv{flex:none;width:14px;height:8px;margin:0 0 0 var(--sp-2);transition:transform var(--spr-smooth-d,.35s) var(--spr-smooth,ease)}
+.lgb{display:inline-flex;align-items:center}
+.hdb[aria-expanded=true] .cv,.lgb[aria-expanded=true] .cv{transform:rotate(180deg)}
+.hdb .cv{color:var(--mu)}
+.fs13{font-size:var(--fs-lbl)}
+.hint{margin:0 var(--sp-1) var(--sp-2)}
+.card.warnc{border-color:var(--rd)}
+@media (prefers-reduced-motion:reduce){.hdb .cv,.lgb .cv,#app .wrap th:first-child::after,#app .wrap td:first-child::after{transition:none}}

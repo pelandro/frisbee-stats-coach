@@ -7,13 +7,22 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const ORIGINAL = path.join(ROOT, 'original/frisbee-stats-coach-original.html');
+// Quale codice provare: l'originale congelato (default) oppure l'app in sviluppo (APP_TARGET=app).
+export const TARGET = process.env.APP_TARGET === 'app' ? 'app' : 'original';
+function sourceJs() {
+  if (TARGET === 'app') {
+    const idx = fs.readFileSync(path.join(ROOT, 'app/index.html'), 'utf8');
+    return [...idx.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => fs.readFileSync(path.join(ROOT, 'app', m[1]), 'utf8')).join('');
+  }
+  const html = fs.readFileSync(ORIGINAL, 'utf8');
+  return html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
+}
 
 // Oggetto "universale": qualunque proprietà/chiamata restituisce se stesso (copre document.getElementById(..).addEventListener(..)).
 const noop = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : noop, apply: () => noop, construct: () => noop, set: () => true });
 
 export function loadApp({ state = null, raw = null, legacy = null, claude = null } = {}) {
-  const html = fs.readFileSync(ORIGINAL, 'utf8');
-  let js = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
+  let js = sourceJs();
   const tail = '\nrender();\ninitDb();\n';
   if (!js.endsWith(tail)) throw new Error('struttura finale dello script inattesa');
   js = js.slice(0, -tail.length) + '\n';

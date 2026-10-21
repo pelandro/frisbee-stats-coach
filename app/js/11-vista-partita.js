@@ -1,0 +1,36 @@
+
+function gameHtml(g){
+ if(g.tend)return finishedHtml(g);
+ let h='',tm='';
+ const us=g.tos.filter(x=>x.team==='us').length,th=g.tos.length-us;
+ tm+=`<div class="row mb8"><button data-a="tmo" data-v="us"${offA(tmoWhy(g,'us',g.points.length))}>⏸ Timeout noi ${us}/${g.tmax}</button><button data-a="tmo" data-v="them"${offA(tmoWhy(g,'them',g.points.length))}>⏸ Timeout loro ${th}/${g.tmax}</button></div>`;
+ if(g.tos.length)tm+=`<div class="mu" style="margin:0 0 8px">${g.tos.map(x=>(x.team==='us'?'Noi':'Loro')+' (meta '+(x.pt+1)+')').join(' · ')} <button data-a="tmundo" style="min-height:30px;padding:2px 8px">↩ togli ultimo</button></div>`;
+ if(!g.cur){
+  h+=tm;
+  const st=selType(g),n=g.points.length,hh=n>0&&g.half===n,capHit=score(g).some(x=>x>=(g.cap||15)),wTyp='Il tipo della meta si calcola dal risultato precedente',
+   stOk=g.sel.length===needN(g)&&st&&!capHit&&mxOk(g).ok,
+   stL=g.sel.length!==needN(g)?'Servono '+needN(g)+' giocatori ('+g.sel.length+'/'+needN(g)+')':!mxOk(g).ok?'Rapporto di genere non valido':capHit?'Punteggio massimo raggiunto':!st?'Scegli se si inizia in attacco o in difesa':'Inizia meta';
+  const lp=n?g.points[n-1]:null,lastL=lp?(lp.field&&lp.field.length?lp.field:startLine(lp)).filter(id=>g.roster.some(p=>p.id===id)):[],same=lastL.length===g.sel.length&&lastL.every(id=>g.sel.includes(id));
+  const lq=(lastL.length&&!same)||g.sel.length?`<div class="chips lnq">${lastL.length&&!same?`<button class="chip" data-a="sellast">🔄 Stessa linea della meta ${n}</button>`:''}${g.sel.length?`<button class="chip alt" data-a="selclr">✕ Svuota</button>`:''}</div>`:'';
+  h+=`${capHit?`<div class="card"><b>Punteggio massimo raggiunto (${g.cap||15})</b><div class="mu">La partita è finita. Se hai sbagliato qualcosa, usa Annulla qui sotto.</div><button class="big pri mt12" data-a="endg">Termina partita</button></div>`:''}<div class="card"><b>${n?'Prossima meta':'Inizio partita'}: si parte in</b>${n?`<div class="mu">${hh?'Half: possesso cambiato':sc(g.points[n-1])?'Avete segnato: tirate voi il pull, si parte in difesa':'Hanno segnato: si parte in attacco'}</div>`:''}<div class="row segc mt8"><button data-a="typ" data-v="O"${offA(n&&wTyp,st==='O'?'on':'')}>🏃 Attacco</button><button data-a="typ" data-v="D"${offA(n&&wTyp,st==='D'?'on':'')}>🛡 Difesa</button></div>${n&&g.half==null?'<button data-a="half" class="mt8 w100">Segna half (cambio possesso)</button>':''}${hh?'<button data-a="half" class="mt8 w100">Annulla half</button>':''}</div>
+  <h2>Meta ${n+1}: chi gioca? (${g.sel.length}/${needN(g)})</h2>${lq}${msg?`<p class="red">${msg}</p>`:''}${mixCard(g)}${lineup(g,st)}
+  <div style="height:10px"></div><button data-a="start"${offA(stOk?'':stL,'big pri stick')}>${stL}</button>`;
+ }else{
+  const c=g.cur,i=g.points.length;
+  const lock=locked(c),hp=poss(c);
+  const A=`<div class="card"><div class="pch"><b>Meta ${i+1} · ${typ(c)}</b><span class="pill ${lock?'':hp?'us':'them'}">${lock?'🥏 Pull da fare':hp?'🥏 Disco nostro':'Disco avversario'}</span></div><div class="mu mt4">Turnover in questa meta: <b>${evs(c,'to').length}</b></div>${zoneBar(c)}</div>`;
+  const E=`<div class="card"><div class="mu">👥 In campo · tocca per ⭐/💀</div><div class="chips">${chips(c,i)}</div></div>`;
+  let B='';if(lock)B+='<button class="big pri mb8" data-a="pull">🥏 Registra pull</button>';
+  const wP='Prima registra il pull',wD='Avete il disco: prima serve un turnover',wDef=lock?wP:hp?wD:'';
+  B+=`<div class="row mb8"><button data-a="goal"${offA(lock&&wP,'big pri')}>🎯 Goal</button><button data-a="to"${offA(lock&&wP,'big')}>↻ Turnover</button></div>
+  <button data-a="def"${offA(wDef,'big')} class="mb8">🛡 Difesa</button>
+  <div class="row mb8"><button class="big" data-a="inj">🩹 Infortunio</button><button data-a="them"${offA(wDef,'big')}>✖ Meta subita</button></div>`;
+  const ev=c.events.filter(e=>['pull','to','opp','def','inj'].includes(e.t));
+  let C='';if(ev.length)C+=`<div class="card">${ev.map(e=>`<div class="pt">${evText(e)}</div>`).join('')}</div>`;
+ const D=`<button class="big" data-a="undo">↩ Annulla ultima azione</button><div class="row mt8"><button data-a="ed" data-i="${i}">✏ Modifica meta</button>${i?`<button data-a="ed" data-i="${i-1}">✏ Meta precedente</button>`:''}</div>`;
+  h+=`<div class="live"><div class="lvA">${A}</div><div class="lvR"><div class="lvB">${B}</div><div class="lvD">${D}</div></div><div class="lvT">${tm}</div><div class="lvE">${E}</div><div class="lvC">${C}</div></div>`;
+ }
+ if(!g.cur&&g.points.length)h+='<button class="big mt8" data-a="undo">↩ Annulla ultima azione</button>'+(g.cur?`<button class="big mt8" data-a="ed" data-i="${g.points.length}">✏ Modifica questa meta</button>`:'')+(g.points.length?`<button class="big mt8" data-a="ed" data-i="${g.points.length-1}">✏ Modifica ultima meta</button>`:'')+'';
+ h+=recapSection(g);
+ h+=`<button data-a="endg"${offA(score(g)[0]===score(g)[1]?'Il pareggio non esiste: serve una squadra in vantaggio':'','big')} class="mt16">Termina partita</button>`;
+ return h}

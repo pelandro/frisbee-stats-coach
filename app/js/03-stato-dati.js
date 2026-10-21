@@ -1,0 +1,37 @@
+let S={roster:[],games:[],events:[],evId:null,gid:null,tab:'home',nf:null};
+let P=null,msg='',cpy='',CFM=null,LASTB=null,FOCO=null,REP=null,repMsg='',MENU=null,SWP=null,EDM=false,LPD=false,LPX=0,LPT=0,LPS=null,SWY=0,SW=null;
+try{const j=localStorage.getItem('ult-stats2');
+ if(j)S=Object.assign(S,JSON.parse(j));
+ else{const o=JSON.parse(localStorage.getItem('ult-stats')||'null');
+  if(o){S.roster=o.roster||[];
+   const mg=(x,k)=>({id:x.id||'g'+Date.now()+k,name:x.name||'Partita',date:x.date||'',roster:x.roster||o.roster||[],first:x.first||'O',half:x.half==null?null:x.half,ov:null,sel:[],points:(x.points||[]).map(p=>Object.assign({field:p.players},p)),cur:null,tmax:2,tos:[],t0:null,tend:1});
+   (o.games||[]).forEach((x,k)=>S.games.push(mg(x,k)));
+   if((o.points||[]).length)S.games.unshift(mg({name:'Partita precedente',points:o.points,first:o.first,half:o.half},99))}}
+}catch(e){}
+function normP(p){p.players=Array.isArray(p.players)?p.players.filter(Boolean):[];p.field=Array.isArray(p.field)?p.field.filter(Boolean):p.players.slice();p.events=Array.isArray(p.events)?p.events.filter(e=>e&&typeof e==='object'&&e.t):[];if(p.type!=='O'&&p.type!=='D')p.type='O';if(p.marks&&typeof p.marks!=='object')delete p.marks;return p}
+function normG(g){if(!g||typeof g!=='object'||!g.id)return null;
+ g.roster=Array.isArray(g.roster)?g.roster.filter(p=>p&&p.id):[];g.points=(Array.isArray(g.points)?g.points:[]).filter(p=>p&&typeof p==='object').map(normP);
+ g.cur=g.cur&&typeof g.cur==='object'?normP(g.cur):null;g.tos=Array.isArray(g.tos)?g.tos.filter(x=>x&&(x.team==='us'||x.team==='them')&&typeof x.pt==='number'):[];
+ g.sel=Array.isArray(g.sel)?g.sel.filter(id=>g.roster.some(p=>p.id===id)):[];if(g.tmax==null||isNaN(+g.tmax))g.tmax=2;if(!g.name)g.name='Partita';
+ if(g.half!=null&&(typeof g.half!=='number'||g.half<1))g.half=null;return g}
+function normS(){['roster','games','events','teams'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+ S.roster=S.roster.filter(p=>p&&p.id);S.games=S.games.map(normG).filter(Boolean);S.events=S.events.filter(e=>e&&e.id);
+ S.teams=S.teams.filter(t=>t&&t.id).map(t=>{t.mem=Array.isArray(t.mem)?t.mem:[];t.nums=t.nums&&typeof t.nums==='object'?t.nums:{};return t});
+ if(!Array.isArray(S.exc))S.exc=[];if(!Array.isArray(S.dels))S.dels=[];if(!['home','all','team','game','stats'].includes(S.tab))S.tab='home'}
+normS();
+S.pf={name:'',c:'0',logo:''};
+S.teams=S.teams||[];
+const TM=id=>id?S.teams.find(t=>t.id===id)||null:null;
+const dupNums=(L,f)=>{const m={};L.forEach(p=>{const v=f(p);if(v==null||v==='')return;(m[+v]=m[+v]||[]).push(p)});return Object.keys(m).filter(k=>m[k].length>1).map(k=>[k,m[k]])};
+const dupSig=D=>D.map(([k,a])=>k+':'+a.map(p=>p.id).sort().join(',')).join('|');
+const nameList=a=>{const n=a.map(p=>esc(p.name));return n.length>1?n.slice(0,-1).join(', ')+' e '+n[n.length-1]:n[0]};
+const dupBox=D=>D.length?`<div class="card warnc dupn" role="status"><b>⚠︎ ${D.length>1?'Numeri ripetuti':'Numero ripetuto'}</b><div class="mu fs13">${D.map(([k,a])=>`Il ${k} è di ${nameList(a)}`).join(' · ')}. Puoi continuare così e correggere dopo.</div></div>`:'';
+const dupMsg=D=>D.length?'Numero '+D.map(([k,a])=>k+' già usato da '+a.map(p=>p.name).join(' e ')).join(' · ')+' · puoi sistemarlo dopo':'';
+const rosDup=()=>{const T=S.tm?TM(S.tm):null;if(!T&&S.teams.length)return [];return dupNums(T?S.roster.filter(p=>T.mem.includes(p.id)):S.roster,p=>T?tnum(T,p):p.num)};
+const tnum=(t,p)=>t&&t.nums&&t.nums[p.id]!=null&&t.nums[p.id]!==''?t.nums[p.id]:p.num;
+const tv=(p,t)=>Object.assign({},p,{num:tnum(t,p)});
+const gnum=(g,p)=>tnum(TM(g.team),p);
+const tmName=g=>{const t=TM(g.team);return t?t.name:''};
+const applyTm=(f,t)=>{if(!t)return;if(t.cat)f.cat=t.cat;if(t.mode){f.mode=t.mode;f.tmax=t.mode==='beach'?1:2}f.sel=t.mem.slice()};
+
+if(!S.tmv){S.games.forEach(g=>{if(g.tmax===1)g.tmax=2});S.events.forEach(e=>{if(e.tmax===1)e.tmax=2});S.tmv=1}
