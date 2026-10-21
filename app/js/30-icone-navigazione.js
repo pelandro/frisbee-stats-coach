@@ -43,14 +43,15 @@ const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/
  spark:'<path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
  timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/>',
  zone:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/>',
+ hist:'<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.8v4.7h4.7"/><path d="M12 7.5V12l3 2"/>',
  warn:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
  dots:'<circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
  trash:'<path d="M4.5 7h15"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.8 12.2h9.4L17.5 7"/><path d="M10.2 10.5v5.5M13.8 10.5v5.5"/>',
  open:'<path d="M14 4.5h5.5V10"/><path d="M19.5 4.5L11 13"/><path d="M17.5 14v4.2a1.3 1.3 0 0 1-1.3 1.3H5.8a1.3 1.3 0 0 1-1.3-1.3V7.8a1.3 1.3 0 0 1 1.3-1.3H10"/>',
  unlink:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>'};
-const EMI2={'🎯':'target','↻':'turn','🛡':'shield','🏃':'run','🩹':'med','✖':'xc','🥏':'disc','↩':'undo','✏':'pen','✎':'pen','💾':'save','⬇':'down','⬆':'up','👁':'eye','📋':'copy','📊':'chart','📈':'trend','🌱':'leaf','🏖':'sun','⏸':'pause','🔄':'sync','🔢':'hash','✕':'x','✓':'check','ⓘ':'info','👥':'people','☁':'cloud','⚠':'warn','⚡':'bolt','✨':'spark','⏱':'timer','🔷':'zone'};
+const EMI2={'🎯':'target','↻':'turn','🛡':'shield','🏃':'run','🩹':'med','✖':'xc','🥏':'disc','↩':'undo','✏':'pen','✎':'pen','💾':'save','⬇':'down','⬆':'up','👁':'eye','📋':'copy','📊':'chart','📈':'trend','🌱':'leaf','🏖':'sun','⏸':'pause','🔄':'sync','🔢':'hash','✕':'x','✓':'check','ⓘ':'info','👥':'people','☁':'cloud','⚠':'warn','⚡':'bolt','✨':'spark','⏱':'timer','🔷':'zone','🕘':'hist'};
 const svgI=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[k]+'</svg>';
-const EMRX=/^\s*(🎯|↻|🛡|🏃|🩹|✖|🥏|↩|✏|✎|💾|⬇|⬆|👁|📋|📊|📈|🌱|🏖|⏸|🔄|🔢|✕|✓|ⓘ|👥|☁|⚠|⚡|✨|⏱|🔷)️?\s*/u;
+const EMRX=/^\s*(🎯|↻|🛡|🏃|🩹|✖|🥏|↩|✏|✎|💾|⬇|⬆|👁|📋|📊|📈|🌱|🏖|⏸|🔄|🔢|✕|✓|ⓘ|👥|☁|⚠|⚡|✨|⏱|🔷|🕘)️?\s*/u;
 const CHV='<svg class="chv" viewBox="0 0 11 19" aria-hidden="true"><path d="M9.2 1.7L1.9 9.5l7.3 7.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function iconize(root){if(!root)return;root.querySelectorAll('button.back,button.nbb').forEach(b=>{if(b.classList.contains('bkc'))return;const t=b.textContent.trim();if(t[0]!=='‹')return;b.setAttribute('aria-label',t.slice(1).trim()||'Indietro');b.innerHTML=CHV;b.classList.add('bkc')});root.querySelectorAll('button,h2,.pill,.cst,.hdb>span,button>span:first-child,.tile>.mu:first-child,.lnh').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const m=EMRX.exec(n.nodeValue);if(!m)return;const k=EMI2[m[1]];if(!k)return;
  n.nodeValue=n.nodeValue.slice(m[0].length);const t=document.createElement('template');t.innerHTML=svgI(k);b.insertBefore(t.content.firstChild,n);

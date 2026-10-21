@@ -59,11 +59,16 @@ document.addEventListener('click',ev=>{
  else if(a==='lnv'){LNV=v;LNALL=false}
  else if(a==='fixnums'){const n=fixNums();toast(n?n+' nomi sistemati ✓':'Nessun nome da sistemare')}
  else if(a==='savenums'){const T=TM(S.tm);S.roster.forEach(p=>{const el=document.getElementById('rn_'+p.id);if(el){const v=String(el.value||'').trim();if(T){if(v==='')delete T.nums[p.id];else T.nums[p.id]=+v}else p.num=v===''?null:+v;delete DRAFT['rn_'+p.id]}});S.games.forEach(g=>g.roster.forEach(r=>{const p=S.roster.find(x=>x.id===r.id);if(p)r.num=gnum(g,p)}));toast('Numeri salvati ✓')}
- else if(a==='savenow'){persistLocal();toast(SAVELOCK?'Salvataggio sospeso: prima scegli cosa fare dei dati illeggibili':localOk?'Salvato sul telefono ✓':'Salvataggio non riuscito: scarica un backup da Squadra')}
+ else if(a==='savenow'){persistLocal();archFlush();toast(SAVELOCK?'Salvataggio sospeso: prima scegli cosa fare dei dati illeggibili':localOk?'Salvato sul telefono ✓':'Salvataggio non riuscito: scarica un backup da Squadra')}
  else if(a==='shx'){SHEET=null}
  else if(a==='rcvno'){}
  else if(a==='rcvnew'){recoverNew()}
  else if(a==='rcvraw'){recoverRaw()}
+ else if(a==='rcvskip'){recoverSkip()}
+ else if(a==='rcvidb'){const o=ARCH.offer;if(o)archRestore(o.id).then(ok=>{if(ok)toast('Dati ripristinati dalla copia del '+archWhen(o.t)+' ✓');else{ARCH.offer=null;if(RECOVER){delete RECOVER.copy;SHEET={k:'rcv',lock:1}}else{SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia')}render()})}
+ else if(a==='snaplist'){SHEET={k:'snaps'}}
+ else if(a==='snapq'){SHEET={k:'snapq',id:v}}
+ else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok?'Copia ripristinata ✓':'Non riesco a leggere questa copia');render()})}
  else if(a==='retrydb'){toast('Sincronizzazione online non ancora disponibile')}
  else if(a==='bkdl'){backupDl().then(toast)}
  else if(a==='nfe'){S.nf.ev=v||null;S.nf.day=v?defDay(v):1;{const e1=S.events.find(e=>e.id===v);if(e1&&e1.team&&TM(e1.team)){S.nf.team=e1.team;applyTm(S.nf,TM(e1.team))}applyEv(S.nf,e1)}}

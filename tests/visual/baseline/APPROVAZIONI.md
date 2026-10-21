@@ -8,3 +8,8 @@
 **Motivo:** Fase 3.1: nuova schermata 'Dati non leggibili' (foglio di recupero), esiste solo nell'app
 - immagini cambiate o nuove: 3/48
 - [light] 16_dati-non-leggibili.png, [dark] 16_dati-non-leggibili.png, [wide] 16_dati-non-leggibili.png
+
+## 2026-10-21 · screenshot
+**Motivo:** Fase 3.2: bottone 'Copie automatiche' nella card Salvataggio; nuove schermate: elenco copie automatiche e conferma di ripristino
+- immagini cambiate o nuove: 7/54
+- [light] 15_squadra-completa.png, [light] 17_copie-automatiche.png, [light] 18_ripristina-copia.png, [dark] 17_copie-automatiche.png, [dark] 18_ripristina-copia.png, [wide] 17_copie-automatiche.png, [wide] 18_ripristina-copia.png

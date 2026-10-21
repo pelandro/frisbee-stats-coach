@@ -1,33 +1,36 @@
 {
-  "_nota": "File di app/ che possono differire dalla divisione fedele dell'originale (Fase 1), con la fase che li ha cambiati. Qualsiasi altra differenza fa fallire tools/verify-split.mjs.",
-  "modificati": {
-    "index.html": "Fase 2: script js/00-piattaforma-file.js · Fase 4: titolo, meta PWA/iOS, manifest, icone, js/41-pwa.js",
-    "js/22-esporta-pdf.js": "Fase 2: pdfDownload usa saveFile() invece di window.claude.downloads",
-    "js/33-gestore-click.js": "Fase 2: Salva ora / Riprova online senza cloud di Claude · Fase 2: Salva ora/Riprova online · Fase 3.1: azioni dei pannelli, Salva ora con blocco",
-    "js/34-persistenza-cloud.js": "Fase 2: rimossi initDb/pushAll (db e user di Claude); backupDl usa saveFile()",
-    "js/40-avvio.js": "Fase 2: rimosso initDb() all'avvio",
-    "js/03-stato-dati.js": "Fase 3.1: lettura protetta dell'archivio, schema versionato",
-    "js/05-helper-partita.js": "Fase 3.1: save() usa persistLocal()",
-    "js/32-render.js": "Fase 3.1: slot dei pannelli (SHEET)",
-    "js/35-vista-tabella-giocatori.js": "Fase 3.1: skey include il pannello",
-    "js/39-gestori-input.js": "Fase 3.1: Esc/trascina chiudono anche i pannelli dell'archivio"
-  },
-  "nuovi": {
-    "js/00-piattaforma-file.js": "Fase 2: saveFile() = foglio di condivisione di sistema con ripiego sul download",
-    "js/41-pwa.js": "Fase 4: registrazione del service worker",
-    "sw.js": "Fase 4: service worker (precache, uso senza rete)",
-    "manifest.webmanifest": "Fase 4: manifest dell'app installabile",
-    "icons/apple-touch-icon.png": "Fase 4: icona",
-    "icons/favicon-32.png": "Fase 4: icona",
-    "icons/favicon.svg": "Fase 4: icona",
-    "icons/icon-192.png": "Fase 4: icona",
-    "icons/icon-512.png": "Fase 4: icona",
-    "icons/icon-maskable-512.png": "Fase 4: icona",
-    "icons/icon-maskable.svg": "Fase 4: icona",
-    "icons/icon.svg": "Fase 4: icona",
-    "_headers": "Fase 4: intestazioni HTTP per Cloudflare/Netlify (no indicizzazione, sw.js sempre aggiornato)",
-    "robots.txt": "Fase 4: nessuna indicizzazione",
-    "js/02a-archivio-base.js": "Fase 3.1: chiavi, schema, lettura protetta, quarantena, persistLocal",
-    "js/36a-archivio-pannelli.js": "Fase 3.1: pannelli dell'archivio e recupero dei dati illeggibili"
-  }
+ "_nota": "File di app/ che possono differire dalla divisione fedele dell'originale (Fase 1), con la fase che li ha cambiati. Qualsiasi altra differenza fa fallire tools/verify-split.mjs.",
+ "modificati": {
+  "index.html": "Fase 2: script js/00-piattaforma-file.js · Fase 4: titolo, meta PWA/iOS, manifest, icone, js/41-pwa.js · Fase 3: js/02a, 02b, 36a, css/14",
+  "js/22-esporta-pdf.js": "Fase 2: pdfDownload usa saveFile() invece di window.claude.downloads",
+  "js/33-gestore-click.js": "Fase 2: Salva ora / Riprova online senza cloud di Claude · Fase 2: Salva ora/Riprova online · Fase 3.1: azioni dei pannelli, Salva ora con blocco · Fase 3.2: azioni copie automatiche",
+  "js/34-persistenza-cloud.js": "Fase 2: rimossi initDb/pushAll (db e user di Claude); backupDl usa saveFile() · Fase 3.2: bottone Copie automatiche, lsRebuild",
+  "js/40-avvio.js": "Fase 2: rimosso initDb() all'avvio · Fase 3.2: archBoot() dopo il primo disegno",
+  "js/03-stato-dati.js": "Fase 3.1: lettura protetta dell'archivio, schema versionato · Fase 3.2: BOOTST, pannelli bloccanti",
+  "js/05-helper-partita.js": "Fase 3.1: save() usa persistLocal() · Fase 3.2: archSched() a ogni salvataggio",
+  "js/32-render.js": "Fase 3.1: slot dei pannelli (SHEET)",
+  "js/35-vista-tabella-giocatori.js": "Fase 3.1: skey include il pannello",
+  "js/39-gestori-input.js": "Fase 3.1: Esc/trascina chiudono anche i pannelli dell'archivio",
+  "js/30-icone-navigazione.js": "Fase 3.2: icona «cronologia» (🕘 → hist) per il bottone Copie automatiche"
+ },
+ "nuovi": {
+  "js/00-piattaforma-file.js": "Fase 2: saveFile() = foglio di condivisione di sistema con ripiego sul download",
+  "js/41-pwa.js": "Fase 4: registrazione del service worker",
+  "sw.js": "Fase 4: service worker (precache, uso senza rete)",
+  "manifest.webmanifest": "Fase 4: manifest dell'app installabile",
+  "icons/apple-touch-icon.png": "Fase 4: icona",
+  "icons/favicon-32.png": "Fase 4: icona",
+  "icons/favicon.svg": "Fase 4: icona",
+  "icons/icon-192.png": "Fase 4: icona",
+  "icons/icon-512.png": "Fase 4: icona",
+  "icons/icon-maskable-512.png": "Fase 4: icona",
+  "icons/icon-maskable.svg": "Fase 4: icona",
+  "icons/icon.svg": "Fase 4: icona",
+  "_headers": "Fase 4: intestazioni HTTP per Cloudflare/Netlify (no indicizzazione, sw.js sempre aggiornato)",
+  "robots.txt": "Fase 4: nessuna indicizzazione",
+  "js/02a-archivio-base.js": "Fase 3.1: chiavi, schema, lettura protetta, quarantena, persistLocal",
+  "js/36a-archivio-pannelli.js": "Fase 3.1: pannelli dell'archivio e recupero dei dati illeggibili",
+  "js/02b-archivio-copie.js": "Fase 3.2: seconda copia nel browser (IndexedDB), copie automatiche, recupero",
+  "css/14-archivio.css": "Fase 3.2: bottone a tutta larghezza nella card Salvataggio"
+ }
 }

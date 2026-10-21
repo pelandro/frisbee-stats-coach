@@ -28,7 +28,7 @@ export async function shutdown() {
 const css = v => String(v).replace(/["\\]/g, '\\$&');
 export const pretty = html => html.replace(/></g, '>\n<');
 
-export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
+export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, idb = false, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
   const { srv, browser } = await boot();
   const context = await browser.newContext({ serviceWorkers: 'block', viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome', colorScheme, reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -39,7 +39,10 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
   page.on('request', r => { if (!r.url().startsWith(srv.url) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url()); });
 
   const isApp = target === 'app';   // 'original' o un percorso di prova (mutante) = codice con i servizi degli Artifacts
-  await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails, isApp, shareMode }) => {
+  await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails, isApp, shareMode, idb }) => {
+    // Di norma IndexedDB è spenta: la seconda copia dei dati è asincrona e non deve rendere i test dipendenti dai tempi.
+    // Gli scenari che la provano la accendono con `idb: true`.
+    if (!idb) { try { Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }); } catch (e) {} }
     let a = 42;
     Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     window.__acts = {};
@@ -83,7 +86,7 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       }
     } catch (e) {}
     if (storageFails) Storage.prototype.setItem = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); };
-  }, { seedState: seed ? JSON.stringify(seed) : null, seedRaw, seedLegacy: seedLegacy ? JSON.stringify(seedLegacy) : null, storageFails, isApp, shareMode });
+  }, { seedState: seed ? JSON.stringify(seed) : null, seedRaw, seedLegacy: seedLegacy ? JSON.stringify(seedLegacy) : null, storageFails, isApp, shareMode, idb });
 
   await page.clock.install({ time: T0 });
   await page.clock.setFixedTime(T0);   // Date.now() fisso già durante il caricamento (id creati all'avvio)

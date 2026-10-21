@@ -1,6 +1,6 @@
 let S={roster:[],games:[],events:[],evId:null,gid:null,tab:'home',nf:null};
 let P=null,msg='',cpy='',CFM=null,LASTB=null,FOCO=null,REP=null,repMsg='',MENU=null,SWP=null,EDM=false,LPD=false,LPX=0,LPT=0,LPS=null,SWY=0,SW=null;
-{const st=storedRead();
+{const st=storedRead();BOOTST=st.status;
 if(st.status==='corrupt'){RECOVER={raw:st.raw,key:storedQuarantine(st.raw),err:st.err};SAVELOCK=true}   /* illeggibile: non si sovrascrive */
 else try{
  if(st.status==='ok')S=Object.assign(S,st.state);
@@ -41,4 +41,4 @@ const preV=S.schema||(S.tmv?2:1);   /* versione dei dati letti, prima di qualunq
 if(!S.tmv){S.games.forEach(g=>{if(g.tmax===1)g.tmax=2});S.events.forEach(e=>{if(e.tmax===1)e.tmax=2});S.tmv=1}
 /* versione dello schema: prima di aggiornare dati di una versione precedente se ne tiene una copia di sicurezza */
 if((S.schema||0)<SCHEMA){if(S.games.length||S.roster.length){try{storedSafetyCopy('premig-v'+preV,localStorage.getItem(KEY_STATE))}catch(e){}}S.schema=SCHEMA}
-if(RECOVER)SHEET={k:'rcv'};
+if(RECOVER)SHEET={k:'rcv',lock:1};

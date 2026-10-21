@@ -9,7 +9,7 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 | Fase 1 — divisione in file | vedi `git log` (commit "Fase 1") | ✅ `app/` = originale riga per riga (`node tools/verify-split.mjs`); suite completa identica sul target `app` |
 | Fase 2 — stacco dagli Artifacts | vedi `git log` (commit "Fase 2") | ✅ `saveFile()` al posto di `window.claude.downloads`; rimossi `db`/`user` (`initDb`/`pushAll`); 5 file modificati + 1 nuovo, CSS invariato (`node tools/verify-split.mjs`); differenze approvate in `tests/golden/baseline/APPROVAZIONI.md` |
 | Fase 4 — PWA installabile e offline | vedi `git log` (commit "Fase 4") | ✅ manifest, icone, meta iOS, service worker con precache, `dist/` + pubblicazione su `gh-pages`; 44 controlli PWA (offline vero, aggiornamento, installabilità). **Da provare su iPhone reale**: `docs/PUBBLICAZIONE.md` + `docs/CHECKLIST-IPHONE.md` |
-| Fase 3 — persistenza affidabile | *in corso* (passo 3.1 fatto) | 3.1 ✅ archivio illeggibile mai sovrascritto + versione dello schema; 3.2 copie automatiche (IndexedDB), 3.3 backup v2 e import sicuro, 3.4 «Ultimo backup» e memoria persistente: da fare |
+| Fase 3 — persistenza affidabile | *in corso* (passi 3.1 e 3.2 fatti) | 3.1 ✅ archivio illeggibile mai sovrascritto + versione dello schema; 3.2 ✅ copie automatiche (IndexedDB) con elenco e ripristino; 3.3 backup v2 e import sicuro, 3.4 «Ultimo backup» e memoria persistente: da fare |
 
 ## Fase 2 in dettaglio
 
@@ -59,4 +59,24 @@ Prova fatta dall'utente sull'app pubblicata su Cloudflare (installata dalla sche
 **Test:** 20 nuovi test unitari (`tests/unit/archivio.test.mjs`); S5 riscritto per l'app (l'originale resta la prova del difetto); `schema:3` approvato nello stato finale di tutti gli scenari; 3 nuovi screenshot («dati non leggibili», chiaro/scuro/largo). Suite completa verde.
 
 **Errore trovato dai test lungo la strada:** l'etichetta della copia di sicurezza veniva calcolata dopo la migrazione `tmv` e risultava sempre «v2»; ora la versione si legge prima di qualunque migrazione.
+
+### 3.2 — Copie automatiche nel browser (IndexedDB) (fatto)
+
+**A cosa serve:** l'archivio principale resta `localStorage`; accanto c'è una seconda copia indipendente. Protegge da: archivio rovinato o sparito (la copia si propone da sola), errori dell'utente (ripristino di una copia precedente), importazioni sbagliate (prima di ogni ripristino si salva lo stato attuale).
+
+**Cosa fa:**
+- **Ultimo salvataggio** (`kv/current`): riscritto 1,5 s dopo un salvataggio (raggruppa i tocchi) e subito quando la pagina passa in secondo piano; si scrive solo se il contenuto è cambiato; **uno stato vuoto non sostituisce mai uno con dati**.
+- **Copie automatiche:** «Inizio sessione» (a ogni apertura, se i dati sono cambiati: ultime 5), «Copia del giorno» (una al giorno: ultime 14), copie «di sicurezza» prima di ripristinare / ripartire da zero (ultime 10, non scadono con la routine). Tetto di spazio 40 MB: superato, si tolgono le automatiche più vecchie (mai la nuova, mai quelle di sicurezza); se il browser dice «spazio pieno» se ne libera una e si riprova.
+- **Integrità:** ogni copia porta un'impronta (cyrb53); una copia alterata viene scartata e si passa alla successiva integra.
+- **Recupero all'avvio:** se l'archivio del telefono è illeggibile **o vuoto** ma c'è una copia, il foglio la propone («Ripristina la copia automatica» / «Ho trovato una copia dei tuoi dati»). Finché non si sceglie non si scrive nulla, né sul telefono né nella copia. «Parti da zero» tiene comunque la copia fra quelle di sicurezza.
+- **UI (approvata, D3):** un solo bottone nuovo, «Copie automatiche», nella card *Salvataggio* della tab Squadra (icona cronologia, a tutta larghezza sotto i quattro esistenti). Apre un elenco (data/ora, tipo, n. partite e giocatori); toccando una voce si chiede conferma; «Ripristina» sostituisce i dati (restano il nome/logo del PDF e la schermata Partite) dopo aver salvato lo stato attuale come copia di sicurezza. Stile dei fogli di conferma esistenti, nessun CSS nuovo se non `.grid.g1`.
+- **Senza IndexedDB** (navigazione privata, browser vecchi): l'app funziona come prima; l'elenco dice che le copie non sono disponibili.
+
+**File:** nuovo `app/js/02b-archivio-copie.js` (contenitore `ARCHDB`, fila delle operazioni, copie, recupero); `36a-archivio-pannelli.js` esteso (fogli `rcvi`, `snaps`, `snapq`, ripristino `archRestore`/`adoptState`); `34` ha `lsRebuild()` e il bottone; `05` chiama `archSched()` a ogni salvataggio; `40` avvia `archBoot()` dopo il primo disegno; icona `hist` in `30`. Nuovo `css/14-archivio.css`.
+
+**Test:** 15 unitari con un contenitore in memoria (`tests/unit/copie.test.mjs`: conservazione, integrità, recupero, spazio pieno, tetto, ripristino con copia di sicurezza…); nuovo scenario golden `s9-copie-automatiche` con **IndexedDB vero** in Chromium (copie di routine, elenco, ripristino, archivio illeggibile con copia, telefono vuoto con copia, copia alterata); 4 nuovi screenshot (elenco e conferma, chiaro/scuro/largo); copertura azioni 135/135 (ora comprende anche le azioni solo dell'app). Il harness spegne IndexedDB di norma (`idb:false`) per non rendere gli altri scenari dipendenti dai tempi.
+
+**Errore trovato dai test lungo la strada:** `archSnapshot` accodava un'operazione dentro un'operazione già in coda e aspettava se stessa (stallo, l'avvio non finiva mai). Ora dentro la fila si usa `archSnapNow`.
+
+**Limiti noti:** due schede aperte insieme sullo stesso archivio si sovrascrivono a vicenda (vale già oggi per `localStorage`; da PWA installata la scheda è una sola). Il quota del browser per IndexedDB non è garantito su iOS: per questo il passo 3.4 chiederà l'archiviazione persistente.
 

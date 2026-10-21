@@ -46,7 +46,7 @@ for (const f of names) {
   if (only && sc.name !== only) continue;
   if (sc.appOnly && target !== 'app') continue;   // scenari che provano funzioni che l'originale non ha
   const t0 = Date.now();
-  const h = await createHarness({ target, seed: sc.seed || null, seedRaw: sc.seedRaw ?? null, seedLegacy: sc.seedLegacy || null, storageFails: !!sc.storageFails, shareMode: sc.shareMode || 'none', colorScheme: sc.colorScheme });
+  const h = await createHarness({ target, seed: sc.seed || null, seedRaw: sc.seedRaw ?? null, seedLegacy: sc.seedLegacy || null, storageFails: !!sc.storageFails, idb: !!sc.idb, shareMode: sc.shareMode || 'none', colorScheme: sc.colorScheme });
   let crash = null;
   try { await sc.run(h); } catch (e) { crash = e; }
   const res = { snaps: h.snaps.map((s, i) => ({ name: String(i + 1).padStart(2, '0') + '_' + s.label, text: s.text })), final: await h.finalState().catch(() => ''), files: [], errors: h.errors, external: h.external };
@@ -95,7 +95,7 @@ for (const f of names) {
   else console.log(`✓ ${sc.name}: ${res.snaps.length} istantanee, ${res.files.length} file, stato finale — tutto identico (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
 }
 
-const U = universe(), hit = U.filter(a => acts[a]), miss = U.filter(a => !acts[a]);
+const U = universe(target), hit = U.filter(a => acts[a]), miss = U.filter(a => !acts[a]);
 const pct = Math.round(hit.length / U.length * 100);
 console.log(`\nCopertura azioni dell'interfaccia: ${hit.length}/${U.length} (${pct}%)${miss.length ? '\n  non toccate: ' + miss.join(' ') : ''}`);
 if (args.coverage) wr(path.join(HERE, 'coverage.json'), JSON.stringify({ target, pct, hit, miss }, null, 1) + '\n');

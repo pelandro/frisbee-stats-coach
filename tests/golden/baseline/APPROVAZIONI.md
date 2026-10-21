@@ -38,3 +38,43 @@
 **Motivo:** Fase 3.1: lo stato salvato ora porta il campo schema:3; S5: l'archivio illeggibile non viene più sovrascritto (foglio 'Dati non leggibili', copia in quarantena, file con i byte originali)
 - istantanee cambiate o nuove: 8/8 · rimosse: 4
 - 01_avvio-con-archivio-corrotto, 02_tocco-fuori-non-chiude, 03_dopo-copia-dati-illeggibili, 04_dopo-ricomincia-da-zero, 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido, 07_import-id-malevolo, 08_esito-a3-elemento-iniettato
+
+## 2026-10-21 · s9-copie-automatiche
+**Motivo:** Fase 3.2: nuovo scenario s9 (copie automatiche con IndexedDB vero)
+- istantanee cambiate o nuove: 15/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
+
+## 2026-10-21 · s1-base
+**Motivo:** Fase 3.2: nuovo bottone 'Copie automatiche' (icona cronologia) nella card Salvataggio della tab Squadra; nuovo scenario s9 con IndexedDB vero
+- istantanee cambiate o nuove: 3/30
+- 02_squadra-vuota, 03_squadra-8-giocatori, 30_backup
+
+## 2026-10-21 · s2-mixed-live
+**Motivo:** Fase 3.2: nuovo bottone 'Copie automatiche' (icona cronologia) nella card Salvataggio della tab Squadra; nuovo scenario s9 con IndexedDB vero
+- istantanee cambiate o nuove: 2/81
+- 01_numeri-sistemati, 02_squadra-creata
+
+## 2026-10-21 · s3-eventi-squadre-generali
+**Motivo:** Fase 3.2: nuovo bottone 'Copie automatiche' (icona cronologia) nella card Salvataggio della tab Squadra; nuovo scenario s9 con IndexedDB vero
+- istantanee cambiate o nuove: 16/60
+- 22_squadra, 23_squadra-open-a, 24_squadra-nuova, 25_squadra-con-tutti, 26_squadra-giocatore-tolto, 27_squadra-annulla-togli, 28_numeri-ripetuti, 29_ordina-numero, 30_giocatore-ruolo-linea-genere, 31_squadra-modifica, 32_squadra-eliminata, 33_giocatore-eliminato, 34_squadra-tutti, 35_salva-ora, 36_riprova-online, 37_effetto-vetro
+
+## 2026-10-21 · s4-esporta-importa
+**Motivo:** Fase 3.2: nuovo bottone 'Copie automatiche' (icona cronologia) nella card Salvataggio della tab Squadra; nuovo scenario s9 con IndexedDB vero
+- istantanee cambiate o nuove: 2/26
+- 01_backup-json, 17_nome-mancante
+
+## 2026-10-21 · s5-casi-limite
+**Motivo:** Fase 3.2: nuovo bottone 'Copie automatiche' (icona cronologia) nella card Salvataggio della tab Squadra; nuovo scenario s9 con IndexedDB vero
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-10-21 · s6-formato-vecchio
+**Motivo:** Fase 3.2: nuovo bottone 'Copie automatiche' (icona cronologia) nella card Salvataggio della tab Squadra; nuovo scenario s9 con IndexedDB vero
+- istantanee cambiate o nuove: 1/4
+- 02_squadra-migrata
+
+## 2026-10-21 · s8-salvataggio-file
+**Motivo:** Fase 3.2: nuovo bottone 'Copie automatiche' (icona cronologia) nella card Salvataggio della tab Squadra; nuovo scenario s9 con IndexedDB vero
+- istantanee cambiate o nuove: 5/7
+- 01_squadra, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download
