@@ -1,0 +1,18 @@
+import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
+const file = process.argv[2], out = process.argv[3];
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' }).catch(async()=>chromium.launch());
+const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true, locale:'it-IT', colorScheme:'light' });
+const page = await ctx.newPage();
+const errs=[]; page.on('pageerror',e=>errs.push('PAGEERROR '+e.message)); page.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.type()+': '+m.text())});
+page.on('requestfailed',r=>errs.push('REQFAILED '+r.url()));
+const reqs=[]; page.on('request',r=>{if(!r.url().startsWith('file:'))reqs.push(r.url())});
+await page.goto('file://'+file); await page.waitForTimeout(600);
+console.log('title:',await page.title());
+console.log('window.claude:',await page.evaluate(()=>typeof window.claude));
+console.log('tabs:',await page.$$eval('#tabs button',b=>b.map(x=>x.textContent.trim())));
+console.log('app text:',(await page.$eval('#app',e=>e.innerText)).replace(/\s+/g,' ').slice(0,300));
+console.log('localStorage keys:',await page.evaluate(()=>Object.keys(localStorage)));
+console.log('external requests:',reqs);
+console.log('errors:',errs);
+await page.screenshot({path:out});
+await b.close();

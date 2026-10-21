@@ -1,0 +1,2 @@
+9073628492b7c77232f1e794fd246f4991b494b72eb6d5dd74b5510c22b5a659  frisbee-stats-coach-original.html
+db367d9d758feb04fe1c5a05f82fd5699c25e23f7e712f263c38f6b7254ce9a7  artifact-as-served.html

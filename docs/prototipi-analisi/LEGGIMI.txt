@@ -1,0 +1,7 @@
+Script usati per l'analisi (prototipi, NON parte dell'app).
+- smoke.mjs   : avvio headless dell'originale, controllo errori/richieste di rete
+- golden.mjs  : scenario "golden master" S1 (27 passi), deterministico (orologio e Math.random bloccati)
+- risks.mjs   : esperimenti su dati corrotti, costo di save(), iniezione tramite id importato
+- eslint.config.mjs : regole usate per l'analisi statica
+Percorsi di Playwright/Chromium specifici di questo ambiente: nella Fase 0 verranno riscritti in tests/golden/.
+Uso: node golden.mjs <file.html> <output.json>
