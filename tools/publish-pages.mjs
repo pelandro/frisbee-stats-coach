@@ -40,6 +40,7 @@ try {
 {
   "name": ${JSON.stringify(hosting.workerName)},
   "compatibility_date": ${JSON.stringify(hosting.compatibilityDate)},
+  "workers_dev": true,
   "assets": { "directory": "./site" }
 }
 `);
