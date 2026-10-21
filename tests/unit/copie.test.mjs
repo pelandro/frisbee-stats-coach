@@ -68,7 +68,7 @@ test('copie: due uguali di fila non si duplicano; stesso contenuto ma tipo diver
   await app.ev('archSnapshot("prima-import","Prima di importare")'); assert.equal(db.snaps.size, n + 1);
 });
 
-test('conservazione: 5 copie di inizio sessione, 14 del giorno, 10 di sicurezza; le più vecchie spariscono con i loro dati', APP_ONLY, async () => {
+test('conservazione: 3 copie di inizio sessione, 7 del giorno, 5 di sicurezza; le più vecchie spariscono con i loro dati', APP_ONLY, async () => {
   const app = loadApp({ state: STATE() }), db = fakeDb(); const c = attach(app, db);
   await boot(app);
   for (let i = 1; i <= 20; i++) {
@@ -77,10 +77,10 @@ test('conservazione: 5 copie di inizio sessione, 14 del giorno, 10 di sicurezza;
     await app.ev('archSnapshot("avvio","")'); await app.ev('archSnapshot("giorno","")'); await app.ev('archSnapshot("prima-import","")');
   }
   const by = k => [...db.snaps.values()].filter(m => m.kind === k);
-  assert.equal(by('avvio').length, 5); assert.equal(by('giorno').length, 14); assert.equal(by('prima-import').length, 10);
+  assert.equal(by('avvio').length, 3); assert.equal(by('giorno').length, 7); assert.equal(by('prima-import').length, 5);
   assert.equal(db.data.size, db.snaps.size);                                                    // nessun testo orfano
   assert.equal(Math.max(...by('avvio').map(m => m.roster)), 22);                                // restano le più recenti
-  assert.equal(Math.min(...by('avvio').map(m => m.roster)), 18);
+  assert.equal(Math.min(...by('avvio').map(m => m.roster)), 20);
 });
 
 test('integrità: una copia alterata viene scartata e si usa la successiva integra', APP_ONLY, async () => {
@@ -172,14 +172,26 @@ test('spazio pieno: si libera la copia automatica più vecchia e si riprova; sen
   db.failPuts = 0; assert.ok(await app.ev('archSnapshot("giorno","")'));                          // la coda non è rimasta bloccata
 });
 
-test('elenco delle copie: testi e conteggi (singolare/plurale) dei pannelli', APP_ONLY, async () => {
-  const app = loadApp({ state: { roster: [ROSTER[0]], games: [Object.assign(REF(), { id: 'g1' })], events: [], teams: [], tmv: 1, schema: 3 } }), db = fakeDb(); attach(app, db); await boot(app);
-  app.ev("SHEET={k:'snaps'}"); const l = app.ev('sheetHtml()');
-  assert.match(l, /Copie automatiche/); assert.match(l, /Ultimo salvataggio · 1 partita · 1 giocatore/); assert.match(l, /Inizio sessione/); assert.match(l, /Copia del giorno/);
-  assert.equal((l.match(/data-a="snapq"/g) || []).length, 3); assert.equal(app.ev('sheetClosable()'), true);
+test('elenco delle copie: testi e conteggi (singolare/plurale) dei pannelli; copie con gli stessi dati compaiono una volta sola', APP_ONLY, async () => {
+  const app = loadApp({ state: { roster: [ROSTER[0]], games: [Object.assign(REF(), { id: 'g1' })], events: [], teams: [], tmv: 1, schema: 3 } }), db = fakeDb(), c = attach(app, db); await boot(app);
+  assert.equal(app.ev('archList().length'), 1);                                                    // ultimo salvataggio, inizio sessione e del giorno: stessi dati
+  app.ev("SHEET={k:'snaps'}"); let l = app.ev('sheetHtml()');
+  assert.match(l, /Copie automatiche/); assert.match(l, /Ultimo salvataggio · 1 partita · 1 giocatore/); assert.equal((l.match(/data-a="snapq"/g) || []).length, 1); assert.equal(app.ev('sheetClosable()'), true);
+  c.setT(T0 + 60000); app.ev("S.roster.push({id:'z',name:'Z'})"); await app.ev('archFlush()'); await app.ev('archIdle()');   // dati diversi: due voci
+  assert.equal(app.ev('archList().length'), 2); l = app.ev('sheetHtml()'); assert.equal((l.match(/data-a="snapq"/g) || []).length, 2);
+  assert.match(l, /Ultimo salvataggio · 1 partita · 2 giocatori/); assert.match(l, /(Inizio sessione|Copia del giorno) · 1 partita · 1 giocatore/);
+  app.ev("S.tab='stats'"); await app.ev('archFlush()'); await app.ev('archIdle()');                  // cambia solo la schermata aperta: nessuna voce in più
+  assert.equal(app.ev('archList().length'), 2);
   const id = [...db.snaps.keys()][0];
   app.ev(`SHEET={k:'snapq',id:${JSON.stringify(id)}}`); const q = app.ev('sheetHtml()'); assert.match(q, /Ripristinare questa copia\?/); assert.match(q, new RegExp(`data-a="snapgo" data-v="${id}"`));
   app.ev('ARCH.ok=false;ARCH.cur=null;ARCH.snaps=[];SHEET={k:"snaps"}'); assert.match(app.ev('sheetHtml()'), /non sono disponibili su questo dispositivo/);
+});
+
+test('limiti ridotti: le copie già presenti oltre i nuovi limiti spariscono al primo avvio', APP_ONLY, async () => {
+  const db = fakeDb(); const src = loadApp({ state: STATE() }); const c = attach(src, db); await boot(src);
+  for (let i = 1; i <= 9; i++) { const id = 'x' + i, j = JSON.stringify(Object.assign(src.S(), { roster: ROSTER.slice(0, 1) })); db.snaps.set(id, { id, t: T0 + i, kind: 'avvio', h: i, games: 1, roster: i, size: 10, day: '2026-10-2' + i }); db.data.set(id, j); }
+  const app = loadApp({ state: STATE() }); attach(app, db, T0 + DAY); await boot(app);
+  assert.equal([...db.snaps.values()].filter(m => m.kind === 'avvio').length, 3); assert.equal(db.data.size, db.snaps.size);
 });
 
 test('tetto di spazio: si tolgono le copie automatiche più vecchie, mai quella appena fatta né quelle di sicurezza', APP_ONLY, async () => {
@@ -272,6 +284,6 @@ test('archiviazione protetta e spazio usato: richiesti con prudenza, mostrati ne
 test('card Salvataggio: copie automatiche (numero) o non disponibili', APP_ONLY, async () => {
   const app = loadApp({ state: STATE() }), db = fakeDb(); attach(app, db);
   assert.match(app.ev('saveCard()'), /Copie automatiche: non disponibili</);
-  await boot(app); assert.match(app.ev('saveCard()'), /Copie automatiche: 3/);                      // ultimo salvataggio + inizio sessione + del giorno
+  await boot(app); assert.match(app.ev('saveCard()'), /Copie automatiche: 1\b/);                      // ultimo salvataggio, inizio sessione e del giorno hanno gli stessi dati: una sola voce
   assert.match(app.ev('saveCard()'), /data-a="snaplist"/);
 });

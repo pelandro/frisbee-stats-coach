@@ -28,3 +28,8 @@
 **Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
 - immagini cambiate o nuove: 1/57
 - [light] 15_squadra-completa.png
+
+## 2026-10-21 · screenshot
+**Motivo:** Elenco copie automatiche senza voci doppie (una sola voce con dati invariati)
+- immagini cambiate o nuove: 3/57
+- [light] 18_ripristina-copia.png, [dark] 18_ripristina-copia.png, [wide] 18_ripristina-copia.png

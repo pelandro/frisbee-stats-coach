@@ -183,3 +183,13 @@
 **Motivo:** Messaggi di importazione più chiari: 'file non valido' (non più 'PDF non validi' per i JSON), 'Il file non è un backup valido', 'Il backup non contiene partite: …'
 - istantanee cambiate o nuove: 5/29
 - 15_json-non-valido, 16_json-senza-partite, 17_importa-piu-file, 18_generali-dopo-import, 19_statistiche-dopo-import
+
+## 2026-10-21 · s10-memoria-piena
+**Motivo:** Copie automatiche: limiti ridotti (3 inizio sessione, 7 del giorno, 5 di sicurezza) e voci con gli stessi dati mostrate una volta sola: elenco più corto, conteggio nella card aggiornato
+- istantanee cambiate o nuove: 4/10
+- 02_avviso-nessun-salvataggio, 03_salva-ora-non-riesce, 04_backup-ancora-possibile, 05_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno
+
+## 2026-10-21 · s9-copie-automatiche
+**Motivo:** Copie automatiche: limiti ridotti (3 inizio sessione, 7 del giorno, 5 di sicurezza) e voci con gli stessi dati mostrate una volta sola: elenco più corto, conteggio nella card aggiornato
+- istantanee cambiate o nuove: 7/15
+- 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata

@@ -32,7 +32,7 @@ export default {
     await h.snap('dopo-modifica-' + lab(await info(h)));
 
     // 4) ripristino della copia di inizio sessione: prima di sostituire i dati se ne salva una copia
-    const avvio = await h.page.evaluate(() => ARCH.snaps.find(s => s.kind === 'avvio').id);
+    const avvio = await h.page.evaluate(() => archList().find(m => m.kind !== 'current').id);   // la copia più recente fra quelle con dati diversi da quelli di adesso
     await h.act('snaplist'); await h.act('snapq', avvio); await h.snap('conferma-ripristino');
     await h.act('snaplist'); await h.snap('annulla-torna-all-elenco');
     await h.act('snapq', avvio); await h.act('snapgo', avvio); await idle(h); await h.tick(100);
@@ -51,12 +51,12 @@ export default {
     await h.page.evaluate(() => { localStorage.removeItem('ult-stats2'); });
     await reload(h); await h.snap('telefono-vuoto-con-copia');
     await h.act('rcvskip'); await idle(h); await h.tick(100); await h.snap('ripartito-da-zero-' + lab(await info(h)));
-    const sicura = await h.page.evaluate(() => (ARCH.snaps.find(s => s.kind === 'prima-ripartenza') || {}).id);
+    const sicura = 'current';   // i dati di prima sono ancora nell'ultimo salvataggio (e nella copia di sicurezza, che ha gli stessi dati e quindi nell'elenco non compare due volte)
     await h.act('tab', 'team'); await h.act('snaplist'); await h.act('snapq', sicura); await h.act('snapgo', sicura); await idle(h); await h.tick(100);
     await h.snap('richiamata-la-copia-giocatori-' + await h.page.evaluate(() => S.roster.length));
 
     // 7) copia non integra: il ripristino non cambia nulla
-    await h.page.evaluate(() => { const m = ARCH.snaps.find(s => s.kind === 'giorno'); window.__bad = m.id; });
+    await h.page.evaluate(() => { window.__bad = archList().find(m => m.kind !== 'current').id; });
     await h.page.evaluate(async () => new Promise((res, rej) => { const t = ARCHDB.db.transaction('snapdata', 'readwrite'); t.objectStore('snapdata').put('{alterato', window.__bad); t.oncomplete = res; t.onerror = rej; }));
     await h.act('tab', 'team'); await h.act('snaplist'); await h.act('snapq', await h.page.evaluate(() => window.__bad)); await h.act('snapgo', await h.page.evaluate(() => window.__bad));
     await idle(h); await h.tick(100); await h.snap('copia-alterata-non-ripristinata');

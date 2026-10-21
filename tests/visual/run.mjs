@@ -72,7 +72,7 @@ for (const cfg of CONFIGS) {
       h = await createHarness({ target, seed: sc.seed, idb: true, viewport: cfg.viewport, colorScheme: cfg.colorScheme });   // con IndexedDB: ci sono le copie automatiche
       await h.page.evaluate(async () => { await ARCH.boot; await archIdle(); });
       await h.act('tab', 'team'); await h.act('snaplist'); await shot('copie-automatiche');
-      await h.act('snapq', await h.page.evaluate(() => ARCH.snaps[0].id)); await shot('ripristina-copia');
+      await h.act('snapq', 'current'); await shot('ripristina-copia');   // copie con gli stessi dati compaiono una volta sola: qui c'è solo l'ultimo salvataggio
       await h.importFile('backup.json', Buffer.from(await h.page.evaluate(() => JSON.stringify(backupBuild()))), 'application/json'); await shot('importa-backup');
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }

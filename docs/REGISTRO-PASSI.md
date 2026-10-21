@@ -134,3 +134,6 @@ Segnalazione dell'utente: importando un file compariva «PDF non valido: servono
 - **Un messaggio per ogni motivo:** «Il file non è un backup valido: non si riesce a leggerlo», «Il backup non contiene partite: aggiunti N giocatori…» (o «non c'è nulla da aggiungere»), «Backup danneggiato…», «File troppo grande», e il messaggio sul PDF solo per i veri PDF senza i dati dell'app. «N PDF non validi» → «N file non validi».
 - 3 test unitari nuovi (nomi/tipi strani, errori per motivo, messaggi); un test aveva un difetto (buffer letto da posizioni diverse) e l'ho corretto.
 
+### 3.6 — Elenco delle copie più corto (richiesta dell'utente)
+L'elenco risultava troppo lungo (fino a 30 voci, molte con gli stessi dati). Ora: **limiti ridotti** (3 di inizio sessione, 7 del giorno, 5 di sicurezza; le copie in più già presenti spariscono al primo avvio) e **voci con gli stessi dati (rosa, partite, eventi, squadre) mostrate una volta sola**, la più recente: cambiare solo la schermata aperta non crea voci nuove. Di solito l'elenco ha 1–6 voci. «Copie automatiche: N» nella card conta le voci distinte. Un test nuovo per la pulizia all'avvio e uno per le voci uniche; 32 difetti simulati, tutti rilevati.
+
