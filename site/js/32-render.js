@@ -17,7 +17,7 @@ function render(){
  let h=PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml()+lookCard()+saveCard():S.tab==='all'?allHtml():homeX();
  const LT=PLY?null:S.nf?'Nuova partita':g?null:S.tab==='team'?'Squadra':S.tab==='all'?'Generali':(S.evId&&S.events.some(e=>e.id===S.evId))?null:'Partite';
  if(LT)h=(S.nf&&!PLY?'<button class="back" data-a="nfx">Annulla</button>':'')+(LT==='Squadra'?`<div class="lt ltr" data-t="Squadra"><span>Squadra</span><button data-a="edm">${EDM?'Fine':'Modifica'}</button></div>`:`<div class="lt">${LT}</div>`)+h;
- if(P&&g)h+=pickerHtml(g);else if(CFM)h+=cfmHtml();
+ if(P&&g)h+=pickerHtml(g);else if(CFM)h+=cfmHtml();else if(SHEET)h+=sheetHtml();
  const app=document.getElementById('app'),om=app.querySelector('.modal'),ob=om?[...om.querySelectorAll('.sheet .row>b')].map(x=>x.textContent):null,osh=om&&om.querySelector('.sheet'),oh=osh?osh.getBoundingClientRect().height:0;app.innerHTML=h;PENDR=false;
  if(NAVY!=null){const y=NAVY,sm=NAVSM;NAVY=null;NAVSM=false;window.scrollTo({top:y,behavior:sm&&!RM()?'smooth':'auto'})}
  if(om&&!app.querySelector('.modal')){om.classList.remove('in');om.classList.add('closing');const sh=om.querySelector('.sheet');if(sh)sh.classList.add('out');om.style.pointerEvents='none';om.querySelectorAll('[data-a]').forEach(x=>x.removeAttribute('data-a'));document.body.appendChild(om);setTimeout(()=>om.remove(),340)}

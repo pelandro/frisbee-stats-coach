@@ -1,4 +1,4 @@
-const save=()=>{stamp();try{localStorage.setItem('ult-stats2',JSON.stringify(S));localOk=true}catch(e){localOk=false}schedSync()};
+const save=()=>{stamp();persistLocal();archSched();schedSync()};
 const G=()=>S.games.find(g=>g.id===S.gid);
 const nm=id=>id==='team'?'Non attribuibile':id==='unk'?'Non ricordo':dn((((G()||{}).roster||[]).find(p=>p.id===id)||S.roster.find(p=>p.id===id)||[].concat(...S.games.map(x=>x.roster)).find(p=>p.id===id)||{name:'?'}));
 const last=p=>p.events[p.events.length-1];
