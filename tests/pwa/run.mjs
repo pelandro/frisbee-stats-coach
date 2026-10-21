@@ -63,6 +63,8 @@ async function profile(label, ctxOpts) {
   const want = A.assets.map(a => new URL(a, base).href);
   const missing = want.filter(u => !cached.includes(u));
   ok(`tutti i ${want.length} file dell'app sono nella cache`, !missing.length, missing.slice(0, 3).join(', '));
+  const extra = fs.readdirSync(A.out, { recursive: true }).map(f => f.split(path.sep).join('/')).filter(f => fs.statSync(path.join(A.out, f)).isFile() && !A.assets.includes(f));
+  ok('l\'unico file fuori dal precache è la configurazione dell\'hosting (sw.js, _headers, .nojekyll)', extra.every(f => ['sw.js', '_headers', '.nojekyll'].includes(f)), extra.join(', '));
   ok('il service worker controlla la pagina', await until(() => page.evaluate(() => !!navigator.serviceWorker.controller)) || await (async () => { await page.reload(); return until(() => page.evaluate(() => !!navigator.serviceWorker.controller)); })());
 
   // ---- installabilità (Chromium)

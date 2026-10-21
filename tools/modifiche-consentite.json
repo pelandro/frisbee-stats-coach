@@ -19,6 +19,7 @@
     "icons/icon-512.png": "Fase 4: icona",
     "icons/icon-maskable-512.png": "Fase 4: icona",
     "icons/icon-maskable.svg": "Fase 4: icona",
-    "icons/icon.svg": "Fase 4: icona"
+    "icons/icon.svg": "Fase 4: icona",
+    "_headers": "Fase 4: intestazioni HTTP per Cloudflare/Netlify (no indicizzazione, sw.js sempre aggiornato)"
   }
 }
