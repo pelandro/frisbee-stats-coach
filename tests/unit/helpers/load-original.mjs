@@ -21,7 +21,7 @@ function sourceJs() {
 // Oggetto "universale": qualunque proprietà/chiamata restituisce se stesso (copre document.getElementById(..).addEventListener(..)).
 const noop = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : noop, apply: () => noop, construct: () => noop, set: () => true });
 
-export function loadApp({ state = null, raw = null, legacy = null, claude = null } = {}) {
+export function loadApp({ state = null, raw = null, legacy = null, claude = null, storageThrows = false, preStore = null } = {}) {
   let js = sourceJs();
   // l'avvio (render(), initDb() nell'originale, registrazione del service worker nell'app) non va eseguito: si taglia da `render();` in poi
   const at = js.lastIndexOf('\nrender();\n');
@@ -31,9 +31,10 @@ export function loadApp({ state = null, raw = null, legacy = null, claude = null
   if (state) store.set('ult-stats2', JSON.stringify(state));
   if (raw != null) store.set('ult-stats2', raw);
   if (legacy) store.set('ult-stats', JSON.stringify(legacy));
+  if (preStore) Object.entries(preStore).forEach(([k, v]) => store.set(k, v));
   const sb = {
     document: noop, navigator: { vibrate() {}, clipboard: { writeText: async () => {} } }, innerWidth: 390, innerHeight: 844, scrollY: 0,
-    localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => { store.set(k, String(v)); }, removeItem: k => store.delete(k) },
+    localStorage: { getItem: k => { if (storageThrows) throw new Error('storage bloccato'); return store.has(k) ? store.get(k) : null; }, setItem: (k, v) => { store.set(k, String(v)); }, removeItem: k => store.delete(k) },
     CSS: { supports: () => false, escape: s => String(s) }, matchMedia: () => ({ matches: false }), performance: { now: () => 0 },
     setInterval() { return 0; }, setTimeout() { return 0; }, clearTimeout() {}, requestAnimationFrame() { return 0; }, addEventListener() {}, removeEventListener() {},
     getComputedStyle: () => ({}), getSelection: () => noop,

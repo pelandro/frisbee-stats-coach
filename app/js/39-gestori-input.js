@@ -5,7 +5,7 @@ document.addEventListener('keydown',e=>{
  if(MENU&&e.key==='Tab'){menuClose();return}
  if(MENU&&(e.key==='ArrowDown'||e.key==='ArrowUp')){const it=[...document.querySelectorAll('#ctxm .mi')],k=it.indexOf(document.activeElement);e.preventDefault();if(it.length)it[e.key==='ArrowDown'?(k+1)%it.length:(k-1+it.length)%it.length].focus();return}
  if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('#app .gc,#app .pinl')){e.preventDefault();e.target.click();return}
- if(e.key==='Escape'&&(P||CFM)&&document.querySelector('#app .modal')){P=null;CFM=null;LOCKT=performance.now()+260;render();return}
+ if(e.key==='Escape'&&(P||CFM||sheetClosable())&&document.querySelector('#app .modal')){P=null;CFM=null;if(sheetClosable())SHEET=null;LOCKT=performance.now()+260;render();return}
  if(e.key==='Tab'||e.key.indexOf('Arrow')===0)document.body.classList.add('kbd');
  if(e.key==='Tab'){const sh=document.querySelector('#app .modal .sheet');if(!sh)return;
   const f=[...sh.querySelectorAll('button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.getClientRects().length),i=f.indexOf(document.activeElement);
@@ -30,7 +30,7 @@ function sdStop(){document.removeEventListener('touchmove',sdMove,{passive:false
 document.addEventListener('touchstart',e=>{const sh=e.target&&e.target.closest&&e.target.closest('#app .modal .sheet');if(!sh||e.touches.length>1||RM())return;const t=e.touches[0];
  SDR={sh,sc:e.target.closest('.hlpb'),md:sh.parentElement,y0:t.clientY,x0:t.clientX,ly:t.clientY,lt:performance.now(),on:false,dy:0,v:0};document.addEventListener('touchmove',sdMove,{passive:false})},{passive:true});
 function sdEnd(){const d=SDR;sdStop();if(!d||!d.on)return;d.sh.classList.remove('drag');LOCKT=performance.now()+380;const h=d.sh.offsetHeight||400;
- if(d.dy>Math.min(150,h*.32)||(d.v>650&&d.dy>24)){P=null;CFM=null;render();return}
+ if(d.dy>Math.min(150,h*.32)||(d.v>650&&d.dy>24)){P=null;CFM=null;if(sheetClosable())SHEET=null;render();return}
  const from=d.sh.style.transform||'translateY(0px)';d.sh.style.transform='';d.md.style.backgroundColor='';
  try{d.sh.animate([{transform:from},{transform:'translateY(0px)'}],{duration:SPR.bouncyD,easing:SPR.bouncy})}catch(e){}}
 document.addEventListener('touchend',sdEnd,{passive:true});document.addEventListener('touchcancel',sdEnd,{passive:true});

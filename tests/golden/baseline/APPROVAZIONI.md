@@ -33,3 +33,8 @@
 **Motivo:** Fase 2: cloud di Claude scollegato (testo di stato 'Dati salvati sul telefono', Salva ora/Riprova online) e salvataggio file senza Artifacts (messaggi 'PDF pronto ✓' / 'Backup pronto ✓')
 - istantanee cambiate o nuove: 1/4
 - 02_squadra-migrata
+
+## 2026-10-21 · s5-casi-limite
+**Motivo:** Fase 3.1: lo stato salvato ora porta il campo schema:3; S5: l'archivio illeggibile non viene più sovrascritto (foglio 'Dati non leggibili', copia in quarantena, file con i byte originali)
+- istantanee cambiate o nuove: 8/8 · rimosse: 4
+- 01_avvio-con-archivio-corrotto, 02_tocco-fuori-non-chiude, 03_dopo-copia-dati-illeggibili, 04_dopo-ricomincia-da-zero, 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido, 07_import-id-malevolo, 08_esito-a3-elemento-iniettato

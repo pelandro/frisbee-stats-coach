@@ -9,6 +9,7 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 | Fase 1 — divisione in file | vedi `git log` (commit "Fase 1") | ✅ `app/` = originale riga per riga (`node tools/verify-split.mjs`); suite completa identica sul target `app` |
 | Fase 2 — stacco dagli Artifacts | vedi `git log` (commit "Fase 2") | ✅ `saveFile()` al posto di `window.claude.downloads`; rimossi `db`/`user` (`initDb`/`pushAll`); 5 file modificati + 1 nuovo, CSS invariato (`node tools/verify-split.mjs`); differenze approvate in `tests/golden/baseline/APPROVAZIONI.md` |
 | Fase 4 — PWA installabile e offline | vedi `git log` (commit "Fase 4") | ✅ manifest, icone, meta iOS, service worker con precache, `dist/` + pubblicazione su `gh-pages`; 44 controlli PWA (offline vero, aggiornamento, installabilità). **Da provare su iPhone reale**: `docs/PUBBLICAZIONE.md` + `docs/CHECKLIST-IPHONE.md` |
+| Fase 3 — persistenza affidabile | *in corso* (passo 3.1 fatto) | 3.1 ✅ archivio illeggibile mai sovrascritto + versione dello schema; 3.2 copie automatiche (IndexedDB), 3.3 backup v2 e import sicuro, 3.4 «Ultimo backup» e memoria persistente: da fare |
 
 ## Fase 2 in dettaglio
 
@@ -35,3 +36,27 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 - **Non verificabile qui:** WebKit/Safari reali (solo Chromium con profilo iPhone/Pixel).
 
 **Pubblicazione:** Cloudflare Workers (Static Assets) dal ramo `gh-pages` del repository privato → https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev (build riuscito). Intestazioni e comportamento sul server reale non verificati da questa sessione (la rete li blocca).
+
+## Fase 4 — esito della prova su iPhone
+
+Prova fatta dall'utente sull'app pubblicata su Cloudflare (installata dalla schermata Home): «funziona, non ci sono problemi». I singoli punti di `docs/CHECKLIST-IPHONE.md` non sono stati annotati uno per uno.
+
+## Fase 3 in dettaglio
+
+### 3.1 — Archivio illeggibile e versione dello schema (fatto)
+
+**Problema risolto (A1):** se `ult-stats2` conteneva un JSON non valido (scrittura interrotta, memoria piena…), l'originale lo ignorava e al primo salvataggio lo **sovrascriveva** con un archivio vuoto: dati persi senza avvisi.
+
+**Cosa fa ora l'app:**
+- All'avvio legge l'archivio con `storedRead()` (stati: `none`, `ok`, `corrupt`, `unavailable`). Un valore non leggibile — o leggibile ma non un oggetto (`5`, `null`, lista, testo) — è `corrupt`.
+- Se è `corrupt`: copia in una chiave a parte `ult-stats2.corrupt-<impronta>` (idempotente: riaprire l'app non crea doppioni), **blocca ogni salvataggio** (`SAVELOCK`) e mostra il foglio «Dati non leggibili» (stesso stile dei fogli di conferma): *Ricomincia da zero* oppure *Salva copia dei dati illeggibili* (file con i byte originali). Il foglio non si chiude toccando fuori: la scelta è obbligata.
+- «Ricomincia da zero» riabilita il salvataggio e scrive subito un archivio valido; la copia messa da parte resta.
+- **Versione dello schema** (`schema: 3`): prima di aggiornare dati di versione precedente (senza `schema`) si conserva la copia grezza in `ult-stats2.premig-v<n>` (n = 1 senza `tmv`, 2 con `tmv`). Si fa una sola volta e solo se ci sono dati.
+- Salva ora, con il blocco attivo, spiega perché non salva.
+
+**File:** nuovi `app/js/02a-archivio-base.js` (lettura protetta, quarantena, `persistLocal`) e `app/js/36a-archivio-pannelli.js` (foglio e azioni); modificati 03, 05, 32, 33, 35, 39 (dichiarati in `tools/modifiche-consentite.json`).
+
+**Test:** 20 nuovi test unitari (`tests/unit/archivio.test.mjs`); S5 riscritto per l'app (l'originale resta la prova del difetto); `schema:3` approvato nello stato finale di tutti gli scenari; 3 nuovi screenshot («dati non leggibili», chiaro/scuro/largo). Suite completa verde.
+
+**Errore trovato dai test lungo la strada:** l'etichetta della copia di sicurezza veniva calcolata dopo la migrazione `tmv` e risultava sempre «v2»; ora la versione si legge prima di qualunque migrazione.
+

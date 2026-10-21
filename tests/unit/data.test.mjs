@@ -71,7 +71,7 @@ test('save(): scrive tutto lo stato sotto "ult-stats2" e marca le partite modifi
   assert.equal(app.ev('localOk'), true);
 });
 
-test('DIFETTO NOTO A1 (cambierà in Fase 3): archivio illeggibile → app vuota e il primo salvataggio lo SOVRASCRIVE', () => {
+test('DIFETTO NOTO A1 (solo originale): archivio illeggibile → app vuota e il primo salvataggio lo SOVRASCRIVE', ORIG_ONLY, () => {
   const raw = '{"roster":[{"id":"p1","name":"Anna"}],"games":[{"id":"g1","points":[';   // JSON troncato
   const app = loadApp({ raw });
   assert.equal(app.S().games.length, 0); assert.equal(app.S().roster.length, 0);

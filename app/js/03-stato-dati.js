@@ -1,13 +1,16 @@
 let S={roster:[],games:[],events:[],evId:null,gid:null,tab:'home',nf:null};
 let P=null,msg='',cpy='',CFM=null,LASTB=null,FOCO=null,REP=null,repMsg='',MENU=null,SWP=null,EDM=false,LPD=false,LPX=0,LPT=0,LPS=null,SWY=0,SW=null;
-try{const j=localStorage.getItem('ult-stats2');
- if(j)S=Object.assign(S,JSON.parse(j));
+{const st=storedRead();
+if(st.status==='corrupt'){RECOVER={raw:st.raw,key:storedQuarantine(st.raw),err:st.err};SAVELOCK=true}   /* illeggibile: non si sovrascrive */
+else try{
+ if(st.status==='ok')S=Object.assign(S,st.state);
  else{const o=JSON.parse(localStorage.getItem('ult-stats')||'null');
   if(o){S.roster=o.roster||[];
    const mg=(x,k)=>({id:x.id||'g'+Date.now()+k,name:x.name||'Partita',date:x.date||'',roster:x.roster||o.roster||[],first:x.first||'O',half:x.half==null?null:x.half,ov:null,sel:[],points:(x.points||[]).map(p=>Object.assign({field:p.players},p)),cur:null,tmax:2,tos:[],t0:null,tend:1});
    (o.games||[]).forEach((x,k)=>S.games.push(mg(x,k)));
    if((o.points||[]).length)S.games.unshift(mg({name:'Partita precedente',points:o.points,first:o.first,half:o.half},99))}}
 }catch(e){}
+}
 function normP(p){p.players=Array.isArray(p.players)?p.players.filter(Boolean):[];p.field=Array.isArray(p.field)?p.field.filter(Boolean):p.players.slice();p.events=Array.isArray(p.events)?p.events.filter(e=>e&&typeof e==='object'&&e.t):[];if(p.type!=='O'&&p.type!=='D')p.type='O';if(p.marks&&typeof p.marks!=='object')delete p.marks;return p}
 function normG(g){if(!g||typeof g!=='object'||!g.id)return null;
  g.roster=Array.isArray(g.roster)?g.roster.filter(p=>p&&p.id):[];g.points=(Array.isArray(g.points)?g.points:[]).filter(p=>p&&typeof p==='object').map(normP);
@@ -18,7 +21,7 @@ function normS(){['roster','games','events','teams'].forEach(k=>{if(!Array.isArr
  S.roster=S.roster.filter(p=>p&&p.id);S.games=S.games.map(normG).filter(Boolean);S.events=S.events.filter(e=>e&&e.id);
  S.teams=S.teams.filter(t=>t&&t.id).map(t=>{t.mem=Array.isArray(t.mem)?t.mem:[];t.nums=t.nums&&typeof t.nums==='object'?t.nums:{};return t});
  if(!Array.isArray(S.exc))S.exc=[];if(!Array.isArray(S.dels))S.dels=[];if(!['home','all','team','game','stats'].includes(S.tab))S.tab='home'}
-normS();
+try{normS()}catch(e){if(!RECOVER){const raw=JSON.stringify(S);RECOVER={raw,key:storedQuarantine(raw),err:String(e&&e.message||e)};SAVELOCK=true}S={roster:[],games:[],events:[],evId:null,gid:null,tab:'home',nf:null};normS()}
 S.pf={name:'',c:'0',logo:''};
 S.teams=S.teams||[];
 const TM=id=>id?S.teams.find(t=>t.id===id)||null:null;
@@ -34,4 +37,8 @@ const gnum=(g,p)=>tnum(TM(g.team),p);
 const tmName=g=>{const t=TM(g.team);return t?t.name:''};
 const applyTm=(f,t)=>{if(!t)return;if(t.cat)f.cat=t.cat;if(t.mode){f.mode=t.mode;f.tmax=t.mode==='beach'?1:2}f.sel=t.mem.slice()};
 
+const preV=S.schema||(S.tmv?2:1);   /* versione dei dati letti, prima di qualunque migrazione */
 if(!S.tmv){S.games.forEach(g=>{if(g.tmax===1)g.tmax=2});S.events.forEach(e=>{if(e.tmax===1)e.tmax=2});S.tmv=1}
+/* versione dello schema: prima di aggiornare dati di una versione precedente se ne tiene una copia di sicurezza */
+if((S.schema||0)<SCHEMA){if(S.games.length||S.roster.length){try{storedSafetyCopy('premig-v'+preV,localStorage.getItem(KEY_STATE))}catch(e){}}S.schema=SCHEMA}
+if(RECOVER)SHEET={k:'rcv'};

@@ -1,7 +1,7 @@
 let ED=null,PLY=null,SORT={k:null,d:1},BACKY=null,PKEY=null,PENDR=false;
 const srt=r=>{if(!SORT.k)return r;
  if(SORT.k==='name')return r.slice().sort((a,b)=>{const x=a.num==null||a.num===''?1e6:+a.num,y=b.num==null||b.num===''?1e6:+b.num;return((x-y)||a.name.localeCompare(b.name))*SORT.d});const k=SORT.k,f=x=>k==='name'?x.name.toLowerCase():k==='pl'?x.pl*1000+x.pin:x[k];return r.slice().sort((a,b)=>{const x=f(a),y=f(b);return(typeof x==='string'?x.localeCompare(y):x-y)*SORT.d})};
-let LOCKT=0;const skey=()=>{const g=S.gid?G():null;return [S.tab,S.gid,S.nf?1:0,S.evId,ED,PLY,P?P.k:'',CFM?CFM.k:'',REP||'',g?(g.cur?1:0)+'.'+g.points.length+'.'+(g.tend?1:0):''].join('|')};
+let LOCKT=0;const skey=()=>{const g=S.gid?G():null;return [S.tab,S.gid,S.nf?1:0,S.evId,ED,PLY,P?P.k:'',CFM?CFM.k:'',SHEET?SHEET.k:'',REP||'',g?(g.cur?1:0)+'.'+g.points.length+'.'+(g.tend?1:0):''].join('|')};
 let XPD=null,SELFX=false,ENDFX=false,MOREGO=null,SHOWX=false,CONALL=false,SELOPEN=false,ADVGO=false,BASEGO=false;
 const PC=[['name','Giocatore',r=>`<td data-a='pl' data-v='${r.id}' class='pname${SORT.k==='name'?' sorted':''}'>${esc(r.name)}</td>`],['pt','Mete',r=>r.pt],['pa','M.Att',r=>r.pa],['pd','M.Dif',r=>r.pd],['g','Goal',r=>r.g],['a','Ass',r=>r.a],['ga','G+A',r=>r.ga],['pm','+/−',r=>fpm(r.pm)],['to','TO',r=>r.to],['df','Dif',r=>r.df],['st','⭐',r=>r.st],['sk','💀',r=>r.sk],['pl','Pull',r=>r.pl?r.pin+'/'+r.pl:'–'],
  ['mpg','Mete/partita',r=>r.gp?dec(r.mpg,1):'–',2],['gam','G+A/meta',r=>r.pt?dec(r.gam,2):'–',1],['sp','Sp',r=>r.sp,1],['tf','Tf',r=>r.tf,1],['sd','Stall',r=>r.sd,1],['toc','TO centro',r=>r.toc,1],['tom','TO meta',r=>r.tom,1],['cal','Callahan',r=>r.cal,1]];

@@ -41,7 +41,7 @@ async function screens(h, shot) {
 
 let failed = 0, total = 0, minor = 0; const changedShots = [];
 for (const cfg of CONFIGS) {
-  const h = await createHarness({ target, seed: sc.seed, viewport: cfg.viewport, colorScheme: cfg.colorScheme });
+  let h = await createHarness({ target, seed: sc.seed, viewport: cfg.viewport, colorScheme: cfg.colorScheme });
   const dir = path.join(HERE, BASEDIR, cfg.name), act = path.join(HERE, 'actual', cfg.name);
   fs.mkdirSync(dir, { recursive: true }); fs.rmSync(act, { recursive: true, force: true });
   let n = 0; const names = [];
@@ -61,6 +61,15 @@ for (const cfg of CONFIGS) {
     console.log(`✗ [${cfg.name}] ${fn}: ${d.sameSize ? `${d.visible} pixel visibilmente diversi (limite ${limit}), scarto max ${d.max}/255` : 'dimensioni diverse'}; vedi tests/visual/actual/`);
   };
   try { await screens(h, shot); } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
+  // Schermate che esistono solo nell'app (Fase 3): non hanno un corrispondente nell'originale
+  if (target === 'app') {
+    try {
+      if (h.errors.length) { failed++; console.log(`✗ [${cfg.name}] errori nella pagina: ${h.errors.slice(0, 2).join(' | ')}`); }
+      await h.close();
+      h = await createHarness({ target, seedRaw: '{"roster":[{"id":"p1","name":"Anna"', viewport: cfg.viewport, colorScheme: cfg.colorScheme });
+      await shot('dati-non-leggibili');
+    } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
+  }
   if (h.errors.length) { failed++; console.log(`✗ [${cfg.name}] errori nella pagina: ${h.errors.slice(0, 2).join(' | ')}`); }
   if (!update) { const extra = fs.readdirSync(dir).filter(x => !names.includes(x)); if (extra.length) { failed++; console.log(`✗ [${cfg.name}] schermate mancanti: ${extra.join(', ')}`); } }
   await h.close();
