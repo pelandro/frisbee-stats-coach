@@ -12,6 +12,8 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 | Fase 3 — persistenza affidabile | vedi `git log` (commit "Fase 3") | ✅ 3.1 archivio illeggibile mai sovrascritto + schema versionato; 3.2 copie automatiche (IndexedDB) con elenco e ripristino; 3.3 backup v2 e importazione sicura (Unisci / Ripristina tutto); 3.4 memoria piena, archiviazione protetta, ultimo backup. 127 unitari, 10 scenari golden (138/138 azioni), 57 screenshot, 28 difetti introdotti nel codice nuovo rilevati. **Da provare su iPhone** (`docs/CHECKLIST-IPHONE.md`) |
 | Fase 6 — sincronizzazione online | vedi `git log` (commit "Fase 6") | ✅ **provata dall'utente con il progetto Supabase vero: «mi va la sincronizzazione»**. Collegato a `https://wwuatqlifrjzhpdtuqaj.supabase.co`, accesso con email e password |
 | Fase 5 — migrazione dei dati veri | `docs/MIGRAZIONE-DATI.md` | ✅ **fatta dall'utente** (backup dall'Artifact importato nell'app installata). Il confronto numero per numero dei dati Generali lo ha fatto l'utente; non ho mai letto i dati veri |
+| Fase 7 — moduli ES | — | ⏸ **non fatta, per scelta dell'utente** (nessun beneficio visibile, rischio di regressioni): vedi `docs/ARCHITETTURA.md` §7 |
+| Fase 8 — documentazione finale | vedi `git log` (commit "Fase 8") | ✅ `README.md`, `docs/ARCHITETTURA.md`, `docs/DATI.md`, `docs/TEST.md`; `npm test` è il comando unico (~2 minuti) |
 
 ## Fase 2 in dettaglio
 
@@ -186,5 +188,4 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
-- Restano **Fase 7** (modularizzazione a gradini con gate decisionale) e **Fase 8** (documentazione e test finali). Nessuna delle due cambia ciò che l'utente vede.
-
+- **Fase 8** (documentazione) ✅. **Fase 7** (moduli ES) rinviata per scelta dell'utente: il progetto è chiuso con l'app divisa per argomento e la rete di test.
