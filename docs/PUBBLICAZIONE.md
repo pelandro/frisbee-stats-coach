@@ -1,5 +1,7 @@
 # Pubblicare e installare l'app
 
+**Indirizzo dell'app: https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev**
+
 Il codice sta nel repository **privato** `pelandro/frisbee-stats-coach`. L'app pronta da servire è nel ramo **`gh-pages`**: la costruisco io con `npm run publish:pages` (contiene già tutto, non c'è nulla da compilare). Cloudflare Pages legge quel ramo e lo mette online.
 
 ## Una volta sola — Cloudflare (repository privato)
@@ -14,8 +16,10 @@ Cloudflare propone oggi due strade: **Workers** (quella che trovi di default) e 
    - **Root directory:** `/`
 3. **Il nome del progetto (Worker) deve essere `frisbee-stats-coach`** (è quello scritto in `wrangler.jsonc`). Se nel tuo progetto è diverso, dimmelo e lo cambio io (oppure ricrea il progetto con quel nome).
 4. Dopo il salvataggio parte un build; puoi rilanciarlo da **Deployments → Retry build** o aspettare il prossimo aggiornamento.
-5. L'indirizzo dell'app è quello del Worker, tipo `https://frisbee-stats-coach.TUO-NOME.workers.dev` (lo vedi nella pagina del progetto, pulsante **Visit**).
+5. L'indirizzo dell'app è quello del Worker: `https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev`.
 6. **Consigliato:** in *Settings → Builds → Branch control* → *Preview branches* → **None**, così non vengono pubblicati anche `main` e `sviluppo`.
+
+**Controllo rapido che sia online:** apri `https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev/sw.js` nel browser: nelle prime righe compare `const VERSION = "…"` (la versione pubblicata) e l'indirizzo `/robots.txt` mostra `Disallow: /`.
 
 **Se il build fallisce**, apri *View build* e dimmi l'ultima riga rossa. Le cause più probabili: nome del Worker diverso da `frisbee-stats-coach`, oppure il ramo di produzione non è `gh-pages`.
 

@@ -1,5 +1,7 @@
 # Checklist su iPhone reale
 
+Indirizzo dell'app: **https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev** (apri con Safari).
+
 Da eseguire insieme nella **Fase 4**, con l'app installata dalla schermata Home (non da Safari). Segnare ✅/❌ e annotare iOS e modello.
 
 ## Salvataggio file (Fase 2)

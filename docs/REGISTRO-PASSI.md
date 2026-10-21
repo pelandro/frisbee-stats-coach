@@ -33,3 +33,5 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 - **Registrazione solo su https o localhost**; in sviluppo (`app/` servita direttamente) il service worker non memorizza nulla.
 - **Lezione dai test:** la simulazione «offline» di Playwright non ferma le richieste del service worker; il test ora spegne la rete facendo cadere le connessioni del server, ed è stato verificato introducendo 3 difetti (cache ignorata, file non precaricato, vecchia cache non eliminata).
 - **Non verificabile qui:** WebKit/Safari reali (solo Chromium con profilo iPhone/Pixel).
+
+**Pubblicazione:** Cloudflare Workers (Static Assets) dal ramo `gh-pages` del repository privato → https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev (build riuscito). Intestazioni e comportamento sul server reale non verificati da questa sessione (la rete li blocca).
