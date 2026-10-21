@@ -125,3 +125,6 @@ Prova fatta dall'utente sull'app pubblicata su Cloudflare (installata dalla sche
 - Nuova prova `tests/security/run.mjs` (`npm run test:security`, dentro `npm test`): importa due backup malevoli (uno con testi/valori pericolosi in ogni campo e id buoni, uno con id pericolosi), percorre 18 schermate e controlla che non compaia nessun elemento iniettato; poi verifica che la CSP fermi lo script anche quando un testo pericoloso (non filtrato) arriva nella pagina.
 - Il harness dei test non legge più i download con `fetch(blob:)` (vietato dalla CSP) ma ricorda il `Blob` alla creazione dell'indirizzo.
 
+### Pubblicazione della Fase 3
+Versione `5f5b34735e88` (dal commit `06efe45`) pubblicata su `gh-pages` → Cloudflare. Il service worker la scarica alla prima riapertura e la attiva alla seconda. Guida per spostare i dati veri: `docs/MIGRAZIONE-DATI.md`; prove a mano: `docs/CHECKLIST-IPHONE.md` (sezione «Salvataggio affidabile»).
+
