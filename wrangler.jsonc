@@ -3,5 +3,6 @@
 {
   "name": "frisbee-stats-coach",
   "compatibility_date": "2025-10-01",
+  "workers_dev": true,
   "assets": { "directory": "./site" }
 }
