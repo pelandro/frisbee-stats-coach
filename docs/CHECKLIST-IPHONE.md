@@ -42,3 +42,15 @@ Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla pri
 - [ ] Chiudo l'app dal selettore, la riapro: nessun avviso, i dati ci sono
 - [ ] (facoltativo) modalità aereo: tutto quanto sopra funziona anche senza rete
 
+## Sincronizzazione online (Fase 6) — da fare dopo aver seguito `docs/SUPABASE-GUIDA.md`
+Servono **due dispositivi** (ad esempio iPhone e un altro telefono o il computer) o, in alternativa, l'iPhone con l'app installata e Safari. Usa dati di prova.
+- [ ] Squadra → Salvataggio: compare **«Accedi per sincronizzare»**
+- [ ] Invia codice → arriva l'email con **6 cifre** (controlla anche la posta indesiderata) → Conferma → «Accesso eseguito»
+- [ ] Nella card: «Account: …», «ultima sincronizzazione …», in alto «☁ Salvato online»
+- [ ] Aggiungo un giocatore: dopo pochi secondi «0 modifiche in attesa»; sull'**altro dispositivo** (stessa email) compaiono i dati
+- [ ] Modifico una partita sul secondo dispositivo → sul primo **Riprova online** (o riapro l'app) → la modifica arriva
+- [ ] **Elimino** una partita su un dispositivo → sull'altro sparisce dopo la sincronizzazione
+- [ ] **Modalità aereo**: modifico qualcosa → la card dice «N modifiche in attesa» e «Salvataggio online non riuscito (senza rete)»; tolgo la modalità aereo → riapro l'app → parte da sola
+- [ ] Un dispositivo con dati propri che accede per la prima volta: compare «Collegare i dati online?» → **Unisci**
+- [ ] **Esci dall'account**: i dati restano sul telefono
+

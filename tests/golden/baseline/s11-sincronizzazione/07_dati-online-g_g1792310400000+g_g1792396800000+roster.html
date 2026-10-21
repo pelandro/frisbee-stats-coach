@@ -1,0 +1,488 @@
+[app]
+<div class="lt ltr" data-t="Squadra">
+<span>Squadra</span>
+<button data-a="edm">Modifica</button>
+</div>
+<h2>Squadre</h2>
+<div class="card">
+<div class="chips">
+<button class="chip on" data-a="tmsel" data-v="">Tutti · 8</button>
+<button class="chip" data-a="tmnew">＋ Nuova squadra</button>
+</div>
+<div class="mu" style="font-size:13px;margin-top:8px">Crea una squadra per ogni tua formazione (per esempio Open o Mixed): ognuna ha i suoi giocatori e i suoi numeri di maglia. Lo stesso giocatore può stare in più squadre con numeri diversi.</div>
+</div>
+<h2>Rosa · 8 giocatori</h2>
+<div class="card" style="padding:10px">
+<div class="row" style="gap:8px">
+<input id="np" placeholder="Nuovo giocatore" autocomplete="off" style="flex:1;min-height:44px;padding:8px 12px">
+<input id="npn" type="number" inputmode="numeric" placeholder="N°" style="flex:none;width:64px;min-height:44px;padding:8px;text-align:center">
+<button class="pri" data-a="add" style="flex:none;min-height:44px;padding:0 16px;font-size:20px">＋</button>
+</div>
+  <div class="prc mt8">
+<div class="seg2">
+<button data-a="nrole" data-v="H" class="">Handler</button>
+<button data-a="nrole" data-v="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="nline" data-v="O" class="">Att.</button>
+<button data-a="nline" data-v="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="ngen" data-v="M" class="">M</button>
+<button data-a="ngen" data-v="F" class="">F</button>
+</div>
+</div>
+  <div class="mu fs12 mt6">Ruolo, linea e genere sono facoltativi (il genere serve solo nel Mixed) e si cambiano quando vuoi.</div>
+</div>
+ <div style="display:flex;gap:10px;align-items:center;margin:0 0 10px">
+<span class="mu" style="flex:none;font-size:13px;padding-left:4px">Ordina</span>
+<div class="segc" style="flex:1">
+<button data-a="tsort" data-v="ins" class="on">Inserimento</button>
+<button data-a="tsort" data-v="num" class="">Numero</button>
+<button data-a="tsort" data-v="name" class="">Nome</button>
+</div>
+</div>
+ <div class="card swc rost">
+<div class="swp rw" data-sid="p:p1">
+<button class="swpa" data-a="del" data-v="p1" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p1" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr">
+<div class="prt">
+<input id="rn_p1" type="number" inputmode="numeric" placeholder="N°" value="1" class="pnum">
+<input id="rnm_p1" value="Anna" class="pnm" autocomplete="off">
+</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p1" data-r="H" class="on">Handler</button>
+<button data-a="prole" data-v="p1" data-r="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p1" data-r="O" class="on">Att.</button>
+<button data-a="pline" data-v="p1" data-r="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p1" data-r="M" class="">M</button>
+<button data-a="pgen" data-v="p1" data-r="F" class="on">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p2">
+<button class="swpa" data-a="del" data-v="p2" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p2" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr">
+<div class="prt">
+<input id="rn_p2" type="number" inputmode="numeric" placeholder="N°" value="2" class="pnum">
+<input id="rnm_p2" value="Bruno" class="pnm" autocomplete="off">
+</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p2" data-r="H" class="">Handler</button>
+<button data-a="prole" data-v="p2" data-r="C" class="on">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p2" data-r="O" class="on">Att.</button>
+<button data-a="pline" data-v="p2" data-r="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p2" data-r="M" class="on">M</button>
+<button data-a="pgen" data-v="p2" data-r="F" class="">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p3">
+<button class="swpa" data-a="del" data-v="p3" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p3" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr">
+<div class="prt">
+<input id="rn_p3" type="number" inputmode="numeric" placeholder="N°" value="3" class="pnum">
+<input id="rnm_p3" value="Carla" class="pnm" autocomplete="off">
+</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p3" data-r="H" class="">Handler</button>
+<button data-a="prole" data-v="p3" data-r="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p3" data-r="O" class="">Att.</button>
+<button data-a="pline" data-v="p3" data-r="D" class="on">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p3" data-r="M" class="">M</button>
+<button data-a="pgen" data-v="p3" data-r="F" class="on">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p4">
+<button class="swpa" data-a="del" data-v="p4" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p4" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr">
+<div class="prt">
+<input id="rn_p4" type="number" inputmode="numeric" placeholder="N°" value="4" class="pnum">
+<input id="rnm_p4" value="Dario" class="pnm" autocomplete="off">
+</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p4" data-r="H" class="">Handler</button>
+<button data-a="prole" data-v="p4" data-r="C" class="on">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p4" data-r="O" class="">Att.</button>
+<button data-a="pline" data-v="p4" data-r="D" class="on">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p4" data-r="M" class="on">M</button>
+<button data-a="pgen" data-v="p4" data-r="F" class="">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p5">
+<button class="swpa" data-a="del" data-v="p5" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p5" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr">
+<div class="prt">
+<input id="rn_p5" type="number" inputmode="numeric" placeholder="N°" value="5" class="pnum">
+<input id="rnm_p5" value="Elena" class="pnm" autocomplete="off">
+</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p5" data-r="H" class="on">Handler</button>
+<button data-a="prole" data-v="p5" data-r="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p5" data-r="O" class="on">Att.</button>
+<button data-a="pline" data-v="p5" data-r="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p5" data-r="M" class="">M</button>
+<button data-a="pgen" data-v="p5" data-r="F" class="on">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p6">
+<button class="swpa" data-a="del" data-v="p6" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p6" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr">
+<div class="prt">
+<input id="rn_p6" type="number" inputmode="numeric" placeholder="N°" value="6" class="pnum">
+<input id="rnm_p6" value="Fabio" class="pnm" autocomplete="off">
+</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p6" data-r="H" class="">Handler</button>
+<button data-a="prole" data-v="p6" data-r="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p6" data-r="O" class="on">Att.</button>
+<button data-a="pline" data-v="p6" data-r="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p6" data-r="M" class="on">M</button>
+<button data-a="pgen" data-v="p6" data-r="F" class="">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p7">
+<button class="swpa" data-a="del" data-v="p7" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p7" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr">
+<div class="prt">
+<input id="rn_p7" type="number" inputmode="numeric" placeholder="N°" value="7" class="pnum">
+<input id="rnm_p7" value="Giulia" class="pnm" autocomplete="off">
+</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p7" data-r="H" class="on">Handler</button>
+<button data-a="prole" data-v="p7" data-r="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p7" data-r="O" class="">Att.</button>
+<button data-a="pline" data-v="p7" data-r="D" class="on">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p7" data-r="M" class="">M</button>
+<button data-a="pgen" data-v="p7" data-r="F" class="on">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p8">
+<button class="swpa" data-a="del" data-v="p8" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p8" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr">
+<div class="prt">
+<input id="rn_p8" type="number" inputmode="numeric" placeholder="N°" value="8" class="pnum">
+<input id="rnm_p8" value="Hugo" class="pnm" autocomplete="off">
+</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p8" data-r="H" class="">Handler</button>
+<button data-a="prole" data-v="p8" data-r="C" class="on">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p8" data-r="O" class="">Att.</button>
+<button data-a="pline" data-v="p8" data-r="D" class="on">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p8" data-r="M" class="on">M</button>
+<button data-a="pgen" data-v="p8" data-r="F" class="">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+ <h2>Aspetto</h2>
+<div class="card">
+<div class="pch">
+<b>Effetto vetro</b>
+<span class="mu" id="glassv">Bilanciato</span>
+</div>
+<input id="glassr" type="range" min="0" max="100" step="1" value="55" style="--rv:55%" aria-label="Trasparenza dell'effetto vetro">
+<div class="rlab mu">
+<span>Più trasparente</span>
+<span>Più colorato</span>
+</div>
+<div class="mu fs12 mt8">Come su iOS 27: regola quanto si vede attraverso la barra in basso, i pulsanti e gli avvisi in vetro. Vale solo su questo dispositivo.</div>
+</div>
+<h2>Salvataggio</h2>
+<div class="card">
+<div class="mu">☁ Salvataggio online attivo</div>
+<div class="mu mt4">Memoria del telefono: attiva</div>
+<div class="mu mt4">Copie automatiche: non disponibili</div>
+<div class="mu mt4">Ultimo backup: mai</div>
+<div class="mu mt4">Account: anna@esempio.it · ultima sincronizzazione 20/10/2026 10:00</div>
+<div class="grid mt12">
+<button class="pri" data-a="savenow">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 14.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4.5">
+</path>
+<path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5">
+</path>
+</svg>Salva ora</button>
+<button data-a="retrydb">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20 11.5A8 8 0 0 0 6 6.5L4 8.5">
+</path>
+<path d="M4 3.5v5h5">
+</path>
+<path d="M4 12.5A8 8 0 0 0 18 17.5l2-2">
+</path>
+<path d="M20 20.5v-5h-5">
+</path>
+</svg>Riprova online</button>
+<button data-a="bkdl">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Scarica backup</button>
+<button data-a="impick">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 20V9M7 13.5l5-5 5 5M5 4h14">
+</path>
+</svg>Importa backup / PDF</button>
+</div>
+<div class="grid g1 mt8">
+<button data-a="snaplist">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5">
+</path>
+<path d="M3.5 3.8v4.7h4.7">
+</path>
+<path d="M12 7.5V12l3 2">
+</path>
+</svg>Copie automatiche</button>
+</div>
+<div class="grid g1 mt8">
+<button data-a="syout">Esci dall’account</button>
+</div>
+<p class="mu">Il backup (.json) contiene rosa, eventi e tutte le partite: puoi reimportarlo in qualsiasi momento.</p>
+</div>
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:66.66666666666667%;width:33.333333333333336%">
+</i>
+<button data-a="tab" data-v="home" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z">
+</path>
+<path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8">
+</path>
+</svg>
+<span>Partite</span>
+</button>
+<button data-a="tab" data-v="all" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 4v16h16">
+</path>
+<path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none">
+</path>
+<path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2">
+</path>
+</svg>
+<span>Generali</span>
+</button>
+<button data-a="tab" data-v="team" class="act" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="9" cy="8" r="3.4">
+</circle>
+<path class="f" d="M2.8 19.6c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z">
+</path>
+<circle cx="16.8" cy="8.6" r="2.6">
+</circle>
+<path d="M17.2 13.7c2.4.3 4.2 2.4 4.2 5.4">
+</path>
+</svg>
+<span>Squadra</span>
+</button>
+</div>
+[nb]
+<span>Squadra</span>
+[rep]
+
+[toast] Accesso eseguito ✓
+[menu] 
+[body] 
+[html] 
+[scrollY] 0
+[styles] 1570::root{--spr-snappy:linear(0,0.035,0.1189 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

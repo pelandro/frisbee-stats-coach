@@ -16,6 +16,7 @@
     "test:visual": "node tests/visual/run.mjs",
     "test:pwa": "node tests/pwa/run.mjs",
     "test:security": "node tests/security/run.mjs",
+    "test:sql": "node tests/sql/run.mjs",
     "build": "node tools/build-dist.mjs",
     "icons": "node tools/build-icons.mjs",
     "publish:pages": "node tools/publish-pages.mjs",
@@ -26,6 +27,7 @@
     "golden:coverage": "node tests/golden/run.mjs --coverage"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.5.11",
     "eslint": "^9.39.5",
     "globals": "^15.15.0",
     "playwright": "1.56.1"

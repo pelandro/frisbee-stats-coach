@@ -28,18 +28,19 @@ export async function shutdown() {
 const css = v => String(v).replace(/["\\]/g, '\\$&');
 export const pretty = html => html.replace(/></g, '>\n<');
 
-export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, idb = false, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
+export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, idb = false, syncFake = null, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
   const { srv, browser } = await boot();
   const context = await browser.newContext({ serviceWorkers: 'block', viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome', colorScheme, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
-  page.on('console', m => { if (m.type() === 'error') errors.push('console.error: ' + m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !(syncFake && /Failed to load resource: (the server responded with a status of [45]\d\d|net::ERR_FAILED)/.test(m.text()))) errors.push('console.error: ' + m.text()); });   // con il servizio finto, le risposte d'errore volute (codice sbagliato…) sono attese
   const external = [];
-  page.on('request', r => { if (!r.url().startsWith(srv.url) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url()); });
+  page.on('request', r => { if (!r.url().startsWith(srv.url) && !r.url().startsWith('data:') && !r.url().startsWith('blob:') && !(syncFake && r.url().startsWith('https://fake.supabase.co/'))) external.push(r.url()); });
 
   const isApp = target === 'app';   // 'original' o un percorso di prova (mutante) = codice con i servizi degli Artifacts
-  await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails, isApp, shareMode, idb }) => {
+  await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails, isApp, shareMode, idb, syncOn }) => {
+    if (syncOn) window.FSC_SYNC = { url: 'https://fake.supabase.co', key: 'chiave-anon-di-prova' };   // servizio online FINTO (vedi tests/helpers/fake-supabase.mjs)
     // Di norma IndexedDB è spenta: la seconda copia dei dati è asincrona e non deve rendere i test dipendenti dai tempi.
     // Gli scenari che la provano la accendono con `idb: true`.
     if (!idb) { try { Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }); } catch (e) {} }
@@ -91,8 +92,19 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       }
     } catch (e) {}
     if (storageFails) Storage.prototype.setItem = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); };
-  }, { seedState: seed ? JSON.stringify(seed) : null, seedRaw, seedLegacy: seedLegacy ? JSON.stringify(seedLegacy) : null, storageFails, isApp, shareMode, idb });
+  }, { seedState: seed ? JSON.stringify(seed) : null, seedRaw, seedLegacy: seedLegacy ? JSON.stringify(seedLegacy) : null, storageFails, isApp, shareMode, idb, syncOn: !!syncFake });
 
+  if (syncFake) {   // le richieste al servizio online vanno al servizio finto (stesso orologio della pagina)
+    syncFake.t = T0;
+    await context.route('https://fake.supabase.co/**', async route => {
+      const req = route.request(), u = new URL(req.url()), cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+      let body; try { body = req.postDataJSON(); } catch (e) { /* senza corpo */ }
+      try { const r = await syncFake.handle(req.method(), u.pathname + u.search, { token: (req.headers().authorization || '').replace(/^Bearer /, ''), body });
+        await route.fulfill({ status: r.status, headers: Object.assign({ 'content-type': 'application/json' }, cors), body: r.json == null ? '' : JSON.stringify(r.json) }); }
+      catch (e) { await route.abort('failed'); }
+    });
+  }
   await page.clock.install({ time: T0 });
   await page.clock.setFixedTime(T0);   // Date.now() fisso già durante il caricamento (id creati all'avvio)
   await page.goto(srv.url + (TARGETS[target] || target));
@@ -113,6 +125,9 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       if (o.r) sel += `[data-r="${o.r}"]`;
       await h.click(o.root ? `${o.root} ${sel}` : sel);
     },
+    fake: syncFake,
+    // aspetta (tempo reale) che una condizione nella pagina diventi vera, ad es. la fine di una sincronizzazione
+    async until(expr, ms = 5000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await page.evaluate(expr)) { await h.tick(60); return true; } await new Promise(r => setTimeout(r, 25)); } throw new Error('condizione non raggiunta: ' + expr); },
     async has(sel) { return page.evaluate(s => !!document.querySelector(s), sel); },
     async set(sel, value, { change = false } = {}) {
       await page.evaluate(([s, v, ch]) => {

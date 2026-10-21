@@ -10,6 +10,7 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 | Fase 2 — stacco dagli Artifacts | vedi `git log` (commit "Fase 2") | ✅ `saveFile()` al posto di `window.claude.downloads`; rimossi `db`/`user` (`initDb`/`pushAll`); 5 file modificati + 1 nuovo, CSS invariato (`node tools/verify-split.mjs`); differenze approvate in `tests/golden/baseline/APPROVAZIONI.md` |
 | Fase 4 — PWA installabile e offline | vedi `git log` (commit "Fase 4") | ✅ manifest, icone, meta iOS, service worker con precache, `dist/` + pubblicazione su `gh-pages`; 44 controlli PWA (offline vero, aggiornamento, installabilità). **Da provare su iPhone reale**: `docs/PUBBLICAZIONE.md` + `docs/CHECKLIST-IPHONE.md` |
 | Fase 3 — persistenza affidabile | vedi `git log` (commit "Fase 3") | ✅ 3.1 archivio illeggibile mai sovrascritto + schema versionato; 3.2 copie automatiche (IndexedDB) con elenco e ripristino; 3.3 backup v2 e importazione sicura (Unisci / Ripristina tutto); 3.4 memoria piena, archiviazione protetta, ultimo backup. 127 unitari, 10 scenari golden (138/138 azioni), 57 screenshot, 28 difetti introdotti nel codice nuovo rilevati. **Da provare su iPhone** (`docs/CHECKLIST-IPHONE.md`) |
+| Fase 6 — sincronizzazione online | vedi `git log` (commit "Fase 6") | ✅ codice, schema SQL e test pronti; **manca solo il progetto Supabase** (`docs/SUPABASE-GUIDA.md`): servono URL e chiave pubblica da mettere in `app/sync-config.js`. Finché è vuoto la sincronizzazione è spenta e l'app è identica a prima |
 
 ## Fase 2 in dettaglio
 
@@ -136,4 +137,35 @@ Segnalazione dell'utente: importando un file compariva «PDF non valido: servono
 
 ### 3.6 — Elenco delle copie più corto (richiesta dell'utente)
 L'elenco risultava troppo lungo (fino a 30 voci, molte con gli stessi dati). Ora: **limiti ridotti** (3 di inizio sessione, 7 del giorno, 5 di sicurezza; le copie in più già presenti spariscono al primo avvio) e **voci con gli stessi dati (rosa, partite, eventi, squadre) mostrate una volta sola**, la più recente: cambiare solo la schermata aperta non crea voci nuove. Di solito l'elenco ha 1–6 voci. «Copie automatiche: N» nella card conta le voci distinte. Un test nuovo per la pulizia all'avvio e uno per le voci uniche; 32 difetti simulati, tutti rilevati.
+
+## Fase 6 in dettaglio — sincronizzazione online
+
+**Stato:** costruita e provata con un servizio finto; spenta finché `app/sync-config.js` ha `url` e `key` vuoti (nessuna richiesta di rete, nessuna riga nuova nella card, nessuna differenza per l'utente). Per attivarla: `docs/SUPABASE-GUIDA.md` (progetto, schema, accesso con codice, due valori da darmi).
+
+### 6.1 Archivio online: schema SQL (`docs/supabase/schema.sql`)
+- Tabella `docs` per utente: `id` (`roster` oppure `g_<id>`, validato), `data` (jsonb, < 4 MB), `u` (data di modifica in ms), `deleted` (lapide), chiave primaria `(user_id, id)`.
+- **Sicurezza per utente** (RLS attiva e forzata): select/insert/update/delete solo se `user_id = auth.uid()`; ruolo `anon` senza alcun permesso.
+- **`put_docs(jsonb)`**: scrive fino a 200 documenti per chiamata; una versione con `u` più basso o uguale **non** sovrascrive quella online (vince la modifica più recente, senza corse fra dispositivi); rifiuta `u` più di 2 giorni nel futuro (orologio sbagliato); restituisce per ognuno `{id, u, ok}`.
+- Provato con **Postgres vero in-process (PGlite)**: `npm run test:sql`, 24 controlli (rilanciabile due volte, scrittura più vecchia/uguale/più recente, lapidi e resurrezione, isolamento fra utenti incluso il tentativo di scrivere a nome di un altro, ruolo anon, id strani, documento troppo grande, 201 documenti, orologio, input non valido).
+
+### 6.2–6.4 Il motore (`34b-sync-rete.js`, `34c-sync-motore.js`)
+- **Nessuna libreria:** solo `fetch` verso `/auth/v1` e `/rest/v1`; `Authorization` solo con il token dell'utente (le chiavi «publishable» di Supabase non sono JWT e vanno solo in `apikey`). CSP: `connect-src 'self' https://*.supabase.co`.
+- **Accesso:** `POST /auth/v1/otp` (email) → `POST /auth/v1/verify` (6 cifre) → sessione in `localStorage['ult-auth']`; rinnovo automatico del token (anche se scade durante l'uso o viene rifiutato: un solo nuovo tentativo); se il rinnovo è rifiutato si chiede di accedere di nuovo e **i dati restano**. Messaggi in italiano per codice errato/scaduto, troppi tentativi, email non valida, senza rete, servizio che non risponde, orologio sbagliato.
+- **Documenti come nell'originale:** `roster` (rosa, eventi, squadre) e `g_<id>` (una partita). `SY.known[id]` = versione con cui il dispositivo è allineato (in `ult-sync`); «in attesa» = `u` locale > `known`.
+- **Un giro completo** (all'avvio, quando l'app torna in primo piano o torna la rete, ogni 2 minuti da aperta, «Riprova online»): elenco leggero id/u/deleted → `syPlan` decide scarica/invia/allineato → scarica ciò che è più nuovo online (a gruppi di 15) → invia ciò che è più nuovo qui (a gruppi di 20) → un solo rifiuto («online c'è di meglio») ripete il giro. Dopo un salvataggio parte, dopo 0,8 s, **solo l'invio e solo se c'è qualcosa in attesa**: cambiare schermata non genera traffico.
+- **Regola di merge uguale a oggi + 2 correzioni:** (1) **le eliminazioni si propagano** (lapidi; una partita eliminata e poi modificata altrove ritorna; una partita eliminata qui e mai inviata non resta «in attesa»); (2) **prima di sostituire qualcosa che ha modifiche non inviate si salva una copia** («Prima di sincronizzare» nelle copie automatiche, o `ult-stats2.presync`). Bug trovato dai test: una modifica rifiutata perché online c'era di meglio veniva segnata come inviata e quindi non si salvava la copia.
+- **Primo collegamento:** solo se **entrambe le parti hanno dati** compare **«Collegare i dati online?»** (foglio che non si chiude toccando fuori): *Unisci* (copia di sicurezza; rosa/eventi/squadre uniti per id, di ogni partita vince la versione più recente) o *Non collegare* (si esce, nulla parte). Con una parte vuota si procede senza chiedere (telefono nuovo = scarica tutto; online vuoto = invia tutto).
+- **Nuovi tentativi:** 5 s, 15 s, 45 s, 135 s, poi ogni 5 minuti; con `navigator.onLine === false` si aspetta l'evento `online`.
+- **Dati che arrivano dal servizio** passano dalla stessa pulizia dei file importati (`impClean`): id incoerenti, dati non-partita, testi pericolosi non entrano.
+- **iOS:** nessuna sincronizzazione in background, per progetto: le modifiche partono quando l'app è aperta.
+- Limite noto: se due dispositivi cambiano **la stessa partita** nello stesso periodo vince la modifica più recente (dalla data del dispositivo: orologi automatici); l'altra versione resta nelle copie.
+
+### 6.5 Interfaccia (solo card Salvataggio + fogli)
+Con la sincronizzazione attiva: riga «Account: … · ultima sincronizzazione … · N modifiche in attesa» (o «Online: non hai ancora fatto l'accesso»); bottone a tutta larghezza **«☁ Accedi per sincronizzare»** / **«Esci dall'account»**; **«Riprova online»** ora sincronizza (o apre l'accesso). Testi di stato già esistenti: «☁ Salvato online», «Salvataggio…», «non riuscito (senza rete)». Fogli (stile dei fogli di conferma): email → codice (con campo `one-time-code` per il suggerimento dell'iPhone) → eventuale primo collegamento.
+
+### Test
+- **22 unitari** (`tests/unit/sync.test.mjs`) con il servizio finto: configurazione e https, accesso e errori, codice scaduto, piano (11 casi con lapidi), primo dispositivo e secondo dispositivo, modifica, eliminazione, resurrezione, conflitto con copia, primo collegamento (sceglie / unisce / non collega), assenza di rete, tentativi, rinnovo del token, sessione revocata, dati ostili, molte partite e oltre 1000 righe online, uscita e altro utente, richieste sovrapposte, nessun traffico inutile, stato nella card.
+- **Scenario `s11-sincronizzazione`** (richieste vere dal browser intercettate; 4 «dispositivi»: accesso con codice sbagliato e giusto, invio, secondo dispositivo, riprova, senza rete, primo collegamento, «Non collegare», uscita) e **4 screenshot nuovi** × 3 formati. Copertura azioni 143/143.
+- **`tests/sql/run.mjs`** (schema), **`tools/mutation-check-app.mjs`**: ora **45 difetti** simulati (13 nuovi sulla sincronizzazione), tutti rilevati.
+- Il harness: servizio finto con `sync: true`; le richieste verso `fake.supabase.co` e le risposte d'errore volute non contano come errori; `h.until()`; scenario con orologio che avanza (con orologio fisso due modifiche avrebbero la stessa data).
 

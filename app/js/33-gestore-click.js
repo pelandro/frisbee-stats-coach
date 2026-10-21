@@ -72,7 +72,14 @@ document.addEventListener('click',ev=>{
  else if(a==='impno'){IMP=null}
  else if(a==='snapq'){SHEET={k:'snapq',id:v}}
  else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok?'Copia ripristinata ✓':'Non riesco a leggere questa copia');render()})}
- else if(a==='retrydb'){toast('Sincronizzazione online non ancora disponibile')}
+ else if(a==='retrydb'){syUiRetry()}
+ else if(a==='syin'){SYUI.err='';SYUI.stage='syin';SHEET={k:'syin'}}
+ else if(a==='sysend'){syUiSend()}
+ else if(a==='syver'){syUiVerify()}
+ else if(a==='syout'){syUiOut()}
+ else if(a==='sylink'){syUiLink()}
+ else if(a==='synolink'){syUiNoLink()}
+ else if(a==='sybk'){}
  else if(a==='bkdl'){backupDl().then(m=>{toast(m);if(m==='Backup pronto ✓')render()})}
  else if(a==='nfe'){S.nf.ev=v||null;S.nf.day=v?defDay(v):1;{const e1=S.events.find(e=>e.id===v);if(e1&&e1.team&&TM(e1.team)){S.nf.team=e1.team;applyTm(S.nf,TM(e1.team))}applyEv(S.nf,e1)}}
  else if(a==='nfd')S.nf.day=Math.max(1,Math.min(30,(S.nf.day||1)+(v==='+'?1:-1)));

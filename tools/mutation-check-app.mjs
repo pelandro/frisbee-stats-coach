@@ -40,7 +40,20 @@ const M = [
   ['il backup si ricorda anche se annullato', 'js/34a-backup-importa.js', "if(r.status==='declined')return 'Download annullato';", ""],
   ['importazione senza copia di sicurezza', 'js/34a-backup-importa.js', "async function impBackupFirst(){if(archEmpty())return;", "async function impBackupFirst(){return;"],
   ['il foglio di scelta compare anche con più file', 'js/34a-backup-importa.js', "if(fs.length===1&&cs.length===1&&", "if(cs.length>=1&&"],
-  ['il foglio di scelta compare anche con l\'archivio vuoto', 'js/34a-backup-importa.js', "cs[0].games.length&&!archEmpty()", "cs[0].games.length"]
+  ['il foglio di scelta compare anche con l\'archivio vuoto', 'js/34a-backup-importa.js', "cs[0].games.length&&!archEmpty()", "cs[0].games.length"],
+  ['sync: una modifica rifiutata perché online c\'è di meglio risulta inviata', 'js/34c-sync-motore.js', 'if(mine&&(x.ok===true||+x.u===mine.u))SY.known[x.id]=mine.u;', 'if(mine)SY.known[x.id]=mine.u;'],
+  ['sync: il piano scarica anche ciò che qui è più recente', 'js/34c-sync-motore.js', 'if(r.u>l.u)pull.push(id);else if(l.u>r.u)push.push(id);else same.push(id)', 'if(r.u>=l.u)pull.push(id);else if(l.u>r.u)push.push(id);else same.push(id)'],
+  ['sync: le eliminazioni non si propagano', 'js/34c-sync-motore.js', "if(r.deleted){if(i>=0){S.games.splice(i,1);", "if(false){if(i>=0){S.games.splice(i,1);"],
+  ['sync: nessuna copia prima di sostituire modifiche non inviate', 'js/34c-sync-motore.js', 'if(rows.some(r=>pend.has(r.id)))await syBackupFirst', 'if(false)await syBackupFirst'],
+  ['sync: i dati dal servizio non vengono puliti', 'js/34c-sync-motore.js', "function syCleanGame(d,id){const g=impClean(d,'',0,{fields:0});", "function syCleanGame(d,id){const g=d;"],
+  ['sync: il token non si rinnova prima della scadenza', 'js/34b-sync-rete.js', 'SY.sess.expires_at-Math.floor(Date.now()/1000)<90', 'false'],
+  ['sync: un 401 non riprova dopo il rinnovo', 'js/34b-sync-rete.js', 'if(e.status!==401||e.retried)throw e;', 'throw e;'],
+  ['sync: il primo collegamento non chiede nulla', 'js/34c-sync-motore.js', 'if(syHas()&&remoteHas){', 'if(false){'],
+  ['sync: i tentativi non si allungano', 'js/34c-sync-motore.js', 'Math.min(300000,5000*Math.pow(3,SY.tries++))', '5000'],
+  ['sync: una modifica fatta durante lo scarico viene sovrascritta', 'js/34c-sync-motore.js', 'if(lu>r.u)return;', ''],
+  ['sync: la lapide per una partita mai inviata resta in attesa', 'js/34c-sync-motore.js', 'if(L[id].del&&!R[id])SY.known[id]=L[id].u', 'void 0'],
+  ['sync: l\'uscita lascia la sessione', 'js/34b-sync-rete.js', "async function syLogout(){const t=SY.sess&&SY.sess.access_token;SY.sess=null;", "async function syLogout(){const t=SY.sess&&SY.sess.access_token;"],
+  ['sync: un codice sbagliato viene scambiato per sessione scaduta', 'js/34b-sync-rete.js', "e.msg=net?'senza rete':/otp_expired", "e.msg=net?'senza rete':status===403?'accesso scaduto':/otp_expired"],
 ];
 // Prova di controllo: l'app non modificata deve passare, altrimenti i risultati non valgono.
 const TESTS = fs.readdirSync(path.join(ROOT, 'tests/unit')).filter(f => f.endsWith('.test.mjs')).map(f => 'tests/unit/' + f);

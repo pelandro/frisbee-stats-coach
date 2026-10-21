@@ -8,6 +8,7 @@ import { createHarness, shutdown } from '../golden/lib/harness.mjs';
 import { diffPng } from './png.mjs';
 import sc from '../golden/scenarios/s3-eventi-squadre-generali.mjs';
 import { gid, eid } from '../fixtures/builders.mjs';
+import { FakeSupabase } from '../helpers/fake-supabase.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -74,6 +75,13 @@ for (const cfg of CONFIGS) {
       await h.act('tab', 'team'); await h.act('snaplist'); await shot('copie-automatiche');
       await h.act('snapq', 'current'); await shot('ripristina-copia');   // copie con gli stessi dati compaiono una volta sola: qui c'è solo l'ultimo salvataggio
       await h.importFile('backup.json', Buffer.from(await h.page.evaluate(() => JSON.stringify(backupBuild()))), 'application/json'); await shot('importa-backup');
+      await h.close();
+      const fake = new FakeSupabase(), email = 'anna@esempio.it';   // sincronizzazione online con il servizio finto
+      h = await createHarness({ target, seed: sc.seed, syncFake: fake, viewport: cfg.viewport, colorScheme: cfg.colorScheme });
+      await h.act('tab', 'team'); await h.act('syin'); await h.set('#syem', email); await shot('accesso-email');
+      await h.act('sysend'); await h.until('!SYUI.busy'); await shot('accesso-codice');
+      await h.set('#syco', fake.lastCode(email)); await h.act('syver'); await h.until("cloud==='ok'"); await shot('card-collegato', true);
+      await h.page.evaluate(() => { SY.ask = { local: { games: 9, roster: 10 }, remote: { games: 12, roster: 11 } }; SHEET = { k: 'sylink', lock: 1 }; render(); }); await h.tick(60); await shot('primo-collegamento');
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }
   if (h.errors.length) { failed++; console.log(`✗ [${cfg.name}] errori nella pagina: ${h.errors.slice(0, 2).join(' | ')}`); }

@@ -1,11 +1,11 @@
 {
  "_nota": "File di app/ che possono differire dalla divisione fedele dell'originale (Fase 1), con la fase che li ha cambiati. Qualsiasi altra differenza fa fallire tools/verify-split.mjs.",
  "modificati": {
-  "index.html": "Fase 2: script js/00-piattaforma-file.js · Fase 4: titolo, meta PWA/iOS, manifest, icone, js/41-pwa.js · Fase 3: js/02a, 02b, 36a, css/14 · Fase 3.3: js/34a · Fase 3.3: Content-Security-Policy · Fase 3.5: il selettore accetta anche .txt (iPhone può salvare il backup come .json.txt)",
+  "index.html": "Fase 2: script js/00-piattaforma-file.js · Fase 4: titolo, meta PWA/iOS, manifest, icone, js/41-pwa.js · Fase 3: js/02a, 02b, 36a, css/14 · Fase 3.3: js/34a · Fase 3.3: Content-Security-Policy · Fase 3.5: il selettore accetta anche .txt (iPhone può salvare il backup come .json.txt) · Fase 6: sync-config.js, js/34b, 34c, 36b",
   "js/22-esporta-pdf.js": "Fase 2: pdfDownload usa saveFile() invece di window.claude.downloads",
-  "js/33-gestore-click.js": "Fase 2: Salva ora / Riprova online senza cloud di Claude · Fase 2: Salva ora/Riprova online · Fase 3.1: azioni dei pannelli, Salva ora con blocco · Fase 3.2: azioni copie automatiche · Fase 3.3: Unisci/Ripristina tutto · Fase 3.4: Salva ora chiede l'archiviazione persistente; il backup riuscito ridisegna la card",
-  "js/34-persistenza-cloud.js": "Fase 2: rimossi initDb/pushAll (db e user di Claude); backupDl usa saveFile() · Fase 3.2: bottone Copie automatiche, lsRebuild · Fase 3.3: backupDl, readPdf e importazione spostati in js/34a-backup-importa.js · Fase 3.4: righe Memoria protetta / Copie automatiche / Ultimo backup nella card",
-  "js/40-avvio.js": "Fase 2: rimosso initDb() all'avvio · Fase 3.2: archBoot() dopo il primo disegno",
+  "js/33-gestore-click.js": "Fase 2: Salva ora / Riprova online senza cloud di Claude · Fase 2: Salva ora/Riprova online · Fase 3.1: azioni dei pannelli, Salva ora con blocco · Fase 3.2: azioni copie automatiche · Fase 3.3: Unisci/Ripristina tutto · Fase 3.4: Salva ora chiede l'archiviazione persistente; il backup riuscito ridisegna la card · Fase 6: azioni di accesso e sincronizzazione",
+  "js/34-persistenza-cloud.js": "Fase 2: rimossi initDb/pushAll (db e user di Claude); backupDl usa saveFile() · Fase 3.2: bottone Copie automatiche, lsRebuild · Fase 3.3: backupDl, readPdf e importazione spostati in js/34a-backup-importa.js · Fase 3.4: righe Memoria protetta / Copie automatiche / Ultimo backup nella card · Fase 6: stub schedSync tolto, righe/bottone online nella card",
+  "js/40-avvio.js": "Fase 2: rimosso initDb() all'avvio · Fase 3.2: archBoot() dopo il primo disegno · Fase 6: syBoot()",
   "js/03-stato-dati.js": "Fase 3.1: lettura protetta dell'archivio, schema versionato · Fase 3.2: BOOTST, pannelli bloccanti",
   "js/05-helper-partita.js": "Fase 3.1: save() usa persistLocal() · Fase 3.2: archSched() a ogni salvataggio",
   "js/32-render.js": "Fase 3.1: slot dei pannelli (SHEET)",
@@ -33,6 +33,10 @@
   "js/36a-archivio-pannelli.js": "Fase 3.1: pannelli dell'archivio e recupero dei dati illeggibili",
   "js/02b-archivio-copie.js": "Fase 3.2: seconda copia nel browser (IndexedDB), copie automatiche, recupero",
   "css/14-archivio.css": "Fase 3.2: bottone a tutta larghezza nella card Salvataggio",
-  "js/34a-backup-importa.js": "Fase 3.3: backup formato 2 (intestazione + checksum), importazione con pulizia dei dati, Unisci / Ripristina tutto"
+  "js/34a-backup-importa.js": "Fase 3.3: backup formato 2 (intestazione + checksum), importazione con pulizia dei dati, Unisci / Ripristina tutto",
+  "sync-config.js": "Fase 6: indirizzo e chiave pubblica del servizio online (vuoti = sincronizzazione spenta)",
+  "js/34b-sync-rete.js": "Fase 6: collegamento a Supabase (fetch), accesso email + codice, sessione",
+  "js/34c-sync-motore.js": "Fase 6: sincronizzazione (confronto, scarica, invia, lapidi, primo collegamento, tempi e nuovi tentativi)",
+  "js/36b-sync-pannelli.js": "Fase 6: fogli di accesso e di primo collegamento, righe e bottone nella card"
  }
 }

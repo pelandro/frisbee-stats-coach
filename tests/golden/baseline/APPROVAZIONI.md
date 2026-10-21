@@ -193,3 +193,28 @@
 **Motivo:** Copie automatiche: limiti ridotti (3 inizio sessione, 7 del giorno, 5 di sicurezza) e voci con gli stessi dati mostrate una volta sola: elenco più corto, conteggio nella card aggiornato
 - istantanee cambiate o nuove: 7/15
 - 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata
+
+## 2026-10-21 · s11-sincronizzazione
+**Motivo:** Fase 6: nuovo scenario s11 (sincronizzazione con servizio finto)
+- istantanee cambiate o nuove: 14/14
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-email, 03_email-non-valida, 04_foglio-codice, 05_codice-errato, 06_collegato-ok-accesso-in-attesa-0, 07_dati-online-g_g1792310400000+g_g1792396800000+roster, 08_modifica-in-attesa-ok-accesso-in-attesa-1, 09_modifica-inviata-ok-accesso-in-attesa-0, 10_giocatori-online-9, 11_riprova-online-giocatori-9, 12_senza-rete-ok-accesso-in-attesa-0, 13_rete-tornata-ok-accesso-in-attesa-0, 14_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2
+
+## 2026-10-21 · s11-sincronizzazione
+**Motivo:** Fase 6: nuovo scenario s11 (sincronizzazione con servizio finto)
+- istantanee cambiate o nuove: 9/19 · rimosse: 4
+- 11_secondo-dispositivo-partite-2-giocatori-9, 12_riprova-online-giocatori-9, 13_senza-rete-ok-accesso-in-attesa-0, 14_rete-tornata-ok-accesso-in-attesa-0, 15_primo-collegamento-scelta, 16_tocco-fuori-non-chiude, 17_uniti-partite-3-giocatori-9, 18_uscito-off-senza-accesso-in-attesa-0, 19_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2
+
+## 2026-10-21 · s11-sincronizzazione
+**Motivo:** Fase 6: nuovo scenario s11 (sincronizzazione con servizio finto)
+- istantanee cambiate o nuove: 12/19 · rimosse: 3
+- 08_modifica-in-attesa-ok-accesso-in-attesa-1, 09_modifica-inviata-ok-accesso-in-attesa-0, 10_giocatori-online-9, 11_secondo-dispositivo-partite-2-giocatori-9, 12_riprova-online-giocatori-10, 13_senza-rete-err-accesso-in-attesa-1, 14_rete-tornata-ok-accesso-in-attesa-0, 15_primo-collegamento-scelta, 16_tocco-fuori-non-chiude, 17_uniti-partite-3-giocatori-11, 18_uscito-off-senza-accesso-in-attesa-0, 19_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2
+
+## 2026-10-21 · s3-eventi-squadre-generali
+**Motivo:** Fase 6: «Riprova online» senza sincronizzazione configurata dice «Sincronizzazione online non configurata» (prima: «non ancora disponibile»)
+- istantanee cambiate o nuove: 18/60
+- 36_riprova-online, 37_effetto-vetro, 38_generali-open, 39_generali-avanzate, 40_vai-a-giocatori, 41_linee-terzetti-tutte, 42_connection-tutte, 43_generali-1-half, 44_generali-2-half, 45_generali-ctx-ao, 46_generali-ctx-az, 47_generali-ctx-do, 48_generali-ctx-dz, 49_generali-ordinate, 50_seleziona-partite, 51_nessuna-partita, 52_solo-evento, 53_filtro-per-gruppo
+
+## 2026-10-21 · s11-sincronizzazione
+**Motivo:** Fase 6: scenario s11 esteso («Non collegare»)
+- istantanee cambiate o nuove: 2/20 · rimosse: 1
+- 19_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 20_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2

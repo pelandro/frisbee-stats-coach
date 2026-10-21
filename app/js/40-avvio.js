@@ -1,2 +1,2 @@
 render();
-ARCH.boot=archBoot();   /* seconda copia nel browser: asincrona, parte dopo il primo disegno */
+ARCH.boot=archBoot();syBoot();   /* seconda copia nel browser: asincrona, parte dopo il primo disegno */

@@ -93,12 +93,14 @@ async function inspect(h, label, hits) {
   await h.page.addInitScript?.(() => {});
   await h.page.evaluate(() => { window.__csp = 0; document.addEventListener('securitypolicyviolation', () => { window.__csp++; }); });
   await h.page.evaluate(() => { S.tab = 'home'; render(); }); await h.tick(80);
+  for (let i = 0; i < 80 && !(await h.page.evaluate(() => window.__csp > 0)); i++) await new Promise(r => setTimeout(r, 25));   // l'errore di caricamento dell'immagine arriva in tempo reale
   const r = await h.page.evaluate(() => ({ el: !!document.getElementById('pwn_csp'), x: window.__x === 1, csp: window.__csp }));
   ok(r.el, 'prova di controllo: il testo pericoloso (non filtrato) arriva davvero nella pagina');
   ok(!r.x, 'Content-Security-Policy: lo script inserito NON viene eseguito');
   ok(r.csp >= 1, 'Content-Security-Policy: il browser segnala la violazione (' + r.csp + ')');
   const meta = await h.page.evaluate(() => (document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content || '');
   ok(/script-src 'self'/.test(meta) && !/script-src[^;]*unsafe-inline/.test(meta) && /object-src 'none'/.test(meta), 'la policy vieta script inline e oggetti');
+  ok(/connect-src 'self' https:\/\/\*\.supabase\.co;/.test(meta), 'le connessioni sono permesse solo a se stessa e a Supabase');
   await h.close();
 }
 await shutdown();

@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHarness, shutdown } from './lib/harness.mjs';
 import { universe } from './lib/actions.mjs';
+import { FakeSupabase } from '../helpers/fake-supabase.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -46,7 +47,7 @@ for (const f of names) {
   if (only && sc.name !== only) continue;
   if (sc.appOnly && target !== 'app') continue;   // scenari che provano funzioni che l'originale non ha
   const t0 = Date.now();
-  const h = await createHarness({ target, seed: sc.seed || null, seedRaw: sc.seedRaw ?? null, seedLegacy: sc.seedLegacy || null, storageFails: !!sc.storageFails, idb: !!sc.idb, shareMode: sc.shareMode || 'none', colorScheme: sc.colorScheme });
+  const h = await createHarness({ target, seed: sc.seed || null, seedRaw: sc.seedRaw ?? null, seedLegacy: sc.seedLegacy || null, storageFails: !!sc.storageFails, idb: !!sc.idb, syncFake: sc.sync ? new FakeSupabase() : null, shareMode: sc.shareMode || 'none', colorScheme: sc.colorScheme });
   let crash = null;
   try { await sc.run(h); } catch (e) { crash = e; }
   const res = { snaps: h.snaps.map((s, i) => ({ name: String(i + 1).padStart(2, '0') + '_' + s.label, text: s.text })), final: await h.finalState().catch(() => ''), files: [], errors: h.errors, external: h.external };

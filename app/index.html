@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Frisbee Stats</title>
 <meta name="description" content="Statistiche di Ultimate Frisbee meta per meta, anche senza internet">
@@ -39,6 +39,7 @@
 <div class="tabs" id="tabs"></div>
 <div id="rep"></div>
 <input type="file" id="pdfin" accept="application/pdf,.pdf,application/json,.json,text/plain,.txt" multiple style="display:none">
+<script src="sync-config.js"></script>
 <script src="js/00-piattaforma-file.js"></script>
 <script src="js/01-util.js"></script>
 <script src="js/02-molle-ios.js"></script>
@@ -77,9 +78,12 @@
 <script src="js/33-gestore-click.js"></script>
 <script src="js/34-persistenza-cloud.js"></script>
 <script src="js/34a-backup-importa.js"></script>
+<script src="js/34b-sync-rete.js"></script>
+<script src="js/34c-sync-motore.js"></script>
 <script src="js/35-vista-tabella-giocatori.js"></script>
 <script src="js/36-regole-modifica.js"></script>
 <script src="js/36a-archivio-pannelli.js"></script>
+<script src="js/36b-sync-pannelli.js"></script>
 <script src="js/37-vista-modifica.js"></script>
 <script src="js/38-azioni-modifica.js"></script>
 <script src="js/39-gestori-input.js"></script>

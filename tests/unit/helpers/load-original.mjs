@@ -22,7 +22,7 @@ function sourceJs(target = TARGET) {
 // Oggetto "universale": qualunque proprietà/chiamata restituisce se stesso (copre document.getElementById(..).addEventListener(..)).
 const noop = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : noop, apply: () => noop, construct: () => noop, set: () => true });
 
-export function loadApp({ state = null, raw = null, legacy = null, claude = null, storageThrows = false, preStore = null, target = TARGET } = {}) {
+export function loadApp({ state = null, raw = null, legacy = null, claude = null, storageThrows = false, preStore = null, target = TARGET, globals = null } = {}) {
   let js = sourceJs(target);
   // l'avvio (render(), initDb() nell'originale, registrazione del service worker nell'app) non va eseguito: si taglia da `render();` in poi
   const at = js.lastIndexOf('\nrender();\n');
@@ -42,6 +42,7 @@ export function loadApp({ state = null, raw = null, legacy = null, claude = null
     TextEncoder, TextDecoder, btoa, atob, Blob, File, URL, DOMParser: class { parseFromString() { return noop; } }, console
   };
   sb.window = sb;
+  if (globals) Object.assign(sb, globals);   // valori che devono esistere prima dell'avvio (es. FSC_SYNC: collegamento al servizio online)
   if (claude) sb.window.claude = claude;
   const ctx = vm.createContext(sb);
   vm.runInContext(js, ctx, { filename: 'app-originale.js' });
