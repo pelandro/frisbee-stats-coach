@@ -12,7 +12,7 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 | Fase 3 — persistenza affidabile | vedi `git log` (commit "Fase 3") | ✅ 3.1 archivio illeggibile mai sovrascritto + schema versionato; 3.2 copie automatiche (IndexedDB) con elenco e ripristino; 3.3 backup v2 e importazione sicura (Unisci / Ripristina tutto); 3.4 memoria piena, archiviazione protetta, ultimo backup. 127 unitari, 10 scenari golden (138/138 azioni), 57 screenshot, 28 difetti introdotti nel codice nuovo rilevati. **Da provare su iPhone** (`docs/CHECKLIST-IPHONE.md`) |
 | Fase 6 — sincronizzazione online | vedi `git log` (commit "Fase 6") | ✅ **provata dall'utente con il progetto Supabase vero: «mi va la sincronizzazione»**. Collegato a `https://wwuatqlifrjzhpdtuqaj.supabase.co`, accesso con email e password |
 | Fase 5 — migrazione dei dati veri | `docs/MIGRAZIONE-DATI.md` | ✅ **fatta dall'utente** (backup dall'Artifact importato nell'app installata). Il confronto numero per numero dei dati Generali lo ha fatto l'utente; non ho mai letto i dati veri |
-| Fase 7 — moduli ES | — | ⏸ **non fatta, per scelta dell'utente** (nessun beneficio visibile, rischio di regressioni): vedi `docs/ARCHITETTURA.md` §7 |
+| Fase 7 — moduli ES | vedi `git log` (commit "Fase 7") | ✅ fatta **su richiesta esplicita dell'utente** (prima era stata rinviata); conversione meccanica, `npm test` verde con baseline identiche. **Da provare su iPhone reale prima della pubblicazione** (`docs/CHECKLIST-IPHONE.md`) |
 | Fase 8 — documentazione finale | vedi `git log` (commit "Fase 8") | ✅ `README.md`, `docs/ARCHITETTURA.md`, `docs/DATI.md`, `docs/TEST.md`; `npm test` è il comando unico (~2 minuti) |
 
 ## Fase 2 in dettaglio
@@ -185,7 +185,22 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - il test PWA ora controlla la riga della versione e che la card offra «Accedi per sincronizzare» **con la configurazione di produzione** senza fare richieste al servizio prima dell'accesso (72 controlli).
 **Attenzione:** togliere e rimettere l'icona dalla schermata Home cancella i dati dell'app su iPhone (archivio separato): non è un modo per aggiornare. Prima fare sempre «Scarica backup».
 
+## Fase 7 in dettaglio (moduli ES)
+
+**Cosa è cambiato per l'utente:** nulla (stesso aspetto, stessi comportamenti, stessi dati). Cambia com'è fatto il codice: 51 moduli ES al posto di 49 script classici + `sync-config.js`; `index.html` carica solo `sync-config.js` e `js/main.js`.
+
+**Come è stata fatta** (dettagli in `docs/ARCHITETTURA.md` §2 e §7):
+- `tools/modularize.mjs`: conversione meccanica con analisi dei nomi; nessuna logica riscritta. Le 63 variabili che più file riassegnavano passano in due oggetti di stato (`UI`, `SYS`) in `js/00a-stato.js`; `S` resta una variabile esportata, con `setS()` per sostituirla (3 punti).
+- Prima versione: l'app si apriva bene a vuoto ma **falliva con dati salvati** (`Cannot access 'sc' before initialization`): con i moduli l'ordine di valutazione dipende dal grafo degli import e 40 moduli su 49 sono in un ciclo. Soluzione: nessuna istruzione al primo livello; ascoltatori, lettura dell'archivio e primo disegno stanno in funzioni `initNN()` chiamate da `js/main.js` **nell'ordine storico, dopo che tutti i moduli sono stati valutati**. Un test unitario ha poi mostrato `preV` calcolata prima della lettura dei dati (ora `let` + assegnazione dentro `init03`).
+- Test adattati senza toccare le baseline: strumentazione del server di prova (`tools/instrument.mjs`), caricatore unitario che costruisce un bundle in ordine di valutazione, `tools/lint-app.mjs` riscritto (moduli, importazioni, regola «niente al primo livello», `initNN`), pattern dei difetti simulati aggiornati (`SAVELOCK` → `SYS.SAVELOCK`…; 5 non trovavano più il testo e sono stati corretti), prova PWA che legge i dati da `localStorage`. Ritirati `tools/verify-split.mjs` e `tools/modifiche-consentite.json`.
+
+**Risultato:** `npm test` tutto verde **senza alcuna approvazione di baseline**: 154 test unitari (+3 saltati), 11 scenari identici (144/144 azioni), 69 screenshot identici, PWA 75 controlli (anche offline), sicurezza 17, schema SQL 24, 46/46 difetti simulati rilevati.
+
+**Percorso di aggiornamento provato:** `node tools/prova-aggiornamento.mjs --from=b33a221` simula la PWA installata con l'ultima versione classica che riceve la versione a moduli: la nuova si installa, quella vecchia viene eliminata, senza rete l'app si apre, l'archivio è identico byte per byte e la card mostra la versione nuova.
+
+**Da fare a mano (non provabile da qui):** caricamento a moduli e service worker su Safari/iPhone reale (sezione «Moduli ES» di `docs/CHECKLIST-IPHONE.md`). Ripristino se serve: l'ultima versione classica è il commit `b33a221`.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
-- **Fase 8** (documentazione) ✅. **Fase 7** (moduli ES) rinviata per scelta dell'utente: il progetto è chiuso con l'app divisa per argomento e la rete di test.
+- **Fase 8** (documentazione) ✅. **Fase 7** (moduli ES) ✅ su richiesta dell'utente, da confermare su iPhone reale prima della pubblicazione.

@@ -8,9 +8,8 @@ Dettagli tecnici del harness: [`tests/README.md`](../tests/README.md).
 
 | Livello | Cosa prova | Comando | Stato attuale |
 |---|---|---|---|
-| **Struttura** | `app/` coincide con la divisione fedele dell'originale, **tranne** le differenze dichiarate in `tools/modifiche-consentite.json` | `node tools/verify-split.mjs` | file di `app/` verificati uno per uno |
-| **Controllo statico** | Variabili non definite o definite due volte nell'insieme degli script (ESLint) | `node tools/lint-app.mjs` | nessun errore |
-| **Unitari** | Logica e numeri: statistiche per giocatore e squadra, regole di gioco, aggregati, formati, testi, archivio, copie, backup/importazione, sincronizzazione | `npm run test:unit` | 157 test (3 saltati perché valgono solo per l'originale) |
+| **Controllo statico e struttura dei moduli** | Per ogni modulo: nomi non definiti o ridefiniti, assegnazioni a nomi importati (ESLint); importazioni che puntano a nomi realmente esportati; **nessuna istruzione eseguibile al primo livello**; tutti i moduli raggiunti da `main.js`; ogni `initNN()` chiamata una volta e nell'ordine dei file | `node tools/lint-app.mjs` | nessun errore (51 moduli) |
+| **Unitari** | Logica e numeri: statistiche per giocatore e squadra, regole di gioco, aggregati, formati, testi, archivio, copie, backup/importazione, sincronizzazione | `npm run test:unit` | 157 test (154 per l'app; 3 valgono solo per l'originale e vengono saltati) |
 | **Scenari nel browser («golden master»)** | Interazioni complete in Chromium: confronta l'HTML di ogni passo, i file generati e lo stato salvato con la baseline | `npm run test:golden` | 11 scenari, **tutte le 144 azioni dell'interfaccia** toccate |
 | **Screenshot** | Aspetto: telefono chiaro/scuro e schermo largo, con tolleranza per la sfocatura | `npm run test:visual` | 69 immagini |
 | **PWA** | Il sito pubblicabile (`dist/`) sotto un sottopercorso: manifest, icone, installabilità, precache, **uso con la rete spenta**, aggiornamento senza perdere dati, versione visibile, configurazione di produzione | `npm run test:pwa` | 75 controlli |
@@ -18,6 +17,8 @@ Dettagli tecnici del harness: [`tests/README.md`](../tests/README.md).
 | **Schema SQL** | Lo schema Supabase su un Postgres vero in-process (PGlite): regole per utente, «vince la modifica più recente», lapidi, limiti | `npm run test:sql` | 24 controlli |
 | **«Test dei test» sul codice nuovo** | Inserisce un difetto alla volta in una copia di `app/` (blocco dei salvataggi, quarantena, copie, pulizia degli id, checksum, sincronizzazione, password…) e verifica che i test unitari lo vedano | `npm run test:mutation-app` | 46 difetti, tutti rilevati |
 | **«Test dei test» sull'originale** | Come sopra ma sull'originale, per scenari e screenshot (formule, regole, testi, CSS) | `npm run test:mutation` | 14 difetti (~15 minuti, non fa parte di `npm test`) |
+
+**Fuori da `npm test`:** `node tools/prova-aggiornamento.mjs --from=<commit>` prova il percorso reale di un aggiornamento (PWA con la versione di quel commit → arriva la versione attuale → riapertura senza rete → dati identici, versione nuova mostrata); si usa prima di pubblicare cambiamenti grandi. Provato per la Fase 7 con `--from=b33a221` (ultima versione classica): riuscito.
 
 `npm run test:quick` salta gli screenshot. Prima di ogni pubblicazione: **`npm test` tutto verde**.
 
@@ -32,13 +33,15 @@ Dettagli tecnici del harness: [`tests/README.md`](../tests/README.md).
   ```
   Ogni approvazione finisce in `baseline/APPROVAZIONI.md` (data, motivo, quali istantanee). **Senza `--approve` l'aggiornamento è rifiutato.** Leggere quel file dice, in ordine, ogni differenza voluta rispetto all'originale.
 - **Prima di approvare guarda sempre il riepilogo:** se le righe cambiate sono solo quelle che ti aspetti, approva; altrimenti hai trovato un errore.
-- Se un file di `app/` cambia rispetto alla divisione fedele dell'originale, va aggiunto a `tools/modifiche-consentite.json` con il motivo.
+- Il vecchio controllo «`app/` = originale diviso, tranne le modifiche dichiarate» (`verify-split`) è stato **ritirato con la Fase 7**: dopo la conversione in moduli i file non coincidono più testualmente con l'originale. Ora la prova che nulla è cambiato sono le baseline: gli scenari e gli screenshot dell'app devono restare **identici** a quelli dell'originale, a meno di approvazioni con motivo.
 
 ## 3. Come funzionano i livelli principali
 
-**Unitari** (`tests/unit/`): `helpers/load-original.mjs` carica il JavaScript in un ambiente isolato di Node (`node:vm`) con un DOM finto, senza avviare l'interfaccia. `APP_TARGET=app` (predefinito per `npm test`) prova l'app, `APP_TARGET=original` l'originale: **gli stessi test di calcolo girano sui due**, e dove l'app cambia di proposito il test è marcato «solo app» o «solo originale». Opzioni utili di `loadApp`: `state`, `raw` (archivio illeggibile), `legacy`, `preStore`, `storageThrows`, `globals` (es. `FSC_SYNC`), `target`. Dati di prova: `tests/fixtures/builders.mjs`.
+**Unitari** (`tests/unit/`): `helpers/load-original.mjs` carica il JavaScript in un ambiente isolato di Node (`node:vm`) con un DOM finto, senza avviare l'interfaccia. Per l'app a moduli costruisce **un solo script**: toglie `import`/`export` e concatena i moduli nell'ordine in cui il browser li valuterebbe (visita in profondità da `main.js`), poi chiama le `initNN()` di `main.js` tranne il primo disegno (`init40`) e il service worker (`init41`); le chiavi di `UI` e `SYS` sono esposte anche come nomi globali, così le prove scrivono `ev('SHEET')` o `ev("PER='all'")` come prima. Il caricamento a moduli vero (importazioni, ordine) lo provano gli scenari nel browser. `APP_TARGET=app` (predefinito per `npm test`) prova l'app, `APP_TARGET=original` l'originale: **gli stessi test di calcolo girano sui due**, e dove l'app cambia di proposito il test è marcato «solo app» o «solo originale». Opzioni utili di `loadApp`: `state`, `raw` (archivio illeggibile), `legacy`, `preStore`, `storageThrows`, `globals` (es. `FSC_SYNC`), `target`. Dati di prova: `tests/fixtures/builders.mjs`.
 
 **Scenari** (`tests/golden/`): `lib/harness.mjs` pilota l'app in Chromium in modo **deterministico**: orologio finto e sospeso (i timer avanzano solo con `h.tick()`), `Math.random` a seme fisso, movimento ridotto, cattura dei file salvati (PDF, backup), conteggio delle azioni toccate. `h.snap('nome')` fotografa HTML di schermata, barra, avvisi, menu e stato di scorrimento. Opzioni di uno scenario: `seed`/`seedRaw`/`seedLegacy` (archivio iniziale), `storageFails`, `shareMode`, `colorScheme`, `idb: true` (IndexedDB vero, di norma spento), `sync: true` (servizio online finto), `appOnly: true`.
+
+**Strumentazione per le prove nel browser** (`tools/instrument.mjs`): con i moduli ES nessun nome è globale, ma gli scenari ispezionano e pilotano l'app (`S`, `render()`, `ARCH`, `SHEET = …`, `cloud`). Il server di prova (solo nei test, `startServer(…, { instrument })`) aggiunge in coda a `js/main.js` un blocco che, se `window.__FSC_DEBUG__` è vero (lo imposta il harness), espone su `window` tutti i nomi dei moduli (anche quelli non esportati: li rende esportabili al volo) e le chiavi di `UI` e `SYS` (lettura e scrittura); avvolge anche `impFiles`/`impApply` per contare le operazioni in corso in `__pending`. Il file su disco e il sito pubblicato **non cambiano**. La prova PWA, che serve il sito costruito (`dist/`) com'è, **non** usa la strumentazione (legge i dati da `localStorage`); scenari, screenshot e sicurezza passano dal harness e la usano.
 
 **Servizio online finto** (`tests/helpers/fake-supabase.mjs`): stessi indirizzi e stesse regole di Supabase + `schema.sql` (accesso con password e con codice, rinnovo del token, `docs`, `put_docs`). Si possono simulare assenza di rete, errori 401/429/500, sessioni scadute o revocate, orologio, e fare qualcosa «mentre una richiesta è in corso» (`fake.hook`). Nei test unitari si collega a due «dispositivi» (due app caricate in Node); negli scenari le richieste vere del browser vengono intercettate con `page.route`. **I test non parlano mai col servizio vero**: il harness e il caricatore impostano `FSC_SYNC` vuoto (o finto).
 
@@ -54,10 +57,12 @@ Dettagli tecnici del harness: [`tests/README.md`](../tests/README.md).
 - **Gli screenshot hanno una piccola tolleranza** (la sfocatura «vetro» non è identica bit a bit): fino allo 0,05% di pixel con scarto visibile.
 - **La CSP vale anche per i test:** un `fetch` verso `blob:` è vietato dalla `connect-src`; il harness ricorda i `Blob` quando creano l'indirizzo invece di rileggerli.
 - **Un unico errore ha fatto fallire l'avvio** («APPVER is not defined» se l'app si apre sulla scheda Squadra): l'ordine di caricamento degli script è una fonte di errori che solo i test nel browser vedono.
+- **Moduli: l'ordine di valutazione dipende dai dati.** Nella prima conversione l'app si apriva bene con l'archivio vuoto ma falliva con dati salvati («Cannot access 'sc' before initialization»: un'istruzione del primo livello partiva prima che un altro modulo avesse inizializzato le sue costanti). Per questo ora **nessun modulo ha istruzioni al primo livello** e l'avvio sta in `initNN()` (controllato da `lint-app`). Un test unitario ha poi trovato `preV` (versione dei dati) calcolata prima della lettura dei dati: lezione, provare sempre l'avvio anche con dati veri (sintetici).
+- **ESLint salta in silenzio i file fuori dalla sua cartella di lavoro:** provando `lint-app` su copie con difetti dava «nessun errore» perché non leggeva nulla; ora usa `cwd` = la cartella dell'app e il controllo è stato verificato con difetti introdotti apposta (nome non importato, importazione di un nome non esportato, istruzione al primo livello, `initNN` non chiamata, assegnazione a un nome importato).
 
 ## 5. Cosa i test NON provano
 
-- **Safari/WebKit e iOS reali** (solo Chromium con profilo telefono): per questo c'è [`CHECKLIST-IPHONE.md`](CHECKLIST-IPHONE.md), da eseguire a mano. IndexedDB, archiviazione persistente, foglio di condivisione e Content-Security-Policy su Safari sono verificati solo dall'uso.
+- **Safari/WebKit e iOS reali** (solo Chromium con profilo telefono; vale anche per il caricamento a moduli): per questo c'è [`CHECKLIST-IPHONE.md`](CHECKLIST-IPHONE.md), da eseguire a mano. IndexedDB, archiviazione persistente, foglio di condivisione e Content-Security-Policy su Safari sono verificati solo dall'uso.
 - **Il servizio Supabase vero** (rete bloccata dall'ambiente di sviluppo): lo schema è provato su Postgres, il protocollo sul servizio finto; la prima prova vera è dell'utente.
 - **Due schede aperte insieme** sullo stesso archivio (si sovrascrivono a vicenda: vale da sempre; da PWA installata la scheda è una).
 - **Prestazioni** con archivi molto grandi.
@@ -68,6 +73,7 @@ Dettagli tecnici del harness: [`tests/README.md`](../tests/README.md).
 |---|---|
 | Un calcolo o una regola | Unitario con numeri calcolati **a mano**, non con la funzione stessa |
 | Una schermata o un tocco | Passo in uno scenario golden (e uno screenshot se cambia l'aspetto) |
+| Un nuovo modulo (file in `js/`) | Nessuno obbligo di scriverne uno per la struttura: `lint-app` controlla importazioni, istruzioni al primo livello e `initNN()` in `main.js` |
 | Una nuova azione `data-a` | Nessuno obbligo di scrivere l'elenco: **il test di copertura la richiede** (fallisce finché nessuno scenario la tocca) |
 | Dati in ingresso (file, rete) | Caso sano + casi malevoli nel test unitario e, se tocca l'HTML, nella prova di iniezione |
 | Salvataggio, importazione, sincronizzazione | Test unitario con il servizio finto e un difetto simulato in `tools/mutation-check-app.mjs` |

@@ -4,24 +4,40 @@ Questo documento spiega com'è fatta l'app e come lavorarci senza romperla. Per 
 
 ## 1. In breve
 
-- **HTML, CSS e JavaScript classici, senza build e senza librerie a runtime.** Il browser carica `app/index.html`, che elenca 14 fogli di stile e 50 script (49 in `js/` più `sync-config.js`). Nulla viene compilato: quello che c'è in `app/` è quello che gira.
-- **Stato in memoria + disegno a stringhe:** un oggetto globale `S` contiene tutti i dati; la funzione `render()` costruisce l'HTML come stringa e lo scrive in `#app`. Un solo gestore dei tocchi, per delega, decide cosa fare in base agli attributi `data-a`/`data-v` dell'elemento toccato.
+- **HTML, CSS e JavaScript nativi, senza build e senza librerie a runtime.** Il browser carica `app/index.html`, che elenca 14 fogli di stile e due script: `sync-config.js` (la configurazione, script classico) e `js/main.js` (un **modulo ES**) che importa gli altri 50 moduli di `js/`. Nulla viene compilato né impacchettato: quello che c'è in `app/` è quello che gira.
+- **Stato in memoria + disegno a stringhe:** un oggetto `S` (esportato da `js/00a-stato.js`) contiene tutti i dati; la funzione `render()` costruisce l'HTML come stringa e lo scrive in `#app`. Un solo gestore dei tocchi, per delega, decide cosa fare in base agli attributi `data-a`/`data-v` dell'elemento toccato.
 - **Locale prima di tutto:** i dati stanno sul dispositivo; online c'è solo una copia (facoltativa) che serve a passarli fra dispositivi.
 - **Offline:** un *service worker* scarica tutta l'app alla prima apertura e la serve senza rete.
-- L'app deriva da un **unico file HTML** (un Artifact di Claude). È stata divisa in file senza cambiarne il comportamento (Fase 1) e poi estesa; `original/` conserva l'originale congelato e i test lo usano come riferimento.
+- L'app deriva da un **unico file HTML** (un Artifact di Claude). È stata divisa in file senza cambiarne il comportamento (Fase 1), estesa, e infine convertita in moduli ES (Fase 7); `original/` conserva l'originale congelato e i test lo usano come riferimento.
 
-## 2. Come si avvia e perché l'ordine dei file conta
+## 2. Moduli ES: come si avvia l'app e perché l'ordine non dipende più dai file
 
-Gli script sono **classici** (non moduli): condividono lo stesso ambito globale, come se fossero un unico file. Per questo:
+Ogni file di `js/` è un **modulo ES**: ha i suoi nomi, esporta (`export`) ciò che serve ad altri e importa (`import {x} from './y.js'`) ciò che usa. Non ci sono più nomi globali (restano `FSC_SYNC`, che mette `sync-config.js`, e quelli del browser). Con le importazioni il browser sa da solo quali file servono; `sw.js` li precarica tutti per l'uso senza rete.
 
-- **L'ordine in `index.html` è parte del codice.** Una `const`/`let` è usabile solo dopo la riga che la dichiara *al momento in cui viene eseguita*. Funzioni dichiarate con `function` possono essere usate prima (vengono «sollevate») ma solo se la chiamata avviene dopo il caricamento dell'intero file che le contiene. Esempio reale: `APPVER` (versione dell'app) è dichiarata in `34-persistenza-cloud.js` anche se la imposta `41-pwa.js`, perché la card Salvataggio può disegnarsi prima che `41` sia caricato.
-- `tools/lint-app.mjs` unisce tutti gli script e cerca variabili non definite o definite due volte (`npm test` lo esegue).
-- L'avvio vero e proprio è in `40-avvio.js` (`render()` e avvio delle copie e della sincronizzazione); `41-pwa.js` registra il service worker.
+**Stato condiviso (`js/00a-stato.js`).** Un modulo non può riassegnare ciò che importa (`P = null` su un nome importato dà errore). Le variabili che più file modificano stanno quindi in tre posti:
 
-## 3. Mappa dei file di `app/js/`
+| Nome | Cosa contiene | Come si usa |
+|---|---|---|
+| `S` | i **dati** (rosa, partite, eventi…, vedi `DATI.md`) | si importa; i campi si modificano come sempre (`S.tab = 'home'`); per **sostituire** tutto l'oggetto si chiama `setS(nuovo)` |
+| `UI` | stato dell'**interfaccia**: selettore aperto, conferma, pannello, menu, filtri, animazioni | `UI.P`, `UI.CFM`, `UI.SHEET`, `UI.MENU`, `UI.TSORT`… (si leggono e si scrivono direttamente) |
+| `SYS` | stato di **sistema**: blocco dei salvataggi, archivio illeggibile, stato del salvataggio e del cloud, versione dell'app | `SYS.SAVELOCK`, `SYS.RECOVER`, `SYS.cloud`, `SYS.APPVER`… |
+
+Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `SYS`; una variabile usata da un solo file resta nel file.
+
+**Ordine di valutazione.** Lo decide il grafo delle importazioni (visita in profondità a partire da `main.js`), non l'ordine dei file. 40 dei 49 moduli formano **un unico ciclo** di importazioni (le viste si richiamano a vicenda: era così anche con le funzioni globali). Funziona perché:
+- le `function` esistono da subito, anche nei cicli; le `const` esistono solo dopo che il loro modulo è stato valutato, ma **nessun modulo le usa mentre viene valutato**;
+- per questo vale la **regola d'oro: nessuna istruzione eseguibile al primo livello di un modulo**, solo importazioni, esportazioni e dichiarazioni. Ciò che deve partire all'avvio (registrare ascoltatori, leggere l'archivio, fare il primo disegno) sta in `export function initNN()` del modulo (`NN` = numero del file: `init03`, `init39`…), e **`js/main.js` le chiama tutte, una volta, nell'ordine dei file, dopo che TUTTI i moduli sono stati valutati**. Così l'ordine di registrazione degli ascoltatori (conta: più file ascoltano lo stesso evento) e i dati letti all'avvio sono identici a quelli degli script classici;
+- una dichiarazione che legge i dati all'avvio si scrive `let x;` in alto e `x = …` dentro `initNN()` (esempio: `preV` in `03-stato-dati.js`, la versione dei dati letti prima di qualunque migrazione).
+
+`tools/lint-app.mjs` fa rispettare tutto questo (nessuna istruzione al primo livello, ogni `initNN` chiamata una sola volta e nell'ordine, importazioni che puntano a nomi esportati, nessuna modifica di nomi importati, tutti i moduli raggiunti da `main.js`) e gira in `npm test`.
+
+**Avvio vero:** i moduli vengono valutati → `init02a()` … `init39()` (ascoltatori, lettura dell'archivio, ritocchi ai dati) → `init40()` (`render()`, avvio delle copie e della sincronizzazione) → `init41()` (registra il service worker). `main.js` è «differito» dal browser: parte dopo che la pagina è stata letta (come gli script in fondo alla pagina di prima).
+
+## 3. Mappa dei file di `app/js/` (51 moduli)
 
 | Fascia | File | Contenuto |
 |---|---|---|
+| **Ingresso e stato** | `main` · `00a-stato` | `main.js` importa tutto e chiama le `initNN()`; `00a-stato.js` esporta `S`, `setS`, `UI`, `SYS` |
 | **Base** | `00-piattaforma-file` · `01-util` · `02-molle-ios` | Salvataggio di file con il foglio di condivisione (`saveFile`), utilità (`esc`…), curve d'animazione |
 | **Archivio** | `02a-archivio-base` · `02b-archivio-copie` | Chiavi e schema, lettura protetta, quarantena; copie automatiche in IndexedDB |
 | **Stato** | `03-stato-dati` · `04-tema` · `05-helper-partita` | Oggetto `S`, normalizzazione e migrazioni, tema e colori, `save()`/`G()`/`nm()` |
@@ -38,10 +54,10 @@ Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` 
 
 ## 4. Come funziona l'interfaccia
 
-1. **Stato:** `S` (vedi `DATI.md`) più variabili di interfaccia globali (`P` selettore aperto, `CFM` conferma aperta, `SHEET` pannello dell'archivio, `MENU`, `TSORT`…).
+1. **Stato:** `S` (vedi `DATI.md`) più lo stato dell'interfaccia in `UI` (`UI.P` selettore aperto, `UI.CFM` conferma aperta, `UI.SHEET` pannello dell'archivio, `UI.MENU`, `UI.TSORT`…) e lo stato di sistema in `SYS` (§2).
 2. **Disegno:** `render()` (`32-render.js`) sceglie la vista in base a `S.tab`/`S.gid`, la costruisce come stringa e fa `app.innerHTML = …`; poi applica gli ritocchi (icone, scorrimento, animazioni). Non c'è confronto fra versioni del DOM: si ridisegna tutto. `renderKeep()` rimanda il disegno se l'utente sta scrivendo in un campo (`typing()`).
 3. **Tocchi:** un solo `document.addEventListener('click', …)` in `33-gestore-click.js`. Trova l'elemento con `data-a` (azione) e legge `data-v` (valore): una lunga catena `if/else if` sul nome dell'azione modifica `S`; in fondo il gestore chiama **`save()`** e **`render()`**. Per questo *ogni tocco salva*: `save()` aggiorna le date di modifica (`stamp()`), scrive sul dispositivo (`persistLocal()`), programma la copia (`archSched()`) e la sincronizzazione (`schedSync()`).
-4. **Pannelli:** `P` (selettore), `CFM` (conferma `cfmHtml`), `SHEET` (fogli di archivio e sincronizzazione, stesso stile della conferma). Un pannello con `lock` obbliga a scegliere (non si chiude toccando fuori).
+4. **Pannelli:** `UI.P` (selettore), `UI.CFM` (conferma `cfmHtml`), `UI.SHEET` (fogli di archivio e sincronizzazione, stesso stile della conferma). Un pannello con `lock` obbliga a scegliere (non si chiude toccando fuori).
 5. **Regola per chi aggiunge un'azione:** nuovo `data-a="nome"` nel template della vista → nuovo ramo `else if(a==='nome')` nel gestore → se serve, la funzione che fa il lavoro. Il test `golden` calcola da solo l'elenco delle azioni dell'interfaccia e **richiede che ognuna sia toccata da almeno uno scenario**.
 6. **Tutto ciò che viene da dati esterni va in `esc()`** quando finisce nell'HTML (nomi, note). Gli identificativi no, perché non possono contenere caratteri speciali: li garantisce la pulizia in importazione e sincronizzazione (§8).
 
@@ -56,7 +72,7 @@ Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` 
 ```
 
 Regole che tengono insieme gli strati (ognuna ha test e difetti simulati):
-- **Un archivio illeggibile non si sovrascrive mai.** All'avvio `storedRead()` distingue `none/ok/corrupt/unavailable`; se è `corrupt` si mette da parte il contenuto (`ult-stats2.corrupt-<impronta>`), si blocca ogni scrittura (`SAVELOCK`) e si chiede all'utente cosa fare (foglio «Dati non leggibili», con la copia automatica se c'è).
+- **Un archivio illeggibile non si sovrascrive mai.** All'avvio `storedRead()` distingue `none/ok/corrupt/unavailable`; se è `corrupt` si mette da parte il contenuto (`ult-stats2.corrupt-<impronta>`), si blocca ogni scrittura (`SYS.SAVELOCK`) e si chiede all'utente cosa fare (foglio «Dati non leggibili», con la copia automatica se c'è).
 - **Uno stato vuoto non sostituisce mai uno con dati** nella copia di IndexedDB.
 - **Prima di sostituire dati con altri** (ripristino di una copia, importazione, sincronizzazione che sovrascrive modifiche non inviate, migrazione di schema) **si salva una copia**: copia automatica «di sicurezza», o chiave `ult-stats2.premig-v<n>` / `.presync` / `.preimport` se IndexedDB non c'è.
 - **La seconda copia può «vincere» solo con il consenso dell'utente**: se il telefono è vuoto/illeggibile, o se l'ultima volta non riusciva a salvare (spazio pieno), l'app *propone* la copia; finché non si sceglie non si scrive nulla.
@@ -73,13 +89,17 @@ Dettagli del formato in `DATI.md`. Funzionamento:
 - Tutto passa da una funzione di rete sostituibile (`SYNET`): nei test c'è un **servizio finto** (`tests/helpers/fake-supabase.mjs`) con le stesse regole del server.
 - Accesso con **email e password** (account creato a mano nel pannello Supabase, registrazioni chiuse); il codice via email è un'opzione (`otp: true`) che richiede un server email proprio.
 
-## 7. Debito tecnico noto e perché la Fase 7 non è stata fatta
+## 7. Moduli ES (Fase 7): com'è stata fatta e cosa resta
 
-**Cosa resta com'è:** ambito globale condiviso (circa 80 variabili globali: `S`, `P`, `T`…), catena `if/else` del gestore dei tocchi, righe molto lunghe (i file sono stati scritti a mano in forma compatta), statistiche che leggono lo stato globale (`G()`, `S.exc`, filtri `PER`/`CTX`).
+**Com'è stata fatta.** La Fase 7 era stata messa da parte («nessun beneficio visibile, rischio di regressioni») e poi **richiesta esplicitamente**. È una conversione *meccanica*: nessuna logica riscritta, nessun cambiamento di aspetto. `tools/modularize.mjs` analizza i nomi di tutti i file (con `eslint-scope`) e per ogni file aggiunge `import`/`export` e riscrive i riferimenti alle variabili spostate in `UI`/`SYS` (e le riassegnazioni di `S` in `setS`), con modifiche per intervalli di testo: il resto del codice non viene toccato. Sposta anche le istruzioni del primo livello in `initNN()` (§2). Il convertitore resta nel repository come documentazione; `node tools/modularize.mjs --from-tag=<commit classico> --out=<cartella>` rifà la conversione da un commit classico (l'ultimo commit classico è `b33a221`).
 
-**La Fase 7 prevedeva** di trasformare gli script in moduli ES a gradini («dalle foglie al centro»: utilità → regole di gioco → statistiche con contesto esplicito → esportazione → stato → viste con registro delle azioni). **L'utente ha scelto di non farla** (nessun beneficio visibile, rischio di regressioni su un'app che funziona): ci si ferma con l'app divisa per argomento e una rete di test molto fitta.
+**Come si è verificato** (`npm test`, senza alcuna approvazione di baseline): gli 11 scenari nel browser e i 69 screenshot sono **identici** a quelli dell'originale/della baseline; i 154 test unitari, la prova PWA (uso senza rete, aggiornamento), la sicurezza (Content-Security-Policy compresa) e i 46 difetti simulati passano come prima. Due errori reali trovati lungo la strada dai test: un `const` usato (`sc`) prima della sua inizializzazione quando l'app si apre con dati salvati, e `preV` calcolata prima che i dati fossero letti; da qui la regola d'oro del §2.
 
-**Se un giorno servisse** (ad esempio per aggiungere funzioni grosse): i test attuali sono pensati per questo — gli scenari nel browser e gli screenshot dimostrano che l'interfaccia non cambia, i test unitari dimostrano che i calcoli non cambiano, e `lint-app.mjs` segnala variabili perse. L'ordine consigliato è quello del piano, con un punto di controllo prima dei passaggi che toccano stato globale e viste. Il codice più recente (archivio, copie, backup, sincronizzazione) è già scritto con funzioni dai confini chiari (`arch*`, `imp*`, `sy*`) per essere convertito per primo.
+**Cosa resta com'è:**
+- **Il ciclo di importazioni** (40 moduli): non è un errore, ma un modulo non si può provare da solo con le sue dipendenze. Per romperlo bisognerebbe passare le dipendenze in modo esplicito (cambiando la logica): non fatto.
+- La catena `if/else` del gestore dei tocchi, le righe molto lunghe (i file sono stati scritti a mano in forma compatta), le statistiche che leggono lo stato condiviso (`G()`, `S.exc`, filtri `UI.PER`/`UI.CTX`).
+- **Safari/iOS reali** non sono provabili da qui: i moduli ES sono supportati da iOS 11, ma il caricamento a moduli con il service worker e la modalità «schermata Home» va controllato a mano ([`CHECKLIST-IPHONE.md`](CHECKLIST-IPHONE.md), sezione Fase 7).
+- Le funzioni interne di un modulo non esportate (usate solo da lui) restano private. Le prove nel browser le vedono comunque perché il server di prova le esporta (vedi «Strumentazione» in [`TEST.md`](TEST.md)); il sito pubblicato no.
 
 ## 8. Sicurezza
 
@@ -97,7 +117,7 @@ Dettagli del formato in `DATI.md`. Funzionamento:
 ## 10. Come aggiungere o cambiare una funzione
 
 1. Scrivi prima (o insieme) il test: unitario se è un calcolo o una regola (`tests/unit/`), scenario nel browser se è un'interazione (`tests/golden/scenarios/`), fixture sintetiche in `tests/fixtures/builders.mjs`.
-2. Modifica il file giusto della mappa (§3). Se aggiungi un file: inseriscilo in `index.html` nella posizione giusta e dichiaralo in `tools/modifiche-consentite.json`.
+2. Modifica il file giusto della mappa (§3). Se aggiungi un file: crealo in `js/` come modulo (`import` di ciò che usa, `export` di ciò che serve ad altri; niente istruzioni al primo livello), importalo in `js/main.js` e, se ha istruzioni di avvio, mettile in `export function initNN()` e chiamala da `main.js` nell'ordine giusto; `tools/lint-app.mjs` controlla tutto questo.
 3. `npm run test:quick` finché è verde; se un'istantanea cambia **per scelta**, guarda `node tests/golden/run.mjs --target=app --summary`, poi approva con `--update --approve="motivo"` (golden) o `node tests/visual/run.mjs --target=app --update --approve="motivo"` (screenshot).
 4. `npm test` completo, commit, `npm run publish:pages`.
 5. Se tocchi salvataggio, importazione o sincronizzazione: aggiungi un difetto simulato in `tools/mutation-check-app.mjs` e controlla che i test lo vedano.
@@ -108,7 +128,9 @@ Dettagli del formato in `DATI.md`. Funzionamento:
 | Decisione | Perché |
 |---|---|
 | Niente framework né build | L'app esisteva come file unico; resta leggibile, si apre senza strumenti e il precache è semplice |
-| Divisione in file senza moduli ES | Cambiamento a rischio quasi nullo (provato riga per riga con `verify-split`); i moduli sono rinviati (§7) |
+| Moduli ES nativi, senza bundler, con conversione meccanica | Nomi privati per file e importazioni esplicite, senza passaggio di compilazione né librerie; la conversione automatica (non a mano) e i test identici alla baseline hanno ridotto il rischio di regressioni (§7) |
+| Avvio in `initNN()` chiamate da `main.js` | Con i moduli l'ordine di valutazione dipende dal grafo degli import; le funzioni di avvio garantiscono lo stesso ordine di prima per ascoltatori e lettura dei dati |
+| Stato condiviso in `S`, `UI`, `SYS` | Un modulo non può riassegnare ciò che importa: le variabili modificate da più file stanno in oggetti esportati |
 | `localStorage` come archivio principale, IndexedDB come copia | `localStorage` è sincrono (nessuna perdita se la pagina si chiude a metà); IndexedDB dà spazio per le copie |
 | Supabase con solo `fetch` | Nessuna libreria da precaricare; accesso e regole per utente già pronti; dati in UE; esportabili |
 | Email + password, account creato a mano | Il codice via email richiede un server email proprio; per un solo utente la password è più semplice e non dipende da email |

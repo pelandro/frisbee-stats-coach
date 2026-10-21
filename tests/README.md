@@ -5,10 +5,9 @@ Panoramica, strategia, baseline e approvazioni, errori tipici e cosa i test non 
 
 | Comando | Cosa fa | Tempo |
 |---|---|---|
-| `npm test` | Tutto: struttura + controllo statico + unitari + golden master + schema SQL + sicurezza + PWA + visivi | ~2 min |
+| `npm test` | Tutto: controllo statico e struttura dei moduli + unitari + golden master + schema SQL + sicurezza + PWA + visivi | ~2 min |
 | `npm run test:quick` | Come sopra, senza screenshot | ~40 s |
-| `node tools/verify-split.mjs` | Mostra esattamente quali file di `app/` differiscono dall'originale e se sono tra le modifiche dichiarate (`tools/modifiche-consentite.json`) | 1 s |
-| `node tools/lint-app.mjs` | Variabili non definite o ridefinite nell'insieme dei file JS | 2 s |
+| `node tools/lint-app.mjs` | Moduli: nomi non definiti o ridefiniti, importazioni verso nomi esportati, nessuna istruzione al primo livello, `initNN()` in `main.js` (`--warnings` mostra il codice non usato; `--app=<cartella>` prova una copia) | 3 s |
 | `npm run test:unit` | Logica e statistiche, numeri calcolati a mano | pochi secondi |
 | `npm run test:golden` | Scenari completi nel browser: confronta HTML, file generati e stato salvato con la baseline | ~50 s |
 | `npm run test:visual` | Screenshot (telefono chiaro/scuro e schermo largo) con tolleranza per la sfocatura | ~50 s |

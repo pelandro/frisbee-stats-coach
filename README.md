@@ -4,7 +4,7 @@ App per registrare le partite di **Ultimate Frisbee** meta per meta e ottenere s
 È una **PWA**: si installa sulla schermata Home (iPhone prima, Android poi), funziona **senza internet**, salva i dati **sul dispositivo** e, se vuoi, li **sincronizza online** fra più dispositivi.
 
 - Indirizzo dell'app: **https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev** (si apre con Safari e si aggiunge alla Home)
-- Nessuna libreria esterna a runtime, nessun passaggio di compilazione: sono file HTML, CSS e JavaScript che il browser legge così come sono.
+- Nessuna libreria esterna a runtime, nessun passaggio di compilazione: sono file HTML, CSS e JavaScript (moduli ES) che il browser legge così come sono.
 
 ## Stato
 
@@ -15,7 +15,7 @@ App per registrare le partite di **Ultimate Frisbee** meta per meta e ottenere s
 | Dati al sicuro | ✅ archivio protetto dalla corruzione, copie automatiche, backup con controllo di integrità, importazione sicura |
 | Sincronizzazione online (Supabase) | ✅ email + password, più dispositivi, eliminazioni propagate |
 | Test | ✅ unitari, scenari nel browser, screenshot, PWA, sicurezza, schema SQL, «test dei test» |
-| Modularizzazione in moduli ES (Fase 7) | ⏸ non fatta di proposito: vedi [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md#7-debito-tecnico-noto-e-perché-la-fase-7-non-è-stata-fatta) |
+| Moduli ES (Fase 7) | ✅ conversione meccanica, baseline identiche (da provare su iPhone reale prima di pubblicarla: [`docs/CHECKLIST-IPHONE.md`](docs/CHECKLIST-IPHONE.md)). Com'è fatta: [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md#2-moduli-es-come-si-avvia-lapp-e-perché-lordine-non-dipende-più-dai-file) |
 
 Cronologia completa e motivazioni: [`docs/REGISTRO-PASSI.md`](docs/REGISTRO-PASSI.md).
 
@@ -31,7 +31,7 @@ Serve **Node ≥ 20** (`npm install`; se manca il browser per i test: `npx playw
 | Comando | Cosa fa |
 |---|---|
 | `npm run serve` | Serve `app/` in locale (http://localhost:…/app/index.html) |
-| `npm test` | **Tutta la suite** (~2 minuti): struttura, controllo statico, unitari, scenari nel browser, schema SQL, sicurezza, PWA, screenshot |
+| `npm test` | **Tutta la suite** (~2 minuti): controllo statico e struttura dei moduli, unitari, scenari nel browser, schema SQL, sicurezza, PWA, screenshot |
 | `npm run test:quick` | Come sopra senza screenshot |
 | `npm run build` | Prepara `dist/` (copia di `app/` con versione e precache nel service worker) |
 | `npm run publish:pages` | Pubblica `dist/` sul ramo `gh-pages` (da lì Cloudflare aggiorna il sito) |
@@ -44,17 +44,17 @@ Tutti i comandi e come si leggono i risultati: [`docs/TEST.md`](docs/TEST.md).
 2. **Nessun cambiamento di aspetto o comportamento senza una richiesta esplicita.** I test lo fanno rispettare: uno scenario o uno screenshot che cambia fa fallire `npm test` finché la differenza non viene approvata con `--approve="motivo"` (resta scritta in `tests/golden/baseline/APPROVAZIONI.md`).
 3. **Prima i test, poi la pubblicazione:** `npm test` verde, commit, `npm run publish:pages`.
 4. **Mai dati veri nel repository** (solo dati sintetici nei test) **e mai la chiave `service_role`/`secret` di Supabase** (nel codice c'è solo la chiave pubblica «anon», fatta per stare lì; un test controlla che sia così).
-5. Ogni file di `app/` che differisce dall'originale deve essere dichiarato in `tools/modifiche-consentite.json` (lo controlla `tools/verify-split.mjs`).
+5. **Nei moduli niente istruzioni eseguibili al primo livello**: ciò che deve partire all'avvio sta in una funzione `initNN()` chiamata da `js/main.js` (lo controlla `tools/lint-app.mjs`; spiegazione in [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md#2-moduli-es-come-si-avvia-lapp-e-perché-lordine-non-dipende-più-dai-file)). Le variabili condivise e modificabili da più file stanno in `S`/`UI`/`SYS` (`js/00a-stato.js`).
 
 ## Cartelle
 
 | Cartella | Contenuto |
 |---|---|
-| `app/` | **L'app**: `index.html`, `css/` (14 file), `js/` (49 file, l'ordine di caricamento conta), `sw.js`, `manifest.webmanifest`, `sync-config.js`, `icons/`, `_headers` |
+| `app/` | **L'app**: `index.html`, `css/` (14 file), `js/` (51 moduli ES: `main.js` li carica e avvia), `sw.js`, `manifest.webmanifest`, `sync-config.js`, `icons/`, `_headers` |
 | `original/` | Copia **congelata** dell'app originale (file unico, ex Artifact) con `SHA256SUMS.txt` |
 | `docs/` | Documentazione (indice qui sotto), schema SQL in `docs/supabase/`, prototipi dell'analisi iniziale |
 | `tests/` | Test: `unit/`, `golden/` (scenari nel browser), `visual/`, `pwa/`, `security/`, `sql/`, `fixtures/`, `helpers/` (servizio online finto) |
-| `tools/` | Strumenti: costruzione e pubblicazione, controlli (`verify-split`, `lint-app`), «test dei test», server locale |
+| `tools/` | Strumenti: costruzione e pubblicazione, controlli (`lint-app`), conversione a moduli (`modularize`, usata una volta), «test dei test», server locale |
 | `dist/` | Versione pronta da pubblicare (generata, non è nel repository) |
 
 ## Indice dei documenti

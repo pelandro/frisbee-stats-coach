@@ -42,6 +42,17 @@ Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla pri
 - [ ] Chiudo l'app dal selettore, la riapro: nessun avviso, i dati ci sono
 - [ ] (facoltativo) modalità aereo: tutto quanto sopra funziona anche senza rete
 
+## Moduli ES (Fase 7) — da fare con la versione nuova, PRIMA di considerarla definitiva
+Dopo la pubblicazione chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Serve un backup recente (**Scarica backup**) prima di cominciare. Non togliere l'icona dalla Home: cancellerebbe i dati.
+- [ ] Squadra → Salvataggio: «Versione dell'app: xxxxxxxx» è **cambiata** rispetto a prima
+- [ ] L'app **si apre** (non resta bianca o ferma sul fondo verde) e mostra i tuoi dati: partite, giocatori, statistiche uguali a prima
+- [ ] Apro una partita, registro un'azione (es. un goal), Annulla: funziona
+- [ ] Tema chiaro/scuro, rotazione e barra in basso come prima (nessuna differenza di aspetto)
+- [ ] **Modalità aereo**, chiudo l'app dal selettore e la riapro: si apre e i dati ci sono (è la prova che tutti i file dei moduli sono nella copia offline)
+- [ ] **Scarica backup** e **Importa** (Unisci) funzionano come prima
+- [ ] Se hai la sincronizzazione: «☁ Salvato online» e una modifica arriva sull'altro dispositivo
+- [ ] Se qualcosa non va: dimmelo con una schermata; si torna alla versione precedente (ultima versione classica: commit `b33a221`, si ripubblica da lì con `npm run publish:pages`)
+
 ## Sincronizzazione online (Fase 6) — da fare dopo aver seguito `docs/SUPABASE-GUIDA.md`
 Servono **due dispositivi** (ad esempio iPhone e un altro telefono o il computer) o, in alternativa, l'iPhone con l'app installata e Safari. Usa dati di prova.
 - [ ] Squadra → Salvataggio: compare **«Accedi per sincronizzare»**
