@@ -3,7 +3,7 @@
    se ne può recuperare il contenuto, e le copie automatiche permettono di tornare indietro dopo un errore.
    Tutto è facoltativo: se IndexedDB non c'è (navigazione privata, browser vecchi) l'app funziona come prima. */
 const IDB_NAME='frisbee-stats';
-const SNAPMAX={avvio:5,giorno:14,prima:10};   /* quante copie si tengono per tipo (le più recenti) */
+const SNAPMAX={avvio:3,giorno:7,prima:5};   /* quante copie si tengono per tipo (le più recenti) */
 let SNAPBYTES=40e6;                            /* tetto allo spazio delle copie (caratteri): superato, si tolgono le automatiche più vecchie */
 const ARCH={ok:false,ready:false,snaps:[],cur:null,q:Promise.resolve(),tm:0,lastH:null,err:'',offer:null,offerK:'',boot:null};
 const STOR={persisted:null,usage:null};   /* stato dell'archiviazione del browser: protetta dalla cancellazione? quanto spazio si usa? */
@@ -40,16 +40,21 @@ async function archSnapNow(kind,why,json){if(!ARCH.ok)return null;
  const j=json!=null?json:JSON.stringify(S),h=h53(j),last=ARCH.snaps.find(s=>s.kind===kind);if(last&&last.h===h)return last.id;
  let o;try{o=JSON.parse(j)}catch(e){return null}
  const t=Date.now(),id=t.toString(36)+'-'+kind+'-'+h.toString(36).slice(0,6);
- const meta={id,t,kind,why:why||'',h,games:(o.games||[]).length,roster:(o.roster||[]).length,size:j.length,day:archDay(t)};
+ const meta={id,t,kind,why:why||'',h,hd:h53(JSON.stringify([o.roster,o.games,o.events,o.teams])),games:(o.games||[]).length,roster:(o.roster||[]).length,size:j.length,day:archDay(t)};
  try{await ARCHDB.putSnap(id,meta,j)}
  catch(e){const old=ARCH.snaps.filter(s=>archClass(s.kind)!=='prima').slice(-1)[0];if(!old)throw e;   /* spazio pieno: si libera la copia automatica più vecchia e si riprova una volta */
   await ARCHDB.delSnap(old.id);ARCH.snaps=ARCH.snaps.filter(x=>x.id!==old.id);await ARCHDB.putSnap(id,meta,j)}
  ARCH.snaps.unshift(meta);ARCH.snaps.sort((a,b)=>b.t-a.t);
- const by={};ARCH.snaps.forEach(s=>{(by[archClass(s.kind)]=by[archClass(s.kind)]||[]).push(s)});   /* si tengono le più recenti di ogni tipo */
- for(const c in by)for(const s of by[c].slice(SNAPMAX[c]||10)){await ARCHDB.delSnap(s.id);ARCH.snaps=ARCH.snaps.filter(x=>x.id!==s.id)}
+ await archPrune(id);return id}
+/* si tengono le più recenti di ogni tipo, poi si rispetta il tetto di spazio (mai la copia appena fatta né quelle "di sicurezza") */
+async function archPrune(keepId){
+ const by={};ARCH.snaps.forEach(s=>{(by[archClass(s.kind)]=by[archClass(s.kind)]||[]).push(s)});
+ for(const c in by)for(const s of by[c].slice(SNAPMAX[c]||5)){await ARCHDB.delSnap(s.id);ARCH.snaps=ARCH.snaps.filter(x=>x.id!==s.id)}
  let tot=ARCH.snaps.reduce((a,s)=>a+(s.size||0),0);
- for(const s of ARCH.snaps.slice().reverse()){if(tot<=SNAPBYTES)break;if(s.id===id||archClass(s.kind)==='prima')continue;await ARCHDB.delSnap(s.id);ARCH.snaps=ARCH.snaps.filter(x=>x.id!==s.id);tot-=s.size||0}   /* mai la copia appena fatta né quelle "di sicurezza" */
- return id}
+ for(const s of ARCH.snaps.slice().reverse()){if(tot<=SNAPBYTES)break;if(s.id===keepId||archClass(s.kind)==='prima')continue;await ARCHDB.delSnap(s.id);ARCH.snaps=ARCH.snaps.filter(x=>x.id!==s.id);tot-=s.size||0}}
+/* elenco per l'utente: copie con gli stessi dati (rosa, partite, eventi, squadre) compaiono una volta sola, la più recente */
+function archList(){const L=(ARCH.cur?[Object.assign({id:'current',kind:'current'},ARCH.cur)]:[]).concat(ARCH.snaps),seen=new Set();
+ return L.filter(m=>{const k=m.hd||m.h;if(seen.has(k))return false;seen.add(k);return true})}
 const archSnapshot=(kind,why,json)=>archRun(()=>archSnapNow(kind,why,json));   /* da fuori si passa dalla fila; dentro la fila si usa archSnapNow (altrimenti si aspetterebbe se stessi) */
 /* copie "di routine": una a ogni apertura (se i dati sono cambiati) e una al giorno */
 async function archAuto(){if(archEmpty())return;await archPutCur();
@@ -81,6 +86,7 @@ async function archBoot(){
  if(!ARCH.ok){ARCH.ready=true;return}
  try{
   ARCH.snaps=((await ARCHDB.snaps())||[]).filter(m=>m&&m.id&&m.t).sort((a,b)=>b.t-a.t);
+  await archRun(()=>archPrune(null));   /* se i limiti sono cambiati, le copie in più spariscono */
   const r=await ARCHDB.getCur();ARCH.cur=r&&typeof r.json==='string'&&h53(r.json)===r.h?{t:r.t,h:r.h,games:r.games||0,roster:r.roster||0,lok:r.lok!==false,hd:r.hd||null}:null;
   if(ARCH.cur)ARCH.lastH=ARCH.cur.h;
   if(BOOTST==='none'||RECOVER){const b=await archBest();
