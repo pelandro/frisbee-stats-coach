@@ -21,3 +21,5 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 2. Il foglio di condivisione deve partire dentro il tocco: `saveFile()` è chiamata in modo sincrono, ma una generazione PDF molto lunga potrebbe far scadere il gesto (in quel caso c'è il ripiego sul download).
 3. In modalità «schermata Home» un download via `<a download>` potrebbe comportarsi diversamente da Safari.
 4. «Salva su File» mostra iCloud Drive e conserva il nome `.json`/`.pdf`.
+
+**Involucro dell'Artifact (non replicato di proposito).** Fuori dagli Artifacts la pagina non aggiunge più il reset dell'involucro (`font:14px`, `body{background:#fff}`, `img{max-width:100%}`, regola `[hidden]`): il CSS dell'app definisce già tutto questo o non lo usa (verificato: nessun uso di `hidden`/`<img>`). Unica eccezione da verificare su iPhone: l'involucro aggiungeva `padding-top/bottom: env(safe-area-inset-*)` su `:root`, mentre l'app gestisce già le aree sicure nel proprio `body`: replicarlo rischierebbe un doppio margine. Controllo B1 nella checklist iPhone (Fase 4); `<title>` e icona si sistemano nella Fase 4.
