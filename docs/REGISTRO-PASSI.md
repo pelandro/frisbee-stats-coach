@@ -202,6 +202,10 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 
 **Da fare a mano (non provabile da qui):** caricamento a moduli e service worker su Safari/iPhone reale (sezione «Moduli ES» di `docs/CHECKLIST-IPHONE.md`). Ripristino se serve: l'ultima versione classica è il commit `b33a221`.
 
+## Dopo la Fase 7: strumenti per chi gestisce il progetto (solo documentazione, SQL e script; l'app non è cambiata)
+- **Viste di lettura** (`docs/supabase/lettura-admin.sql`): schema `admin` con `utenti`, `partite`, `giocatori` per leggere i dati di tutti dal pannello Supabase; invisibili all'API e agli utenti (test SQL).
+- **Tenere attivo il progetto** (`docs/supabase/attivita-settimanale.sql`, `tools/keepalive-supabase.mjs`, `.github/workflows/supabase-attivo.yml` sul ramo `main`): lunedì e giovedì GitHub chiama `ping()` per evitare la pausa del piano gratuito; senza segreti; se fallisce arriva un'email. **Da fare una volta dall'utente:** eseguire lo script SQL e lanciare il flusso a mano per verificarlo (`docs/SUPABASE-GUIDA.md`).
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
