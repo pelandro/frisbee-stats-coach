@@ -1,0 +1,60 @@
+const SVG=(b,v='0 0 24 24')=>`<svg viewBox="${v}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const ICN={home:SVG('<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8"/>'),
+ all:SVG('<path d="M4 4v16h16"/><path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none"/><path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2"/>'),
+ team:SVG('<circle class="f" cx="9" cy="8" r="3.4"/><path class="f" d="M2.8 19.6c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z"/><circle cx="16.8" cy="8.6" r="2.6"/><path d="M17.2 13.7c2.4.3 4.2 2.4 4.2 5.4"/>'),
+ game:SVG('<circle class="f" cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="5.4"/><path d="M9.6 9.8a3.4 3.4 0 0 1 4.6-.2"/>'),
+ stats:SVG('<rect class="f" x="4" y="12.5" width="3.8" height="7.5" rx="1.1"/><rect class="f" x="10.1" y="8" width="3.8" height="12" rx="1.1"/><rect class="f" x="16.2" y="3.8" width="3.8" height="16.2" rx="1.1"/>')};
+const ICTROPHY=SVG('<path d="M7 3.8h10v5.4a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6" stroke-width="2"/>');
+const CHD='<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l5.5 5 5.5-5"/></svg>';
+const SECX=[['sqh','Squadra'],['anh','Andamento'],['plh','Giocatori'],['mxh','Mixed'],['advtop','Avanzate'],['lnh','Linee'],['conh','Connection'],['noh','Note'],['exh','Esporta'],['rch','Recap']];
+const secx=h=>{const L=SECX.filter(([id])=>h.includes('id="'+id+'"'));return L.length>1?`<nav class="secx" aria-label="Vai a">${L.map(([id,l])=>`<button class="chip alt sm" data-a="go" data-v="${id}">${l}</button>`).join('')}</nav>`:''};
+function goSec(id){const t=document.getElementById(id);if(!t)return;const vb=document.querySelector('#app .vbar'),hd=document.querySelector('#app .hdr'),nb=document.getElementById('nb');const top=hd?hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0):(nb?nb.offsetHeight:0);window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(top+(vb?vb.offsetHeight:0)+8),behavior:RM()?'auto':'smooth'})}
+const CHEV='<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg>';
+let NAV=null,MODAL=false,ENT=0,OPA=null,ENTNEW=false;const LSC={};
+
+
+const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+ turn:'<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3.5v5h-5"/>',
+ shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/>',
+ run:'<path d="M4.5 12h14"/><path d="M13 6l6 6-6 6"/>',
+ med:'<rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.2c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2V7M12 10.5v5.5M9.2 13.2h5.6"/>',
+ xc:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+ disc:'<ellipse cx="12" cy="13.5" rx="9" ry="3.6"/><path d="M3 13.5C3.6 9.8 7.4 7.5 12 7.5s8.4 2.3 9 6"/>',
+ undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H10"/>',
+ pen:'<path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M13.5 6.5l4 4"/>',
+ save:'<path d="M4 14.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4.5"/><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5"/>',
+ down:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+ up:'<path d="M12 20V9M7 13.5l5-5 5 5M5 4h14"/>',
+ eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+ copy:'<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M5.5 15.5h-.5A1.5 1.5 0 0 1 3.5 14V5A1.5 1.5 0 0 1 5 3.5h9A1.5 1.5 0 0 1 15.5 5v.5"/>',
+ chart:'<path d="M5 20v-8M12 20V5M19 20v-5"/>',
+ trend:'<path d="M3.5 17l6-6 4 4 7-7"/><path d="M15 8h5.5v5.5"/>',
+ leaf:'<path d="M5 19.5C5 11 10.5 5 20 4.5c0 9.5-6 15-14.5 15"/><path d="M5 19.5l7.5-7.5"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+ pause:'<path d="M9 5.5v13M15 5.5v13" stroke-width="2.6"/>',
+ sync:'<path d="M20 11.5A8 8 0 0 0 6 6.5L4 8.5"/><path d="M4 3.5v5h5"/><path d="M4 12.5A8 8 0 0 0 18 17.5l2-2"/><path d="M20 20.5v-5h-5"/>',
+ hash:'<path d="M4.5 9h15M4.5 15h15M10 4l-2 16M16 4l-2 16"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>',
+ people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 13.6c2.4.3 4 2.3 4 5"/>',
+ cloud:'<path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 18.5z"/>',
+ bolt:'<path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z"/>',
+ spark:'<path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+ timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/>',
+ zone:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/>',
+ warn:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+ dots:'<circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
+ trash:'<path d="M4.5 7h15"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.8 12.2h9.4L17.5 7"/><path d="M10.2 10.5v5.5M13.8 10.5v5.5"/>',
+ open:'<path d="M14 4.5h5.5V10"/><path d="M19.5 4.5L11 13"/><path d="M17.5 14v4.2a1.3 1.3 0 0 1-1.3 1.3H5.8a1.3 1.3 0 0 1-1.3-1.3V7.8a1.3 1.3 0 0 1 1.3-1.3H10"/>',
+ unlink:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>'};
+const EMI2={'🎯':'target','↻':'turn','🛡':'shield','🏃':'run','🩹':'med','✖':'xc','🥏':'disc','↩':'undo','✏':'pen','✎':'pen','💾':'save','⬇':'down','⬆':'up','👁':'eye','📋':'copy','📊':'chart','📈':'trend','🌱':'leaf','🏖':'sun','⏸':'pause','🔄':'sync','🔢':'hash','✕':'x','✓':'check','ⓘ':'info','👥':'people','☁':'cloud','⚠':'warn','⚡':'bolt','✨':'spark','⏱':'timer','🔷':'zone'};
+const svgI=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[k]+'</svg>';
+const EMRX=/^\s*(🎯|↻|🛡|🏃|🩹|✖|🥏|↩|✏|✎|💾|⬇|⬆|👁|📋|📊|📈|🌱|🏖|⏸|🔄|🔢|✕|✓|ⓘ|👥|☁|⚠|⚡|✨|⏱|🔷)️?\s*/u;
+const CHV='<svg class="chv" viewBox="0 0 11 19" aria-hidden="true"><path d="M9.2 1.7L1.9 9.5l7.3 7.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function iconize(root){if(!root)return;root.querySelectorAll('button.back,button.nbb').forEach(b=>{if(b.classList.contains('bkc'))return;const t=b.textContent.trim();if(t[0]!=='‹')return;b.setAttribute('aria-label',t.slice(1).trim()||'Indietro');b.innerHTML=CHV;b.classList.add('bkc')});root.querySelectorAll('button,h2,.pill,.cst,.hdb>span,button>span:first-child,.tile>.mu:first-child,.lnh').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const m=EMRX.exec(n.nodeValue);if(!m)return;const k=EMI2[m[1]];if(!k)return;
+ n.nodeValue=n.nodeValue.slice(m[0].length);const t=document.createElement('template');t.innerHTML=svgI(k);b.insertBefore(t.content.firstChild,n);
+ if(!n.nodeValue.trim()&&b.childNodes.length<=2){b.classList.add('icon-only');if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',{x:'Elimina',check:'Fatto'}[k]||'')}})}
+const toISO=d=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(d||'').trim());return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
+const fromISO=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:String(v||'').trim()};
+const cloudShort=()=>cloud==='ok'?'☁ Salvato online':cloud==='sync'?'☁ Salvataggio…':cloud==='err'?'⚠ Salvataggio online non riuscito: i dati restano sul telefono':localOk===false?'⚠ Nessun salvataggio attivo: scarica un backup da Squadra':'☁ Salvato sul telefono';

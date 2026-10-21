@@ -1,0 +1,15 @@
+function fixNums(){let c=0;
+ const f=p=>{if(!p||typeof p.name!=='string')return;const m=p.name.match(/^\s*#\s*(\d{1,3})\s*[-–:.·]?\s*(.+)$/);if(m&&m[2].trim()){p.num=+m[1];p.name=m[2].trim();c++}};
+ S.roster.forEach(f);S.games.forEach(g=>g.roster.forEach(f));
+ S.games.forEach(g=>g.roster.forEach(r=>{const p=S.roster.find(x=>x.id===r.id);if(p&&gnum(g,p)!=null&&(r.num==null||r.num===''))r.num=gnum(g,p)}));
+ return c}
+const tmoH=(g,pt)=>g.half!=null&&pt>=g.half?2:1;
+function tmoCan(g,t,pt){const hx=x=>g.half==null||x.pt<g.half?1:x.pt>g.half?2:(x.h||1),m=g.tos.filter(x=>x.team===t);return m.length<g.tmax&&!(g.tmax>=2&&m.some(x=>hx(x)===tmoH(g,pt)))}
+function tmoWhy(g,t,pt){
+ const m=g.tos.filter(x=>x.team===t),hx=x=>g.half==null||x.pt<g.half?1:x.pt>g.half?2:(x.h||1);
+ if(m.length>=g.tmax)return g.tmax?'Timeout finiti ('+m.length+'/'+g.tmax+')':'Timeout non previsti in questa partita';
+ if(g.tmax>=2&&m.some(x=>hx(x)===tmoH(g,pt)))return 'Timeout già usato in questo tempo';
+ if(!tmoOk(g,t))return t==='us'?'Il timeout si chiama solo quando avete il disco':'Il timeout avversario si chiama solo quando hanno il disco';
+ return ''}
+function tmoOk(g,t){const c=g.cur;return !c||locked(c)||(c.type==='O'&&!c.events.length)||(t==='us'?poss(c):!poss(c))}
+function fixP(g){if(!P)return;if(!g){P=null;return}const ok=P.k==='help'?true:P.ed?!!allPts(g)[P.ed.pi]:P.k==='mk'?!!allPts(g)[P.i]:!!g.cur;if(!ok)P=null}

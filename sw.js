@@ -1,0 +1,27 @@
+/* Service worker di Frisbee Stats: precarica TUTTA l'app per usarla senza rete.
+   VERSIONE ed ELENCO file vengono inseriti da tools/build-dist.mjs. In sviluppo (app/ servita direttamente) l'elenco è vuoto:
+   il service worker non memorizza nulla e lascia passare tutto dalla rete. */
+const VERSION = "fe758fa0213b";
+const ASSETS = ["./","css/01-base.css","css/02-stile-ios.css","css/03-colori-dettagli.css","css/04-schermi-larghi-esiti.css","css/05-liquid-glass.css","css/06-ux-fase2-motivi-aiuto.css","css/07-ux-fase3-conferma.css","css/08-ux-fase4-menu-scorrimento.css","css/09-ux-fase5-token.css","css/10-ux-fase6-statistiche.css","css/11-numeri-ripetuti.css","css/12-partita-in-corso.css","css/13-intestazione-partita.css","icons/apple-touch-icon.png","icons/favicon-32.png","icons/favicon.svg","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon-maskable.svg","icons/icon.svg","index.html","js/00-piattaforma-file.js","js/01-util.js","js/02-molle-ios.js","js/03-stato-dati.js","js/04-tema.js","js/05-helper-partita.js","js/06-regole-partita.js","js/07-statistiche.js","js/08-vista-home.js","js/09-vista-squadra.js","js/10-vista-nuova-partita.js","js/11-vista-partita.js","js/12-vista-statistiche.js","js/13-aiuto.js","js/14-scorrimento-menu.js","js/15-conferme-selettori.js","js/16-aggregati-linee.js","js/17-stati-vuoti.js","js/18-vista-andamento.js","js/19-vista-generali.js","js/20-report.js","js/21-avvisi.js","js/22-esporta-pdf.js","js/23-vista-partita-finita.js","js/24-regole-mixed.js","js/25-vista-recap.js","js/26-filtri.js","js/27-statistiche-avanzate.js","js/28-vista-linea.js","js/29-regole-varie.js","js/30-icone-navigazione.js","js/31-effetti.js","js/32-render.js","js/33-gestore-click.js","js/34-persistenza-cloud.js","js/35-vista-tabella-giocatori.js","js/36-regole-modifica.js","js/37-vista-modifica.js","js/38-azioni-modifica.js","js/39-gestori-input.js","js/40-avvio.js","js/41-pwa.js","manifest.webmanifest"];
+const CACHE = 'fsc-' + VERSION;
+const abs = p => new URL(p, self.registration.scope).href;
+
+self.addEventListener('install', e => {
+  // addAll è "tutto o niente": se un file manca non si installa una versione a metà
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(p => new Request(abs(p), { cache: 'reload' })))).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('fsc-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+// Prima la copia salvata; la rete solo se manca. Le pagine aperte non cambiano a metà: la nuova versione arriva alla riapertura.
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET' || !ASSETS.length || new URL(r.url).origin !== location.origin) return;
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    const hit = await c.match(r, { ignoreSearch: true }) || (r.mode === 'navigate' ? await c.match(abs('./')) : undefined);
+    return hit || fetch(r);
+  })());
+});

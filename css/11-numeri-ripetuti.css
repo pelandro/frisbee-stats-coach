@@ -1,0 +1,4 @@
+/* ====== numeri di maglia ripetuti: avviso non bloccante ====== */
+.pnum.dup{border-color:var(--rd);box-shadow:0 0 0 1px var(--rd);color:var(--rd)}
+.card.dupn{margin:0 0 var(--sp-3)}
+.card.dupn b{color:var(--rd)}

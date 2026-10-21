@@ -1,0 +1,49 @@
+/* ---- pannello di conferma (sostituisce le conferme a tempo) ---- */
+function mkCfm(k,id){const g=S.gid?G():null,q=x=>esc(String(x==null?'':x));let c=null;
+ if(k==='endg'&&g){const sc2=score(g);c={title:'Terminare la partita?',msg:'Risultato finale '+sc2[0]+'\u2013'+sc2[1]+'. Potrai riaprirla quando vuoi.',warn:g.cur?'La meta in corso verrà scartata.':'',label:'Termina partita',danger:!!g.cur}}
+ else if(k==='reopen'&&g)c={title:'Riaprire la partita?',msg:'Potrai continuare a registrare mete.',label:'Riapri partita',danger:false}
+ else if(k==='delg'){const x=S.games.find(y=>y.id===id);if(x)c={title:'Eliminare \u00ab'+q(x.name)+'\u00bb?',msg:'Verranno eliminate tutte le mete e le statistiche di questa partita. Non si può annullare.',label:'Elimina partita',danger:true}}
+ else if(k==='evdel'){const x=S.events.find(y=>y.id===id);if(x)c={title:'Eliminare \u00ab'+q(x.name)+'\u00bb?',msg:'Le partite restano, senza evento.',label:'Elimina evento',danger:true}}
+ else if(k==='del'){const x=S.roster.find(y=>y.id===id);if(x)c={title:'Eliminare '+q(String(x.name).replace(/^#\S+\s/,''))+' dalla rosa?',msg:'Le partite già giocate restano invariate.',label:'Elimina giocatore',danger:true}}
+ else if(k==='tmdel'){const x=TM(id);if(x)c={title:'Eliminare la squadra '+q(x.name)+'?',msg:'Giocatori e partite restano, senza squadra.',label:'Elimina squadra',danger:true}}
+ else if(k==='epdel'&&g&&id!=null)c={title:'Eliminare la meta '+(id+1)+'?',msg:'Punteggio, half e tipo delle mete successive verranno ricalcolati.',label:'Elimina meta',danger:true};
+ if(c){c.k=k;c.id=id;c.t=performance.now()}
+ return c}
+function cfmOk(){const c=CFM,g=S.gid?G():null;
+ return c.k==='endg'?!!g&&!g.tend:c.k==='reopen'?!!g&&!!g.tend:c.k==='delg'?S.games.some(x=>x.id===c.id):c.k==='evdel'?S.events.some(x=>x.id===c.id):c.k==='del'?S.roster.some(x=>x.id===c.id):c.k==='tmdel'?!!TM(c.id):c.k==='epdel'?!!g&&ED===c.id:false}
+function cfmHtml(){const c=CFM;return `<div class="modal" data-a="cfmx"><div class="sheet cfm" data-stop="1" role="alertdialog" aria-modal="true" aria-labelledby="sht" aria-describedby="cfmm"><h3 id="sht">${c.title}</h3><p class="cm" id="cfmm">${c.msg}</p>${c.warn?`<p class="cw">${svgI('warn')}<span>${c.warn}</span></p>`:''}<button class="big cfa ${c.danger?'dng':'ok'}" data-a="cfmgo">${c.label}</button><button class="big cfc" data-a="cfmx">Annulla</button></div></div>`}
+function cfmRun(c){const g=S.gid?G():null,v=c.id;
+ if(c.k==='endg'){if(g&&!g.tend&&score(g)[0]!==score(g)[1]){g.cur=null;g.tend=Date.now();if(!g.t0)g.t0=g.tend;P=null;ENDFX=true}}
+ else if(c.k==='reopen'){if(g&&g.tend){g.tend=null;haptic(1);toast('Partita riaperta')}}
+ else if(c.k==='delg'){S.games=S.games.filter(x=>x.id!==v);S.exc=(S.exc||[]).filter(x=>x!==v);(S.dels=S.dels||[]).push(v);haptic(2);toast('Partita eliminata')}
+ else if(c.k==='evdel'){S.events=S.events.filter(e=>e.id!==v);S.games.forEach(x=>{if(x.ev===v){x.ev=null;x.day=null}});S.evId=null;haptic(2);toast('Evento eliminato')}
+ else if(c.k==='del'){S.roster=S.roster.filter(p=>p.id!==v);S.teams.forEach(t=>{t.mem=t.mem.filter(i=>i!==v);delete t.nums[v]});haptic(2);toast('Giocatore eliminato')}
+ else if(c.k==='tmdel'){const t=TM(v);if(t){S.teams=S.teams.filter(x=>x.id!==t.id);S.games.forEach(g=>{if(g.team===t.id)g.team=null});S.events.forEach(e=>{if(e.team===t.id)delete e.team});if(S.tf===t.id)S.tf=null;S.tm=null;haptic(2);toast('Squadra eliminata')}}
+ else if(c.k==='epdel'){if(g){const n=v;if(g.cur&&n===g.points.length)g.cur=null;else if(n<g.points.length){g.points.splice(n,1);g.tos.forEach(x=>{if(x.pt>n)x.pt--});if(g.half!=null&&g.half>n)g.half--;if(g.half!=null&&(g.half<1||g.half>g.points.length))g.half=null;retype(g)}ED=null;haptic(2);toast('Meta eliminata')}}}
+/* fuoco: entra nel pannello (in una conferma su Annulla), resta dentro, torna al tasto di partenza */
+function focusSync(md,om){
+ if(md){if(!om)FOCO=LASTB;const sh=md.querySelector('.sheet');
+  if(sh){sh.setAttribute('tabindex','-1');if(!sh.contains(document.activeElement)){const f=CFM?sh.querySelector('.cfc'):null;try{(f||sh).focus({preventScroll:true})}catch(e){}}}}
+ else if(om&&FOCO){const o=FOCO;FOCO=null;if(typing())return;
+  try{const el=document.querySelector('#app [data-a="'+o.a+'"]'+(o.v!=null?'[data-v="'+String(o.v).replace(/["\\]/g,'\\$&')+'"]':'')+(o.i!=null?'[data-i="'+o.i+'"]':''));if(el&&!el.classList.contains('swpa')&&el.focus)el.focus({preventScroll:true})}catch(e){}}}
+function pickerHtml(g){if(P.k==='help')return helpHtml();const f=P.ed?allPts(g)[P.ed.pi].players:(g.cur?g.cur.field:[]);let t='',o='',sub='';
+ const B=(v,l)=>{const alt=['unk','team','none','back'].includes(v)||(k==='to3'&&v==='n')||(k==='to1'&&v==='opp'&&!!P.ed);return `<button data-a="pick" data-v="${v}"${alt?' class="alt"':''}>${l}</button>`};
+ const names=a=>a.map(i=>B(i,esc(nm(i)))).join('');
+ const k=P.k;
+ if(k==='to1'){if(P.ed){t='Turnover: chi è il giocatore coinvolto?';o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')+B('opp','Errore avversario')}else if(poss(g.cur)){t='Turnover: chi è il giocatore coinvolto? (lanciatore)';o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')}else{t='Turnover avversario';o=B('opp','Errore avversario');sub='Errore degli avversari, senza nostri giocatori'}}
+ else if(k==='to2'){t='Tipo di turnover ('+esc(nm(P.p))+')';o=B('l','Errore di lancio')+B('p','Errore di presa')+B('s','Stall out')}
+ else if(k==='to3'){t='Dove è avvenuto il turnover?';o=B('c','Centro campo')+B('m','In meta')+B('n','Salta')}
+ else if(k==='cal'){t=P.s==='unk'?'Confermi il Callahan?':'Confermi il Callahan di '+esc(nm(P.s))+'?';o=B('ok','Sì, Callahan')+B('back','Cambia giocatore');sub='Senza disco vale solo come Callahan'}
+ else if(k==='g1'){t=(P.ed||poss(g.cur))?'Chi ha segnato?':'Callahan: chi ha segnato?';o=names(f)+B('unk','Non ricordo')}
+ else if(k==='g2'){t='Assist di chi?';o=names(f.filter(i=>i!==P.s))+B('unk','Non ricordo')+(P.ed?B('none','Nessun assist (Callahan)'):'')}
+ else if(k==='g3'){t='Tipo di assist ('+esc(nm(P.a))+')';o=B('n','Passaggio normale')+B('s','Sparo')}
+ else if(k==='pl1'){t='Chi ha fatto il pull?';const c=P.ed?allPts(g)[P.ed.pi]:g.cur,mj=c&&c.maj,el=mj?f.filter(i=>gOf(i)===mj):f;
+  if(mj&&el.length){t='Chi ha fatto il pull? ('+(mj==='M'?'uomini':'donne')+')';o=names(el)+B('unk','Non ricordo');sub='Solo giocatori della maggioranza'}else o=names(f)+B('unk','Non ricordo')}
+ else if(k==='pl2'){t=P.p==='unk'?'Pull: dove è finito?':'Pull di '+esc(nm(P.p));o=B('in','Dentro il campo')+B('out','Fuori dal campo')}
+ else if(k==='d1'){t='Difesa: chi?';o=names(f)+B('unk','Non ricordo')}
+ else if(k==='d2'){t='Tipo di difesa ('+esc(nm(P.p))+')';o=B('n','Difesa normale')+B('t','Difesa in tuffo')+B('s','Stall out')}
+ else if(k==='in1'){t='Infortunio: chi esce?';o=names(f)}
+ else if(k==='in2'){const bench=g.roster.map(p=>p.id).filter(i=>P.ed?i!==P.o:(!f.includes(i)&&!evs(g.cur,'inj').some(e=>e.o===i)));t='Chi entra al posto di '+esc(nm(P.o))+'?';o=bench.length?names(bench):'<p class="mu">Nessun giocatore disponibile.</p>'}
+ else if(k==='mk'){const pt=allPts(g)[P.i]||{},l=(pt.marks||{})[P.s]||[];t=esc(nm(P.s))+' – meta '+(P.i+1);
+  o=`<div class="row gfull"><span class="fx3">⭐ Giocate spettacolari</span><button data-a="mkd" data-v="star">−</button><b class="tac">${cnt(l,'star')}</b><button data-a="mku" data-v="star">+</button></div><div class="row gfull"><span class="fx3">💀 Dio porco</span><button data-a="mkd" data-v="skull">−</button><b class="tac">${cnt(l,'skull')}</b><button data-a="mku" data-v="skull">+</button></div>`}
+ return `<div class="modal" data-a="close"><div class="sheet" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht"><h3 id="sht">${t}</h3>${sub?`<p class="mu sbt">${sub}</p>`:''}<div class="grid">${o}</div><div style="height:8px"></div><button class="big" data-a="close">${k==='mk'?'Fatto':'Annulla'}</button></div></div>`}
