@@ -42,8 +42,8 @@ Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla pri
 - [ ] Chiudo l'app dal selettore, la riapro: nessun avviso, i dati ci sono
 - [ ] (facoltativo) modalità aereo: tutto quanto sopra funziona anche senza rete
 
-## Moduli ES (Fase 7) — da fare con la versione nuova, PRIMA di considerarla definitiva
-Dopo la pubblicazione chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Serve un backup recente (**Scarica backup**) prima di cominciare. Non togliere l'icona dalla Home: cancellerebbe i dati.
+## Moduli ES (Fase 7) — da fare con la versione nuova (versione `a43ae570`), prima di considerarla definitiva
+Chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Serve un backup recente (**Scarica backup**) prima di cominciare. Non togliere l'icona dalla Home: cancellerebbe i dati.
 - [ ] Squadra → Salvataggio: «Versione dell'app: xxxxxxxx» è **cambiata** rispetto a prima
 - [ ] L'app **si apre** (non resta bianca o ferma sul fondo verde) e mostra i tuoi dati: partite, giocatori, statistiche uguali a prima
 - [ ] Apro una partita, registro un'azione (es. un goal), Annulla: funziona

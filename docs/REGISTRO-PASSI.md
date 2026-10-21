@@ -12,7 +12,7 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 | Fase 3 — persistenza affidabile | vedi `git log` (commit "Fase 3") | ✅ 3.1 archivio illeggibile mai sovrascritto + schema versionato; 3.2 copie automatiche (IndexedDB) con elenco e ripristino; 3.3 backup v2 e importazione sicura (Unisci / Ripristina tutto); 3.4 memoria piena, archiviazione protetta, ultimo backup. 127 unitari, 10 scenari golden (138/138 azioni), 57 screenshot, 28 difetti introdotti nel codice nuovo rilevati. **Da provare su iPhone** (`docs/CHECKLIST-IPHONE.md`) |
 | Fase 6 — sincronizzazione online | vedi `git log` (commit "Fase 6") | ✅ **provata dall'utente con il progetto Supabase vero: «mi va la sincronizzazione»**. Collegato a `https://wwuatqlifrjzhpdtuqaj.supabase.co`, accesso con email e password |
 | Fase 5 — migrazione dei dati veri | `docs/MIGRAZIONE-DATI.md` | ✅ **fatta dall'utente** (backup dall'Artifact importato nell'app installata). Il confronto numero per numero dei dati Generali lo ha fatto l'utente; non ho mai letto i dati veri |
-| Fase 7 — moduli ES | vedi `git log` (commit "Fase 7") | ✅ fatta **su richiesta esplicita dell'utente** (prima era stata rinviata); conversione meccanica, `npm test` verde con baseline identiche. **Da provare su iPhone reale prima della pubblicazione** (`docs/CHECKLIST-IPHONE.md`) |
+| Fase 7 — moduli ES | vedi `git log` (commit "Fase 7") | ✅ fatta **su richiesta esplicita dell'utente** (prima era stata rinviata); conversione meccanica, `npm test` verde con baseline identiche. **Pubblicata** (versione `a43ae570c17a`, commit `94f3988` su `gh-pages`) su richiesta dell'utente; **da provare su iPhone reale** (`docs/CHECKLIST-IPHONE.md`, sezione «Moduli ES») |
 | Fase 8 — documentazione finale | vedi `git log` (commit "Fase 8") | ✅ `README.md`, `docs/ARCHITETTURA.md`, `docs/DATI.md`, `docs/TEST.md`; `npm test` è il comando unico (~2 minuti) |
 
 ## Fase 2 in dettaglio
@@ -198,9 +198,11 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 
 **Percorso di aggiornamento provato:** `node tools/prova-aggiornamento.mjs --from=b33a221` simula la PWA installata con l'ultima versione classica che riceve la versione a moduli: la nuova si installa, quella vecchia viene eliminata, senza rete l'app si apre, l'archivio è identico byte per byte e la card mostra la versione nuova.
 
+**Pubblicazione:** unita in `sviluppo` (avanzamento rapido, `ddf7261`) e pubblicata con `npm run publish:pages` (versione `a43ae570c17a`, commit `94f3988` su `gh-pages`). Il sito vero non è raggiungibile dall'ambiente di sviluppo: l'aggiornamento sul telefono lo conferma la riga «Versione dell'app: a43ae570» nella card Salvataggio. Per tornare indietro: `git checkout b33a221 -- app && npm run publish:pages` (poi rimettere a posto `app/` con `git checkout sviluppo -- app`).
+
 **Da fare a mano (non provabile da qui):** caricamento a moduli e service worker su Safari/iPhone reale (sezione «Moduli ES» di `docs/CHECKLIST-IPHONE.md`). Ripristino se serve: l'ultima versione classica è il commit `b33a221`.
 
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
-- **Fase 8** (documentazione) ✅. **Fase 7** (moduli ES) ✅ su richiesta dell'utente, da confermare su iPhone reale prima della pubblicazione.
+- **Fase 8** (documentazione) ✅. **Fase 7** (moduli ES) ✅ su richiesta dell'utente, pubblicata; da confermare su iPhone reale.

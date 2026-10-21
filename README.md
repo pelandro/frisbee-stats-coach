@@ -15,7 +15,7 @@ App per registrare le partite di **Ultimate Frisbee** meta per meta e ottenere s
 | Dati al sicuro | ✅ archivio protetto dalla corruzione, copie automatiche, backup con controllo di integrità, importazione sicura |
 | Sincronizzazione online (Supabase) | ✅ email + password, più dispositivi, eliminazioni propagate |
 | Test | ✅ unitari, scenari nel browser, screenshot, PWA, sicurezza, schema SQL, «test dei test» |
-| Moduli ES (Fase 7) | ✅ conversione meccanica, baseline identiche (da provare su iPhone reale prima di pubblicarla: [`docs/CHECKLIST-IPHONE.md`](docs/CHECKLIST-IPHONE.md)). Com'è fatta: [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md#2-moduli-es-come-si-avvia-lapp-e-perché-lordine-non-dipende-più-dai-file) |
+| Moduli ES (Fase 7) | ✅ conversione meccanica, baseline identiche, pubblicata (da confermare su iPhone reale: sezione «Moduli ES» di [`docs/CHECKLIST-IPHONE.md`](docs/CHECKLIST-IPHONE.md)). Com'è fatta: [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md#2-moduli-es-come-si-avvia-lapp-e-perché-lordine-non-dipende-più-dai-file) |
 
 Cronologia completa e motivazioni: [`docs/REGISTRO-PASSI.md`](docs/REGISTRO-PASSI.md).
 
