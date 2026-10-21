@@ -1,5 +1,8 @@
 // Pubblica l'app sul ramo `gh-pages` (da cui GitHub Pages la serve): costruisce dist/ e ne fa un commit sul ramo, senza forzare.
-// Uso: node tools/publish-pages.mjs [--dry-run]       (--dry-run: prepara e mostra, senza fare push)
+// Uso: node tools/publish-pages.mjs [--layout=worker|flat] [--dry-run]
+//   --layout=worker (default)  Cloudflare Workers (Static Assets): wrangler.jsonc alla radice + file del sito in site/
+//   --layout=flat              file del sito alla radice (GitHub Pages, Cloudflare Pages, Netlify)
+//   --dry-run                  prepara e mostra, senza fare push
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -9,13 +12,16 @@ import { buildDist } from './build-dist.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dry = process.argv.includes('--dry-run');
+const layout = (process.argv.find(a => a.startsWith('--layout=')) || '--layout=worker').split('=')[1];
+if (!['worker', 'flat'].includes(layout)) { console.error('--layout deve essere worker o flat'); process.exit(2); }
+const hosting = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/hosting.json'), 'utf8'));
 const git = (args, cwd = ROOT, opts = {}) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opts }).trim();
 
 const dirty = git(['status', '--porcelain', '--', 'app', 'tools']);
 if (dirty) { console.error('Ci sono modifiche non salvate in app/ o tools/: fai prima il commit, così la versione pubblicata corrisponde a un commit preciso.\n' + dirty); process.exit(2); }
 const src = git(['rev-parse', '--short', 'HEAD']), branch = git(['branch', '--show-current']);
 const r = buildDist();
-console.log(`Costruita la versione ${r.version} (${r.files} file) dal commit ${src} (${branch})`);
+console.log(`Costruita la versione ${r.version} (${r.files} file) dal commit ${src} (${branch}); layout ${layout}`);
 
 const wt = fs.mkdtempSync(path.join(os.tmpdir(), 'fsc-pages-'));
 try {
@@ -26,10 +32,22 @@ try {
   else if (local) git(['worktree', 'add', wt, 'gh-pages']);                       // ramo già creato in locale (es. da un --dry-run)
   else { git(['worktree', 'add', '--detach', wt, 'HEAD']); git(['checkout', '--orphan', 'gh-pages'], wt); git(['rm', '-rfq', '.'], wt); }
   for (const n of fs.readdirSync(wt)) if (n !== '.git') fs.rmSync(path.join(wt, n), { recursive: true, force: true });
-  fs.cpSync(r.out, wt, { recursive: true });
+  if (layout === 'flat') fs.cpSync(r.out, wt, { recursive: true });
+  else {
+    fs.cpSync(r.out, path.join(wt, 'site'), { recursive: true });
+    fs.writeFileSync(path.join(wt, 'wrangler.jsonc'), `// Generato da tools/publish-pages.mjs: serve la cartella site/ come sito statico (Cloudflare Workers, Static Assets).
+// "name" deve coincidere con il nome del Worker in Cloudflare (tools/hosting.json nel ramo sviluppo).
+{
+  "name": ${JSON.stringify(hosting.workerName)},
+  "compatibility_date": ${JSON.stringify(hosting.compatibilityDate)},
+  "assets": { "directory": "./site" }
+}
+`);
+    fs.writeFileSync(path.join(wt, 'LEGGIMI.txt'), 'Ramo generato da tools/publish-pages.mjs: non modificarlo a mano.\nContiene l\'app pronta da servire (site/) e la configurazione per Cloudflare Workers (wrangler.jsonc).\n');
+  }
   git(['add', '-A'], wt);
   if (git(['status', '--porcelain'], wt)) {
-    git(['-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', `Pubblica versione ${r.version} (dal commit ${src})\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`], wt);
+    git(['-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', `Pubblica versione ${r.version} (dal commit ${src}, layout ${layout})\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`], wt);
     console.log(`✓ commit su gh-pages: ${git(['rev-parse', '--short', 'HEAD'], wt)}`);
   } else console.log('✓ i file di gh-pages coincidono già con questa versione');
   const head = git(['rev-parse', 'HEAD'], wt), remoteHead = remote ? remote.split('\t')[0] : '';

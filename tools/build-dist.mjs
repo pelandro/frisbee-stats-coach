@@ -9,7 +9,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export function buildDist({ src = path.join(ROOT, 'app'), out = path.join(ROOT, 'dist') } = {}) {
   const files = [];
   (function walk(d) { for (const n of fs.readdirSync(d).sort()) { const p = path.join(d, n), rel = path.relative(src, p).split(path.sep).join('/'); if (fs.statSync(p).isDirectory()) walk(p); else if (rel !== 'sw.js' && !n.startsWith('.')) files.push(rel); } })(src);
-  const NO_PRECACHE = new Set(['_headers']);   // file di configurazione dell'hosting: copiati in dist ma non serviti ai visitatori
+  // Non precaricati: configurazione dell'hosting (non serviti ai visitatori), robots.txt, e index.html (la pagina è già './';
+  // su Cloudflare /index.html risponde con un reindirizzamento a / e una risposta reindirizzata non può servire una navigazione offline)
+  const NO_PRECACHE = new Set(['_headers', 'robots.txt', 'index.html']);
   const h = crypto.createHash('sha256');
   for (const f of files) { h.update(f + '\0'); h.update(fs.readFileSync(path.join(src, f))); h.update('\0'); }
   const version = h.digest('hex').slice(0, 12);

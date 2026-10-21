@@ -28,7 +28,7 @@ const srv = await startServer(0, A.out, { prefix: PREFIX });
 const base = srv.url + '/', browser = await chromium.launch();
 console.log(`Versione A ${A.version} (${A.files} file) · versione B ${B.version}\n`);
 
-async function profile(label, ctxOpts) {
+async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
   console.log(`▸ ${label}`);
   const ctx = await browser.newContext(ctxOpts);
   const page = await ctx.newPage();
@@ -36,7 +36,7 @@ async function profile(label, ctxOpts) {
   const failed = []; page.on('requestfailed', r => failed.push(r.url()));
   // Rete spenta DAVVERO: setOffline di Playwright non ferma le richieste fatte dal service worker, quindi il server stesso fa cadere le connessioni.
   const offline = async v => { srv.server.setOffline(v); await ctx.setOffline(v); };
-  srv.server.setRoot(A.out); srv.server.setOffline(false);
+  srv.server.setRoot(A.out); srv.server.setOffline(false); srv.server.setCanonicalIndex(canonicalIndex);
 
   // ---- manifest e icone
   const mRes = await page.request.get(base + 'manifest.webmanifest');
@@ -64,7 +64,7 @@ async function profile(label, ctxOpts) {
   const missing = want.filter(u => !cached.includes(u));
   ok(`tutti i ${want.length} file dell'app sono nella cache`, !missing.length, missing.slice(0, 3).join(', '));
   const extra = fs.readdirSync(A.out, { recursive: true }).map(f => f.split(path.sep).join('/')).filter(f => fs.statSync(path.join(A.out, f)).isFile() && !A.assets.includes(f));
-  ok('l\'unico file fuori dal precache è la configurazione dell\'hosting (sw.js, _headers, .nojekyll)', extra.every(f => ['sw.js', '_headers', '.nojekyll'].includes(f)), extra.join(', '));
+  ok('l\'unico file fuori dal precache è la configurazione dell\'hosting (sw.js, _headers, robots.txt, index.html, .nojekyll)', extra.every(f => ['sw.js', '_headers', '.nojekyll', 'robots.txt', 'index.html'].includes(f)), extra.join(', '));
   ok('il service worker controlla la pagina', await until(() => page.evaluate(() => !!navigator.serviceWorker.controller)) || await (async () => { await page.reload(); return until(() => page.evaluate(() => !!navigator.serviceWorker.controller)); })());
 
   // ---- installabilità (Chromium)
@@ -102,6 +102,7 @@ async function profile(label, ctxOpts) {
 
 await profile('iPhone (WebKit non disponibile qui: profilo Chromium con schermo e agente da iPhone)', { ...devices['iPhone 14'], serviceWorkers: 'allow', defaultBrowserType: undefined });
 await profile('Android (profilo Pixel 7, Chromium)', { ...devices['Pixel 7'], serviceWorkers: 'allow' });
+await profile('Server stile Cloudflare (/index.html viene reindirizzato a /)', { ...devices['iPhone 14'], serviceWorkers: 'allow', defaultBrowserType: undefined }, { canonicalIndex: true });
 
 await browser.close(); await new Promise(r => srv.server.close(r)); fs.rmSync(tmp, { recursive: true, force: true });
 console.log(bad ? `✗ ${bad} controlli falliti su ${n}` : `✓ PWA: ${n} controlli superati`);

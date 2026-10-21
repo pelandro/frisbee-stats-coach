@@ -2,27 +2,25 @@
 
 Il codice sta nel repository **privato** `pelandro/frisbee-stats-coach`. L'app pronta da servire è nel ramo **`gh-pages`**: la costruisco io con `npm run publish:pages` (contiene già tutto, non c'è nulla da compilare). Cloudflare Pages legge quel ramo e lo mette online.
 
-## Una volta sola — Cloudflare Pages (repository privato)
+## Una volta sola — Cloudflare (repository privato)
 
-L'interfaccia di Cloudflare cambia spesso: se un nome è leggermente diverso, cerca quello più simile.
+Cloudflare propone oggi due strade: **Workers** (quella che trovi di default) e **Pages**. Questa guida usa **Workers con file statici**: il progetto si collega al repository GitHub e pubblica il ramo `gh-pages`, che contiene già tutto il necessario (cartella `site/` con l'app e il file di configurazione `wrangler.jsonc`, generati da me).
 
-1. Entra in **dash.cloudflare.com** → **Workers & Pages** → **Create** (Crea applicazione).
-   Cloudflare propone di default "Workers": cerca il collegamento **«Looking to deploy Pages? Get started»** (o la scheda **Pages**) → **Connect to Git** (*Import an existing Git repository*).
-2. Scegli **GitHub** e il tuo account. Se il repository `frisbee-stats-coach` non compare, usa **Configure GitHub App / Add account** e consenti l'accesso a quel repository (va bene "Only select repositories").
-3. Seleziona **frisbee-stats-coach** → **Begin setup**.
-4. Compila così:
-   - **Project name:** per esempio `frisbee-stats` (l'indirizzo sarà `https://frisbee-stats.pages.dev`; se il nome è occupato, aggiungi qualcosa).
+1. **dash.cloudflare.com → Workers & Pages → Create → Import a repository** (collegamento a GitHub) → scegli `pelandro/frisbee-stats-coach` (se non compare: *Configure GitHub App* e consenti l'accesso a quel repository).
+2. Nel progetto → **Settings → Builds**:
    - **Production branch:** `gh-pages`
-   - **Framework preset:** `None`
-   - **Build command:** *lascialo vuoto*
-   - **Build output directory:** *lascialo vuoto* (se il campo è obbligatorio: `/`)
-5. **Save and Deploy.** Dopo circa un minuto compare l'indirizzo dell'app.
-6. **Consigliato:** nel progetto → **Settings → Builds → Branch control** → *Preview branches* → **None** (altrimenti Cloudflare pubblica anche i rami `main` e `sviluppo`, che non contengono l'app pronta).
+   - **Build command:** *vuoto* (None)
+   - **Deploy command:** `npx wrangler deploy` (quello di default, va bene)
+   - **Root directory:** `/`
+3. **Il nome del progetto (Worker) deve essere `frisbee-stats-coach`** (è quello scritto in `wrangler.jsonc`). Se nel tuo progetto è diverso, dimmelo e lo cambio io (oppure ricrea il progetto con quel nome).
+4. Dopo il salvataggio parte un build; puoi rilanciarlo da **Deployments → Retry build** o aspettare il prossimo aggiornamento.
+5. L'indirizzo dell'app è quello del Worker, tipo `https://frisbee-stats-coach.TUO-NOME.workers.dev` (lo vedi nella pagina del progetto, pulsante **Visit**).
+6. **Consigliato:** in *Settings → Builds → Branch control* → *Preview branches* → **None**, così non vengono pubblicati anche `main` e `sviluppo`.
 
-Quando ho il tuo indirizzo, lo scrivo qui nel documento e nella checklist.
+**Se il build fallisce**, apri *View build* e dimmi l'ultima riga rossa. Le cause più probabili: nome del Worker diverso da `frisbee-stats-coach`, oppure il ramo di produzione non è `gh-pages`.
 
-> Il sito sarà raggiungibile da chiunque conosca l'indirizzo, ma l'ho impostato per **non farsi indicizzare** dai motori di ricerca (file `_headers`) e non contiene dati tuoi: i dati restano sul tuo telefono.
-> Alternativa gratuita con repository pubblico: GitHub Pages (*Settings → Pages → Deploy from a branch → gh-pages / root*), indirizzo `https://pelandro.github.io/frisbee-stats-coach/`.
+> Il sito sarà raggiungibile da chiunque conosca l'indirizzo, ma è impostato per **non farsi indicizzare** (`robots.txt` e intestazioni `_headers`) e non contiene dati tuoi: i dati restano sul tuo telefono.
+> Alternative: Cloudflare **Pages** (stessa app, `node tools/publish-pages.mjs --layout=flat`: file alla radice del ramo) oppure GitHub Pages con repository pubblico.
 
 ## Ad ogni aggiornamento (lo faccio io)
 
@@ -46,4 +44,4 @@ Le app già installate ricevono l'aggiornamento da sole: **la prima riapertura s
 - **Senza internet** funziona tutto ciò che c'è oggi; la sincronizzazione online arriva nella Fase 6.
 - Dopo la prova sul telefono, segui `docs/CHECKLIST-IPHONE.md` e dimmi cosa non va.
 
-Fonti: [Cloudflare Pages – guida](https://developers.cloudflare.com/pages/get-started/guide/) · [Cloudflare Pages – file `_headers`](https://developers.cloudflare.com/pages/configuration/headers/)
+Fonti: [Cloudflare Workers – file statici](https://developers.cloudflare.com/workers/static-assets/) · [Cloudflare Pages – file `_headers`](https://developers.cloudflare.com/pages/configuration/headers/)
