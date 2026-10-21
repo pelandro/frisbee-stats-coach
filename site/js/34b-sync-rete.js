@@ -3,7 +3,7 @@
    tutto passa da SYNET(), che nei test viene sostituita da un servizio finto. */
 const KEY_AUTH='ult-auth',KEY_SYNC='ult-sync';
 const SY={expired:false,cfg:null,sess:null,busy:false,again:'',tm:0,retry:0,tries:0,last:0,err:'',linked:false,known:{},del:{},uid:'',email:'',ask:null};
-const SYUI={email:'',code:'',err:'',busy:false,stage:'syin'};   /* testi del foglio di accesso (restano se la pagina si ridisegna) */
+const SYUI={email:'',pw:'',code:'',err:'',busy:false,stage:'syin'};   /* testi del foglio di accesso (restano se la pagina si ridisegna) */
 const syCfg=()=>{const c=window.FSC_SYNC||{};return c.url&&c.key&&/^https:\/\/[a-z0-9.-]+$/i.test(String(c.url).replace(/\/+$/,''))?{url:String(c.url).replace(/\/+$/,''),key:String(c.key)}:null};
 const syOn=()=>!!SY.cfg;                 /* il servizio è configurato */
 const syIn=()=>!!(SY.cfg&&SY.sess&&SY.sess.refresh_token);   /* c'è un accesso su questo dispositivo */
@@ -11,7 +11,7 @@ const syIn=()=>!!(SY.cfg&&SY.sess&&SY.sess.refresh_token);   /* c'è un accesso 
 function syErr(status,body,net){const e=new Error(net?'rete':'servizio');e.net=!!net;e.status=status||0;
  const b=body&&typeof body==='object'?body:{};const raw=String(b.msg||b.message||b.error_description||b.error||'').slice(0,200),code=String(b.error_code||b.code||'');
  e.code=code;e.raw=raw;
- e.msg=net?'senza rete':/otp_expired|expired or is invalid|invalid.*token|token.*invalid/i.test(raw+code)&&!/jwt/i.test(raw)?'codice errato o scaduto':
+ e.msg=net?'senza rete':/invalid_credentials|invalid login credentials/i.test(raw+code)?'email o password errate':/email_not_confirmed|email not confirmed/i.test(raw+code)?'account non confermato':/otp_expired|expired or is invalid|invalid.*token|token.*invalid/i.test(raw+code)&&!/jwt/i.test(raw)?'codice errato o scaduto':
   status===401||/jwt/i.test(raw)||code==='PGRST301'?'accesso scaduto':status===429||code==='over_email_send_rate_limit'||code==='over_request_rate_limit'?'troppi tentativi: riprova tra qualche minuto':
   /orologio/i.test(raw)?'l\u2019orologio del telefono non è corretto':/signups? not allowed|email_provider_disabled|otp_disabled/i.test(raw+code)?'accesso con email non abilitato nel servizio':
   /invalid.*email|email_address_invalid|validation_failed/i.test(raw+code)?'indirizzo email non valido':status>=500?'il servizio non risponde':'errore ('+(status||'?')+')';
@@ -39,6 +39,9 @@ function sySet(j){const s={access_token:j.access_token,refresh_token:j.refresh_t
 
 /* ---- accesso: email → codice → sessione ---- */
 const syEmailOk=e=>/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(e)&&e.length<=254;
+/* accesso con email e password (l'account si crea una volta nel pannello di Supabase: Authentication → Users). La password non si salva: resta solo la sessione. */
+async function syLoginPw(email,pw){const j=await syReq('POST','/auth/v1/token?grant_type=password',{body:{email,password:pw}});SY.email=email;sySet(j)}
+const syOtpOn=()=>!!(window.FSC_SYNC&&window.FSC_SYNC.otp);
 async function sySendCode(email){return syReq('POST','/auth/v1/otp',{body:{email,create_user:true}})}
 async function syVerify(email,code){const j=await syReq('POST','/auth/v1/verify',{body:{type:'email',email,token:code}});SY.email=email;sySet(j)}
 let syRefreshing=null;
