@@ -198,7 +198,7 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 
 **Percorso di aggiornamento provato:** `node tools/prova-aggiornamento.mjs --from=b33a221` simula la PWA installata con l'ultima versione classica che riceve la versione a moduli: la nuova si installa, quella vecchia viene eliminata, senza rete l'app si apre, l'archivio è identico byte per byte e la card mostra la versione nuova.
 
-**Pubblicazione:** unita in `sviluppo` (avanzamento rapido, `ddf7261`) e pubblicata con `npm run publish:pages` (versione `a43ae570c17a`, commit `94f3988` su `gh-pages`). Il sito vero non è raggiungibile dall'ambiente di sviluppo: l'aggiornamento sul telefono lo conferma la riga «Versione dell'app: a43ae570» nella card Salvataggio. Per tornare indietro: `git checkout b33a221 -- app && npm run publish:pages` (poi rimettere a posto `app/` con `git checkout sviluppo -- app`).
+**Pubblicazione:** unita in `sviluppo` (avanzamento rapido, `ddf7261`) e pubblicata con `npm run publish:pages` (versione `a43ae570c17a`, commit `94f3988` su `gh-pages`). Il sito vero non è raggiungibile dall'ambiente di sviluppo: l'aggiornamento sul telefono lo conferma la riga «Versione dell'app: a43ae570» nella card Salvataggio. Per tornare indietro (ripubblica la versione classica, senza toccare la storia): `git checkout -b ripristino b33a221 && npm run publish:pages && git checkout sviluppo`.
 
 **Da fare a mano (non provabile da qui):** caricamento a moduli e service worker su Safari/iPhone reale (sezione «Moduli ES» di `docs/CHECKLIST-IPHONE.md`). Ripristino se serve: l'ultima versione classica è il commit `b33a221`.
 
