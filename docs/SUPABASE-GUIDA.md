@@ -35,7 +35,8 @@ L'app usa «email + codice di 6 cifre» (il link nell'email su iPhone si aprireb
    <p>Vale circa un'ora. Se non l'hai chiesto tu, ignora questa email.</p>
    ```
    e salva. (`{{ .Token }}` è il segnaposto che Supabase sostituisce con le 6 cifre.)
-3. **Limite di invii:** il servizio email incluso nel piano gratuito manda **poche email all'ora**. Basta per accedere una volta per dispositivo; se l'app dice «troppi tentativi», aspetta un'ora.
+3. **Mittente («Sender email»): lascia stare.** Quel campo è nelle impostazioni **SMTP** (server email personalizzato) e **non serve**: Supabase usa un suo mittente già incluso. Nel piano gratuito spedisce solo agli indirizzi dei membri dell'organizzazione del progetto, e il proprietario sei tu: il codice arriva alla tua email, valida per tutti i tuoi dispositivi. Non attivare «Custom SMTP» (chiede server, utente e password di un servizio di invio; scrivere la propria email non basta). Servirebbe solo se altre persone dovessero accedere con le loro email.
+4. **Limite di invii:** il servizio email incluso nel piano gratuito manda **poche email all'ora**. Basta per accedere una volta per dispositivo; se l'app dice «troppi tentativi», aspetta un'ora.
 
 ## 3 bis. Dopo il tuo primo accesso: chiudi le registrazioni
 Quando avrai fatto l'accesso dall'app (passo 5), torna in **Authentication → Sign In / Providers** e **disattiva «Allow new users to sign up»**: così nessun altro può creare un account nel tuo progetto. Tu e i tuoi dispositivi continuate ad accedere normalmente.
