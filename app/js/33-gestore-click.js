@@ -67,6 +67,9 @@ document.addEventListener('click',ev=>{
  else if(a==='rcvskip'){recoverSkip()}
  else if(a==='rcvidb'){const o=ARCH.offer;if(o)archRestore(o.id).then(ok=>{if(ok)toast('Dati ripristinati dalla copia del '+archWhen(o.t)+' ✓');else{ARCH.offer=null;if(RECOVER){delete RECOVER.copy;SHEET={k:'rcv',lock:1}}else{SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia')}render()})}
  else if(a==='snaplist'){SHEET={k:'snaps'}}
+ else if(a==='impmerge'){impApply('merge')}
+ else if(a==='impall'){impApply('restore')}
+ else if(a==='impno'){IMP=null}
  else if(a==='snapq'){SHEET={k:'snapq',id:v}}
  else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok?'Copia ripristinata ✓':'Non riesco a leggere questa copia');render()})}
  else if(a==='retrydb'){toast('Sincronizzazione online non ancora disponibile')}

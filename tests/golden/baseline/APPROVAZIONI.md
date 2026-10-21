@@ -78,3 +78,18 @@
 **Motivo:** Fase 3.2: nuovo bottone 'Copie automatiche' (icona cronologia) nella card Salvataggio della tab Squadra; nuovo scenario s9 con IndexedDB vero
 - istantanee cambiate o nuove: 5/7
 - 01_squadra, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download
+
+## 2026-10-21 · s4-esporta-importa
+**Motivo:** Fase 3.3: backup in formato 2 (intestazione, impostazioni, controllo di integrità; stesse chiavi di prima); importazione di un solo backup in un archivio con dati → foglio Unisci / Ripristina tutto; A3 risolto: id con HTML scartati (S5: nessun elemento iniettato)
+- istantanee cambiate o nuove: 22/29 · rimosse: 19
+- 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 14_pdf-non-valido, 15_json-non-valido, 16_json-senza-partite, 17_importa-piu-file, 18_generali-dopo-import, 19_statistiche-dopo-import, 20_nome-mancante, 21_nfc-senza-tipo, 22_nfc-senza-inizio, 23_nfc-senza-giocatori, 24_start-senza-linea, 25_goal-1-0, 26_pari-1-1, 27_pareggio-non-termina, 28_turnover-con-disco-scelta-giocatore, 29_timeout-finiti
+
+## 2026-10-21 · s5-casi-limite
+**Motivo:** Fase 3.3: backup in formato 2 (intestazione, impostazioni, controllo di integrità; stesse chiavi di prima); importazione di un solo backup in un archivio con dati → foglio Unisci / Ripristina tutto; A3 risolto: id con HTML scartati (S5: nessun elemento iniettato)
+- istantanee cambiate o nuove: 2/8 · rimosse: 1
+- 07_import-id-malevolo, 08_esito-a3-sicuro
+
+## 2026-10-21 · s5-casi-limite
+**Motivo:** Fase 3.3: un elemento scartato conta una volta sola nel messaggio di importazione
+- istantanee cambiate o nuove: 2/8
+- 07_import-id-malevolo, 08_esito-a3-sicuro

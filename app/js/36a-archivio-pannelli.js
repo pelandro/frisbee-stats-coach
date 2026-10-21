@@ -16,6 +16,10 @@ function sheetHtml(){const sh=SHEET;if(!sh)return '';
  if(sh.k==='snapq'){const m=sh.id==='current'?Object.assign({id:'current',kind:'current'},ARCH.cur||{}):ARCH.snaps.find(s=>s.id===sh.id)||{};
   return cfmSheet('Ripristinare questa copia?',`<b>${archWhen(m.t)}</b> · ${archKind(m.kind)}<br>${archCount(m)}<br><br>I dati di adesso vengono sostituiti. Prima ne salvo una copia, così potrai tornare indietro.`,
    {back:'snaplist',html:`<button class="big cfa ok" data-a="snapgo" data-v="${esc(sh.id)}">Ripristina</button><button class="big cfc" data-a="snaplist">Annulla</button>`})}
+ if(sh.k==='imp'){const c=IMP&&IMP.c;if(!c)return '';
+  const nuove=c.games.filter(g=>!S.games.some(x=>x.id===g.id)).length,tot=c.dropped||c.fields;
+  return cfmSheet('Importare il backup?',`Il file contiene <b>${archCount({games:c.games.length,roster:c.roster.length})}</b>${c.exportedAt?` (salvato il ${archWhen(c.exportedAt)})`:''}. Su questo telefono ci sono ${archCount({games:S.games.length,roster:S.roster.length})}.<br><br><b>Unisci</b> aggiunge solo ciò che manca (${nuove===1?'1 partita nuova':nuove+' partite nuove'}) e lascia il resto com'è.<br><b>Ripristina tutto</b> sostituisce i dati di adesso con quelli del file: prima ne salvo una copia.`+(tot?`<br><br>Ho tolto ${c.dropped?c.dropped+(c.dropped===1?' elemento':' elementi')+' non validi':''}${c.dropped&&c.fields?' e ':''}${c.fields?c.fields+(c.fields===1?' valore non valido':' valori non validi'):''}.`:''),
+   {back:'impno',html:`<button class="big cfa ok" data-a="impmerge">Unisci</button><button class="big cfc" data-a="impall">Ripristina tutto</button><button class="big cfc" data-a="impno">Annulla</button>`})}
  return ''}
 /* "Ricomincia da zero": si torna a scrivere; il valore illeggibile resta conservato a parte (chiave ult-stats2.corrupt-…) */
 function recoverNew(){RECOVER=null;SAVELOCK=false;SHEET=null;S.tab='home';S.gid=null;persistLocal();archResume();toast('Ho ricominciato da zero: i dati illeggibili restano conservati')}

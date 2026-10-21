@@ -27,7 +27,13 @@ export default {
     await h.reset(); await h.snap('archivio-vuoto');
     await h.act('impick'); await h.snap('scegli-file');
     await h.importFile('backup.json', buf(F[0]), 'application/json'); await h.snap('importato-json');
-    await h.importFile('backup.json', buf(F[0]), 'application/json'); await h.snap('json-gia-presente');
+    await h.importFile('backup.json', buf(F[0]), 'application/json');
+    if (h.target === 'app') {   // l'app chiede se unire o ripristinare; l'originale unisce senza chiedere
+      await h.snap('scelta-importazione'); await h.act('impno'); await h.snap('importazione-annullata');
+      await h.importFile('backup.json', buf(F[0]), 'application/json'); await h.act('impall'); await h.tick(300); await h.snap('ripristina-tutto');
+      await h.importFile('backup.json', buf(F[0]), 'application/json'); await h.act('impmerge'); await h.tick(300);
+    }
+    await h.snap('json-gia-presente');
     await h.reset();
     await h.importFile('partita.pdf', buf(F[1]), 'application/pdf'); await h.snap('importato-pdf-partita');
     await h.importFile('generali.pdf', buf(F[3]), 'application/pdf'); await h.snap('importato-pdf-generali');

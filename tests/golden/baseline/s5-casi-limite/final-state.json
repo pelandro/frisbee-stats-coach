@@ -9,44 +9,7 @@
    "gen": null
   }
  ],
- "games": [
-  {
-   "id": "g9\"><i id=\"pwn\"></i><b x=\"",
-   "name": "Partita X",
-   "roster": [
-    {
-     "id": "p1",
-     "name": "Anna"
-    }
-   ],
-   "points": [
-    {
-     "players": [
-      "p1"
-     ],
-     "field": [
-      "p1"
-     ],
-     "events": [
-      {
-       "t": "goal",
-       "s": "p1",
-       "a": "unk"
-      }
-     ],
-     "type": "O",
-     "t0": 1,
-     "t1": 2
-    }
-   ],
-   "tmax": 2,
-   "tos": [],
-   "cur": null,
-   "sel": [],
-   "ov": null,
-   "u": 1792483200000
-  }
- ],
+ "games": [],
  "events": [],
  "evId": null,
  "gid": null,

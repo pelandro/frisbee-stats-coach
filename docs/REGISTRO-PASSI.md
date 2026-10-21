@@ -9,7 +9,7 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 | Fase 1 — divisione in file | vedi `git log` (commit "Fase 1") | ✅ `app/` = originale riga per riga (`node tools/verify-split.mjs`); suite completa identica sul target `app` |
 | Fase 2 — stacco dagli Artifacts | vedi `git log` (commit "Fase 2") | ✅ `saveFile()` al posto di `window.claude.downloads`; rimossi `db`/`user` (`initDb`/`pushAll`); 5 file modificati + 1 nuovo, CSS invariato (`node tools/verify-split.mjs`); differenze approvate in `tests/golden/baseline/APPROVAZIONI.md` |
 | Fase 4 — PWA installabile e offline | vedi `git log` (commit "Fase 4") | ✅ manifest, icone, meta iOS, service worker con precache, `dist/` + pubblicazione su `gh-pages`; 44 controlli PWA (offline vero, aggiornamento, installabilità). **Da provare su iPhone reale**: `docs/PUBBLICAZIONE.md` + `docs/CHECKLIST-IPHONE.md` |
-| Fase 3 — persistenza affidabile | *in corso* (passi 3.1 e 3.2 fatti) | 3.1 ✅ archivio illeggibile mai sovrascritto + versione dello schema; 3.2 ✅ copie automatiche (IndexedDB) con elenco e ripristino; 3.3 backup v2 e import sicuro, 3.4 «Ultimo backup» e memoria persistente: da fare |
+| Fase 3 — persistenza affidabile | *in corso* (passi 3.1, 3.2 e 3.3 fatti) | 3.1 ✅ archivio illeggibile mai sovrascritto + versione dello schema; 3.2 ✅ copie automatiche (IndexedDB) con elenco e ripristino; 3.3 ✅ backup v2 e importazione sicura (Unisci / Ripristina tutto); 3.4 «Ultimo backup» e memoria persistente: da fare |
 
 ## Fase 2 in dettaglio
 
@@ -79,4 +79,23 @@ Prova fatta dall'utente sull'app pubblicata su Cloudflare (installata dalla sche
 **Errore trovato dai test lungo la strada:** `archSnapshot` accodava un'operazione dentro un'operazione già in coda e aspettava se stessa (stallo, l'avvio non finiva mai). Ora dentro la fila si usa `archSnapNow`.
 
 **Limiti noti:** due schede aperte insieme sullo stesso archivio si sovrascrivono a vicenda (vale già oggi per `localStorage`; da PWA installata la scheda è una sola). Il quota del browser per IndexedDB non è garantito su iOS: per questo il passo 3.4 chiederà l'archiviazione persistente.
+
+### 3.3 — Backup formato 2 e importazione sicura (fatto)
+
+**Backup (formato 2).** Il file `.json` è il formato 1 con in più un'intestazione: `v:2`, `format:"frisbee-stats-backup"`, `version`, `app`, `schema`, `exportedAt`, `counts` (partite, giocatori, eventi, squadre), `checksum` (impronta cyrb53 di rosa, eventi, squadre, pf, partite e impostazioni) e `settings` (effetto vetro, categoria e filtro squadra di Generali, partite escluse). **Le chiavi di prima (`roster`, `events`, `teams`, `pf`, `games`) sono rimaste dove erano**: un test fa leggere un backup v2 all'*originale* (`readPdf`) e funziona. I file del formato 1 e i PDF vecchi si leggono come prima.
+
+**Importazione sicura (A3 risolto).** Nell'HTML gli id finiscono dentro attributi senza escape. Ora ogni dato letto da un file passa da `impClean`: i campi di **testo libero** (`name`, `date`, `time`, `notes`, `num`: l'app li mostra sempre con `esc()`) restano com'erano (accorciati a 500 caratteri); **ogni altro testo** (id, riferimenti, valori come `goal`/`O`) può contenere solo lettere, cifre e `_ . : + # / @ -` e spazi, altrimenti viene tolto; anche i nomi dei campi sono controllati; `__proto__`/`constructor`/`prototype`, numeri non finiti, profondità oltre 14 e liste oltre i tetti (5000 partite, 2000 giocatori/eventi, 1000 squadre) sono scartati. Una partita, un giocatore, un evento o una squadra senza id valido si scarta e viene contata. Un test con partite vere generate (testi con apostrofi, virgolette, `<b>`, emoji, note a capo) verifica che **i dati legittimi non cambiano di una virgola**.
+
+**Integrità.** Un backup v2 il cui `checksum` non torna (modificato o danneggiato) è rifiutato: «Backup danneggiato: il controllo di integrità non è superato.».
+
+**Unisci / Ripristina tutto.**
+- *Unisci* = ciò che l'importazione ha sempre fatto (aggiunge solo ciò che manca; stesso ordine, stesse regole, stessi messaggi).
+- *Ripristina tutto* sostituisce i dati con quelli del file; le partite che c'erano e nel file non ci sono finiscono in `S.dels` (serviranno alla sincronizzazione); le impostazioni del file si applicano se valide (la squadra del filtro deve esistere).
+- **Quando compare la scelta:** quando si importa **un solo backup completo** (.json) e sul telefono ci sono già dati. Con l'archivio vuoto (es. telefono nuovo) o con più file/PDF si unisce direttamente, senza chiedere.
+- **Prima di cambiare i dati** se ne salva una copia: nelle copie automatiche («Prima di un'importazione») oppure, se IndexedDB non c'è, in `ult-stats2.preimport`.
+- Messaggi: aggiunto « · N scartate» (partite non valide), « · N valori non validi rimossi», «Nessuna partita importata» (se tutte scartate).
+
+**File:** nuovo `app/js/34a-backup-importa.js` (spostati qui `backupDl`, `readPdf`→`impRead`, il gestore del file); `36a` ha il foglio «Importare il backup?»; `33` ha `impmerge`/`impall`/`impno`.
+
+**Test:** 14 unitari nuovi (`tests/unit/backup.test.mjs`); i test sull'importazione ora passano da un adattatore (`readPdf` nell'originale, `impRead`+`impPrepare` nell'app) così girano su entrambi; S4 esteso (scelta, annulla, ripristina tutto, unisci), S5: A3 «sicuro» (nessun elemento iniettato), S8/S1: file di backup v2 approvati; 1 screenshot nuovo (3 formati).
 

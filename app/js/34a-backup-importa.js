@@ -1,0 +1,101 @@
+/* ---- backup (formato 2) e importazione sicura ----
+   Il backup è un file .json con rosa, eventi, squadre, partite e alcune impostazioni.
+   Formato 2 = formato 1 + un'intestazione e un controllo di integrità: le chiavi di prima sono rimaste dov'erano,
+   quindi anche le versioni precedenti dell'app (e l'originale) lo leggono. */
+const BK_FORMAT='frisbee-stats-backup';
+let IMP=null;   /* importazione che aspetta una scelta (Unisci / Ripristina tutto): {c: dati ripuliti, bad: file non validi, sum: file danneggiati} */
+const impSum=o=>h53(JSON.stringify([o.roster,o.events,o.teams,o.pf,o.games,o.settings])).toString(36);
+function backupBuild(){
+ const settings={};['glass','cat','tf'].forEach(k=>{if(S[k]!=null)settings[k]=S[k]});settings.exc=(S.exc||[]).slice();
+ const body={roster:S.roster,events:S.events,teams:S.teams,pf:S.pf,games:S.games.map(g=>Object.assign({},g,{cur:null,sel:[],ov:null})),settings};
+ return Object.assign({v:2,format:BK_FORMAT,version:2,app:'Frisbee Stats',schema:SCHEMA,exportedAt:new Date().toISOString(),counts:{games:body.games.length,roster:body.roster.length,events:body.events.length,teams:body.teams.length},checksum:impSum(body)},body)}
+async function backupDl(){try{const blob=new Blob([JSON.stringify(backupBuild())],{type:'application/json'});const r=await saveFile('frisbee-backup-'+new Date().toISOString().slice(0,10)+'.json',blob);return r.status==='declined'?'Download annullato':'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
+
+/* ---- pulizia dei dati letti da file ----
+   Nell'HTML gli identificativi finiscono dentro attributi senza escape: un file costruito ad arte potrebbe inserire elementi nella pagina.
+   Regola: i campi di testo libero (nome, data, ora, note, numero: la app li mostra sempre con esc()) restano come sono; ogni altro testo
+   (id, riferimenti, valori come 'goal' o 'O') deve usare solo lettere, cifre e pochi segni, altrimenti viene tolto. Una partita senza id valido si scarta. */
+const IMP_SAFE=/^[A-Za-z0-9_ .:+#\/@-]{0,200}$/,IMP_ID=/^[A-Za-z0-9_-]{1,64}$/;
+const IMP_FREE=['name','date','time','notes','num'];
+const IMP_CAP={games:5000,roster:2000,events:2000,teams:1000,arr:2000,text:500,depth:14};
+function impClean(v,key,d,st){
+ if(d>IMP_CAP.depth){st.fields++;return undefined}
+ if(v===null||typeof v==='boolean')return v;
+ if(typeof v==='number')return isFinite(v)?v:(st.fields++,undefined);
+ if(typeof v==='string'){if(IMP_FREE.includes(key))return v.length>IMP_CAP.text?v.slice(0,IMP_CAP.text):v;return IMP_SAFE.test(v)?v:(st.fields++,undefined)}
+ if(Array.isArray(v)){const out=[];v.slice(0,IMP_CAP.arr).forEach(x=>{const c=impClean(x,key,d+1,st);if(c!==undefined)out.push(c)});if(v.length>IMP_CAP.arr)st.fields++;return out}
+ if(typeof v==='object'){const o={};Object.keys(v).forEach(k=>{
+   if(k==='__proto__'||k==='constructor'||k==='prototype'||!IMP_SAFE.test(k)){st.fields++;return}   /* anche i nomi dei campi finiscono nell'HTML (es. gli id nelle note dei giocatori) */
+   const c=impClean(v[k],k,d+1,st);if(c!==undefined)o[k]=c});return o}
+ return undefined}
+const impObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const impOkId=x=>impObj(x)&&typeof x.id==='string'&&IMP_ID.test(x.id);
+/* pul: {o, pdf} letto da impRead → dati puliti + quanto è stato scartato. Le regole di validità sono quelle di sempre (id, punti e rosa per le partite, membri per le squadre). */
+function impPrepare(p){const st={fields:0},disc={games:0,roster:0,events:0,teams:0},o=p.o||{};
+ const pick=(a,cap,ok,k)=>{const L=Array.isArray(a)?a:[];if(L.length>cap)disc[k]+=L.length-cap;const out=[];
+  L.slice(0,cap).forEach(x=>{const f0=st.fields,c=impClean(x,'',0,st);if(ok(c))out.push(c);else{disc[k]++;st.fields=f0}});   /* un elemento scartato conta una volta sola, non anche per i suoi campi */
+  return out};
+ const roster=p.pdf?[]:pick(o.roster,IMP_CAP.roster,impOkId,'roster');
+ const events=p.pdf?[]:pick(o.events,IMP_CAP.events,impOkId,'events');
+ const teams=p.pdf?[]:pick(o.teams,IMP_CAP.teams,t=>impOkId(t)&&Array.isArray(t.mem),'teams');
+ const games=pick(o.games,IMP_CAP.games,g=>impOkId(g)&&Array.isArray(g.points)&&Array.isArray(g.roster),'games').map(g=>Object.assign({},g,{cur:null,sel:[],ov:null,tos:g.tos||[],tmax:g.tmax==null?2:Math.min(2,g.tmax)}));
+ games.forEach(g=>{if(g.evo&&!impOkId(g.evo))delete g.evo});
+ const sx=impObj(o.settings)?impClean(o.settings,'settings',0,st):{},settings={};
+ if(typeof sx.glass==='number')settings.glass=Math.max(0,Math.min(100,sx.glass));
+ if(sx.cat==='M'||sx.cat==='O')settings.cat=sx.cat;
+ if(typeof sx.tf==='string'&&IMP_ID.test(sx.tf))settings.tf=sx.tf;
+ if(Array.isArray(sx.exc))settings.exc=sx.exc.filter(x=>typeof x==='string'&&IMP_ID.test(x));
+ return{roster,events,teams,games,settings,full:!p.pdf,exportedAt:typeof o.exportedAt==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(o.exportedAt)?Date.parse(o.exportedAt):null,disc,fields:st.fields,dropped:disc.games+disc.roster+disc.events+disc.teams}}
+async function impRead(f){
+ if(f.size>60e6)throw new Error('big');
+ if(/\.json$/i.test(f.name)||f.type==='application/json'){const o=JSON.parse(await f.text());
+  if(impObj(o)&&o.format===BK_FORMAT&&o.checksum&&impSum(o)!==o.checksum)throw new Error('sum');   /* file modificato o danneggiato */
+  return{o,pdf:false}}
+ const b=new Uint8Array(await f.arrayBuffer());let s='';
+ for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
+ const m=s.match(/FRISBEESTATS1:([A-Za-z0-9+\/=]+)/);if(!m)throw new Error('nodata');
+ return{o:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))),pdf:true}}
+
+/* Unisci: aggiunge solo ciò che manca (è ciò che l'importazione ha sempre fatto). Ritorna {add, dup} = partite aggiunte / già presenti. */
+function impMerge(c){let add=0,dup=0;
+ c.roster.forEach(r=>{if(!S.roster.some(x=>x.id===r.id))S.roster.push(r)});
+ c.events.forEach(e=>{if(!S.events.some(x=>x.id===e.id))S.events.push(e)});
+ c.teams.forEach(t=>{if(!S.teams.some(x=>x.id===t.id))S.teams.push(Object.assign({nums:{}},t))});
+ c.games.forEach(g0=>{const g=Object.assign({},g0);if(S.games.some(x=>x.id===g.id))dup++;else{S.dels=(S.dels||[]).filter(x=>x!==g.id);if(g.evo&&!S.events.some(e=>e.id===g.evo.id))S.events.push(g.evo);delete g.evo;S.games.unshift(g);add++}});
+ return{add,dup}}
+/* Ripristina tutto: i dati diventano quelli del file. Le partite che c'erano e non sono nel file risultano eliminate (S.dels). */
+function impRestore(c){const was=S.games.map(g=>g.id),now=c.games.map(g=>g.id);
+ S.roster=c.roster.slice();S.events=c.events.slice();S.teams=c.teams.map(t=>Object.assign({nums:{}},t));
+ S.games=c.games.map(g=>{const x=Object.assign({},g);delete x.evo;return x});
+ S.dels=(S.dels||[]).filter(x=>!now.includes(x)).concat(was.filter(x=>!now.includes(x)&&!(S.dels||[]).includes(x)));
+ S.tm=null;S.evId=null;S.nf=null;S.tf=null;S.exc=[];
+ const st=c.settings;if(st.glass!=null)S.glass=st.glass;if(st.cat)S.cat=st.cat;if(st.tf&&S.teams.some(t=>t.id===st.tf))S.tf=st.tf;if(st.exc)S.exc=st.exc.filter(id=>now.includes(id));
+ return{games:S.games.length,roster:S.roster.length}}
+const impMsg=(add,dup,bad,sum,drop,fields)=>{let m;
+ if(add)m='Importate '+add+(add===1?' partita':' partite')+(dup?' ('+dup+' già presenti)':'')+(bad?' · '+bad+' PDF non validi':'');
+ else if(dup)m='Partite già presenti: nessuna importata.';
+ else if(sum)m='Backup danneggiato: il controllo di integrità non è superato.';
+ else if(drop)m='Nessuna partita importata';
+ else m='PDF non valido: servono i PDF scaricati da questa app (dopo questo aggiornamento).';
+ return m+(drop?' · '+drop+(drop===1?' scartata':' scartate'):'')+(fields?' · '+fields+(fields===1?' valore non valido rimosso':' valori non validi rimossi'):'')};
+const impAfter=()=>{S.tab='home';S.gid=null;normS();fixNums();fixTies();save()};
+/* prima di cambiare i dati con un'importazione se ne conserva una copia: nelle copie automatiche, o (se non ci sono) nella memoria del telefono */
+async function impBackupFirst(){if(archEmpty())return;
+ if(ARCH.ok)try{await Promise.race([archSnapshot('prima-import','Prima di un’importazione',JSON.stringify(S)),new Promise(r=>setTimeout(r,2500))])}catch(e){}   /* se il browser si blocca non si resta in attesa */
+ else storedSafetyCopy('preimport',JSON.stringify(S))}
+async function impApply(mode){const m=IMP;IMP=null;if(!m)return;await impBackupFirst();let msg;
+ if(mode==='restore'){const r=impRestore(m.c);impAfter();try{applyGlass()}catch(e){}
+  msg='Backup ripristinato: '+r.games+(r.games===1?' partita':' partite')+' · '+r.roster+(r.roster===1?' giocatore':' giocatori')+(m.c.dropped?' · '+m.c.dropped+' scartati':'')+(m.c.fields?' · '+m.c.fields+(m.c.fields===1?' valore non valido rimosso':' valori non validi rimossi'):'')}
+ else{const r=impMerge(m.c);impAfter();msg=impMsg(r.add,r.dup,m.bad,m.sum,m.c.disc.games,m.c.fields)}
+ render();toast(msg)}
+/* file scelti dall'utente (PDF dell'app o backup .json) */
+async function impFiles(fs){let bad=0,sum=0;const cs=[];
+ for(const f of fs){try{cs.push(impPrepare(await impRead(f)))}catch(err){bad++;if(err&&err.message==='sum')sum++}}
+ /* un solo backup completo in un archivio che ha già dei dati: si chiede se unire o ripristinare */
+ if(fs.length===1&&cs.length===1&&cs[0].full&&cs[0].games.length&&!archEmpty()){IMP={c:cs[0],bad,sum};SHEET={k:'imp'};render();return}
+ await impBackupFirst();
+ let add=0,dup=0,drop=0,fl=0;
+ cs.forEach(c=>{const r=impMerge(c);add+=r.add;dup+=r.dup;drop+=c.disc.games;fl+=c.fields;if(!c.games.length)bad++});   /* senza partite valide il file conta come non valido, ma rosa/eventi/squadre restano uniti, come sempre */
+ impAfter();render();
+ toast(impMsg(add,dup,bad,sum,drop,fl))}
+document.getElementById('pdfin').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';impFiles(fs)});

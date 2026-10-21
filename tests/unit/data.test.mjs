@@ -1,7 +1,7 @@
 // Dati: normalizzazione, migrazione dal formato vecchio, archivio corrotto, salvataggio, backup JSON, import JSON/PDF.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadApp } from './helpers/load-original.mjs';
+import { loadApp, TARGET } from './helpers/load-original.mjs';
 import { E, mkPoint, mkGame } from '../fixtures/builders.mjs';
 import { REF } from './helpers/ref-game.mjs';
 
@@ -11,7 +11,12 @@ const APP_ONLY = { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda sa
 const ROSTER = ['a', 'b', 'c', 'd'].map((id, i) => ({ id, name: id.toUpperCase(), num: i + 1, role: null, line: null, gen: null }));
 const STATE = () => ({ roster: ROSTER, games: [Object.assign(REF(), { id: 'g1', name: 'vs Torino', tend: 301000 })], events: [{ id: 'e1', name: 'Torneo' }], teams: [{ id: 't1', name: 'Open A', cat: 'O', mode: null, mem: ['a', 'b'], nums: { a: 11 } }], tmv: 1 });
 const fakeFile = (name, type, content) => ({ name, type, text: async () => content, arrayBuffer: async () => (typeof content === 'string' ? Buffer.from(content, 'latin1') : content).buffer.slice((typeof content === 'string' ? Buffer.from(content, 'latin1') : content).byteOffset, (typeof content === 'string' ? Buffer.from(content, 'latin1') : content).byteOffset + (typeof content === 'string' ? Buffer.from(content, 'latin1') : content).byteLength) });
-const readPdf = async (app, f) => { app.sb.__f = f; return JSON.parse(JSON.stringify(await app.ev('readPdf(__f)'))); };
+// Lettura di un file: nell'originale è readPdf(); nell'app è impRead → impPrepare, con rosa/eventi/squadre uniti subito (come faceva readPdf)
+// e le partite restituite; senza partite valide errore "nodata".
+const readPdf = async (app, f) => { app.sb.__f = f;
+  if (TARGET === 'original') return JSON.parse(JSON.stringify(await app.ev('readPdf(__f)')));
+  return JSON.parse(JSON.stringify(await app.ev(`(async()=>{const c=impPrepare(await impRead(__f));impMerge(Object.assign({},c,{games:[]}));if(!c.games.length)throw new Error('nodata');return c.games})()`)));
+};
 
 test('avvio: lo stato salvato viene letto e normalizzato', () => {
   const app = loadApp({ state: STATE() }), S = app.S();
@@ -206,8 +211,9 @@ test('backup JSON: contenuto e forma (via saveFile)', APP_ONLY, async () => {
   assert.equal(await app.ev('backupDl()'), 'Backup pronto ✓');
   assert.match(saved.name, /^frisbee-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const j = JSON.parse(await saved.text());
-  assert.deepEqual(Object.keys(j), ['v', 'roster', 'events', 'teams', 'pf', 'games']);
-  assert.equal(j.v, 1); assert.equal(j.games.length, 1); assert.equal(j.games[0].cur, null); assert.deepEqual(j.games[0].sel, []); assert.equal(j.games[0].ov, null);
+  // formato 2 = formato 1 + intestazione: le chiavi di prima ci sono tutte (così l'originale lo legge ancora)
+  assert.deepEqual(Object.keys(j), ['v', 'format', 'version', 'app', 'schema', 'exportedAt', 'counts', 'checksum', 'roster', 'events', 'teams', 'pf', 'games', 'settings']);
+  assert.equal(j.v, 2); assert.equal(j.format, 'frisbee-stats-backup'); assert.equal(j.games.length, 1); assert.equal(j.games[0].cur, null); assert.deepEqual(j.games[0].sel, []); assert.equal(j.games[0].ov, null);
 });
 
 test('backup: se l\'utente annulla il messaggio lo dice', APP_ONLY, async () => {

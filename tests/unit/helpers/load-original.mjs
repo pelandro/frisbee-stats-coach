@@ -9,8 +9,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 export const ORIGINAL = path.join(ROOT, 'original/frisbee-stats-coach-original.html');
 // Quale codice provare: l'originale congelato (default) oppure l'app in sviluppo (APP_TARGET=app).
 export const TARGET = process.env.APP_TARGET === 'app' ? 'app' : 'original';
-function sourceJs() {
-  if (TARGET === 'app') {
+function sourceJs(target = TARGET) {
+  if (target === 'app') {
     const idx = fs.readFileSync(path.join(ROOT, 'app/index.html'), 'utf8');
     return [...idx.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => fs.readFileSync(path.join(ROOT, 'app', m[1]), 'utf8')).join('');
   }
@@ -21,8 +21,8 @@ function sourceJs() {
 // Oggetto "universale": qualunque proprietà/chiamata restituisce se stesso (copre document.getElementById(..).addEventListener(..)).
 const noop = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : noop, apply: () => noop, construct: () => noop, set: () => true });
 
-export function loadApp({ state = null, raw = null, legacy = null, claude = null, storageThrows = false, preStore = null } = {}) {
-  let js = sourceJs();
+export function loadApp({ state = null, raw = null, legacy = null, claude = null, storageThrows = false, preStore = null, target = TARGET } = {}) {
+  let js = sourceJs(target);
   // l'avvio (render(), initDb() nell'originale, registrazione del service worker nell'app) non va eseguito: si taglia da `render();` in poi
   const at = js.lastIndexOf('\nrender();\n');
   if (at < 0) throw new Error('struttura finale dello script inattesa');

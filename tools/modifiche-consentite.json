@@ -1,10 +1,10 @@
 {
  "_nota": "File di app/ che possono differire dalla divisione fedele dell'originale (Fase 1), con la fase che li ha cambiati. Qualsiasi altra differenza fa fallire tools/verify-split.mjs.",
  "modificati": {
-  "index.html": "Fase 2: script js/00-piattaforma-file.js · Fase 4: titolo, meta PWA/iOS, manifest, icone, js/41-pwa.js · Fase 3: js/02a, 02b, 36a, css/14",
+  "index.html": "Fase 2: script js/00-piattaforma-file.js · Fase 4: titolo, meta PWA/iOS, manifest, icone, js/41-pwa.js · Fase 3: js/02a, 02b, 36a, css/14 · Fase 3.3: js/34a",
   "js/22-esporta-pdf.js": "Fase 2: pdfDownload usa saveFile() invece di window.claude.downloads",
-  "js/33-gestore-click.js": "Fase 2: Salva ora / Riprova online senza cloud di Claude · Fase 2: Salva ora/Riprova online · Fase 3.1: azioni dei pannelli, Salva ora con blocco · Fase 3.2: azioni copie automatiche",
-  "js/34-persistenza-cloud.js": "Fase 2: rimossi initDb/pushAll (db e user di Claude); backupDl usa saveFile() · Fase 3.2: bottone Copie automatiche, lsRebuild",
+  "js/33-gestore-click.js": "Fase 2: Salva ora / Riprova online senza cloud di Claude · Fase 2: Salva ora/Riprova online · Fase 3.1: azioni dei pannelli, Salva ora con blocco · Fase 3.2: azioni copie automatiche · Fase 3.3: Unisci/Ripristina tutto",
+  "js/34-persistenza-cloud.js": "Fase 2: rimossi initDb/pushAll (db e user di Claude); backupDl usa saveFile() · Fase 3.2: bottone Copie automatiche, lsRebuild · Fase 3.3: backupDl, readPdf e importazione spostati in js/34a-backup-importa.js",
   "js/40-avvio.js": "Fase 2: rimosso initDb() all'avvio · Fase 3.2: archBoot() dopo il primo disegno",
   "js/03-stato-dati.js": "Fase 3.1: lettura protetta dell'archivio, schema versionato · Fase 3.2: BOOTST, pannelli bloccanti",
   "js/05-helper-partita.js": "Fase 3.1: save() usa persistLocal() · Fase 3.2: archSched() a ogni salvataggio",
@@ -31,6 +31,7 @@
   "js/02a-archivio-base.js": "Fase 3.1: chiavi, schema, lettura protetta, quarantena, persistLocal",
   "js/36a-archivio-pannelli.js": "Fase 3.1: pannelli dell'archivio e recupero dei dati illeggibili",
   "js/02b-archivio-copie.js": "Fase 3.2: seconda copia nel browser (IndexedDB), copie automatiche, recupero",
-  "css/14-archivio.css": "Fase 3.2: bottone a tutta larghezza nella card Salvataggio"
+  "css/14-archivio.css": "Fase 3.2: bottone a tutta larghezza nella card Salvataggio",
+  "js/34a-backup-importa.js": "Fase 3.3: backup formato 2 (intestazione + checksum), importazione con pulizia dei dati, Unisci / Ripristina tutto"
  }
 }

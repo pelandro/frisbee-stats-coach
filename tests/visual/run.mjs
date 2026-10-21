@@ -73,6 +73,7 @@ for (const cfg of CONFIGS) {
       await h.page.evaluate(async () => { await ARCH.boot; await archIdle(); });
       await h.act('tab', 'team'); await h.act('snaplist'); await shot('copie-automatiche');
       await h.act('snapq', await h.page.evaluate(() => ARCH.snaps[0].id)); await shot('ripristina-copia');
+      await h.importFile('backup.json', Buffer.from(await h.page.evaluate(() => JSON.stringify(backupBuild()))), 'application/json'); await shot('importa-backup');
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }
   if (h.errors.length) { failed++; console.log(`✗ [${cfg.name}] errori nella pagina: ${h.errors.slice(0, 2).join(' | ')}`); }
