@@ -1,4 +1,17 @@
-function repDoc(id){const sp=PER,sx=CTX;PER='all';CTX='all';try{return repDoc0(id)}finally{PER=sp;CTX=sx}}
+import {S, UI} from './00a-stato.js';
+import {dec, esc, fpm} from './01-util.js';
+import {TM} from './03-stato-dati.js';
+import {mixc, pfCol} from './04-tema.js';
+import {allPts, bk, dur, fmt, isEnd, nm, pct, sc} from './05-helper-partita.js';
+import {score} from './06-regole-partita.js';
+import {stats, teamNums} from './07-statistiche.js';
+import {evText, tOf} from './08-vista-home.js';
+import {agg, inc, lineData, lnMin, lnName} from './16-aggregati-linee.js';
+import {grpRows} from './19-vista-generali.js';
+import {isMx} from './24-regole-mixed.js';
+import {cmpData, genData, genRows, locData, majData} from './27-statistiche-avanzate.js';
+import {srt} from './35-vista-tabella-giocatori.js';
+export function repDoc(id){const sp=UI.PER,sx=UI.CTX;UI.PER='all';UI.CTX='all';try{return repDoc0(id)}finally{UI.PER=sp;UI.CTX=sx}}
 function grpPdf(H,T,N){const mk=(t,rows)=>rows.length?H(t)+T(['','Partite','V-P','Mete','Hold','Break','Clean'],rows.map(r=>[esc(r.name)+(t==='Per avversario'&&r.sc?' ('+r.sc+')':''),r.np,r.w+'-'+r.l,r.gf+'-'+r.ga,r.hold,r.brk,r.cl])):'';
  return mk('Per evento',S.events.length?grpRows('e'):[])+mk('Per avversario',grpRows('o'))+(grpRows('o').length||S.events.length?N('Mete = segnate-subite · Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean = hold senza turnover.'):'')}
 function repDoc0(id){
@@ -29,4 +42,4 @@ function repDoc0(id){
   const det=p.events.filter(e=>['pull','to','opp','def','inj','goal'].includes(e.t)).map(evText).concat(tm,mk?['Giocate: '+mk]:[]).join('<br>');
   return[i+1,(p.type==='D'?'Difesa':'Attacco')+(p.z?' (zona)':'')+(p.maj?' · magg. '+(p.maj==='M'?'uomini':'donne'):''),p.t1?fmt(p.t1-p.t0):'–',isEnd(p)?(sc(p)?(p.type==='D'?'Break fatto':'Goal'):(p.type==='O'?'Break subito':'Subita')):'In corso',p.players.map(id=>esc(nm(id))).join(', '),det||'–']}),{al:'l',bk:allPts(g).map(bk)});
  return `<div id='repdoc' style='font-family:-apple-system,Helvetica,Arial,sans-serif;color:#111;background:#fff;padding:14px'><h2 style='margin:0;color:${PD}'>${title}</h2><div data-k='sub' style='font-size:13px;color:#444'>${sub}</div>${H('Squadra')}${team}${H('Giocatori')}${pl}${N('Mete = mete giocate (M.Att / M.Dif = mete partite in attacco / in difesa) · +/- = goal + assist + difese - turnover · TO = turnover · Pull = dentro / totali · Il Callahan vale come goal e come assist.')}${H('Giocatori · statistiche avanzate')}${adv}${N((all?'Mete/partita = media delle mete giocate nelle partite in cui il giocatore era presente · ':'')+'G+A/meta = goal + assist per meta giocata · TO centro / TO in meta = dove è avvenuto il turnover.')}${gen}${lnp}${cmp}${loc}${all?grpPdf(H,T,N):''}${H(all?'Partite':'Riepilogo mete')}${third}${all?'':N('Verde = break fatto · Rosso = break subito')}${!all&&g.notes?H('Note sulla partita')+`<div data-k='p' style='font-size:13px;white-space:pre-wrap;line-height:1.5'>${esc(g.notes)}</div>`:''}</div>`}
-function repHtml(){return `<div style='position:fixed;inset:0;z-index:30;background:#fff;color:#111;overflow:auto;padding-top:env(safe-area-inset-top,0px)'><div class='norp' style='position:sticky;top:0;background:#f2f4f7;padding:10px;display:flex;gap:8px;border-bottom:1px solid #ccc'><button data-a='repx' style='flex:none;color:#111;background:#fff'>✕ Chiudi</button><button data-a='copyrep' style='flex:1;color:#111;background:#fff'>Copia</button><button data-a='pdf' data-v='${REP}' style='flex:1;color:#fff;background:${pfCol()[0]};border-color:${pfCol()[0]}'>⬇ Scarica PDF</button></div><div class='norp' style='padding:8px 14px;font-size:13px;color:#555'>${repMsg||'Tocca Scarica PDF per salvare il riassunto, oppure Copia per incollarlo in Note o Pages.'}</div>${repDoc(REP)}</div>`}
+export function repHtml(){return `<div style='position:fixed;inset:0;z-index:30;background:#fff;color:#111;overflow:auto;padding-top:env(safe-area-inset-top,0px)'><div class='norp' style='position:sticky;top:0;background:#f2f4f7;padding:10px;display:flex;gap:8px;border-bottom:1px solid #ccc'><button data-a='repx' style='flex:none;color:#111;background:#fff'>✕ Chiudi</button><button data-a='copyrep' style='flex:1;color:#111;background:#fff'>Copia</button><button data-a='pdf' data-v='${UI.REP}' style='flex:1;color:#fff;background:${pfCol()[0]};border-color:${pfCol()[0]}'>⬇ Scarica PDF</button></div><div class='norp' style='padding:8px 14px;font-size:13px;color:#555'>${UI.repMsg||'Tocca Scarica PDF per salvare il riassunto, oppure Copia per incollarlo in Note o Pages.'}</div>${repDoc(UI.REP)}</div>`}

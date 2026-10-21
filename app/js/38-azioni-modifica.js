@@ -1,27 +1,39 @@
-function act2(b){
+import {S, UI} from './00a-stato.js';
+import {gnum, TM, tnum} from './03-stato-dati.js';
+import {allPts, G, isEnd, sc} from './05-helper-partita.js';
+import {defDay} from './08-vista-home.js';
+import {EVN} from './14-scorrimento-menu.js';
+import {mkCfm} from './15-conferme-selettori.js';
+import {toast} from './21-avvisi.js';
+import {DRAFT} from './26-filtri.js';
+import {tmoCan, tmoH} from './29-regole-varie.js';
+import {fromISO} from './30-icone-navigazione.js';
+import {haptic} from './31-effetti.js';
+import {putEv, retype} from './36-regole-modifica.js';
+export function act2(b){
  const a=b.dataset.a,v=b.dataset.v,g=S.gid?G():null,i=b.dataset.i!=null?+b.dataset.i:null;
- if((a==='pl'&&!PLY)||(a==='ed'&&ED===null))BACKY=window.scrollY;
- if(['tab','opg','back','evo','evx','ed','pl','nfc','newg'].includes(a))NAVY=0;
- else if(a==='plx'||a==='edx'){NAVY=BACKY||0;BACKY=null}
- if(a==='tab'||a==='back'||a==='opg'){ED=null;PLY=null}
- if(a==='pl'){PLY=v}
- else if(a==='plx'){PLY=null}
- else if(a==='sort'){SORT=SORT.k===v?{k:v,d:-SORT.d}:{k:v,d:v==='name'?1:-1}}
+ if((a==='pl'&&!UI.PLY)||(a==='ed'&&UI.ED===null))UI.BACKY=window.scrollY;
+ if(['tab','opg','back','evo','evx','ed','pl','nfc','newg'].includes(a))UI.NAVY=0;
+ else if(a==='plx'||a==='edx'){UI.NAVY=UI.BACKY||0;UI.BACKY=null}
+ if(a==='tab'||a==='back'||a==='opg'){UI.ED=null;UI.PLY=null}
+ if(a==='pl'){UI.PLY=v}
+ else if(a==='plx'){UI.PLY=null}
+ else if(a==='sort'){UI.SORT=UI.SORT.k===v?{k:v,d:-UI.SORT.d}:{k:v,d:v==='name'?1:-1}}
  else if(g){
-  const p=ED!==null?allPts(g)[ED]:null;
-  if(a==='ed'){ED=i;P=null}
-  else if(a==='edx'){ED=null;P=null}
-  else if(p&&a==='etyp'){p.type=v;if(ED===0){g.first=v;retype(g)}}
+  const p=UI.ED!==null?allPts(g)[UI.ED]:null;
+  if(a==='ed'){UI.ED=i;UI.P=null}
+  else if(a==='edx'){UI.ED=null;UI.P=null}
+  else if(p&&a==='etyp'){p.type=v;if(UI.ED===0){g.first=v;retype(g)}}
   else if(p&&a==='ezone')p.z=(v==='z');
   else if(p&&a==='epl'){if(p.players.includes(v)){p.players=p.players.filter(x=>x!==v);if(p===g.cur)p.field=p.field.filter(x=>x!==v)}else{p.players.push(v);if(p===g.cur&&p.field.length<(g.maxp||5))p.field.push(v)}}
   else if(p&&a==='edel'){const e=p.events[i];if(e&&!(isEnd(p)&&i===p.events.length-1)){const ps=JSON.stringify(p),nm0=EVN[e.t]||['Evento',0];if(e.t==='inj'&&p===g.cur){p.field=p.field.map(x=>x===e.i?e.o:x);if(e.n)p.players=p.players.filter(x=>x!==e.i)}p.events.splice(i,1);haptic(1);toast(nm0[0]+(nm0[1]?' eliminata':' eliminato'),{undo:()=>{const o=JSON.parse(ps);Object.keys(p).forEach(k=>delete p[k]);Object.assign(p,o)}})}}
   else if(p&&a==='eup'){if(i>0){const t=p.events[i-1];p.events[i-1]=p.events[i];p.events[i]=t}}
   else if(p&&a==='edown'){const lim=isEnd(p)?p.events.length-2:p.events.length-1;if(i<lim){const t=p.events[i+1];p.events[i+1]=p.events[i];p.events[i]=t}}
-  else if(p&&a==='eedit'){const e=p.events[i];P={k:e.t==='to'?'to1':e.t==='goal'?'g1':e.t==='pull'?'pl1':e.t==='inj'?'in1':'d1',ed:{pi:ED,ei:i}}}
-  else if(p&&a==='eadd'){const ed={pi:ED,ei:-1};if(v==='opp')putEv(p,ed,{t:'opp'});else P={k:v==='to'?'to1':v==='def'?'d1':v==='inj'?'in1':'pl1',ed}}
-  else if(p&&a==='eres'){if(v==='them'&&sc(p)){p.events[p.events.length-1]={t:'them'};retype(g)}else if(v==='goal'&&!sc(p))P={k:'g1',ed:{pi:ED,ei:p.events.length-1}}}
-  else if(p&&a==='epdel')CFM=mkCfm('epdel',ED);
-  else if(a==='etmo'){if(ED!==null&&tmoCan(g,v,ED))g.tos.push({team:v,pt:ED,h:tmoH(g,ED)})}
+  else if(p&&a==='eedit'){const e=p.events[i];UI.P={k:e.t==='to'?'to1':e.t==='goal'?'g1':e.t==='pull'?'pl1':e.t==='inj'?'in1':'d1',ed:{pi:UI.ED,ei:i}}}
+  else if(p&&a==='eadd'){const ed={pi:UI.ED,ei:-1};if(v==='opp')putEv(p,ed,{t:'opp'});else UI.P={k:v==='to'?'to1':v==='def'?'d1':v==='inj'?'in1':'pl1',ed}}
+  else if(p&&a==='eres'){if(v==='them'&&sc(p)){p.events[p.events.length-1]={t:'them'};retype(g)}else if(v==='goal'&&!sc(p))UI.P={k:'g1',ed:{pi:UI.ED,ei:p.events.length-1}}}
+  else if(p&&a==='epdel')UI.CFM=mkCfm('epdel',UI.ED);
+  else if(a==='etmo'){if(UI.ED!==null&&tmoCan(g,v,UI.ED))g.tos.push({team:v,pt:UI.ED,h:tmoH(g,UI.ED)})}
   else if(a==='gadd'){const r=S.roster.find(x=>x.id===v);if(r&&!g.roster.some(x=>x.id===r.id))g.roster.push({id:r.id,name:r.name,num:gnum(g,r),role:r.role||null,line:r.line||null,gen:r.gen||null})}
   else if(a==='gname'){const n=((document.getElementById('gn2')||{}).value||'').trim();if(n)g.name=n;g.date=fromISO(((document.getElementById('gd2')||{}).value||'').trim());g.time=((document.getElementById('gt2')||{}).value||'').trim()||null;['gn2','gd2','gt2'].forEach(k=>delete DRAFT[k]);toast('Dati partita salvati ✓')}
   else if(a==='gev'){g.ev=v||null;g.day=v?(g.day||defDay(v)):null}
@@ -33,7 +45,7 @@ function act2(b){
   else if(a==='gmode'){g.mode=v;g.maxp=v==='beach'?5:7;g.cap=v==='beach'?13:15}
   else if(a==='gfirst'){g.first=v;if(g.points[0])g.points[0].type=v;else if(g.cur)g.cur.type=v;retype(g)}
   else if(a==='ghalf'){const n=g.points.length;let h=g.half==null?0:g.half;h=v==='+'?Math.min(n,h+1):h-1;g.half=h>0?h:null;retype(g)}
-  else if((a==='mku'||a==='mkd')&&P&&P.k==='mk'){const pt=allPts(g)[P.i];pt.marks=pt.marks||{};const l=(pt.marks[P.s]||[]).slice();if(a==='mku')l.push(v);else{const k=l.lastIndexOf(v);if(k>=0)l.splice(k,1)}pt.marks[P.s]=l}
-  else if(a==='reopen'){if(g.tend)CFM=mkCfm('reopen',g.id)}
+  else if((a==='mku'||a==='mkd')&&UI.P&&UI.P.k==='mk'){const pt=allPts(g)[UI.P.i];pt.marks=pt.marks||{};const l=(pt.marks[UI.P.s]||[]).slice();if(a==='mku')l.push(v);else{const k=l.lastIndexOf(v);if(k>=0)l.splice(k,1)}pt.marks[UI.P.s]=l}
+  else if(a==='reopen'){if(g.tend)UI.CFM=mkCfm('reopen',g.id)}
  }
 }

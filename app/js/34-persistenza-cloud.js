@@ -1,14 +1,25 @@
-let localOk=null,cloudErr='',cloud='off',APPVER='';const LS={};
-const cloudTxt=()=>cloud==='ok'?'☁ Salvataggio online attivo'+(localOk===false?' (memoria del telefono non disponibile)':''):cloud==='sync'?'☁ Salvataggio in corso…':cloud==='err'?'⚠ Salvataggio online non riuscito'+(cloudErr?' ('+cloudErr+')':'')+(localOk===false?'':': i dati restano sul telefono'):localOk===false?'⚠ Nessun salvataggio attivo'+(cloudErr?' ('+cloudErr+')':'')+': scarica un backup':'Dati salvati sul telefono'+(cloudErr?' · online non attivo ('+cloudErr+')':'');
-const lookCard=()=>{const v=S.glass==null?55:+S.glass;return `<h2>Aspetto</h2><div class="card"><div class="pch"><b>Effetto vetro</b><span class="mu" id="glassv">${glassLbl()}</span></div><input id="glassr" type="range" min="0" max="100" step="1" value="${v}" style="--rv:${v}%" aria-label="Trasparenza dell'effetto vetro"><div class="rlab mu"><span>Più trasparente</span><span>Più colorato</span></div><div class="mu fs12 mt8">Come su iOS 27: regola quanto si vede attraverso la barra in basso, i pulsanti e gli avvisi in vetro. Vale solo su questo dispositivo.</div></div>`};
+import {S, SYS} from './00a-stato.js';
+import {esc} from './01-util.js';
+import {META} from './02a-archivio-base.js';
+import {ARCH, archList, STOR} from './02b-archivio-copie.js';
+import {glassLbl} from './04-tema.js';
+import {archWhen} from './36a-archivio-pannelli.js';
+import {syBtn, syLines} from './36b-sync-pannelli.js';
+const LS={};
+const cloudTxt=()=>SYS.cloud==='ok'?'☁ Salvataggio online attivo'+(SYS.localOk===false?' (memoria del telefono non disponibile)':''):SYS.cloud==='sync'?'☁ Salvataggio in corso…':SYS.cloud==='err'?'⚠ Salvataggio online non riuscito'+(SYS.cloudErr?' ('+SYS.cloudErr+')':'')+(SYS.localOk===false?'':': i dati restano sul telefono'):SYS.localOk===false?'⚠ Nessun salvataggio attivo'+(SYS.cloudErr?' ('+SYS.cloudErr+')':'')+': scarica un backup':'Dati salvati sul telefono'+(SYS.cloudErr?' · online non attivo ('+SYS.cloudErr+')':'');
+export const lookCard=()=>{const v=S.glass==null?55:+S.glass;return `<h2>Aspetto</h2><div class="card"><div class="pch"><b>Effetto vetro</b><span class="mu" id="glassv">${glassLbl()}</span></div><input id="glassr" type="range" min="0" max="100" step="1" value="${v}" style="--rv:${v}%" aria-label="Trasparenza dell'effetto vetro"><div class="rlab mu"><span>Più trasparente</span><span>Più colorato</span></div><div class="mu fs12 mt8">Come su iOS 27: regola quanto si vede attraverso la barra in basso, i pulsanti e gli avvisi in vetro. Vale solo su questo dispositivo.</div></div>`};
 const fmtBytes=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1).replace('.',',')+' MB';
 const copTxt=()=>ARCH.ok?'Copie automatiche: '+archList().length+(STOR.usage?' · spazio usato '+fmtBytes(STOR.usage):''):'Copie automatiche: non disponibili';
 const bkTxt=()=>META.lb?'Ultimo backup: '+archWhen(META.lb):'Ultimo backup: mai';
-const saveCard=()=>`<h2>Salvataggio</h2><div class="card"><div class="mu">${cloudTxt()}</div><div class="mu mt4">Memoria del telefono: ${localOk===false?'non disponibile':'attiva'+(STOR.persisted?' · protetta':'')}</div><div class="mu mt4">${copTxt()}</div><div class="mu mt4">${bkTxt()}</div>${syLines()}<div class="grid mt12"><button class="pri" data-a="savenow">💾 Salva ora</button><button data-a="retrydb">🔄 Riprova online</button><button data-a="bkdl">⬇ Scarica backup</button><button data-a="impick">⬆ Importa backup / PDF</button></div><div class="grid g1 mt8"><button data-a="snaplist">🕘 Copie automatiche</button></div>${syBtn()}<p class="mu">Il backup (.json) contiene rosa, eventi e tutte le partite: puoi reimportarlo in qualsiasi momento.</p>${APPVER?`<div class="mu fs12">Versione dell\u2019app: ${esc(APPVER)}</div>`:''}</div>`;
+export const saveCard=()=>`<h2>Salvataggio</h2><div class="card"><div class="mu">${cloudTxt()}</div><div class="mu mt4">Memoria del telefono: ${SYS.localOk===false?'non disponibile':'attiva'+(STOR.persisted?' · protetta':'')}</div><div class="mu mt4">${copTxt()}</div><div class="mu mt4">${bkTxt()}</div>${syLines()}<div class="grid mt12"><button class="pri" data-a="savenow">💾 Salva ora</button><button data-a="retrydb">🔄 Riprova online</button><button data-a="bkdl">⬇ Scarica backup</button><button data-a="impick">⬆ Importa backup / PDF</button></div><div class="grid g1 mt8"><button data-a="snaplist">🕘 Copie automatiche</button></div>${syBtn()}<p class="mu">Il backup (.json) contiene rosa, eventi e tutte le partite: puoi reimportarlo in qualsiasi momento.</p>${SYS.APPVER?`<div class="mu fs12">Versione dell\u2019app: ${esc(SYS.APPVER)}</div>`:''}</div>`;
 const sig=x=>JSON.stringify(Object.assign({},x,{u:0}));
-function stamp(){S.games.forEach(g=>{const s=sig(g);if(LS[g.id]!==s){LS[g.id]=s;g.u=Date.now()}});const r=JSON.stringify([S.roster,S.events,S.pf,S.teams]);if(LS._r!==r){LS._r=r;S.ru=Date.now()}}
+export function stamp(){S.games.forEach(g=>{const s=sig(g);if(LS[g.id]!==s){LS[g.id]=s;g.u=Date.now()}});const r=JSON.stringify([S.roster,S.events,S.pf,S.teams]);if(LS._r!==r){LS._r=r;S.ru=Date.now()}}
 /* La sincronizzazione online è in 34b-sync-rete.js e 34c-sync-motore.js (schedSync() viene chiamata a ogni salvataggio). */
-const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)};
+export const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)};
 /* firme di partite e rosa: servono a capire cosa è cambiato a ogni salvataggio. Si rifanno quando i dati vengono sostituiti (ripristino di una copia). */
-function lsRebuild(){Object.keys(LS).forEach(k=>delete LS[k]);S.games.forEach(g=>{LS[g.id]=sig(g)});LS._r=JSON.stringify([S.roster,S.events,S.pf,S.teams])}
+export function lsRebuild(){Object.keys(LS).forEach(k=>delete LS[k]);S.games.forEach(g=>{LS[g.id]=sig(g)});LS._r=JSON.stringify([S.roster,S.events,S.pf,S.teams])}
+
+/* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
+export function init34(){
 lsRebuild();
+}

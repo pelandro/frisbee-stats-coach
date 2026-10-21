@@ -1,4 +1,12 @@
-function finishedHtml(g){
+import {S} from './00a-stato.js';
+import {esc} from './01-util.js';
+import {allPts, dur, fmt, pct} from './05-helper-partita.js';
+import {score} from './06-regole-partita.js';
+import {teamNums} from './07-statistiche.js';
+import {tOf} from './08-vista-home.js';
+import {trendHtml} from './25-vista-recap.js';
+import {notesCard} from './37-vista-modifica.js';
+export function finishedHtml(g){
  const[u,t]=score(g),n=teamNums(g),A=allPts(g);
  const res=u>t?'VITTORIA':'SCONFITTA',col=u>t?'#17845b':'#d0362a',col2=u>t?'#0e6545':'#a8261b';
  const evn=g.ev?(S.events.find(e=>e.id===g.ev)||{name:''}).name:'';

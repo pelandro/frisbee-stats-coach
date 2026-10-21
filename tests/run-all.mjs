@@ -11,7 +11,7 @@ const target = (extra[0] || '').replace('--target=', '') || (fs.existsSync(path.
 console.log(`Target dei test: ${target}`);
 process.env.APP_TARGET = target;
 const steps = [
-  ...(target === 'app' ? [['Struttura (app/ = originale + modifiche dichiarate)', ['node', 'tools/verify-split.mjs']], ['Controllo statico (variabili non definite)', ['node', 'tools/lint-app.mjs']]] : []),
+  ...(target === 'app' ? [['Controllo statico e struttura dei moduli (nomi, importazioni, avvio)', ['node', 'tools/lint-app.mjs']]] : []),
   ['Test unitari (logica e statistiche)', ['node', '--test', 'tests/unit/**/*.test.mjs']],
   ['Golden master (comportamento dell\'interfaccia)', ['node', 'tests/golden/run.mjs', ...extra]],
   ...(target === 'app' ? [['Schema SQL dell\'archivio online (Postgres vero in-process)', ['node', 'tests/sql/run.mjs']], ['Sicurezza (iniezione di HTML, Content-Security-Policy)', ['node', 'tests/security/run.mjs']], ['PWA (offline, installabilità, aggiornamento)', ['node', 'tests/pwa/run.mjs']]] : []),

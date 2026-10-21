@@ -1,5 +1,6 @@
 /* ---- molle stile iOS: curve "spring" come SwiftUI (response, dampingFraction) ---- */
-const SPR=(()=>{const mk=(resp,damp)=>{const k=Math.pow(2*Math.PI/resp,2),c=4*Math.PI*damp/resp,w0=Math.sqrt(k),z=c/(2*w0),wd=w0*Math.sqrt(Math.max(1e-6,1-z*z));
+
+export const SPR=(()=>{const mk=(resp,damp)=>{const k=Math.pow(2*Math.PI/resp,2),c=4*Math.PI*damp/resp,w0=Math.sqrt(k),z=c/(2*w0),wd=w0*Math.sqrt(Math.max(1e-6,1-z*z));
   const x=t=>z<1?1-Math.exp(-z*w0*t)*(Math.cos(wd*t)+z*w0/wd*Math.sin(wd*t)):1-(1+w0*t)*Math.exp(-w0*t);
   let T=0;for(let t=0;t<3;t+=.004){if(Math.abs(x(t)-1)>.0025)T=t}T=Math.max(.2,T+.004);
   const n=Math.min(70,Math.max(26,Math.round(T*64))),p=[];for(let i=0;i<=n;i++)p.push(+x(T*i/n).toFixed(4));p[n]=1;

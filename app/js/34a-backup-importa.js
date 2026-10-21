@@ -2,14 +2,26 @@
    Il backup è un file .json con rosa, eventi, squadre, partite e alcune impostazioni.
    Formato 2 = formato 1 + un'intestazione e un controllo di integrità: le chiavi di prima sono rimaste dov'erano,
    quindi anche le versioni precedenti dell'app (e l'originale) lo leggono. */
+import {S, SYS, UI} from './00a-stato.js';
+import {saveFile} from './00-piattaforma-file.js';
+import {h53, META, metaWrite, SCHEMA, storedSafetyCopy} from './02a-archivio-base.js';
+import {ARCH, archEmpty, archSnapshot, storPersist, storRefresh} from './02b-archivio-copie.js';
+import {normS} from './03-stato-dati.js';
+import {applyGlass} from './04-tema.js';
+import {save} from './05-helper-partita.js';
+import {toast} from './21-avvisi.js';
+import {fixNums} from './29-regole-varie.js';
+import {render} from './32-render.js';
+import {fixTies} from './37-vista-modifica.js';
+
 const BK_FORMAT='frisbee-stats-backup';
-let IMP=null;   /* importazione che aspetta una scelta (Unisci / Ripristina tutto): {c: dati ripuliti, bad: file non validi, sum: file danneggiati} */
+   /* importazione che aspetta una scelta (Unisci / Ripristina tutto): {c: dati ripuliti, bad: file non validi, sum: file danneggiati} */
 const impSum=o=>h53(JSON.stringify([o.roster,o.events,o.teams,o.pf,o.games,o.settings])).toString(36);
 function backupBuild(){
  const settings={};['glass','cat','tf'].forEach(k=>{if(S[k]!=null)settings[k]=S[k]});settings.exc=(S.exc||[]).slice();
  const body={roster:S.roster,events:S.events,teams:S.teams,pf:S.pf,games:S.games.map(g=>Object.assign({},g,{cur:null,sel:[],ov:null})),settings};
  return Object.assign({v:2,format:BK_FORMAT,version:2,app:'Frisbee Stats',schema:SCHEMA,exportedAt:new Date().toISOString(),counts:{games:body.games.length,roster:body.roster.length,events:body.events.length,teams:body.teams.length},checksum:impSum(body)},body)}
-async function backupDl(){try{const blob=new Blob([JSON.stringify(backupBuild())],{type:'application/json'});const r=await saveFile('frisbee-backup-'+new Date().toISOString().slice(0,10)+'.json',blob);if(r.status==='declined')return 'Download annullato';META.lb=Date.now();metaWrite();storPersist().then(storRefresh);return 'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
+export async function backupDl(){try{const blob=new Blob([JSON.stringify(backupBuild())],{type:'application/json'});const r=await saveFile('frisbee-backup-'+new Date().toISOString().slice(0,10)+'.json',blob);if(r.status==='declined')return 'Download annullato';META.lb=Date.now();metaWrite();storPersist().then(storRefresh);return 'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
 
 /* ---- pulizia dei dati letti da file ----
    Nell'HTML gli identificativi finiscono dentro attributi senza escape: un file costruito ad arte potrebbe inserire elementi nella pagina.
@@ -20,7 +32,7 @@ async function backupDl(){try{const blob=new Blob([JSON.stringify(backupBuild())
 const IMP_SAFE=/^[A-Za-z0-9_ .,:+#\/@-]{0,200}$/,IMP_ID=/^[A-Za-z0-9_-]{1,64}$/;
 const IMP_FREE={name:500,notes:100000};   /* testo libero → lunghezza massima (le note possono essere lunghe) */
 const IMP_CAP={games:5000,roster:2000,events:2000,teams:1000,arr:2000,depth:14};
-function impClean(v,key,d,st){
+export function impClean(v,key,d,st){
  if(d>IMP_CAP.depth){st.fields++;return undefined}
  if(v===null||typeof v==='boolean')return v;
  if(typeof v==='number')return isFinite(v)?v:(st.fields++,undefined);
@@ -31,7 +43,7 @@ function impClean(v,key,d,st){
    const c=impClean(v[k],k,d+1,st);if(c!==undefined)o[k]=c});return o}
  return undefined}
 const impObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
-const impOkId=x=>impObj(x)&&typeof x.id==='string'&&IMP_ID.test(x.id);
+export const impOkId=x=>impObj(x)&&typeof x.id==='string'&&IMP_ID.test(x.id);
 /* pul: {o, pdf} letto da impRead → dati puliti + quanto è stato scartato. Le regole di validità sono quelle di sempre (id, punti e rosa per le partite, membri per le squadre). */
 function impPrepare(p){const st={fields:0},disc={games:0,roster:0,events:0,teams:0},o=p.o||{};
  const pick=(a,cap,ok,k)=>{const L=Array.isArray(a)?a:[];if(L.length>cap)disc[k]+=L.length-cap;const out=[];
@@ -94,7 +106,7 @@ const impAfter=()=>{S.tab='home';S.gid=null;normS();fixNums();fixTies();save()};
 async function impBackupFirst(){if(archEmpty())return;
  if(ARCH.ok)try{await Promise.race([archSnapshot('prima-import','Prima di un’importazione',JSON.stringify(S)),new Promise(r=>setTimeout(r,2500))])}catch(e){}   /* se il browser si blocca non si resta in attesa */
  else storedSafetyCopy('preimport',JSON.stringify(S))}
-async function impApply(mode){const m=IMP;IMP=null;if(!m)return;await impBackupFirst();let msg;
+export async function impApply(mode){const m=SYS.IMP;SYS.IMP=null;if(!m)return;await impBackupFirst();let msg;
  if(mode==='restore'){const r=impRestore(m.c);impAfter();try{applyGlass()}catch(e){}
   msg='Backup ripristinato: '+r.games+(r.games===1?' partita':' partite')+' · '+r.roster+(r.roster===1?' giocatore':' giocatori')+(m.c.dropped?' · '+m.c.dropped+' scartati':'')+(m.c.fields?' · '+m.c.fields+(m.c.fields===1?' valore non valido rimosso':' valori non validi rimossi'):'')}
  else{const r=impMerge(m.c);impAfter();msg=impMsg(r.add,r.dup,m.k,m.c.disc.games,m.c.fields)}
@@ -103,11 +115,15 @@ async function impApply(mode){const m=IMP;IMP=null;if(!m)return;await impBackupF
 async function impFiles(fs){const k={},cs=[];
  for(const f of fs){try{cs.push(impPrepare(await impRead(f)))}catch(err){const e=err&&err.message;k[e]=(k[e]||0)+1}}
  /* un solo backup completo in un archivio che ha già dei dati: si chiede se unire o ripristinare */
- if(fs.length===1&&cs.length===1&&cs[0].full&&cs[0].games.length&&!archEmpty()){IMP={c:cs[0],k};SHEET={k:'imp'};render();return}
+ if(fs.length===1&&cs.length===1&&cs[0].full&&cs[0].games.length&&!archEmpty()){SYS.IMP={c:cs[0],k};UI.SHEET={k:'imp'};render();return}
  await impBackupFirst();
  let add=0,dup=0,drop=0,fl=0;const mrg={roster:0,events:0,teams:0};
  cs.forEach(c=>{const n=[S.roster.length,S.events.length,S.teams.length],r=impMerge(c);add+=r.add;dup+=r.dup;drop+=c.disc.games;fl+=c.fields;
   if(!c.games.length){k.nogames=(k.nogames||0)+1;mrg.roster+=S.roster.length-n[0];mrg.events+=S.events.length-n[1];mrg.teams+=S.teams.length-n[2]}});   /* senza partite valide il file non conta come importato, ma rosa/eventi/squadre restano uniti, come sempre */
  impAfter();render();
  toast(impMsg(add,dup,k,drop,fl,mrg))}
+
+/* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
+export function init34a(){
 document.getElementById('pdfin').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';impFiles(fs)});
+}

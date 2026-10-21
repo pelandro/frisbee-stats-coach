@@ -4,6 +4,16 @@
    (ms) e per ciascuno vince la modifica più recente. Differenze rispetto all'originale: le eliminazioni si propagano (lapidi),
    e prima di sostituire qualcosa che ha modifiche non ancora inviate si salva una copia di sicurezza.
    SY.known[id] = versione (u) con cui questo dispositivo è allineato online. Una modifica è "in attesa" se u locale > known. */
+import {S, SYS, UI} from './00a-stato.js';
+import {persistLocal, storedSafetyCopy} from './02a-archivio-base.js';
+import {ARCH, archSched, archSnapshot} from './02b-archivio-copie.js';
+import {normS, TM} from './03-stato-dati.js';
+import {renderKeep} from './32-render.js';
+import {lsRebuild} from './34-persistenza-cloud.js';
+import {impClean, impOkId} from './34a-backup-importa.js';
+import {SY, syAuthed, syErr, syIn, syOn, sySave} from './34b-sync-rete.js';
+import {syRender} from './36b-sync-pannelli.js';
+
 const syGid=id=>'g_'+id;
 const syTs=g=>parseInt(String(g.id).replace(/\D/g,'').slice(0,13))||0;
 const syIdOk=id=>/^(roster|g_[A-Za-z0-9_-]{1,64})$/.test(id);
@@ -21,7 +31,7 @@ function syPlan(L,R){const pull=[],push=[],same=[];
   if(!l){if(!r.del)pull.push(id);return}           /* qui non c'è: si scarica (se online è eliminato, non c'è nulla da fare) */
   if(r.u>l.u)pull.push(id);else if(l.u>r.u)push.push(id);else same.push(id)});
  return{pull,push,same}}
-const syPending=()=>{const L=syLocal();return Object.keys(L).filter(id=>L[id].u>(SY.known[id]||0))};
+export const syPending=()=>{const L=syLocal();return Object.keys(L).filter(id=>L[id].u>(SY.known[id]||0))};
 /* corpo di un documento da inviare */
 function syDoc(id){const L=syLocal()[id];if(!L)return null;
  if(L.del)return{id,u:L.u,deleted:true};
@@ -87,7 +97,7 @@ async function syFull(){
   if(syHas()&&remoteHas){   /* primo collegamento con dati da entrambe le parti: si chiede */
    const ro=R.roster&&!R.roster.del?(await syFetch(['roster']))[0]:null;
    SY.ask={local:{games:S.games.length,roster:S.roster.length},remote:{games:Object.keys(R).filter(id=>id[0]==='g'&&!R[id].del).length,roster:ro&&ro.data&&Array.isArray(ro.data.list)?ro.data.list.length:0}};
-   SHEET={k:'sylink',lock:1};syRender();return 'ask'}
+   UI.SHEET={k:'sylink',lock:1};syRender();return 'ask'}
   SY.linked=true}
  const plan=syPlan(L,R);
  plan.same.forEach(id=>{SY.known[id]=R[id].u});
@@ -97,41 +107,45 @@ async function syFull(){
  if(plan.push.length)again=await syPush(plan.push);
  return again?'again':'ok'}
 /* primo collegamento, scelta «Unisci»: prima una copia; rosa/eventi/squadre si uniscono per id (non vince una parte sola), poi il giro normale */
-async function syLinkMerge(){
+export async function syLinkMerge(){
  await syBackupFirst('Prima del primo collegamento online');
  const rows=await syFetch(['roster']),r=rows[0];
  if(r&&r.data&&!r.deleted){const d=syCleanRoster(r.data);
   d.list.forEach(p=>{if(!S.roster.some(x=>x.id===p.id))S.roster.push(p)});d.ev.forEach(e=>{if(!S.events.some(x=>x.id===e.id))S.events.push(e)});
   d.tm.forEach(t=>{if(!S.teams.some(x=>x.id===t.id))S.teams.push(Object.assign({nums:{}},t))});
   normS();S.ru=Math.max(Date.now(),(r.u||0)+1)}   /* l'unione è la versione più recente: viene inviata */
- SY.linked=true;SY.ask=null;if(SHEET&&SHEET.k==='sylink')SHEET=null;
+ SY.linked=true;SY.ask=null;if(UI.SHEET&&UI.SHEET.k==='sylink')UI.SHEET=null;
  lsRebuild();S.games.forEach(g=>{if(!g.u)g.u=Date.now()});persistLocal();archSched()}
 
 /* ---- quando e come ---- */
 const syVisible=()=>typeof document==='undefined'||!document.visibilityState||document.visibilityState==='visible';
 const syOnline=()=>typeof navigator==='undefined'||navigator.onLine!==false;
-function syRedraw(force){try{if(force||(!S.gid&&!S.nf&&(S.tab==='home'||S.tab==='team')&&!P&&!CFM&&!SHEET))renderKeep()}catch(e){}}
-function syStatus(){if(syOn()&&!syIn()){cloud='off';cloudErr=SY.expired?'accesso scaduto: accedi di nuovo':'accedi per attivarlo'}}   /* testi di stato già esistenti (cloud/cloudErr) */
-async function syncNow(mode){
- if(!syIn()||SAVELOCK||SY.ask)return;
+function syRedraw(force){try{if(force||(!S.gid&&!S.nf&&(S.tab==='home'||S.tab==='team')&&!UI.P&&!UI.CFM&&!UI.SHEET))renderKeep()}catch(e){}}
+function syStatus(){if(syOn()&&!syIn()){SYS.cloud='off';SYS.cloudErr=SY.expired?'accesso scaduto: accedi di nuovo':'accedi per attivarlo'}}   /* testi di stato già esistenti (cloud/cloudErr) */
+export async function syncNow(mode){
+ if(!syIn()||SYS.SAVELOCK||SY.ask)return;
  if(SY.busy){SY.again=SY.again==='full'||mode==='full'?'full':'push';return}
- if(!syOnline()){cloud='err';cloudErr='senza rete';return}
- SY.busy=true;cloud='sync';cloudErr='';clearTimeout(SY.retry);
+ if(!syOnline()){SYS.cloud='err';SYS.cloudErr='senza rete';return}
+ SY.busy=true;SYS.cloud='sync';SYS.cloudErr='';clearTimeout(SY.retry);
  let res='ok';
  try{
   if(mode==='full'||!SY.linked){res=await syFull();if(res==='again')SY.again='full'}
   else if(syPending().length){if(await syPush(syPending()))SY.again='full'}
-  if(res!=='ask'){SY.tries=0;SY.last=Date.now();cloud='ok';cloudErr=''}else{cloud='off';cloudErr='in attesa della tua scelta'}
+  if(res!=='ask'){SY.tries=0;SY.last=Date.now();SYS.cloud='ok';SYS.cloudErr=''}else{SYS.cloud='off';SYS.cloudErr='in attesa della tua scelta'}
  }catch(e){
-  if(!syIn()){SY.expired=true;cloud='off';cloudErr='accesso scaduto: accedi di nuovo'}
-  else{cloud='err';cloudErr=e.msg||'errore';
+  if(!syIn()){SY.expired=true;SYS.cloud='off';SYS.cloudErr='accesso scaduto: accedi di nuovo'}
+  else{SYS.cloud='err';SYS.cloudErr=e.msg||'errore';
    if(syOnline())SY.retry=setTimeout(()=>syncNow(mode),Math.min(300000,5000*Math.pow(3,SY.tries++)))}}   /* nuovi tentativi: 5 s, 15 s, 45 s… fino a 5 minuti */
  finally{SY.busy=false;sySave();syRedraw()}
  if(SY.again){const m=SY.again;SY.again='';setTimeout(()=>syncNow(m),50)}}
 /* chiamata a ogni salvataggio: invia (dopo un attimo, per raggruppare i tocchi) solo se ci sono modifiche in attesa */
-function schedSync(){if(!syIn())return;clearTimeout(SY.tm);SY.tm=setTimeout(()=>{if(syPending().length)syncNow('push')},800)}
-const syKick=()=>{if(syIn()&&syVisible())syncNow('full')};
+export function schedSync(){if(!syIn())return;clearTimeout(SY.tm);SY.tm=setTimeout(()=>{if(syPending().length)syncNow('push')},800)}
+export const syKick=()=>{if(syIn()&&syVisible())syncNow('full')};
+export function syBoot(){syStatus();if(syIn())setTimeout(syKick,1500)}
+
+/* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
+export function init34c(){
 document.addEventListener('visibilitychange',()=>{if(syVisible()){SY.tries=0;syKick()}});
 addEventListener('online',()=>{SY.tries=0;syKick()});
-setInterval(()=>{if(syIn()&&syVisible()&&!SY.busy&&!SAVELOCK&&syOnline())syncNow('full')},120000);
-function syBoot(){syStatus();if(syIn())setTimeout(syKick,1500)}
+setInterval(()=>{if(syIn()&&syVisible()&&!SY.busy&&!SYS.SAVELOCK&&syOnline())syncNow('full')},120000);
+}

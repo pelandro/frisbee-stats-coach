@@ -6,6 +6,7 @@
 // - registro delle azioni (data-a) toccate, per misurare la copertura
 import { chromium } from 'playwright';
 import { startServer } from '../../../tools/serve.mjs';
+import { debugTransform } from '../../../tools/instrument.mjs';
 
 export const T0 = Date.parse('2026-10-20T10:00:00+02:00');
 export const TARGETS = { original: '/original/frisbee-stats-coach-original.html', app: '/app/index.html' };
@@ -13,7 +14,7 @@ export const TARGETS = { original: '/original/frisbee-stats-coach-original.html'
 let shared = null;
 export async function boot() {
   if (shared) return shared;
-  const srv = await startServer(0);
+  const srv = await startServer(0, undefined, { instrument: debugTransform });   // l'app a moduli espone i suoi nomi alla pagina solo qui (tools/instrument.mjs)
   const browser = await chromium.launch();
   shared = { srv, browser };
   return shared;
@@ -49,6 +50,7 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
     Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     // Archiviazione del browser: valori fissi (altrimenti "spazio usato" cambierebbe da una prova all'altra)
     try { const st = navigator.storage; if (st) { let granted = false; st.estimate = async () => ({ usage: 2500000, quota: 500000000 }); st.persist = async () => (granted = true); st.persisted = async () => granted; } } catch (e) {}
+    window.__FSC_DEBUG__ = true;
     window.__acts = {};
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a]'); if (b) window.__acts[b.dataset.a] = (window.__acts[b.dataset.a] || 0) + 1; }, true);
     window.__saved = []; window.__pending = 0;
@@ -111,9 +113,9 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
   await page.goto(srv.url + (TARGETS[target] || target));
   await page.clock.pauseAt(T0 + 10000);
   await page.clock.runFor(200);
-  // Le funzioni asincrone dell'app (importazione) vengono contate in __pending: così i test aspettano (in tempo reale) che finiscano
-  // PRIMA di far avanzare l'orologio finto. Senza, il momento in cui la pagina si ridisegna dipendeva dalla velocità del computer.
-  if (isApp) await page.evaluate(() => { for (const n of ['impFiles', 'impApply']) { const f = window[n]; if (typeof f === 'function') window[n] = async function (...a) { window.__pending++; try { return await f.apply(this, a); } finally { window.__pending--; } }; } });
+  // Le funzioni asincrone dell'app (importazione: impFiles, impApply) vengono contate in __pending: così i test aspettano (in tempo reale)
+  // che finiscano PRIMA di far avanzare l'orologio finto. Senza, il momento in cui la pagina si ridisegna dipendeva dalla velocità del computer.
+  // L'app a moduli non ha nomi globali da avvolgere: il conteggio lo aggiunge il server di prova (tools/instrument.mjs).
 
   const h = {
     page, errors, external, target,

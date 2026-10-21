@@ -1,4 +1,11 @@
 /* ---- mini generatore PDF (offline, nessuna libreria esterna) ---- */
+import {S} from './00a-stato.js';
+import {saveFile} from './00-piattaforma-file.js';
+import {hx, pfCol} from './04-tema.js';
+import {inc} from './16-aggregati-linee.js';
+import {repDoc} from './20-report.js';
+import {b64e} from './34-persistenza-cloud.js';
+
 const MiniPDF=(()=>{
 const WR=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],WB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556];
 const B=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
@@ -81,7 +88,7 @@ class Doc{
 return Doc})();
 const EM=[['’',"'"],['‘',"'"],['“','"'],['”','"'],['−','-'],['🥏 ',''],['🎯 ',''],['🛡 ','Difesa: '],['↻ ','Turnover: '],['🩹 ','Infortunio: '],['→','->'],['⭐','[stella]'],['💀','[teschio]'],['⏸ ',''],['–','-'],['—','-']];
 const clean=s=>{let r=String(s);EM.forEach(([a,b])=>{r=r.split(a).join(b)});return r.replace(/[^\x20-\x7E\xA0-\xFF\n]/g,'').replace(/[ \t]+/g,' ').trim()};
-async function pdfDownload(id){
+export async function pdfDownload(id){
  try{
   const d=new MiniPDF();
   const root=new DOMParser().parseFromString(repDoc(id),'text/html').getElementById('repdoc');
@@ -107,7 +114,7 @@ async function pdfDownload(id){
   return r.status==='declined'?'Download annullato':'PDF pronto ✓';
  }catch(e){return 'Errore nel creare il PDF'+(e&&e.message?': '+e.message:'')}
 }
-function copyRep(){const el=document.getElementById('repdoc');let ok=false;
+export function copyRep(){const el=document.getElementById('repdoc');let ok=false;
  try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');s.removeAllRanges()}catch(e){}
  if(ok)return Promise.resolve('ok');
  try{return navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]).then(()=>'ok',()=>'no')}catch(e){return Promise.resolve('no')}}

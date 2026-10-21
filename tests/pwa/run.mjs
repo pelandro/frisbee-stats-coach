@@ -32,6 +32,8 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
   console.log(`▸ ${label}`);
   const ctx = await browser.newContext(ctxOpts);
   const page = await ctx.newPage();
+  // il dato è nell'archivio del browser: l'app a moduli non ha nomi globali, e qui si prova il sito esattamente come viene pubblicato
+  const olga = () => page.evaluate(() => (JSON.parse(localStorage.getItem('ult-stats2') || '{}').roster || []).some(p => p.name === 'Offline Olga'));
   const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
   const failed = []; page.on('requestfailed', r => failed.push(r.url()));
   // Rete spenta DAVVERO: setOffline di Playwright non ferma le richieste fatte dal service worker, quindi il server stesso fa cadere le connessioni.
@@ -90,9 +92,9 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
   await safe('OFFLINE: si può aggiungere un giocatore', async () => {
     await page.evaluate(() => document.querySelector('[data-a=tab][data-v=team]').click());
     await page.fill('#np', 'Offline Olga'); await page.fill('#npn', '9'); await page.evaluate(() => document.querySelector('[data-a=add]').click());
-    return page.evaluate(() => S.roster.some(p => p.name === 'Offline Olga'));
+    return olga();
   });
-  await safe('OFFLINE: il dato resta dopo la riapertura', async () => { await page.reload(); await page.waitForLoadState('load'); return page.evaluate(() => S.roster.some(p => p.name === 'Offline Olga')); });
+  await safe('OFFLINE: il dato resta dopo la riapertura', async () => { await page.reload(); await page.waitForLoadState('load'); return olga(); });
   ok('nessun errore nella pagina e nessuna richiesta fallita (offline)', !errs.length && !failed.length, [...errs, ...failed].slice(0, 2).join(' | '));
 
   // ---- aggiornamento: nuova versione pubblicata → arriva senza perdere i dati
@@ -104,7 +106,7 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
   });
   await offline(true);
   await safe('AGGIORNAMENTO: dopo la riapertura (anche offline) l\'app è la versione B', async () => { await page.reload(); await page.waitForLoadState('load'); return (await page.evaluate(async () => (await (await fetch('js/40-avvio.js')).text()))).includes('versione B'); });
-  await safe('AGGIORNAMENTO: i dati dell\'utente sono intatti', () => page.evaluate(() => S.roster.some(p => p.name === 'Offline Olga')));
+  await safe('AGGIORNAMENTO: i dati dell\'utente sono intatti', () => olga());
   await ctx.close();
   console.log('');
 }

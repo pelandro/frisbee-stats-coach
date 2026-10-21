@@ -1,16 +1,18 @@
+import {SYS} from './00a-stato.js';
+import {RM} from './31-effetti.js';
 const SVG=(b,v='0 0 24 24')=>`<svg viewBox="${v}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
-const ICN={home:SVG('<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8"/>'),
+export const ICN={home:SVG('<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8"/>'),
  all:SVG('<path d="M4 4v16h16"/><path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none"/><path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2"/>'),
  team:SVG('<circle class="f" cx="9" cy="8" r="3.4"/><path class="f" d="M2.8 19.6c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z"/><circle cx="16.8" cy="8.6" r="2.6"/><path d="M17.2 13.7c2.4.3 4.2 2.4 4.2 5.4"/>'),
  game:SVG('<circle class="f" cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="5.4"/><path d="M9.6 9.8a3.4 3.4 0 0 1 4.6-.2"/>'),
  stats:SVG('<rect class="f" x="4" y="12.5" width="3.8" height="7.5" rx="1.1"/><rect class="f" x="10.1" y="8" width="3.8" height="12" rx="1.1"/><rect class="f" x="16.2" y="3.8" width="3.8" height="16.2" rx="1.1"/>')};
-const ICTROPHY=SVG('<path d="M7 3.8h10v5.4a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6" stroke-width="2"/>');
-const CHD='<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l5.5 5 5.5-5"/></svg>';
+export const ICTROPHY=SVG('<path d="M7 3.8h10v5.4a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6" stroke-width="2"/>');
+export const CHD='<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l5.5 5 5.5-5"/></svg>';
 const SECX=[['sqh','Squadra'],['anh','Andamento'],['plh','Giocatori'],['mxh','Mixed'],['advtop','Avanzate'],['lnh','Linee'],['conh','Connection'],['noh','Note'],['exh','Esporta'],['rch','Recap']];
-const secx=h=>{const L=SECX.filter(([id])=>h.includes('id="'+id+'"'));return L.length>1?`<nav class="secx" aria-label="Vai a">${L.map(([id,l])=>`<button class="chip alt sm" data-a="go" data-v="${id}">${l}</button>`).join('')}</nav>`:''};
-function goSec(id){const t=document.getElementById(id);if(!t)return;const vb=document.querySelector('#app .vbar'),hd=document.querySelector('#app .hdr'),nb=document.getElementById('nb');const top=hd?hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0):(nb?nb.offsetHeight:0);window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(top+(vb?vb.offsetHeight:0)+8),behavior:RM()?'auto':'smooth'})}
-const CHEV='<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg>';
-let NAV=null,MODAL=false,ENT=0,OPA=null,ENTNEW=false;const LSC={};
+export const secx=h=>{const L=SECX.filter(([id])=>h.includes('id="'+id+'"'));return L.length>1?`<nav class="secx" aria-label="Vai a">${L.map(([id,l])=>`<button class="chip alt sm" data-a="go" data-v="${id}">${l}</button>`).join('')}</nav>`:''};
+export function goSec(id){const t=document.getElementById(id);if(!t)return;const vb=document.querySelector('#app .vbar'),hd=document.querySelector('#app .hdr'),nb=document.getElementById('nb');const top=hd?hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0):(nb?nb.offsetHeight:0);window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(top+(vb?vb.offsetHeight:0)+8),behavior:RM()?'auto':'smooth'})}
+export const CHEV='<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg>';
+export const LSC={};
 
 
 const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
@@ -50,12 +52,12 @@ const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/
  open:'<path d="M14 4.5h5.5V10"/><path d="M19.5 4.5L11 13"/><path d="M17.5 14v4.2a1.3 1.3 0 0 1-1.3 1.3H5.8a1.3 1.3 0 0 1-1.3-1.3V7.8a1.3 1.3 0 0 1 1.3-1.3H10"/>',
  unlink:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>'};
 const EMI2={'🎯':'target','↻':'turn','🛡':'shield','🏃':'run','🩹':'med','✖':'xc','🥏':'disc','↩':'undo','✏':'pen','✎':'pen','💾':'save','⬇':'down','⬆':'up','👁':'eye','📋':'copy','📊':'chart','📈':'trend','🌱':'leaf','🏖':'sun','⏸':'pause','🔄':'sync','🔢':'hash','✕':'x','✓':'check','ⓘ':'info','👥':'people','☁':'cloud','⚠':'warn','⚡':'bolt','✨':'spark','⏱':'timer','🔷':'zone','🕘':'hist'};
-const svgI=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[k]+'</svg>';
+export const svgI=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[k]+'</svg>';
 const EMRX=/^\s*(🎯|↻|🛡|🏃|🩹|✖|🥏|↩|✏|✎|💾|⬇|⬆|👁|📋|📊|📈|🌱|🏖|⏸|🔄|🔢|✕|✓|ⓘ|👥|☁|⚠|⚡|✨|⏱|🔷|🕘)️?\s*/u;
 const CHV='<svg class="chv" viewBox="0 0 11 19" aria-hidden="true"><path d="M9.2 1.7L1.9 9.5l7.3 7.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function iconize(root){if(!root)return;root.querySelectorAll('button.back,button.nbb').forEach(b=>{if(b.classList.contains('bkc'))return;const t=b.textContent.trim();if(t[0]!=='‹')return;b.setAttribute('aria-label',t.slice(1).trim()||'Indietro');b.innerHTML=CHV;b.classList.add('bkc')});root.querySelectorAll('button,h2,.pill,.cst,.hdb>span,button>span:first-child,.tile>.mu:first-child,.lnh').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const m=EMRX.exec(n.nodeValue);if(!m)return;const k=EMI2[m[1]];if(!k)return;
+export function iconize(root){if(!root)return;root.querySelectorAll('button.back,button.nbb').forEach(b=>{if(b.classList.contains('bkc'))return;const t=b.textContent.trim();if(t[0]!=='‹')return;b.setAttribute('aria-label',t.slice(1).trim()||'Indietro');b.innerHTML=CHV;b.classList.add('bkc')});root.querySelectorAll('button,h2,.pill,.cst,.hdb>span,button>span:first-child,.tile>.mu:first-child,.lnh').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const m=EMRX.exec(n.nodeValue);if(!m)return;const k=EMI2[m[1]];if(!k)return;
  n.nodeValue=n.nodeValue.slice(m[0].length);const t=document.createElement('template');t.innerHTML=svgI(k);b.insertBefore(t.content.firstChild,n);
  if(!n.nodeValue.trim()&&b.childNodes.length<=2){b.classList.add('icon-only');if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',{x:'Elimina',check:'Fatto'}[k]||'')}})}
-const toISO=d=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(d||'').trim());return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
-const fromISO=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:String(v||'').trim()};
-const cloudShort=()=>cloud==='ok'?'☁ Salvato online':cloud==='sync'?'☁ Salvataggio…':cloud==='err'?'⚠ Salvataggio online non riuscito: i dati restano sul telefono':localOk===false?'⚠ Nessun salvataggio attivo: scarica un backup da Squadra':'☁ Salvato sul telefono';
+export const toISO=d=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(d||'').trim());return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
+export const fromISO=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:String(v||'').trim()};
+export const cloudShort=()=>SYS.cloud==='ok'?'☁ Salvato online':SYS.cloud==='sync'?'☁ Salvataggio…':SYS.cloud==='err'?'⚠ Salvataggio online non riuscito: i dati restano sul telefono':SYS.localOk===false?'⚠ Nessun salvataggio attivo: scarica un backup da Squadra':'☁ Salvato sul telefono';

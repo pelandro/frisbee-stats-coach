@@ -15,7 +15,8 @@ const TYPES = {
 
 // prefix: serve il sito sotto un sottopercorso (es. '/frisbee-stats-coach'), come su GitHub Pages; fuori dal prefisso → 404.
 // server.setRoot(dir) cambia la cartella servita al volo (per provare gli aggiornamenti).
-export function startServer(port = 0, root = ROOT, { prefix = '' } = {}) {
+// instrument: funzione (percorso, testo) → testo, applicata ai file .js serviti (solo per i test: vedi tools/instrument.mjs).
+export function startServer(port = 0, root = ROOT, { prefix = '', instrument = null } = {}) {
   let current = root, offline = false, canonical = false;
   const server = http.createServer((req, res) => {
     if (offline) { req.socket.destroy(); return; }   // rete assente: la connessione cade, come senza internet
@@ -28,7 +29,7 @@ export function startServer(port = 0, root = ROOT, { prefix = '' } = {}) {
     fs.readFile(file, (err, buf) => {
       if (err) { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; }
       res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
-      res.end(buf);
+      res.end(instrument && path.extname(file) === '.js' ? instrument(file, buf.toString('utf8')) : buf);
     });
   });
   server.setRoot = dir => { current = dir; };

@@ -1,4 +1,8 @@
-function newHtml(){const f=S.nf;
+import {S} from './00a-stato.js';
+import {esc, offA} from './01-util.js';
+import {TM, tv} from './03-stato-dati.js';
+import {dn} from './24-regole-mixed.js';
+export function newHtml(){const f=S.nf;
  const nfL=!f.mode?'Scegli il tipo di partita':!f.first?'Scegli se si inizia in attacco o in difesa':!f.sel.length?'Scegli almeno un giocatore':'Crea partita';
  const T=TM(f.team),PL=T?S.roster.filter(p=>T.mem.includes(p.id)).concat(S.roster.filter(p=>!T.mem.includes(p.id))):S.roster;
  return `<div class="card mt6"><input id="nn" placeholder="Nome partita (es. vs Torino)" value="${esc(f.name)}" autocomplete="off">

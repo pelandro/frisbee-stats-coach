@@ -4,19 +4,57 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as espree from 'espree';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 export const ORIGINAL = path.join(ROOT, 'original/frisbee-stats-coach-original.html');
 // Quale codice provare: l'originale congelato (default) oppure l'app in sviluppo (APP_TARGET=app).
 export const TARGET = process.env.APP_TARGET === 'app' ? 'app' : 'original';
 function sourceJs(target = TARGET) {
-  if (target === 'app') {
-    const dir = process.env.APP_DIR || path.join(ROOT, 'app');   // APP_DIR: copia dell'app con un difetto introdotto apposta (tools/mutation-check-app.mjs)
-    const idx = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-    return [...idx.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => fs.readFileSync(path.join(dir, m[1]), 'utf8')).join('');
-  }
+  if (target === 'app') return bundleApp(process.env.APP_DIR || path.join(ROOT, 'app'));   // APP_DIR: copia dell'app con un difetto introdotto apposta (tools/mutation-check-app.mjs)
   const html = fs.readFileSync(ORIGINAL, 'utf8');
   return html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
+}
+
+// L'app è fatta di moduli ES, ma i test unitari li eseguono come UN solo script in un contesto di Node (node:vm), come sempre:
+// si tolgono `import`/`export` e si concatenano i moduli nell'ordine in cui il browser li valuterebbe (visita in profondità a partire da
+// js/main.js, come prescrive la specifica); poi si chiamano le funzioni di avvio initNN() di main.js, nello stesso ordine, tranne quelle
+// del primo disegno (40) e del service worker (41), che nei test non devono partire. Le variabili degli oggetti di stato UI e SYS
+// (SHEET, cloud…) vengono esposte anche come nomi globali, così le prove possono leggerle e scriverle con ev('SHEET').
+// Il browser vero (moduli, importazioni, ordine) lo provano gli scenari in Chromium; qui interessa la logica.
+const NO_INIT = new Set(['init40', 'init41']);
+const BUNDLES = new Map();   // una cartella non cambia durante l'esecuzione dei test: si costruisce una volta sola
+export function bundleApp(dir) {
+  if (BUNDLES.has(dir)) return BUNDLES.get(dir);
+  const parse = text => espree.parse(text, { ecmaVersion: 2022, sourceType: 'module', range: true });
+  const mods = new Map();   // file → {text, ast}
+  const order = [];
+  const visit = f => {
+    if (mods.has(f)) return;
+    const text = fs.readFileSync(path.join(dir, 'js', f), 'utf8'), ast = parse(text);
+    mods.set(f, { text, ast });
+    for (const st of ast.body) if (st.type === 'ImportDeclaration') visit(path.basename(st.source.value));
+    order.push(f);
+  };
+  const main = fs.readFileSync(path.join(dir, 'js/main.js'), 'utf8'), mainAst = parse(main);
+  const inits = [];
+  for (const st of mainAst.body) {
+    if (st.type === 'ImportDeclaration') visit(path.basename(st.source.value));
+    else if (st.type === 'ExpressionStatement' && st.expression.type === 'CallExpression' && st.expression.callee.type === 'Identifier' && /^init/.test(st.expression.callee.name) && !NO_INIT.has(st.expression.callee.name)) inits.push(st.expression.callee.name + '();');
+  }
+  const body = order.map(f => {
+    const { text, ast } = mods.get(f), cuts = [];
+    for (const st of ast.body) {
+      if (st.type === 'ImportDeclaration') cuts.push([st.range[0], st.range[1]]);
+      else if (st.type === 'ExportNamedDeclaration') cuts.push(st.declaration ? [st.range[0], st.declaration.range[0]] : [st.range[0], st.range[1]]);
+    }
+    let out = text; for (const [a, b] of cuts.sort((x, y) => y[0] - x[0])) out = out.slice(0, a) + out.slice(b);
+    return out;
+  }).join('\n');
+  const shim = 'for (const g of [UI, SYS]) for (const k of Object.keys(g)) Object.defineProperty(globalThis, k, { get: () => g[k], set: v => { g[k] = v; }, configurable: true });';
+  const out = body + '\n' + shim + '\n' + inits.join('\n') + '\n';
+  BUNDLES.set(dir, out);
+  return out;
 }
 
 // Oggetto "universale": qualunque proprietà/chiamata restituisce se stesso (copre document.getElementById(..).addEventListener(..)).
@@ -24,10 +62,11 @@ const noop = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive
 
 export function loadApp({ state = null, raw = null, legacy = null, claude = null, storageThrows = false, preStore = null, target = TARGET, globals = null } = {}) {
   let js = sourceJs(target);
-  // l'avvio (render(), initDb() nell'originale, registrazione del service worker nell'app) non va eseguito: si taglia da `render();` in poi
-  const at = js.lastIndexOf('\nrender();\n');
-  if (at < 0) throw new Error('struttura finale dello script inattesa');
-  js = js.slice(0, at) + '\n';
+  if (target !== 'app') {   // l'avvio dell'originale (render(), initDb()) non va eseguito: si taglia da `render();` in poi (nell'app i moduli di avvio sono esclusi da bundleApp)
+    const at = js.lastIndexOf('\nrender();\n');
+    if (at < 0) throw new Error('struttura finale dello script inattesa');
+    js = js.slice(0, at) + '\n';
+  }
   const store = new Map();
   if (state) store.set('ult-stats2', JSON.stringify(state));
   if (raw != null) store.set('ult-stats2', raw);
