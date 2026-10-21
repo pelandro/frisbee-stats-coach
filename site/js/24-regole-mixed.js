@@ -1,18 +1,20 @@
-const dn=p=>(p.num!=null&&p.num!==''?'#'+p.num+' ':'')+p.name;
-const isMx=g=>g.cat==='M',catOf=g=>g.cat==='M'?'M':'O';
-const gOf=id=>{const f=r=>r&&r.find(p=>p.id===id),q=f((G()||{}).roster)||f(S.roster)||[].concat(...S.games.map(x=>x.roster)).find(p=>p.id===id);return q&&q.gen||null};
+import {S} from './00a-stato.js';
+import {G} from './05-helper-partita.js';
+export const dn=p=>(p.num!=null&&p.num!==''?'#'+p.num+' ':'')+p.name;
+export const isMx=g=>g.cat==='M',catOf=g=>g.cat==='M'?'M':'O';
+export const gOf=id=>{const f=r=>r&&r.find(p=>p.id===id),q=f((G()||{}).roster)||f(S.roster)||[].concat(...S.games.map(x=>x.roster)).find(p=>p.id===id);return q&&q.gen||null};
 const ratio=g=>{const n=g.maxp||5,b=Math.ceil(n/2);return[b,n-b]};
 const suggMaj=g=>{if(!g.A)return null;const i=g.points.length%4;return(i===0||i===3)?g.A:(g.A==='M'?'F':'M')};
-const effMaj=g=>g.mj||suggMaj(g);
+export const effMaj=g=>g.mj||suggMaj(g);
 function gcount(g){let m=0,f=0,x=0;g.sel.forEach(id=>{const r=g.roster.find(p=>p.id===id);if(r&&r.gen==='M')m++;else if(r&&r.gen==='F')f++;else x++});return{m,f,x}}
-function mxOk(g){if(!isMx(g)||needN(g)<(g.maxp||5))return{ok:true};
+export function mxOk(g){if(!isMx(g)||needN(g)<(g.maxp||5))return{ok:true};
  const mj=effMaj(g);if(!mj)return{ok:false,msg:'Scegli quale maggioranza gioca questa meta'};
  const[b,sm]=ratio(g),c=gcount(g),wm=mj==='M'?b:sm,wf=mj==='M'?sm:b;
  if(c.x)return{ok:false,msg:'Ci sono giocatori senza genere: impostalo nella tab Squadra',wm,wf,c,mj};
  return{ok:c.m===wm&&c.f===wf,msg:c.m===wm&&c.f===wf?'':'Servono '+wm+' uomini e '+wf+' donne',wm,wf,c,mj}}
-function mixCard(g){if(!isMx(g))return '';const r=mxOk(g),sg=suggMaj(g),[b,sm]=ratio(g),mj=effMaj(g);
+export function mixCard(g){if(!isMx(g))return '';const r=mxOk(g),sg=suggMaj(g),[b,sm]=ratio(g),mj=effMaj(g);
  const bt=(v,l)=>`<button data-a="maj" data-v="${v}" class="${mj===v?'on':''}">${l}</button>`;
  const cnt=r.c?`<div class="mu mt12">In campo: <b style="color:${r.c.m===r.wm?'var(--ac)':'var(--rd)'}">Uomini ${r.c.m}/${r.wm}</b> · <b style="color:${r.c.f===r.wf?'var(--ac)':'var(--rd)'}">Donne ${r.c.f}/${r.wf}</b></div>`:'';
  return `<div class="card"><div class="pch"><b>Mixed · rapporto ${b}-${sm}</b>${sg?`<span class="pill">ABBA · suggerita: ${sg==='M'?'uomini':'donne'}</span>`:''}</div><div class="mu" style="margin:4px 0 8px">${g.points.length||g.A?'Maggioranza in campo in questa meta':'Prima meta: scegli la maggioranza (poi l’app propone A-B-B-A)'}</div><div class="row segc">${bt('M','Più uomini ('+b+'-'+sm+')')}${bt('F','Più donne ('+b+'-'+sm+')')}</div>${cnt}${r.ok?'':`<p class="red mt8 fs14">${r.msg}</p>`}</div>`}
 
-const needN=g=>Math.min(g.maxp||5,g.roster.length);
+export const needN=g=>Math.min(g.maxp||5,g.roster.length);

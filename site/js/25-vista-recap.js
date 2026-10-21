@@ -1,4 +1,7 @@
-function recapCard(g,p,i){
+import {bcOf, bk, fmt, isEnd, sc} from './05-helper-partita.js';
+import {chips, chW, evText} from './08-vista-home.js';
+import {issues} from './36-regole-modifica.js';
+export function recapCard(g,p,i){
  const end=isEnd(p),win=end&&sc(p),b=bk(p);
  let u=0,t=0;g.points.slice(0,i+1).forEach(q=>{if(isEnd(q)){sc(q)?u++:t++}});
  const tag=!end?'IN CORSO':win?(p.type==='D'?'BREAK':'GOAL'):(p.type==='O'?'BREAK SUBITO':'SUBITA');
@@ -7,8 +10,8 @@ function recapCard(g,p,i){
  const det=p.events.filter(e=>['pull','to','opp','def','inj','goal'].includes(e.t));
  const tm=g.tos.filter(x=>x.pt===i),bc=bcOf(p);
  return `<div class="rc ${cls}"${tint?` style="background-image:linear-gradient(${tint},${tint})"`:''}><div class="rch"><span class="rcb">${i+1}</span><div class="rcm"><div><span class="rtag">${tag}</span>${issues(p).length?' <span class="red">⚠</span>':''}</div><div class="mu">${p.type==='D'?'🛡 Difesa':'🏃 Attacco'}${p.z?' · 🔷 zona':''}${p.maj?' · '+(p.maj==='M'?'più uomini':'più donne'):''}${p.t1?' · ⏱ '+fmt(p.t1-p.t0):''}${bc?' · break chance '+bc:''}</div></div>${end?`<div class="rsc">${u}<i>–</i>${t}</div>`:''}</div>${det.length?`<div class="rev">${det.map(e=>`<div>${evText(e)}</div>`).join('')}</div>`:''}${tm.length?`<div class="mu mt6">${tm.map(x=>'⏸ timeout '+(x.team==='us'?'noi':'loro')).join(' · ')}</div>`:''}<div class="mu mt8">👥 In linea · tocca un giocatore per ⭐/💀</div><div class="chips">${chips(p,i)}</div><button data-a="ed" data-i="${i}" class="rce">✏ Modifica meta</button></div>`}
-function recapSection(g){const A=g.points;if(!A.length)return '';return `<h2>Recap per meta</h2><div class="recaps">${A.map((p,i)=>recapCard(g,p,i)).reverse().join('')}</div>`}
-function trendHtml(g){const A=g.points.filter(isEnd),n=A.length;if(!n)return '<p class="mu">Nessuna meta conclusa.</p>';
+export function recapSection(g){const A=g.points;if(!A.length)return '';return `<h2>Recap per meta</h2><div class="recaps">${A.map((p,i)=>recapCard(g,p,i)).reverse().join('')}</div>`}
+export function trendHtml(g){const A=g.points.filter(isEnd),n=A.length;if(!n)return '<p class="mu">Nessuna meta conclusa.</p>';
  const cu=[0],ct=[0];A.forEach(p=>{cu.push(cu[cu.length-1]+(sc(p)?1:0));ct.push(ct[ct.length-1]+(sc(p)?0:1))});
  const W=chW(190).W,H=190,L=30,R=14,T=16,B=26,M=Math.max(2,cu[n],ct[n]),st=M>8?2:1;
  const X=i=>L+i*(W-L-R)/n,Y=v=>H-B-v*(H-T-B)/M;

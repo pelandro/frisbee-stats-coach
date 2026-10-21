@@ -1,6 +1,8 @@
-function putEv(c,ed,ev){if(ed.ei>=0)c.events[ed.ei]=ev;else c.events.splice(isEnd(c)?c.events.length-1:c.events.length,0,ev)}
-function retype(g){const op=g.first==='O'?'D':'O';g.points.forEach((p,i)=>{if(i>0)p.type=(g.half===i)?op:(sc(g.points[i-1])?'D':'O')});const n=g.points.length;if(g.cur&&n>0)g.cur.type=(g.half===n)?op:(sc(g.points[n-1])?'D':'O')}
-function issues(p){const o=[];let ps=p.type==='O',pulled=false;
+import {isEnd, sc} from './05-helper-partita.js';
+import {gOf} from './24-regole-mixed.js';
+export function putEv(c,ed,ev){if(ed.ei>=0)c.events[ed.ei]=ev;else c.events.splice(isEnd(c)?c.events.length-1:c.events.length,0,ev)}
+export function retype(g){const op=g.first==='O'?'D':'O';g.points.forEach((p,i)=>{if(i>0)p.type=(g.half===i)?op:(sc(g.points[i-1])?'D':'O')});const n=g.points.length;if(g.cur&&n>0)g.cur.type=(g.half===n)?op:(sc(g.points[n-1])?'D':'O')}
+export function issues(p){const o=[];let ps=p.type==='O',pulled=false;
  p.events.forEach((e,i)=>{const n='Evento '+(i+1)+': ';
   if(p.type==='D'&&!pulled&&e.t!=='pull'&&e.t!=='inj')o.push(n+'in difesa il pull deve essere il primo evento');
   if(e.t==='pull'&&p.maj&&gOf(e.p)&&gOf(e.p)!==p.maj)o.push(n+'pull fatto da un giocatore non della maggioranza di genere');

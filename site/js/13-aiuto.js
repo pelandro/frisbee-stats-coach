@@ -1,3 +1,4 @@
+import {svgI} from './30-icone-navigazione.js';
 
 const HELP=[['disc','Possesso','La capsula accanto al titolo dice chi ha il disco. Con il disco registri Goal o Turnover. Senza disco registri Difesa, Meta subita, oppure Turnover se lo perdono da soli.'],
  ['run','Pull','Ogni meta in difesa inizia con il vostro pull: registralo per sbloccare gli altri tasti. Nel Mixed il pull lo fa chi appartiene alla maggioranza della meta.'],
@@ -8,4 +9,4 @@ const HELP=[['disc','Possesso','La capsula accanto al titolo dice chi ha il disc
  ['hash','Mete giocate','\u201c3 su 8\u201d sotto un nome vuol dire 3 mete giocate sulle 8 della partita.'],
  ['undo','Correggere','Annulla toglie l\u2019ultima azione. Modifica meta permette di cambiare giocatori, eventi, timeout ed esito di qualsiasi meta.'],
  ['info','Parole','Meta è sia il punto giocato sia il punto segnato. Hold: meta segnata partendo in attacco; Clean hold: senza turnover. Break: meta segnata partendo in difesa; Break chance: disco recuperato in una meta partita in difesa.']];
-const helpHtml=()=>`<div class="modal" data-a="close"><div class="sheet hlp" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="hlph"><h3 id="sht">Come funziona</h3><button class="lnk" data-a="close">Fine</button></div><div class="hlpb">${HELP.map(([i,t,x])=>`<div class="hs"><span class="hsi">${svgI(i)}</span><div><b>${t}</b><p>${x}</p></div></div>`).join('')}</div></div></div>`;
+export const helpHtml=()=>`<div class="modal" data-a="close"><div class="sheet hlp" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="hlph"><h3 id="sht">Come funziona</h3><button class="lnk" data-a="close">Fine</button></div><div class="hlpb">${HELP.map(([i,t,x])=>`<div class="hs"><span class="hsi">${svgI(i)}</span><div><b>${t}</b><p>${x}</p></div></div>`).join('')}</div></div></div>`;

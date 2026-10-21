@@ -1,8 +1,13 @@
+import {UI} from './00a-stato.js';
+import {esc, fpm} from './01-util.js';
+import {score} from './06-regole-partita.js';
+import {stats, teamNums} from './07-statistiche.js';
+import {chW, tsg} from './08-vista-home.js';
+import {inc} from './16-aggregati-linee.js';
 
-let LEAD='g';
-function leadHtml(b,lab){const ge=b.cat==='M'?GEN:'all',rs=stats(b).filter(r=>r.pt&&(ge==='all'||r.gen===ge));if(!rs.length)return '';
+function leadHtml(b,lab){const ge=b.cat==='M'?UI.GEN:'all',rs=stats(b).filter(r=>r.pt&&(ge==='all'||r.gen===ge));if(!rs.length)return '';
  const mvp='';
- const C=[['g','Goal','g'],['a','Assist','a'],['df','Difese','df'],['to','Turnover','to']],cur=C.find(c=>c[0]===LEAD)||C[0];
+ const C=[['g','Goal','g'],['a','Assist','a'],['df','Difese','df'],['to','Turnover','to']],cur=C.find(c=>c[0]===UI.LEAD)||C[0];
  const top=rs.filter(r=>r[cur[2]]>0).sort((x,y)=>y[cur[2]]-x[cur[2]]||x.name.localeCompare(y.name)).slice(0,6),mx=top.length?top[0][cur[2]]:1;
  const bars=top.length?top.map(r=>`<div class="lbr"><span class="lbn">${esc(r.name)}</span><div class="lbt"><i style="width:${Math.max(6,Math.round(r[cur[2]]/mx*100))}%;${cur[0]==='to'?'background:var(--rd)':''}"></i></div><b>${r[cur[2]]}</b></div>`).join(''):`<p class="mu" style="margin:10px 2px 2px">Ancora nessun dato.</p>`;
  return `<h2>Protagonisti</h2><div class="card"><div class="segc">${C.map(c=>`<button data-a="lead" data-v="${c[0]}" class="${cur[0]===c[0]?'on':''}">${c[1]}</button>`).join('')}</div><div class="mt6">${bars}</div></div>`}
@@ -12,8 +17,8 @@ function flowHtml(b){const n=teamNums(b);if(!n.no&&!n.nd)return '';
  const bar=(A,tot)=>tot?`<div class="sbar">${A.filter(x=>x.a>0).map(x=>`<i style="flex:${x.a};background:${x.c}" title="${x.l}"></i>`).join('')}</div><div class="slg">${A.filter(x=>x.a>0).map(x=>`<span style="--c:${x.c}">${x.l} <b>${x.a}</b></span>`).join('')}</div>`:'';
  const r=stats(b).reduce((o,x)=>(o.c+=x.toc,o.m+=x.tom,o),{c:0,m:0});
  return `<h2>Come si giocano le mete</h2><div class="card"><b>Esito delle ${n.no+n.nd} mete</b><div class="mt8">${bar(P,n.no+n.nd)}</div>${n.tot?`<div class="mt16"><b>Come perdiamo il disco</b> <span class="mu">· ${n.tot} turnover${r.c+r.m?` (${r.c} a centro campo, ${r.m} in meta)`:''}</span></div><div class="mt8">${bar(T,n.tot)}</div>`:''}</div>`}
-function richHtml(b,lab){return ''}
-function seasonHtml(){const sa=CTX==='ao'||CTX==='az',sd=CTX==='do'||CTX==='dz',L=inc().filter(x=>x.points.length).sort((a,b)=>tsg(a)-tsg(b));if(L.length<2)return '';
+export function richHtml(b,lab){return ''}
+export function seasonHtml(){const sa=UI.CTX==='ao'||UI.CTX==='az',sd=UI.CTX==='do'||UI.CTX==='dz',L=inc().filter(x=>x.points.length).sort((a,b)=>tsg(a)-tsg(b));if(L.length<2)return '';
  const cut=L.length>14,A=L.slice(-14),N=A.length,W=chW(150).W,L0=36,R0=12,bw=Math.min(28,(W-L0-R0)/N*.62),X=i=>L0+(i+.5)*(W-L0-R0)/N;
  const D=A.map(x=>{const[u,t]=score(x),n=teamNums(x);return{d:u-t,h:n.no?Math.round(n.hold/n.no*100):null,b:n.nd?Math.round(n.brk/n.nd*100):null}});
  const tp=Math.max(1,...D.map(x=>x.d)),bt=Math.max(0,...D.map(x=>-x.d)),H1=Math.round(46+Math.min(5,tp+bt)*20),Y1=v=>18+(tp-v)*(H1-18-18*(bt?1:0))/(tp+bt);
