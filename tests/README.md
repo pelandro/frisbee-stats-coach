@@ -1,10 +1,11 @@
 # Test
 
 Rete di sicurezza per sviluppare senza cambiare il comportamento dell'app. Tutto parte dall'**originale congelato** in `../original/`.
+Panoramica, strategia, baseline e approvazioni, errori tipici e cosa i test non coprono: **[`../docs/TEST.md`](../docs/TEST.md)**. Qui ci sono i dettagli tecnici del harness.
 
 | Comando | Cosa fa | Tempo |
 |---|---|---|
-| `npm test` | Tutto: struttura + controllo statico + unitari + golden master + visivi | ~1 min |
+| `npm test` | Tutto: struttura + controllo statico + unitari + golden master + schema SQL + sicurezza + PWA + visivi | ~2 min |
 | `npm run test:quick` | Come sopra, senza screenshot | ~40 s |
 | `node tools/verify-split.mjs` | Mostra esattamente quali file di `app/` differiscono dall'originale e se sono tra le modifiche dichiarate (`tools/modifiche-consentite.json`) | 1 s |
 | `node tools/lint-app.mjs` | Variabili non definite o ridefinite nell'insieme dei file JS | 2 s |
@@ -28,7 +29,7 @@ Per rivedere una modifica voluta: `node tests/golden/run.mjs --target=app --summ
 
 ## Come funzionano
 
-- **Golden master** (`tests/golden/`): 7 scenari in Chromium con orologio finto sospeso (i timer avanzano solo quando lo decide il test), `Math.random` a seme fisso e movimento ridotto. A ogni passo si salva l'HTML dell'app (più barra titolo, tab, anteprima report, avvisi), i file generati (backup JSON, PDF byte-per-byte) e lo stato salvato. Misura anche la **copertura** delle azioni dell'interfaccia (`data-a`): oggi 126/126 raggiungibili.
+- **Golden master** (`tests/golden/`): 11 scenari in Chromium con orologio finto sospeso (i timer avanzano solo quando lo decide il test), `Math.random` a seme fisso e movimento ridotto. A ogni passo si salva l'HTML dell'app (più barra titolo, tab, anteprima report, avvisi), i file generati (backup JSON, PDF byte-per-byte) e lo stato salvato. Misura anche la **copertura** delle azioni dell'interfaccia (`data-a`): oggi 126/126 raggiungibili.
 - **Unitari** (`tests/unit/`): caricano il JavaScript originale in un ambiente isolato di Node (`node:vm`) con un DOM finto. Dati di prova in `tests/fixtures/builders.mjs` (solo dati sintetici).
 - **S8** (`s8-salvataggio-file`): scenario solo-app per `saveFile()` (foglio di condivisione riuscito/annullato/rifiutato, download normale) con verifiche esplicite.
 - **S5** (`s5-casi-limite`) fotografa due difetti noti dell'originale (archivio corrotto sovrascritto, `id` malevolo non sanificato); nell'app il ramo `h.target === 'app'` prova le correzioni della Fase 3 (foglio «Dati non leggibili», quarantena, id scartati).

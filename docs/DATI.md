@@ -1,0 +1,137 @@
+# Dati
+
+Come sono fatti i dati dell'app, dove stanno, come cambiano di versione, come si esportano e si importano e come viaggiano online. Il codice di riferimento è indicato fra parentesi.
+
+## 1. Dove stanno i dati
+
+| Posto | Chiave / nome | Contenuto | Chi lo scrive |
+|---|---|---|---|
+| `localStorage` | **`ult-stats2`** | **Archivio principale**: tutto lo stato `S` in JSON | `persistLocal()` ad ogni salvataggio (sincrono) |
+| `localStorage` | `ult-stats2.corrupt-<impronta>` | Copia di un archivio **illeggibile** trovato all'avvio (una per contenuto) | `storedQuarantine()` |
+| `localStorage` | `ult-stats2.premig-v<n>` | Copia grezza dei dati prima di una migrazione dalla versione `n` | `03-stato-dati.js` |
+| `localStorage` | `ult-stats2.presync` · `ult-stats2.preimport` | Copia prima di una sincronizzazione che sostituisce modifiche non inviate / prima di un'importazione (solo se IndexedDB non c'è) | `syBackupFirst` · `impBackupFirst` |
+| `localStorage` | `ult-stats` | Formato **più vecchio** (v0), solo letto per migrare | — |
+| `localStorage` | `ult-meta` | `{lb}`: data dell'ultimo backup scaricato davvero | `metaWrite()` |
+| `localStorage` | `ult-auth` | Sessione Supabase (token); **mai la password** | `sySave()` |
+| `localStorage` | `ult-sync` | Stato di sincronizzazione di questo dispositivo: `uid`, `linked`, `last`, `known{docId: u}`, `del{docId: u}` | `sySave()` |
+| IndexedDB `frisbee-stats` (v1) | store `kv` → `current` | **Ultimo salvataggio** (testo JSON + impronta + `lok` + `hd`) | `archPutCur()` |
+| | store `snaps` / `snapdata` | **Copie automatiche**: descrizione / testo JSON | `archSnapNow()` |
+| Supabase | tabella `docs` | Copia online (§6) | motore di sincronizzazione |
+
+Il service worker ha una sola copia in memoria, `fsc-<versione>`, che contiene i file dell'app, non i dati.
+
+## 2. Lo stato `S` (salvato in `ult-stats2`)
+
+| Campo | Tipo | Significato |
+|---|---|---|
+| `roster` | lista di giocatori | La rosa |
+| `games` | lista di partite | Tutte le partite (§3) |
+| `events` | lista di eventi | Tornei/eventi: `{id, name, cat?, mode?, tmax?, team?}` |
+| `teams` | lista di squadre | `{id, name, cat, mode, mem:[idGiocatore], nums:{idGiocatore: numero}}` (numero di maglia per squadra) |
+| `exc` | lista di id partita | Partite **escluse** dal conteggio in *Generali* |
+| `dels` | lista di id partita | Partite **eliminate** (servono alla sincronizzazione per mandare la «lapide»; un'importazione che le riaggiunge le toglie da qui) |
+| `tmv` | 1 | Marcatore storico della versione 2 dello schema (§4) |
+| `schema` | numero | **Versione dello schema** (oggi 3) |
+| `ru` | ms | Data dell'ultima modifica a rosa/eventi/squadre (la mette `stamp()`) |
+| `glass` · `cat` · `tf` | numero · `'O'`/`'M'` · id squadra | Impostazioni: effetto vetro, categoria e filtro squadra in *Generali* |
+| `tab` · `gid` · `evId` · `tm` · `nf` | — | **Stato dell'interfaccia** (scheda aperta, partita aperta, evento aperto, squadra selezionata, modulo «nuova partita»): vengono salvati ma non sono dati |
+| `pf` | `{name, c, logo}` | Impostazioni del PDF; **non viene ricaricato** all'avvio (si riparte dai valori di base) e non si sincronizza |
+
+Le giocatrici/i hanno: `{id, name, num, role: 'H'|'C'|null, line: 'O'|'D'|null, gen: 'M'|'F'|null}`.
+
+**Identificativi:** una lettera + cifre: `p<ora><n>` (giocatore), `g<ora>` (partita), `e<ora>` (evento), `t<ora>` (squadra), con l'ora in millisecondi. Gli id importati o scaricati devono essere di sole lettere, cifre, `-` e `_` (massimo 64 caratteri): gli altri vengono scartati.
+
+## 3. Una partita
+
+```
+{ id, name, date:'20/10/2026', time:'10:30', team, ev, day,        // dove e quando (ev = evento, team = squadra)
+  cat:'O'|'M', mode:'grass'|'beach', maxp, cap, tmax, first:'O'|'D', // regole: giocatori in campo, tetto, timeout per tempo, chi attacca per primo
+  half, tos:[{team:'us'|'them', pt, h}],                              // half (indice della meta dopo cui si cambia) e timeout chiamati
+  roster:[…giocatori della partita…], A:'M'|'F',                      // chi gioca; A = maggioranza della prima meta nel Mixed
+  points:[ meta, … ],  cur: meta in corso | null,  sel:[…], ov,      // mete concluse, meta in corso, selezione per la prossima, tipo forzato (O/D)
+  t0, tend,                                                           // inizio e fine (ms); tend assente = partita non conclusa
+  u, notes }                                                          // u = data dell'ultima modifica (ms); notes = note libere
+```
+
+**Una meta** (`point`): `{players:[id], field:[id], events:[…], type:'O'|'D', t0, t1?, z?, maj?, marks?}` — `type` = si parte in attacco (O) o in difesa (D); `z` = contro zona; `maj` = maggioranza del Mixed; `marks` = `{idGiocatore: ['star'|'skull']}` (⭐ e 💀).
+
+**Gli eventi di una meta** (`events`), in ordine:
+
+| `t` | Campi | Significato |
+|---|---|---|
+| `goal` | `s` (chi segna), `a` (assist; `null` = Callahan), `k` | Goal. `k`: `'n'` passaggio normale, `'s'` sparo. `'unk'` = «non ricordato» |
+| `to` | `p`, `k`, `loc?` | Turnover nostro. `k`: `'l'` errore di lancio, `'p'` errore di presa, `'d'` grande difesa avversaria, `'s'` stall out. `loc`: `'c'` centro campo / `'m'` in meta |
+| `def` | `p`, `k` | Difesa nostra. `k`: `'n'` normale, `'t'` in tuffo, `'s'` stall out |
+| `pull` | `p`, `out` | Pull (`out` = fuori) |
+| `inj` | `o`, `i`, `n` | Cambio per infortunio (esce `o`, entra `i`) |
+| `opp` | — | Errore dell'avversario (torniamo in possesso) |
+| `them` | — | Meta subita |
+
+L'esito di una meta è l'ultimo evento: `goal` = segnata, `them` = subita. Il possesso, il punteggio, hold/break e le altre statistiche **si calcolano da questi eventi** (non sono salvati): vedi `06-regole-partita.js`, `07-statistiche.js`, `12-vista-statistiche.js`.
+
+## 4. Versioni dello schema e migrazioni
+
+| Versione | Riconoscibile da | Cosa cambia |
+|---|---|---|
+| **v0** | chiave `ult-stats` (formato più vecchio) | Si legge e si converte (`03-stato-dati.js`) |
+| **v1** | `ult-stats2` senza `tmv` | Timeout per squadra assenti: partite con `tmax:1` vengono portate a 2 |
+| **v2** | `tmv: 1` | Timeout per squadra |
+| **v3** | `schema: 3` | Versione scritta nei dati; serve a decidere se migrare |
+
+All'avvio: lettura protetta (`storedRead`) → normalizzazione (`normS`: scarta elementi rotti senza andare in errore) → migrazioni → se `schema` < 3 e ci sono dati, **copia grezza `ult-stats2.premig-v<n>`** prima di aggiornare. Per cambiare lo schema: alza `SCHEMA` (`02a-archivio-base.js`), scrivi la migrazione, aggiungi un test in `tests/unit/archivio.test.mjs`.
+
+## 5. Backup, PDF e importazione
+
+**Backup `.json` (formato 2)** — `backupBuild()` in `34a-backup-importa.js`:
+
+```
+{ v:2, format:'frisbee-stats-backup', version:2, app:'Frisbee Stats', schema:3, exportedAt:'2026-10-20T10:00:00.000Z',
+  counts:{games, roster, events, teams}, checksum:'…',
+  roster, events, teams, pf, games, settings:{glass?, cat?, tf?, exc} }
+```
+- **Compatibile col formato 1** (`{v:1, roster, events, teams, pf, games}`): le chiavi di prima sono al loro posto, quindi anche l'originale lo legge (c'è un test).
+- `checksum` = impronta (cyrb53) di `[roster, events, teams, pf, games, settings]`; un file il cui `checksum` non torna viene **rifiutato** («Backup danneggiato»). I file senza `checksum` (formato 1) si accettano.
+- Le partite nel backup hanno `cur:null, sel:[], ov:null` (una partita in corso non si esporta: va chiusa prima).
+- Il nome è `frisbee-backup-AAAA-MM-GG.json`; «Ultimo backup» si aggiorna solo se il foglio di condivisione non è stato annullato.
+
+**PDF dell'app:** contengono il backup delle partite incorporato (`FRISBEESTATS1:` + base64 nelle parole chiave): si possono reimportare. I PDF scaricati prima dell'aggiornamento non lo contengono.
+
+**Importazione** (`impFiles`): il tipo di file si riconosce dal **contenuto** (un PDF comincia con `%PDF`), non dal nome (iPhone può salvare un backup come `.json.txt`). Poi:
+1. **Pulizia** (`impClean`, §8 di `ARCHITETTURA.md`): id e testi tecnici controllati, nomi senza `< >`, tetti (5000 partite, 2000 giocatori/eventi, 1000 squadre), profondità massima, niente `__proto__`.
+2. **Un solo backup completo in un archivio che ha già dati** → foglio **Unisci / Ripristina tutto**; con archivio vuoto, o più file, o PDF → si unisce direttamente.
+3. **Unisci** aggiunge solo ciò che manca (stesse regole di sempre: per id; le partite nuove vanno in cima; una partita reimportata esce da `dels`). **Ripristina tutto** sostituisce i dati con quelli del file; le partite che c'erano e nel file non ci sono finiscono in `dels`.
+4. **Prima di cambiare** si salva una copia («Prima di un'importazione»).
+5. Messaggi per ogni motivo di rifiuto: file non leggibile, PDF senza dati dell'app, backup danneggiato, backup senza partite («aggiunti N giocatori…»), «N scartate», «N valori non validi rimossi».
+
+## 6. Documenti della sincronizzazione (Supabase)
+
+Tabella **`docs`** (`docs/supabase/schema.sql`):
+
+| Colonna | Significato |
+|---|---|
+| `user_id` | Proprietario (`auth.uid()`); chiave primaria insieme a `id` |
+| `id` | `'roster'` oppure `'g_<id partita>'` (validato) |
+| `data` | jsonb: per `roster` `{list, ev, tm, u}`; per le partite l'intera partita; `null` se `deleted` |
+| `u` | Data di modifica in ms, decisa dal dispositivo (per la rosa è `S.ru`, per una partita `game.u`) |
+| `deleted` | `true` = lapide (partita eliminata) |
+| `updated_at` | Data del server (non usata per decidere) |
+
+- **Sicurezza:** RLS attiva e forzata; select/insert/update/delete solo sulle proprie righe; nessun permesso per `anon`.
+- **`put_docs(p_docs)`:** scrive fino a 200 documenti; **una versione con `u` minore o uguale non sovrascrive**; rifiuta `u` oltre 2 giorni nel futuro; risponde per ogni documento `{id, u, ok}`.
+- **Lato dispositivo:** `SY.known[id]` = `u` della versione con cui il dispositivo è allineato; **«in attesa»** = `u` locale > `known`. `S.dels` + `SY.del[id]` (data dell'eliminazione) producono le lapidi.
+- **Regola di confronto** (`syPlan`): online assente → invio; locale assente → scarico (se online non è una lapide); `u` online maggiore → scarico; `u` locale maggiore → invio; uguale → allineato. Prima di sostituire un documento con modifiche non inviate si salva una copia; una modifica fatta **mentre si scarica** non viene sovrascritta.
+- **Dati scaricati:** passano da `impClean` come i file importati; un documento incoerente (id diverso, non è una partita) non viene applicato.
+- **Limiti noti:** due dispositivi che cambiano **la stessa partita** nello stesso periodo → vince la `u` più alta (quella della copia perdente resta nelle copie automatiche «Prima di sincronizzare»); i `u` vengono dall'orologio dei dispositivi (automatico su iPhone); rosa/eventi/squadre sono un unico documento (si unisce per id solo al primo collegamento).
+
+## 7. Copie automatiche (IndexedDB)
+
+- **Ultimo salvataggio:** riscritto 1,5 s dopo un salvataggio (raggruppa i tocchi) e subito quando la pagina va in secondo piano; solo se il contenuto è cambiato; **mai con uno stato vuoto**. Annota `lok` (la memoria del telefono funzionava?) e `hd` (impronta dei soli dati).
+- **Copie** (`snaps`): `avvio` (a ogni apertura, se i dati sono cambiati: ultime **3**), `giorno` (una al giorno: ultime **7**), `prima-*` di sicurezza (prima di ripristini, importazioni, sincronizzazioni che sostituiscono, ripartenze da zero: ultime **5**, non scadono con la routine). Tetto di spazio **40 milioni di caratteri**: superato, si tolgono le automatiche più vecchie (mai la nuova né quelle di sicurezza); se il browser dice «spazio pieno» se ne libera una e si riprova.
+- **Integrità:** ogni copia ha un'impronta; una copia alterata viene scartata.
+- **Elenco per l'utente:** le copie con gli stessi dati (`hd`) compaiono una volta sola.
+- **Recupero all'avvio:** se l'archivio del telefono è illeggibile o vuoto, o se `lok` era falso e i dati differiscono, l'app **propone** la copia (fogli «Dati non leggibili», «Ho trovato una copia dei tuoi dati», «Dati più recenti trovati»); finché non si sceglie non si scrive nulla.
+- **Ripristino:** sostituisce i dati (restano nome/logo del PDF e la schermata Partite) dopo aver salvato lo stato attuale come copia di sicurezza.
+
+## 8. Dati sintetici nei test
+
+I test usano solo dati inventati (`tests/fixtures/builders.mjs`: `makeRoster`, `genGame`, `makeState`, `mkGame`): le partite generate rispettano le regole dell'app (possesso, pull, alternanza, half). **I dati veri dell'utente non sono mai stati letti né messi nel repository.**

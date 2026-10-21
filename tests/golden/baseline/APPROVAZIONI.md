@@ -228,3 +228,8 @@
 **Motivo:** Test più stabili: il harness aspetta la fine dell'importazione prima di far avanzare l'orologio; cambia solo il cronometro mostrato (24:00:18 → 24:00:17), che dipendeva dalla velocità del computer
 - istantanee cambiate o nuove: 1/29
 - 17_importa-piu-file
+
+## 2026-10-21 · s11-sincronizzazione
+**Motivo:** Scenario s11 esteso: accesso con il codice via email (opzione otp)
+- istantanee cambiate o nuove: 5/24 · rimosse: 1
+- 20_foglio-accesso-con-opzione-codice, 21_foglio-codice, 22_codice-errato, 23_accesso-con-codice-partite-3-giocatori-11, 24_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2

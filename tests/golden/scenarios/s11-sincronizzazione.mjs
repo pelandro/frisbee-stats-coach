@@ -75,6 +75,16 @@ export default {
     const docsPrima = fake.userDocs(email).size; await d.act('synolink'); await sd('non-collegato-' + await label(d) + '-partite-' + await d.page.evaluate(() => S.games.length) + '-online-invariato-' + (fake.userDocs(email).size === docsPrima));
     await merge(h, d); await d.close(); devices.pop();
 
+    // 7c) accesso con il codice via email (opzione `otp: true`, per chi ha un server email proprio): email → codice → sessione
+    const e = await createHarness({ target: 'app', syncFake: fake, syncOtp: true }); devices.push(e); await adv();
+    const se = snapOf(h, e);
+    await e.act('tab', 'team'); await e.act('syin'); await se('foglio-accesso-con-opzione-codice');
+    await e.set('#syem', email); await e.act('sysend'); await idle(e); await se('foglio-codice');
+    await e.set('#syco', '000000'); await e.act('syver'); await idle(e); await se('codice-errato');
+    await e.set('#syco', fake.lastCode(email)); await e.act('syver'); await e.until("cloud==='ok'");
+    await se('accesso-con-codice-' + await e.page.evaluate(() => `partite-${S.games.length}-giocatori-${S.roster.length}`));
+    await merge(h, e); await e.close(); devices.pop();
+
     // 8) uscita da A e di nuovo «non collegare» non serve: A esce e i dati restano
     await h.act('syout'); await h.snap('uscito-dati-restano-' + await label(h) + '-partite-' + await h.page.evaluate(() => S.games.length));
   }
