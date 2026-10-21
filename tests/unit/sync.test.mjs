@@ -307,3 +307,18 @@ test('foglio di accesso: email e password; il pulsante «codice via email» comp
   d.ev("SYUI.pw='una-password-lunga';syUiPw()"); await new Promise(r => setTimeout(r, 60)); await d.flush();
   assert.equal(d.ev('syIn()'), true); assert.equal(d.ev('SHEET'), null); assert.equal(d.ev('SYUI.pw'), '');
 });
+
+test('configurazione di produzione (app/sync-config.js): indirizzo https del progetto e chiave PUBBLICA (anon), mai la chiave di servizio', APP_ONLY, async () => {
+  const fs = await import('node:fs'), path = await import('node:path'), { fileURLToPath } = await import('node:url');
+  const src = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../app/sync-config.js'), 'utf8');
+  const url = (src.match(/url:\s*'([^']*)'/) || [])[1], key = (src.match(/key:\s*'([^']*)'/) || [])[1];
+  assert.ok(url && key, 'url e key compilati');
+  assert.match(url, /^https:\/\/[a-z0-9]{20}\.supabase\.co$/);                                   // solo la base del progetto: niente /rest/v1/
+  if (key.startsWith('eyJ')) {                                                                   // chiave in formato JWT (anon / service_role)
+    const p = JSON.parse(Buffer.from(key.split('.')[1], 'base64url').toString());
+    assert.equal(p.role, 'anon', 'la chiave deve essere quella pubblica (anon), non service_role'); assert.equal(`https://${p.ref}.supabase.co`, url);
+    assert.ok(p.exp * 1000 > Date.now() + 86400000 * 30, 'la chiave non scade a breve');
+  } else assert.match(key, /^sb_publishable_/, 'solo chiavi pubbliche (anon o sb_publishable_…)');
+  assert.doesNotMatch(src, /service_role['"]?\s*[:=]\s*['"]eyJ|sb_secret_/);
+  const app = loadApp({ globals: { FSC_SYNC: { url, key } } }); assert.equal(app.ev('syOn()'), true);
+});

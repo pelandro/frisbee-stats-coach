@@ -40,7 +40,8 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
 
   const isApp = target === 'app';   // 'original' o un percorso di prova (mutante) = codice con i servizi degli Artifacts
   await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails, isApp, shareMode, idb, syncOn }) => {
-    if (syncOn) window.FSC_SYNC = { url: 'https://fake.supabase.co', key: 'chiave-anon-di-prova' };   // servizio online FINTO (vedi tests/helpers/fake-supabase.mjs)
+    // I test non devono mai parlare col servizio vero: di norma la sincronizzazione è spenta; con `sync: true` va al servizio FINTO (tests/helpers/fake-supabase.mjs)
+    window.FSC_SYNC = syncOn ? { url: 'https://fake.supabase.co', key: 'chiave-anon-di-prova' } : { url: '', key: '' };
     // Di norma IndexedDB è spenta: la seconda copia dei dati è asincrona e non deve rendere i test dipendenti dai tempi.
     // Gli scenari che la provano la accendono con `idb: true`.
     if (!idb) { try { Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }); } catch (e) {} }
