@@ -1,13 +1,24 @@
 {
   "_nota": "File di app/ che possono differire dalla divisione fedele dell'originale (Fase 1), con la fase che li ha cambiati. Qualsiasi altra differenza fa fallire tools/verify-split.mjs.",
   "modificati": {
-    "index.html": "Fase 2: nuovo script js/00-piattaforma-file.js",
+    "index.html": "Fase 2: script js/00-piattaforma-file.js · Fase 4: titolo, meta PWA/iOS, manifest, icone, js/41-pwa.js",
     "js/22-esporta-pdf.js": "Fase 2: pdfDownload usa saveFile() invece di window.claude.downloads",
     "js/33-gestore-click.js": "Fase 2: Salva ora / Riprova online senza cloud di Claude",
     "js/34-persistenza-cloud.js": "Fase 2: rimossi initDb/pushAll (db e user di Claude); backupDl usa saveFile()",
     "js/40-avvio.js": "Fase 2: rimosso initDb() all'avvio"
   },
   "nuovi": {
-    "js/00-piattaforma-file.js": "Fase 2: saveFile() = foglio di condivisione di sistema con ripiego sul download"
+    "js/00-piattaforma-file.js": "Fase 2: saveFile() = foglio di condivisione di sistema con ripiego sul download",
+    "js/41-pwa.js": "Fase 4: registrazione del service worker",
+    "sw.js": "Fase 4: service worker (precache, uso senza rete)",
+    "manifest.webmanifest": "Fase 4: manifest dell'app installabile",
+    "icons/apple-touch-icon.png": "Fase 4: icona",
+    "icons/favicon-32.png": "Fase 4: icona",
+    "icons/favicon.svg": "Fase 4: icona",
+    "icons/icon-192.png": "Fase 4: icona",
+    "icons/icon-512.png": "Fase 4: icona",
+    "icons/icon-maskable-512.png": "Fase 4: icona",
+    "icons/icon-maskable.svg": "Fase 4: icona",
+    "icons/icon.svg": "Fase 4: icona"
   }
 }

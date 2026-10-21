@@ -30,7 +30,7 @@ export const pretty = html => html.replace(/></g, '>\n<');
 
 export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
   const { srv, browser } = await boot();
-  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome', colorScheme, reducedMotion: 'reduce' });
+  const context = await browser.newContext({ serviceWorkers: 'block', viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome', colorScheme, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));

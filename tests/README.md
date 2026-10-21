@@ -11,6 +11,7 @@ Rete di sicurezza per sviluppare senza cambiare il comportamento dell'app. Tutto
 | `npm run test:unit` | Logica e statistiche, numeri calcolati a mano | pochi secondi |
 | `npm run test:golden` | Scenari completi nel browser: confronta HTML, file generati e stato salvato con la baseline | ~50 s |
 | `npm run test:visual` | Screenshot (telefono chiaro/scuro e schermo largo) con tolleranza per la sfocatura | ~50 s |
+| `npm run test:pwa` | Versione pubblicabile (`dist/`) sotto un sottopercorso: manifest, icone, installabilità, precache, uso con la rete spenta (il server fa cadere le connessioni), dati che restano, aggiornamento; profili iPhone (schermo/agente) e Android | ~40 s |
 | `npm run test:mutation` | "Test dei test": introduce 14 difetti noti nell'originale e controlla che vengano rilevati | ~15 min |
 
 Richiede Node ≥ 20 e Playwright (`npm install`; se manca il browser: `npx playwright install chromium`).

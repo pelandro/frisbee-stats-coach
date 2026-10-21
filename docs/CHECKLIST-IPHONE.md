@@ -20,8 +20,11 @@ Da eseguire insieme nella **Fase 4**, con l'app installata dalla schermata Home 
 - [ ] Tema chiaro/scuro seguono l'impostazione del telefono
 - [ ] Rotazione orizzontale: layout a due colonne nella partita
 
-## PWA (Fasi 4–5)
-- [ ] Aggiungi alla schermata Home: icona e nome corretti
+## PWA (Fase 4)
+- [ ] Aggiungi alla schermata Home: l'icona è il disco su verde e il nome è «Frisbee Stats» (non tagliato)
+- [ ] Si apre a **tutto schermo** (senza barra di Safari)
+- [ ] Barra di stato (ora, batteria): leggibile sia in tema chiaro sia scuro; se c'è una fascia bianca/nera sopra il titolo, dimmelo (si può passare allo stile «translucent»)
+- [ ] Primo avvio con internet, poi **modalità aereo**: l'app si apre e funziona
 - [ ] Modalità aereo: l'app si apre e funziona, dati presenti
 - [ ] Chiudo l'app dal selettore e la riapro: riprende la partita in corso
 - [ ] Dopo un aggiornamento dell'app: parte la versione nuova alla riapertura

@@ -7,3 +7,4 @@ playwright-report/
 tests/golden/actual/
 tests/golden/_mutants/
 tests/visual/actual/
+dist/

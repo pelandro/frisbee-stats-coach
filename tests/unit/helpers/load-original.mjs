@@ -23,9 +23,10 @@ const noop = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive
 
 export function loadApp({ state = null, raw = null, legacy = null, claude = null } = {}) {
   let js = sourceJs();
-  const tail = ['\nrender();\ninitDb();\n', '\nrender();\n'].find(t => js.endsWith(t));   // originale | app (senza initDb)
-  if (!tail) throw new Error('struttura finale dello script inattesa');
-  js = js.slice(0, -tail.length) + '\n';
+  // l'avvio (render(), initDb() nell'originale, registrazione del service worker nell'app) non va eseguito: si taglia da `render();` in poi
+  const at = js.lastIndexOf('\nrender();\n');
+  if (at < 0) throw new Error('struttura finale dello script inattesa');
+  js = js.slice(0, at) + '\n';
   const store = new Map();
   if (state) store.set('ult-stats2', JSON.stringify(state));
   if (raw != null) store.set('ult-stats2', raw);

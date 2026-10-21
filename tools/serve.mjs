@@ -13,19 +13,26 @@ const TYPES = {
   '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8'
 };
 
-export function startServer(port = 0, root = ROOT) {
+// prefix: serve il sito sotto un sottopercorso (es. '/frisbee-stats-coach'), come su GitHub Pages; fuori dal prefisso → 404.
+// server.setRoot(dir) cambia la cartella servita al volo (per provare gli aggiornamenti).
+export function startServer(port = 0, root = ROOT, { prefix = '' } = {}) {
+  let current = root, offline = false;
   const server = http.createServer((req, res) => {
+    if (offline) { req.socket.destroy(); return; }   // rete assente: la connessione cade, come senza internet
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (prefix) { if (p === prefix) { res.writeHead(301, { location: prefix + '/' }).end(); return; } if (!p.startsWith(prefix + '/')) { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; } p = p.slice(prefix.length); }
     if (p.endsWith('/')) p += 'index.html';
-    const file = path.join(root, p);
-    if (!file.startsWith(root)) { res.writeHead(403).end('forbidden'); return; }
+    const file = path.join(current, p);
+    if (!file.startsWith(current)) { res.writeHead(403).end('forbidden'); return; }
     fs.readFile(file, (err, buf) => {
       if (err) { res.writeHead(404, { 'content-type': 'text/plain' }).end('not found'); return; }
       res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
       res.end(buf);
     });
   });
-  return new Promise(resolve => server.listen(port, '127.0.0.1', () => resolve({ server, port: server.address().port, url: `http://127.0.0.1:${server.address().port}` })));
+  server.setRoot = dir => { current = dir; };
+  server.setOffline = v => { offline = !!v; };
+  return new Promise(resolve => server.listen(port, '127.0.0.1', () => resolve({ server, port: server.address().port, url: `http://127.0.0.1:${server.address().port}${prefix}` })));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
