@@ -8,18 +8,19 @@ import { PGlite } from '@electric-sql/pglite';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SCHEMA = fs.readFileSync(path.join(ROOT, 'docs/supabase/schema.sql'), 'utf8');
+const ADMIN = fs.readFileSync(path.join(ROOT, 'docs/supabase/lettura-admin.sql'), 'utf8');
 let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('✗ ' + m); } else console.log('✓ ' + m); };
 
 const db = new PGlite();
 await db.exec(`
   create role anon nologin; create role authenticated nologin;
-  create schema auth; create table auth.users (id uuid primary key);
+  create schema auth; create table auth.users (id uuid primary key, email text, last_sign_in_at timestamptz);
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema auth to anon, authenticated; grant usage on schema public to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
 `);
 const A = '11111111-1111-1111-1111-111111111111', B = '22222222-2222-2222-2222-222222222222';
-await db.exec(`insert into auth.users values ('${A}'), ('${B}')`);
+await db.exec(`insert into auth.users (id, email) values ('${A}', 'a@esempio.it'), ('${B}', 'b@esempio.it')`);
 await db.exec(SCHEMA);
 let again = true; try { await db.exec(SCHEMA); } catch (e) { again = e.message; }
 ok(again === true, 'lo schema si può eseguire due volte senza errori' + (again === true ? '' : ': ' + again));
@@ -84,6 +85,35 @@ ok(total === 2, 'dopo i rifiuti non sono rimaste righe a metà (' + total + ' ri
 // ---- elenco leggero (usato dall'app per capire cosa scaricare)
 const meta = await as(A, async () => (await db.query('select id, u, deleted from public.docs order by id')).rows);
 ok(meta.length === 2 && meta.every(m => typeof m.u !== 'undefined'), 'l\'elenco id/u/deleted si legge senza scaricare i dati');
+
+// ---- viste di lettura per il proprietario del progetto (docs/supabase/lettura-admin.sql)
+await db.exec(ADMIN);
+let adminAgain = true; try { await db.exec(ADMIN); } catch (e) { adminAgain = e.message; }
+ok(adminAgain === true, 'lo script delle viste di lettura si può eseguire due volte senza errori' + (adminAgain === true ? '' : ': ' + adminAgain));
+const t1 = now + 1000;
+await put(A, [
+  { id: 'roster', u: t1, data: { list: [{ id: 'p1', name: 'Anna', num: '7' }, { id: 'p2', name: 'Bruno', num: '3' }], ev: [{ id: 'e1', name: 'Torneo Test' }], tm: [{ id: 't1', name: 'Squadra Rossa' }], u: t1 } },
+  { id: 'g_h1', u: t1, data: { id: 'h1', name: 'vs Torino', date: '20/10/2026', ev: 'e1', team: 't1', tend: 300000, points: [{ events: [{ t: 'pull' }, { t: 'goal' }] }, { events: [{ t: 'them' }] }, { events: [{ t: 'goal' }] }] } },
+  { id: 'g_h2', u: t1, data: { id: 'h2', name: 'vs Milano', date: '21/10/2026', tend: null, points: [{ events: [{ t: 'goal' }] }] } }
+]);
+await put(B, [{ id: 'roster', u: t1, data: { list: [{ id: 'q1', name: 'Carla', num: '12' }], ev: [], tm: [], u: t1 } }]);
+const adm = async sql => (await db.query(sql)).rows;   // senza `as`: ruolo del proprietario, come l'SQL Editor di Supabase
+const ut = await adm(`select email, partite::int, eliminate::int from admin.utenti order by email`);
+ok(JSON.stringify(ut) === JSON.stringify([{ email: 'a@esempio.it', partite: 3, eliminate: 0 }, { email: 'b@esempio.it', partite: 0, eliminate: 0 }]), 'admin.utenti: una riga per utente con il numero di partite (3 per A, 0 per B)');
+const pa = await adm(`select partita, evento, squadra, punti_noi::int noi, punti_loro::int loro, mete, stato from admin.partite where email = 'a@esempio.it' order by partita`);
+const h1 = pa.find(x => x.partita === 'vs Torino'), h2 = pa.find(x => x.partita === 'vs Milano');
+ok(h1 && h1.noi === 2 && h1.loro === 1 && h1.mete === 3 && h1.stato === 'conclusa' && h1.evento === 'Torneo Test' && h1.squadra === 'Squadra Rossa', 'admin.partite: punteggio 2-1, 3 mete, conclusa, con nome dell\'evento e della squadra');
+ok(h2 && h2.noi === 1 && h2.loro === 0 && h2.stato === 'in corso' && h2.evento === null, 'admin.partite: una partita in corso (1-0) senza evento né squadra');
+ok(pa.length === 3 && pa.some(x => x.partita === 'risorta' && x.mete === 0), 'admin.partite: anche un documento senza mete non fa fallire la vista (3 partite per A)');
+const gi = await adm(`select email, giocatore, maglia from admin.giocatori order by email, 1`);
+ok(JSON.stringify(gi.map(x => x.email + ':' + x.giocatore + ':' + x.maglia)) === JSON.stringify(['a@esempio.it:Bruno:3', 'a@esempio.it:Anna:7', 'b@esempio.it:Carla:12']), 'admin.giocatori: giocatori di tutti gli utenti con la maglia, in ordine di numero');
+for (const [who, uid] of [['un utente', A], ['senza accesso (anon)', null]]) {
+  for (const v of ['utenti', 'partite', 'giocatori']) {
+    const e = await fails(() => as(uid, () => db.query(`select * from admin.${v}`)));
+    ok(/permission denied/i.test(e || ''), `${who} non può leggere admin.${v}` + (e ? '' : ' (NON bloccato)'));
+  }
+}
+ok((await adm(`select count(*)::int n from pg_views where schemaname = 'public'`))[0].n === 0, 'nello schema public non ci sono viste (l\'API le esporrebbe)');
 
 await db.close();
 console.log(failed ? `\n${failed} controlli falliti.` : '\nTutti i controlli dello schema superati.');

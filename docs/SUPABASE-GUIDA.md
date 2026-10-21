@@ -58,5 +58,19 @@ Incollami questi due valori in chat. Sono fatti per stare nel codice di un'app (
 - **I tuoi dati sono tuoi:** da Supabase puoi esportarli (Table Editor → `docs`) e l'app ha sempre il backup `.json` e le copie automatiche.
 - **Uscire** (card Salvataggio → «Esci dall'account») non cancella nulla, né sul telefono né online.
 
+## Vedere e leggere i dati degli utenti (solo tu, dal pannello)
+L'app non ha nessuna funzione per guardare i dati altrui: gli utenti vedono solo i propri (regole di sicurezza del database). **Tu**, come proprietario del progetto, puoi leggere tutto dal pannello Supabase. Per fare solo qualche controllo, senza installare nulla:
+
+1. **Chi è chi:** Authentication → Users mostra le email. Nella tabella `docs` ogni riga ha un `user_id` (un codice lungo): è l'`id` che vedi accanto all'email in Users.
+2. **Dati grezzi:** Table Editor → `docs`. La colonna `data` è JSON (clic sulla cella per aprirla); `id` è `roster` (rosa, eventi, squadre) oppure `g_…` (una partita); `deleted` = partita eliminata. È completo ma poco leggibile.
+3. **Dati leggibili (consigliato):** SQL Editor → New query → incolla **tutto** `docs/supabase/lettura-admin.sql` → Run (una volta sola). Crea tre «viste» nello schema `admin`, che l'API non espone e che nessun utente può usare:
+   - `admin.utenti`: email, quante partite, peso dei dati, ultimo salvataggio e ultimo accesso
+   - `admin.partite`: utente, nome, data, evento, squadra, punteggio (noi–loro), mete, conclusa/in corso
+   - `admin.giocatori`: utente, giocatore, maglia
+
+   Si leggono con una nuova query, ad esempio `select * from admin.utenti;` oppure `select * from admin.partite where email = 'qualcuno@esempio.it';`, oppure da Table Editor scegliendo lo schema **admin** nel menu in alto. Il risultato si scarica in CSV (pulsante «Download CSV» sotto la tabella) e si apre in Excel o Fogli.
+4. **Non creare queste viste nello schema `public`**: lì l'API le renderebbe raggiungibili e mostrerebbero i dati di tutti a chiunque abbia fatto l'accesso. Un test (`npm run test:sql`) controlla che lo script le metta in `admin` e che un utente non possa leggerle.
+5. **Privacy:** se negli archivi ci sono dati di altre persone (nomi, maglie, magari minorenni), guardali solo per assistenza o controlli e di' agli utenti che il proprietario del progetto può vederli.
+
 ## Facoltativo: accesso con codice via email
 Nella versione attuale di Supabase i **modelli email si possono modificare solo con un server email proprio (SMTP)**: con quello incluso parte sempre un messaggio standard con un link e **senza il codice a 6 cifre**. Per usare il codice servirebbe quindi un servizio di invio (SMTP), con un mittente autorizzato da quel servizio, e inserire `{{ .Token }}` nei modelli **Magic Link** e **Confirm signup**. L'app lo supporta (basta `otp: true` in `app/sync-config.js`, che aggiunge il pulsante «Preferisco un codice via email»), ma per un solo utente la password è più semplice e non richiede nulla di tutto questo.
