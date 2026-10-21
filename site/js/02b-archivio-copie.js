@@ -76,7 +76,7 @@ async function archBest(){const c=[];
  ARCH.snaps.forEach(s=>{if(s.games||s.roster)c.push(s)});c.sort((a,b)=>b.t-a.t);
  for(const x of c)if(await archLoadJson(x.id))return x;return null}
 /* l'archivio principale è a posto (o si è scelto cosa farne): da qui si scrive anche la seconda copia */
-function archResume(){ARCH.ready=true;ARCH.offer=null;ARCH.offerK='';if(!ARCH.ok||SAVELOCK)return Promise.resolve();return archRun(async()=>{if(!archEmpty()){await storPersist();await storRefresh()}await archAuto()}).catch(()=>{})}
+function archResume(){ARCH.ready=true;ARCH.offer=null;ARCH.offerK='';try{setTimeout(()=>{if(typeof syKick==='function')syKick()},0)}catch(e){}if(!ARCH.ok||SAVELOCK)return Promise.resolve();return archRun(async()=>{if(!archEmpty()){await storPersist();await storRefresh()}await archAuto()}).catch(()=>{})}
 /* archiviazione persistente: il browser non cancella i dati se manca spazio (se lo concede; su iPhone con l'app installata di solito sì) */
 async function storPersist(){try{const s=navigator.storage;if(s&&s.persist&&!STOR.persisted)STOR.persisted=!!(await s.persist())}catch(e){}}
 async function storRefresh(){try{const s=navigator.storage;if(!s)return;if(s.persisted)STOR.persisted=!!(await s.persisted());if(s.estimate){const e=await s.estimate();STOR.usage=e&&e.usage>0?e.usage:null}}catch(e){}}

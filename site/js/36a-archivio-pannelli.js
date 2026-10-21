@@ -1,6 +1,6 @@
 /* ---- pannelli dell'archivio (stesso stile dei pannelli di conferma): dati illeggibili, copie automatiche, ripristino ---- */
 const archWhen=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())};
-const archKind=k=>k==='current'?'Ultimo salvataggio':k==='avvio'?'Inizio sessione':k==='giorno'?'Copia del giorno':k==='prima-ripristino'?'Prima di un ripristino':k==='prima-import'?'Prima di un’importazione':k==='prima-ripartenza'?'Prima di ricominciare da zero':k==='prima-scelta'?'Dati più recenti non usati':'Copia di sicurezza';
+const archKind=k=>k==='current'?'Ultimo salvataggio':k==='avvio'?'Inizio sessione':k==='giorno'?'Copia del giorno':k==='prima-ripristino'?'Prima di un ripristino':k==='prima-import'?'Prima di un’importazione':k==='prima-ripartenza'?'Prima di ricominciare da zero':k==='prima-scelta'?'Dati più recenti non usati':k==='prima-sync'?'Prima di sincronizzare':'Copia di sicurezza';
 const archCount=m=>(m.games||0)+(m.games===1?' partita':' partite')+' · '+(m.roster||0)+(m.roster===1?' giocatore':' giocatori');
 const cfmSheet=(title,msg,btns)=>`<div class="modal" data-a="${btns.back}"><div class="sheet cfm" data-stop="1" role="alertdialog" aria-modal="true" aria-labelledby="sht" aria-describedby="cfmm"><h3 id="sht">${title}</h3><p class="cm" id="cfmm">${msg}</p>${btns.html}</div></div>`;
 function sheetHtml(){const sh=SHEET;if(!sh)return '';
@@ -13,6 +13,7 @@ function sheetHtml(){const sh=SHEET;if(!sh)return '';
  if(sh.k==='rcvn'){const o=ARCH.offer||{};
   return cfmSheet('Dati più recenti trovati',`L'ultima volta la memoria del telefono non è riuscita a salvare. Nelle copie automatiche ci sono dati più recenti di quelli che si leggono ora: <b>${archWhen(o.t)}</b>, ${archCount(o)}.`,
    {back:'rcvno',html:`<button class="big cfa ok" data-a="rcvidb">Usa i dati più recenti</button><button class="big cfc" data-a="rcvskip">Tieni quelli del telefono</button>`})}
+ if(sh.k.slice(0,2)==='sy')return sySheetHtml(sh);
  if(sh.k==='snaps'){const L=archList();
   const rows=L.map(m=>`<button class="big cfc" data-a="snapq" data-v="${m.id}"><b>${archWhen(m.t)}</b><br><span class="mu fs13">${archKind(m.kind)} · ${archCount(m)}</span></button>`).join('');
   return cfmSheet('Copie automatiche',ARCH.ok?(L.length?'L’app tiene da sola copie dei tuoi dati su questo dispositivo. Tocca una copia per ripristinarla.':'Non c’è ancora nessuna copia: la prima arriva da sola, appena ci sono dati.'):'Le copie automatiche non sono disponibili su questo dispositivo (il browser non lo permette). Usa «⬇ Scarica backup» per avere una copia.',{back:'shx',html:rows+`<button class="big cfc" data-a="shx">Chiudi</button>`})}

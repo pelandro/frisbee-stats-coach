@@ -3,7 +3,7 @@
 const KEY_STATE='ult-stats2',KEY_LEGACY='ult-stats',KEY_META='ult-meta';
 const SCHEMA=3;  /* versione dello schema dei dati. 1: senza `tmv` · 2: con `tmv` (timeout per squadra) · 3: con `schema` (questa versione) */
 let SAVELOCK=false,RECOVER=null,SHEET=null,BOOTST='none';   /* SAVELOCK: finché non si decide cosa fare dell'archivio illeggibile non si scrive · SHEET: pannello aperto {k,lock?,...} · BOOTST: esito della lettura all'avvio */
-const SHEETKEEP=['rcvno','rcvraw'];            /* azioni che gestiscono da sole il pannello (le altre lo chiudono) */
+const SHEETKEEP=['rcvno','rcvraw','sybk'];            /* azioni che gestiscono da sole il pannello (le altre lo chiudono) */
 const sheetClosable=()=>!!SHEET&&!SHEET.lock;   /* i pannelli con lock chiedono una scelta: non si chiudono toccando fuori */
 /* hash veloce non crittografico (cyrb53): controllo di integrità e identificativi, non sicurezza */
 const h53=(s,seed=0)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
