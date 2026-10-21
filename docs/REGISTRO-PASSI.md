@@ -128,3 +128,9 @@ Prova fatta dall'utente sull'app pubblicata su Cloudflare (installata dalla sche
 ### Pubblicazione della Fase 3
 Versione `5f5b34735e88` (dal commit `06efe45`) pubblicata su `gh-pages` → Cloudflare. Il service worker la scarica alla prima riapertura e la attiva alla seconda. Guida per spostare i dati veri: `docs/MIGRAZIONE-DATI.md`; prove a mano: `docs/CHECKLIST-IPHONE.md` (sezione «Salvataggio affidabile»).
 
+### 3.5 — Correzione dopo la prima prova su iPhone: «PDF non valido» importando un file
+Segnalazione dell'utente: importando un file compariva «PDF non valido: servono i PDF scaricati da questa app (dopo questo aggiornamento)». Quel messaggio (ereditato dall'originale) compariva per **qualunque** file non importato, anche per un backup `.json`, e quindi non diceva cosa non andava.
+- **Il tipo di file si riconosce dal contenuto** (un PDF comincia con `%PDF`), non dal nome o dal tipo dichiarato: un backup salvato da iPhone come `.json.txt`, senza estensione o con un tipo strano ora si legge. Il selettore accetta anche `.txt`.
+- **Un messaggio per ogni motivo:** «Il file non è un backup valido: non si riesce a leggerlo», «Il backup non contiene partite: aggiunti N giocatori…» (o «non c'è nulla da aggiungere»), «Backup danneggiato…», «File troppo grande», e il messaggio sul PDF solo per i veri PDF senza i dati dell'app. «N PDF non validi» → «N file non validi».
+- 3 test unitari nuovi (nomi/tipi strani, errori per motivo, messaggi); un test aveva un difetto (buffer letto da posizioni diverse) e l'ho corretto.
+

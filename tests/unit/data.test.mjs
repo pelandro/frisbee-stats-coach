@@ -10,12 +10,12 @@ const APP_ONLY = { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda sa
 
 const ROSTER = ['a', 'b', 'c', 'd'].map((id, i) => ({ id, name: id.toUpperCase(), num: i + 1, role: null, line: null, gen: null }));
 const STATE = () => ({ roster: ROSTER, games: [Object.assign(REF(), { id: 'g1', name: 'vs Torino', tend: 301000 })], events: [{ id: 'e1', name: 'Torneo' }], teams: [{ id: 't1', name: 'Open A', cat: 'O', mode: null, mem: ['a', 'b'], nums: { a: 11 } }], tmv: 1 });
-const fakeFile = (name, type, content) => ({ name, type, text: async () => content, arrayBuffer: async () => (typeof content === 'string' ? Buffer.from(content, 'latin1') : content).buffer.slice((typeof content === 'string' ? Buffer.from(content, 'latin1') : content).byteOffset, (typeof content === 'string' ? Buffer.from(content, 'latin1') : content).byteOffset + (typeof content === 'string' ? Buffer.from(content, 'latin1') : content).byteLength) });
+const fakeFile = (name, type, content) => { const buf = typeof content === 'string' ? Buffer.from(content, 'latin1') : Buffer.from(content); return { name, type, size: buf.length, text: async () => buf.toString('latin1'), arrayBuffer: async () => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) }; };
 // Lettura di un file: nell'originale è readPdf(); nell'app è impRead → impPrepare, con rosa/eventi/squadre uniti subito (come faceva readPdf)
 // e le partite restituite; senza partite valide errore "nodata".
 const readPdf = async (app, f) => { app.sb.__f = f;
   if (TARGET === 'original') return JSON.parse(JSON.stringify(await app.ev('readPdf(__f)')));
-  return JSON.parse(JSON.stringify(await app.ev(`(async()=>{const c=impPrepare(await impRead(__f));impMerge(Object.assign({},c,{games:[]}));if(!c.games.length)throw new Error('nodata');return c.games})()`)));
+  return JSON.parse(JSON.stringify(await app.ev(`(async()=>{let c;try{c=impPrepare(await impRead(__f))}catch(e){throw new Error(e.message==='pdf'||e.message==='json'?'nodata':e.message)}impMerge(Object.assign({},c,{games:[]}));if(!c.games.length)throw new Error('nodata');return c.games})()`)));
 };
 
 test('avvio: lo stato salvato viene letto e normalizzato', () => {

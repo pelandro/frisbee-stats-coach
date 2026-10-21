@@ -7,7 +7,8 @@ import { REF } from './helpers/ref-game.mjs';
 import { makeRoster, genGame, gid } from '../fixtures/builders.mjs';
 
 const APP_ONLY = { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda l\'app, non l\'originale' };
-const file = (name, type, content) => ({ name, type, size: content.length, text: async () => content });
+const bytes = c => (typeof c === 'string' ? Buffer.from(c, 'utf8') : Buffer.from(c));
+const file = (name, type, content) => ({ name, type, size: content.length, text: async () => bytes(content).toString('utf8'), arrayBuffer: async () => { const b = bytes(content); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } });
 const json = (app, name = 'b.json') => file(name, 'application/json', JSON.stringify(app.ev('backupBuild()')));
 const ROSTER = ['a', 'b', 'c', 'd'].map((id, i) => ({ id, name: id.toUpperCase(), num: i + 1, role: null, line: null, gen: null }));
 const G1 = () => Object.assign(REF(), { id: 'g1', name: 'vs Torino', tend: 301000 });
@@ -149,14 +150,40 @@ test('Ripristina tutto: i dati diventano quelli del file; ciò che c\'era e non 
 
 test('messaggi dell\'importazione', APP_ONLY, () => {
   const m = (...a) => loadApp().call('impMsg', ...a);
-  assert.equal(m(3, 0, 0, 0, 0, 0), 'Importate 3 partite');
-  assert.equal(m(1, 2, 1, 0, 0, 0), 'Importate 1 partita (2 già presenti) · 1 PDF non validi');
-  assert.equal(m(0, 2, 0, 0, 0, 0), 'Partite già presenti: nessuna importata.');
-  assert.equal(m(0, 0, 1, 0, 0, 0), 'PDF non valido: servono i PDF scaricati da questa app (dopo questo aggiornamento).');
-  assert.equal(m(0, 0, 1, 1, 0, 0), 'Backup danneggiato: il controllo di integrità non è superato.');
-  assert.equal(m(0, 0, 1, 0, 1, 0), 'Nessuna partita importata · 1 scartata');
-  assert.equal(m(2, 0, 0, 0, 1, 3), 'Importate 2 partite · 1 scartata · 3 valori non validi rimossi');
-  assert.equal(m(2, 0, 0, 0, 4, 1), 'Importate 2 partite · 4 scartate · 1 valore non valido rimosso');
+  assert.equal(m(3, 0, {}, 0, 0), 'Importate 3 partite');
+  assert.equal(m(1, 2, { pdf: 1 }, 0, 0), 'Importate 1 partita (2 già presenti) · 1 file non valido');
+  assert.equal(m(1, 0, { pdf: 1, json: 2 }, 0, 0), 'Importate 1 partita · 3 file non validi');
+  assert.equal(m(0, 2, {}, 0, 0), 'Partite già presenti: nessuna importata.');
+  assert.equal(m(0, 0, { pdf: 1 }, 0, 0), 'PDF non valido: servono i PDF scaricati da questa app (dopo questo aggiornamento).');
+  assert.equal(m(0, 0, { json: 1 }, 0, 0), 'Il file non è un backup valido: non si riesce a leggerlo.');
+  assert.equal(m(0, 0, { sum: 1 }, 0, 0), 'Backup danneggiato: il controllo di integrità non è superato.');
+  assert.equal(m(0, 0, { nogames: 1 }, 0, 0, { roster: 8, events: 1, teams: 0 }), 'Il backup non contiene partite: aggiunti 8 giocatori, 1 evento');
+  assert.equal(m(0, 0, { nogames: 1 }, 0, 0, { roster: 0, events: 0, teams: 0 }), 'Il backup non contiene partite: non c’è nulla da aggiungere');
+  assert.equal(m(0, 0, { nogames: 1 }, 1, 0, {}), 'Nessuna partita importata · 1 scartata');
+  assert.equal(m(2, 0, {}, 1, 3), 'Importate 2 partite · 1 scartata · 3 valori non validi rimossi');
+  assert.equal(m(2, 0, {}, 4, 1), 'Importate 2 partite · 4 scartate · 1 valore non valido rimosso');
+});
+
+test('il tipo di file si riconosce dal contenuto, non dal nome: backup salvato come .txt o senza estensione', APP_ONLY, async () => {
+  const app = loadApp({ state: STATE() }), txt = JSON.stringify(app.ev('backupBuild()'));
+  for (const [name, type] of [['frisbee-backup.json.txt', 'text/plain'], ['backup', ''], ['backup.JSON', 'application/octet-stream'], ['x.pdf', 'application/pdf']]) {
+    const c = await prep(app, file(name, type, txt));
+    assert.equal(c.games.length, 1, name); assert.equal(c.full, true, name);
+  }
+  await assert.rejects(prep(app, file('x.json', 'application/json', '{ non json')), /json/);
+  await assert.rejects(prep(app, file('x.json', 'application/json', '[1,2]')), /json/);
+  await assert.rejects(prep(app, file('x.pdf', 'application/pdf', '%PDF-1.4\nniente')), /pdf/);
+  await assert.rejects(prep(app, file('x.pdf', 'application/pdf', 'non e un pdf')), /pdf/);          // finto .pdf con altro contenuto
+});
+
+test('file non validi: ogni motivo ha il suo messaggio (e i dati non cambiano)', APP_ONLY, async () => {
+  const run = async (fs, state) => { const a = loadApp(state ? { state } : {}); a.ev('render=()=>{}; var __m=""; toast=m=>{__m=m}'); a.sb.__fs = fs; await a.ev('impFiles(__fs)'); return [a.ev('__m'), a]; };
+  assert.equal((await run([file('a.json', 'application/json', '{ rotto')]))[0], 'Il file non è un backup valido: non si riesce a leggerlo.');
+  assert.equal((await run([file('a.pdf', 'application/pdf', '%PDF-1.4 niente')]))[0], 'PDF non valido: servono i PDF scaricati da questa app (dopo questo aggiornamento).');
+  const [m1, a1] = await run([file('v.json', 'application/json', JSON.stringify({ v: 1, roster: ROSTER, events: [], teams: [], games: [] }))]);
+  assert.equal(m1, 'Il backup non contiene partite: aggiunti 4 giocatori'); assert.equal(a1.S().roster.length, 4);
+  const b = JSON.parse(JSON.stringify(loadApp({ state: STATE() }).ev('backupBuild()'))); b.games[0].name = 'ritoccata';
+  assert.equal((await run([file('s.json', 'application/json', JSON.stringify(b))]))[0], 'Backup danneggiato: il controllo di integrità non è superato.');
 });
 
 test('importazione di un solo backup in un archivio con dati: si chiede cosa fare; senza dati o con più file no', APP_ONLY, async () => {

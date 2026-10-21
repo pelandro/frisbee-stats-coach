@@ -178,3 +178,8 @@
 **Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
 - istantanee cambiate o nuove: 5/7
 - 01_squadra, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download
+
+## 2026-10-21 · s4-esporta-importa
+**Motivo:** Messaggi di importazione più chiari: 'file non valido' (non più 'PDF non validi' per i JSON), 'Il file non è un backup valido', 'Il backup non contiene partite: …'
+- istantanee cambiate o nuove: 5/29
+- 15_json-non-valido, 16_json-senza-partite, 17_importa-piu-file, 18_generali-dopo-import, 19_statistiche-dopo-import

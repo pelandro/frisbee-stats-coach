@@ -1,7 +1,7 @@
 {
  "_nota": "File di app/ che possono differire dalla divisione fedele dell'originale (Fase 1), con la fase che li ha cambiati. Qualsiasi altra differenza fa fallire tools/verify-split.mjs.",
  "modificati": {
-  "index.html": "Fase 2: script js/00-piattaforma-file.js · Fase 4: titolo, meta PWA/iOS, manifest, icone, js/41-pwa.js · Fase 3: js/02a, 02b, 36a, css/14 · Fase 3.3: js/34a · Fase 3.3: Content-Security-Policy",
+  "index.html": "Fase 2: script js/00-piattaforma-file.js · Fase 4: titolo, meta PWA/iOS, manifest, icone, js/41-pwa.js · Fase 3: js/02a, 02b, 36a, css/14 · Fase 3.3: js/34a · Fase 3.3: Content-Security-Policy · Fase 3.5: il selettore accetta anche .txt (iPhone può salvare il backup come .json.txt)",
   "js/22-esporta-pdf.js": "Fase 2: pdfDownload usa saveFile() invece di window.claude.downloads",
   "js/33-gestore-click.js": "Fase 2: Salva ora / Riprova online senza cloud di Claude · Fase 2: Salva ora/Riprova online · Fase 3.1: azioni dei pannelli, Salva ora con blocco · Fase 3.2: azioni copie automatiche · Fase 3.3: Unisci/Ripristina tutto · Fase 3.4: Salva ora chiede l'archiviazione persistente; il backup riuscito ridisegna la card",
   "js/34-persistenza-cloud.js": "Fase 2: rimossi initDb/pushAll (db e user di Claude); backupDl usa saveFile() · Fase 3.2: bottone Copie automatiche, lsRebuild · Fase 3.3: backupDl, readPdf e importazione spostati in js/34a-backup-importa.js · Fase 3.4: righe Memoria protetta / Copie automatiche / Ultimo backup nella card",
