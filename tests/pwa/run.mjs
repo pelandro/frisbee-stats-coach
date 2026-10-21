@@ -78,6 +78,15 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
   await safe('OFFLINE: si apre anche con l\'indirizzo di avvio (?source=pwa)', async () => { await page.goto(base + '?source=pwa'); return filled(); });
   await safe('OFFLINE: si apre anche /index.html', async () => { await page.goto(base + 'index.html'); return filled(); });
   // usa l'app senza rete: aggiunge un giocatore, ricarica, il dato c'è ancora
+  await safe('la card Salvataggio mostra la versione installata (' + A.version.slice(0, 8) + ')', async () => {
+    await page.evaluate(() => document.querySelector('[data-a=tab][data-v=team]').click());
+    return page.evaluate(v => document.getElementById('app').innerText.includes('Versione dell’app: ' + v), A.version.slice(0, 8));
+  });
+  await safe('con la configurazione di produzione la card offre «Accedi per sincronizzare» (e non fa richieste al servizio finché non si accede)', async () => {
+    const reqs = []; page.on('request', r => { if (/supabase\.co/.test(r.url())) reqs.push(r.url()); });
+    const has = await page.evaluate(() => document.getElementById('app').innerText.includes('Accedi per sincronizzare') && !!document.querySelector('[data-a=syin]'));
+    await new Promise(r => setTimeout(r, 400)); return has && reqs.length === 0;
+  });
   await safe('OFFLINE: si può aggiungere un giocatore', async () => {
     await page.evaluate(() => document.querySelector('[data-a=tab][data-v=team]').click());
     await page.fill('#np', 'Offline Olga'); await page.fill('#npn', '9'); await page.evaluate(() => document.querySelector('[data-a=add]').click());
