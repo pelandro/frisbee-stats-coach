@@ -28,7 +28,7 @@ export async function shutdown() {
 const css = v => String(v).replace(/["\\]/g, '\\$&');
 export const pretty = html => html.replace(/></g, '>\n<');
 
-export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
+export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
   const { srv, browser } = await boot();
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome', colorScheme, reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -38,20 +38,42 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
   const external = [];
   page.on('request', r => { if (!r.url().startsWith(srv.url) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url()); });
 
-  await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails }) => {
+  const isApp = target === 'app';   // 'original' o un percorso di prova (mutante) = codice con i servizi degli Artifacts
+  await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails, isApp, shareMode }) => {
     let a = 42;
     Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
     window.__acts = {};
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a]'); if (b) window.__acts[b.dataset.a] = (window.__acts[b.dataset.a] || 0) + 1; }, true);
-    window.__saved = [];
+    window.__saved = []; window.__pending = 0;
     const keep = async (filename, data) => {
-      const buf = new Uint8Array(await data.arrayBuffer()); let s = '';
-      for (let i = 0; i < buf.length; i += 8192) s += String.fromCharCode.apply(null, buf.subarray(i, i + 8192));
-      window.__saved.push({ filename, type: data.type, b64: btoa(s) });
+      window.__pending++;
+      try {
+        const buf = new Uint8Array(await data.arrayBuffer()); let s = '';
+        for (let i = 0; i < buf.length; i += 8192) s += String.fromCharCode.apply(null, buf.subarray(i, i + 8192));
+        window.__saved.push({ filename, type: data.type, b64: btoa(s) });
+      } finally { window.__pending--; }
     };
-    // Canale di salvataggio dell'originale (Artifacts). Verrà sostituito in Fase 2 da saveFile().
-    window.claude = { use: async n => n === 'downloads' ? { save: async ({ filename, data }) => { await keep(filename, data); return { status: 'saved' }; } } : null };
-    window.__keepFile = keep;
+    // L'ORIGINALE salva i file tramite il servizio "downloads" degli Artifacts: lo simuliamo. L'app NON deve averne bisogno.
+    if (!isApp) window.claude = { use: async n => n === 'downloads' ? { save: async ({ filename, data }) => { await keep(filename, data); return { status: 'saved' }; } } : null };
+    // Foglio di condivisione di sistema (Web Share) simulato, con esito scelto dal test: none | ok | cancel | denied
+    window.__shareMode = shareMode; window.__shares = 0;
+    const def = (k, v) => { try { Object.defineProperty(navigator, k, { value: v, configurable: true, writable: true }); } catch (e) {} };
+    window.__applyShareMode = () => {
+      if (window.__shareMode === 'none') { def('share', undefined); def('canShare', undefined); return; }
+      def('canShare', d => !!(d && d.files && d.files.length));
+      def('share', async d => {
+        if (window.__shareMode === 'cancel') throw new DOMException('annullato', 'AbortError');
+        if (window.__shareMode === 'denied') throw new DOMException('gesto non valido', 'NotAllowedError');
+        window.__shares++; for (const f of d.files) await keep(f.name, f);
+      });
+    };
+    window.__applyShareMode();
+    // Download tramite <a download href=blob:>: lo catturiamo invece di scaricare davvero
+    const origClick = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function () {
+      if (this.hasAttribute('download') && /^blob:/.test(this.href)) { const n = this.download; window.__pending++; fetch(this.href).then(r => r.blob()).then(b => keep(n, b)).finally(() => { window.__pending--; }); return; }
+      return origClick.call(this);
+    };
     try {
       if (!sessionStorage.getItem('__seeded')) {
         if (seedState) localStorage.setItem('ult-stats2', seedState);
@@ -61,7 +83,7 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       }
     } catch (e) {}
     if (storageFails) Storage.prototype.setItem = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); };
-  }, { seedState: seed ? JSON.stringify(seed) : null, seedRaw, seedLegacy: seedLegacy ? JSON.stringify(seedLegacy) : null, storageFails });
+  }, { seedState: seed ? JSON.stringify(seed) : null, seedRaw, seedLegacy: seedLegacy ? JSON.stringify(seedLegacy) : null, storageFails, isApp, shareMode });
 
   await page.clock.install({ time: T0 });
   await page.clock.setFixedTime(T0);   // Date.now() fisso già durante il caricamento (id creati all'avvio)
@@ -105,7 +127,10 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       await h.tick(300);
     },
     _files: [], _acts: {},
+    async setShare(mode) { await page.evaluate(m => { window.__shareMode = m; window.__applyShareMode(); }, mode); },
+    async shares() { return page.evaluate(() => window.__shares); },
     async harvest() { // travasa file e azioni dalla pagina: un ricaricamento li perderebbe
+      for (let i = 0; i < 80 && await page.evaluate(() => window.__pending); i++) await new Promise(r => setTimeout(r, 25));   // attende i salvataggi asincroni (tempo reale)
       const r = await page.evaluate(() => { const o = { f: window.__saved.slice(), a: { ...window.__acts } }; window.__saved = []; window.__acts = {}; return o; });
       h._files.push(...r.f); Object.entries(r.a).forEach(([k, v]) => { h._acts[k] = (h._acts[k] || 0) + v; });
     },

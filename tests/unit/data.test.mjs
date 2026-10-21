@@ -5,6 +5,9 @@ import { loadApp } from './helpers/load-original.mjs';
 import { E, mkPoint, mkGame } from '../fixtures/builders.mjs';
 import { REF } from './helpers/ref-game.mjs';
 
+const ORIG_ONLY = { skip: process.env.APP_TARGET === 'app' ? 'riguarda i servizi degli Artifacts, assenti nell\'app' : false };
+const APP_ONLY = { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda saveFile(), assente nell\'originale' };
+
 const ROSTER = ['a', 'b', 'c', 'd'].map((id, i) => ({ id, name: id.toUpperCase(), num: i + 1, role: null, line: null, gen: null }));
 const STATE = () => ({ roster: ROSTER, games: [Object.assign(REF(), { id: 'g1', name: 'vs Torino', tend: 301000 })], events: [{ id: 'e1', name: 'Torneo' }], teams: [{ id: 't1', name: 'Open A', cat: 'O', mode: null, mem: ['a', 'b'], nums: { a: 11 } }], tmv: 1 });
 const fakeFile = (name, type, content) => ({ name, type, text: async () => content, arrayBuffer: async () => (typeof content === 'string' ? Buffer.from(content, 'latin1') : content).buffer.slice((typeof content === 'string' ? Buffer.from(content, 'latin1') : content).byteOffset, (typeof content === 'string' ? Buffer.from(content, 'latin1') : content).byteOffset + (typeof content === 'string' ? Buffer.from(content, 'latin1') : content).byteLength) });
@@ -85,7 +88,7 @@ test('salvataggio non disponibile: localOk=false e nessuna eccezione', () => {
 });
 
 // ---- backup / import
-test('backup JSON: contenuto e forma', async () => {
+test('backup JSON: contenuto e forma (via Artifacts)', ORIG_ONLY, async () => {
   let saved = null;
   const claude = { use: async () => ({ save: async o => { saved = o; return { status: 'saved' }; } }) };
   const app = loadApp({ state: STATE(), claude });
@@ -98,7 +101,7 @@ test('backup JSON: contenuto e forma', async () => {
   assert.equal(j.teams[0].nums.a, 11);
 });
 
-test('backup: senza canale di salvataggio il messaggio è esplicito', async () => {
+test('backup: senza canale di salvataggio il messaggio è esplicito', ORIG_ONLY, async () => {
   assert.equal(await loadApp({ state: STATE() }).ev('backupDl()'), 'Download non disponibile in questa vista');
 });
 
@@ -143,4 +146,77 @@ test('MiniPDF: la tabella delle posizioni (xref) è coerente', async () => {
   assert.ok(t.slice(xr).startsWith('xref'));
   const rows = [...t.slice(xr).matchAll(/(\d{10}) 00000 n /g)].map(m => +m[1]);
   rows.forEach((off, i) => assert.ok(t.slice(off).startsWith(`${i + 1} 0 obj`), `oggetto ${i + 1} non si trova all'offset ${off}`));
+});
+
+// ---- saveFile (solo app): foglio di condivisione di sistema con ripiego sul download
+const mkApp = nav => { const app = loadApp({ state: STATE() }); Object.assign(app.sb.navigator, nav); return app; };
+const anchor = () => { const a = { click() { a.clicked = true; }, remove() {}, style: {} }; return a; };
+
+test('saveFile: con il foglio di condivisione passa da lì (file con nome e tipo corretti)', APP_ONLY, async () => {
+  let got = null;
+  const app = mkApp({ canShare: d => d.files.length === 1, share: async d => { got = d; } });
+  const r = await app.ev("saveFile('a.json', new Blob(['{}'],{type:'application/json'}))");
+  assert.deepEqual(JSON.parse(JSON.stringify(r)), { status: 'shared' });
+  assert.equal(got.files[0].name, 'a.json'); assert.equal(got.files[0].type, 'application/json'); assert.equal(await got.files[0].text(), '{}');
+});
+
+test('saveFile: se il tipo (es. JSON) non è condivisibile, riprova come testo semplice mantenendo il nome', APP_ONLY, async () => {
+  let got = null;
+  const app = mkApp({ canShare: d => d.files[0].type === 'text/plain', share: async d => { got = d; } });
+  assert.equal((await app.ev("saveFile('backup.json', new Blob(['{}'],{type:'application/json'}))")).status, 'shared');
+  assert.equal(got.files[0].name, 'backup.json'); assert.equal(got.files[0].type, 'text/plain');
+  // un PDF non viene mai convertito: se non è condivisibile si scarica
+  const a = anchor(); const app2 = mkApp({ canShare: d => d.files[0].type === 'text/plain', share: async () => { throw new Error('non deve partire'); } });
+  app2.sb.document = { createElement: () => a, body: { appendChild() {} } };
+  assert.equal((await app2.ev("saveFile('r.pdf', new Blob(['x'],{type:'application/pdf'}))")).status, 'downloaded');
+});
+
+test('saveFile: l\'utente annulla il foglio → "declined", senza scaricare nulla', APP_ONLY, async () => {
+  const a = anchor(); const app = mkApp({ canShare: () => true, share: async () => { throw Object.assign(new Error('x'), { name: 'AbortError' }); } });
+  app.sb.document = { createElement: () => a, body: { appendChild() {} } };
+  assert.equal((await app.ev("saveFile('a.pdf', new Blob(['x'],{type:'application/pdf'}))")).status, 'declined');
+  assert.equal(a.clicked, undefined);
+});
+
+test('saveFile: gesto non valido (NotAllowedError) → ripiego sul download normale', APP_ONLY, async () => {
+  const a = anchor(); const app = mkApp({ canShare: () => true, share: async () => { throw Object.assign(new Error('x'), { name: 'NotAllowedError' }); } });
+  app.sb.document = { createElement: () => a, body: { appendChild() {} } };
+  assert.equal((await app.ev("saveFile('a.pdf', new Blob(['x'],{type:'application/pdf'}))")).status, 'downloaded');
+  assert.equal(a.clicked, true); assert.equal(a.download, 'a.pdf'); assert.match(a.href, /^blob:/);
+});
+
+test('saveFile: senza Web Share (o se non accetta file) scarica direttamente', APP_ONLY, async () => {
+  for (const nav of [{ share: undefined, canShare: undefined }, { share: async () => {}, canShare: () => false }]) {
+    const a = anchor(); const app = mkApp(nav);
+    app.sb.document = { createElement: () => a, body: { appendChild() {} } };
+    assert.equal((await app.ev("saveFile('b.json', new Blob(['{}']))")).status, 'downloaded');
+    assert.equal(a.download, 'b.json');
+  }
+});
+
+test('saveFile: la condivisione parte in modo SINCRONO (requisito di iOS: dentro il gesto dell\'utente)', APP_ONLY, () => {
+  let calledSync = false; const app = mkApp({ canShare: () => true, share: () => { calledSync = true; return new Promise(() => {}); } });
+  app.ev("saveFile('a.json', new Blob(['{}']))");     // nessun await: se share non fosse già stato chiamato, calledSync sarebbe false
+  assert.equal(calledSync, true);
+});
+
+test('backup JSON: contenuto e forma (via saveFile)', APP_ONLY, async () => {
+  let saved = null;
+  const app = mkApp({ canShare: () => true, share: async d => { saved = d.files[0]; } });
+  assert.equal(await app.ev('backupDl()'), 'Backup pronto ✓');
+  assert.match(saved.name, /^frisbee-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  const j = JSON.parse(await saved.text());
+  assert.deepEqual(Object.keys(j), ['v', 'roster', 'events', 'teams', 'pf', 'games']);
+  assert.equal(j.v, 1); assert.equal(j.games.length, 1); assert.equal(j.games[0].cur, null); assert.deepEqual(j.games[0].sel, []); assert.equal(j.games[0].ov, null);
+});
+
+test('backup: se l\'utente annulla il messaggio lo dice', APP_ONLY, async () => {
+  const app = mkApp({ canShare: () => true, share: async () => { throw Object.assign(new Error('x'), { name: 'AbortError' }); } });
+  assert.equal(await app.ev('backupDl()'), 'Download annullato');
+});
+
+test('nessun riferimento ai servizi degli Artifacts nel codice dell\'app', APP_ONLY, () => {
+  const app = loadApp();
+  for (const f of ['initDb', 'pushAll']) assert.equal(app.ev(`typeof ${f}`), 'undefined');
+  assert.equal(app.ev("typeof window.claude"), 'undefined');
 });

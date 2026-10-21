@@ -58,11 +58,8 @@ document.addEventListener('click',ev=>{
  else if(a==='lnv'){LNV=v;LNALL=false}
  else if(a==='fixnums'){const n=fixNums();toast(n?n+' nomi sistemati ✓':'Nessun nome da sistemare')}
  else if(a==='savenums'){const T=TM(S.tm);S.roster.forEach(p=>{const el=document.getElementById('rn_'+p.id);if(el){const v=String(el.value||'').trim();if(T){if(v==='')delete T.nums[p.id];else T.nums[p.id]=+v}else p.num=v===''?null:+v;delete DRAFT['rn_'+p.id]}});S.games.forEach(g=>g.roster.forEach(r=>{const p=S.roster.find(x=>x.id===r.id);if(p)r.num=gnum(g,p)}));toast('Numeri salvati ✓')}
- else if(a==='savenow'){try{localStorage.setItem('ult-stats2',JSON.stringify(S));localOk=true}catch(e){localOk=false}
-  Object.keys(SENT).forEach(k=>delete SENT[k]);
-  if(DBc){toast('Salvataggio in corso…');pushAll().then(()=>toast(cloud==='ok'?'Tutto salvato ✓':'Salvato solo sul telefono'+(cloudErr?': '+cloudErr:'')))}
-  else{toast('Provo a collegare il salvataggio online…');initDb().then(()=>toast(DBc?'Salvataggio online attivo ✓':'Online non attivo'+(cloudErr?': '+cloudErr:'')+'. Salvato sul telefono.'))}}
- else if(a==='retrydb'){toast('Provo a collegare il salvataggio online…');initDb().then(()=>{toast(DBc?'Salvataggio online attivo ✓':'Online non attivo'+(cloudErr?': '+cloudErr:''));render()})}
+ else if(a==='savenow'){try{localStorage.setItem('ult-stats2',JSON.stringify(S));localOk=true}catch(e){localOk=false}toast(localOk?'Salvato sul telefono ✓':'Salvataggio non riuscito: scarica un backup da Squadra')}
+ else if(a==='retrydb'){toast('Sincronizzazione online non ancora disponibile')}
  else if(a==='bkdl'){backupDl().then(toast)}
  else if(a==='nfe'){S.nf.ev=v||null;S.nf.day=v?defDay(v):1;{const e1=S.events.find(e=>e.id===v);if(e1&&e1.team&&TM(e1.team)){S.nf.team=e1.team;applyTm(S.nf,TM(e1.team))}applyEv(S.nf,e1)}}
  else if(a==='nfd')S.nf.day=Math.max(1,Math.min(30,(S.nf.day||1)+(v==='+'?1:-1)));

@@ -1,0 +1,65 @@
+{
+ "roster": [
+  {
+   "id": "p1792483200000600",
+   "name": "Nuova",
+   "num": null,
+   "role": null,
+   "line": null,
+   "gen": null
+  }
+ ],
+ "games": [
+  {
+   "id": "g9\"><i id=\"pwn\"></i><b x=\"",
+   "name": "Partita X",
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna"
+    }
+   ],
+   "points": [
+    {
+     "players": [
+      "p1"
+     ],
+     "field": [
+      "p1"
+     ],
+     "events": [
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "unk"
+      }
+     ],
+     "type": "O",
+     "t0": 1,
+     "t1": 2
+    }
+   ],
+   "tmax": 2,
+   "tos": [],
+   "cur": null,
+   "sel": [],
+   "ov": null,
+   "u": 1792483200000
+  }
+ ],
+ "events": [],
+ "evId": null,
+ "gid": null,
+ "tab": "home",
+ "nf": null,
+ "teams": [],
+ "exc": [],
+ "dels": [],
+ "pf": {
+  "name": "",
+  "c": "0",
+  "logo": ""
+ },
+ "tmv": 1,
+ "ru": 1792483200000
+}

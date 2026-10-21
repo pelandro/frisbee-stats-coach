@@ -23,8 +23,8 @@ const noop = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive
 
 export function loadApp({ state = null, raw = null, legacy = null, claude = null } = {}) {
   let js = sourceJs();
-  const tail = '\nrender();\ninitDb();\n';
-  if (!js.endsWith(tail)) throw new Error('struttura finale dello script inattesa');
+  const tail = ['\nrender();\ninitDb();\n', '\nrender();\n'].find(t => js.endsWith(t));   // originale | app (senza initDb)
+  if (!tail) throw new Error('struttura finale dello script inattesa');
   js = js.slice(0, -tail.length) + '\n';
   const store = new Map();
   if (state) store.set('ult-stats2', JSON.stringify(state));
@@ -36,7 +36,7 @@ export function loadApp({ state = null, raw = null, legacy = null, claude = null
     CSS: { supports: () => false, escape: s => String(s) }, matchMedia: () => ({ matches: false }), performance: { now: () => 0 },
     setInterval() { return 0; }, setTimeout() { return 0; }, clearTimeout() {}, requestAnimationFrame() { return 0; }, addEventListener() {}, removeEventListener() {},
     getComputedStyle: () => ({}), getSelection: () => noop,
-    TextEncoder, TextDecoder, btoa, atob, Blob, DOMParser: class { parseFromString() { return noop; } }, console
+    TextEncoder, TextDecoder, btoa, atob, Blob, File, URL, DOMParser: class { parseFromString() { return noop; } }, console
   };
   sb.window = sb;
   if (claude) sb.window.claude = claude;

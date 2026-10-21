@@ -1,0 +1,13 @@
+{
+  "_nota": "File di app/ che possono differire dalla divisione fedele dell'originale (Fase 1), con la fase che li ha cambiati. Qualsiasi altra differenza fa fallire tools/verify-split.mjs.",
+  "modificati": {
+    "index.html": "Fase 2: nuovo script js/00-piattaforma-file.js",
+    "js/22-esporta-pdf.js": "Fase 2: pdfDownload usa saveFile() invece di window.claude.downloads",
+    "js/33-gestore-click.js": "Fase 2: Salva ora / Riprova online senza cloud di Claude",
+    "js/34-persistenza-cloud.js": "Fase 2: rimossi initDb/pushAll (db e user di Claude); backupDl usa saveFile()",
+    "js/40-avvio.js": "Fase 2: rimosso initDb() all'avvio"
+  },
+  "nuovi": {
+    "js/00-piattaforma-file.js": "Fase 2: saveFile() = foglio di condivisione di sistema con ripiego sul download"
+  }
+}

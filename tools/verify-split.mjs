@@ -1,43 +1,43 @@
-// Prova meccanica che app/ = originale: concatenando i file (nell'ordine di index.html) si ottengono ESATTAMENTE
-// il CSS e il JS dell'originale, e il resto della pagina è identico. Controlla anche che ogni file sia valido da solo.
+// Confronta app/ con la divisione FEDELE dell'originale (Fase 1) e mostra esattamente cosa è cambiato.
+// Fallisce se un file differisce senza essere elencato in tools/modifiche-consentite.json.
+// Mantiene anche la prova della Fase 1: i file NON modificati coincidono con l'originale riga per riga.
 // Uso: node tools/verify-split.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { parseOriginal } from './split-original.mjs';
+import { buildSplit } from './split-original.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const orig = fs.readFileSync(path.join(ROOT, 'original/frisbee-stats-coach-original.html'), 'utf8');
-const index = fs.readFileSync(path.join(ROOT, 'app/index.html'), 'utf8');
-const P = parseOriginal(orig);
-const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
-let bad = 0; const fail = m => { bad++; console.log('✗ ' + m); }; const ok = m => console.log('✓ ' + m);
-
-const cssFiles = [...index.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => m[1]);
-const jsFiles = [...index.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+const ref = buildSplit(orig);
+const allowed = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/modifiche-consentite.json'), 'utf8'));
 const read = f => fs.readFileSync(path.join(ROOT, 'app', f), 'utf8');
+let bad = 0; const fail = m => { bad++; console.log('✗ ' + m); };
+const lineDiff = (a, b) => { const A = a.split('\n'), B = b.split('\n'); const m = new Map(); A.forEach(l => m.set(l, (m.get(l) || 0) + 1)); let add = 0; B.forEach(l => { if (m.get(l)) m.set(l, m.get(l) - 1); else add++; }); let del = 0; m.forEach(v => { del += v; }); return `+${add} −${del} righe`; };
 
-const css = cssFiles.map(read).join(''), js = jsFiles.map(read).join('');
-css === P.css ? ok(`CSS: ${cssFiles.length} file concatenati = CSS originale (${css.length} caratteri, sha ${sha(css)})`) : fail(`CSS diverso dall'originale (${css.length} vs ${P.css.length})`);
-js === P.js ? ok(`JS: ${jsFiles.length} file concatenati = JS originale (${js.length} caratteri, sha ${sha(js)})`) : fail(`JS diverso dall'originale (${js.length} vs ${P.js.length})`);
-
-// il resto della pagina (HTML) identico: tolgo <style>/<script> dall'originale e i riferimenti ai file da index.html
-const origRest = orig.slice(0, P.s0) + orig.slice(P.s1 + 8, P.j0) + orig.slice(P.j1 + 9);
-const idxRest = index.replace(/<link rel="stylesheet" href="[^"]+">\n?/g, '').replace(/<script src="[^"]+"><\/script>\n?/g, '');
-const norm = s => s.replace(/\n{2,}/g, '\n');
-norm(idxRest) === norm(origRest) ? ok('HTML: struttura della pagina identica all\'originale') : fail('HTML: la struttura della pagina differisce dall\'originale');
-
-// ogni file JS compila da solo (nessuna istruzione spezzata a metà); ogni file CSS ha le graffe bilanciate
-jsFiles.forEach(f => { try { new vm.Script(read(f), { filename: f }); } catch (e) { fail(`${f}: non compila da solo (${e.message})`); } });
-cssFiles.forEach(f => { const t = read(f).replace(/\/\*[\s\S]*?\*\//g, ''); let d = 0, min = 0; for (const ch of t) { if (ch === '{') d++; else if (ch === '}') { d--; min = Math.min(min, d); } } if (d !== 0 || min < 0) fail(`${f}: graffe non bilanciate`); });
-if (!bad) ok(`ogni file è valido da solo (${jsFiles.length} JS compilati, ${cssFiles.length} CSS bilanciati)`);
-
-// nessun file duplicato/mancante in app/
-for (const [dir, list] of [['css', cssFiles], ['js', jsFiles]]) {
-  const onDisk = fs.readdirSync(path.join(ROOT, 'app', dir)).map(x => `${dir}/${x}`).sort();
-  JSON.stringify(onDisk) === JSON.stringify([...list].sort()) ? ok(`${dir}/: i file su disco sono esattamente quelli referenziati`) : fail(`${dir}/: file non referenziati o mancanti`);
+const refFiles = new Map([['index.html', ref.index], ...ref.css.map(c => [`css/${c.name}.css`, c.text]), ...ref.js.map(c => [`js/${c.name}.js`, c.text])]);
+const onDisk = []; for (const d of ['css', 'js']) fs.readdirSync(path.join(ROOT, 'app', d)).forEach(f => onDisk.push(`${d}/${f}`)); onDisk.push('index.html');
+let same = 0;
+for (const [f, text] of refFiles) {
+  if (!onDisk.includes(f)) { fail(`${f}: manca in app/`); continue; }
+  const cur = read(f);
+  if (cur === text) { same++; continue; }
+  if (allowed.modificati[f]) console.log(`~ modificato (consentito)  ${f.padEnd(34)} ${lineDiff(text, cur).padEnd(16)} ${allowed.modificati[f]}`);
+  else fail(`${f}: differisce dall'originale e NON è tra le modifiche consentite (${lineDiff(text, cur)})`);
 }
-console.log(bad ? `\n✗ ${bad} controlli falliti` : '\n✓ La divisione è fedele all\'originale, riga per riga.');
+for (const f of onDisk) if (!refFiles.has(f)) { if (allowed.nuovi[f]) console.log(`+ nuovo (consentito)       ${f.padEnd(34)} ${read(f).split('\n').length - 1} righe  ${allowed.nuovi[f]}`); else fail(`${f}: file non previsto`); }
+for (const k of Object.keys(allowed.modificati)) if (!refFiles.has(k)) fail(`modifiche-consentite.json: ${k} non esiste nell'originale diviso`);
+console.log(`✓ ${same}/${refFiles.size} file identici alla divisione fedele dell'originale`);
+
+// ogni file è valido da solo; il CSS non deve essere cambiato in Fase 2
+const index = read('index.html');
+const jsFiles = [...index.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+jsFiles.forEach(f => { try { new vm.Script(read(f), { filename: f }); } catch (e) { fail(`${f}: non compila da solo (${e.message})`); } });
+const cssFiles = [...index.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m => m[1]);
+cssFiles.forEach(f => { const t = read(f).replace(/\/\*[\s\S]*?\*\//g, ''); let d = 0, min = 0; for (const ch of t) { if (ch === '{') d++; else if (ch === '}') { d--; min = Math.min(min, d); } } if (d !== 0 || min < 0) fail(`${f}: graffe non bilanciate`); });
+for (const f of [...jsFiles, ...cssFiles]) if (!onDisk.includes(f)) fail(`index.html referenzia ${f} che non esiste`);
+for (const f of onDisk) if (f !== 'index.html' && ![...jsFiles, ...cssFiles].includes(f)) fail(`${f}: presente in app/ ma non referenziato da index.html`);
+if (!bad) console.log(`✓ ${jsFiles.length} JS compilano da soli, ${cssFiles.length} CSS bilanciati, tutti i file sono referenziati`);
+console.log(bad ? `\n✗ ${bad} controlli falliti` : '\n✓ Le uniche differenze rispetto all\'originale sono quelle dichiarate.');
 process.exit(bad ? 1 : 0);

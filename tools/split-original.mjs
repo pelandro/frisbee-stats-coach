@@ -68,9 +68,18 @@ export function parseOriginal(html) {
   return { css: html.slice(s0 + 7, s1), js: html.slice(j0 + 8, j1), s0, s1, j0, j1 };
 }
 
+export function buildSplit(html) {
+  const P = parseOriginal(html);
+  const css = cutText(P.css, CSS_CUTS, 'CSS'), js = cutText(P.js, JS_CUTS, 'JS');
+  const links = css.map(c => `<link rel="stylesheet" href="css/${c.name}.css">`).join('\n');
+  const scripts = js.map(c => `<script src="js/${c.name}.js"></script>`).join('\n');
+  return { css, js, index: html.slice(0, P.s0) + links + html.slice(P.s1 + 8, P.j0) + scripts + html.slice(P.j1 + 9) };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const html = fs.readFileSync(SRC, 'utf8'), P = parseOriginal(html);
   const css = cutText(P.css, CSS_CUTS, 'CSS'), js = cutText(P.js, JS_CUTS, 'JS');
+  if (fs.existsSync(path.join(OUT, 'index.html')) && !process.argv.includes('--force')) { console.error('app/ esiste già e può contenere modifiche successive alla Fase 1: usa --force solo per rigenerare la divisione originale.'); process.exit(2); }
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(path.join(OUT, 'css'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'js'), { recursive: true });
   css.forEach(c => fs.writeFileSync(path.join(OUT, 'css', c.name + '.css'), c.text));

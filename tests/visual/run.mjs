@@ -13,8 +13,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const target = args.target || (fs.existsSync(path.join(ROOT, 'app/index.html')) ? 'app' : 'original');
-const update = !!args.update;
-if (update && target !== 'original') { console.error('I riferimenti si rigenerano solo con --target=original.'); process.exit(2); }
+const update = !!args.update, approve = typeof args.approve === 'string' ? args.approve : '';
+if (update && target === 'app' && !approve) { console.error('Per accettare una differenza VOLUTA nell\'app serve --approve="motivo" (viene registrato in baseline/APPROVAZIONI.md).'); process.exit(2); }
+const BASEDIR = target === 'app' ? 'baseline' : 'baseline-originale';   // baseline-originale = congelata, dall'originale
 
 const CONFIGS = [
   { name: 'light', viewport: { width: 390, height: 844 }, colorScheme: 'light', full: true },
@@ -35,14 +36,13 @@ async function screens(h, shot) {
   await h.act('view', 'a'); await shot('statistiche-avanzate', true); await h.act('rep'); await shot('report'); await h.act('repx');
   await h.act('pl', 'p2'); await shot('scheda-giocatore'); await h.act('plx');
   await h.act('back'); await h.act('tab', 'all'); await shot('generali', true);
-  await h.act('delg', gid(7)).catch(() => {});
+  await h.act('tab', 'team'); await shot('squadra-completa', true);   // include la card "Salvataggio"
 }
 
-let failed = 0, total = 0, minor = 0;
+let failed = 0, total = 0, minor = 0; const changedShots = [];
 for (const cfg of CONFIGS) {
   const h = await createHarness({ target, seed: sc.seed, viewport: cfg.viewport, colorScheme: cfg.colorScheme });
-  const dir = path.join(HERE, 'baseline', cfg.name), act = path.join(HERE, 'actual', cfg.name);
-  if (update) fs.rmSync(dir, { recursive: true, force: true });
+  const dir = path.join(HERE, BASEDIR, cfg.name), act = path.join(HERE, 'actual', cfg.name);
   fs.mkdirSync(dir, { recursive: true }); fs.rmSync(act, { recursive: true, force: true });
   let n = 0; const names = [];
   const shot = async (name, full = false) => {
@@ -50,7 +50,7 @@ for (const cfg of CONFIGS) {
     const png = await h.page.screenshot({ fullPage: !!(full && cfg.full), animations: 'disabled', caret: 'initial' });
     const fn = String(++n).padStart(2, '0') + '_' + name + '.png'; names.push(fn); total++;
     const f = path.join(dir, fn);
-    if (update) { fs.writeFileSync(f, png); return; }
+    if (update) { const prev = fs.existsSync(f) ? fs.readFileSync(f) : null; if (!prev || (!prev.equals(png) && diffPng(prev, png).visible > Math.ceil(diffPng(prev, png).pixels * 0.0005))) changedShots.push(`[${cfg.name}] ${fn}`); if (!prev || !prev.equals(png)) fs.writeFileSync(f, png); return; }
     if (!fs.existsSync(f)) { failed++; console.log(`✗ [${cfg.name}] ${fn}: riferimento mancante`); return; }
     const ref = fs.readFileSync(f);
     if (ref.equals(png)) return;
@@ -68,4 +68,5 @@ for (const cfg of CONFIGS) {
 }
 await shutdown();
 if (failed) { console.log(`\n${failed} differenze su ${total} screenshot.`); process.exit(1); }
+if (update && approve && changedShots.length) fs.appendFileSync(path.join(HERE, BASEDIR, 'APPROVAZIONI.md'), `\n## ${new Date().toISOString().slice(0, 10)} · screenshot\n**Motivo:** ${approve}\n- immagini cambiate o nuove: ${changedShots.length}/${total}\n- ${changedShots.join(', ')}\n`);
 console.log(update ? '\nRiferimenti visivi aggiornati.' : `\nTutto uguale (${total} screenshot${minor ? `, ${minor} con differenze di sfocatura entro tolleranza` : ''}).`);

@@ -83,8 +83,6 @@ const EM=[['’',"'"],['‘',"'"],['“','"'],['”','"'],['−','-'],['🥏 ','
 const clean=s=>{let r=String(s);EM.forEach(([a,b])=>{r=r.split(a).join(b)});return r.replace(/[^\x20-\x7E\xA0-\xFF\n]/g,'').replace(/[ \t]+/g,' ').trim()};
 async function pdfDownload(id){
  try{
-  const dl=window.claude?await window.claude.use('downloads'):null;
-  if(!dl)return 'Il download non è disponibile in questa vista.';
   const d=new MiniPDF();
   const root=new DOMParser().parseFromString(repDoc(id),'text/html').getElementById('repdoc');
   const tx=el=>{el.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return clean(el.textContent)};
@@ -105,9 +103,9 @@ async function pdfDownload(id){
   const slug=(g?g.name:'generali').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'riassunto';
   const gs=(g?[g]:inc()).map(x=>Object.assign({},x,{cur:null,sel:[],ov:null,evo:S.events.find(e=>e.id===x.ev)||null}));
   d.setProperties({title:clean('Frisbee Stats - '+(g?g.name:'Generali')),subject:'Riassunto partita',keywords:'FRISBEESTATS1:'+b64e(JSON.stringify({v:1,games:gs}))});
-  const r=await dl.save({filename:'frisbee-'+slug+'.pdf',data:d.output('blob')});
-  return r.status==='saved'?'PDF salvato ✓':'PDF pronto ✓';
- }catch(e){const c=e&&e.code;return c==='declined'?'Download annullato':(c==='unavailable'||c==='not_granted')?'Download non disponibile in questa vista':'Errore nel creare il PDF'+(e&&e.message?': '+e.message:'')}
+  const r=await saveFile('frisbee-'+slug+'.pdf',d.output('blob'));
+  return r.status==='declined'?'Download annullato':'PDF pronto ✓';
+ }catch(e){return 'Errore nel creare il PDF'+(e&&e.message?': '+e.message:'')}
 }
 function copyRep(){const el=document.getElementById('repdoc');let ok=false;
  try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');s.removeAllRanges()}catch(e){}

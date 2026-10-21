@@ -29,6 +29,12 @@ const V = [
   ['capsula del punteggio', ".hscore{padding:5px 11px;border-radius:999px", ".hscore{padding:5px 13px;border-radius:999px"],
   ['colore superfici (tema scuro)', "--card2:#2c2c2e", "--card2:#3c3c3e"]
 ];
+// Prova di controllo: l'originale NON modificato deve passare contro la propria baseline congelata, altrimenti i risultati non valgono.
+for (const [nome, script] of [['golden', 'tests/golden/run.mjs'], ['visivi', 'tests/visual/run.mjs']]) {
+  const c = spawnSync('node', [script, '--target=original'], { cwd: ROOT, encoding: 'utf8' });
+  if (c.status !== 0) { console.log(`✗ Prova di controllo (${nome}) FALLITA sull'originale non modificato: il test dei test non è affidabile.\n${c.stdout.slice(-600)}`); process.exit(2); }
+}
+console.log('✓ Prova di controllo: l\'originale non modificato passa contro la propria baseline congelata\n');
 let missed = 0;
 for (const [name, from, to] of V) {
   const n = SRC.split(from).length - 1;

@@ -1,0 +1,444 @@
+{
+ "roster": [
+  {
+   "id": "p1",
+   "name": "Anna",
+   "num": 1,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p2",
+   "name": "Bruno",
+   "num": 2,
+   "role": "C",
+   "line": "O",
+   "gen": null
+  }
+ ],
+ "games": [
+  {
+   "id": "g1792396800000",
+   "name": "Mini tetto 5",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": "10:00",
+   "mode": "grass",
+   "maxp": 2,
+   "cap": 5,
+   "half": 5,
+   "ov": null,
+   "sel": [],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "them"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "to",
+       "p": "p1",
+       "k": "l"
+      },
+      {
+       "t": "def",
+       "p": "p2",
+       "k": "n"
+      },
+      {
+       "t": "to",
+       "p": "p1",
+       "k": "p"
+      },
+      {
+       "t": "them"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "them"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "def",
+       "p": "p2",
+       "k": "n"
+      },
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "def",
+       "p": "p2",
+       "k": "n"
+      },
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "def",
+       "p": "p2",
+       "k": "n"
+      },
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    }
+   ],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": 1792483200000,
+   "tend": 1792483200000,
+   "u": 1792483200000,
+   "mj": null
+  },
+  {
+   "id": "g1792310400000",
+   "name": "Mini tetto 5 (half nostro)",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "D",
+   "ev": null,
+   "day": null,
+   "time": "10:00",
+   "mode": "grass",
+   "maxp": 2,
+   "cap": 5,
+   "half": 4,
+   "ov": null,
+   "sel": [],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "def",
+       "p": "p2",
+       "k": "n"
+      },
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "them"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2"
+     ],
+     "field": [
+      "p1",
+      "p2"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "def",
+       "p": "p2",
+       "k": "n"
+      },
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    }
+   ],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": 1792483200000,
+   "tend": null,
+   "u": 1792483200000,
+   "mj": null
+  }
+ ],
+ "events": [],
+ "evId": null,
+ "gid": "g1792310400000",
+ "tab": "game",
+ "nf": null,
+ "teams": [],
+ "tmv": 1,
+ "exc": [],
+ "dels": [],
+ "pf": {
+  "name": "",
+  "c": "0",
+  "logo": ""
+ }
+}

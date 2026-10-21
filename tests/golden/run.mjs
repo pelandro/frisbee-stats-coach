@@ -13,10 +13,20 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const target = args.target || (fs.existsSync(path.join(ROOT, 'app/index.html')) ? 'app' : 'original');
-const update = !!args.update;
-if (update && target !== 'original') { console.error('La baseline si rigenera solo con --target=original (mai dal codice in sviluppo).'); process.exit(2); }
+const update = !!args.update, approve = typeof args.approve === 'string' ? args.approve : '';
+if (update && target === 'app' && !approve) {
+  console.error('Per accettare una differenza VOLUTA nell\'app serve --approve="motivo" (viene registrato in baseline/APPROVAZIONI.md).');
+  process.exit(2);
+}
 
-const BASE = path.join(HERE, 'baseline'), ACT = path.join(HERE, 'actual');
+// baseline-originale = congelata, generata dall'originale · baseline = quella dell'app (solo differenze approvate)
+const BASE = path.join(HERE, target === 'app' ? 'baseline' : 'baseline-originale'), ACT = path.join(HERE, 'actual');
+// riepilogo di tutte le righe cambiate, raggruppate (utile per rivedere una modifica voluta)
+const SUM = new Map();
+function sumAdd(oldT, newT, sc) {
+  const cnt = new Map(); oldT.split('\n').forEach(l => cnt.set(l, (cnt.get(l) || 0) + 1)); newT.split('\n').forEach(l => cnt.set(l, (cnt.get(l) || 0) - 1));
+  for (const [l, c] of cnt) if (c) { const k = (c > 0 ? '− ' : '+ ') + l; const e = SUM.get(k) || { n: 0, sc: new Set() }; e.n += Math.abs(c); e.sc.add(sc); SUM.set(k, e); }
+}
 const wr = (f, d) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, d); };
 
 function firstDiff(a, b) {
@@ -34,8 +44,9 @@ console.log(`Target: ${target}${update ? '  (AGGIORNAMENTO BASELINE)' : ''}\n`);
 for (const f of names) {
   const sc = (await import(pathToFileURL(path.join(HERE, 'scenarios', f)).href)).default;
   if (only && sc.name !== only) continue;
+  if (sc.appOnly && target !== 'app') continue;   // scenari che provano funzioni che l'originale non ha
   const t0 = Date.now();
-  const h = await createHarness({ target, seed: sc.seed || null, seedRaw: sc.seedRaw ?? null, seedLegacy: sc.seedLegacy || null, storageFails: !!sc.storageFails, colorScheme: sc.colorScheme });
+  const h = await createHarness({ target, seed: sc.seed || null, seedRaw: sc.seedRaw ?? null, seedLegacy: sc.seedLegacy || null, storageFails: !!sc.storageFails, shareMode: sc.shareMode || 'none', colorScheme: sc.colorScheme });
   let crash = null;
   try { await sc.run(h); } catch (e) { crash = e; }
   const res = { snaps: h.snaps.map((s, i) => ({ name: String(i + 1).padStart(2, '0') + '_' + s.label, text: s.text })), final: await h.finalState().catch(() => ''), files: [], errors: h.errors, external: h.external };
@@ -51,6 +62,12 @@ for (const f of names) {
 
   if (update) {
     if (problems.length) { console.log(`✗ ${sc.name}: non aggiorno la baseline.\n  ${problems.join('\n  ')}`); failed++; continue; }
+    const old = new Map(fs.existsSync(dir) ? fs.readdirSync(dir).filter(x => x.endsWith('.html')).map(x => [x, fs.readFileSync(path.join(dir, x), 'utf8')]) : []);
+    const changed = res.snaps.filter(s => old.get(s.name + '.html') !== s.text + '\n').map(s => s.name);
+    const gone = [...old.keys()].filter(x => !res.snaps.some(s => s.name + '.html' === x)).map(x => x.replace('.html', ''));
+    if (approve && (changed.length || gone.length)) {
+      fs.appendFileSync(path.join(BASE, 'APPROVAZIONI.md'), `\n## ${new Date().toISOString().slice(0, 10)} · ${sc.name}\n**Motivo:** ${approve}\n- istantanee cambiate o nuove: ${changed.length}/${res.snaps.length}${gone.length ? ` · rimosse: ${gone.length}` : ''}\n- ${changed.slice(0, 40).join(', ')}${changed.length > 40 ? ', …' : ''}\n`);
+    }
     fs.rmSync(dir, { recursive: true, force: true });
     res.snaps.forEach(s => wr(path.join(dir, s.name + '.html'), s.text + '\n'));
     wr(path.join(dir, 'final-state.json'), res.final + '\n');
@@ -66,7 +83,7 @@ for (const f of names) {
     res.snaps.forEach(s => {
       const bf = path.join(dir, s.name + '.html'); if (!fs.existsSync(bf)) return;
       const want = fs.readFileSync(bf, 'utf8'), got = s.text + '\n';
-      if (want !== got) { wr(path.join(actDir, s.name + '.html'), got); problems.push(`Istantanea ${s.name} diversa: ` + firstDiff(want, got)); }
+      if (want !== got) { sumAdd(want, got, sc.name); wr(path.join(actDir, s.name + '.html'), got); problems.push(`Istantanea ${s.name} diversa: ` + firstDiff(want, got)); }
     });
     const wf = path.join(dir, 'final-state.json');
     if (fs.existsSync(wf) && fs.readFileSync(wf, 'utf8') !== res.final + '\n') { wr(path.join(actDir, 'final-state.json'), res.final + '\n'); problems.push('Stato finale salvato diverso: ' + firstDiff(fs.readFileSync(wf, 'utf8'), res.final + '\n')); }
@@ -83,5 +100,10 @@ const pct = Math.round(hit.length / U.length * 100);
 console.log(`\nCopertura azioni dell'interfaccia: ${hit.length}/${U.length} (${pct}%)${miss.length ? '\n  non toccate: ' + miss.join(' ') : ''}`);
 if (args.coverage) wr(path.join(HERE, 'coverage.json'), JSON.stringify({ target, pct, hit, miss }, null, 1) + '\n');
 await shutdown();
+if (args.summary && SUM.size) {
+  console.log('\nRIEPILOGO delle righe cambiate (− atteso, + ottenuto; n = occorrenze totali):');
+  [...SUM].sort((a, b) => b[1].n - a[1].n).slice(0, 60).forEach(([k, v]) => console.log(`  ${String(v.n).padStart(4)}× [${[...v.sc].join(',')}] ${k.length > 230 ? k.slice(0, 230) + '…' : k}`));
+  if (SUM.size > 60) console.log(`  … altre ${SUM.size - 60} righe diverse`);
+}
 if (failed) { console.log(`\n${failed} scenario/i con differenze.`); process.exit(1); }
 console.log('\nTutto verde.');
