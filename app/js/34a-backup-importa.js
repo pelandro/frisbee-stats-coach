@@ -9,20 +9,22 @@ function backupBuild(){
  const settings={};['glass','cat','tf'].forEach(k=>{if(S[k]!=null)settings[k]=S[k]});settings.exc=(S.exc||[]).slice();
  const body={roster:S.roster,events:S.events,teams:S.teams,pf:S.pf,games:S.games.map(g=>Object.assign({},g,{cur:null,sel:[],ov:null})),settings};
  return Object.assign({v:2,format:BK_FORMAT,version:2,app:'Frisbee Stats',schema:SCHEMA,exportedAt:new Date().toISOString(),counts:{games:body.games.length,roster:body.roster.length,events:body.events.length,teams:body.teams.length},checksum:impSum(body)},body)}
-async function backupDl(){try{const blob=new Blob([JSON.stringify(backupBuild())],{type:'application/json'});const r=await saveFile('frisbee-backup-'+new Date().toISOString().slice(0,10)+'.json',blob);return r.status==='declined'?'Download annullato':'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
+async function backupDl(){try{const blob=new Blob([JSON.stringify(backupBuild())],{type:'application/json'});const r=await saveFile('frisbee-backup-'+new Date().toISOString().slice(0,10)+'.json',blob);if(r.status==='declined')return 'Download annullato';META.lb=Date.now();metaWrite();storPersist().then(storRefresh);return 'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
 
 /* ---- pulizia dei dati letti da file ----
    Nell'HTML gli identificativi finiscono dentro attributi senza escape: un file costruito ad arte potrebbe inserire elementi nella pagina.
-   Regola: i campi di testo libero (nome, data, ora, note, numero: la app li mostra sempre con esc()) restano come sono; ogni altro testo
-   (id, riferimenti, valori come 'goal' o 'O') deve usare solo lettere, cifre e pochi segni, altrimenti viene tolto. Una partita senza id valido si scarta. */
-const IMP_SAFE=/^[A-Za-z0-9_ .:+#\/@-]{0,200}$/,IMP_ID=/^[A-Za-z0-9_-]{1,64}$/;
-const IMP_FREE=['name','date','time','notes','num'];
-const IMP_CAP={games:5000,roster:2000,events:2000,teams:1000,arr:2000,text:500,depth:14};
+   Regola: solo i testi liberi veri e propri — i nomi e le note — restano come sono (dai nomi si tolgono i segni < e >, che in un nome non servono
+   e sono quelli che servono a inserire elementi; le note vanno in un campo di testo e restano intere). Ogni altro testo (id, riferimenti,
+   data, ora, numero di maglia, valori come 'goal' o 'O') deve usare solo lettere, cifre e pochi segni, altrimenti viene tolto.
+   Una partita senza id valido si scarta. Come ulteriore difesa la pagina ha una Content-Security-Policy che non esegue script inseriti nell'HTML. */
+const IMP_SAFE=/^[A-Za-z0-9_ .,:+#\/@-]{0,200}$/,IMP_ID=/^[A-Za-z0-9_-]{1,64}$/;
+const IMP_FREE={name:500,notes:100000};   /* testo libero → lunghezza massima (le note possono essere lunghe) */
+const IMP_CAP={games:5000,roster:2000,events:2000,teams:1000,arr:2000,depth:14};
 function impClean(v,key,d,st){
  if(d>IMP_CAP.depth){st.fields++;return undefined}
  if(v===null||typeof v==='boolean')return v;
  if(typeof v==='number')return isFinite(v)?v:(st.fields++,undefined);
- if(typeof v==='string'){if(IMP_FREE.includes(key))return v.length>IMP_CAP.text?v.slice(0,IMP_CAP.text):v;return IMP_SAFE.test(v)?v:(st.fields++,undefined)}
+ if(typeof v==='string'){if(Object.prototype.hasOwnProperty.call(IMP_FREE,key)){const m=IMP_FREE[key];if(key==='name'&&/[<>]/.test(v)){st.fields++;v=v.replace(/[<>]/g,'')}if(v.length>m){st.fields++;return v.slice(0,m)}return v}return IMP_SAFE.test(v)?v:(st.fields++,undefined)}
  if(Array.isArray(v)){const out=[];v.slice(0,IMP_CAP.arr).forEach(x=>{const c=impClean(x,key,d+1,st);if(c!==undefined)out.push(c)});if(v.length>IMP_CAP.arr)st.fields++;return out}
  if(typeof v==='object'){const o={};Object.keys(v).forEach(k=>{
    if(k==='__proto__'||k==='constructor'||k==='prototype'||!IMP_SAFE.test(k)){st.fields++;return}   /* anche i nomi dei campi finiscono nell'HTML (es. gli id nelle note dei giocatori) */

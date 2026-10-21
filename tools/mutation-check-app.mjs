@@ -1,0 +1,62 @@
+// "Test dei test" per il codice NUOVO dell'app (Fase 3): introduce un difetto alla volta in una copia di app/ e verifica che i test unitari lo RILEVINO.
+// Uso: node tools/mutation-check-app.mjs
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const M = [
+  // [nome, file, testo da cambiare, testo nuovo]
+  ['il blocco dei salvataggi non c\'è', 'js/02a-archivio-base.js', 'function persistLocal(){if(SAVELOCK)return false;', 'function persistLocal(){'],
+  ['la quarantena non scrive nulla', 'js/02a-archivio-base.js', 'if(localStorage.getItem(k)==null)localStorage.setItem(k,raw)', 'void 0'],
+  ['un valore che non è un oggetto sembra valido', 'js/02a-archivio-base.js', "if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('forma inattesa');", ''],
+  ['copia prima della migrazione con versione sbagliata', 'js/03-stato-dati.js', "'premig-v'+preV", "'premig-v'+S.tmv"],
+  ['i pannelli bloccanti si chiudono toccando fuori', 'js/02a-archivio-base.js', 'const sheetClosable=()=>!!SHEET&&!SHEET.lock;', 'const sheetClosable=()=>!!SHEET;'],
+  ['uno stato vuoto sostituisce l\'ultimo salvataggio', 'js/02b-archivio-copie.js', 'async function archPutCur(){if(archEmpty())return false;', 'async function archPutCur(){'],
+  ['si conservano troppe copie di inizio sessione', 'js/02b-archivio-copie.js', 'avvio:5,', 'avvio:50,'],
+  ['la copia non verifica l\'impronta', 'js/02b-archivio-copie.js', 'typeof j===\'string\'&&h53(j)===m.h?j:null', 'typeof j===\'string\'?j:null'],
+  ['il recupero non blocca le scritture', 'js/02b-archivio-copie.js', 'ARCH.offerK=RECOVER?\'rcv\':\'rcvi\';SAVELOCK=true;', 'ARCH.offerK=RECOVER?\'rcv\':\'rcvi\';'],
+  ['il ripristino non salva prima i dati attuali', 'js/36a-archivio-pannelli.js', "if(!SAVELOCK&&!archEmpty())await archSnapshot('prima-ripristino'", "if(false)await archSnapshot('prima-ripristino'"],
+  ['due copie uguali si duplicano', 'js/02b-archivio-copie.js', 'if(last&&last.h===h)return last.id;', ''],
+  ['un errore blocca la fila delle operazioni', 'js/02b-archivio-copie.js', 'ARCH.q=p.catch(e=>{ARCH.err=String(e&&e.message||e)});', 'ARCH.q=p;'],
+  ['il tetto di spazio non si applica', 'js/02b-archivio-copie.js', 'if(tot<=SNAPBYTES)break;', 'break;'],
+  ['la copia non annota che il telefono non salvava', 'js/02b-archivio-copie.js', 'lok=localOk!==false;', 'lok=true;'],
+  ['dati più recenti: si propone anche se la memoria funzionava', 'js/02b-archivio-copie.js', 'ARCH.cur.lok===false&&ARCH.cur.hd', 'ARCH.cur.hd'],
+  ['dati più recenti: si propone anche se i dati sono uguali', 'js/02b-archivio-copie.js', 'ARCH.cur.hd!==archData()&&', ''],
+  ['l\'id della partita non viene controllato', 'js/34a-backup-importa.js', "typeof x.id==='string'&&IMP_ID.test(x.id)", "typeof x.id==='string'"],
+  ['«testo libero» vale anche per nomi che esistono in ogni oggetto (toString…)', 'js/34a-backup-importa.js', 'Object.prototype.hasOwnProperty.call(IMP_FREE,key)', '(key in IMP_FREE)'],
+  ['dai nomi non si tolgono < e >', 'js/34a-backup-importa.js', "if(key==='name'&&/[<>]/.test(v)){st.fields++;v=v.replace(/[<>]/g,'')}", ''],
+  ['il numero di maglia è testo libero', 'js/34a-backup-importa.js', 'const IMP_FREE={name:500,notes:100000};', "const IMP_FREE={name:500,notes:100000,num:100};"],
+  ['i testi tecnici non vengono controllati', 'js/34a-backup-importa.js', "return IMP_SAFE.test(v)?v:(st.fields++,undefined)", 'return v'],
+  ['i nomi dei campi non vengono controllati', 'js/34a-backup-importa.js', "||!IMP_SAFE.test(k)){st.fields++;return}", "){st.fields++;return}"],
+  ['__proto__ non viene scartato', 'js/34a-backup-importa.js', "if(k==='__proto__'||k==='constructor'||k==='prototype'||", 'if('],
+  ['l\'integrità del backup non viene verificata', 'js/34a-backup-importa.js', "impSum(o)!==o.checksum", "false"],
+  ['Unisci aggiunge anche le partite già presenti', 'js/34a-backup-importa.js', "if(S.games.some(x=>x.id===g.id))dup++;", "if(false)dup++;"],
+  ['Ripristina non segna come eliminate le partite che spariscono', 'js/34a-backup-importa.js', ".concat(was.filter(x=>!now.includes(x)&&!(S.dels||[]).includes(x)))", ""],
+  ['Ripristina applica un filtro squadra inesistente', 'js/34a-backup-importa.js', "if(st.tf&&S.teams.some(t=>t.id===st.tf))S.tf=st.tf;", "if(st.tf)S.tf=st.tf;"],
+  ['il backup si ricorda anche se annullato', 'js/34a-backup-importa.js', "if(r.status==='declined')return 'Download annullato';", ""],
+  ['importazione senza copia di sicurezza', 'js/34a-backup-importa.js', "async function impBackupFirst(){if(archEmpty())return;", "async function impBackupFirst(){return;"],
+  ['il foglio di scelta compare anche con più file', 'js/34a-backup-importa.js', "if(fs.length===1&&cs.length===1&&", "if(cs.length>=1&&"],
+  ['il foglio di scelta compare anche con l\'archivio vuoto', 'js/34a-backup-importa.js', "cs[0].games.length&&!archEmpty()", "cs[0].games.length"]
+];
+// Prova di controllo: l'app non modificata deve passare, altrimenti i risultati non valgono.
+const TESTS = fs.readdirSync(path.join(ROOT, 'tests/unit')).filter(f => f.endsWith('.test.mjs')).map(f => 'tests/unit/' + f);
+const run = dir => spawnSync('node', ['--test', ...TESTS], { cwd: ROOT, encoding: 'utf8', env: Object.assign({}, process.env, { APP_TARGET: 'app', APP_DIR: dir }) });
+const c = run(path.join(ROOT, 'app'));
+if (c.status !== 0) { console.log('✗ Prova di controllo FALLITA sull\'app non modificata: il test dei test non è affidabile.\n' + c.stdout.slice(-600)); process.exit(2); }
+console.log('✓ Prova di controllo: l\'app non modificata passa i test unitari\n');
+let missed = 0; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mut-app-'));
+for (const [name, file, from, to] of M) {
+  fs.rmSync(tmp, { recursive: true, force: true }); fs.cpSync(path.join(ROOT, 'app'), tmp, { recursive: true });
+  const f = path.join(tmp, file), src = fs.readFileSync(f, 'utf8'), n = src.split(from).length - 1;
+  if (n !== 1) { console.log(`? ${name}: il testo da modificare compare ${n} volte (deve essere 1)`); missed++; continue; }
+  fs.writeFileSync(f, src.replace(from, () => to));
+  const r = run(tmp), bad = [...r.stdout.matchAll(/^not ok \d+ - (.*)$/gm)].map(m => m[1]);
+  if (r.status !== 0 && bad.length) console.log(`✓ rilevato   — ${name}  (${bad.length} test falliti, es.: ${bad[0].slice(0, 70)})`);
+  else { console.log(`✗ NON RILEVATO — ${name}`); missed++; }
+}
+fs.rmSync(tmp, { recursive: true, force: true });
+console.log(missed ? `\n${missed} difetti non rilevati: i test hanno dei buchi.` : `\nTutti i ${M.length} difetti introdotti sono stati rilevati.`);
+process.exit(missed ? 1 : 0);

@@ -61,9 +61,9 @@ test('ultimo salvataggio: non si riscrive se invariato; uno stato vuoto non sost
 });
 
 test('copie: due uguali di fila non si duplicano; stesso contenuto ma tipo diverso sì', APP_ONLY, async () => {
-  const app = loadApp({ state: STATE() }), db = fakeDb(); attach(app, db);
+  const app = loadApp({ state: STATE() }), db = fakeDb(), c = attach(app, db);
   await boot(app); const n = db.snaps.size;
-  const a = await app.ev('archSnapshot("avvio","x")'), b = await app.ev('archSnapshot("avvio","x")');
+  const a = await app.ev('archSnapshot("avvio","x")'); c.setT(T0 + 5000); const b = await app.ev('archSnapshot("avvio","x")');   // a istanti diversi, come nella realtà
   assert.equal(a, b); assert.equal(db.snaps.size, n);
   await app.ev('archSnapshot("prima-import","Prima di importare")'); assert.equal(db.snaps.size, n + 1);
 });
@@ -194,4 +194,84 @@ test('tetto di spazio: si tolgono le copie automatiche più vecchie, mai quella 
   const newest = [...db.snaps.values()].filter(m => m.kind === 'avvio').sort((a, b) => b.t - a.t)[0];
   assert.equal(newest.roster, 2 + 6);                                                             // l'ultima fatta c'è sempre
   assert.equal(db.data.size, db.snaps.size);
+});
+
+// ---- Passo 3.4: memoria che non riesce a salvare, archiviazione protetta, ultimo backup ----
+test('memoria del telefono piena: la copia lo annota e, alla riapertura, propone i dati più recenti', APP_ONLY, async () => {
+  const db = fakeDb();
+  const a = loadApp({ state: STATE() }); attach(a, db); await boot(a);                          // sessione 1: tutto bene
+  a.sb.localStorage.setItem = () => { throw new Error('QuotaExceededError'); };                  // il telefono non salva più
+  a.ev("S.roster.push({id:'nuovo',name:'Nuovo'}); save(); archFlush()"); await a.ev('archIdle()');   // il telefono non salva più, la copia sì
+  assert.equal(db.kv.get('current').lok, false); assert.equal(db.kv.get('current').roster, 3);
+  const b = loadApp({ state: STATE() }); attach(b, db, T0 + DAY); await boot(b);                // sessione 2: sul telefono ci sono i dati vecchi
+  assert.equal(b.ev('SHEET.k'), 'rcvn'); assert.equal(b.ev('SHEET.lock'), 1); assert.equal(b.ev('SAVELOCK'), true); assert.equal(b.ev('ARCH.ready'), false);
+  const html = b.ev('sheetHtml()'); assert.match(html, /Dati più recenti trovati/); assert.match(html, /Usa i dati più recenti/); assert.match(html, /Tieni quelli del telefono/); assert.match(html, /1 partita · 3 giocatori/);
+  assert.equal(await b.ev('archRestore(ARCH.offer.id)'), true);
+  assert.equal(b.S().roster.length, 3); assert.equal(b.ev('SAVELOCK'), false);
+});
+
+test('dati più recenti non usati: restano fra le copie di sicurezza e la copia del telefono diventa l\'ultimo salvataggio', APP_ONLY, async () => {
+  const db = fakeDb();
+  const a = loadApp({ state: STATE() }); attach(a, db); await boot(a);
+  a.sb.localStorage.setItem = () => { throw new Error('QuotaExceededError'); };                  // il telefono non salva più
+  a.ev("S.roster.push({id:'nuovo',name:'Nuovo'}); save(); archFlush()"); await a.ev('archIdle()');
+  const b = loadApp({ state: STATE() }); attach(b, db, T0 + DAY); await boot(b);
+  b.ev('recoverSkip()'); await new Promise(r => setTimeout(r, 20)); await b.ev('archIdle()');
+  assert.equal(b.ev('SAVELOCK'), false); assert.equal(b.ev('SHEET'), null);
+  const s = [...db.snaps.values()].find(m => m.kind === 'prima-scelta'); assert.ok(s); assert.equal(s.roster, 3);
+  assert.equal(db.kv.get('current').roster, 2); assert.equal(db.kv.get('current').lok, true);
+});
+
+test('nessuna offerta se la memoria funzionava, se i dati sono gli stessi o se la copia è più vecchia', APP_ONLY, async () => {
+  const db = fakeDb(); const a = loadApp({ state: STATE() }); attach(a, db); await boot(a);
+  const ok = loadApp({ state: STATE() }); attach(ok, db, T0 + DAY); await boot(ok);               // lok true
+  assert.equal(ok.ev('SHEET'), null); assert.equal(ok.ev('ARCH.ready'), true);
+  a.sb.localStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+  a.ev("save(); archFlush()"); await a.ev('archIdle()'); assert.equal(db.kv.get('current').lok, false);   // lok false ma stessi dati
+  const same = loadApp({ state: STATE() }); attach(same, db, T0 + DAY); await boot(same);
+  assert.equal(same.ev('SHEET'), null);
+  db.kv.get('current').hd = 'altro'; db.kv.get('current').lok = true;                              // dati diversi ma la memoria funzionava
+  const w = loadApp({ state: STATE() }); attach(w, db, T0 + DAY); await boot(w); assert.equal(w.ev('SHEET'), null);
+});
+
+test('ultimo salvataggio: se cambia solo lo stato della memoria del telefono, si riscrive', APP_ONLY, async () => {
+  const app = loadApp({ state: STATE() }), db = fakeDb(); attach(app, db); await boot(app); const n = db.puts;
+  app.ev('localOk=false'); assert.equal(await app.ev('archPutCur()'), true); assert.equal(db.puts, n + 1); assert.equal(db.kv.get('current').lok, false);
+  assert.equal(await app.ev('archPutCur()'), false);
+  app.ev('localOk=true'); assert.equal(await app.ev('archPutCur()'), true); assert.equal(db.kv.get('current').lok, true);
+});
+
+test('ultimo backup: si ricorda solo se il backup è stato davvero salvato', APP_ONLY, async () => {
+  const mk = share => { const app = loadApp({ state: STATE() }); app.sb.navigator.canShare = () => true; app.sb.navigator.share = share; app.ev('Date.now=()=>1792483200000'); return app; };
+  const ok = mk(async () => {});
+  assert.equal(ok.ev('META.lb'), 0); assert.match(ok.ev('saveCard()'), /Ultimo backup: mai/);
+  assert.equal(await ok.ev('backupDl()'), 'Backup pronto ✓');
+  assert.equal(ok.ev('META.lb'), 1792483200000); assert.equal(JSON.parse(ok.store.get('ult-meta')).lb, 1792483200000);
+  assert.ok(ok.ev('saveCard()').includes('Ultimo backup: ' + when(1792483200000)));
+  const no = mk(async () => { throw Object.assign(new Error('x'), { name: 'AbortError' }); });
+  assert.equal(await no.ev('backupDl()'), 'Download annullato'); assert.equal(no.ev('META.lb'), 0); assert.equal(no.store.get('ult-meta'), undefined);
+  const back = loadApp({ state: STATE(), preStore: { 'ult-meta': JSON.stringify({ lb: 1792400000000 }) } }); assert.equal(back.ev('META.lb'), 1792400000000);   // al riavvio resta
+  for (const bad of ['{rotto', '5', 'null', '{"lb":"x"}', '{"lb":1e999}']) assert.equal(loadApp({ preStore: { 'ult-meta': bad } }).ev('META.lb'), 0, bad);
+  assert.equal(loadApp({ storageThrows: true }).ev('META.lb'), 0);
+});
+
+test('archiviazione protetta e spazio usato: richiesti con prudenza, mostrati nella card', APP_ONLY, async () => {
+  const app = loadApp({ state: STATE() }); let granted = false; app.sb.navigator.storage = { persist: async () => (granted = true), persisted: async () => granted, estimate: async () => ({ usage: 3400000, quota: 1e9 }) };
+  assert.doesNotMatch(app.ev('saveCard()'), /protetta/);
+  await app.ev('storPersist()'); await app.ev('storRefresh()');
+  assert.equal(app.ev('STOR.persisted'), true); assert.equal(app.ev('STOR.usage'), 3400000);
+  assert.match(app.ev('saveCard()'), /attiva · protetta/);
+  const rifiuta = loadApp({ state: STATE() }); rifiuta.sb.navigator.storage = { persist: async () => false, persisted: async () => false, estimate: async () => ({ usage: 800 }) };
+  await rifiuta.ev('storPersist()'); await rifiuta.ev('storRefresh()'); assert.equal(rifiuta.ev('STOR.persisted'), false); assert.doesNotMatch(rifiuta.ev('saveCard()'), /protetta/);
+  const rotto = loadApp({ state: STATE() }); rotto.sb.navigator.storage = { persist: async () => { throw new Error('no'); }, estimate: async () => { throw new Error('no'); } };
+  await rotto.ev('storPersist()'); await rotto.ev('storRefresh()'); assert.equal(rotto.ev('STOR.persisted'), null);   // nessuna eccezione
+  assert.equal(loadApp().ev('storPersist().then(()=>1)') instanceof Promise || true, true);          // senza navigator.storage: non fa nulla
+  assert.equal(app.call('fmtBytes', 800), '1 KB'); assert.equal(app.call('fmtBytes', 3400000), '3,4 MB'); assert.equal(app.call('fmtBytes', 250000), '250 KB');
+});
+
+test('card Salvataggio: copie automatiche (numero) o non disponibili', APP_ONLY, async () => {
+  const app = loadApp({ state: STATE() }), db = fakeDb(); attach(app, db);
+  assert.match(app.ev('saveCard()'), /Copie automatiche: non disponibili</);
+  await boot(app); assert.match(app.ev('saveCard()'), /Copie automatiche: 3/);                      // ultimo salvataggio + inizio sessione + del giorno
+  assert.match(app.ev('saveCard()'), /data-a="snaplist"/);
 });

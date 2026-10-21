@@ -14,7 +14,7 @@ const steps = [
   ...(target === 'app' ? [['Struttura (app/ = originale + modifiche dichiarate)', ['node', 'tools/verify-split.mjs']], ['Controllo statico (variabili non definite)', ['node', 'tools/lint-app.mjs']]] : []),
   ['Test unitari (logica e statistiche)', ['node', '--test', 'tests/unit/**/*.test.mjs']],
   ['Golden master (comportamento dell\'interfaccia)', ['node', 'tests/golden/run.mjs', ...extra]],
-  ...(target === 'app' ? [['PWA (offline, installabilità, aggiornamento)', ['node', 'tests/pwa/run.mjs']]] : []),
+  ...(target === 'app' ? [['Sicurezza (iniezione di HTML, Content-Security-Policy)', ['node', 'tests/security/run.mjs']], ['PWA (offline, installabilità, aggiornamento)', ['node', 'tests/pwa/run.mjs']]] : []),
   ...(quick ? [] : [['Test visivi (aspetto)', ['node', 'tests/visual/run.mjs', ...extra]]])
 ];
 let bad = 0; const t0 = Date.now();

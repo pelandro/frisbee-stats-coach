@@ -9,7 +9,7 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 | Fase 1 — divisione in file | vedi `git log` (commit "Fase 1") | ✅ `app/` = originale riga per riga (`node tools/verify-split.mjs`); suite completa identica sul target `app` |
 | Fase 2 — stacco dagli Artifacts | vedi `git log` (commit "Fase 2") | ✅ `saveFile()` al posto di `window.claude.downloads`; rimossi `db`/`user` (`initDb`/`pushAll`); 5 file modificati + 1 nuovo, CSS invariato (`node tools/verify-split.mjs`); differenze approvate in `tests/golden/baseline/APPROVAZIONI.md` |
 | Fase 4 — PWA installabile e offline | vedi `git log` (commit "Fase 4") | ✅ manifest, icone, meta iOS, service worker con precache, `dist/` + pubblicazione su `gh-pages`; 44 controlli PWA (offline vero, aggiornamento, installabilità). **Da provare su iPhone reale**: `docs/PUBBLICAZIONE.md` + `docs/CHECKLIST-IPHONE.md` |
-| Fase 3 — persistenza affidabile | *in corso* (passi 3.1, 3.2 e 3.3 fatti) | 3.1 ✅ archivio illeggibile mai sovrascritto + versione dello schema; 3.2 ✅ copie automatiche (IndexedDB) con elenco e ripristino; 3.3 ✅ backup v2 e importazione sicura (Unisci / Ripristina tutto); 3.4 «Ultimo backup» e memoria persistente: da fare |
+| Fase 3 — persistenza affidabile | vedi `git log` (commit "Fase 3") | ✅ 3.1 archivio illeggibile mai sovrascritto + schema versionato; 3.2 copie automatiche (IndexedDB) con elenco e ripristino; 3.3 backup v2 e importazione sicura (Unisci / Ripristina tutto); 3.4 memoria piena, archiviazione protetta, ultimo backup. 127 unitari, 10 scenari golden (138/138 azioni), 57 screenshot, 28 difetti introdotti nel codice nuovo rilevati. **Da provare su iPhone** (`docs/CHECKLIST-IPHONE.md`) |
 
 ## Fase 2 in dettaglio
 
@@ -84,7 +84,7 @@ Prova fatta dall'utente sull'app pubblicata su Cloudflare (installata dalla sche
 
 **Backup (formato 2).** Il file `.json` è il formato 1 con in più un'intestazione: `v:2`, `format:"frisbee-stats-backup"`, `version`, `app`, `schema`, `exportedAt`, `counts` (partite, giocatori, eventi, squadre), `checksum` (impronta cyrb53 di rosa, eventi, squadre, pf, partite e impostazioni) e `settings` (effetto vetro, categoria e filtro squadra di Generali, partite escluse). **Le chiavi di prima (`roster`, `events`, `teams`, `pf`, `games`) sono rimaste dove erano**: un test fa leggere un backup v2 all'*originale* (`readPdf`) e funziona. I file del formato 1 e i PDF vecchi si leggono come prima.
 
-**Importazione sicura (A3 risolto).** Nell'HTML gli id finiscono dentro attributi senza escape. Ora ogni dato letto da un file passa da `impClean`: i campi di **testo libero** (`name`, `date`, `time`, `notes`, `num`: l'app li mostra sempre con `esc()`) restano com'erano (accorciati a 500 caratteri); **ogni altro testo** (id, riferimenti, valori come `goal`/`O`) può contenere solo lettere, cifre e `_ . : + # / @ -` e spazi, altrimenti viene tolto; anche i nomi dei campi sono controllati; `__proto__`/`constructor`/`prototype`, numeri non finiti, profondità oltre 14 e liste oltre i tetti (5000 partite, 2000 giocatori/eventi, 1000 squadre) sono scartati. Una partita, un giocatore, un evento o una squadra senza id valido si scarta e viene contata. Un test con partite vere generate (testi con apostrofi, virgolette, `<b>`, emoji, note a capo) verifica che **i dati legittimi non cambiano di una virgola**.
+**Importazione sicura (A3 risolto).** Nell'HTML gli id finiscono dentro attributi senza escape. Ora ogni dato letto da un file passa da `impClean`: restano com'erano solo i **testi liberi veri** — `name` (500 caratteri al massimo; da qui si tolgono `<` e `>`) e `notes` (fino a 100 000 caratteri, vanno in un campo di testo); **ogni altro testo** (id, riferimenti, `date`, `time`, `num`, valori come `goal`/`O`) può contenere solo lettere, cifre e `_ . , : + # / @ -` e spazi, altrimenti viene tolto; anche i nomi dei campi sono controllati; `__proto__`/`constructor`/`prototype`, numeri non finiti, profondità oltre 14 e liste oltre i tetti (5000 partite, 2000 giocatori/eventi, 1000 squadre) sono scartati. Una partita, un giocatore, un evento o una squadra senza id valido si scarta e viene contata. Un test con partite vere generate (testi con apostrofi, virgolette, `<b>`, emoji, note a capo) verifica che **i dati legittimi non cambiano di una virgola**.
 
 **Integrità.** Un backup v2 il cui `checksum` non torna (modificato o danneggiato) è rifiutato: «Backup danneggiato: il controllo di integrità non è superato.».
 
@@ -98,4 +98,30 @@ Prova fatta dall'utente sull'app pubblicata su Cloudflare (installata dalla sche
 **File:** nuovo `app/js/34a-backup-importa.js` (spostati qui `backupDl`, `readPdf`→`impRead`, il gestore del file); `36a` ha il foglio «Importare il backup?»; `33` ha `impmerge`/`impall`/`impno`.
 
 **Test:** 14 unitari nuovi (`tests/unit/backup.test.mjs`); i test sull'importazione ora passano da un adattatore (`readPdf` nell'originale, `impRead`+`impPrepare` nell'app) così girano su entrambi; S4 esteso (scelta, annulla, ripristina tutto, unisci), S5: A3 «sicuro» (nessun elemento iniettato), S8/S1: file di backup v2 approvati; 1 screenshot nuovo (3 formati).
+
+### 3.4 — Memoria piena, archiviazione protetta, ultimo backup (fatto)
+
+- **Memoria del telefono che non salva** (spazio pieno): l'app già lo segnalava («⚠ Nessun salvataggio attivo»); ora le copie automatiche continuano e **annotano** che il telefono non salvava (`lok:false`). Alla riapertura, se i dati del telefono differiscono da quella copia, il foglio **«Dati più recenti trovati»** propone *Usa i dati più recenti* oppure *Tieni quelli del telefono* (la copia non usata resta fra quelle «di sicurezza»: «Dati più recenti non usati»). Finché non si sceglie non si scrive nulla. Nessuna offerta se la memoria funzionava o se i dati sono uguali.
+- **Archiviazione persistente:** `navigator.storage.persist()` si chiede quando ci sono dati (dopo l'avvio) e ad ogni *Salva ora* / backup riuscito; la card mostra «attiva · protetta» se concessa. Se il browser rifiuta o non supporta, nessun avviso e nessun errore. `estimate()` dà lo «spazio usato».
+- **Ultimo backup:** chiave `ult-meta` (`{lb}`), aggiornata solo quando il backup è stato davvero salvato (non se si annulla il foglio di condivisione); dopo un backup riuscito la card si ridisegna.
+- **Card Salvataggio** ora: stato · «Memoria del telefono: attiva · protetta» · «Copie automatiche: N · spazio usato X» (o «non disponibili») · «Ultimo backup: …» · quattro bottoni · **Copie automatiche** · nota sul backup.
+- **Test:** 8 unitari nuovi in `copie.test.mjs`; scenario `s10-memoria-piena` (IndexedDB vero + `setItem` che lancia `QuotaExceededError` a metà sessione); **nuovo strumento** `tools/mutation-check-app.mjs` (`npm run test:mutation-app`): introduce 28 difetti nel codice nuovo (blocco dei salvataggi, quarantena, ritenzione, integrità, pulizia degli id, checksum, Unisci/Ripristina, ultimo backup…) e verifica che i test li rilevino. Al primo giro ne sfuggivano 3: due test erano troppo deboli (id uguali per un orologio fisso; `save()` riportava `localOk` a vero) e uno non provava gli id con spazi o troppo lunghi; rinforzati, ora 28/28.
+
+### Riepilogo della Fase 3
+
+| Richiesta del piano | Stato |
+|---|---|
+| Archivio con doppia scrittura (localStorage + IndexedDB) | ✅ 3.2 (localStorage resta il principale; IndexedDB è la seconda copia indipendente) |
+| Schema versionato + migrazioni | ✅ 3.1 (`schema: 3`, copia grezza prima di migrare) |
+| Protezione dai dati corrotti (A1) | ✅ 3.1 |
+| Snapshot automatici con limite di spazio, elenco e ripristino | ✅ 3.2 |
+| Backup v2 + lettura di v1 e dei PDF vecchi | ✅ 3.3 |
+| Importazione sicura (A3), Unisci / Ripristina tutto, snapshot prima di applicare | ✅ 3.3 |
+| `navigator.storage.persist()`, stima dello spazio, ultimo backup | ✅ 3.4 |
+| Test: corruzione, quota piena, IndexedDB assente, scrittura interrotta | ✅ (S5, S10, unitari; «scrittura interrotta» = valore troncato = corruzione) |
+| Test: **due schede aperte** | ⚠ non coperto: limite noto (come già oggi), da PWA installata la scheda è una sola |
+
+**Cosa ha trovato la prova di iniezione (importante).** Il primo schema («i testi liberi li mostra sempre `esc()`, quindi restano com'erano») era **sbagliato**: una prova automatica che mette un testo pericoloso in ogni campo e percorre le schermate ha trovato tre punti dell'app (già presenti nell'originale) dove il testo non veniva protetto: il **nome della squadra** nella riga dell'evento (`evTag`), l'**ora** della partita (schede partita e report) e il **numero di maglia** nel campo della Squadra. Risposta a più livelli: (1) `evTag` ora usa `esc()` (una riga; per i nomi normali l'aspetto è identico); (2) in importazione `date`, `time` e `num` accettano solo valori semplici e dai nomi si tolgono `<`/`>`; (3) la pagina ha una **Content-Security-Policy** (`<meta>` e `_headers`: niente script inline, niente oggetti, `connect-src 'self'`) che impedisce a uno script inserito nell'HTML di girare comunque. **Nota per la Fase 6:** la sincronizzazione online dovrà aggiungere l'indirizzo di Supabase a `connect-src`.
+- Nuova prova `tests/security/run.mjs` (`npm run test:security`, dentro `npm test`): importa due backup malevoli (uno con testi/valori pericolosi in ogni campo e id buoni, uno con id pericolosi), percorre 18 schermate e controlla che non compaia nessun elemento iniettato; poi verifica che la CSP fermi lo script anche quando un testo pericoloso (non filtrato) arriva nella pagina.
+- Il harness dei test non legge più i download con `fetch(blob:)` (vietato dalla CSP) ma ricorda il `Blob` alla creazione dell'indirizzo.
 

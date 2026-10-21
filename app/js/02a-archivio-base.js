@@ -18,3 +18,8 @@ function storedQuarantine(raw){const k=KEY_STATE+'.corrupt-'+h53(raw).toString(3
 function storedSafetyCopy(tag,raw){if(!raw)return;try{localStorage.setItem(KEY_STATE+'.'+tag,raw)}catch(e){}}
 /* scrive tutto lo stato sul dispositivo, tranne se l'archivio precedente era illeggibile e non si è ancora deciso cosa farne */
 function persistLocal(){if(SAVELOCK)return false;try{localStorage.setItem(KEY_STATE,JSON.stringify(S));localOk=true}catch(e){localOk=false}return localOk}
+/* informazioni sul dispositivo (non fanno parte dei dati): per ora la data dell'ultimo backup scaricato */
+const META={lb:0};
+function metaRead(){try{const o=JSON.parse(localStorage.getItem(KEY_META)||'null');if(o&&typeof o==='object'&&typeof o.lb==='number'&&isFinite(o.lb))META.lb=o.lb}catch(e){}}
+function metaWrite(){try{localStorage.setItem(KEY_META,JSON.stringify({lb:META.lb}))}catch(e){}}
+metaRead();

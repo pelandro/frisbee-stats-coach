@@ -45,6 +45,8 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
     if (!idb) { try { Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }); } catch (e) {} }
     let a = 42;
     Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    // Archiviazione del browser: valori fissi (altrimenti "spazio usato" cambierebbe da una prova all'altra)
+    try { const st = navigator.storage; if (st) { let granted = false; st.estimate = async () => ({ usage: 2500000, quota: 500000000 }); st.persist = async () => (granted = true); st.persisted = async () => granted; } } catch (e) {}
     window.__acts = {};
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a]'); if (b) window.__acts[b.dataset.a] = (window.__acts[b.dataset.a] || 0) + 1; }, true);
     window.__saved = []; window.__pending = 0;
@@ -72,9 +74,12 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
     };
     window.__applyShareMode();
     // Download tramite <a download href=blob:>: lo catturiamo invece di scaricare davvero
+    // (si ricorda il Blob quando viene creato l'indirizzo: leggerlo con fetch() sarebbe vietato dalla Content-Security-Policy della pagina)
+    const blobs = new Map(), createUrl = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = o => { const u = createUrl(o); blobs.set(u, o); return u; };
     const origClick = HTMLAnchorElement.prototype.click;
     HTMLAnchorElement.prototype.click = function () {
-      if (this.hasAttribute('download') && /^blob:/.test(this.href)) { const n = this.download; window.__pending++; fetch(this.href).then(r => r.blob()).then(b => keep(n, b)).finally(() => { window.__pending--; }); return; }
+      if (this.hasAttribute('download') && /^blob:/.test(this.href)) { const n = this.download, b = blobs.get(this.href); window.__pending++; (b ? Promise.resolve(b) : fetch(this.href).then(r => r.blob())).then(x => keep(n, x)).finally(() => { window.__pending--; }); return; }
       return origClick.call(this);
     };
     try {

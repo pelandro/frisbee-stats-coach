@@ -1,0 +1,42 @@
+// S10 — La memoria del telefono smette di salvare (spazio pieno) mentre le copie automatiche (IndexedDB vero) continuano:
+// avviso, backup ancora possibile, e alla riapertura la proposta di usare i dati più recenti. Solo app.
+import { makeRoster, makeState, genGame, gid, BASE_TS } from '../../fixtures/builders.mjs';
+
+const roster = makeRoster(8);
+const G = (k, o) => genGame(Object.assign({ id: gid(k), roster, date: '20/10/2026', startTs: BASE_TS - k * 86400000 }, o));
+const seed = makeState({ roster, games: [G(1, { name: 'vs Torino', seed: 11, nPoints: 8 })] });
+
+const idle = h => h.page.evaluate(async () => { await ARCH.boot; await archIdle(); });
+const flush = h => h.page.evaluate(async () => { await archFlush(); await archIdle(); });
+const info = h => h.page.evaluate(() => `cur-${ARCH.cur ? ARCH.cur.roster + 'g' + ARCH.cur.games + (ARCH.cur.lok ? '-lok' : '-NOlok') : '-'}-copie-${ARCH.snaps.map(s => s.kind).sort().join('+') || 'nessuna'}`);
+const reload = async h => { await flush(h); await h.harvest(); await h.page.reload(); await h.tick(200); await idle(h); await h.tick(100); };
+const fillUp = h => h.page.evaluate(() => { Storage.prototype.setItem = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); }; });
+const addPlayer = async (h, n) => { await h.act('tab', 'team'); await h.set('#np', n); await h.act('add'); };
+
+export default {
+  name: 's10-memoria-piena',
+  appOnly: true,
+  idb: true,
+  seed,
+  async run(h) {
+    await idle(h); await h.snap('avvio-' + await info(h));
+
+    // la memoria del telefono si riempie: l'app avvisa, ma i dati restano nella copia
+    await fillUp(h); await addPlayer(h, 'Nuova'); await h.snap('avviso-nessun-salvataggio');
+    await h.act('savenow'); await h.snap('salva-ora-non-riesce');
+    await h.act('bkdl'); await h.tick(300); await h.snap('backup-ancora-possibile');
+    await flush(h); await h.snap('copia-aggiornata-' + await info(h));
+
+    // riapertura: sul telefono ci sono i dati vecchi, nella copia quelli nuovi
+    await reload(h); await h.snap('dati-piu-recenti-trovati');
+    await h.act('rcvno'); await h.snap('tocco-fuori-non-chiude');
+    await h.act('rcvidb'); await idle(h); await h.tick(100);
+    await h.snap('usati-i-dati-piu-recenti-giocatori-' + await h.page.evaluate(() => S.roster.length) + '-' + await info(h));
+
+    // stessa situazione, ma si preferiscono i dati del telefono: gli altri restano come copia di sicurezza
+    await fillUp(h); await addPlayer(h, 'Altra'); await flush(h);
+    await reload(h); await h.snap('di-nuovo-dati-piu-recenti');
+    await h.act('rcvskip'); await idle(h); await h.tick(100);
+    await h.snap('tenuti-i-dati-del-telefono-giocatori-' + await h.page.evaluate(() => S.roster.length) + '-' + await info(h));
+  }
+};

@@ -1,0 +1,106 @@
+// Prova di iniezione di HTML (A3): un backup costruito ad arte, con testi pericolosi in OGNI campo, viene importato e l'app viene percorsa
+// in tutte le schermate principali. Non deve comparire nessun elemento "iniettato" e nessuno script deve girare.
+// Seconda parte: se comunque un testo pericoloso arrivasse nella pagina (qui: dati caricati senza passare dall'importazione), la
+// Content-Security-Policy deve impedire che lo script giri.
+//   node tests/security/run.mjs
+import { createHarness, shutdown } from '../golden/lib/harness.mjs';
+import { makeRoster, makeState, genGame, gid, eid, tid, BASE_TS } from '../fixtures/builders.mjs';
+
+let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('✗ ' + m); } else console.log('✓ ' + m); };
+const C = f => `"><img src=x id=pwn_${f} onerror="window.__x=1">`;
+
+// ---- dati di prova: tutto con id "normali", poi gli id e i campi vengono sostituiti con testi pericolosi
+const roster = makeRoster(8);
+const events = [{ id: eid(1), name: 'Torneo', cat: 'O', mode: 'grass', tmax: 2, team: tid(1) }];
+const teams = [{ id: tid(1), name: 'Open', cat: 'O', mode: 'grass', mem: roster.map(p => p.id), nums: { p1: 11, p2: 12 } }];
+const games = [1, 2].map(k => Object.assign(genGame({ id: gid(k), name: 'vs Torino', roster, date: '20/10/2026', startTs: BASE_TS - k * 86400000, seed: 10 + k, nPoints: 10, ev: eid(1), day: 1, team: tid(1), marksP: 0.6 }), { notes: 'note', time: '10:30' }));
+games.push(Object.assign(genGame({ id: gid(0), name: 'vs Live', roster, seed: 5, nPoints: 3, live: true, team: tid(1) }), { notes: 'x' }));
+const clean = JSON.stringify({ v: 2, roster, events, teams, games, settings: { tf: tid(1), exc: [gid(1)], cat: 'O', glass: 50 } });
+// Due file malevoli: in uno sono pericolosi i campi di testo e i valori (gli id restano buoni, così i dati vengono importati davvero e
+// l'app li mostra); nell'altro sono pericolosi gli id (e i riferimenti), quindi tutto deve essere scartato.
+const mkEvil = swaps => { let t = clean; for (const [a, b] of swaps) t = t.split(JSON.stringify(a)).join(JSON.stringify(b)); return t; };
+const fieldSwaps = [['Torneo', C('evname')], ['Open', C('tname')], ['10:30', C('time')], ['20/10/2026', C('date')], ['note', C('notes')], ['grass', C('mode')], ['star', C('mark')], ['skull', C('mark2')],
+  ...roster.map((p, i) => [p.name, C('pname' + i)]), ...games.map((g, i) => [g.name, C('gname' + i)])];
+const idSwaps = [...roster.map((p, i) => [p.id, C('pid' + i)]), ...games.map((g, i) => [g.id, C('gid' + i)]), [eid(1), C('eid')], [tid(1), C('tid')]];
+const evilFields = JSON.parse(mkEvil(fieldSwaps));
+evilFields.roster[0].num = C('pnum'); evilFields.teams[0].nums = { p1: C('tnum'), p2: 12 }; evilFields.games[0].points[0].events.push({ t: C('evt'), s: C('s') });
+const fileFields = Buffer.from(JSON.stringify(evilFields)), fileIds = Buffer.from(mkEvil(idSwaps));
+
+const steps = h => [
+  ['home', async () => {}],
+  ['evento', () => h.page.evaluate(() => { const e = S.events[0]; if (e) { S.evId = e.id; render(); } })],
+  ['partita', () => h.page.evaluate(() => { const g = S.games.find(x => x.tend); if (g) { S.evId = null; S.gid = g.id; S.tab = 'stats'; render(); } })],
+  ['avanzate', () => h.act('view', 'a').catch(() => {})],
+  ['report', () => h.act('rep').catch(() => {})], ['report-chiuso', () => h.act('repx').catch(() => {})],
+  ['scheda-giocatore', () => h.page.evaluate(() => { const p = S.roster[0]; if (p) { PL = p.id; render(); } }).catch(() => {})],
+  ['scheda-chiusa', () => h.act('plx').catch(() => {})],
+  ['menu', () => h.page.evaluate(() => { const g = S.games[0]; if (g) { S.gid = null; S.tab = 'home'; render(); } })],
+  ['generali', () => h.page.evaluate(() => { S.gid = null; S.tab = 'all'; render(); })],
+  ['generali-squadra', () => h.page.evaluate(() => { S.tf = S.teams[0] && S.teams[0].id; render(); })],
+  ['squadra', () => h.page.evaluate(() => { S.tab = 'team'; S.tm = null; render(); })],
+  ['squadra-selezionata', () => h.page.evaluate(() => { S.tab = 'team'; S.tm = S.teams[0] && S.teams[0].id; render(); })],
+  ['partita-live', () => h.page.evaluate(() => { const g = S.games.find(x => !x.tend); if (g) { S.gid = g.id; S.tab = 'game'; S.tm = null; render(); } })],
+  ['aiuto', () => h.act('help').catch(() => {})], ['aiuto-chiuso', () => h.act('close').catch(() => {})],
+  ['nuova-partita', () => h.page.evaluate(() => { S.gid = null; S.tab = 'home'; render(); }).then(() => h.act('newg')).catch(() => {})],
+  ['nuova-partita-chiusa', () => h.act('nfx').catch(() => {})],
+  ['copie-automatiche', () => h.page.evaluate(() => { S.tab = 'team'; SHEET = { k: 'snaps' }; render(); })]
+];
+
+async function inspect(h, label, hits) {
+  const r = await h.page.evaluate(() => ({ ids: [...document.querySelectorAll('[id^=pwn_]')].map(e => e.id), imgs: document.querySelectorAll('img[src="x"],[onerror]').length, x: window.__x === 1 }));
+  if (r.ids.length || r.imgs || r.x) hits.push(`${label}: ${JSON.stringify(r)}`);
+}
+
+// ---- Parte A1: testi e valori pericolosi, id buoni
+{
+  const h = await createHarness({ target: 'app' });
+  await h.importFile('malevolo.json', fileFields, 'application/json');
+  const st = await h.state();
+  ok(st.games.length === 3 && st.roster.length === 8 && st.events.length === 1 && st.teams.length === 1, `A1: i dati con id buoni vengono importati davvero (${st.games.length} partite, ${st.roster.length} giocatori, ${st.events.length} evento, ${st.teams.length} squadra)`);
+  const hits = []; let notesShown = false, namesShown = false;
+  for (const [label, f] of steps(h)) {
+    try { await f(); } catch (e) { /* schermata non raggiungibile con questi dati */ }
+    await h.tick(80); await inspect(h, label, hits);
+    const t = await h.page.evaluate(() => ({ n: [...document.querySelectorAll('textarea')].some(x => x.value.includes('pwn_notes')), g: document.body.innerHTML.includes('pwn_gname') }));
+    notesShown = notesShown || t.n; namesShown = namesShown || t.g;
+  }
+  ok(hits.length === 0, 'A1: nessun elemento iniettato in nessuna schermata' + (hits.length ? ': ' + hits.slice(0, 4).join(' | ') : ''));
+  ok(namesShown, 'A1: prova di controllo: i nomi pericolosi (ripuliti) vengono davvero mostrati, come semplice testo');
+  ok(notesShown, 'A1: prova di controllo: le note pericolose vengono mostrate come semplice testo (campo di testo)');
+  ok(h.errors.filter(e => !/404/.test(e)).length === 0, 'A1: nessun errore nella pagina, compresi gli avvisi della Content-Security-Policy' + (h.errors.length ? ': ' + h.errors.slice(0, 2).join(' | ') : ''));
+  const stored = JSON.parse(await h.page.evaluate(() => localStorage.getItem('ult-stats2') || '{}'));
+  const bad = JSON.stringify({ ...stored, games: stored.games.map(g => ({ ...g, notes: undefined })) }).match(/[<>]/);
+  ok(!bad, 'A1: nei dati salvati, tranne le note, non resta nessun < o >');
+  await h.close();
+}
+// ---- Parte A2: id pericolosi
+{
+  const h = await createHarness({ target: 'app' });
+  await h.importFile('malevolo-id.json', fileIds, 'application/json');
+  const st = await h.state();
+  ok(st.games.length === 0 && st.roster.length === 0 && st.events.length === 0 && st.teams.length === 0, `A2: con gli id pericolosi tutto viene scartato (${st.games.length} partite, ${st.roster.length} giocatori)`);
+  const hits = [];
+  for (const [label, f] of steps(h)) { try { await f(); } catch (e) {} await h.tick(80); await inspect(h, label, hits); }
+  ok(hits.length === 0, 'A2: nessun elemento iniettato in nessuna schermata' + (hits.length ? ': ' + hits.slice(0, 4).join(' | ') : ''));
+  ok(h.errors.filter(e => !/404/.test(e)).length === 0, 'A2: nessun errore nella pagina');
+  await h.close();
+}
+
+// ---- Parte B: la Content-Security-Policy ferma gli script anche se un testo pericoloso arrivasse nella pagina
+{
+  const raw = makeState({ roster, games: [Object.assign(genGame({ id: gid(1), name: 'vs Torino', roster, date: '20/10/2026', seed: 11, nPoints: 6 }), { time: C('csp') })], events: [], teams: [] });
+  const h = await createHarness({ target: 'app', seed: raw });
+  await h.page.addInitScript?.(() => {});
+  await h.page.evaluate(() => { window.__csp = 0; document.addEventListener('securitypolicyviolation', () => { window.__csp++; }); });
+  await h.page.evaluate(() => { S.tab = 'home'; render(); }); await h.tick(80);
+  const r = await h.page.evaluate(() => ({ el: !!document.getElementById('pwn_csp'), x: window.__x === 1, csp: window.__csp }));
+  ok(r.el, 'prova di controllo: il testo pericoloso (non filtrato) arriva davvero nella pagina');
+  ok(!r.x, 'Content-Security-Policy: lo script inserito NON viene eseguito');
+  ok(r.csp >= 1, 'Content-Security-Policy: il browser segnala la violazione (' + r.csp + ')');
+  const meta = await h.page.evaluate(() => (document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content || '');
+  ok(/script-src 'self'/.test(meta) && !/script-src[^;]*unsafe-inline/.test(meta) && /object-src 'none'/.test(meta), 'la policy vieta script inline e oggetti');
+  await h.close();
+}
+await shutdown();
+console.log(failed ? `\n${failed} controlli falliti.` : '\nTutti i controlli di sicurezza superati.');
+process.exit(failed ? 1 : 0);

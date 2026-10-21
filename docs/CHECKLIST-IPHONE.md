@@ -30,3 +30,15 @@ Da eseguire insieme nella **Fase 4**, con l'app installata dalla schermata Home 
 - [ ] Modalità aereo: l'app si apre e funziona, dati presenti
 - [ ] Chiudo l'app dal selettore e la riapro: riprende la partita in corso
 - [ ] Dopo un aggiornamento dell'app: parte la versione nuova alla riapertura
+
+## Salvataggio affidabile (Fase 3)
+Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Usa dati di prova, non quelli veri.
+- [ ] Squadra → card **Salvataggio**: si vedono le righe «Memoria del telefono: attiva», «Copie automatiche: N · spazio usato …», «Ultimo backup: mai» e sotto il bottone **Copie automatiche** (a tutta larghezza, icona a orologio)
+- [ ] Se compare «attiva · protetta» l'iPhone ha concesso l'archiviazione persistente (se non compare non è un errore)
+- [ ] **Scarica backup** → «Salva su File» → torna nell'app: «Ultimo backup» ora mostra data e ora
+- [ ] **Importa backup / PDF** → scelgo il backup appena salvato → compare **«Importare il backup?»** con i conteggi → **Unisci** → «Partite già presenti: nessuna importata.»
+- [ ] Aggiungo un giocatore di prova, poi **Copie automatiche** → tocco «Inizio sessione» → «Ripristina»: il giocatore sparisce; riapro l'elenco: c'è «Prima di un ripristino» → lo ripristino e il giocatore ritorna
+- [ ] Importo di nuovo il backup → **Ripristina tutto**: i dati tornano quelli del file e nell'elenco c'è «Prima di un'importazione»
+- [ ] Chiudo l'app dal selettore, la riapro: nessun avviso, i dati ci sono
+- [ ] (facoltativo) modalità aereo: tutto quanto sopra funziona anche senza rete
+

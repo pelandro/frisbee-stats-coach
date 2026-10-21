@@ -48,13 +48,24 @@ test('integrità: un backup modificato dopo l\'esportazione viene rifiutato', AP
 
 test('pulizia: dati veri (partite generate, testi con apostrofi, emoji, note a capo) non cambiano di una virgola', APP_ONLY, async () => {
   const roster = makeRoster(10), ids = roster.map(p => p.id);
-  roster[0].name = 'D\'Angelo "Dani" <b>'; roster[1].name = 'Zoë 🥏';
+  roster[0].name = 'D\'Angelo "Dani" & Co'; roster[1].name = 'Zoë 🥏'; roster[2].num = '07'; roster[3].num = '#7';
   const games = [1, 2, 3].map(k => Object.assign(genGame({ id: gid(k), name: 'vs L\'Aquila & Co', roster, ids, seed: 40 + k, nPoints: 14, cat: k === 2 ? 'M' : 'O', ev: k === 1 ? 'e1' : null, day: k === 1 ? 1 : null }), { notes: 'prima riga\nseconda "riga" <i>', time: '10:30' }));
   const app = loadApp({ state: { roster, games, events: [{ id: 'e1', name: 'Torneo "Estate"', cat: 'O', mode: 'grass', tmax: 2 }], teams: [{ id: 't1', name: 'Open', mem: ids.slice(0, 5), nums: { p1: 11 } }], tmv: 1, schema: 3 } });
   const exp = JSON.parse(JSON.stringify(app.ev('backupBuild()')));
   const c = await prep(app, json(app));
   assert.equal(c.fields, 0); assert.equal(c.dropped, 0);
   assert.deepEqual(c.games, exp.games); assert.deepEqual(c.roster, exp.roster); assert.deepEqual(c.events, exp.events); assert.deepEqual(c.teams, exp.teams);
+});
+
+test('testi liberi: dai nomi si tolgono < e >; data, ora e numero di maglia accettano solo valori semplici; le note restano intere', APP_ONLY, async () => {
+  const app = loadApp(), g = Object.assign(G1(), { name: 'vs <b>Roma</b> & "Co"', date: 'Oct 20, 2026', time: '10:30', notes: 'a < b > c <script>x</script>' });
+  const ros = [{ id: 'a', name: 'A<img src=x>', num: '7' }, { id: 'b', name: 'B', num: '"><x>' }, { id: 'c', name: 'C', num: '#07' }];
+  const c = await prep(app, file('x.json', 'application/json', JSON.stringify({ roster: ros, games: [g, Object.assign(G1(), { id: 'g2', time: '<img src=x>', date: '"><b>' })] })));
+  assert.equal(c.games[0].name, 'vs bRoma/b & "Co"'); assert.equal(c.games[0].date, 'Oct 20, 2026'); assert.equal(c.games[0].time, '10:30');
+  assert.equal(c.games[0].notes, 'a < b > c <script>x</script>');                                  // le note sono testo: restano come sono
+  assert.equal(c.games[1].time, undefined); assert.equal(c.games[1].date, undefined);
+  assert.deepEqual(c.roster.map(r => [r.name, r.num]), [['Aimg src=x', '7'], ['B', undefined], ['C', '#07']]);
+  assert.ok(c.fields >= 5);
 });
 
 test('A3: una partita con id che contiene HTML viene scartata; testi pericolosi nei campi tecnici vengono tolti', APP_ONLY, async () => {
@@ -72,14 +83,24 @@ test('A3: una partita con id che contiene HTML viene scartata; testi pericolosi 
   assert.doesNotMatch(JSON.stringify(c), /[<>]/);
 });
 
+test('id: devono essere di sole lettere, cifre, trattino e trattino basso, al massimo 64 caratteri', APP_ONLY, async () => {
+  const app = loadApp(), mk = id => Object.assign(G1(), { id });
+  const c = await prep(app, file('x.json', 'application/json', JSON.stringify({ games: [mk('g-1_A'), mk('con spazio'), mk('x'.repeat(65)), mk(''), mk('x'.repeat(64)), mk('a.b'), Object.assign(G1(), { id: 12 })] })));
+  assert.deepEqual(c.games.map(g => g.id), ['g-1_A', 'x'.repeat(64)]); assert.equal(c.disc.games, 5);
+});
+
 test('pulizia: __proto__, numeri non finiti, profondità e lunghezze eccessive', APP_ONLY, async () => {
   const app = loadApp();
   const g = Object.assign(G1(), { id: 'g1', name: 'x'.repeat(900) });
   const txt = '{"games":[' + JSON.stringify(g).slice(0, -1) + ',"__proto__":{"polluted":1},"constructor":{"x":1},"n":1e999}],"roster":[]}';
   const c = await prep(app, file('x.json', 'application/json', txt));
+  const tox = await prep(app, file('t.json', 'application/json', JSON.stringify({ games: [Object.assign(G1(), { toString: '<img src=x>', valueOf: '"><b>', hasOwnProperty: '<i>' })] })));
+  assert.equal(tox.games.length, 1); assert.doesNotMatch(JSON.stringify(tox), /[<>]/);               // nomi che esistono in ogni oggetto non sono "testo libero"
   assert.equal(c.games.length, 1); assert.equal(c.games[0].polluted, undefined); assert.equal(c.games[0].constructor === Object, true);
   assert.equal(Object.prototype.hasOwnProperty.call(c.games[0], '__proto__'), false); assert.equal(c.games[0].n, undefined);
-  assert.equal(c.games[0].name.length, 500);                                                     // testo libero troppo lungo: accorciato
+  assert.equal(c.games[0].name.length, 500);                                                     // testo libero troppo lungo: accorciato (e contato)
+  const lungo = await prep(app, file('n.json', 'application/json', JSON.stringify({ games: [Object.assign(G1(), { notes: 'riga\n'.repeat(5000) })] })));
+  assert.equal(lungo.games[0].notes.length, 25000); assert.equal(lungo.fields, 0);                // note lunghe (25 000 caratteri) passano intere
   let deep = {}; const root = deep; for (let i = 0; i < 40; i++) { deep.x = {}; deep = deep.x; }
   const c2 = await prep(app, file('d.json', 'application/json', JSON.stringify({ games: [Object.assign(G1(), { deep: root })] })));
   assert.equal(c2.games.length, 1); assert.ok(c2.fields >= 1);

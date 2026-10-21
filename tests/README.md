@@ -11,7 +11,9 @@ Rete di sicurezza per sviluppare senza cambiare il comportamento dell'app. Tutto
 | `npm run test:unit` | Logica e statistiche, numeri calcolati a mano | pochi secondi |
 | `npm run test:golden` | Scenari completi nel browser: confronta HTML, file generati e stato salvato con la baseline | ~50 s |
 | `npm run test:visual` | Screenshot (telefono chiaro/scuro e schermo largo) con tolleranza per la sfocatura | ~50 s |
+| `npm run test:security` | Prova di iniezione di HTML: backup malevoli importati e 18 schermate percorse; la Content-Security-Policy ferma gli script | ~10 s |
 | `npm run test:pwa` | Versione pubblicabile (`dist/`) sotto un sottopercorso: manifest, icone, installabilità, precache, uso con la rete spenta (il server fa cadere le connessioni), dati che restano, aggiornamento; profili iPhone (schermo/agente) e Android | ~40 s |
+| `npm run test:mutation-app` | "Test dei test" per il codice nuovo della Fase 3: introduce 31 difetti in una copia di `app/` e controlla che i test unitari li rilevino | ~1 min |
 | `npm run test:mutation` | "Test dei test": introduce 14 difetti noti nell'originale e controlla che vengano rilevati | ~15 min |
 
 Richiede Node ≥ 20 e Playwright (`npm install`; se manca il browser: `npx playwright install chromium`).
@@ -28,7 +30,9 @@ Per rivedere una modifica voluta: `node tests/golden/run.mjs --target=app --summ
 - **Golden master** (`tests/golden/`): 7 scenari in Chromium con orologio finto sospeso (i timer avanzano solo quando lo decide il test), `Math.random` a seme fisso e movimento ridotto. A ogni passo si salva l'HTML dell'app (più barra titolo, tab, anteprima report, avvisi), i file generati (backup JSON, PDF byte-per-byte) e lo stato salvato. Misura anche la **copertura** delle azioni dell'interfaccia (`data-a`): oggi 126/126 raggiungibili.
 - **Unitari** (`tests/unit/`): caricano il JavaScript originale in un ambiente isolato di Node (`node:vm`) con un DOM finto. Dati di prova in `tests/fixtures/builders.mjs` (solo dati sintetici).
 - **S8** (`s8-salvataggio-file`): scenario solo-app per `saveFile()` (foglio di condivisione riuscito/annullato/rifiutato, download normale) con verifiche esplicite.
-- **S5** (`s5-casi-limite`) fotografa due difetti noti (archivio corrotto sovrascritto, `id` malevolo non sanificato): in Fase 3 cambieranno di proposito.
+- **S5** (`s5-casi-limite`) fotografa due difetti noti dell'originale (archivio corrotto sovrascritto, `id` malevolo non sanificato); nell'app il ramo `h.target === 'app'` prova le correzioni della Fase 3 (foglio «Dati non leggibili», quarantena, id scartati).
+- **S9** (`s9-copie-automatiche`) e **S10** (`s10-memoria-piena`): scenari solo-app con **IndexedDB vero** (`idb: true`; di norma il harness lo spegne per non rendere i test dipendenti dai tempi): copie automatiche, ripristino, archivio illeggibile/vuoto con copia disponibile, memoria del telefono piena. Anche `navigator.storage` ha valori fissi nel harness.
+- Dopo un ricaricamento della pagina gli scenari chiamano `h.harvest()` prima (altrimenti file e azioni toccate andrebbero persi).
 
 ## Quando un test fallisce
 

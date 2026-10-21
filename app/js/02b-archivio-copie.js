@@ -5,7 +5,8 @@
 const IDB_NAME='frisbee-stats';
 const SNAPMAX={avvio:5,giorno:14,prima:10};   /* quante copie si tengono per tipo (le più recenti) */
 let SNAPBYTES=40e6;                            /* tetto allo spazio delle copie (caratteri): superato, si tolgono le automatiche più vecchie */
-const ARCH={ok:false,ready:false,snaps:[],cur:null,q:Promise.resolve(),tm:0,lastH:null,err:'',offer:null,boot:null};
+const ARCH={ok:false,ready:false,snaps:[],cur:null,q:Promise.resolve(),tm:0,lastH:null,err:'',offer:null,offerK:'',boot:null};
+const STOR={persisted:null,usage:null};   /* stato dell'archiviazione del browser: protetta dalla cancellazione? quanto spazio si usa? */
 /* Contenitore: 3 depositi senza chiave interna. kv['current'] = ultimo salvataggio · snaps[id] = descrizione · snapdata[id] = testo JSON.
    È un oggetto a parte perché i test lo sostituiscono con uno in memoria. */
 let ARCHDB={db:null,
@@ -28,9 +29,12 @@ const archIdle=()=>ARCH.q;
 const archEmpty=()=>!((S.games&&S.games.length)||(S.roster&&S.roster.length));
 const archClass=k=>k==='avvio'?'avvio':k==='giorno'?'giorno':'prima';
 const archDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-/* ultimo salvataggio: si riscrive solo se il contenuto è cambiato; uno stato vuoto non sostituisce mai uno con dati */
-async function archPutCur(){if(archEmpty())return false;const json=JSON.stringify(S),h=h53(json);if(h===ARCH.lastH)return false;
- const rec={t:Date.now(),h,json,games:S.games.length,roster:S.roster.length};await ARCHDB.putCur(rec);ARCH.lastH=h;ARCH.cur={t:rec.t,h,games:rec.games,roster:rec.roster};return true}
+/* impronta dei soli dati (rosa, partite, eventi, squadre): serve a capire se il telefono e la copia hanno gli stessi dati */
+const archData=()=>h53(JSON.stringify([S.roster,S.games,S.events,S.teams]));
+/* ultimo salvataggio: si riscrive solo se il contenuto è cambiato; uno stato vuoto non sostituisce mai uno con dati.
+   lok = la memoria del telefono funzionava quando si è scritto (se no, la copia è più recente di ciò che il telefono ha). */
+async function archPutCur(){if(archEmpty())return false;const json=JSON.stringify(S),h=h53(json),lok=localOk!==false;if(h===ARCH.lastH&&ARCH.cur&&ARCH.cur.lok===lok)return false;
+ const rec={t:Date.now(),h,json,games:S.games.length,roster:S.roster.length,lok,hd:archData()};await ARCHDB.putCur(rec);ARCH.lastH=h;ARCH.cur={t:rec.t,h,games:rec.games,roster:rec.roster,lok,hd:rec.hd};return true}
 /* copia con nome: kind = avvio | giorno | prima-… ; json = testo da conservare (di default lo stato attuale). Due copie di fila identiche non si duplicano. */
 async function archSnapNow(kind,why,json){if(!ARCH.ok)return null;
  const j=json!=null?json:JSON.stringify(S),h=h53(j),last=ARCH.snaps.find(s=>s.kind===kind);if(last&&last.h===h)return last.id;
@@ -67,16 +71,22 @@ async function archBest(){const c=[];
  ARCH.snaps.forEach(s=>{if(s.games||s.roster)c.push(s)});c.sort((a,b)=>b.t-a.t);
  for(const x of c)if(await archLoadJson(x.id))return x;return null}
 /* l'archivio principale è a posto (o si è scelto cosa farne): da qui si scrive anche la seconda copia */
-function archResume(){ARCH.ready=true;ARCH.offer=null;if(!ARCH.ok||SAVELOCK)return Promise.resolve();return archRun(archAuto).catch(()=>{})}
+function archResume(){ARCH.ready=true;ARCH.offer=null;ARCH.offerK='';if(!ARCH.ok||SAVELOCK)return Promise.resolve();return archRun(async()=>{if(!archEmpty()){await storPersist();await storRefresh()}await archAuto()}).catch(()=>{})}
+/* archiviazione persistente: il browser non cancella i dati se manca spazio (se lo concede; su iPhone con l'app installata di solito sì) */
+async function storPersist(){try{const s=navigator.storage;if(s&&s.persist&&!STOR.persisted)STOR.persisted=!!(await s.persist())}catch(e){}}
+async function storRefresh(){try{const s=navigator.storage;if(!s)return;if(s.persisted)STOR.persisted=!!(await s.persisted());if(s.estimate){const e=await s.estimate();STOR.usage=e&&e.usage>0?e.usage:null}}catch(e){}}
 /* all'avvio: apre il contenitore e, se sul telefono non c'è più nulla di leggibile ma qui c'è una copia, la propone */
 async function archBoot(){
  try{ARCH.ok=await ARCHDB.open()}catch(e){ARCH.ok=false}
  if(!ARCH.ok){ARCH.ready=true;return}
  try{
   ARCH.snaps=((await ARCHDB.snaps())||[]).filter(m=>m&&m.id&&m.t).sort((a,b)=>b.t-a.t);
-  const r=await ARCHDB.getCur();ARCH.cur=r&&typeof r.json==='string'&&h53(r.json)===r.h?{t:r.t,h:r.h,games:r.games||0,roster:r.roster||0}:null;
+  const r=await ARCHDB.getCur();ARCH.cur=r&&typeof r.json==='string'&&h53(r.json)===r.h?{t:r.t,h:r.h,games:r.games||0,roster:r.roster||0,lok:r.lok!==false,hd:r.hd||null}:null;
   if(ARCH.cur)ARCH.lastH=ARCH.cur.h;
   if(BOOTST==='none'||RECOVER){const b=await archBest();
-   if(b){ARCH.offer=b;SAVELOCK=true;if(RECOVER)RECOVER.copy=b;else SHEET={k:'rcvi',lock:1};try{render()}catch(e){}return}}   /* niente scritture finché non si sceglie */
+   if(b){ARCH.offer=b;ARCH.offerK=RECOVER?'rcv':'rcvi';SAVELOCK=true;if(RECOVER)RECOVER.copy=b;else SHEET={k:'rcvi',lock:1};try{render()}catch(e){}return}}   /* niente scritture finché non si sceglie */
+  /* l'archivio del telefono si legge, ma l'ultima volta non è riuscito a salvare e la copia ha dati diversi (più recenti): si propone la copia */
+  else if(BOOTST==='ok'&&ARCH.cur&&ARCH.cur.lok===false&&ARCH.cur.hd&&ARCH.cur.hd!==archData()&&(ARCH.cur.games||ARCH.cur.roster)){
+   ARCH.offer=Object.assign({id:'current',kind:'current'},ARCH.cur);ARCH.offerK='rcvn';SAVELOCK=true;SHEET={k:'rcvn',lock:1};try{render()}catch(e){}return}
  }catch(e){ARCH.err=String(e&&e.message||e)}
  await archResume()}

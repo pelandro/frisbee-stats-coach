@@ -93,3 +93,88 @@
 **Motivo:** Fase 3.3: un elemento scartato conta una volta sola nel messaggio di importazione
 - istantanee cambiate o nuove: 2/8
 - 07_import-id-malevolo, 08_esito-a3-sicuro
+
+## 2026-10-21 · s10-memoria-piena
+**Motivo:** Fase 3.4: nuovo scenario s10 (memoria del telefono piena, copie in IndexedDB vero, proposta dei dati più recenti)
+- istantanee cambiate o nuove: 10/10
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 02_avviso-nessun-salvataggio, 03_salva-ora-non-riesce, 04_backup-ancora-possibile, 05_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 06_dati-piu-recenti-trovati, 07_tocco-fuori-non-chiude, 08_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 09_di-nuovo-dati-piu-recenti, 10_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-10-21 · s1-base
+**Motivo:** Fase 3.4: la card Salvataggio mostra 'protetta' (archiviazione persistente), copie automatiche (numero e spazio usato) e ultimo backup; dopo un backup riuscito la card si aggiorna; nuovo scenario s10
+- istantanee cambiate o nuove: 3/30
+- 02_squadra-vuota, 03_squadra-8-giocatori, 30_backup
+
+## 2026-10-21 · s10-memoria-piena
+**Motivo:** Fase 3.4: la card Salvataggio mostra 'protetta' (archiviazione persistente), copie automatiche (numero e spazio usato) e ultimo backup; dopo un backup riuscito la card si aggiorna; nuovo scenario s10
+- istantanee cambiate o nuove: 4/10
+- 02_avviso-nessun-salvataggio, 03_salva-ora-non-riesce, 04_backup-ancora-possibile, 05_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno
+
+## 2026-10-21 · s2-mixed-live
+**Motivo:** Fase 3.4: la card Salvataggio mostra 'protetta' (archiviazione persistente), copie automatiche (numero e spazio usato) e ultimo backup; dopo un backup riuscito la card si aggiorna; nuovo scenario s10
+- istantanee cambiate o nuove: 2/81
+- 01_numeri-sistemati, 02_squadra-creata
+
+## 2026-10-21 · s3-eventi-squadre-generali
+**Motivo:** Fase 3.4: la card Salvataggio mostra 'protetta' (archiviazione persistente), copie automatiche (numero e spazio usato) e ultimo backup; dopo un backup riuscito la card si aggiorna; nuovo scenario s10
+- istantanee cambiate o nuove: 16/60
+- 22_squadra, 23_squadra-open-a, 24_squadra-nuova, 25_squadra-con-tutti, 26_squadra-giocatore-tolto, 27_squadra-annulla-togli, 28_numeri-ripetuti, 29_ordina-numero, 30_giocatore-ruolo-linea-genere, 31_squadra-modifica, 32_squadra-eliminata, 33_giocatore-eliminato, 34_squadra-tutti, 35_salva-ora, 36_riprova-online, 37_effetto-vetro
+
+## 2026-10-21 · s4-esporta-importa
+**Motivo:** Fase 3.4: la card Salvataggio mostra 'protetta' (archiviazione persistente), copie automatiche (numero e spazio usato) e ultimo backup; dopo un backup riuscito la card si aggiorna; nuovo scenario s10
+- istantanee cambiate o nuove: 2/29
+- 01_backup-json, 20_nome-mancante
+
+## 2026-10-21 · s5-casi-limite
+**Motivo:** Fase 3.4: la card Salvataggio mostra 'protetta' (archiviazione persistente), copie automatiche (numero e spazio usato) e ultimo backup; dopo un backup riuscito la card si aggiorna; nuovo scenario s10
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-10-21 · s6-formato-vecchio
+**Motivo:** Fase 3.4: la card Salvataggio mostra 'protetta' (archiviazione persistente), copie automatiche (numero e spazio usato) e ultimo backup; dopo un backup riuscito la card si aggiorna; nuovo scenario s10
+- istantanee cambiate o nuove: 1/4
+- 02_squadra-migrata
+
+## 2026-10-21 · s8-salvataggio-file
+**Motivo:** Fase 3.4: la card Salvataggio mostra 'protetta' (archiviazione persistente), copie automatiche (numero e spazio usato) e ultimo backup; dopo un backup riuscito la card si aggiorna; nuovo scenario s10
+- istantanee cambiate o nuove: 5/7
+- 01_squadra, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download
+
+## 2026-10-21 · s9-copie-automatiche
+**Motivo:** Fase 3.4: la card Salvataggio mostra 'protetta' (archiviazione persistente), copie automatiche (numero e spazio usato) e ultimo backup; dopo un backup riuscito la card si aggiorna; nuovo scenario s10
+- istantanee cambiate o nuove: 7/15
+- 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata
+
+## 2026-10-21 · s1-base
+**Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
+- istantanee cambiate o nuove: 3/30
+- 02_squadra-vuota, 03_squadra-8-giocatori, 30_backup
+
+## 2026-10-21 · s2-mixed-live
+**Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
+- istantanee cambiate o nuove: 2/81
+- 01_numeri-sistemati, 02_squadra-creata
+
+## 2026-10-21 · s3-eventi-squadre-generali
+**Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
+- istantanee cambiate o nuove: 16/60
+- 22_squadra, 23_squadra-open-a, 24_squadra-nuova, 25_squadra-con-tutti, 26_squadra-giocatore-tolto, 27_squadra-annulla-togli, 28_numeri-ripetuti, 29_ordina-numero, 30_giocatore-ruolo-linea-genere, 31_squadra-modifica, 32_squadra-eliminata, 33_giocatore-eliminato, 34_squadra-tutti, 35_salva-ora, 36_riprova-online, 37_effetto-vetro
+
+## 2026-10-21 · s4-esporta-importa
+**Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
+- istantanee cambiate o nuove: 2/29
+- 01_backup-json, 20_nome-mancante
+
+## 2026-10-21 · s5-casi-limite
+**Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-10-21 · s6-formato-vecchio
+**Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
+- istantanee cambiate o nuove: 1/4
+- 02_squadra-migrata
+
+## 2026-10-21 · s8-salvataggio-file
+**Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
+- istantanee cambiate o nuove: 5/7
+- 01_squadra, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download

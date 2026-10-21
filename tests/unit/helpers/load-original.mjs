@@ -11,8 +11,9 @@ export const ORIGINAL = path.join(ROOT, 'original/frisbee-stats-coach-original.h
 export const TARGET = process.env.APP_TARGET === 'app' ? 'app' : 'original';
 function sourceJs(target = TARGET) {
   if (target === 'app') {
-    const idx = fs.readFileSync(path.join(ROOT, 'app/index.html'), 'utf8');
-    return [...idx.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => fs.readFileSync(path.join(ROOT, 'app', m[1]), 'utf8')).join('');
+    const dir = process.env.APP_DIR || path.join(ROOT, 'app');   // APP_DIR: copia dell'app con un difetto introdotto apposta (tools/mutation-check-app.mjs)
+    const idx = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+    return [...idx.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => fs.readFileSync(path.join(dir, m[1]), 'utf8')).join('');
   }
   const html = fs.readFileSync(ORIGINAL, 'utf8');
   return html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));

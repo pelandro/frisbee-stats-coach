@@ -18,3 +18,13 @@
 **Motivo:** Fase 3.3: nuova schermata 'Importare il backup?' (Unisci / Ripristina tutto)
 - immagini cambiate o nuove: 3/57
 - [light] 19_importa-backup.png, [dark] 19_importa-backup.png, [wide] 19_importa-backup.png
+
+## 2026-10-21 · screenshot
+**Motivo:** Fase 3.4: nuove righe nella card Salvataggio (protetta, copie automatiche, ultimo backup)
+- immagini cambiate o nuove: 1/57
+- [light] 15_squadra-completa.png
+
+## 2026-10-21 · screenshot
+**Motivo:** Fase 3.4: testo più corto 'Copie automatiche: non disponibili'
+- immagini cambiate o nuove: 1/57
+- [light] 15_squadra-completa.png
