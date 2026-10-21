@@ -1,0 +1,23 @@
+{
+  "name": "frisbee-stats-coach",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Frisbee Stats Coach: PWA per statistiche di Ultimate Frisbee",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node tests/run-all.mjs",
+    "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:quick": "node tests/run-all.mjs --quick",
+    "test:golden": "node tests/golden/run.mjs",
+    "test:visual": "node tests/visual/run.mjs",
+    "test:mutation": "node tools/mutation-check.mjs",
+    "visual:update": "node tests/visual/run.mjs --update --target=original",
+    "golden:update": "node tests/golden/run.mjs --update --target=original",
+    "golden:coverage": "node tests/golden/run.mjs --coverage"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

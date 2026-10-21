@@ -1,0 +1,148 @@
+// Harness per i test "golden master": pilota l'app in Chromium in modo DETERMINISTICO.
+// - orologio finto e sospeso: i timer (e quindi toast, animazioni, cronometri) avanzano solo con tick()
+// - Math.random con seme fisso
+// - movimento ridotto (nessuna animazione CSS)
+// - cattura dei file che l'app salva (PDF, backup)
+// - registro delle azioni (data-a) toccate, per misurare la copertura
+import { chromium } from 'playwright';
+import { startServer } from '../../../tools/serve.mjs';
+
+export const T0 = Date.parse('2026-10-20T10:00:00+02:00');
+export const TARGETS = { original: '/original/frisbee-stats-coach-original.html', app: '/app/index.html' };
+
+let shared = null;
+export async function boot() {
+  if (shared) return shared;
+  const srv = await startServer(0);
+  const browser = await chromium.launch();
+  shared = { srv, browser };
+  return shared;
+}
+export async function shutdown() {
+  if (!shared) return;
+  await shared.browser.close();
+  await new Promise(r => shared.srv.server.close(r));
+  shared = null;
+}
+
+const css = v => String(v).replace(/["\\]/g, '\\$&');
+export const pretty = html => html.replace(/></g, '>\n<');
+
+export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
+  const { srv, browser } = await boot();
+  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome', colorScheme, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push('console.error: ' + m.text()); });
+  const external = [];
+  page.on('request', r => { if (!r.url().startsWith(srv.url) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) external.push(r.url()); });
+
+  await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails }) => {
+    let a = 42;
+    Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    window.__acts = {};
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-a]'); if (b) window.__acts[b.dataset.a] = (window.__acts[b.dataset.a] || 0) + 1; }, true);
+    window.__saved = [];
+    const keep = async (filename, data) => {
+      const buf = new Uint8Array(await data.arrayBuffer()); let s = '';
+      for (let i = 0; i < buf.length; i += 8192) s += String.fromCharCode.apply(null, buf.subarray(i, i + 8192));
+      window.__saved.push({ filename, type: data.type, b64: btoa(s) });
+    };
+    // Canale di salvataggio dell'originale (Artifacts). Verrà sostituito in Fase 2 da saveFile().
+    window.claude = { use: async n => n === 'downloads' ? { save: async ({ filename, data }) => { await keep(filename, data); return { status: 'saved' }; } } : null };
+    window.__keepFile = keep;
+    try {
+      if (!sessionStorage.getItem('__seeded')) {
+        if (seedState) localStorage.setItem('ult-stats2', seedState);
+        if (seedRaw != null) localStorage.setItem('ult-stats2', seedRaw);
+        if (seedLegacy) localStorage.setItem('ult-stats', seedLegacy);
+        sessionStorage.setItem('__seeded', '1');
+      }
+    } catch (e) {}
+    if (storageFails) Storage.prototype.setItem = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); };
+  }, { seedState: seed ? JSON.stringify(seed) : null, seedRaw, seedLegacy: seedLegacy ? JSON.stringify(seedLegacy) : null, storageFails });
+
+  await page.clock.install({ time: T0 });
+  await page.clock.setFixedTime(T0);   // Date.now() fisso già durante il caricamento (id creati all'avvio)
+  await page.goto(srv.url + (TARGETS[target] || target));
+  await page.clock.pauseAt(T0 + 10000);
+  await page.clock.runFor(200);
+
+  const h = {
+    page, errors, external, target,
+    async tick(ms = 60) { await page.clock.runFor(ms); },
+    async click(sel) {
+      await page.evaluate(s => { const e = document.querySelector(s); if (!e) throw new Error('elemento mancante: ' + s); e.click(); }, sel);
+      await h.tick(40);
+    },
+    async act(a, v, o = {}) {
+      let sel = `[data-a="${a}"]`;
+      if (v !== undefined && v !== null) sel += `[data-v="${css(v)}"]`;
+      if (o.i != null) sel += `[data-i="${o.i}"]`;
+      if (o.r) sel += `[data-r="${o.r}"]`;
+      await h.click(o.root ? `${o.root} ${sel}` : sel);
+    },
+    async has(sel) { return page.evaluate(s => !!document.querySelector(s), sel); },
+    async set(sel, value, { change = false } = {}) {
+      await page.evaluate(([s, v, ch]) => {
+        const e = document.querySelector(s); if (!e) throw new Error('campo mancante: ' + s);
+        e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); if (ch) e.dispatchEvent(new Event('change', { bubbles: true }));
+      }, [sel, value, change]);
+      await h.tick(40);
+    },
+    async contextmenu(sel) {
+      await page.evaluate(s => { const e = document.querySelector(s); if (!e) throw new Error('elemento mancante: ' + s); e.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })); }, sel);
+      await h.tick(40);
+    },
+    async key(k) { await page.evaluate(k => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })), k); await h.tick(40); },
+    async ids() { return page.evaluate(() => S.roster.map(p => p.id)); },
+    async state() { return page.evaluate(() => JSON.parse(JSON.stringify(S))); },
+    async evalg(fn, arg) { return page.evaluate(fn, arg); },
+    async importFile(name, buffer, mimeType = 'application/octet-stream') { return h.importFiles([{ name, buffer, mimeType }]); },
+    async importFiles(list) {
+      await page.setInputFiles('#pdfin', list.map(f => ({ name: f.name, mimeType: f.mimeType || 'application/octet-stream', buffer: Buffer.from(f.buffer) })));
+      await h.tick(300);
+    },
+    _files: [], _acts: {},
+    async harvest() { // travasa file e azioni dalla pagina: un ricaricamento li perderebbe
+      const r = await page.evaluate(() => { const o = { f: window.__saved.slice(), a: { ...window.__acts } }; window.__saved = []; window.__acts = {}; return o; });
+      h._files.push(...r.f); Object.entries(r.a).forEach(([k, v]) => { h._acts[k] = (h._acts[k] || 0) + v; });
+    },
+    async files() { await h.harvest(); return h._files.map(f => ({ ...f })); },
+    async clearFiles() { await h.harvest(); h._files = []; },
+    async reset() { // svuota l'archivio e ricarica (il seme iniziale NON viene riapplicato)
+      await h.harvest();
+      await page.evaluate(() => { localStorage.clear(); });
+      await page.reload();           // l'orologio finto resta sospeso all'ultimo istante raggiunto
+      await h.tick(200);
+    },
+    async settle() { // lascia passare un fotogramma reale (eventi di scorrimento) e poi fa girare i timer finti
+      await page.waitForTimeout(60); await h.tick(40);
+      await page.waitForTimeout(30); await h.tick(40);
+    },
+    async snap(label) {
+      await h.settle();
+      const raw = await page.evaluate(() => {
+        const g = id => { const e = document.getElementById(id); return e ? e.innerHTML : ''; };
+        const t = document.getElementById('toast');
+        const m = document.getElementById('ctxm');
+        const st = id => { const e = document.getElementById(id); return e ? e.textContent.length + ':' + e.textContent.slice(0, 40) : '-'; };
+        return { app: g('app'), tabs: g('tabs'), nb: g('nb'), rep: g('rep'),
+          toast: t && t.style.display !== 'none' && t.classList.contains('in') ? t.textContent : '',
+          menu: m ? m.outerHTML.replace(/ style="[^"]*"/g, '') : '',
+          body: document.body.className, html: document.documentElement.className, scrollY: Math.round(window.scrollY),
+          styles: ['sprs', 'pfs', 'glss'].map(st).join(' | ') };
+      });
+      const text = ['[app]', pretty(raw.app), '[tabs]', pretty(raw.tabs), '[nb]', pretty(raw.nb), '[rep]', pretty(raw.rep),
+        '[toast] ' + raw.toast, '[menu] ' + pretty(raw.menu), '[body] ' + raw.body, '[html] ' + raw.html, '[scrollY] ' + raw.scrollY, '[styles] ' + raw.styles].join('\n');
+      h.snaps.push({ label, text });
+      return text;
+    },
+    snaps: [],
+    async acts() { await h.harvest(); return { ...h._acts }; },
+    async finalState() { return page.evaluate(() => { const v = localStorage.getItem('ult-stats2'); return v ? JSON.stringify(JSON.parse(v), null, 1) : ''; }); },
+    async close() { await context.close(); }
+  };
+  return h;
+}

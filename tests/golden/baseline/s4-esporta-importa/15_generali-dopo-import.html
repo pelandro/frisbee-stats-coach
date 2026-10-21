@@ -1,0 +1,600 @@
+[app]
+<div class="lt">Generali</div>
+<div class="card">
+<div class="mu mb6">Categoria (Open e Mixed non si mescolano mai)</div>
+<div class="row segc">
+<button data-a="cat" data-v="O" class="on">Open</button>
+<button data-a="cat" data-v="M" class="">Mixed</button>
+</div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<b>Partite incluse: 2/2</b>
+<button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Scegli partite</button>
+</div>
+</div>
+<h2>Per evento</h2>
+<div class="card wrap" style="padding:6px 0">
+<table class="cmp grp">
+<tbody>
+<tr>
+<th>
+</th>
+<th>V–P</th>
+<th>Mete</th>
+<th>Hold</th>
+<th>Break</th>
+<th>Clean</th>
+</tr>
+<tr>
+<td class="pname" data-a="grp" data-v="0" style="white-space:normal;min-width:84px">Senza evento<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">1 partita</div>
+</td>
+<td>1–0</td>
+<td>7–4</td>
+<td>80%</td>
+<td>50%</td>
+<td>75%</td>
+</tr>
+<tr>
+<td class="pname" data-a="grp" data-v="1" style="white-space:normal;min-width:84px">Torneo Roma<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">1 partita</div>
+</td>
+<td>0–0</td>
+<td>6–6</td>
+<td>67%</td>
+<td>33%</td>
+<td>50%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mu" style="font-size:12px;margin:-4px 4px 12px">Tocca un nome per vedere le statistiche solo di quell’evento (con "Scegli partite" → Tutte torni a tutto). Mete = segnate–subite · Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean = hold senza turnover.</div>
+<h2>Per avversario</h2>
+<div class="card wrap" style="padding:6px 0">
+<table class="cmp grp">
+<tbody>
+<tr>
+<th>
+</th>
+<th>V–P</th>
+<th>Mete</th>
+<th>Hold</th>
+<th>Break</th>
+<th>Clean</th>
+</tr>
+<tr>
+<td class="pname" data-a="grp" data-v="2" style="white-space:normal;min-width:84px">Genova<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">7-4</div>
+</td>
+<td>1–0</td>
+<td>7–4</td>
+<td>80%</td>
+<td>50%</td>
+<td>75%</td>
+</tr>
+<tr>
+<td class="pname" data-a="grp" data-v="3" style="white-space:normal;min-width:84px">Torino<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">6-6</div>
+</td>
+<td>0–0</td>
+<td>6–6</td>
+<td>67%</td>
+<td>33%</td>
+<td>50%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mu" style="font-size:12px;margin:-4px 4px 12px">Tocca un avversario per vedere le statistiche solo contro di lui. Sotto il nome trovi i punteggi degli scontri diretti.</div>
+<div class="card">
+<div class="mu mb6">Periodo</div>
+<div class="row segc">
+<button data-a="per" data-v="all" class="on">Tutta</button>
+<button data-a="per" data-v="h1" class="">1° half</button>
+<button data-a="per" data-v="h2" class="">2° half</button>
+</div>
+<div class="mu lbm">Contesto (difesa a uomo o a zona)</div>
+<div class="chips">
+<button class="chip on" data-a="ctx" data-v="all">Tutto</button>
+<button class="chip " data-a="ctx" data-v="ao">Attacco vs uomo</button>
+<button class="chip " data-a="ctx" data-v="az">Attacco vs zona</button>
+<button class="chip " data-a="ctx" data-v="do">Noi a uomo</button>
+<button class="chip " data-a="ctx" data-v="dz">Noi a zona</button>
+</div>
+</div>
+<div class="vbar">
+<div class="segc" role="tablist" aria-label="Vista statistiche">
+<button data-a="view" data-v="b" role="tab" aria-selected="true" class="on">Base</button>
+<button data-a="view" data-v="a" role="tab" aria-selected="false" class="">Avanzate</button>
+</div>
+</div>
+<div class="mu vbn">Solo le statistiche principali</div>
+<nav class="secx" aria-label="Vai a">
+<button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
+<button class="chip alt sm" data-a="go" data-v="anh">Andamento</button>
+<button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
+<button class="chip alt sm" data-a="go" data-v="lnh">Linee</button>
+<button class="chip alt sm" data-a="go" data-v="conh">Connection</button>
+<button class="chip alt sm" data-a="go" data-v="exh">Esporta</button>
+</nav>
+<div class="card">
+<b>2 partite</b> · 1 vinta · 0 perse · 1 in corso<div class="mu">23 mete (11 in attacco · 12 in difesa) · ⏱ 39:55</div>
+</div>
+<h2 id="sqh">Squadra</h2>
+<div class="card">
+<div class="kpi">
+<div class="kl">Break<small>mete segnate partendo in difesa</small>
+</div>
+<div class="kv">
+<b>42%</b>
+<span>5 su 12</span>
+</div>
+<div class="bar">
+<i style="width:42%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">Break chance convertite<small>occasioni di break trasformate in goal</small>
+</div>
+<div class="kv">
+<b>31%</b>
+<span>5 su 16</span>
+</div>
+<div class="bar">
+<i style="width:31%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">Break chance convertite per meta<small>mete segnate su mete con almeno una break chance (più occasioni in una meta contano una)</small>
+</div>
+<div class="kv">
+<b>63%</b>
+<span>5 su 8</span>
+</div>
+<div class="bar">
+<i style="width:63%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">Hold<small>mete segnate partendo in attacco</small>
+</div>
+<div class="kv">
+<b>73%</b>
+<span>8 su 11</span>
+</div>
+<div class="bar">
+<i style="width:73%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">Clean hold<small>senza turnover, sugli hold</small>
+</div>
+<div class="kv">
+<b>63%</b>
+<span>5 su 8</span>
+</div>
+<div class="bar">
+<i style="width:63%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">Pull dentro<small>pull finiti in campo</small>
+</div>
+<div class="kv">
+<b>83%</b>
+<span>10 su 12</span>
+</div>
+<div class="bar">
+<i style="width:83%">
+</i>
+</div>
+</div>
+<div class="mini">
+<div>
+<span>Mete giocate</span>
+<b>23</b>
+<span>11 in attacco · 12 in difesa</span>
+</div>
+<div>
+<span>Break chance</span>
+<b>16</b>
+<span>avute su 12 mete in difesa</span>
+</div>
+<div>
+<span>Turnover</span>
+<b>21</b>
+<span>lancio 13 · presa 2 · stall 6</span>
+</div>
+<div>
+<span>Difese</span>
+<b>14</b>
+<span>tuffo 5 · stall 2 · err. avv. 8</span>
+</div>
+<div>
+<span>Durata media meta</span>
+<b>2:53</b>
+</div>
+<div>
+<span>Timeout noi / loro</span>
+<b>2 / 1</b>
+</div>
+</div>
+</div>
+<h2 id="anh">Andamento partite</h2>
+<div class="card">
+<b>Differenza punti</b>
+<svg class="chart mt4" viewBox="0 0 328 120">
+<line x1="36" x2="316" y1="106" y2="106" stroke="currentColor" opacity=".3">
+</line>
+<rect x="92" y="18" width="28" height="88" rx="4" fill="var(--ch-pos)">
+</rect>
+<text x="106" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+3</text>
+<rect x="232" y="106" width="28" height="2" rx="4" fill="var(--ch-neu)">
+</rect>
+<text x="246" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">0</text>
+<text x="106" y="116" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
+<text x="246" y="116" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
+</svg>
+ <div class="mt16">
+<b>Hold e Break</b> <span class="slg" style="display:inline-flex;margin:0 0 0 6px">
+<span style="--c:var(--ch-hold)">Hold</span>
+<span style="--c:var(--ch-break)">Break</span>
+</span>
+</div>
+<svg class="chart mt4" viewBox="0 0 328 140">
+<line x1="36" x2="316" y1="118" y2="118" stroke="currentColor" opacity=".13">
+</line>
+<text x="30" y="122" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">0%</text>
+<line x1="36" x2="316" y1="68" y2="68" stroke="currentColor" opacity=".13">
+</line>
+<text x="30" y="72" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">50%</text>
+<line x1="36" x2="316" y1="18" y2="18" stroke="currentColor" opacity=".13">
+</line>
+<text x="30" y="22" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">100%</text>
+<polyline points="106,38 246,51" fill="none" stroke="var(--ch-hold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+</polyline>
+<circle cx="106" cy="38" r="4" fill="var(--ch-hold)" stroke="var(--card)" stroke-width="2">
+</circle>
+<circle cx="246" cy="51" r="4" fill="var(--ch-hold)" stroke="var(--card)" stroke-width="2">
+</circle>
+<polyline points="106,68 246,85" fill="none" stroke="var(--ch-break)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+</polyline>
+<circle cx="106" cy="68" r="4" fill="var(--ch-break)" stroke="var(--card)" stroke-width="2">
+</circle>
+<circle cx="246" cy="85" r="4" fill="var(--ch-break)" stroke="var(--card)" stroke-width="2">
+</circle>
+<text x="106" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
+<text x="246" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
+</svg>
+ <div class="mu fs12 mt6">Le partite in ordine cronologico. Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa.</div>
+</div>
+<h2 id="plh">Per giocatore</h2>
+<div class="card wrap pw" style="padding:6px 10px">
+<table class="ptab">
+<tbody>
+<tr>
+<th data-a="sort" data-v="name" class="">Giocatore</th>
+<th data-a="sort" data-v="pt" class="">Mete</th>
+<th data-a="sort" data-v="pa" class="">M.Att</th>
+<th data-a="sort" data-v="pd" class="">M.Dif</th>
+<th data-a="sort" data-v="g" class="">Goal</th>
+<th data-a="sort" data-v="a" class="">Ass</th>
+<th data-a="sort" data-v="ga" class="">G+A</th>
+<th data-a="sort" data-v="pm" class="">+/−</th>
+<th data-a="sort" data-v="to" class="">TO</th>
+<th data-a="sort" data-v="df" class="">Dif</th>
+<th data-a="sort" data-v="st" class="">⭐</th>
+<th data-a="sort" data-v="sk" class="">💀</th>
+<th data-a="sort" data-v="pl" class="">Pull</th>
+</tr>
+<tr>
+<td data-a="pl" data-v="p1" class="pname">#1 Anna</td>
+<td>22</td>
+<td>11</td>
+<td>11</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>+1</td>
+<td>4</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0/1</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p2" class="pname">#2 Bruno</td>
+<td>15</td>
+<td>7</td>
+<td>8</td>
+<td>0</td>
+<td class="best">3</td>
+<td>3</td>
+<td>+5</td>
+<td>0</td>
+<td>2</td>
+<td class="best">1</td>
+<td>0</td>
+<td>1/1</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p3" class="pname">#3 Carla</td>
+<td>20</td>
+<td>9</td>
+<td>11</td>
+<td>2</td>
+<td class="best">3</td>
+<td>5</td>
+<td class="best">+8</td>
+<td>1</td>
+<td class="best">4</td>
+<td>0</td>
+<td>0</td>
+<td>1/1</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p4" class="pname">#4 Dario</td>
+<td>23</td>
+<td>11</td>
+<td>12</td>
+<td class="best">5</td>
+<td>1</td>
+<td class="best">6</td>
+<td>+3</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1/2</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p5" class="pname">#5 Elena</td>
+<td>21</td>
+<td>10</td>
+<td>11</td>
+<td>0</td>
+<td>2</td>
+<td>2</td>
+<td>−1</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1/1</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p6" class="pname">#6 Fabio</td>
+<td>23</td>
+<td>11</td>
+<td>12</td>
+<td>3</td>
+<td>2</td>
+<td>5</td>
+<td>+7</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>4/4</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p7" class="pname">#7 Giulia</td>
+<td>7</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>−4</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1/1</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p8" class="pname">#8 Hugo</td>
+<td>8</td>
+<td>4</td>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1/1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="lgr">
+<button class="lgb" data-a="open" data-v="leg" aria-expanded="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M12 11v5.5">
+</path>
+<circle cx="12" cy="7.8" r=".6" fill="currentColor">
+</circle>
+</svg>Legenda<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
+</div>
+<h2 id="lnh">Combinazioni di linea</h2>
+<div class="card">
+<div class="segc">
+<button data-a="lnv" data-v="l" class="on">Linee complete</button>
+<button data-a="lnv" data-v="t" class="">Terzetti e quartetti</button>
+</div>
+ <div class="mu" style="font-size:12px;margin:8px 2px 0">Stessa formazione identica a inizio meta, almeno 2 mete. Le sostituzioni per infortunio non cambiano la linea. Attacco e difesa sono separati, in base a come è partita la meta.</div>
+ <div class="lnh">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>Linee di attacco</div>
+<div class="lnr">
+<div class="lnn">Anna · Carla · Dario · Elena · Fabio</div>
+<div class="mini">
+<div>
+<span>Mete giocate</span>
+<b>4</b>
+<span>3 segnate · 1 subite</span>
+</div>
+<div>
+<span>Hold</span>
+<b>75%</b>
+<span>3 su 4</span>
+</div>
+</div>
+</div>
+<div class="lnr">
+<div class="lnn">Anna · Bruno · Carla · Dario · Elena · Fabio · Hugo</div>
+<div class="mini">
+<div>
+<span>Mete giocate</span>
+<b>2</b>
+<span>2 segnate · 0 subite</span>
+</div>
+<div>
+<span>Hold</span>
+<b>100%</b>
+<span>2 su 2</span>
+</div>
+</div>
+</div>
+<div class="lnh">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
+</path>
+</svg>Linee di difesa</div>
+<div class="lnr">
+<div class="lnn">Anna · Carla · Dario · Elena · Fabio</div>
+<div class="mini">
+<div>
+<span>Mete giocate</span>
+<b>4</b>
+<span>1 segnate · 3 subite</span>
+</div>
+<div>
+<span>Break</span>
+<b>25%</b>
+<span>1 su 4</span>
+</div>
+</div>
+</div>
+<div class="lnr">
+<div class="lnn">Anna · Bruno · Carla · Dario · Elena · Fabio · Hugo</div>
+<div class="mini">
+<div>
+<span>Mete giocate</span>
+<b>3</b>
+<span>1 segnate · 2 subite</span>
+</div>
+<div>
+<span>Break</span>
+<b>33%</b>
+<span>1 su 3</span>
+</div>
+</div>
+</div>
+ <button data-a="lnall" class="moreb" style="width:100%;margin-top:8px">Mostra tutte (7)</button>
+</div>
+<h2 id="conh">Migliori connection</h2>
+<div class="card">
+<div class="pl">
+<b>1. Anna ⇄ Carla</b>
+<b style="font-size:20px">2</b>
+</div>
+<div class="pl">
+<b>2. Bruno ⇄ Fabio</b>
+<b style="font-size:20px">2</b>
+</div>
+<div class="pl">
+<b>3. Carla ⇄ Fabio</b>
+<b style="font-size:20px">1</b>
+</div>
+<div class="pl">
+<b>4. Anna ⇄ Dario</b>
+<b style="font-size:20px">1</b>
+</div>
+<div class="pl">
+<b>5. Carla ⇄ Elena</b>
+<b style="font-size:20px">1</b>
+</div>
+<button data-a="conall" class="moreb" style="width:100%;margin-top:8px">Mostra tutte (10)</button>
+</div>
+<h2 id="exh">Esporta</h2>
+<div class="card">
+<button class="big pri" data-a="pdf" data-v="all">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Scarica PDF</button>
+<div class="row mt8">
+<button data-a="rep" data-v="all">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z">
+</path>
+<circle cx="12" cy="12" r="3">
+</circle>
+</svg>Anteprima e copia</button>
+</div>
+</div>
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:33.333333333333336%;width:33.333333333333336%">
+</i>
+<button data-a="tab" data-v="home" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z">
+</path>
+<path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8">
+</path>
+</svg>
+<span>Partite</span>
+</button>
+<button data-a="tab" data-v="all" class="act tpop" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 4v16h16">
+</path>
+<path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none">
+</path>
+<path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2">
+</path>
+</svg>
+<span>Generali</span>
+</button>
+<button data-a="tab" data-v="team" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="9" cy="8" r="3.4">
+</circle>
+<path class="f" d="M2.8 19.6c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z">
+</path>
+<circle cx="16.8" cy="8.6" r="2.6">
+</circle>
+<path d="M17.2 13.7c2.4.3 4.2 2.4 4.2 5.4">
+</path>
+</svg>
+<span>Squadra</span>
+</button>
+</div>
+[nb]
+<span>Generali</span>
+[rep]
+
+[toast] Importate 3 partite (1 già presenti) · 1 PDF non validi
+[menu] 
+[body] 
+[html] 
+[scrollY] 0
+[styles] 1570::root{--spr-snappy:linear(0,0.035,0.1189 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

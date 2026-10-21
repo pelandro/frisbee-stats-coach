@@ -1,0 +1,21 @@
+// Esegue tutta la suite: unitari → golden master → visivi.   node tests/run-all.mjs [--quick] [--target=original|app]
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const extra = process.argv.slice(2).filter(a => a.startsWith('--target='));
+const quick = process.argv.includes('--quick');
+const steps = [
+  ['Test unitari (logica e statistiche)', ['node', '--test', 'tests/unit/**/*.test.mjs']],
+  ['Golden master (comportamento dell\'interfaccia)', ['node', 'tests/golden/run.mjs', ...extra]],
+  ...(quick ? [] : [['Test visivi (aspetto)', ['node', 'tests/visual/run.mjs', ...extra]]])
+];
+let bad = 0; const t0 = Date.now();
+for (const [name, cmd] of steps) {
+  console.log(`\n━━━ ${name} ━━━`);
+  const r = spawnSync(cmd[0], cmd.slice(1), { cwd: ROOT, stdio: 'inherit' });
+  if (r.status !== 0) { bad++; console.log(`✗ FALLITO: ${name}`); }
+}
+console.log(`\n${bad ? `✗ ${bad} gruppo/i di test falliti` : '✓ Tutti i test sono passati'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+process.exit(bad ? 1 : 0);
