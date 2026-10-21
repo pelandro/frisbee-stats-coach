@@ -9,6 +9,7 @@ import { PGlite } from '@electric-sql/pglite';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SCHEMA = fs.readFileSync(path.join(ROOT, 'docs/supabase/schema.sql'), 'utf8');
 const ADMIN = fs.readFileSync(path.join(ROOT, 'docs/supabase/lettura-admin.sql'), 'utf8');
+const PING = fs.readFileSync(path.join(ROOT, 'docs/supabase/attivita-settimanale.sql'), 'utf8');
 let failed = 0; const ok = (c, m) => { if (!c) { failed++; console.log('✗ ' + m); } else console.log('✓ ' + m); };
 
 const db = new PGlite();
@@ -114,6 +115,19 @@ for (const [who, uid] of [['un utente', A], ['senza accesso (anon)', null]]) {
   }
 }
 ok((await adm(`select count(*)::int n from pg_views where schemaname = 'public'`))[0].n === 0, 'nello schema public non ci sono viste (l\'API le esporrebbe)');
+
+// ---- funzione ping (docs/supabase/attivita-settimanale.sql): serve al controllo settimanale che tiene attivo il progetto
+await db.exec(PING);
+let pingAgain = true; try { await db.exec(PING); } catch (e) { pingAgain = e.message; }
+ok(pingAgain === true, 'lo script della funzione ping si può eseguire due volte senza errori' + (pingAgain === true ? '' : ': ' + pingAgain));
+for (const [who, uid] of [['senza accesso (anon)', null], ['un utente', A]]) {
+  const v = await fails(async () => { const r = await as(uid, () => db.query('select public.ping() p')); if (r.rows[0].p !== 1) throw new Error('valore ' + r.rows[0].p); });
+  ok(v === null, `${who} può chiamare ping() e riceve 1` + (v ? ': ' + v : ''));
+}
+const pingFn = (await adm(`select p.prosecdef, p.provolatile from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'ping'`))[0];
+ok(pingFn && pingFn.prosecdef === false && pingFn.provolatile === 's', 'ping() non ha permessi del proprietario (security invoker) ed è di sola lettura (stable): non può leggere né scrivere dati');
+const anonStill = await fails(() => as(null, () => db.query('select * from public.docs')));
+ok(/permission denied/i.test(anonStill || ''), 'dopo aver creato ping(), senza accesso (anon) i dati restano illeggibili');
 
 await db.close();
 console.log(failed ? `\n${failed} controlli falliti.` : '\nTutti i controlli dello schema superati.');

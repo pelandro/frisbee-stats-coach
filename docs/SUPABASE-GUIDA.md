@@ -54,9 +54,22 @@ Incollami questi due valori in chat. Sono fatti per stare nel codice di un'app (
 - **Senza rete** l'app funziona come sempre; le modifiche aspettano e partono quando torna la rete.
 - **Se due dispositivi cambiano la stessa partita nello stesso periodo**, vince la modifica più recente; l'altra versione resta nelle *Copie automatiche* («Prima di sincronizzare»).
 - **Le eliminazioni arrivano su tutti i dispositivi.** Una partita eliminata e poi modificata altrove ritorna.
-- **Progetto in pausa:** il piano gratuito mette in pausa il progetto dopo circa **7 giorni senza richieste**. In Supabase compare «Restore project» (un clic). Finché è in pausa l'app dice «il servizio non risponde» e continua a funzionare sul telefono. Se vuoi evitarlo, posso aggiungere un controllo settimanale automatico.
+- **Progetto in pausa:** il piano gratuito mette in pausa il progetto dopo circa **7 giorni senza richieste**. In Supabase compare «Restore project» (un clic). Finché è in pausa l'app dice «il servizio non risponde» e continua a funzionare sul telefono. Per evitarlo c'è un controllo automatico due volte a settimana: vedi «Tenere attivo il progetto» più sotto.
 - **I tuoi dati sono tuoi:** da Supabase puoi esportarli (Table Editor → `docs`) e l'app ha sempre il backup `.json` e le copie automatiche.
 - **Uscire** (card Salvataggio → «Esci dall'account») non cancella nulla, né sul telefono né online.
+
+## Tenere attivo il progetto (piano gratuito)
+Il piano gratuito mette in pausa il progetto dopo circa una settimana senza richieste. Un'attività pianificata di **GitHub** lo evita: **lunedì e giovedì** (alle 06:23 UTC, un po' di margine rispetto ai 7 giorni) chiama una funzione minuscola, `ping()`, che esegue una query sul database e risponde 1. Non legge né scrive dati; usa solo l'indirizzo e la chiave pubblica già presenti in `app/sync-config.js`, quindi **non serve nessun segreto**.
+
+**Da fare una volta sola:**
+1. Supabase → **SQL Editor → New query** → incolla **tutto** `docs/supabase/attivita-settimanale.sql` → **Run** (crea la funzione `ping`).
+2. Su GitHub apri il repository → **Actions** → **Tieni attivo Supabase** → **Run workflow** → deve diventare verde (compare «Supabase risponde…» nel dettaglio). Se Actions chiede di essere abilitato, abilitalo.
+
+**Come funziona e cosa sapere:**
+- Il file del flusso è `.github/workflows/supabase-attivo.yml` sul ramo **main**: GitHub esegue le attività pianificate solo dal ramo predefinito. Il flusso scarica il ramo `sviluppo` e lancia `node tools/keepalive-supabase.mjs`.
+- **Se fallisce, GitHub ti scrive per email.** Di solito vuol dire che il progetto è già in pausa («Restore project» nel pannello) oppure che manca la funzione `ping` (passo 1).
+- Costa quasi niente: pochi secondi di calcolo a settimana, ben dentro la quota gratuita di GitHub.
+- Supabase non pubblica la definizione esatta di «inattività»: una query vera sul database è il metodo usato di solito, ma il primo riscontro è nei fatti (il progetto non va in pausa). Se un giorno vedi il flusso disattivato in Actions, basta riattivarlo.
 
 ## Vedere e leggere i dati degli utenti (solo tu, dal pannello)
 L'app non ha nessuna funzione per guardare i dati altrui: gli utenti vedono solo i propri (regole di sicurezza del database). **Tu**, come proprietario del progetto, puoi leggere tutto dal pannello Supabase. Per fare solo qualche controllo, senza installare nulla:
