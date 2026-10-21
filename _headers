@@ -1,0 +1,12 @@
+# Intestazioni HTTP per Cloudflare Pages e Netlify (GitHub Pages le ignora). Il file stesso non viene servito.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+
+# il service worker va sempre riscaricato, così le nuove versioni arrivano subito
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
