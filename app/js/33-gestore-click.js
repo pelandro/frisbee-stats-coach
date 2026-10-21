@@ -74,6 +74,7 @@ document.addEventListener('click',ev=>{
  else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok?'Copia ripristinata ✓':'Non riesco a leggere questa copia');render()})}
  else if(a==='retrydb'){syUiRetry()}
  else if(a==='syin'){SYUI.err='';SYUI.stage='syin';SHEET={k:'syin'}}
+ else if(a==='sypw'){syUiPw()}
  else if(a==='sysend'){syUiSend()}
  else if(a==='syver'){syUiVerify()}
  else if(a==='syout'){syUiOut()}

@@ -53,7 +53,8 @@ const M = [
   ['sync: una modifica fatta durante lo scarico viene sovrascritta', 'js/34c-sync-motore.js', 'if(lu>r.u)return;', ''],
   ['sync: la lapide per una partita mai inviata resta in attesa', 'js/34c-sync-motore.js', 'if(L[id].del&&!R[id])SY.known[id]=L[id].u', 'void 0'],
   ['sync: l\'uscita lascia la sessione', 'js/34b-sync-rete.js', "async function syLogout(){const t=SY.sess&&SY.sess.access_token;SY.sess=null;", "async function syLogout(){const t=SY.sess&&SY.sess.access_token;"],
-  ['sync: un codice sbagliato viene scambiato per sessione scaduta', 'js/34b-sync-rete.js', "e.msg=net?'senza rete':/otp_expired", "e.msg=net?'senza rete':status===403?'accesso scaduto':/otp_expired"],
+  ['sync: un codice sbagliato viene scambiato per sessione scaduta', 'js/34b-sync-rete.js', "'account non confermato':/otp_expired", "'account non confermato':status===403?'accesso scaduto':/otp_expired"],
+  ['sync: la password errata non ha il suo messaggio', 'js/34b-sync-rete.js', "/invalid_credentials|invalid login credentials/i.test(raw+code)?'email o password errate'", "false?'email o password errate'"],
 ];
 // Prova di controllo: l'app non modificata deve passare, altrimenti i risultati non valgono.
 const TESTS = fs.readdirSync(path.join(ROOT, 'tests/unit')).filter(f => f.endsWith('.test.mjs')).map(f => 'tests/unit/' + f);

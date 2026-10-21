@@ -5,9 +5,11 @@ export class FakeSupabase {
   constructor({ ttl = 3600 } = {}) {
     this.t = Date.parse('2026-10-20T10:00:00Z'); this.ttl = ttl;
     this.users = new Map(); this.codes = new Map(); this.access = new Map(); this.refresh = new Map(); this.docs = new Map();
-    this.log = []; this.faults = []; this.offline = false; this.n = 0; this.otpLimit = false;
+    this.log = []; this.faults = []; this.offline = false; this.n = 0; this.otpLimit = false; this.pwLimit = false; this.pw = new Map();
   }
   advance(ms) { this.t += ms; }
+  // account creato dal pannello (Authentication → Users → Add user); confirmed=false = «Auto Confirm User» non spuntato
+  addUser(email, password, { confirmed = true } = {}) { const id = 'user-' + (this.users.size + 1); this.users.set(email, id); this.pw.set(email, { password, confirmed }); return id; }
   // errori programmati: { path: RegExp, status, body, times, net }
   fail(f) { this.faults.push(Object.assign({ times: 1 }, f)); }
   lastCode(email) { return this.codes.get(email); }
@@ -25,7 +27,7 @@ export class FakeSupabase {
     const url = new URL('https://x' + path), p = url.pathname;
     if (p === '/auth/v1/otp') return this.otp(body);
     if (p === '/auth/v1/verify') return this.verify(body);
-    if (p === '/auth/v1/token') return this.refreshTok(body);
+    if (p === '/auth/v1/token') return url.searchParams.get('grant_type') === 'password' ? this.password(body) : this.refreshTok(body);
     if (p === '/auth/v1/logout') { this.access.delete(token); return { status: 204, json: null }; }
     const uid = this.auth(token); if (uid.status) return uid;
     if (p === '/rest/v1/docs' && method === 'GET') return this.list(uid.id, url.searchParams);
@@ -53,6 +55,13 @@ export class FakeSupabase {
     const ok = b && b.type === 'email' && this.codes.get(b.email) && this.codes.get(b.email) === String(b.token) && this.t - this.codeAt < 3600000;
     if (!ok) return { status: 403, json: { code: 403, error_code: 'otp_expired', msg: 'Token has expired or is invalid' } };
     this.codes.delete(b.email); return { status: 200, json: this.session(this.users.get(b.email), b.email) };
+  }
+  password(b) {
+    if (this.pwLimit) return { status: 429, json: { code: 429, error_code: 'over_request_rate_limit', msg: 'Request rate limit reached' } };
+    const a = b && this.pw.get(b.email);
+    if (!a || a.password !== b.password) return { status: 400, json: { code: 400, error_code: 'invalid_credentials', msg: 'Invalid login credentials' } };
+    if (!a.confirmed) return { status: 400, json: { code: 400, error_code: 'email_not_confirmed', msg: 'Email not confirmed' } };
+    return { status: 200, json: this.session(this.users.get(b.email), b.email) };
   }
   refreshTok(b) {
     const r = this.refresh.get(b && b.refresh_token);

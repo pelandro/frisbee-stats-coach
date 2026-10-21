@@ -110,13 +110,16 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
   await page.goto(srv.url + (TARGETS[target] || target));
   await page.clock.pauseAt(T0 + 10000);
   await page.clock.runFor(200);
+  // Le funzioni asincrone dell'app (importazione) vengono contate in __pending: così i test aspettano (in tempo reale) che finiscano
+  // PRIMA di far avanzare l'orologio finto. Senza, il momento in cui la pagina si ridisegna dipendeva dalla velocità del computer.
+  if (isApp) await page.evaluate(() => { for (const n of ['impFiles', 'impApply']) { const f = window[n]; if (typeof f === 'function') window[n] = async function (...a) { window.__pending++; try { return await f.apply(this, a); } finally { window.__pending--; } }; } });
 
   const h = {
     page, errors, external, target,
     async tick(ms = 60) { await page.clock.runFor(ms); },
     async click(sel) {
       await page.evaluate(s => { const e = document.querySelector(s); if (!e) throw new Error('elemento mancante: ' + s); e.click(); }, sel);
-      await h.tick(40);
+      await h.quiet(); await h.tick(40);
     },
     async act(a, v, o = {}) {
       let sel = `[data-a="${a}"]`;
@@ -147,8 +150,9 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
     async importFile(name, buffer, mimeType = 'application/octet-stream') { return h.importFiles([{ name, buffer, mimeType }]); },
     async importFiles(list) {
       await page.setInputFiles('#pdfin', list.map(f => ({ name: f.name, mimeType: f.mimeType || 'application/octet-stream', buffer: Buffer.from(f.buffer) })));
-      await h.tick(300);
+      await h.quiet(); await h.tick(300);
     },
+    async quiet() { for (let i = 0; i < 300 && await page.evaluate(() => window.__pending); i++) await new Promise(r => setTimeout(r, 10)); },   // aspetta (tempo reale) le operazioni asincrone dell'app
     _files: [], _acts: {},
     async setShare(mode) { await page.evaluate(m => { window.__shareMode = m; window.__applyShareMode(); }, mode); },
     async shares() { return page.evaluate(() => window.__shares); },

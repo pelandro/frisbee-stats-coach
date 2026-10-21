@@ -279,3 +279,31 @@ test('una modifica fatta qui MENTRE si scarica non viene sovrascritta: resta e v
   assert.equal(a.S().games.find(g => g.id === gid(1)).name, 'scritta su A durante lo scarico');   // non sovrascritta dalla versione scaricata
   await a.sync(); assert.equal(fake.userDocs('anna@esempio.it').get('g_' + gid(1)).data.name, 'scritta su A durante lo scarico'); assert.equal(a.pending(), 0);
 });
+
+test('accesso con email e password: sessione, errori comprensibili, la password non resta salvata', APP_ONLY, async () => {
+  const fake = new FakeSupabase(), d = device(fake); fake.addUser('anna@esempio.it', 'una-password-lunga');
+  await assert.rejects(d.ev("syLoginPw('anna@esempio.it','sbagliata')"), e => /email o password errate/.test(e.msg));
+  await assert.rejects(d.ev("syLoginPw('altra@esempio.it','una-password-lunga')"), e => /email o password errate/.test(e.msg));   // utente inesistente: stesso messaggio
+  fake.pwLimit = true; await assert.rejects(d.ev("syLoginPw('anna@esempio.it','una-password-lunga')"), e => /troppi tentativi/.test(e.msg)); fake.pwLimit = false;
+  fake.addUser('nuova@esempio.it', 'x', { confirmed: false }); await assert.rejects(d.ev("syLoginPw('nuova@esempio.it','x')"), e => /account non confermato/.test(e.msg));
+  fake.offline = true; await assert.rejects(d.ev("syLoginPw('anna@esempio.it','una-password-lunga')"), e => e.net === true); fake.offline = false;
+  await d.ev("syLoginPw('anna@esempio.it','una-password-lunga')");
+  assert.equal(d.ev('syIn()'), true); assert.equal(d.ev('SY.email'), 'anna@esempio.it');
+  const stored = [...d.app.store.values()].join('\n'); assert.doesNotMatch(stored, /una-password-lunga/);                  // la password non finisce da nessuna parte
+  assert.equal(JSON.stringify(fake.log.filter(l => /token\?grant_type=password/.test(l.path)).at(-1).body), JSON.stringify({ email: 'anna@esempio.it', password: 'una-password-lunga' }));
+  assert.doesNotMatch(JSON.stringify(fake.log.map(l => l.path)), /una-password-lunga/);                                       // e non compare negli indirizzi
+});
+
+test('foglio di accesso: email e password; il pulsante «codice via email» compare solo se abilitato in configurazione', APP_ONLY, async () => {
+  const fake = new FakeSupabase(), d = device(fake); fake.addUser('anna@esempio.it', 'una-password-lunga');
+  d.ev("SHEET={k:'syin'}"); let h = d.ev('sheetHtml()');
+  assert.match(h, /id="syem"/); assert.match(h, /id="sypwd" type="password" autocomplete="current-password"/); assert.match(h, /data-a="sypw"/); assert.doesNotMatch(h, /data-a="sysend"/);
+  const otp = loadApp({ globals: { FSC_SYNC: { url: 'https://fake.supabase.co', key: 'k', otp: true } } }); otp.ev("SHEET={k:'syin'}"); assert.match(otp.ev('sheetHtml()'), /data-a="sysend"/);
+  // dal foglio: validazioni, errore, successo
+  d.ev('syInputs=()=>{}; toast=()=>{}');   // niente DOM: i campi si leggono da SYUI
+  d.ev("SYUI.email='non-email';SYUI.pw='x';syUiPw()"); assert.equal(d.ev('SYUI.err'), 'Scrivi un indirizzo email valido.');
+  d.ev("SYUI.email='anna@esempio.it';SYUI.pw='';syUiPw()"); assert.equal(d.ev('SYUI.err'), 'Scrivi la password.');
+  d.ev("SYUI.pw='sbagliata';syUiPw()"); await new Promise(r => setTimeout(r, 30)); assert.equal(d.ev('SYUI.err'), 'Email o password errate.'); assert.equal(d.ev('SYUI.pw'), ''); assert.equal(d.ev('SHEET.k'), 'syin'); assert.equal(d.ev('syIn()'), false);
+  d.ev("SYUI.pw='una-password-lunga';syUiPw()"); await new Promise(r => setTimeout(r, 60)); await d.flush();
+  assert.equal(d.ev('syIn()'), true); assert.equal(d.ev('SHEET'), null); assert.equal(d.ev('SYUI.pw'), '');
+});

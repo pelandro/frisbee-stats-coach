@@ -218,3 +218,13 @@
 **Motivo:** Fase 6: scenario s11 esteso («Non collegare»)
 - istantanee cambiate o nuove: 2/20 · rimosse: 1
 - 19_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 20_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2
+
+## 2026-10-21 · s11-sincronizzazione
+**Motivo:** Fase 6: accesso con email e password (il codice via email richiede un server email proprio)
+- istantanee cambiate o nuove: 4/20 · rimosse: 3
+- 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata
+
+## 2026-10-21 · s4-esporta-importa
+**Motivo:** Test più stabili: il harness aspetta la fine dell'importazione prima di far avanzare l'orologio; cambia solo il cronometro mostrato (24:00:18 → 24:00:17), che dipendeva dalla velocità del computer
+- istantanee cambiate o nuove: 1/29
+- 17_importa-piu-file

@@ -38,3 +38,13 @@
 **Motivo:** Fase 6: schermate della sincronizzazione (accesso email e codice, card collegata, primo collegamento)
 - immagini cambiate o nuove: 12/69
 - [light] 20_accesso-email.png, [light] 21_accesso-codice.png, [light] 22_card-collegato.png, [light] 23_primo-collegamento.png, [dark] 20_accesso-email.png, [dark] 21_accesso-codice.png, [dark] 22_card-collegato.png, [dark] 23_primo-collegamento.png, [wide] 20_accesso-email.png, [wide] 21_accesso-codice.png, [wide] 22_card-collegato.png, [wide] 23_primo-collegamento.png
+
+## 2026-10-21 · screenshot
+**Motivo:** Fase 6: foglio di accesso con email e password
+- immagini cambiate o nuove: 12/69
+- [light] 20_accesso.png, [light] 21_accesso-errore.png, [light] 22_card-collegato.png, [light] 23_primo-collegamento.png, [dark] 20_accesso.png, [dark] 21_accesso-errore.png, [dark] 22_card-collegato.png, [dark] 23_primo-collegamento.png, [wide] 20_accesso.png, [wide] 21_accesso-errore.png, [wide] 22_card-collegato.png, [wide] 23_primo-collegamento.png
+
+## 2026-10-21 · screenshot
+**Motivo:** Fase 6: password svuotata dopo un errore di accesso
+- immagini cambiate o nuove: 3/69
+- [light] 21_accesso-errore.png, [dark] 21_accesso-errore.png, [wide] 21_accesso-errore.png

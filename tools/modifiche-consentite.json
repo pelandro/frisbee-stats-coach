@@ -10,7 +10,7 @@
   "js/05-helper-partita.js": "Fase 3.1: save() usa persistLocal() · Fase 3.2: archSched() a ogni salvataggio",
   "js/32-render.js": "Fase 3.1: slot dei pannelli (SHEET)",
   "js/35-vista-tabella-giocatori.js": "Fase 3.1: skey include il pannello",
-  "js/39-gestori-input.js": "Fase 3.1: Esc/trascina chiudono anche i pannelli dell'archivio",
+  "js/39-gestori-input.js": "Fase 3.1: Esc/trascina chiudono anche i pannelli dell'archivio · Fase 6: i campi password non entrano nelle bozze",
   "js/30-icone-navigazione.js": "Fase 3.2: icona «cronologia» (🕘 → hist) per il bottone Copie automatiche",
   "js/08-vista-home.js": "Fase 3.3: evTag() mostra il nome della squadra con esc() (prima poteva inserire HTML)"
  },

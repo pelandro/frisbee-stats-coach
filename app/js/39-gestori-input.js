@@ -14,7 +14,7 @@ document.addEventListener('keydown',e=>{
   else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}}});
 document.addEventListener('pointerdown',()=>document.body.classList.remove('kbd'),{passive:true});
 let GLT=0;
-document.addEventListener('input',ev=>{const t=ev.target;if(t&&t.id==='glassr'){S.glass=+t.value;t.style.setProperty('--rv',t.value+'%');applyGlass();const l=document.getElementById('glassv');if(l)l.textContent=glassLbl();clearTimeout(GLT);GLT=setTimeout(save,350);return}if(t&&t.id&&t.type!=='file'&&t.closest&&t.closest('#app'))DRAFT[t.id]=t.value});
+document.addEventListener('input',ev=>{const t=ev.target;if(t&&t.id==='glassr'){S.glass=+t.value;t.style.setProperty('--rv',t.value+'%');applyGlass();const l=document.getElementById('glassv');if(l)l.textContent=glassLbl();clearTimeout(GLT);GLT=setTimeout(save,350);return}if(t&&t.id&&t.type!=='file'&&t.type!=='password'&&t.closest&&t.closest('#app'))DRAFT[t.id]=t.value});   /* le password non si tengono nelle bozze */
 /* luce al tocco: il vetro si illumina dove appoggi il dito */
 let PRS=null;
 document.addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(!b||b.disabled||b.classList.contains('off'))return;const r=b.getBoundingClientRect();b.style.setProperty('--px',(e.clientX-r.left).toFixed(1)+'px');b.style.setProperty('--py',(e.clientY-r.top).toFixed(1)+'px');if(PRS&&PRS!==b)PRS.classList.remove('prs');b.classList.add('prs');PRS=b},{passive:true});

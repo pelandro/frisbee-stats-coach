@@ -103,6 +103,28 @@ async function inspect(h, label, hits) {
   ok(/connect-src 'self' https:\/\/\*\.supabase\.co;/.test(meta), 'le connessioni sono permesse solo a se stessa e a Supabase');
   await h.close();
 }
+// ---- Parte C: la password scritta nel foglio di accesso non resta in nessun posto dopo l'uso
+{
+  const { FakeSupabase } = await import('../helpers/fake-supabase.mjs');
+  const fake = new FakeSupabase(); fake.addUser('anna@esempio.it', 'Segreta-Da-Non-Salvare-1');
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [], events: [], teams: [] }), syncFake: fake, idb: true });
+  await h.act('tab', 'team'); await h.act('syin'); await h.set('#syem', 'anna@esempio.it'); await h.set('#sypwd', 'sbagliata-Da-Non-Salvare-2');
+  const draft = await h.page.evaluate(() => Object.keys(DRAFT).filter(k => /pwd/.test(k)).length);
+  ok(draft === 0, 'la password non entra nelle bozze dell\'app mentre si scrive');
+  await h.act('sypw'); await h.until('!SYUI.busy');
+  ok(await h.page.evaluate(() => document.getElementById('sypwd').value === ''), 'dopo una password errata il campo è vuoto');
+  await h.set('#sypwd', 'Segreta-Da-Non-Salvare-1'); await h.act('sypw'); await h.until("cloud==='ok'");
+  await h.page.evaluate(async () => { await archFlush(); await archIdle(); });
+  const where = await h.page.evaluate(async () => {
+    const hits = [], has = s => /Segreta-Da-Non-Salvare|sbagliata-Da-Non-Salvare/.test(s);
+    for (const st of [localStorage, sessionStorage]) for (let i = 0; i < st.length; i++) if (has(st.key(i)) || has(st.getItem(st.key(i)) || '')) hits.push('storage:' + st.key(i));
+    if (has(JSON.stringify(SYUI)) || has(JSON.stringify(DRAFT)) || has(JSON.stringify(SY))) hits.push('memoria');
+    const dbs = await indexedDB.databases(); for (const d of dbs) { const db = await new Promise(r => { const q = indexedDB.open(d.name); q.onsuccess = () => r(q.result); }); for (const n of db.objectStoreNames) { const all = await new Promise(r => { const q = db.transaction(n).objectStore(n).getAll(); q.onsuccess = () => r(q.result); }); if (has(JSON.stringify(all))) hits.push('idb:' + n); } db.close(); }
+    return hits;
+  });
+  ok(where.length === 0, 'la password non compare né nell\'archivio del browser né in memoria dopo l\'accesso' + (where.length ? ': ' + where.join(', ') : ''));
+  await h.close();
+}
 await shutdown();
 console.log(failed ? `\n${failed} controlli falliti.` : '\nTutti i controlli di sicurezza superati.');
 process.exit(failed ? 1 : 0);

@@ -45,7 +45,8 @@ Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla pri
 ## Sincronizzazione online (Fase 6) — da fare dopo aver seguito `docs/SUPABASE-GUIDA.md`
 Servono **due dispositivi** (ad esempio iPhone e un altro telefono o il computer) o, in alternativa, l'iPhone con l'app installata e Safari. Usa dati di prova.
 - [ ] Squadra → Salvataggio: compare **«Accedi per sincronizzare»**
-- [ ] Invia codice → arriva l'email con **6 cifre** (controlla anche la posta indesiderata) → Conferma → «Accesso eseguito»
+- [ ] Scrivo **email e password** (quelle create su Supabase) → Accedi → «Accesso eseguito»; con la password sbagliata compare «Email o password errate» e il campo si svuota
+- [ ] L'iPhone propone di salvare la password; sul secondo dispositivo la propone da solo
 - [ ] Nella card: «Account: …», «ultima sincronizzazione …», in alto «☁ Salvato online»
 - [ ] Aggiungo un giocatore: dopo pochi secondi «0 modifiche in attesa»; sull'**altro dispositivo** (stessa email) compaiono i dati
 - [ ] Modifico una partita sul secondo dispositivo → sul primo **Riprova online** (o riapro l'app) → la modifica arriva

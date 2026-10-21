@@ -78,9 +78,10 @@ for (const cfg of CONFIGS) {
       await h.close();
       const fake = new FakeSupabase(), email = 'anna@esempio.it';   // sincronizzazione online con il servizio finto
       h = await createHarness({ target, seed: sc.seed, syncFake: fake, viewport: cfg.viewport, colorScheme: cfg.colorScheme });
-      await h.act('tab', 'team'); await h.act('syin'); await h.set('#syem', email); await shot('accesso-email');
-      await h.act('sysend'); await h.until('!SYUI.busy'); await shot('accesso-codice');
-      await h.set('#syco', fake.lastCode(email)); await h.act('syver'); await h.until("cloud==='ok'"); await shot('card-collegato', true);
+      fake.addUser(email, 'una-password-lunga');
+      await h.act('tab', 'team'); await h.act('syin'); await h.set('#syem', email); await h.set('#sypwd', 'sbagliata'); await shot('accesso');
+      await h.act('sypw'); await h.until('!SYUI.busy'); await shot('accesso-errore');
+      await h.set('#sypwd', 'una-password-lunga'); await h.act('sypw'); await h.until("cloud==='ok'"); await shot('card-collegato', true);
       await h.page.evaluate(() => { SY.ask = { local: { games: 9, roster: 10 }, remote: { games: 12, roster: 11 } }; SHEET = { k: 'sylink', lock: 1 }; render(); }); await h.tick(60); await shot('primo-collegamento');
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }
