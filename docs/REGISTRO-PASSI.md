@@ -10,7 +10,8 @@ Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'
 | Fase 2 — stacco dagli Artifacts | vedi `git log` (commit "Fase 2") | ✅ `saveFile()` al posto di `window.claude.downloads`; rimossi `db`/`user` (`initDb`/`pushAll`); 5 file modificati + 1 nuovo, CSS invariato (`node tools/verify-split.mjs`); differenze approvate in `tests/golden/baseline/APPROVAZIONI.md` |
 | Fase 4 — PWA installabile e offline | vedi `git log` (commit "Fase 4") | ✅ manifest, icone, meta iOS, service worker con precache, `dist/` + pubblicazione su `gh-pages`; 44 controlli PWA (offline vero, aggiornamento, installabilità). **Da provare su iPhone reale**: `docs/PUBBLICAZIONE.md` + `docs/CHECKLIST-IPHONE.md` |
 | Fase 3 — persistenza affidabile | vedi `git log` (commit "Fase 3") | ✅ 3.1 archivio illeggibile mai sovrascritto + schema versionato; 3.2 copie automatiche (IndexedDB) con elenco e ripristino; 3.3 backup v2 e importazione sicura (Unisci / Ripristina tutto); 3.4 memoria piena, archiviazione protetta, ultimo backup. 127 unitari, 10 scenari golden (138/138 azioni), 57 screenshot, 28 difetti introdotti nel codice nuovo rilevati. **Da provare su iPhone** (`docs/CHECKLIST-IPHONE.md`) |
-| Fase 6 — sincronizzazione online | vedi `git log` (commit "Fase 6") | ✅ codice, schema SQL e test pronti; **manca solo il progetto Supabase** (`docs/SUPABASE-GUIDA.md`): servono URL e chiave pubblica da mettere in `app/sync-config.js`. Finché è vuoto la sincronizzazione è spenta e l'app è identica a prima |
+| Fase 6 — sincronizzazione online | vedi `git log` (commit "Fase 6") | ✅ **provata dall'utente con il progetto Supabase vero: «mi va la sincronizzazione»**. Collegato a `https://wwuatqlifrjzhpdtuqaj.supabase.co`, accesso con email e password |
+| Fase 5 — migrazione dei dati veri | `docs/MIGRAZIONE-DATI.md` | ✅ **fatta dall'utente** (backup dall'Artifact importato nell'app installata). Il confronto numero per numero dei dati Generali lo ha fatto l'utente; non ho mai letto i dati veri |
 
 ## Fase 2 in dettaglio
 
@@ -181,4 +182,9 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - ogni volta che l'app torna in primo piano chiede al service worker di controllare se c'è una versione nuova (`reg.update()`): così di solito è già scaricata alla riapertura successiva;
 - il test PWA ora controlla la riga della versione e che la card offra «Accedi per sincronizzare» **con la configurazione di produzione** senza fare richieste al servizio prima dell'accesso (72 controlli).
 **Attenzione:** togliere e rimettere l'icona dalla schermata Home cancella i dati dell'app su iPhone (archivio separato): non è un modo per aggiornare. Prima fare sempre «Scarica backup».
+
+## Traguardi raggiunti
+- **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
+- **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
+- Restano **Fase 7** (modularizzazione a gradini con gate decisionale) e **Fase 8** (documentazione e test finali). Nessuna delle due cambia ciò che l'utente vede.
 
