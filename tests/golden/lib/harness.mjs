@@ -147,6 +147,9 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       await h.tick(40);
     },
     async key(k) { await page.evaluate(k => document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })), k); await h.tick(40); },
+    // Vai alle impostazioni (card Aspetto e Salvataggio): nell'app sono la scheda «Impostazioni»; nell'originale stavano nella scheda Squadra
+    // (`giaInSquadra`: il percorso dell'originale era già lì, e ripetere il tocco sulla scheda non va fatto, per non cambiare i passi congelati)
+    async settings(giaInSquadra = false) { if (target === 'app') await h.act('tab', 'set'); else if (!giaInSquadra) await h.act('tab', 'team'); },
     async ids() { return page.evaluate(() => S.roster.map(p => p.id)); },
     async state() { return page.evaluate(() => JSON.parse(JSON.stringify(S))); },
     async evalg(fn, arg) { return page.evaluate(fn, arg); },

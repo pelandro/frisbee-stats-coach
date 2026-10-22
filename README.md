@@ -23,7 +23,7 @@ Cronologia completa e motivazioni: [`docs/REGISTRO-PASSI.md`](docs/REGISTRO-PASS
 - **Installarla e provarla su iPhone:** [`docs/CHECKLIST-IPHONE.md`](docs/CHECKLIST-IPHONE.md)
 - **Portare i dati dall'Artifact all'app installata:** [`docs/MIGRAZIONE-DATI.md`](docs/MIGRAZIONE-DATI.md)
 - **Attivare o capire la sincronizzazione online:** [`docs/SUPABASE-GUIDA.md`](docs/SUPABASE-GUIDA.md)
-- **Regola d'oro:** ogni tanto, Squadra → Salvataggio → **Scarica backup**, e tienilo in iCloud Drive. Su iPhone l'archivio dell'app installata è separato da Safari: **togliere l'icona dalla Home cancella i dati** (restano online solo se hai attivato la sincronizzazione).
+- **Regola d'oro:** ogni tanto, Impostazioni → Salvataggio → **Scarica backup**, e tienilo in iCloud Drive. Su iPhone l'archivio dell'app installata è separato da Safari: **togliere l'icona dalla Home cancella i dati** (restano online solo se hai attivato la sincronizzazione).
 
 ## Se sviluppi
 Serve **Node ≥ 20** (`npm install`; se manca il browser per i test: `npx playwright install chromium`).

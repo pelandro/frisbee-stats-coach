@@ -45,7 +45,7 @@ await tab('team');
 ok('il giocatore è nella schermata Squadra', await page.evaluate(() => document.getElementById('app').innerHTML.includes('Giocatore Prova')));
 await tab('home');
 ok('la navigazione funziona', await page.evaluate(() => !!document.querySelector('#tabs button')));
-await tab('team');
+await tab('set');   // la card Salvataggio sta nella scheda Impostazioni (prima della Fase «Impostazioni» stava in Squadra: con --from di un commit più vecchio la riga manca)
 ok('la card Salvataggio mostra la versione nuova', await page.evaluate(v => document.getElementById('app').innerText.includes('Versione dell’app: ' + v), NEW.version.slice(0, 8)));
 ok('nessun errore nella pagina', errs.length === 0); if (errs.length) console.log('   ', errs.slice(0, 3));
 await browser.close(); await new Promise(r => srv.server.close(r));

@@ -206,6 +206,11 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Viste di lettura** (`docs/supabase/lettura-admin.sql`): schema `admin` con `utenti`, `partite`, `giocatori` per leggere i dati di tutti dal pannello Supabase; invisibili all'API e agli utenti (test SQL).
 - **Tenere attivo il progetto** (`docs/supabase/attivita-settimanale.sql`, `tools/keepalive-supabase.mjs`, `.github/workflows/supabase-attivo.yml` sul ramo `main`): lunedì e giovedì GitHub chiama `ping()` per evitare la pausa del piano gratuito; senza segreti; se fallisce arriva un'email. **Da fare una volta dall'utente:** eseguire lo script SQL e lanciare il flusso a mano per verificarlo (`docs/SUPABASE-GUIDA.md`).
 
+## Scheda «Impostazioni» (su richiesta dell'utente)
+- **Cosa cambia per l'utente:** la barra in basso ha una **quarta scheda, «Impostazioni»** (icona a ingranaggio): lì ci sono le card **Aspetto** (effetto vetro) e **Salvataggio** (memoria, copie automatiche, backup, importa, sincronizzazione, versione dell'app), spostate **identiche** da Squadra. Squadra tiene solo Squadre e Rosa. Durante una partita la barra resta Partita/Statistiche. L'app si riapre sulla scheda in cui eri (anche Impostazioni).
+- **Cosa è stato toccato:** `32-render.js` (4ª scheda, vista, titolo), `30-icone-navigazione.js` (icona), `03-stato-dati.js` (scheda valida), `34c-sync-motore.js` (la sincronizzazione ridisegna anche Impostazioni). Nessun CSS nuovo: la barra regge quattro schede.
+- **Test:** scenari e screenshot adattati (nuova scorciatoia `h.settings()`; l'originale congelato mantiene i suoi passi e le sue baseline, ancora identiche). Differenze approvate in `baseline/APPROVAZIONI.md`: di 145 istantanee cambiate, 79 solo per la barra a quattro schede, 22 Squadra senza le due card e 43 Impostazioni con le stesse card (controllato in modo automatico: Squadra = vecchia vista meno le card, Impostazioni = titolo + le card di prima), 1 timer spostato di 1 s da un tocco in più nello scenario. Screenshot: 72 (nuova schermata «impostazioni»), PWA e sicurezza (19 schermate) aggiornati, nuovo test unitario sulla scheda valida.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

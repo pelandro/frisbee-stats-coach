@@ -10,7 +10,7 @@ function normG(g){if(!g||typeof g!=='object'||!g.id)return null;
 export function normS(){['roster','games','events','teams'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
  S.roster=S.roster.filter(p=>p&&p.id);S.games=S.games.map(normG).filter(Boolean);S.events=S.events.filter(e=>e&&e.id);
  S.teams=S.teams.filter(t=>t&&t.id).map(t=>{t.mem=Array.isArray(t.mem)?t.mem:[];t.nums=t.nums&&typeof t.nums==='object'?t.nums:{};return t});
- if(!Array.isArray(S.exc))S.exc=[];if(!Array.isArray(S.dels))S.dels=[];if(!['home','all','team','game','stats'].includes(S.tab))S.tab='home'}
+ if(!Array.isArray(S.exc))S.exc=[];if(!Array.isArray(S.dels))S.dels=[];if(!['home','all','team','set','game','stats'].includes(S.tab))S.tab='home'}
 export const TM=id=>id?S.teams.find(t=>t.id===id)||null:null;
 export const dupNums=(L,f)=>{const m={};L.forEach(p=>{const v=f(p);if(v==null||v==='')return;(m[+v]=m[+v]||[]).push(p)});return Object.keys(m).filter(k=>m[k].length>1).map(k=>[k,m[k]])};
 export const dupSig=D=>D.map(([k,a])=>k+':'+a.map(p=>p.id).sort().join(',')).join('|');

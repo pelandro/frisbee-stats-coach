@@ -11,12 +11,12 @@ L'Artifact **non si tocca e non si cancella**: resta come copia di riserva finch
 ## Passi
 1. **Artifact (vecchia app)** → tab **Squadra** → **Scarica backup** → «Salva su File» → scegli **iCloud Drive**. Il file si chiama `frisbee-backup-AAAA-MM-GG.json`.
    - Annota questi numeri dalla schermata **Generali** (servono per controllare): quante partite, quanti giocatori, e 2–3 statistiche di squadra (ad esempio gol fatti/subiti e % di hold).
-2. **App installata** → tab **Squadra** → **Importa backup / PDF** → scegli il file appena salvato.
+2. **App installata** → tab **Impostazioni** → **Importa backup / PDF** → scegli il file appena salvato.
    - Se l'app è vuota: importa subito, compare «Importate N partite».
    - Se nell'app ci sono dati di prova: compare **«Importare il backup?»** → scegli **Ripristina tutto** (prima di sostituire, l'app salva una copia dei dati di prova nelle *Copie automatiche*).
 3. **Controllo:** tab **Generali** dell'app installata: gli stessi numeri annotati al punto 1 devono essere **identici**. Controlla anche che Squadra mostri tutti i giocatori e che, aprendo una partita a caso, i punteggi coincidano.
    - Se vedi un messaggio con «scartate» o «valori non validi rimossi», **fermati e dimmelo prima di andare avanti**: significa che l'app ha tolto qualcosa dal file e voglio capire cosa.
-4. **Subito dopo:** nell'app installata → Squadra → **Scarica backup** (è il primo backup nel formato nuovo) e tienilo in iCloud Drive. «Ultimo backup» nella card ora mostra la data.
+4. **Subito dopo:** nell'app installata → Impostazioni → **Scarica backup** (è il primo backup nel formato nuovo) e tienilo in iCloud Drive. «Ultimo backup» nella card ora mostra la data.
 
 ## Cosa non viaggia nel backup dell'Artifact
 Le impostazioni dell'aspetto («Effetto vetro»), il filtro di categoria/squadra in *Generali* e le partite escluse dal conteggio: vanno rimesse a mano (un minuto). I backup nuovi le includono.

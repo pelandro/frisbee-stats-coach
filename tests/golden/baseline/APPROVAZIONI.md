@@ -233,3 +233,53 @@
 **Motivo:** Scenario s11 esteso: accesso con il codice via email (opzione otp)
 - istantanee cambiate o nuove: 5/24 · rimosse: 1
 - 20_foglio-accesso-con-opzione-codice, 21_foglio-codice, 22_codice-errato, 23_accesso-con-codice-partite-3-giocatori-11, 24_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2
+
+## 2026-10-22 · s1-base
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 6/30
+- 01_home-vuota, 02_squadra-vuota, 03_squadra-8-giocatori, 28_generali, 29_generali-avanzate, 30_backup
+
+## 2026-10-22 · s10-memoria-piena
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 10/10
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 02_avviso-nessun-salvataggio, 03_salva-ora-non-riesce, 04_backup-ancora-possibile, 05_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 06_dati-piu-recenti-trovati, 07_tocco-fuori-non-chiude, 08_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 09_di-nuovo-dati-piu-recenti, 10_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-10-22 · s11-sincronizzazione
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 24/24
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_collegato-ok-accesso-in-attesa-0, 07_dati-online-g_g1792310400000+g_g1792396800000+roster, 08_modifica-in-attesa-ok-accesso-in-attesa-1, 09_modifica-inviata-ok-accesso-in-attesa-0, 10_giocatori-online-9, 11_secondo-dispositivo-partite-2-giocatori-9, 12_riprova-online-giocatori-10, 13_senza-rete-err-accesso-in-attesa-1, 14_rete-tornata-ok-accesso-in-attesa-0, 15_primo-collegamento-scelta, 16_tocco-fuori-non-chiude, 17_uniti-partite-3-giocatori-11, 18_uscito-off-senza-accesso-in-attesa-0, 19_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 20_foglio-accesso-con-opzione-codice, 21_foglio-codice, 22_codice-errato, 23_accesso-con-codice-partite-3-giocatori-11, 24_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2
+
+## 2026-10-22 · s2-mixed-live
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 3/81
+- 01_numeri-sistemati, 02_squadra-creata, 03_home-con-giocatori
+
+## 2026-10-22 · s3-eventi-squadre-generali
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 55/60
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 19_nuova-partita-annullata, 22_squadra, 23_squadra-open-a, 24_squadra-nuova, 25_squadra-con-tutti, 26_squadra-giocatore-tolto, 27_squadra-annulla-togli, 28_numeri-ripetuti, 29_ordina-numero, 30_giocatore-ruolo-linea-genere, 31_squadra-modifica, 32_squadra-eliminata, 33_giocatore-eliminato, 34_squadra-tutti, 35_salva-ora, 36_riprova-online, 37_effetto-vetro, 38_generali-open, 39_generali-avanzate, 40_vai-a-giocatori, 41_linee-terzetti-tutte, 42_connection-tutte, 43_generali-1-half, 44_generali-2-half, 45_generali-ctx-ao, …
+
+## 2026-10-22 · s4-esporta-importa
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 17/29
+- 01_backup-json, 04_pdf-generali, 05_archivio-vuoto, 06_scegli-file, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 14_pdf-non-valido, 15_json-non-valido, 16_json-senza-partite, 17_importa-piu-file, 18_generali-dopo-import, 20_nome-mancante
+
+## 2026-10-22 · s5-casi-limite
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 8/8
+- 01_avvio-con-archivio-corrotto, 02_tocco-fuori-non-chiude, 03_dopo-copia-dati-illeggibili, 04_dopo-ricomincia-da-zero, 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido, 07_import-id-malevolo, 08_esito-a3-sicuro
+
+## 2026-10-22 · s6-formato-vecchio
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 3/4
+- 01_home-migrata, 02_squadra-migrata, 03_generali-migrate
+
+## 2026-10-22 · s8-salvataggio-file
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 5/7 · rimosse: 1
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download
+
+## 2026-10-22 · s9-copie-automatiche
+**Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
+- istantanee cambiate o nuove: 15/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata

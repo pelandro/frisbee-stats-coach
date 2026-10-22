@@ -27,7 +27,7 @@ export default {
   async run(h) {
     const fake = h.fake, email = 'anna@esempio.it'; devices.length = 0; devices.push(h); now = T0;
     // 1) non ancora collegato
-    await h.act('tab', 'team'); await h.snap('card-senza-accesso-' + await label(h));
+    await h.act('tab', 'set'); await h.snap('card-senza-accesso-' + await label(h));
 
     // 2) accesso con email e password (l'account esiste già: lo ha creato l'utente nel pannello del servizio)
     fake.addUser(email, PW);
@@ -39,22 +39,22 @@ export default {
     await h.snap('dati-online-' + [...fake.userDocs(email).keys()].sort().join('+'));
 
     // 3) una modifica parte da sola dopo un attimo
-    await adv(); await h.set('#np', 'Nuova'); await h.act('add'); await h.snap('modifica-in-attesa-' + await label(h));
+    await adv(); await h.act('tab', 'team'); await h.set('#np', 'Nuova'); await h.act('add'); await h.act('tab', 'set'); await h.snap('modifica-in-attesa-' + await label(h));
     await h.tick(1000); await idle(h); await h.snap('modifica-inviata-' + await label(h));
     await h.snap('giocatori-online-' + fake.userDocs(email).get('roster').data.list.length);
 
     // 4) secondo dispositivo vuoto: accede e scarica tutto
     const b = await createHarness({ target: 'app', syncFake: fake }); devices.push(b); await adv();
-    await b.act('tab', 'team'); await login(b); await b.until("cloud==='ok'");
+    await b.act('tab', 'set'); await login(b); await b.until("cloud==='ok'");
     const sb = snapOf(h, b);
     await sb('secondo-dispositivo-' + await b.page.evaluate(() => `partite-${S.games.length}-giocatori-${S.roster.length}`));
-    await adv(); await b.set('#np', 'Da B'); await b.act('add'); await b.tick(1000); await idle(b);
+    await adv(); await b.act('tab', 'team'); await b.set('#np', 'Da B'); await b.act('add'); await b.act('tab', 'set'); await b.tick(1000); await idle(b);
 
     // 5) «Riprova online» su A: arriva la modifica di B
     await adv(); await h.act('retrydb'); await idle(h); await h.snap('riprova-online-giocatori-' + await h.page.evaluate(() => S.roster.length));
 
     // 6) senza rete
-    await adv(); fake.offline = true; await h.set('#np', 'Offline'); await h.act('add'); await h.tick(1000); await idle(h);
+    await adv(); fake.offline = true; await h.act('tab', 'team'); await h.set('#np', 'Offline'); await h.act('add'); await h.act('tab', 'set'); await h.tick(1000); await idle(h);
     await h.snap('senza-rete-' + await label(h));
     await adv(); fake.offline = false; await h.act('retrydb'); await idle(h); await h.snap('rete-tornata-' + await label(h));
     await merge(h, b); await b.close(); devices.pop();
@@ -62,7 +62,7 @@ export default {
     // 7) un terzo dispositivo con dati propri: primo collegamento con dati da entrambe le parti
     const c = await createHarness({ target: 'app', syncFake: fake, seed: makeState({ roster: roster.slice(0, 3), games: [G(7, { name: 'vs Genova', seed: 13, nPoints: 6 })], extra: { ru: 2000 } }) }); devices.push(c); await adv();
     const sc = snapOf(h, c);
-    await c.act('tab', 'team'); await login(c); await c.until("SHEET && SHEET.k === 'sylink'"); await sc('primo-collegamento-scelta');
+    await c.act('tab', 'set'); await login(c); await c.until("SHEET && SHEET.k === 'sylink'"); await sc('primo-collegamento-scelta');
     await c.act('sybk'); await sc('tocco-fuori-non-chiude');
     await c.act('sylink'); await c.until("cloud==='ok'"); await sc('uniti-' + await c.page.evaluate(() => `partite-${S.games.length}-giocatori-${S.roster.length}`));
     await c.act('syout'); await sc('uscito-' + await label(c));
@@ -71,14 +71,14 @@ export default {
     // 7b) un quarto dispositivo con dati propri sceglie «Non collegare»
     const d = await createHarness({ target: 'app', syncFake: fake, seed: makeState({ roster: roster.slice(0, 2), games: [G(8, { name: 'vs Pisa', seed: 14, nPoints: 5 })], extra: { ru: 3000 } }) }); devices.push(d); await adv();
     const sd = snapOf(h, d);
-    await d.act('tab', 'team'); await login(d); await d.until("SHEET && SHEET.k === 'sylink'");
+    await d.act('tab', 'set'); await login(d); await d.until("SHEET && SHEET.k === 'sylink'");
     const docsPrima = fake.userDocs(email).size; await d.act('synolink'); await sd('non-collegato-' + await label(d) + '-partite-' + await d.page.evaluate(() => S.games.length) + '-online-invariato-' + (fake.userDocs(email).size === docsPrima));
     await merge(h, d); await d.close(); devices.pop();
 
     // 7c) accesso con il codice via email (opzione `otp: true`, per chi ha un server email proprio): email → codice → sessione
     const e = await createHarness({ target: 'app', syncFake: fake, syncOtp: true }); devices.push(e); await adv();
     const se = snapOf(h, e);
-    await e.act('tab', 'team'); await e.act('syin'); await se('foglio-accesso-con-opzione-codice');
+    await e.act('tab', 'set'); await e.act('syin'); await se('foglio-accesso-con-opzione-codice');
     await e.set('#syem', email); await e.act('sysend'); await idle(e); await se('foglio-codice');
     await e.set('#syco', '000000'); await e.act('syver'); await idle(e); await se('codice-errato');
     await e.set('#syco', fake.lastCode(email)); await e.act('syver'); await e.until("cloud==='ok'");

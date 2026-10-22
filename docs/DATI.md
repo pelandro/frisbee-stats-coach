@@ -34,7 +34,7 @@ Il service worker ha una sola copia in memoria, `fsc-<versione>`, che contiene i
 | `schema` | numero | **Versione dello schema** (oggi 3) |
 | `ru` | ms | Data dell'ultima modifica a rosa/eventi/squadre (la mette `stamp()`) |
 | `glass` · `cat` · `tf` | numero · `'O'`/`'M'` · id squadra | Impostazioni: effetto vetro, categoria e filtro squadra in *Generali* |
-| `tab` · `gid` · `evId` · `tm` · `nf` | — | **Stato dell'interfaccia** (scheda aperta, partita aperta, evento aperto, squadra selezionata, modulo «nuova partita»): vengono salvati ma non sono dati |
+| `tab` · `gid` · `evId` · `tm` · `nf` | — | **Stato dell'interfaccia** (scheda aperta — `home`, `all`, `team`, `set` (Impostazioni), `game`, `stats` —, partita aperta, evento aperto, squadra selezionata, modulo «nuova partita»): vengono salvati ma non sono dati |
 | `pf` | `{name, c, logo}` | Impostazioni del PDF; **non viene ricaricato** all'avvio (si riparte dai valori di base) e non si sincronizza |
 
 Le giocatrici/i hanno: `{id, name, num, role: 'H'|'C'|null, line: 'O'|'D'|null, gen: 'M'|'F'|null}`.

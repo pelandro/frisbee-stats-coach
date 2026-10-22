@@ -6,7 +6,13 @@ const roster = makeRoster(8);
 const G = (k, o) => genGame(Object.assign({ id: gid(k), roster, date: '20/10/2026', startTs: BASE_TS - k * 86400000 }, o));
 const seed = makeState({ roster, games: [G(1, { name: 'vs Torino', seed: 11, nPoints: 8 })] });
 
-const idle = h => h.page.evaluate(async () => { await ARCH.boot; await archIdle(); });
+// aspetta (tempo reale) che l'avvio delle copie e tutte le operazioni in corso siano finite. Dopo «Ripristina»/«Ricomincia da zero» l'archivio riparte
+// con una sequenza nuova che ARCH.boot non copre: si aspetta anche ARCH.ready (senza, con il computer sotto sforzo l'istantanea poteva uscire a metà)
+const idle = async h => {
+  await h.page.evaluate(async () => { await ARCH.boot; await archIdle(); });
+  for (let i = 0; i < 400 && !(await h.page.evaluate(() => ARCH.ready)); i++) await new Promise(r => setTimeout(r, 10));
+  await h.page.evaluate(async () => { await archIdle(); });
+};
 const flush = h => h.page.evaluate(async () => { await archFlush(); await archIdle(); });
 const info = h => h.page.evaluate(() => `cur-${ARCH.cur ? ARCH.cur.roster + 'g' + ARCH.cur.games + (ARCH.cur.lok ? '-lok' : '-NOlok') : '-'}-copie-${ARCH.snaps.map(s => s.kind).sort().join('+') || 'nessuna'}`);
 const reload = async h => { await flush(h); await h.harvest(); await h.page.reload(); await h.tick(200); await idle(h); await h.tick(100); };
@@ -23,7 +29,7 @@ export default {
 
     // la memoria del telefono si riempie: l'app avvisa, ma i dati restano nella copia
     await fillUp(h); await addPlayer(h, 'Nuova'); await h.snap('avviso-nessun-salvataggio');
-    await h.act('savenow'); await h.snap('salva-ora-non-riesce');
+    await h.act('tab', 'set'); await h.act('savenow'); await h.snap('salva-ora-non-riesce');
     await h.act('bkdl'); await h.tick(300); await h.snap('backup-ancora-possibile');
     await flush(h); await h.snap('copia-aggiornata-' + await info(h));
 

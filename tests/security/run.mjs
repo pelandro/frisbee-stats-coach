@@ -39,11 +39,12 @@ const steps = h => [
   ['generali-squadra', () => h.page.evaluate(() => { S.tf = S.teams[0] && S.teams[0].id; render(); })],
   ['squadra', () => h.page.evaluate(() => { S.tab = 'team'; S.tm = null; render(); })],
   ['squadra-selezionata', () => h.page.evaluate(() => { S.tab = 'team'; S.tm = S.teams[0] && S.teams[0].id; render(); })],
+  ['impostazioni', () => h.page.evaluate(() => { S.tab = 'set'; render(); })],
   ['partita-live', () => h.page.evaluate(() => { const g = S.games.find(x => !x.tend); if (g) { S.gid = g.id; S.tab = 'game'; S.tm = null; render(); } })],
   ['aiuto', () => h.act('help').catch(() => {})], ['aiuto-chiuso', () => h.act('close').catch(() => {})],
   ['nuova-partita', () => h.page.evaluate(() => { S.gid = null; S.tab = 'home'; render(); }).then(() => h.act('newg')).catch(() => {})],
   ['nuova-partita-chiusa', () => h.act('nfx').catch(() => {})],
-  ['copie-automatiche', () => h.page.evaluate(() => { S.tab = 'team'; SHEET = { k: 'snaps' }; render(); })]
+  ['copie-automatiche', () => h.page.evaluate(() => { S.tab = 'set'; SHEET = { k: 'snaps' }; render(); })]
 ];
 
 async function inspect(h, label, hits) {
@@ -108,7 +109,7 @@ async function inspect(h, label, hits) {
   const { FakeSupabase } = await import('../helpers/fake-supabase.mjs');
   const fake = new FakeSupabase(); fake.addUser('anna@esempio.it', 'Segreta-Da-Non-Salvare-1');
   const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [], events: [], teams: [] }), syncFake: fake, idb: true });
-  await h.act('tab', 'team'); await h.act('syin'); await h.set('#syem', 'anna@esempio.it'); await h.set('#sypwd', 'sbagliata-Da-Non-Salvare-2');
+  await h.act('tab', 'set'); await h.act('syin'); await h.set('#syem', 'anna@esempio.it'); await h.set('#sypwd', 'sbagliata-Da-Non-Salvare-2');
   const draft = await h.page.evaluate(() => Object.keys(DRAFT).filter(k => /pwd/.test(k)).length);
   ok(draft === 0, 'la password non entra nelle bozze dell\'app mentre si scrive');
   await h.act('sypw'); await h.until('!SYUI.busy');

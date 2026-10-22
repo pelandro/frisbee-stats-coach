@@ -52,6 +52,6 @@ export default {
     await h.act('copy'); await h.tick(100); await h.snap('copia-testo');
     await h.act('pdf'); await h.tick(300); await h.snap('pdf-partita');
     await h.act('back'); await h.act('tab', 'all'); await h.snap('generali'); await h.act('view', 'a'); await h.snap('generali-avanzate');
-    await h.act('tab', 'team'); await h.act('bkdl'); await h.tick(300); await h.snap('backup');
+    await h.settings(); await h.act('bkdl'); await h.tick(300); await h.snap('backup');
   }
 };

@@ -42,7 +42,7 @@ Incollami questi due valori in chat. Sono fatti per stare nel codice di un'app (
 
 ## 5. Primo accesso dall'app (dopo che ho pubblicato)
 1. Chiudi e riapri l'app **due volte** (aggiornamento).
-2. **Squadra** → card **Salvataggio** → **Accedi per sincronizzare**.
+2. **Impostazioni** → card **Salvataggio** → **Accedi per sincronizzare**.
 3. Scrivi email e password del punto 3 → **Accedi**.
 4. Se online non c'è ancora nulla, i dati del telefono partono da soli. Se ci sono dati da entrambe le parti, l'app chiede **«Collegare i dati online?»** → **Unisci** (prima salva una copia).
 5. Sugli altri dispositivi: stessa cosa (stessa email e password): i dati arrivano da soli.

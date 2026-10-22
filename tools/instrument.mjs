@@ -4,13 +4,20 @@
 //  1. js/main.js riceve in coda un blocco che espone su `window` ogni nome esportato dai moduli (sola lettura) e le chiavi degli oggetti
 //     di stato UI e SYS (lettura e scrittura: `SHEET = {…}` in una prova diventa UI.SHEET = {…}); solo se window.__FSC_DEBUG__ è vero;
 //     (anche i nomi che un modulo non esporta, perché li usa solo lui: le prove li guardano comunque, es. archIdle, SY);
-//  2. impFiles e impApply vengono avvolte per contare le operazioni in corso in window.__pending (il harness aspetta che finiscano
+//  2. impFiles, impApply, archLoadJson e archRestore vengono avvolte per contare le operazioni in corso in window.__pending (il harness aspetta che finiscano
 //     PRIMA di far avanzare l'orologio finto: vedi tests/golden/lib/harness.mjs).
 // Il codice dell'app non cambia: la trasformazione è sul testo servito, e il file su disco resta quello che viene pubblicato.
 import fs from 'node:fs';
 import path from 'node:path';
 import * as espree from 'espree';
 
+// funzioni asincrone avviate da un tocco, che finiscono in tempo reale (non seguono l'orologio finto): contate in window.__pending,
+// così il harness (h.quiet) aspetta che finiscano prima di far avanzare l'orologio e fotografare la schermata
+const PENDING = {
+  '34a-backup-importa.js': ['impFiles', 'impApply'],   // importazione di file
+  '02b-archivio-copie.js': ['archLoadJson'],           // lettura di una copia automatica (recupero dall'avvio, «Ricomincia da zero»)
+  '36a-archivio-pannelli.js': ['archRestore']          // ripristino di una copia dall'elenco
+};
 const MOD_RE = /^import\s+(?:\{[^}]*\}\s+from\s+)?['"]\.\/([^'"]+\.js)['"];?\s*$/gm;   // gli import di main.js (uno per modulo: `import './x.js'` o `import {initNN} from './x.js'`)
 
 export function debugTransform(file, text) {
@@ -28,9 +35,10 @@ if (window.__FSC_DEBUG__) {
 }
 `;
   }
-  if (/\/js\/34a-backup-importa\.js$/.test(norm)) {
+  const wrap = Object.entries(PENDING).find(([f]) => norm.endsWith('/js/' + f));
+  if (wrap) {
     let t = text;
-    for (const n of ['impFiles', 'impApply']) {
+    for (const n of wrap[1]) {
       const re = new RegExp('async function ' + n + '\\(');
       if (!re.test(t)) throw new Error('strumentazione: ' + n + ' non trovata in ' + norm);
       t = t.replace(re, `async function ${n}(...a) { window.__pending = (window.__pending || 0) + 1; try { return await __${n}(...a); } finally { window.__pending--; } }\nasync function __${n}(`);

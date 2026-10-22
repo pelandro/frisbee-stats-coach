@@ -226,3 +226,9 @@ test('nessun riferimento ai servizi degli Artifacts nel codice dell\'app', APP_O
   for (const f of ['initDb', 'pushAll']) assert.equal(app.ev(`typeof ${f}`), 'undefined');
   assert.equal(app.ev("typeof window.claude"), 'undefined');
 });
+
+test('schede: «Impostazioni» è una scheda valida e l\'app si riapre lì; una scheda sconosciuta torna a Partite', { skip: process.env.APP_TARGET === 'app' ? false : 'la scheda Impostazioni esiste solo nell\'app' }, () => {
+  assert.equal(loadApp({ state: Object.assign(STATE(), { tab: 'set' }) }).S().tab, 'set');
+  assert.equal(loadApp({ state: Object.assign(STATE(), { tab: 'team' }) }).S().tab, 'team');
+  assert.equal(loadApp({ state: Object.assign(STATE(), { tab: 'impostazioni' }) }).S().tab, 'home');
+});

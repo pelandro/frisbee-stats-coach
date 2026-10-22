@@ -76,12 +76,12 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
   // ---- senza rete
   await offline(true);
   const filled = async () => (await page.locator('#app').innerHTML()).length > 500;
-  await safe('OFFLINE: l\'app si apre', async () => { await page.reload(); await page.waitForLoadState('load'); return await filled() && await page.locator('#tabs button').count() === 3; });
+  await safe('OFFLINE: l\'app si apre', async () => { await page.reload(); await page.waitForLoadState('load'); return await filled() && await page.locator('#tabs button').count() === 4; });   // Partite, Generali, Squadra, Impostazioni
   await safe('OFFLINE: si apre anche con l\'indirizzo di avvio (?source=pwa)', async () => { await page.goto(base + '?source=pwa'); return filled(); });
   await safe('OFFLINE: si apre anche /index.html', async () => { await page.goto(base + 'index.html'); return filled(); });
   // usa l'app senza rete: aggiunge un giocatore, ricarica, il dato c'è ancora
-  await safe('la card Salvataggio mostra la versione installata (' + A.version.slice(0, 8) + ')', async () => {
-    await page.evaluate(() => document.querySelector('[data-a=tab][data-v=team]').click());
+  await safe('la card Salvataggio (scheda Impostazioni) mostra la versione installata (' + A.version.slice(0, 8) + ')', async () => {
+    await page.evaluate(() => document.querySelector('[data-a=tab][data-v=set]').click());
     return page.evaluate(v => document.getElementById('app').innerText.includes('Versione dell’app: ' + v), A.version.slice(0, 8));
   });
   await safe('con la configurazione di produzione la card offre «Accedi per sincronizzare» (e non fa richieste al servizio finché non si accede)', async () => {

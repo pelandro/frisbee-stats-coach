@@ -37,7 +37,7 @@ async function screens(h, shot) {
   await h.act('view', 'a'); await shot('statistiche-avanzate', true); await h.act('rep'); await shot('report'); await h.act('repx');
   await h.act('pl', 'p2'); await shot('scheda-giocatore'); await h.act('plx');
   await h.act('back'); await h.act('tab', 'all'); await shot('generali', true);
-  await h.act('tab', 'team'); await shot('squadra-completa', true);   // include la card "Salvataggio"
+  await h.act('tab', 'team'); await shot('squadra-completa', true);   // nell'originale include le card «Aspetto» e «Salvataggio»; nell'app stanno in Impostazioni (schermata 24)
 }
 
 let failed = 0, total = 0, minor = 0; const changedShots = [];
@@ -72,17 +72,20 @@ for (const cfg of CONFIGS) {
       await h.close();
       h = await createHarness({ target, seed: sc.seed, idb: true, viewport: cfg.viewport, colorScheme: cfg.colorScheme });   // con IndexedDB: ci sono le copie automatiche
       await h.page.evaluate(async () => { await ARCH.boot; await archIdle(); });
-      await h.act('tab', 'team'); await h.act('snaplist'); await shot('copie-automatiche');
+      await h.act('tab', 'set'); await h.act('snaplist'); await shot('copie-automatiche');
       await h.act('snapq', 'current'); await shot('ripristina-copia');   // copie con gli stessi dati compaiono una volta sola: qui c'è solo l'ultimo salvataggio
       await h.importFile('backup.json', Buffer.from(await h.page.evaluate(() => JSON.stringify(backupBuild()))), 'application/json'); await shot('importa-backup');
       await h.close();
       const fake = new FakeSupabase(), email = 'anna@esempio.it';   // sincronizzazione online con il servizio finto
       h = await createHarness({ target, seed: sc.seed, syncFake: fake, viewport: cfg.viewport, colorScheme: cfg.colorScheme });
       fake.addUser(email, 'una-password-lunga');
-      await h.act('tab', 'team'); await h.act('syin'); await h.set('#syem', email); await h.set('#sypwd', 'sbagliata'); await shot('accesso');
+      await h.act('tab', 'set'); await h.act('syin'); await h.set('#syem', email); await h.set('#sypwd', 'sbagliata'); await shot('accesso');
       await h.act('sypw'); await h.until('!SYUI.busy'); await shot('accesso-errore');
       await h.set('#sypwd', 'una-password-lunga'); await h.act('sypw'); await h.until("cloud==='ok'"); await shot('card-collegato', true);
       await h.page.evaluate(() => { SY.ask = { local: { games: 9, roster: 10 }, remote: { games: 12, roster: 11 } }; SHEET = { k: 'sylink', lock: 1 }; render(); }); await h.tick(60); await shot('primo-collegamento');
+      await h.close();
+      h = await createHarness({ target, seed: sc.seed, viewport: cfg.viewport, colorScheme: cfg.colorScheme });   // l'ultima: così la numerazione delle altre non cambia
+      await h.act('tab', 'set'); await shot('impostazioni', true);
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }
   if (h.errors.length) { failed++; console.log(`✗ [${cfg.name}] errori nella pagina: ${h.errors.slice(0, 2).join(' | ')}`); }

@@ -46,7 +46,7 @@ Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `
 | **Interazione** | `14-scorrimento-menu` · `15-conferme-selettori` · `21-avvisi` · `31-effetti` · `38-azioni-modifica` · `39-gestori-input` · `33-gestore-click` | Menu e righe a scorrimento, pannello di conferma e selettori, avvisi (`toast`), effetti e vibrazione, gestione di input/trascinamento, **gestore dei tocchi** |
 | **Disegno** | `30-icone-navigazione` · `32-render` | Icone SVG, barra di navigazione, `render()`, scorrimento |
 | **Esportazione** | `20-report` · `22-esporta-pdf` | Report e testo; generatore PDF proprio (`MiniPDF`, senza librerie) con il backup incorporato |
-| **Salvataggio e dati** | `34-persistenza-cloud` · `34a-backup-importa` · `36a-archivio-pannelli` | Card Salvataggio, backup v2 e importazione sicura, fogli dell'archivio (dati illeggibili, copie, ripristino) |
+| **Salvataggio e dati** | `34-persistenza-cloud` · `34a-backup-importa` · `36a-archivio-pannelli` | Card Aspetto e Salvataggio (mostrate nella scheda **Impostazioni**, non in Squadra), backup v2 e importazione sicura, fogli dell'archivio (dati illeggibili, copie, ripristino) |
 | **Sincronizzazione** | `34b-sync-rete` · `34c-sync-motore` · `36b-sync-pannelli` | Accesso e richieste a Supabase, motore di sincronizzazione, fogli di accesso |
 | **Avvio e PWA** | `40-avvio` · `41-pwa` | Primo disegno, avvio di copie e sincronizzazione; service worker |
 
@@ -55,7 +55,7 @@ Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` 
 ## 4. Come funziona l'interfaccia
 
 1. **Stato:** `S` (vedi `DATI.md`) più lo stato dell'interfaccia in `UI` (`UI.P` selettore aperto, `UI.CFM` conferma aperta, `UI.SHEET` pannello dell'archivio, `UI.MENU`, `UI.TSORT`…) e lo stato di sistema in `SYS` (§2).
-2. **Disegno:** `render()` (`32-render.js`) sceglie la vista in base a `S.tab`/`S.gid`, la costruisce come stringa e fa `app.innerHTML = …`; poi applica gli ritocchi (icone, scorrimento, animazioni). Non c'è confronto fra versioni del DOM: si ridisegna tutto. `renderKeep()` rimanda il disegno se l'utente sta scrivendo in un campo (`typing()`).
+2. **Disegno:** `render()` (`32-render.js`) sceglie la vista in base a `S.tab`/`S.gid` (schede: `home` Partite, `all` Generali, `team` Squadra, `set` Impostazioni; `game` e `stats` solo dentro una partita), la costruisce come stringa e fa `app.innerHTML = …`; poi applica gli ritocchi (icone, scorrimento, animazioni). Non c'è confronto fra versioni del DOM: si ridisegna tutto. `renderKeep()` rimanda il disegno se l'utente sta scrivendo in un campo (`typing()`).
 3. **Tocchi:** un solo `document.addEventListener('click', …)` in `33-gestore-click.js`. Trova l'elemento con `data-a` (azione) e legge `data-v` (valore): una lunga catena `if/else if` sul nome dell'azione modifica `S`; in fondo il gestore chiama **`save()`** e **`render()`**. Per questo *ogni tocco salva*: `save()` aggiorna le date di modifica (`stamp()`), scrive sul dispositivo (`persistLocal()`), programma la copia (`archSched()`) e la sincronizzazione (`schedSync()`).
 4. **Pannelli:** `UI.P` (selettore), `UI.CFM` (conferma `cfmHtml`), `UI.SHEET` (fogli di archivio e sincronizzazione, stesso stile della conferma). Un pannello con `lock` obbliga a scegliere (non si chiude toccando fuori).
 5. **Regola per chi aggiunge un'azione:** nuovo `data-a="nome"` nel template della vista → nuovo ramo `else if(a==='nome')` nel gestore → se serve, la funzione che fa il lavoro. Il test `golden` calcola da solo l'elenco delle azioni dell'interfaccia e **richiede che ognuna sia toccata da almeno uno scenario**.
@@ -107,7 +107,7 @@ Dettagli del formato in `DATI.md`. Funzionamento:
 - **Content-Security-Policy** (`<meta>` in `index.html` e intestazione in `_headers`): niente script inline né da altri indirizzi (`script-src 'self'`), niente oggetti, connessioni solo a se stessi e a `https://*.supabase.co`. Se si aggiunge un servizio esterno bisogna aggiungerlo a `connect-src` (e provare con `npm run test:security`).
 - **Pulizia dei dati in ingresso** (`impClean`, usata dall'importazione di backup/PDF e dai dati scaricati dalla sincronizzazione): solo nomi e note restano testo libero (dai nomi si tolgono `<` e `>`); ogni altro testo (id, riferimenti, valori) può avere solo lettere, cifre e pochi segni; `__proto__` e simili, numeri non finiti, annidamenti e liste eccessive vengono scartati; gli elementi senza id valido non entrano.
 - **Sincronizzazione:** regole per utente nel database (RLS, provate con un Postgres vero), ruolo `anon` senza permessi, nel codice solo la chiave pubblica; la password dell'account non viene mai salvata (solo la sessione) e non entra nelle bozze dei campi.
-- **Prova di iniezione automatica** (`tests/security/run.mjs`): importa backup malevoli con testi pericolosi in ogni campo e percorre 18 schermate; la prima versione di questa prova ha trovato tre punti dell'originale non protetti (nome squadra nell'evento, ora, numero di maglia), ora corretti.
+- **Prova di iniezione automatica** (`tests/security/run.mjs`): importa backup malevoli con testi pericolosi in ogni campo e percorre 19 schermate; la prima versione di questa prova ha trovato tre punti dell'originale non protetti (nome squadra nell'evento, ora, numero di maglia), ora corretti.
 
 ## 9. PWA e pubblicazione
 

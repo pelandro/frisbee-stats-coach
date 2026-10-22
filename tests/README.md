@@ -12,7 +12,7 @@ Panoramica, strategia, baseline e approvazioni, errori tipici e cosa i test non 
 | `npm run test:golden` | Scenari completi nel browser: confronta HTML, file generati e stato salvato con la baseline | ~50 s |
 | `npm run test:visual` | Screenshot (telefono chiaro/scuro e schermo largo) con tolleranza per la sfocatura | ~50 s |
 | `npm run test:sql` | Schema SQL dell'archivio online provato con Postgres vero in-process (PGlite): regole per utente, vince la modifica più recente, lapidi, limiti | ~5 s |
-| `npm run test:security` | Prova di iniezione di HTML: backup malevoli importati e 18 schermate percorse; la Content-Security-Policy ferma gli script | ~10 s |
+| `npm run test:security` | Prova di iniezione di HTML: backup malevoli importati e 19 schermate percorse; la Content-Security-Policy ferma gli script | ~10 s |
 | `npm run test:pwa` | Versione pubblicabile (`dist/`) sotto un sottopercorso: manifest, icone, installabilità, precache, uso con la rete spenta (il server fa cadere le connessioni), dati che restano, aggiornamento; profili iPhone (schermo/agente) e Android | ~40 s |
 | `npm run test:mutation-app` | "Test dei test" per il codice nuovo della Fase 3: introduce 46 difetti in una copia di `app/` e controlla che i test unitari li rilevino | ~1 min |
 | `npm run test:mutation` | "Test dei test": introduce 14 difetti noti nell'originale e controlla che vengano rilevati | ~15 min |

@@ -15,7 +15,7 @@ export default {
     const toast = async () => (await h.page.evaluate(() => { const t = document.getElementById('toast'); return t ? t.textContent : ''; }));
     const nFiles = async () => (await h.files()).length;
 
-    await h.act('tab', 'team'); await h.snap('squadra');
+    await h.act('tab', 'set'); await h.snap('impostazioni');
     // 1) nessun foglio di condivisione (es. computer): download normale
     await h.act('bkdl'); await h.tick(300); await h.snap('backup-download-normale');
     assert.equal(await toast(), 'Backup pronto ✓'); assert.equal(await nFiles(), 1); assert.equal(await h.shares(), 0);

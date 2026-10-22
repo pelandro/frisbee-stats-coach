@@ -5,7 +5,7 @@ Indirizzo dell'app: **https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev
 Da eseguire insieme nella **Fase 4**, con l'app installata dalla schermata Home (non da Safari). Segnare ✅/❌ e annotare iOS e modello.
 
 ## Salvataggio file (Fase 2)
-- [ ] Squadra → **Scarica backup**: si apre il foglio di condivisione
+- [ ] Impostazioni → **Scarica backup**: si apre il foglio di condivisione
 - [ ] «Salva su File» mostra **iCloud Drive**; il file si chiama `frisbee-backup-AAAA-MM-GG.json`
 - [ ] **Importa backup / PDF** → selettore file → scelgo il `.json` da iCloud Drive → «Importate N partite»
 - [ ] Partita → **Scarica PDF**: foglio di condivisione, «Salva su File» → PDF leggibile
@@ -33,7 +33,7 @@ Da eseguire insieme nella **Fase 4**, con l'app installata dalla schermata Home 
 
 ## Salvataggio affidabile (Fase 3)
 Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Usa dati di prova, non quelli veri.
-- [ ] Squadra → card **Salvataggio**: si vedono le righe «Memoria del telefono: attiva», «Copie automatiche: N · spazio usato …», «Ultimo backup: mai» e sotto il bottone **Copie automatiche** (a tutta larghezza, icona a orologio)
+- [ ] Impostazioni → card **Salvataggio**: si vedono le righe «Memoria del telefono: attiva», «Copie automatiche: N · spazio usato …», «Ultimo backup: mai» e sotto il bottone **Copie automatiche** (a tutta larghezza, icona a orologio)
 - [ ] Se compare «attiva · protetta» l'iPhone ha concesso l'archiviazione persistente (se non compare non è un errore)
 - [ ] **Scarica backup** → «Salva su File» → torna nell'app: «Ultimo backup» ora mostra data e ora
 - [ ] **Importa backup / PDF** → scelgo il backup appena salvato → compare **«Importare il backup?»** con i conteggi → **Unisci** → «Partite già presenti: nessuna importata.»
@@ -42,9 +42,14 @@ Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla pri
 - [ ] Chiudo l'app dal selettore, la riapro: nessun avviso, i dati ci sono
 - [ ] (facoltativo) modalità aereo: tutto quanto sopra funziona anche senza rete
 
+## Scheda Impostazioni (4ª scheda della barra in basso)
+- [ ] La barra in basso ha **quattro** schede: Partite · Generali · Squadra · **Impostazioni** (icona a ingranaggio); «Impostazioni» è scritto per intero e non è tagliato
+- [ ] Impostazioni: ci sono le card **Aspetto** (effetto vetro) e **Salvataggio**; nella scheda **Squadra** restano solo Squadre e Rosa
+- [ ] Chiudo l'app dal selettore mentre sono in Impostazioni e la riapro: si riapre lì
+
 ## Moduli ES (Fase 7) — da fare con la versione nuova (versione `a43ae570`), prima di considerarla definitiva
 Chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Serve un backup recente (**Scarica backup**) prima di cominciare. Non togliere l'icona dalla Home: cancellerebbe i dati.
-- [ ] Squadra → Salvataggio: «Versione dell'app: xxxxxxxx» è **cambiata** rispetto a prima
+- [ ] Impostazioni → Salvataggio: «Versione dell'app: xxxxxxxx» è **cambiata** rispetto a prima
 - [ ] L'app **si apre** (non resta bianca o ferma sul fondo verde) e mostra i tuoi dati: partite, giocatori, statistiche uguali a prima
 - [ ] Apro una partita, registro un'azione (es. un goal), Annulla: funziona
 - [ ] Tema chiaro/scuro, rotazione e barra in basso come prima (nessuna differenza di aspetto)
@@ -55,7 +60,7 @@ Chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima ria
 
 ## Sincronizzazione online (Fase 6) — da fare dopo aver seguito `docs/SUPABASE-GUIDA.md`
 Servono **due dispositivi** (ad esempio iPhone e un altro telefono o il computer) o, in alternativa, l'iPhone con l'app installata e Safari. Usa dati di prova.
-- [ ] Squadra → Salvataggio: compare **«Accedi per sincronizzare»**
+- [ ] Impostazioni → Salvataggio: compare **«Accedi per sincronizzare»**
 - [ ] Scrivo **email e password** (quelle create su Supabase) → Accedi → «Accesso eseguito»; con la password sbagliata compare «Email o password errate» e il campo si svuota
 - [ ] L'iPhone propone di salvare la password; sul secondo dispositivo la propone da solo
 - [ ] Nella card: «Account: …», «ultima sincronizzazione …», in alto «☁ Salvato online»
