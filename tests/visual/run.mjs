@@ -86,6 +86,11 @@ for (const cfg of CONFIGS) {
       await h.close();
       h = await createHarness({ target, seed: sc.seed, viewport: cfg.viewport, colorScheme: cfg.colorScheme });   // l'ultima: così la numerazione delle altre non cambia
       await h.act('tab', 'set'); await shot('impostazioni', true);
+      // il vetro sollevato mentre si trascina il dito sulla barra (da Impostazioni verso Generali); la schermata 25
+      const ctr = i => h.page.evaluate(i => { const r = document.querySelectorAll('#tabs .tb>button')[i].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, i);
+      const [da, a] = [await ctr(3), await ctr(1)];
+      await h.page.mouse.move(da.x, da.y); await h.page.mouse.down(); await h.page.mouse.move(a.x, a.y, { steps: 8 }); await new Promise(r => setTimeout(r, 700));   // la molla del vetro corre in tempo reale
+      await shot('barra-trascinamento'); await h.page.mouse.up();
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }
   if (h.errors.length) { failed++; console.log(`✗ [${cfg.name}] errori nella pagina: ${h.errors.slice(0, 2).join(' | ')}`); }

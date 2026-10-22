@@ -14,7 +14,7 @@ const steps = [
   ...(target === 'app' ? [['Controllo statico e struttura dei moduli (nomi, importazioni, avvio)', ['node', 'tools/lint-app.mjs']]] : []),
   ['Test unitari (logica e statistiche)', ['node', '--test', 'tests/unit/**/*.test.mjs']],
   ['Golden master (comportamento dell\'interfaccia)', ['node', 'tests/golden/run.mjs', ...extra]],
-  ...(target === 'app' ? [['Schema SQL dell\'archivio online (Postgres vero in-process)', ['node', 'tests/sql/run.mjs']], ['Sicurezza (iniezione di HTML, Content-Security-Policy)', ['node', 'tests/security/run.mjs']], ['PWA (offline, installabilità, aggiornamento)', ['node', 'tests/pwa/run.mjs']]] : []),
+  ...(target === 'app' ? [['Schema SQL dell\'archivio online (Postgres vero in-process)', ['node', 'tests/sql/run.mjs']], ['Sicurezza (iniezione di HTML, Content-Security-Policy)', ['node', 'tests/security/run.mjs']], ['PWA (offline, installabilità, aggiornamento)', ['node', 'tests/pwa/run.mjs']], ['Barra delle schede (tocco e trascinamento, gesti veri)', ['node', 'tests/barra/run.mjs']]] : []),
   ...(quick ? [] : [['Test visivi (aspetto)', ['node', 'tests/visual/run.mjs', ...extra]]])
 ];
 let bad = 0; const t0 = Date.now();

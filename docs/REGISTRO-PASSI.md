@@ -213,6 +213,11 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 
 **Pubblicazione della scheda Impostazioni:** versione `452bfe0b128d` (commit `1c7c357` su `gh-pages`, dal commit `4eeb602`). Si riconosce dalla riga «Versione dell'app: 452bfe0b» in Impostazioni → Salvataggio. Per tornare alla versione precedente (`a43ae570`, commit `ddf7261`): `git checkout -b ripristino ddf7261 && npm run publish:pages && git checkout sviluppo`.
 
+## Barra delle schede: «premi e trascina» (su richiesta dell'utente)
+- **Cosa cambia per l'utente:** tenendo il dito su una scheda della barra in basso e facendolo scorrere, il vetro si **ingrandisce come una lente** (più chiaro, con ombra e bordo luminoso) e **segue il dito**, allungandosi un poco con la velocità; l'icona sotto il dito si evidenzia e c'è un tic tattile quando si cambia scheda (dove il telefono lo permette). Al rilascio l'app va sulla scheda sotto il dito e il vetro si assesta con il rimbalzo di sempre; se si torna sulla scheda di partenza o il gesto viene interrotto, non cambia nulla. Il tocco semplice è identico a prima. Con «Riduci movimento» niente allungamento né rimbalzo.
+- **Come:** nuovo modulo `js/31a-barra-schede.js` (eventi del puntatore, `init31a` chiamata da `main.js`), poche righe di CSS in `css/05-liquid-glass.css` (stesse variabili del vetro già in uso, `--pill-up` nuova), nessuna modifica alla logica delle schede.
+- **Test:** nuovo `tests/barra/run.mjs` (37 controlli, mouse e tocco, chiaro/scuro e «Riduci movimento»; 10 difetti introdotti a mano nel modulo, tutti rilevati dopo aver rinforzato 2 controlli); nuova schermata 25 «barra-trascinamento» (3 formati); tutte le altre schermate e gli scenari restano **identici**, senza approvazioni di baseline oltre alla schermata nuova.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

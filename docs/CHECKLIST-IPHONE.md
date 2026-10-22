@@ -47,6 +47,14 @@ Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla pri
 - [ ] Impostazioni: ci sono le card **Aspetto** (effetto vetro) e **Salvataggio**; nella scheda **Squadra** restano solo Squadre e Rosa
 - [ ] Chiudo l'app dal selettore mentre sono in Impostazioni e la riapro: si riapre lì
 
+## Barra delle schede: premi e trascina
+- [ ] Tengo il dito su una scheda e lo faccio scorrere verso un'altra: il **vetro si ingrandisce** e mi **segue**; l'icona sotto il dito diventa verde
+- [ ] Alzo il dito: l'app va sulla scheda scelta e il vetro si assesta con il rimbalzo
+- [ ] Alzo il dito tornando sulla scheda di partenza: non cambia niente e il vetro torna al suo posto
+- [ ] Un tocco normale su una scheda funziona come prima (il vetro scivola e si allunga)
+- [ ] Mentre trascino la pagina non scorre; nessuna selezione di testo né menu di sistema sulla barra
+- [ ] Con **Riduci movimento** attivo (Impostazioni iOS → Accessibilità → Movimento) niente rimbalzo né allungamento, ma il trascinamento funziona
+
 ## Moduli ES (Fase 7) — da fare con la versione nuova (versione `a43ae570`), prima di considerarla definitiva
 Chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Serve un backup recente (**Scarica backup**) prima di cominciare. Non togliere l'icona dalla Home: cancellerebbe i dati.
 - [ ] Impostazioni → Salvataggio: «Versione dell'app: xxxxxxxx» è **cambiata** rispetto a prima

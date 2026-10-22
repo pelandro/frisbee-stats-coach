@@ -19,6 +19,15 @@
 .tabs svg{width:27px;height:27px;transition:transform var(--spr-smooth-d) var(--spr-smooth)}
 .tabs button span{display:block;line-height:1.15;max-height:14px;overflow:hidden;white-space:nowrap;transition:opacity .22s ease,max-height var(--spr-smooth-d) var(--spr-smooth)}
 #tpill{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:999px;background:var(--pill);box-shadow:inset 0 1px 0 var(--pill-rim),inset 0 0 0 .5px rgba(0,0,0,.03);pointer-events:none;z-index:0;transform-origin:50% 50%}
+/* premi e trascina (js/31a-barra-schede.js): il vetro si solleva come una lente e segue il dito */
+:root{--pill-up:rgba(255,255,255,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pill-up:rgba(255,255,255,.24)}}
+:root[data-theme="dark"]{--pill-up:rgba(255,255,255,.24)}
+.tabs{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tabs.tbdrag #tpill{transform:scale(1.16,1.22);background:var(--pill-up);box-shadow:inset 0 1px 0 var(--pill-rim),inset 0 0 0 .5px rgba(255,255,255,.3),0 8px 22px rgba(0,0,0,.18),0 2px 5px rgba(0,0,0,.12);transition:transform var(--spr-bouncy-d) var(--spr-bouncy),background-color .2s,box-shadow .25s}
+.tabs.tbdrag button:active{transform:none}.tabs.tbdrag button.prs::before{opacity:0}   /* niente alone di luce sulla scheda da cui si è partiti */
+.tabs.tbdrag button.hv{color:var(--ac)}
+.tabs.tbdrag button.hv svg{transform:scale(1.08)}
 .tabs.tbmin{width:min(calc(100% - 30px),236px);bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}
 .tabs.tbmin.two{width:min(calc(100% - 30px),168px)}
 .tabs.tbmin button{min-height:42px}

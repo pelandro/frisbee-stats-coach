@@ -32,6 +32,7 @@ Serve **Node ≥ 20** (`npm install`; se manca il browser per i test: `npx playw
 |---|---|
 | `npm run serve` | Serve `app/` in locale (http://localhost:…/app/index.html) |
 | `npm test` | **Tutta la suite** (~2 minuti): controllo statico e struttura dei moduli, unitari, scenari nel browser, schema SQL, sicurezza, PWA, screenshot |
+| `npm run test:barra` | Barra delle schede con gesti veri: tocco e «premi e trascina» |
 | `npm run test:quick` | Come sopra senza screenshot |
 | `npm run build` | Prepara `dist/` (copia di `app/` con versione e precache nel service worker) |
 | `npm run publish:pages` | Pubblica `dist/` sul ramo `gh-pages` (da lì Cloudflare aggiorna il sito) |
@@ -50,7 +51,7 @@ Tutti i comandi e come si leggono i risultati: [`docs/TEST.md`](docs/TEST.md).
 
 | Cartella | Contenuto |
 |---|---|
-| `app/` | **L'app**: `index.html`, `css/` (14 file), `js/` (51 moduli ES: `main.js` li carica e avvia), `sw.js`, `manifest.webmanifest`, `sync-config.js`, `icons/`, `_headers` |
+| `app/` | **L'app**: `index.html`, `css/` (14 file), `js/` (52 moduli ES: `main.js` li carica e avvia), `sw.js`, `manifest.webmanifest`, `sync-config.js`, `icons/`, `_headers` |
 | `original/` | Copia **congelata** dell'app originale (file unico, ex Artifact) con `SHA256SUMS.txt` |
 | `docs/` | Documentazione (indice qui sotto), schema SQL in `docs/supabase/`, prototipi dell'analisi iniziale |
 | `tests/` | Test: `unit/`, `golden/` (scenari nel browser), `visual/`, `pwa/`, `security/`, `sql/`, `fixtures/`, `helpers/` (servizio online finto) |
