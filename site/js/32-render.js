@@ -28,14 +28,14 @@ export function render(){
  let g=S.gid?G():null;if(S.gid&&!g){S.gid=null;S.tab='home';g=null}
  if(UI.CFM&&!cfmOk())UI.CFM=null;
  fixP(g);
- const tb=S.nf?[]:g?[['game','Partita'],['stats','Statistiche']]:[['home','Partite'],['all','Generali'],['team','Squadra']];
+ const tb=S.nf?[]:g?[['game','Partita'],['stats','Statistiche']]:[['home','Partite'],['all','Generali'],['team','Squadra'],['set','Impostazioni']];
  const te=document.getElementById('tabs');te.style.display=tb.length?'':'none';
  {const n=tb.length,ai=tb.findIndex(x=>x[0]===S.tab),tk=tb.map(x=>x[0]).join();te.classList.toggle('two',n===2);
   te.innerHTML=`<div class="tb">${ai>=0?`<i id="tpill" style="left:${100/n*ai}%;width:${100/n}%"></i>`:''}${tb.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?'act':''}${S.tab===k&&UI.NAV==='fade'?' tpop':''}" aria-current="${S.tab===k?'page':'false'}">${ICN[k]||''}<span>${l}</span></button>`).join('')}</div>`;
   if(ai>=0&&UI.PILL&&UI.PILL.k===tk&&UI.PILL.i!==ai&&!RM()){const p=document.getElementById('tpill');if(p)gelMove(p,100/n*UI.PILL.i,100/n,100/n*ai,100/n,'%')}
   UI.PILL=ai>=0?{k:tk,i:ai}:null}
- let h=UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml()+lookCard()+saveCard():S.tab==='all'?allHtml():homeX();
- const LT=UI.PLY?null:S.nf?'Nuova partita':g?null:S.tab==='team'?'Squadra':S.tab==='all'?'Generali':(S.evId&&S.events.some(e=>e.id===S.evId))?null:'Partite';
+ let h=UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml():S.tab==='set'?lookCard()+saveCard():S.tab==='all'?allHtml():homeX();
+ const LT=UI.PLY?null:S.nf?'Nuova partita':g?null:S.tab==='team'?'Squadra':S.tab==='set'?'Impostazioni':S.tab==='all'?'Generali':(S.evId&&S.events.some(e=>e.id===S.evId))?null:'Partite';
  if(LT)h=(S.nf&&!UI.PLY?'<button class="back" data-a="nfx">Annulla</button>':'')+(LT==='Squadra'?`<div class="lt ltr" data-t="Squadra"><span>Squadra</span><button data-a="edm">${UI.EDM?'Fine':'Modifica'}</button></div>`:`<div class="lt">${LT}</div>`)+h;
  if(UI.P&&g)h+=pickerHtml(g);else if(UI.CFM)h+=cfmHtml();else if(UI.SHEET)h+=sheetHtml();
  const app=document.getElementById('app'),om=app.querySelector('.modal'),ob=om?[...om.querySelectorAll('.sheet .row>b')].map(x=>x.textContent):null,osh=om&&om.querySelector('.sheet'),oh=osh?osh.getBoundingClientRect().height:0;app.innerHTML=h;UI.PENDR=false;

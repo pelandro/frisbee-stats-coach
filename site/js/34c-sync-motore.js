@@ -120,7 +120,7 @@ export async function syLinkMerge(){
 /* ---- quando e come ---- */
 const syVisible=()=>typeof document==='undefined'||!document.visibilityState||document.visibilityState==='visible';
 const syOnline=()=>typeof navigator==='undefined'||navigator.onLine!==false;
-function syRedraw(force){try{if(force||(!S.gid&&!S.nf&&(S.tab==='home'||S.tab==='team')&&!UI.P&&!UI.CFM&&!UI.SHEET))renderKeep()}catch(e){}}
+function syRedraw(force){try{if(force||(!S.gid&&!S.nf&&(S.tab==='home'||S.tab==='team'||S.tab==='set')&&!UI.P&&!UI.CFM&&!UI.SHEET))renderKeep()}catch(e){}}
 function syStatus(){if(syOn()&&!syIn()){SYS.cloud='off';SYS.cloudErr=SY.expired?'accesso scaduto: accedi di nuovo':'accedi per attivarlo'}}   /* testi di stato già esistenti (cloud/cloudErr) */
 export async function syncNow(mode){
  if(!syIn()||SYS.SAVELOCK||SY.ask)return;
