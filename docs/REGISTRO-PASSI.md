@@ -220,6 +220,13 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 
 **Pubblicazione di «premi e trascina»:** versione `cb779efe6542` (commit `d432dcf` su `gh-pages`, dal commit `4fbd94a`). Si riconosce dalla riga «Versione dell'app: cb779efe» in Impostazioni → Salvataggio. Per tornare alla versione precedente (`452bfe0b`, commit `4eeb602`): `git checkout -b ripristino 4eeb602 && npm run publish:pages && git checkout sviluppo`.
 
+## Vetro liquido (Liquid Glass di iOS 26) sulla barra delle schede (su richiesta dell'utente) — in prova, NON pubblicato
+- **Analisi di LiquidLens** (licenza **MIT**, CSS/JS senza dipendenze nel pacchetto `core`; rifrazione = filtro SVG `feImage` + `feDisplacementMap` dentro `backdrop-filter`, **solo Chromium**; costo: la mappa è O(larghezza × altezza) e il filtro lavora per pixel, quindi va tenuto su elementi piccoli e con poca sfocatura). Presi solo il calcolo della mappa di spostamento e la struttura del filtro, riscritti nel modulo; niente React, niente pacchetti, niente CDN. Avviso di licenza in `docs/LICENZE-TERZE-PARTI.md`.
+- **Cosa cambia per l'utente:** solo l'aspetto della barra delle schede, con tre livelli automatici (Chromium/Android: rifrazione dei bordi + aberrazione cromatica; Safari/iPhone: vetro in solo CSS; «riduci trasparenza»: superficie piena). Logica, dati, statistiche, sincronizzazione e gesti non cambiano. Dettagli e regole imparate: `docs/ARCHITETTURA.md` §4a.
+- **File:** `css/15-vetro-liquido.css` (nuovo, variabili `--lg-*`), `js/31b-vetro.js` (nuovo, `init31b` in `main.js`), un `<link>` in `index.html`. Test: `tests/vetro/run.mjs` (24 controlli, in `npm test`), scenari invariati, screenshot approvati con motivo solo dove compare la barra.
+- **Punto di ritorno:** tag locale `checkpoint-prima-liquid-glass` (commit `af6c6b0`); il lavoro sta sul ramo `liquid-glass`, non unito a `sviluppo` e non pubblicato.
+- **Da fare dopo il via dell'utente:** estendere il materiale a popup, intestazioni, menu e bottoni principali (non a tabelle, statistiche e grafici); prove su iPhone e Android veri (`docs/CHECKLIST-IPHONE.md`).
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

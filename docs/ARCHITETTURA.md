@@ -33,7 +33,7 @@ Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `
 
 **Avvio vero:** i moduli vengono valutati → `init02a()` … `init39()` (ascoltatori, lettura dell'archivio, ritocchi ai dati) → `init40()` (`render()`, avvio delle copie e della sincronizzazione) → `init41()` (registra il service worker). `main.js` è «differito» dal browser: parte dopo che la pagina è stata letta (come gli script in fondo alla pagina di prima).
 
-## 3. Mappa dei file di `app/js/` (52 moduli)
+## 3. Mappa dei file di `app/js/` (53 moduli)
 
 | Fascia | File | Contenuto |
 |---|---|---|
@@ -43,7 +43,7 @@ Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `
 | **Stato** | `03-stato-dati` · `04-tema` · `05-helper-partita` | Oggetto `S`, normalizzazione e migrazioni, tema e colori, `save()`/`G()`/`nm()` |
 | **Regole e calcoli** | `06-regole-partita` · `07-statistiche` · `24-regole-mixed` · `29-regole-varie` · `36-regole-modifica` · `16-aggregati-linee` · `26-filtri` · `27-statistiche-avanzate` | Punteggio, possesso, undo, timeout, half; statistiche per giocatore e squadra; regole del Mixed; aggregati su più partite, linee, filtri |
 | **Viste** | `08-vista-home` · `09-vista-squadra` · `10-vista-nuova-partita` · `11-vista-partita` · `12-vista-statistiche` · `18-vista-andamento` · `19-vista-generali` · `23-vista-partita-finita` · `25-vista-recap` · `28-vista-linea` · `35-vista-tabella-giocatori` · `37-vista-modifica` · `17-stati-vuoti` · `13-aiuto` | Ogni schermata è una funzione che restituisce HTML (`homeX`, `gameHtml`, `statsHtml`, `allHtml`, `teamHtml`…) |
-| **Interazione** | `14-scorrimento-menu` · `15-conferme-selettori` · `21-avvisi` · `31-effetti` · `31a-barra-schede` · `38-azioni-modifica` · `39-gestori-input` · `33-gestore-click` | Menu e righe a scorrimento, pannello di conferma e selettori, avvisi (`toast`), effetti e vibrazione, gestione di input/trascinamento, **gestore dei tocchi** |
+| **Interazione** | `14-scorrimento-menu` · `15-conferme-selettori` · `21-avvisi` · `31-effetti` · `31a-barra-schede` · `31b-vetro` · `38-azioni-modifica` · `39-gestori-input` · `33-gestore-click` | Menu e righe a scorrimento, pannello di conferma e selettori, avvisi (`toast`), effetti e vibrazione, trascinamento sulla barra delle schede, **vetro liquido** (livello e rifrazione della barra, §4a), gestione di input/trascinamento, **gestore dei tocchi** |
 | **Disegno** | `30-icone-navigazione` · `32-render` | Icone SVG, barra di navigazione, `render()`, scorrimento |
 | **Esportazione** | `20-report` · `22-esporta-pdf` | Report e testo; generatore PDF proprio (`MiniPDF`, senza librerie) con il backup incorporato |
 | **Salvataggio e dati** | `34-persistenza-cloud` · `34a-backup-importa` · `36a-archivio-pannelli` | Card Aspetto e Salvataggio (mostrate nella scheda **Impostazioni**, non in Squadra), backup v2 e importazione sicura, fogli dell'archivio (dati illeggibili, copie, ripristino) |
@@ -60,6 +60,35 @@ Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` 
 4. **Pannelli:** `UI.P` (selettore), `UI.CFM` (conferma `cfmHtml`), `UI.SHEET` (fogli di archivio e sincronizzazione, stesso stile della conferma). Un pannello con `lock` obbliga a scegliere (non si chiude toccando fuori).
 5. **Regola per chi aggiunge un'azione:** nuovo `data-a="nome"` nel template della vista → nuovo ramo `else if(a==='nome')` nel gestore → se serve, la funzione che fa il lavoro. Il test `golden` calcola da solo l'elenco delle azioni dell'interfaccia e **richiede che ognuna sia toccata da almeno uno scenario**.
 6. **Tutto ciò che viene da dati esterni va in `esc()`** quando finisce nell'HTML (nomi, note). Gli identificativi no, perché non possono contenere caratteri speciali: li garantisce la pulizia in importazione e sincronizzazione (§8).
+
+## 4a. Vetro liquido (Liquid Glass di iOS 26) sulla barra delle schede
+
+Foglio `css/15-vetro-liquido.css` (materiale e variabili) + modulo `js/31b-vetro.js` (sceglie il livello e, dove serve, aggiunge la rifrazione). Per ora vale **solo per la barra delle schede** (`#tabs`); gli altri componenti non sono stati toccati.
+
+**Tre livelli, scelti all'avvio e scritti su `<html data-lg="…">`** (si cambiano a caldo se cambia «riduci trasparenza» o «aumenta contrasto»):
+
+| Livello | Dove | Cosa fa |
+|---|---|---|
+| `refract` | Chromium (Chrome, Android, Edge) | CSS + **filtro SVG sul fondo**: ai bordi della barra il fondo viene spostato come da una lente convessa (legge di Snell), con una piccola **aberrazione cromatica** (3 passate sfalsate sui canali R, G, B) |
+| `css` | Safari/WebKit (iPhone), Firefox, il resto | Solo CSS: sfocatura, saturazione, luminosità, tinta, riflesso speculare sul bordo alto, bagliore interno, frange colorate sui lati, filo luminoso, ombra di profondità. **WebKit non applica i filtri SVG al fondo (`backdrop-filter`)**: lì non si prova nemmeno, per non perdere la sfocatura |
+| `solid` | «Riduci trasparenza» attivo, nessun `backdrop-filter`, `?vetro=solid` | Superficie opaca e leggibile, nessun lavoro per la GPU |
+
+I dispositivi molto lenti (≤ 2 GB di memoria o ≤ 2 core) o col risparmio dati scendono da `refract` a `css`. Per provare a mano un livello: aggiungere all'indirizzo `?vetro=refract`, `?vetro=css` o `?vetro=solid` (con «riduci trasparenza» attivo vince sempre `solid`).
+
+**Variabili di regolazione** (in `:root`, sovrascrivibili): `--lg-blur-k` (quanta sfocatura dell'impostazione «Effetto vetro» si usa), `--lg-sat`, `--lg-bri`, `--lg-tint-k` (tinta), `--lg-spec` (riflessi), `--lg-refr` (spostamento massimo ai bordi, px), `--lg-bezel` (spessore della fascia che rifrange, px), `--lg-ca` (aberrazione cromatica, 0 = spenta), `--lg-dir` (verso della rifrazione), `--lg-chroma-cool/warm` (frange). Lo slider «Effetto vetro» in Impostazioni continua a comandare sfocatura e tinta.
+
+**Come funziona il livello `refract`:** `31b-vetro.js` disegna in un canvas la *mappa di spostamento* (R = spostamento in x, G = in y, 128 = nessuno; profilo di bordo «squircle»; adattata da LiquidLens, MIT: `docs/LICENZE-TERZE-PARTI.md`), la mette in un `<filter id="lg-bar">` dentro un `<svg>` nascosto (`feImage` + `feDisplacementMap`) e aggiunge, con un `<style id="lg-style">` creato da JavaScript, la regola `backdrop-filter: blur() saturate() brightness() url(#lg-bar)` sulla barra. Il calcolo costa pochi millisecondi (6,6 ms per 360×64 px) e si rifà solo quando la barra cambia misura (si rimpicciolisce scorrendo, scheda in più, rotazione): durante la transizione la mappa si stira, a transizione finita si ricalcola.
+
+**Regole imparate misurando Chromium (non toccare senza rifare le prove di `tests/vetro`):**
+1. Il `url()` **non sta mai nei fogli di stile**, solo nella regola creata da JavaScript su Chromium: WebKit, davanti a un `url()` in `backdrop-filter`, scarterebbe tutta la proprietà e perderebbe anche la sfocatura.
+2. Il vetro sta **sulla barra stessa, non su `::before`**: `#tabs` ha un `view-transition-name`, che per Chromium è una «radice del fondo» e un figlio non vedrebbe più la pagina dietro (si vedrebbe il contenuto nitido, non sfocato).
+3. Nel livello `refract` la barra ha **solo ombre interne**: Chromium dispone la mappa del filtro a partire dal bordo dell'*ombra esterna*, e con un'ombra sullo stesso elemento la mappa scivola, la lente non coincide con i bordi e restano fasce non rifratte. L'ombra di profondità la porta `#lg-sombra`, un div gemello dietro la barra, creato e riallineato da `31b-vetro.js` (a ogni misura e a ogni fotogramma delle transizioni).
+4. La bitmap della mappa deve essere **grande quanto la barra** (Chromium disegna le bitmap di `feImage` alla dimensione naturale, ignorando `width`/`height`); se va rimpicciolita (elementi grandi, tetto di 640 px) la si avvolge in un SVG della misura giusta.
+5. Il livello `css` approssima quello che farà WebKit, ma **non è stato provato su Safari vero**: va visto su iPhone (checklist).
+
+**Accessibilità:** `prefers-reduced-transparency` → livello `solid`; `prefers-contrast: more` → superficie piena con bordo marcato; i movimenti sono quelli già esistenti della barra (`prefers-reduced-motion` già rispettato da `31a-barra-schede.js` e dal CSS). **Tacche:** la larghezza della barra sottrae i margini di sicurezza laterali (`env(safe-area-inset-left/right)`).
+
+**Offline e aggiornamenti:** nessuna risorsa esterna. `css/15-vetro-liquido.css` e `js/31b-vetro.js` sono file normali di `app/`: finiscono da soli nell'elenco del service worker (la versione è l'impronta del contenuto), quindi la prima apertura dopo la pubblicazione li scarica e la barra funziona senza rete.
 
 ## 5. Salvataggio a strati
 

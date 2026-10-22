@@ -55,6 +55,18 @@ Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla pri
 - [ ] Mentre trascino la pagina non scorre; nessuna selezione di testo né menu di sistema sulla barra
 - [ ] Con **Riduci movimento** attivo (Impostazioni iOS → Accessibilità → Movimento) niente rimbalzo né allungamento, ma il trascinamento funziona
 
+## Vetro liquido sulla barra delle schede (iPhone **e** Android) — solo la barra, per ora
+Safari/WebKit e i telefoni veri **non si possono provare dall'ambiente di sviluppo**: il livello «css» (iPhone) è stato solo approssimato in Chromium. Va visto a occhio.
+- [ ] **iPhone:** la barra sembra vetro: il contenuto dietro (liste, tabelle, grafici scorrendo) si vede **sfocato e più saturo**, con un filo di luce sul bordo alto e sulle curve, un leggero bagliore in alto a sinistra e un'ombra morbida; scorrendo la pagina niente scatti né sfarfallii
+- [ ] **iPhone:** nessun alone, bordo spezzato o rettangolo diverso attorno alla barra; le icone e le scritte restano leggibili sia su fondo chiaro sia su fondo scuro dietro la barra
+- [ ] **iPhone:** tema chiaro e scuro (Impostazioni iOS → Schermo) e **slider «Effetto vetro»** in Impostazioni: la barra cambia di conseguenza
+- [ ] **iPhone:** Impostazioni iOS → Accessibilità → Schermo e dimensioni testo → **Riduci trasparenza**: la barra diventa piena e leggibile (anche con l'app già aperta, rientrando); **Aumenta contrasto**: bordo più marcato
+- [ ] **iPhone in orizzontale** (con tacca): la barra non arriva sotto la tacca né agli angoli arrotondati
+- [ ] **iPhone:** «premi e trascina», scorrimento della barra che si rimpicciolisce e passaggio fra le schede: ancora fluidi, come prima
+- [ ] **Android (Chrome, app installata):** oltre a quanto sopra, ai **bordi della barra** il fondo appare **deviato come da una lente**, con una leggera frangia di colore; niente rettangolo o bande diverse dal vetro; la barra che si rimpicciolisce scorrendo e il trascinamento restano fluidi
+- [ ] **Android:** con «Rimuovi animazioni»/risparmio energetico attivi la barra resta leggibile; telefono lento o sotto stress: se scatta, dimmelo (si può passare al livello senza rifrazione)
+- [ ] **Aiuto per le prove:** aggiungendo all'indirizzo `?vetro=css`, `?vetro=refract` o `?vetro=solid` si forza un livello (in Safari `refract` viene ignorato); la versione dell'app è in Impostazioni → Salvataggio
+
 ## Moduli ES (Fase 7) — da fare con la versione nuova (versione `a43ae570`), prima di considerarla definitiva
 Chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Serve un backup recente (**Scarica backup**) prima di cominciare. Non togliere l'icona dalla Home: cancellerebbe i dati.
 - [ ] Impostazioni → Salvataggio: «Versione dell'app: xxxxxxxx» è **cambiata** rispetto a prima
