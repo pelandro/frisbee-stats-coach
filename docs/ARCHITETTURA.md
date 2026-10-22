@@ -63,7 +63,7 @@ Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` 
 
 ## 4a. Vetro liquido (Liquid Glass di iOS 26) sulla barra delle schede
 
-Foglio `css/15-vetro-liquido.css` (materiale e variabili) + modulo `js/31b-vetro.js` (sceglie il livello e, dove serve, aggiunge la rifrazione). Per ora vale **solo per la barra delle schede** (`#tabs`); gli altri componenti non sono stati toccati.
+Foglio `css/15-vetro-liquido.css` (materiale e variabili) + modulo `js/31b-vetro.js` (sceglie il livello e, dove serve, aggiunge la rifrazione). Si carica dopo gli altri fogli e ne **rifà il materiale** (colori, luci, bordi, sfocature) senza toccare misure, struttura HTML, logica o flussi.
 
 **Tre livelli, scelti all'avvio e scritti su `<html data-lg="…">`** (si cambiano a caldo se cambia «riduci trasparenza» o «aumenta contrasto»):
 
@@ -75,7 +75,20 @@ Foglio `css/15-vetro-liquido.css` (materiale e variabili) + modulo `js/31b-vetro
 
 I dispositivi molto lenti (≤ 2 GB di memoria o ≤ 2 core) o col risparmio dati scendono da `refract` a `css`. Per provare a mano un livello: aggiungere all'indirizzo `?vetro=refract`, `?vetro=css` o `?vetro=solid` (con «riduci trasparenza» attivo vince sempre `solid`).
 
-**Variabili di regolazione** (in `:root`, sovrascrivibili): `--lg-blur-k` (quanta sfocatura dell'impostazione «Effetto vetro» si usa), `--lg-sat`, `--lg-bri`, `--lg-tint-k` (tinta), `--lg-spec` (riflessi), `--lg-refr` (spostamento massimo ai bordi, px), `--lg-bezel` (spessore della fascia che rifrange, px), `--lg-ca` (aberrazione cromatica, 0 = spenta), `--lg-dir` (verso della rifrazione), `--lg-chroma-cool/warm` (frange). Lo slider «Effetto vetro» in Impostazioni continua a comandare sfocatura e tinta.
+**Dove si applica e come** (tutto il resto — schede, tabelle, statistiche, grafici, righe, campi di testo — resta com'era, per leggibilità):
+
+| Componente | Trattamento | Rifrazione |
+|---|---|---|
+| Barra delle schede (`.tabs`) | vetro completo: sfocatura, saturazione, luminosità, tinta, riflesso, bagliore, frange di colore, ombra | **sì** (livello `refract`) |
+| Pannelli dal basso (`.sheet`), avviso (`#toast`), menu contestuale (`.ctxm`) | stesso materiale in solo CSS (`--lg-glow`, `--lg-sheen`, `--lg-edge-lit`, filo luminoso `--lg-rim`) | no |
+| Barre in alto e intestazioni (`#nb`, `.hdr`) | restano barre piene con sfumatura verso il basso (come lo «scroll edge» di iOS 26); sfocatura e saturazione ora seguono le variabili | no |
+| Controllo segmentato fisso (`.vbar .segc`), «mostra altro» (`.moreb.on`), pulsante fisso disattivato (`button.stick:disabled`) | vetro con sfocatura + luci e bordi | no |
+| Pulsanti tondi indietro/strumenti (`button.back`, `#nb .nbb`, `.ltr>button`) | vetro «dipinto» (luci e bordi; dentro le barre non possono sfocare la pagina, perché le barre sono già un fondo sfocato) | no |
+| Pulsanti principali (`button.pri`, Goal, Pull; non i disattivati) | riflesso in alto a sinistra + filo luminoso (`::after`); colori e ombre come prima | no |
+
+**Perché la rifrazione solo sulla barra:** la mappa si calcola e il filtro lavora per pixel, quindi il costo cresce con la superficie; pannelli, avviso e menu sono grandi e si muovono mentre appaiono (scatti e batteria). I controlli piccoli e quelli dentro le barre (che sono un fondo sfocato, quindi non vedono la pagina) o vengono ridisegnati a ogni schermata o non potrebbero sfocare: darebbero un guadagno minimo a un costo e a un rischio alti (le regole sotto valgono per ognuno). Se in futuro servisse, andrebbe fatta con un filtro per misura (`lg-LxA`) su uno pseudo-elemento senza ombre.
+
+**Variabili di regolazione** (in `:root`, sovrascrivibili): `--lg-blur-k` (quanta sfocatura dell'impostazione «Effetto vetro» si usa), `--lg-sat`, `--lg-bri`, `--lg-tint-k` (tinta), `--lg-spec` (riflessi), `--lg-refr` (spostamento massimo ai bordi, px), `--lg-bezel` (spessore della fascia che rifrange, px), `--lg-ca` (aberrazione cromatica, 0 = spenta), `--lg-dir` (verso della rifrazione), `--lg-chroma-cool/warm` (frange). I fattori `--lg-lens-blur` e `--lg-lens-tint` (.32 e .72 nel livello `refract`, 1 altrove) riducono sfocatura e tinta **solo della barra con la lente**: pannelli e menu usano sempre la sfocatura piena. Lo slider «Effetto vetro» in Impostazioni continua a comandare sfocatura e tinta.
 
 **Come funziona il livello `refract`:** `31b-vetro.js` disegna in un canvas la *mappa di spostamento* (R = spostamento in x, G = in y, 128 = nessuno; profilo di bordo «squircle»; adattata da LiquidLens, MIT: `docs/LICENZE-TERZE-PARTI.md`), la mette in un `<filter id="lg-bar">` dentro un `<svg>` nascosto (`feImage` + `feDisplacementMap`) e aggiunge, con un `<style id="lg-style">` creato da JavaScript, la regola `backdrop-filter: blur() saturate() brightness() url(#lg-bar)` sulla barra. Il calcolo costa pochi millisecondi (6,6 ms per 360×64 px) e si rifà solo quando la barra cambia misura (si rimpicciolisce scorrendo, scheda in più, rotazione): durante la transizione la mappa si stira, a transizione finita si ricalcola.
 
@@ -86,7 +99,7 @@ I dispositivi molto lenti (≤ 2 GB di memoria o ≤ 2 core) o col risparmio dat
 4. La bitmap della mappa deve essere **grande quanto la barra** (Chromium disegna le bitmap di `feImage` alla dimensione naturale, ignorando `width`/`height`); se va rimpicciolita (elementi grandi, tetto di 640 px) la si avvolge in un SVG della misura giusta.
 5. Il livello `css` approssima quello che farà WebKit, ma **non è stato provato su Safari vero**: va visto su iPhone (checklist).
 
-**Accessibilità:** `prefers-reduced-transparency` → livello `solid`; `prefers-contrast: more` → superficie piena con bordo marcato; i movimenti sono quelli già esistenti della barra (`prefers-reduced-motion` già rispettato da `31a-barra-schede.js` e dal CSS). **Tacche:** la larghezza della barra sottrae i margini di sicurezza laterali (`env(safe-area-inset-left/right)`).
+**Accessibilità:** `prefers-reduced-transparency` → livello `solid` (tutti i componenti diventano superfici piene, senza sfocatura); `prefers-contrast: more` → superfici piene con bordo marcato, niente riflessi, niente filo luminoso sui pulsanti; i movimenti sono quelli già esistenti della barra (`prefers-reduced-motion` già rispettato da `31a-barra-schede.js` e dal CSS). **Tacche:** la larghezza della barra sottrae i margini di sicurezza laterali (`env(safe-area-inset-left/right)`).
 
 **Offline e aggiornamenti:** nessuna risorsa esterna. `css/15-vetro-liquido.css` e `js/31b-vetro.js` sono file normali di `app/`: finiscono da soli nell'elenco del service worker (la versione è l'impronta del contenuto), quindi la prima apertura dopo la pubblicazione li scarica e la barra funziona senza rete.
 

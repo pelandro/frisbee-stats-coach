@@ -76,7 +76,7 @@ function applica(){
  LV=livello();document.documentElement.setAttribute('data-lg',LV);
  let st=document.getElementById('lg-style'),sh=document.getElementById('lg-sombra');const te=document.getElementById('tabs');
  if(LV==='refract'&&te){ricalcola();
-  if(!st){st=document.createElement('style');st.id='lg-style';st.textContent='html[data-lg="refract"] .tabs{-webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bri)) url(#'+FID+');backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bri)) url(#'+FID+')}';document.head.appendChild(st)}
+  if(!st){st=document.createElement('style');st.id='lg-style';st.textContent='html[data-lg="refract"] .tabs{-webkit-backdrop-filter:blur(var(--lg-blur-lens)) saturate(var(--lg-sat)) brightness(var(--lg-bri)) url(#'+FID+');backdrop-filter:blur(var(--lg-blur-lens)) saturate(var(--lg-sat)) brightness(var(--lg-bri)) url(#'+FID+')}';document.head.appendChild(st)}
   if(!sh){sh=document.createElement('div');sh.id='lg-sombra';sh.className='lg-sombra';sh.setAttribute('aria-hidden','true');te.parentNode.insertBefore(sh,te)}
   sombra()}
  else{if(st)st.remove();if(sh)sh.remove();clearTimeout(TMV)}}

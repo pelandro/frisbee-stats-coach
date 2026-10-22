@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium, devices } from 'playwright';
 import { startServer } from '../../tools/serve.mjs';
 import { decodePng } from '../visual/png.mjs';
+import { makeRoster, makeState, genGame, gid, BASE_TS } from '../fixtures/builders.mjs';
 
 const ROOT = process.env.APP_ROOT ? path.resolve(process.env.APP_ROOT) : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const srv = await startServer(0, ROOT), browser = await chromium.launch();
@@ -16,10 +17,11 @@ const ok = (name, cond, detail = '') => { n++; if (cond) console.log(`  ✓ ${na
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const URL0 = srv.url + '/app/index.html';
 
-async function open(query = '', { media = [], scheme = 'light', dpr = 1, viewport = { width: 390, height: 844 } } = {}) {
+async function open(query = '', { media = [], scheme = 'light', dpr = 1, viewport = { width: 390, height: 844 }, seed = null } = {}) {
   const ctx = await browser.newContext({ ...devices['iPhone 14'], viewport, deviceScaleFactor: dpr, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: 'no-preference' });
   const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', e => errs.push('pageerror: ' + e.message)); page.on('console', m => m.type() === 'error' && errs.push('console: ' + m.text()));
+  if (seed) await page.addInitScript(x => { try { if (!sessionStorage.getItem('__s')) { localStorage.setItem('ult-stats2', x); sessionStorage.setItem('__s', '1'); } } catch (e) {} }, JSON.stringify(seed));
   await page.addInitScript(() => { window.__csp = 0; document.addEventListener('securitypolicyviolation', () => { window.__csp++; }); });
   const cdp = await ctx.newCDPSession(page);
   if (media.length) await cdp.send('Emulation.setEmulatedMedia', { features: media });
@@ -102,7 +104,7 @@ for (const scheme of ['light', 'dark']) {
 // (Con la mappa fuori posto — successe con un'ombra esterna sullo stesso elemento — la griglia dietro la barra risultava spostata e sfocata a macchie.)
 async function centro(query) {
   const t = await open(query, { dpr: 2 });
-  await t.page.evaluate(() => { document.documentElement.style.setProperty('--lg-blur-k', '.32'); document.documentElement.style.setProperty('--lg-tint-k', '.72'); window.dispatchEvent(new Event('resize'));
+  await t.page.evaluate(() => { for (const [k, v] of [['--lg-blur-k', '.32'], ['--lg-tint-k', '.72'], ['--lg-lens-blur', '1'], ['--lg-lens-tint', '1']]) document.documentElement.style.setProperty(k, v); window.dispatchEvent(new Event('resize'));
     const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:200px;z-index:5;background:repeating-linear-gradient(90deg,#0c7a55 0 5px,transparent 5px 22px),repeating-linear-gradient(0deg,#e0457b 0 4px,transparent 4px 18px),#fff'; document.body.appendChild(d); }); await sleep(900);
   const r = await t.page.evaluate(() => { const b = document.getElementById('tabs').getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
   const png = decodePng(await t.page.screenshot()); await t.ctx.close(); return { png, r };
@@ -131,6 +133,67 @@ async function specchio(query) {
 }
 { const e = await specchio('?vetro=refract'), e0 = await specchio('?vetro=css');
   ok(`allineamento verticale: le righe in alto e in basso della barra sono speculari (scarto ${e.toFixed(2)}/255 con la rifrazione, ${e0.toFixed(2)} senza; soglia: poco più del css)`, e <= e0 + 4, `${e.toFixed(2)} vs ${e0.toFixed(2)}`); }
+
+// Pannelli, avviso e menu contestuale: materiale in solo CSS (nessuna rifrazione: sono grandi e si muovono), uguale su tutti i livelli.
+const roster = makeRoster(8), SEED = makeState({ roster, games: [genGame({ id: gid(1), roster, date: '20/10/2026', startTs: BASE_TS, name: 'vs Torino', seed: 5, nPoints: 6, live: true })], events: [], teams: [] });
+const popup = page => page.evaluate(() => {
+  if (!document.getElementById('toast')) { const t = document.createElement('div'); t.id = 'toast'; t.className = 'in'; t.textContent = 'Prova'; document.body.appendChild(t); }
+  const g = el => { if (!el) return null; const c = getComputedStyle(el); return { bf: c.backdropFilter, bg: c.backgroundColor, img: c.backgroundImage === 'none' ? 'none' : 'sì', sh: c.boxShadow }; };
+  return { sheet: g(document.querySelector('.sheet')), toast: g(document.getElementById('toast')), ctxm: g(document.querySelector('.ctxm')) };
+});
+async function conPopup(query, opts = {}) {
+  const t = await open(query, { seed: SEED, ...opts });
+  await t.page.evaluate(() => document.querySelector('#app .gc .mre').click()); await sleep(500);
+  const menu = await popup(t.page);
+  await t.page.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); document.querySelector('#app .gc').click(); }); await sleep(600);
+  await t.page.evaluate(() => document.querySelector('[data-a=help]').click()); await sleep(600);
+  const all = await popup(t.page); all.ctxm = menu.ctxm;
+  await t.ctx.close(); return { ...all, errs: t.errs };
+}
+const BLUR = /blur\(.+\) saturate\(.+\) brightness\(.+\)/, OPACO = c => /^rgb\(|^rgba\(.*,\s*1\)$/.test(c);
+console.log('▸ pannelli, avviso e menu contestuale');
+for (const lv of ['?vetro=refract', '?vetro=css']) {
+  const r = await conPopup(lv);
+  ok(`${lv}: pannello, avviso e menu hanno sfocatura + saturazione + luminosità, nessun url() e il riflesso in alto (immagine di sfondo)`, ['sheet', 'toast', 'ctxm'].every(k => r[k] && BLUR.test(r[k].bf) && !/url\(/.test(r[k].bf) && r[k].img === 'sì'), JSON.stringify(r));
+  ok(`${lv}: i bordi del vetro hanno luce, rimbalzo e frange di colore (ombre interne) oltre all'ombra di profondità`, ['sheet', 'toast', 'ctxm'].every(k => r[k] && (r[k].sh.match(/inset/g) || []).length >= 4), r.sheet && r.sheet.sh);
+  ok(`${lv}: nessun errore nella pagina`, r.errs.length === 0, r.errs.join(' | '));
+}
+{ const r = await conPopup('?vetro=solid');
+  ok('?vetro=solid: pannello, avviso e menu diventano superfici piene, senza sfocatura né riflessi', ['sheet', 'toast', 'ctxm'].every(k => r[k] && r[k].bf === 'none' && r[k].img === 'none' && OPACO(r[k].bg)), JSON.stringify(r)); }
+{ const r = await conPopup('', { media: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+  ok('«riduci trasparenza»: pannello, avviso e menu pieni, senza sfocatura', ['sheet', 'toast', 'ctxm'].every(k => r[k] && r[k].bf === 'none' && r[k].img === 'none' && OPACO(r[k].bg)), JSON.stringify(r)); }
+{ const r = await conPopup('', { media: [{ name: 'prefers-contrast', value: 'more' }] });
+  ok('«aumenta contrasto»: pannello, avviso e menu pieni, senza riflessi, con bordo netto', ['sheet', 'toast', 'ctxm'].every(k => r[k] && r[k].img === 'none' && OPACO(r[k].bg) && /inset/.test(r[k].sh)), JSON.stringify(r)); }
+{ const css = fs.readFileSync(path.join(ROOT, 'app/css/15-vetro-liquido.css'), 'utf8');
+  ok('la lente (blur ridotto e tinta ridotta del livello refract) vale solo per la barra: i pannelli usano la sfocatura piena', !/\.sheet[^{]*\{[^}]*lg-blur-lens/.test(css) && !/#toast[^{]*\{[^}]*lg-blur-lens/.test(css) && !/\.ctxm[^{]*\{[^}]*lg-blur-lens/.test(css)); }
+
+// Intestazioni, controlli flottanti e pulsanti principali.
+async function controlli(query, opts = {}) {
+  const t = await open(query, { seed: SEED, ...opts }), p = t.page;
+  const st = (sel, pseudo) => p.evaluate(([sel, pseudo]) => { const el = document.querySelector(sel); if (!el) return null; const c = getComputedStyle(el, pseudo || null);
+    return { bf: c.backdropFilter, bg: c.backgroundColor, img: c.backgroundImage === 'none' ? 'none' : 'sì', sh: c.boxShadow, content: c.display === 'none' ? 'none' : c.content }; }, [sel, pseudo]);
+  const out = {}; out.pri = await st('#app button.pri'); out.priAfter = await st('#app button.pri', '::after');
+  await p.evaluate(() => { const b = document.querySelector('#app button.pri'); b.dataset.dis = '1'; b.disabled = true; }); out.priOffAfter = await st('#app button.pri', '::after');
+  await p.evaluate(() => document.querySelector('#app .gc').click()); await sleep(700);
+  out.hdr = await st('.hdr'); out.back = await st('.hdr button.back'); out.goal = await st('button[data-a=goal]'); out.goalAfter = await st('button[data-a=goal]', '::after');
+  await p.evaluate(() => document.querySelector('[data-a=tab][data-v=stats]').click()); await sleep(700);
+  out.segc = await st('.vbar .segc'); out.errs = t.errs; await t.ctx.close(); return out;
+}
+console.log('▸ intestazioni, controlli flottanti e pulsanti principali');
+for (const lv of ['?vetro=refract', '?vetro=css']) {
+  const r = await controlli(lv);
+  ok(`${lv}: l'intestazione sfoca e satura il fondo (blur + saturate, senza url())`, r.hdr && /blur\(/.test(r.hdr.bf) && /saturate\(/.test(r.hdr.bf) && !/url\(/.test(r.hdr.bf), JSON.stringify(r.hdr));
+  ok(`${lv}: il controllo segmentato fisso è vetro con sfocatura, luce e bordi (4+ ombre interne)`, r.segc && BLUR.test(r.segc.bf) && !/url\(/.test(r.segc.bf) && r.segc.img === 'sì' && (r.segc.sh.match(/inset/g) || []).length >= 4, JSON.stringify(r.segc));
+  ok(`${lv}: il pulsante indietro ha luce e bordi (vetro dipinto, senza sfocatura propria: sta dentro la barra)`, r.back && r.back.img === 'sì' && (r.back.sh.match(/inset/g) || []).length >= 4 && r.back.bf === 'none', JSON.stringify(r.back));
+  ok(`${lv}: i pulsanti principali (Crea partita, Goal) hanno il filo luminoso e il riflesso; il disattivato no`, r.priAfter.content === '""' && r.goalAfter.content === '""' && r.pri.img === 'sì' && r.priOffAfter.content === 'none', JSON.stringify({ a: r.priAfter.content, g: r.goalAfter.content, off: r.priOffAfter.content }));
+  ok(`${lv}: nessun errore nella pagina`, r.errs.length === 0, r.errs.join(' | '));
+}
+{ const r = await controlli('?vetro=solid');
+  ok('?vetro=solid: controllo segmentato e pulsante indietro pieni, senza sfocatura né riflessi', r.segc.bf === 'none' && r.segc.img === 'none' && OPACO(r.segc.bg) && r.back.img === 'none' && OPACO(r.back.bg), JSON.stringify({ segc: r.segc, back: r.back })); }
+{ const r = await controlli('', { media: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+  ok('«riduci trasparenza»: intestazione senza sfocatura, controlli pieni', r.hdr.bf === 'none' && r.segc.bf === 'none' && OPACO(r.segc.bg), JSON.stringify({ hdr: r.hdr.bf, segc: r.segc })); }
+{ const r = await controlli('', { media: [{ name: 'prefers-contrast', value: 'more' }] });
+  ok('«aumenta contrasto»: controlli pieni e nessun filo luminoso sui pulsanti principali', r.segc.img === 'none' && r.segc.bf === 'none' && OPACO(r.segc.bg) && r.priAfter.content === 'none' && r.goalAfter.content === 'none', JSON.stringify({ segc: r.segc, pri: r.priAfter.content })); }
 
 console.log('▸ file dell\'app');
 const css = fs.readdirSync(path.join(ROOT, 'app/css')).filter(f => f.endsWith('.css'));

@@ -55,7 +55,7 @@ Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla pri
 - [ ] Mentre trascino la pagina non scorre; nessuna selezione di testo né menu di sistema sulla barra
 - [ ] Con **Riduci movimento** attivo (Impostazioni iOS → Accessibilità → Movimento) niente rimbalzo né allungamento, ma il trascinamento funziona
 
-## Vetro liquido sulla barra delle schede (iPhone **e** Android) — solo la barra, per ora
+## Vetro liquido: barra delle schede, pannelli, avviso, menu, intestazioni, controlli e pulsanti principali (iPhone **e** Android)
 Safari/WebKit e i telefoni veri **non si possono provare dall'ambiente di sviluppo**: il livello «css» (iPhone) è stato solo approssimato in Chromium. Va visto a occhio.
 - [ ] **iPhone:** la barra sembra vetro: il contenuto dietro (liste, tabelle, grafici scorrendo) si vede **sfocato e più saturo**, con un filo di luce sul bordo alto e sulle curve, un leggero bagliore in alto a sinistra e un'ombra morbida; scorrendo la pagina niente scatti né sfarfallii
 - [ ] **iPhone:** nessun alone, bordo spezzato o rettangolo diverso attorno alla barra; le icone e le scritte restano leggibili sia su fondo chiaro sia su fondo scuro dietro la barra
@@ -65,6 +65,11 @@ Safari/WebKit e i telefoni veri **non si possono provare dall'ambiente di svilup
 - [ ] **iPhone:** «premi e trascina», scorrimento della barra che si rimpicciolisce e passaggio fra le schede: ancora fluidi, come prima
 - [ ] **Android (Chrome, app installata):** oltre a quanto sopra, ai **bordi della barra** il fondo appare **deviato come da una lente**, con una leggera frangia di colore; niente rettangolo o bande diverse dal vetro; la barra che si rimpicciolisce scorrendo e il trascinamento restano fluidi
 - [ ] **Android:** con «Rimuovi animazioni»/risparmio energetico attivi la barra resta leggibile; telefono lento o sotto stress: se scatta, dimmelo (si può passare al livello senza rifrazione)
+- [ ] **Pannelli dal basso** (es. «Come funziona» dentro una partita, la scelta del giocatore dopo un Callahan, i fogli di conferma): vetro con bordo luminoso e un leggero riflesso in alto a sinistra; il **testo si legge bene** sia in chiaro sia in scuro; il pannello compare e scende fluido, senza scatti
+- [ ] **Avviso** («Partita salvata»…) e **menu contestuale** (tieni premuto su una partita, o tocca «···»): stesso vetro, leggibili sopra liste e carte colorate
+- [ ] **Intestazione in alto** e **pulsante indietro** (tondo): la lista che scorre sotto si vede sfocata; il pulsante ha un filo di luce; nessuno sfarfallio scorrendo
+- [ ] **Controllo «Base | Avanzate»** nelle statistiche e **pulsanti principali** («Crea partita», «Goal», «Pull»): riflesso in alto a sinistra e filo luminoso, stessi colori e stesse misure di prima; i pulsanti disattivati restano come prima
+- [ ] **Tabelle, statistiche, grafici e righe** NON sono cambiati e restano leggibili
 - [ ] **Aiuto per le prove:** aggiungendo all'indirizzo `?vetro=css`, `?vetro=refract` o `?vetro=solid` si forza un livello (in Safari `refract` viene ignorato); la versione dell'app è in Impostazioni → Salvataggio
 
 ## Moduli ES (Fase 7) — da fare con la versione nuova (versione `a43ae570`), prima di considerarla definitiva
