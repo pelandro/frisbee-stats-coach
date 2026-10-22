@@ -218,6 +218,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Come:** nuovo modulo `js/31a-barra-schede.js` (eventi del puntatore, `init31a` chiamata da `main.js`), poche righe di CSS in `css/05-liquid-glass.css` (stesse variabili del vetro già in uso, `--pill-up` nuova), nessuna modifica alla logica delle schede.
 - **Test:** nuovo `tests/barra/run.mjs` (37 controlli, mouse e tocco, chiaro/scuro e «Riduci movimento»; 10 difetti introdotti a mano nel modulo, tutti rilevati dopo aver rinforzato 2 controlli); nuova schermata 25 «barra-trascinamento» (3 formati); tutte le altre schermate e gli scenari restano **identici**, senza approvazioni di baseline oltre alla schermata nuova.
 
+**Pubblicazione di «premi e trascina»:** versione `cb779efe6542` (commit `d432dcf` su `gh-pages`, dal commit `4fbd94a`). Si riconosce dalla riga «Versione dell'app: cb779efe» in Impostazioni → Salvataggio. Per tornare alla versione precedente (`452bfe0b`, commit `4eeb602`): `git checkout -b ripristino 4eeb602 && npm run publish:pages && git checkout sviluppo`.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
