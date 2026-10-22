@@ -211,6 +211,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Cosa è stato toccato:** `32-render.js` (4ª scheda, vista, titolo), `30-icone-navigazione.js` (icona), `03-stato-dati.js` (scheda valida), `34c-sync-motore.js` (la sincronizzazione ridisegna anche Impostazioni). Nessun CSS nuovo: la barra regge quattro schede.
 - **Test:** scenari e screenshot adattati (nuova scorciatoia `h.settings()`; l'originale congelato mantiene i suoi passi e le sue baseline, ancora identiche). Differenze approvate in `baseline/APPROVAZIONI.md`: di 145 istantanee cambiate, 79 solo per la barra a quattro schede, 22 Squadra senza le due card e 43 Impostazioni con le stesse card (controllato in modo automatico: Squadra = vecchia vista meno le card, Impostazioni = titolo + le card di prima), 1 timer spostato di 1 s da un tocco in più nello scenario. Screenshot: 72 (nuova schermata «impostazioni»), PWA e sicurezza (19 schermate) aggiornati, nuovo test unitario sulla scheda valida.
 
+**Pubblicazione della scheda Impostazioni:** versione `452bfe0b128d` (commit `1c7c357` su `gh-pages`, dal commit `4eeb602`). Si riconosce dalla riga «Versione dell'app: 452bfe0b» in Impostazioni → Salvataggio. Per tornare alla versione precedente (`a43ae570`, commit `ddf7261`): `git checkout -b ripristino ddf7261 && npm run publish:pages && git checkout sviluppo`.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
