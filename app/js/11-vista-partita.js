@@ -10,6 +10,8 @@ import {recapSection} from './25-vista-recap.js';
 import {zoneBar} from './26-filtri.js';
 import {lineup} from './28-vista-linea.js';
 import {tmoWhy} from './29-regole-varie.js';
+import {trkLive} from './05a-avanzata-stato.js';
+import {trkCard} from './33a-avanzata-campo.js';
 
 export function gameHtml(g){
  if(g.tend)return finishedHtml(g);
@@ -40,7 +42,8 @@ export function gameHtml(g){
   const ev=c.events.filter(e=>['pull','to','opp','def','inj'].includes(e.t));
   let C='';if(ev.length)C+=`<div class="card">${ev.map(e=>`<div class="pt">${evText(e)}</div>`).join('')}</div>`;
  const D=`<button class="big" data-a="undo">↩ Annulla ultima azione</button><div class="row mt8"><button data-a="ed" data-i="${i}">✏ Modifica meta</button>${i?`<button data-a="ed" data-i="${i-1}">✏ Meta precedente</button>`:''}</div>`;
-  h+=`<div class="live"><div class="lvA">${A}</div><div class="lvR"><div class="lvB">${B}</div><div class="lvD">${D}</div></div><div class="lvT">${tm}</div><div class="lvE">${E}</div><div class="lvC">${C}</div></div>`;
+  const F=trkLive(g)?trkCard(g):'';
+  h+=`<div class="live${F?' av':''}"><div class="lvA">${A}</div>${F?`<div class="lvF">${F}</div>`:''}<div class="lvR"><div class="lvB">${B}</div><div class="lvD">${D}</div></div><div class="lvT">${tm}</div><div class="lvE">${E}</div><div class="lvC">${C}</div></div>`;
  }
  if(!g.cur&&g.points.length)h+='<button class="big mt8" data-a="undo">↩ Annulla ultima azione</button>'+(g.cur?`<button class="big mt8" data-a="ed" data-i="${g.points.length}">✏ Modifica questa meta</button>`:'')+(g.points.length?`<button class="big mt8" data-a="ed" data-i="${g.points.length-1}">✏ Modifica ultima meta</button>`:'')+'';
  h+=recapSection(g);

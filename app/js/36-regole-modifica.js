@@ -1,7 +1,8 @@
 import {isEnd, sc} from './05-helper-partita.js';
 import {gOf} from './24-regole-mixed.js';
-import {trkIssues} from './27a-avanzata-modello.js';
-export function putEv(c,ed,ev){if(ed.ei>=0)c.events[ed.ei]=ev;else c.events.splice(isEnd(c)?c.events.length-1:c.events.length,0,ev)}
+import {trkShift} from './05a-avanzata-stato.js';
+import {trkIssues, trkKeep} from './27a-avanzata-modello.js';
+export function putEv(c,ed,ev){if(ed.ei>=0)c.events[ed.ei]=trkKeep(c.events[ed.ei],ev);else{const at=isEnd(c)?c.events.length-1:c.events.length;c.events.splice(at,0,ev);trkShift(c,at,1)}}
 export function retype(g){const op=g.first==='O'?'D':'O';g.points.forEach((p,i)=>{if(i>0)p.type=(g.half===i)?op:(sc(g.points[i-1])?'D':'O')});const n=g.points.length;if(g.cur&&n>0)g.cur.type=(g.half===n)?op:(sc(g.points[n-1])?'D':'O')}
 export function issues(p){const o=[];let ps=p.type==='O',pulled=false;
  p.events.forEach((e,i)=>{const n='Evento '+(i+1)+': ';

@@ -62,15 +62,17 @@ test('zone: end zone che attacchiamo, che difendiamo, centro; segue le misure de
   assert.equal(T.trkZona({ mode: 'grass', fld: { L: 100, W: 37, Z: 25 } }, 760), 'att');
 });
 
-test('forma degli eventi: quante coordinate per tipo, tutte o nessuna; tipo di lancio, id e tempo validi', () => {
+test('forma degli eventi: quante coordinate per tipo (tutti i punti o il solo arrivo, o nessuna); tipo di lancio, id e tempo validi', () => {
   assert.equal(T.trkEvOk(ps('a', 'b', [1, 2, 3, 4])), ''); assert.equal(T.trkEvOk(ps('a', 'b')), '');
-  assert.match(T.trkEvOk(ps('a', 'b', [1, 2])), /coordinate/);                          // un passaggio ha origine e arrivo
+  assert.equal(T.trkEvOk(ps('a', 'b', [1, 2])), '');                                     // il solo arrivo: la partenza è l'arrivo dell'evento prima
+  assert.match(T.trkEvOk(ps('a', 'b', [1, 2, 3, 4, 5, 6])), /coordinate/); assert.match(T.trkEvOk(Object.assign(ps('a', 'b'), { c: 'abc' })), /coordinate/);
   assert.match(T.trkEvOk({ t: 'ps', f: 'a' }), /senza ricevitore/);
   assert.equal(T.trkEvOk({ t: 'ps', r: 'b' }), '');                                      // il lanciatore si può ricavare: non è obbligatorio qui
   assert.equal(T.trkEvOk({ t: 'goal', s: 'a', a: 'b', c: C([1, 2, 3, 4]) }), '');
   assert.equal(T.trkEvOk({ t: 'goal', s: 'a', a: null, c: C([1, 2]) }), '');                // Callahan: un solo punto
   assert.match(T.trkEvOk({ t: 'goal', s: 'a', a: null, c: C([1, 2, 3, 4]) }), /coordinate/);
-  assert.equal(T.trkEvOk({ t: 'to', p: 'a', k: 'l', c: C([1, 2, 3, 4]) }), '');
+  assert.equal(T.trkEvOk({ t: 'to', p: 'a', k: 'l', c: C([1, 2, 3, 4]) }), ''); assert.equal(T.trkEvOk({ t: 'to', p: 'a', k: 'l', c: C([1, 2]) }), '');
+  assert.equal(T.trkEvOk({ t: 'goal', s: 'a', a: 'b', c: C([1, 2]) }), '');                 // goal con assist: anche il solo arrivo
   assert.equal(T.trkEvOk({ t: 'to', p: 'a', k: 's', c: C([1, 2]) }), '');                   // stall: dove si tiene il disco
   assert.match(T.trkEvOk({ t: 'to', p: 'a', k: 's', c: C([1, 2, 3, 4]) }), /coordinate/);
   assert.equal(T.trkEvOk({ t: 'def', p: 'a', k: 'n', c: C([5, 5]) }), ''); assert.match(T.trkEvOk({ t: 'them', c: C([1, 2]) }), /coordinate/);
@@ -162,7 +164,7 @@ test('coerenza: passaggio senza avere il disco, stesso lanciatore e ricevitore, 
   assert.match(T.trkIssues(pt('D', [E.pull('a'), ps('b', 'c')]))[0], /senza avere il disco/);
   assert.match(T.trkIssues(pt('O', [E.to('a', 'l'), ps('b', 'c')]))[0], /senza avere il disco/);
   assert.match(T.trkIssues(pt('O', [ps('a', 'a'), E.goal('b', 'a', 'n')]))[0], /coincidono/);
-  assert.match(T.trkIssues(pt('O', [ps('a', 'b', [1, 2]), E.goal('c', 'b', 'n')]))[0], /coordinate non valide/);
+  assert.match(T.trkIssues(pt('O', [ps('a', 'b', [1, 2, 3, 4, 5, 6]), E.goal('c', 'b', 'n')]))[0], /coordinate non valide/);
   assert.match(T.trkIssues(pt('O', [E.goal('a', 'b', 'n'), ps('b', 'c')]))[0], /senza avere il disco/);   // passaggio dopo la fine della meta
 });
 
@@ -416,4 +418,43 @@ test('campo sullo schermo: i quattro orientamenti ruotano senza toccare i dati; 
     assert.deepEqual(T.trkUnscr(o, fx, fy), [x, y], o + ' ' + x + ',' + y);
   }
   assert.deepEqual(T.trkUnscr('r', 1.4, -.2), [1000, 0]);   // fuori dal campo: si limita ai bordi
+});
+
+test('posizioni risolte: la partenza è l\'arrivo dell\'evento prima; scritta se c\'è; mai ricavata se la catena è interrotta o la posizione prima non si sa', () => {
+  const th = ev => T.trkThrows(pt('O', ev)), c = t => t.c, s_ = t => t.s, e_ = t => t.e;
+  // tre passaggi: il primo con partenza scritta, gli altri con il solo arrivo
+  let t = th([ps('a', 'b', [100, 500, 300, 400]), ps(null, 'c', [600, 450]), ps(null, 'd', [800, 300])]);
+  assert.deepEqual(t.map(c), [[100, 500, 300, 400], [300, 400, 600, 450], [600, 450, 800, 300]]);
+  assert.deepEqual(t.map(s_), [[100, 500], [300, 400], [600, 450]]); assert.deepEqual(t.map(e_), [[300, 400], [600, 450], [800, 300]]);
+  // un passaggio senza posizione: lì l\'arrivo non si sa e il passaggio dopo non ha partenza; quello dopo ancora riparte da zero
+  t = th([ps('a', 'b', [100, 500, 300, 400]), ps(null, 'c'), ps(null, 'd', [800, 300]), ps(null, 'e', [900, 200])]);
+  assert.deepEqual(t.map(c), [[100, 500, 300, 400], null, null, [800, 300, 900, 200]]);
+  assert.deepEqual(t.map(e_), [[300, 400], null, [800, 300], [900, 200]]);            // l\'arrivo noto non si perde anche se la partenza manca
+  assert.deepEqual(t.map(s_), [[100, 500], [300, 400], null, [800, 300]]);
+  // catena interrotta (il lanciatore scritto non è chi ha ricevuto): niente partenza ricavata
+  t = th([ps('a', 'b', [100, 500, 300, 400]), ps('z', 'c', [600, 450])]);
+  assert.equal(t[1].s, null); assert.deepEqual(t[1].e, [600, 450]); assert.equal(t[1].c, null);
+  t = th([ps('a', 'b', [100, 500, 300, 400]), ps('b', 'c', [600, 450])]);              // lanciatore scritto ma coerente: si ricava
+  assert.deepEqual(t[1].s, [300, 400]);
+  t = th([ps('a', 'unk', [100, 500, 300, 400]), ps('z', 'c', [600, 450])]);            // ricevitore «non ricordo»: non si può dire che la catena sia interrotta
+  assert.deepEqual(t[1].s, [300, 400]);
+  // dopo un recupero con posizione, il primo lancio parte da lì; all\'inizio dell\'attacco, no
+  t = T.trkThrows(pt('O', [E.to('a', 'l'), Object.assign(E.def('c'), { c: C([650, 300]) }), ps('c', 'd', [800, 300])]));
+  assert.deepEqual(t[1].s, [650, 300]); assert.deepEqual(t[1].c, [650, 300, 800, 300]);
+  t = th([ps('a', 'b', [300, 400])]); assert.equal(t[0].s, null); assert.deepEqual(t[0].e, [300, 400]);
+  // goal con assist e turnover: stessa regola; lo stall non ha partenza né arrivo
+  t = th([ps('a', 'b', [100, 500, 300, 400]), Object.assign(E.goal('c', 'b', 'n'), { c: C([900, 450]) })]);
+  assert.deepEqual(t[1].c, [300, 400, 900, 450]);
+  t = th([ps('a', 'b', [100, 500, 300, 400]), Object.assign(E.to('b', 'l'), { c: C([500, 500]) })]);
+  assert.deepEqual(t[1].c, [300, 400, 500, 500]);
+  t = th([ps('a', 'b', [100, 500, 300, 400]), Object.assign(E.to('b', 's'), { c: C([300, 410]) })]);
+  assert.equal(t[1].kind, 'stall'); assert.equal(t[1].c, null); assert.deepEqual(t[1].at, [300, 410]);
+  t = th([ps('a', 'b', [100, 500, 300, 400]), Object.assign(E.to('c', 'p'), { c: C([320, 410]), f: 'b' })]);   // drop: lanciatore scritto coerente
+  assert.deepEqual(t[1].s, [300, 400]);
+});
+
+test('il disco adesso con solo gli arrivi: sta dove ha ricevuto l\'ultimo passaggio, o non si sa', () => {
+  assert.deepEqual(T.trkDisc(pt('O', [ps('a', 'b', [100, 500, 300, 400]), ps(null, 'c', [600, 450])])).x, [600, 450]);
+  assert.equal(T.trkDisc(pt('O', [ps('a', 'b', [100, 500, 300, 400]), ps(null, 'c')])).x, null);
+  assert.deepEqual(T.trkEnd(ps('a', 'b', [1, 2, 3, 4])), [3, 4]); assert.deepEqual(T.trkEnd(ps('a', 'b', [5, 6])), [5, 6]); assert.equal(T.trkEnd(ps('a', 'b')), null);
 });

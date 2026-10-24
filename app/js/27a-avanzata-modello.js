@@ -4,7 +4,9 @@
    già esistenti funzionano come prima. Nessun evento è «doppio»: un turnover per lancio sbagliato è UN evento `to`, un assist sta nel `goal`, una difesa è un `def`.
    Campi nuovi (chiavi brevi, perché lo stato intero sta in un solo localStorage):
      q  progressivo dell'evento nella partita (stabile: non si riusa dopo un annulla; NON `i`: `inj` usa già `i` per il giocatore che entra) · d  secondi dall'inizio della meta
-     c  posizioni, come TESTO base 36 a 2 caratteri per numero: 'e88c8d9u' = x0,y0,x1,y1 (trkEnc/trkDec/trkC)
+     c  posizioni, come TESTO base 36 a 2 caratteri per numero (trkEnc/trkDec/trkC). Un passaggio, un goal con assist, un turnover non di stall: o 4 numeri 'e88c8d9u' = x0,y0,x1,y1
+        (partenza e arrivo scritti) oppure SOLO 2 = l'ARRIVO (dove il disco è stato preso o è finito); la partenza allora è l'arrivo dell'evento precedente nello stesso possesso
+        (trkThrows la ricava) e non si ricava se la catena è interrotta o la posizione prima non si sa. Gli altri eventi hanno un solo punto.
      r  ricevitore · f  lanciatore: si salva SOLO se non si ricava, cioè al primo lancio di un possesso o se la catena si interrompe; altrimenti è il ricevitore del passaggio precedente
      y  tipo di lancio (facoltativo) · ic  intercetto (facoltativo, su `def`)
    Evento `ps` = passaggio completato: {t:'ps', r, f?, c?, y?, q, d}.  Su `to`: `p` è chi commette l'errore (lanciatore se k='l'/'d'/'s', ricevitore se k='p', cioè un drop), `f` il lanciatore di un drop, `r` il ricevitore previsto.
@@ -48,7 +50,8 @@ export function trkLen(e){   /* quanti punti porta `c`: 2 = origine e arrivo, 1 
  if(e.t==='to')return e.k==='s'?1:2;        /* stall: dove si tiene il disco; altrimenti da dove parte il lancio a dove arriva */
  if(e.t==='def'||e.t==='opp'||e.t==='pull')return 1;
  return 0}
-const cOk=e=>{const n=trkLen(e),c=trkC(e);return !!n&&!!c&&c.length===n*2};
+const cOk=e=>{const n=trkLen(e),c=trkC(e);return !!n&&!!c&&(c.length===n*2||c.length===2)};   /* tutti i punti, oppure il solo arrivo */
+export const trkEnd=e=>{const c=trkC(e);return c?[c[c.length-2],c[c.length-1]]:null;};   /* dove è finito il disco in questo evento, se si sa */
 export function trkEvOk(e){   /* '' se la forma è valida, altrimenti il motivo (in italiano) */
  if(e.c!=null&&!cOk(e))return 'coordinate non valide';
  if(e.t==='ps'&&!e.r)return 'passaggio senza ricevitore';
@@ -57,7 +60,8 @@ export function trkEvOk(e){   /* '' se la forma è valida, altrimenti il motivo 
  if(e.d!=null&&!(Number.isInteger(e.d)&&e.d>=0))return 'tempo non valido';
  return ''}
 /* dà all'evento nuovo il suo progressivo (stabile: non si riusa dopo un annulla) e il tempo, in secondi, dall'inizio della meta; `now` serve ai test */
-export function trkStamp(g,p,e,now){e.q=g.sq=(Number.isInteger(g.sq)?g.sq:0)+1;if(isN(p.t0)){const d=((now==null?Date.now():now)-p.t0)/1000;if(d>=0)e.d=Math.round(d)}return e}
+export function trkId(g,e){e.q=g.sq=(Number.isInteger(g.sq)?g.sq:0)+1;return e}   /* solo il progressivo: per gli eventi aggiunti a mano da «Modifica meta» (il tempo non si conosce) */
+export function trkStamp(g,p,e,now){trkId(g,e);if(isN(p.t0)){const d=((now==null?Date.now():now)-p.t0)/1000;if(d>=0)e.d=Math.round(d)}return e}
 
 /* ---- pulizia alla lettura (chiamata da normG/normP): tiene solo ciò che ha una forma valida, senza mai inventare dati ---- */
 export function trkNormG(g){
@@ -105,21 +109,26 @@ export function trkCover(pts){let pt=0,pk=0,poss=0,tr=0;
  pts.forEach(p=>{const Q=trkPoss(p).filter(q=>q.di==='us'),k=Q.filter(q=>q.tr).length;pt++;if(k)pk++;poss+=Q.length;tr+=k});
  return{pt,pk,poss,tr}}
 
-/* ---- lanci di una meta, con il lanciatore RISOLTO ----
-   Per ogni lancio dei nostri possessi: {ei, q, tr, kind, ok, f, r, c, err}
+/* ---- lanci di una meta, con il lanciatore RISOLTO e le posizioni RISOLTE ----
+   Per ogni lancio dei nostri possessi: {ei, q, tr, kind, ok, f, r, s, e, c, err}
    kind 'ps' passaggio completato · 'goal' passaggio dell'assist (solo se c'è un assist) · 'to' lancio non riuscito (err 't' = errore del lanciatore: lancio sbagliato o grande difesa avversaria;
    err 'r' = errore del ricevitore: drop) · 'stall' il disco è tenuto troppo a lungo (non è un lancio) · ok = completato (true/false; null per lo stall)
-   f = chi lancia (`f` salvato oppure il ricevitore del passaggio precedente nello stesso possesso; null se non si sa), r = chi riceve, c = [x0,y0,x1,y1] o null.
-   Un lancio con f o r «non ricordo» ('unk') resta un lancio ma non si attribuisce a nessuno. */
+   f = chi lancia (`f` salvato oppure il ricevitore del passaggio precedente nello stesso possesso; null se non si sa), r = chi riceve.
+   s = partenza [x,y] e e = arrivo [x,y]: o null se non si sanno. La partenza è quella scritta (4 numeri) oppure l'arrivo dell'evento prima (o il punto in cui si è recuperato il disco),
+   ma NON se la catena è interrotta (chi lancia non è chi aveva ricevuto: un passaggio non è stato registrato, il disco potrebbe stare altrove). c = [x0,y0,x1,y1] solo se si sanno entrambe.
+   Lo stall non ha partenza né arrivo: `at` = dove si tiene il disco. Un lancio con f o r «non ricordo» ('unk') resta un lancio ma non si attribuisce a nessuno. */
 export function trkThrows(p){const E=p.events,Q=trkPoss(p),out=[];
- Q.forEach((q,qi)=>{if(q.di!=='us')return;let h=null;
-  for(let i=q.a;i<=(q.b==null?E.length-1:q.b);i++){const e=E[i],c=trkC(e),c4=c&&c.length===4?c:null,base={ei:i,q:qi,tr:q.tr};
-   if(e.t==='ps'){const f=e.f||h;out.push(Object.assign(base,{kind:'ps',ok:true,f:f||null,r:e.r,c:c4,y:e.y||null,prev:h}));h=e.r}
-   else if(e.t==='goal'&&e.a)out.push(Object.assign(base,{kind:'goal',ok:true,f:e.a,r:e.s,c:c4,y:e.y||null,prev:h}));
+ Q.forEach((q,qi)=>{if(q.di!=='us')return;let h=null,pos=null;
+  const o=q.a>0?E[q.a-1]:null;if(o&&(o.t==='def'||o.t==='opp'))pos=trkEnd(o);   /* appena recuperato: il disco sta dove è stato preso */
+  for(let i=q.a;i<=(q.b==null?E.length-1:q.b);i++){const e=E[i],c=trkC(e),base={ei:i,q:qi,tr:q.tr};
+   const geo=(f,prev)=>{const s=c&&c.length===4?[c[0],c[1]]:(!real(f)||!real(prev)||f===prev?pos:null),en=c?[c[c.length-2],c[c.length-1]]:null;pos=en;
+    return{s,e:en,c:s&&en?[s[0],s[1],en[0],en[1]]:null}};
+   if(e.t==='ps'){const f=e.f||h;out.push(Object.assign(base,{kind:'ps',ok:true,f:f||null,r:e.r},geo(f,h),{y:e.y||null,prev:h}));h=e.r}
+   else if(e.t==='goal'&&e.a)out.push(Object.assign(base,{kind:'goal',ok:true,f:e.a,r:e.s},geo(e.a,h),{y:e.y||null,prev:h}));
    else if(e.t==='to'){
-    if(e.k==='s')out.push(Object.assign(base,{kind:'stall',ok:null,f:e.p,r:null,c:null}));
-    else if(e.k==='p')out.push(Object.assign(base,{kind:'to',ok:false,err:'r',f:e.f||h||null,r:e.p,c:c4,prev:h}));
-    else out.push(Object.assign(base,{kind:'to',ok:false,err:'t',f:e.p,r:e.r||null,c:c4,y:e.y||null,prev:h}))}}});
+    if(e.k==='s')out.push(Object.assign(base,{kind:'stall',ok:null,f:e.p,r:null,s:null,e:null,c:null,at:c&&c.length===2?c:null}));
+    else if(e.k==='p'){const f=e.f||h||null;out.push(Object.assign(base,{kind:'to',ok:false,err:'r',f,r:e.p},geo(f,h),{prev:h}))}
+    else out.push(Object.assign(base,{kind:'to',ok:false,err:'t',f:e.p,r:e.r||null},geo(e.p,h),{y:e.y||null,prev:h}))}}});
  return out}
 
 /* ---- coerenza (si aggiunge ai controlli di issues() in 36-regole-modifica.js) ---- */
@@ -143,10 +152,9 @@ export function trkDupIds(g){const seen=new Set(),dup=new Set();   /* id ripetut
    q = il possesso nostro in corso (o null). Dopo un recupero (difesa/errore avversario) il disco è nostro ma NON si assume chi lo prende: h resta null. */
 export function trkDisc(p){const Q=trkPoss(p),E=p.events,l=Q.length?Q[Q.length-1]:null;
  if(!l||l.b!=null||l.di!=='us')return{us:false,h:null,x:null,q:null};
- for(let i=E.length-1;i>=l.a;i--){const e=E[i];
-  if(e.t==='ps'){const c=trkC(e);return{us:true,h:real(e.r)?e.r:null,x:c&&c.length===4?[c[2],c[3]]:null,q:l}}}
- const o=l.a>0?E[l.a-1]:null,c=o&&(o.t==='def'||o.t==='opp')?trkC(o):null;   /* appena recuperato: il disco sta dove è stato preso */
- return{us:true,h:null,x:c&&c.length===2?c:null,q:l}}
+ const o=l.a>0?E[l.a-1]:null;let h=null,x=o&&(o.t==='def'||o.t==='opp')?trkEnd(o):null;   /* appena recuperato: il disco sta dove è stato preso */
+ for(let i=l.a;i<E.length;i++){const e=E[i];if(e.t==='ps'){h=real(e.r)?e.r:null;x=trkEnd(e)}}   /* dopo un passaggio: il disco sta dove è arrivato (null se non si sa) */
+ return{us:true,h,x,q:l}}
 
 /* ---- modifica di un evento già registrato: ciò che l'evento nuovo non ridice resta (id, tempo, posizioni, tipo di lancio…) se ha ancora senso ---- */
 export function trkKeep(old,ev){
@@ -155,7 +163,7 @@ export function trkKeep(old,ev){
  if(old.y!=null&&ev.y==null)ev.y=old.y;
  if(old.ic!=null&&ev.ic==null&&ev.t==='def')ev.ic=old.ic;
  if(old.t==='to'&&old.k===ev.k)['f','r'].forEach(k=>{if(old[k]!=null&&ev[k]==null)ev[k]=old[k]});
- if(old.c!=null&&ev.c==null){const c=trkDec(old.c);if(c&&c.length===trkLen(ev)*2)ev.c=old.c}   /* le posizioni restano solo se l'evento ne porta ancora lo stesso numero */
+ if(old.c!=null&&ev.c==null&&(old.t!=='to'||(old.k==='s')===(ev.k==='s'))){const c=trkDec(old.c);if(c&&(c.length===trkLen(ev)*2||c.length===2))ev.c=old.c}   /* le posizioni restano se l'evento ne porta ancora lo stesso numero (o il solo arrivo); uno stall non è un lancio */
  return ev}
 
 /* ---- campo sullo schermo: orientamento 'r' attacco verso destra · 'l' sinistra · 'u' in alto · 'd' in basso ----
