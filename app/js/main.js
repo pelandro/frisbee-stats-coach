@@ -33,6 +33,8 @@ import './25-vista-recap.js';
 import './26-filtri.js';
 import './27-statistiche-avanzate.js';
 import './27a-avanzata-modello.js';
+import './27b-avanzata-statistiche.js';
+import './27c-avanzata-vista-statistiche.js';
 import './28-vista-linea.js';
 import './29-regole-varie.js';
 import './30-icone-navigazione.js';

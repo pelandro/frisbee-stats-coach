@@ -4,6 +4,7 @@ import {allPts, fmt, pct} from './05-helper-partita.js';
 import {teamNums} from './07-statistiche.js';
 import {gOf} from './24-regole-mixed.js';
 import {ptable} from './35-vista-tabella-giocatori.js';
+import {trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
 export function cmpData(nc){const pts=nc.points;if(!pts.some(p=>p.z))return [];
  const sub=f=>teamNums(Object.assign({},nc,{points:pts.filter(f),cur:null}));
  const ao=sub(p=>p.type==='O'&&!p.z),az=sub(p=>p.type==='O'&&p.z),dm=sub(p=>p.type==='D'&&!p.z),dz=sub(p=>p.type==='D'&&p.z);
@@ -34,4 +35,4 @@ function locHtml(b){const d=locData(b);if(!d.k)return '';
  return `<div class="card"><b>Turnover per zona di campo</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">${tl('Centro campo',d.c)}${tl('In meta',d.m)}${tl('Non indicato',d.n)}</div></div>`}
 export function advHtml(b,nc,gen){if(!UI.SHOWX)return '';const cd=cmpData(nc).concat(majData(nc)).length,lk=locData(b).k,x=cmpHtml(nc)+locHtml(b);
  const tip=[cd?'':'Per confrontare uomo e zona, scegli “Zona” nelle mete in cui viene usata.',lk?'':'Per vedere dove perdete il disco, indica centro campo o meta quando registri un turnover.'].filter(Boolean).join(' ');
- return `<div class="advwrap"><h2 class="advh" id="advtop">📈 Avanzate · giocatori</h2>${ptable(b,true,true,gen)}${x?`<h2 class="advh">📈 Avanzate · squadra</h2>${x}`:''}${tip?`<p class="mu" style="margin:0 4px 12px;font-size:13px">${tip}</p>`:''}</div>`}
+ return `<div class="advwrap"><h2 class="advh" id="advtop">📈 Avanzate · giocatori</h2>${ptable(b,true,true,gen)}${x?`<h2 class="advh">📈 Avanzate · squadra</h2>${x}`:''}${tip?`<p class="mu" style="margin:0 4px 12px;font-size:13px">${tip}</p>`:''}${trkStatsHtml(b)}</div>`}

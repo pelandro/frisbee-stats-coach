@@ -14,3 +14,6 @@ svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fs{fill:none;strok
 .avp>button.on,.avp>button.on.off{background:var(--acf);color:var(--acx);opacity:1;font-weight:800}
 .avc .chips{margin-top:8px}
 .avy{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.avy::-webkit-scrollbar{display:none}.avy .chip{flex:none;min-height:36px;padding:4px 10px;font-size:14px}
+
+/* statistiche dei passaggi: la terza colonna («su quanti») va a capo invece di uscire dallo schermo */
+#app .avst table.cmp{width:100%;table-layout:fixed}#app .avst table.cmp td:nth-child(2),#app .avst table.cmp th:nth-child(2){width:22%}#app .avst table.cmp td:last-child,#app .avst table.cmp th:last-child{white-space:normal;font-size:12.5px;line-height:1.25;width:32%}

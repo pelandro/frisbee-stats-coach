@@ -333,3 +333,23 @@
 **Motivo:** Registrazione avanzata: tipo di lancio facoltativo (interruttore nei dati partita, riga di pulsanti nella scheda Passaggi solo se attivo) negli scenari nuovi s12/s13; la modalità semplice non cambia.
 - istantanee cambiate o nuove: 2/15
 - 04_dati-partita-avanzata, 15_statistiche
+
+## 2026-10-24 · s12-avanzata
+**Motivo:** Registrazione avanzata, Fase 4: la vista Avanzate mostra le statistiche dei passaggi (scenari nuovi s12/s13, solo app). Le schermate della modalità semplice non cambiano.
+- istantanee cambiate o nuove: 2/53
+- 52_statistiche-avanzate, 53_statistiche-avanzate-legenda
+
+## 2026-10-24 · s13-cambio-modalita
+**Motivo:** Registrazione avanzata, Fase 4: la vista Avanzate mostra le statistiche dei passaggi (scenari nuovi s12/s13, solo app). Le schermate della modalità semplice non cambiano.
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate
+
+## 2026-10-24 · s12-avanzata
+**Motivo:** Registrazione avanzata, Fase 4: le schede delle statistiche dei passaggi hanno la classe avst (a capo della terza colonna); solo scenari nuovi s12/s13.
+- istantanee cambiate o nuove: 2/53
+- 52_statistiche-avanzate, 53_statistiche-avanzate-legenda
+
+## 2026-10-24 · s13-cambio-modalita
+**Motivo:** Registrazione avanzata, Fase 4: le schede delle statistiche dei passaggi hanno la classe avst (a capo della terza colonna); solo scenari nuovi s12/s13.
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate

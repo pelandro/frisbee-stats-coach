@@ -81,3 +81,12 @@
 ## 2026-10-24 · screenshot
 **Motivo:** Registrazione avanzata: il pannello «Modifica dati partita» mostra anche l'interruttore del tipo di lancio (schermata solo-app 30, telefono chiaro). Gli altri file rigenerati dall'esecuzione, regolati dalla sfocatura del vetro, sono stati lasciati com'erano (entro la tolleranza).
 - immagini cambiate: 1 ([light] 30_avanzata-dati-partita.png)
+
+## 2026-10-24 · screenshot
+**Motivo:** Registrazione avanzata, Fase 4: nuova schermata solo-app 31 (statistiche avanzate dei passaggi, vista «Avanzate») e «tipo di assist» che diventa la 32. Gli altri file rigenerati dall'esecuzione, regolati dalla sfocatura del vetro, sono stati lasciati com'erano (entro la tolleranza).
+- immagini nuove: 6 (31_avanzata-statistiche e 32_avanzata-tipo-assist × 3 configurazioni); eliminate le 3 vecchie 31_avanzata-tipo-assist (rinumerate)
+
+## 2026-10-24 · screenshot
+**Motivo:** Registrazione avanzata, Fase 4: la terza colonna delle tabelle dei passaggi va a capo (schermata solo-app 31).
+- immagini cambiate o nuove: 3/96
+- [light] 31_avanzata-statistiche.png, [dark] 31_avanzata-statistiche.png, [wide] 31_avanzata-statistiche.png

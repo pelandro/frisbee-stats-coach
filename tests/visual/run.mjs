@@ -101,7 +101,8 @@ for (const cfg of CONFIGS) {
       await h.field(.12, .5); await h.act('av_p', I[0]); await h.field(.30, .35); await h.act('av_p', I[1]); await h.field(.5, .6); await h.act('av_p', I[2]); await h.field(.62, .3); await h.act('av_p', I[3]); await h.field(.8, .45);
       await shot('avanzata-passaggi');
       await h.act('av_vh'); await shot('avanzata-verticale'); await h.act('av_vh');
-      await h.act('tab', 'stats'); await h.act('open', 'meta'); await shot('avanzata-dati-partita', true); await h.act('tab', 'game');
+      await h.act('tab', 'stats'); await h.act('open', 'meta'); await shot('avanzata-dati-partita', true);
+      await h.act('view', 'a'); await shot('avanzata-statistiche', true); await h.act('view', 'b'); await h.act('tab', 'game');
       await h.act('goal'); await h.act('pick', I[4]); await shot('avanzata-tipo-assist');
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }

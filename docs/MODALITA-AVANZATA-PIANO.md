@@ -322,3 +322,20 @@ Vedi `docs/TEST.md`. Nuovi: 42 test del modello (+7) e 34 del flusso dal vivo (t
 - Provato in Chromium simulato (telefono e schermo largo): **non** su iPhone/Safari o Android reali. Il tocco sul campo va provato con il dito vero (precisione, velocità, una mano): lista in `docs/CHECKLIST-IPHONE.md` (da aggiornare con i punti della registrazione avanzata).
 - Le misure del **beach** sono provvisorie; il regolamento Beach 4s/5v5 non è stato verificato (fonti non raggiungibili).
 - La decisione sullo **spazio** (§10.3) resta da prendere prima di pubblicare.
+
+
+## 12. Esito della Fase 4 (statistiche)
+
+### 12.1 Cosa c'è
+- **`js/27b-avanzata-statistiche.js`** (funzioni pure): contatori additivi per giocatore e per squadra, calcolati **solo sui possessi tracciati** (lanci tentati/completati/incompleti/per drop, ricezioni, drop, riprese, **tocchi**, lunghezza e avanzamento in metri, **huck**, mete con registrazione), possessi per origine e conversione (validi **anche per le partite semplici**), passaggi per possesso, fasce di passaggi, durate dove i tempi ci sono, **copertura** (mete e possessi tracciati su totali). Più partite si sommano (`trkStatMerge`) e i rapporti si calcolano alla fine: le statistiche generali sono somme vere, non medie di medie.
+- **`js/27c-avanzata-vista-statistiche.js`**: nella vista **«Avanzate»** (di una partita e di «Generali») compaiono 3 schede di squadra (lanci, tocchi, passaggi per possesso, huck, lunghezze, durate; possessi chiusi a goal per origine; goal in base ai passaggi) e la tabella per giocatore (mete, tocchi, uso, lanci, % completamento, precisione, ricezioni, drop, % presa, huck, lunghezza, avanzamento), con legenda. **Compaiono solo se c'è almeno un possesso tracciato**: per le partite semplici nulla cambia. Ogni valore ha il suo «su quanti»; senza dati si scrive «–», mai 0 %.
+- **`docs/STATISTICHE-AVANZATE.md`**: regole generali, tabella «cosa dà ogni modalità» (semplice / avanzata / non rilevato / parziale), definizione di ogni contatore e formula di ogni statistica con il suo denominatore, esempio svolto.
+
+### 12.2 Test
+17 test nuovi (numeri **calcolati a mano** su una partita di prova di 4 mete, denominatori, `null` e non 0, Callahan, «non ricordo», stall, somma fra partite, soglia huck e misure del campo, partita con cambio di modalità, meta in corso, coerenza di 6 partite sintetiche, schede e legenda); 30 difetti nuovi sulle formule e sulle schede, **tutti rilevati** (146 su 146); scenari nel browser s12/s13 con la vista «Avanzate» e la legenda; 3 screenshot nuovi (telefono chiaro, scuro, schermo largo).
+
+### 12.3 Definizioni nostre (da confermare)
+**Tocco** (ricezioni + riprese), **uso** (quota dei tocchi della squadra nelle mete del giocatore), **precisione del lancio** (esclusi i drop), **% presa** (ricezioni su ricezioni + drop), **huck** (avanzamento ≥ 30 m, configurabile): le fonti pubbliche su Statto non le documentano, quindi sono definizioni nostre, scritte in `STATISTICHE-AVANZATE.md`: se preferisci altre formule, si cambiano in un punto solo.
+
+### 12.4 Non ancora fatto
+Intercetti (il campo `ic` esiste, l'interfaccia non lo chiede), confronto fra giocatori con grafici (Fase 5), heatmap, play-by-play, rotazioni, esportazioni.

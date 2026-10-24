@@ -67,5 +67,6 @@ export default {
     await h.act('av_p', I[4]); await h.act('av_y', 'fh'); await h.snap('meta5-tipo-scelto'); await h.act('av_p', I[5]); await h.act('av_y', 'ha'); await h.act('av_y', 'ha'); await h.act('av_y', 'bl'); await h.field(.9, .5); await h.act('goal'); await pick(I[0]); await pick('s'); await h.tick(15000); await h.snap('meta5-goal-con-tipo');
     await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.tick(15000); await h.snap('partita-finita');
     await h.act('tab', 'stats'); await h.snap('statistiche');
+    await h.act('view', 'a'); await h.snap('statistiche-avanzate'); await h.act('open', 'legp'); await h.snap('statistiche-avanzate-legenda');
   }
 };
