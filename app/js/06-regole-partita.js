@@ -5,7 +5,7 @@ export function score(g){const u=g.points.filter(sc).length;return[u,g.points.fi
 function startType(g){const n=g.points.length;if(n===0)return g.first||null;if(g.half===n)return g.first==='O'?'D':'O';return sc(g.points[n-1])?'D':'O'}
 export const selType=g=>g.ov||startType(g);
 export function endCheck(g){if(isEnd(g.cur)){g.cur.t1=Date.now();g.points.push(g.cur);g.cur=null;g.sel=[];const[u,t]=score(g);if(g.half==null&&(u>=Math.ceil((g.cap||15)/2)||t>=Math.ceil((g.cap||15)/2)))g.half=g.points.length}}
-export function undoLabel(g){const L={goal:'Goal annullato',to:'Turnover annullato',def:'Difesa annullata',pull:'Pull annullato',inj:'Cambio per infortunio annullato',opp:'Errore avversario annullato',them:'Meta subita annullata'};
+export function undoLabel(g){const L={goal:'Goal annullato',to:'Turnover annullato',def:'Difesa annullata',pull:'Pull annullato',inj:'Cambio per infortunio annullato',opp:'Errore avversario annullato',them:'Meta subita annullata',ps:'Passaggio annullato'};
  if(g.cur){const e=last(g.cur);return e?L[e.t]||'Azione annullata':'Inizio meta annullato: puoi cambiare la linea'}
  if(g.points.length){const e=last(g.points[g.points.length-1]);return (e&&L[e.t]||'Azione annullata')+': la meta '+g.points.length+' riprende'}return ''}
 export function undo(g){

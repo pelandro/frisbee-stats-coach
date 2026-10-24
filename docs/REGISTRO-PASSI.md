@@ -230,6 +230,13 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 
 **Pubblicazione del vetro liquido:** versione `f1c5b91d2514` (commit `54784a7` su `gh-pages`, dal commit `5a19363`). Si riconosce dalla riga «Versione dell'app: f1c5b91d» in Impostazioni → Salvataggio. Per tornare alla versione precedente (`cb779efe6542`, commit `d432dcf`): `git checkout -b ripristino d432dcf && npm run publish:pages && git checkout sviluppo`.
 
+## Registrazione avanzata (tracking passaggio per passaggio, stile Statto) — in sviluppo sul ramo `modalita-avanzata`, NON pubblicato
+- **Richiesta dell'utente:** una seconda modalità di registrazione («avanzata») con passaggi, posizioni sul campo, possessi, statistiche individuali e di squadra avanzate, heatmap, play-by-play, confronto giocatori, esportazioni CSV; la modalità semplice deve restare identica; offline e sincronizzazione invariate.
+- **Fase 1 — analisi e piano:** `docs/MODALITA-AVANZATA-PIANO.md` (audit del repository, matrice delle funzionalità, architettura, rischi, piano). I siti di Statto, dell'App Store e del regolamento WFDF **non sono raggiungibili dall'ambiente di lavoro**: le fonti esterne sono solo riepiloghi del motore di ricerca, quindi formule e dimensioni del campo vanno confermate sul regolamento (beach in particolare).
+- **Fase 2 — fondamenta (fatta):** modello dei dati `js/27a-avanzata-modello.js` (funzioni pure), generatore sintetico di partite avanzate, 36 test nuovi (+1 di sincronizzazione), 20 difetti nuovi nel «test dei test» (66 su 66 rilevati). **La modalità semplice non cambia**: statistiche identiche con o senza i dati avanzati; golden master (144/144 azioni) e 75 screenshot invariati. `SCHEMA` resta 3.
+- **Incidente corretto:** il golden master ha trovato che il nuovo campo `i` (progressivo) collideva con `i` dell'evento `inj` (giocatore che entra): la pulizia lo avrebbe cancellato. Ora è `q`, con un test contro future collisioni.
+- **Spazio:** una partita avanzata da 28 mete pesa ~29 KB (semplice: 14,8 KB), 82 byte per passaggio; ~3,5–4 MB per 100 partite reali. Decisione sullo spazio da prendere con l'utente **prima di pubblicare** (piano §10.3).
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

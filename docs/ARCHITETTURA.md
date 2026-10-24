@@ -33,7 +33,7 @@ Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `
 
 **Avvio vero:** i moduli vengono valutati → `init02a()` … `init39()` (ascoltatori, lettura dell'archivio, ritocchi ai dati) → `init40()` (`render()`, avvio delle copie e della sincronizzazione) → `init41()` (registra il service worker). `main.js` è «differito» dal browser: parte dopo che la pagina è stata letta (come gli script in fondo alla pagina di prima).
 
-## 3. Mappa dei file di `app/js/` (53 moduli)
+## 3. Mappa dei file di `app/js/` (54 moduli)
 
 | Fascia | File | Contenuto |
 |---|---|---|
@@ -41,7 +41,7 @@ Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `
 | **Base** | `00-piattaforma-file` · `01-util` · `02-molle-ios` | Salvataggio di file con il foglio di condivisione (`saveFile`), utilità (`esc`…), curve d'animazione |
 | **Archivio** | `02a-archivio-base` · `02b-archivio-copie` | Chiavi e schema, lettura protetta, quarantena; copie automatiche in IndexedDB |
 | **Stato** | `03-stato-dati` · `04-tema` · `05-helper-partita` | Oggetto `S`, normalizzazione e migrazioni, tema e colori, `save()`/`G()`/`nm()` |
-| **Regole e calcoli** | `06-regole-partita` · `07-statistiche` · `24-regole-mixed` · `29-regole-varie` · `36-regole-modifica` · `16-aggregati-linee` · `26-filtri` · `27-statistiche-avanzate` | Punteggio, possesso, undo, timeout, half; statistiche per giocatore e squadra; regole del Mixed; aggregati su più partite, linee, filtri |
+| **Regole e calcoli** | `06-regole-partita` · `07-statistiche` · `24-regole-mixed` · `29-regole-varie` · `36-regole-modifica` · `16-aggregati-linee` · `26-filtri` · `27-statistiche-avanzate` · `27a-avanzata-modello` | Punteggio, possesso, undo, timeout, half; statistiche per giocatore e squadra; regole del Mixed; aggregati su più partite, linee, filtri; **modello della registrazione avanzata** (`27a`: passaggi, coordinate, possessi derivati; vedi `docs/MODALITA-AVANZATA-PIANO.md`) |
 | **Viste** | `08-vista-home` · `09-vista-squadra` · `10-vista-nuova-partita` · `11-vista-partita` · `12-vista-statistiche` · `18-vista-andamento` · `19-vista-generali` · `23-vista-partita-finita` · `25-vista-recap` · `28-vista-linea` · `35-vista-tabella-giocatori` · `37-vista-modifica` · `17-stati-vuoti` · `13-aiuto` | Ogni schermata è una funzione che restituisce HTML (`homeX`, `gameHtml`, `statsHtml`, `allHtml`, `teamHtml`…) |
 | **Interazione** | `14-scorrimento-menu` · `15-conferme-selettori` · `21-avvisi` · `31-effetti` · `31a-barra-schede` · `31b-vetro` · `38-azioni-modifica` · `39-gestori-input` · `33-gestore-click` | Menu e righe a scorrimento, pannello di conferma e selettori, avvisi (`toast`), effetti e vibrazione, trascinamento sulla barra delle schede, **vetro liquido** (livello e rifrazione della barra, §4a), gestione di input/trascinamento, **gestore dei tocchi** |
 | **Disegno** | `30-icone-navigazione` · `32-render` | Icone SVG, barra di navigazione, `render()`, scorrimento |

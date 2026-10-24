@@ -69,6 +69,20 @@ Le giocatrici/i hanno: `{id, name, num, role: 'H'|'C'|null, line: 'O'|'D'|null, 
 
 L'esito di una meta è l'ultimo evento: `goal` = segnata, `them` = subita. Il possesso, il punteggio, hold/break e le altre statistiche **si calcolano da questi eventi** (non sono salvati): vedi `06-regole-partita.js`, `07-statistiche.js`, `12-vista-statistiche.js`.
 
+### Registrazione avanzata (opzionale, aggiunta dopo la versione pubblicata `f1c5b91d`)
+Una partita registrata «passaggio per passaggio» ha gli stessi dati di sempre più campi **facoltativi**; le partite semplici non li hanno e non cambiano. Dettagli, motivazioni e numeri: `docs/MODALITA-AVANZATA-PIANO.md`; codice: `js/27a-avanzata-modello.js`.
+
+| Dove | Campo | Significato |
+|---|---|---|
+| partita | `rec:'a'` · `rv:1` · `sq` · `fld:{L,W,Z}` · `hk` | registrazione avanzata (assente = semplice) · versione del formato · contatore degli id evento · dimensioni del campo in metri · soglia huck in metri |
+| meta | `ra` | indice dell'evento da cui si registra in avanzato (0 = dall'inizio; assente = mai) |
+| evento | `q` · `d` | progressivo stabile nella partita · secondi dall'inizio della meta |
+| evento | `c` | posizioni, testo base 36 a 2 caratteri per numero (x0,y0,x1,y1); interi 0–1000, riferimento relativo all'attacco della nostra squadra; assente = posizione ignota |
+| `ps` (nuovo) | `{t:'ps', r, f?, c?, y?, q, d}` | passaggio completato: ricevitore, lanciatore (solo se non si ricava dal passaggio precedente), posizioni, tipo di lancio |
+| `to` / `def` | `f` `r` `y` `ic` | lanciatore di un drop, ricevitore previsto, tipo di lancio, intercetto |
+
+**Non riusare** i campi che gli eventi di prima usano già: `t s a k p loc out o i n`. Le statistiche non sono salvate: si ricalcolano dagli eventi. `SCHEMA` resta 3.
+
 ## 4. Versioni dello schema e migrazioni
 
 | Versione | Riconoscibile da | Cosa cambia |

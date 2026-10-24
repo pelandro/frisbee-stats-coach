@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { loadApp } from './helpers/load-original.mjs';
 import { FakeSupabase } from '../helpers/fake-supabase.mjs';
 import { makeRoster, genGame, gid, BASE_TS } from '../fixtures/builders.mjs';
+import { toAvanzata } from '../fixtures/avanzata.mjs';
 
 const APP_ONLY = { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda l\'app, non l\'originale' };
 const CFG = { FSC_SYNC: { url: 'https://fake.supabase.co', key: 'anon-pubblica' } };
@@ -93,6 +94,21 @@ test('primo dispositivo: invia tutto; secondo dispositivo vuoto: scarica tutto, 
   assert.equal(b.pending(), 0);
   const puts = fake.calls(/put_docs/).length; await b.sync(); assert.equal(fake.calls(/put_docs/).length, puts);   // nessun va-e-vieni: scaricato ≠ modificato
   assert.match(b.S().games.map(g => g.name).join(), /vs 1/);
+});
+
+test('partita avanzata: passaggi, coordinate, id e tempi viaggiano online intatti; una modifica a un passaggio arriva sull\'altro dispositivo; nessun duplicato', APP_ONLY, async () => {
+  const adv = Object.assign(toAvanzata(mkGame(1), { seed: 3, kmin: 1, kspan: 5 }), { u: 2000 });
+  const fake = new FakeSupabase(), a = device(fake, { state: mkState(2, { games: [adv, mkGame(2)] }) }); await a.login(); await a.sync();
+  const doc = fake.userDocs('anna@esempio.it').get('g_' + adv.id);
+  assert.deepEqual(JSON.parse(JSON.stringify(doc.data)), adv);   // il servizio riceve la partita com'è: nessun campo avanzato perso (né aggiunto)
+  const b = device(fake); await b.login(); await b.sync();
+  const got = b.S().games.find(g => g.id === adv.id); assert.deepEqual(got, adv);
+  assert.equal(b.pending(), 0); const puts = fake.calls(/put_docs/).length; await b.sync(); assert.equal(fake.calls(/put_docs/).length, puts);   // scaricare non è modificare
+  // correggo un ricevitore sul dispositivo A: arriva su B senza duplicare nulla
+  a.edit(`(()=>{const g=S.games.find(x=>x.id===${JSON.stringify(adv.id)});const e=g.points[0].events.find(x=>x.t==='ps');e.r='p8';g.u=Date.now()})()`);
+  await a.sync(); await b.sync();
+  const after = b.S().games.find(g => g.id === adv.id), ev0 = after.points[0].events.find(x => x.t === 'ps');
+  assert.equal(ev0.r, 'p8'); assert.equal(b.S().games.length, 2); assert.equal(after.points[0].events.length, adv.points[0].events.length);
 });
 
 test('una modifica fatta su un dispositivo arriva sull\'altro (e solo quella)', APP_ONLY, async () => {

@@ -10,7 +10,7 @@ Stato: **solo analisi e piano, nessun codice dell'app è stato toccato.** Ramo d
 
 1. **L'app ha già quasi tutto il necessario per un modello a eventi**: ogni meta ha una lista ordinata di eventi (`goal`, `to`, `def`, `pull`, `inj`, `opp`, `them`) e tutte le statistiche si calcolano da lì. Il possesso, il punteggio, hold/break non sono salvati ma derivati.
 2. **Proposta**: tenere **gli eventi di oggi invariati** e aggiungere, solo per le mete registrate in modo avanzato, un nuovo evento `ps` (passaggio completato) e campi facoltativi (posizioni, lanciatore, ricevitore previsto) sugli eventi esistenti. In questo modo **la modalità semplice, i backup, la sincronizzazione, il PDF e tutte le statistiche attuali continuano a funzionare identici**, e le statistiche nuove si calcolano **soltanto dove i dati esistono**.
-3. **Rischio principale**: lo spazio. Oggi una partita pesa circa **8 KB** (misurato su 28 mete, 81 eventi); una avanzata stimo **33–44 KB**. Lo stato è tutto in un'unica chiave `localStorage` (limite tipico ~5 MB sui telefoni): con una stagione di 60–100 partite avanzate ci si avvicina al tetto. Mitigazione già prevista: formato compatto, misura reale nella Fase 2, avviso preventivo, e — se i numeri lo richiedono — spostare i dettagli dei passaggi in IndexedDB (decisione dopo la misura, non prima).
+3. **Rischio principale**: lo spazio. Oggi una partita pesa circa **8 KB** (misurato su 28 mete, 81 eventi); una avanzata **29 KB** (misurato nella Fase 2, con id reali dei giocatori e 172 passaggi: **82 byte per passaggio**; vedi §10). Lo stato è tutto in un'unica chiave `localStorage` (limite tipico ~5 MB sui telefoni): con 100 partite avanzate si arriva a circa 3 MB. Formato già compattato; resta la decisione sullo spazio (§10.3), che va presa **prima di pubblicare** e con la tua conferma.
 4. **Fonti esterne**: i siti di Statto, dell'App Store e del regolamento WFDF **non sono raggiungibili dal mio ambiente** (errore DNS); ho potuto usare solo i riepiloghi del motore di ricerca. Le formule e le dimensioni vanno quindi **confermate sul regolamento ufficiale** (vedi §4 e §9).
 
 ---
@@ -18,7 +18,7 @@ Stato: **solo analisi e piano, nessun codice dell'app è stato toccato.** Ramo d
 ## 2. Audit del repository
 
 ### 2.1 Architettura
-- PWA in HTML/CSS/JavaScript **a moduli ES, senza framework** (`app/js`, 53 moduli; `main.js` importa tutto e chiama le `initNN()` nell'ordine dei file). 15 fogli CSS che si sovrappongono in ordine.
+- PWA in HTML/CSS/JavaScript **a moduli ES, senza framework** (`app/js`, 53 moduli prima di questo lavoro, 54 ora; `main.js` importa tutto e chiama le `initNN()` nell'ordine dei file). 15 fogli CSS che si sovrappongono in ordine.
 - **Rendering a stringhe**: `render()` ricostruisce l'HTML della schermata a ogni cambiamento (`app.innerHTML = …`); **un solo gestore dei tocchi** (`33-gestore-click.js`, catena `if/else if` su `data-a`). Dopo ogni tocco: `save()` → `render()`.
 - Stato globale `S` (+ `UI`, `SYS`) in `00a-stato.js`. Pannelli di scelta guidati da `UI.P` (es. `to1→to2→to3`, `g1→g2→g3`), interpretati da `pick()` in `06-regole-partita.js`.
 - Nessuna libreria esterna; tutto offline; service worker con precache generato da `tools/build-dist.mjs` (i file nuovi in `app/` entrano da soli).
@@ -146,7 +146,7 @@ Legenda: ✅ presente e funzionante · 🟡 presente, da migliorare · ⬜ assen
 | JSON strutturato, backup e ripristino, importazione dei propri file | ✅ | il formato 2 va esteso senza rompere il controllo di integrità; il backup già comprende `games` interi |
 | PDF dei report | ✅ | oggi senza campo; l'aggiunta di immagini del campo è **facoltativa**, non nella prima versione |
 | Condivisione statistiche | ✅ | copia testo/PDF |
-| Versionamento, migrazioni, compatibilità | ✅ | `SCHEMA` → 4 solo per marcare i dati avanzati; migrazione senza trasformazioni (campi tutti opzionali) con copia di sicurezza |
+| Versionamento, migrazioni, compatibilità | ✅ | **`SCHEMA` resta 3** (alzarlo costerebbe a tutti una copia di sicurezza che raddoppia lo spazio e farebbe cambiare ogni baseline, senza dare nulla: i campi sono tutti facoltativi). La versione del formato avanzato sta **dentro la partita** (`rv`) |
 | Offline, coda di sincronizzazione, anti-duplicati, conflitti, ripristino dopo crash | ✅ | già esistenti e provati; **vanno riprovati con partite avanzate** (dimensione, frequenza dei salvataggi) |
 
 ---
@@ -159,21 +159,21 @@ Legenda: ✅ presente e funzionante · 🟡 presente, da migliorare · ⬜ assen
 - **goal / turnover / difesa / pull** restano gli stessi eventi, con campi **facoltativi** in più (lanciatore, ricevitore previsto, posizioni);
 - **nessun conteggio parallelo**: un turnover per lancio sbagliato è **un** evento `to` (non «un `to` e un passaggio fallito»); un assist è nel `goal` (campo `a`), non in un evento a parte. Così assist, Callahan, block e turnover non possono essere contati due volte.
 
-### 6.2 Forma dei dati (provvisoria, da fissare nei test della Fase 2)
+### 6.2 Forma dei dati (realizzata nella Fase 2: `js/27a-avanzata-modello.js`)
 ```
-partita:  rec:'s'|'a' (assente = 's'), fld:{L,W,Z} (metri; assente = valori di modalità), sq:n (contatore eventi), hk:n (soglia huck, metri)
-meta:     rec:'a' se tracciata in avanzata fin dall'inizio della meta (assente = non completa)
-ps:       {t:'ps', i, d, f:lanciatore, r:ricevitore, c:[x0,y0,x1,y1], y?:tipo di lancio}
-goal:     {t:'goal', s, a, k, c?:[x0,y0,x1,y1], i?, d?}
-to:       {t:'to', p, k, loc?, f?, r?, c?:[x0,y0,x1,y1], y?, i?, d?}
-def:      {t:'def', p, k, ic?, c?:[x,y], i?, d?}
-pull:     {t:'pull', p, out, c?:[x,y], i?, d?}
-opp:      {t:'opp', c?:[x,y], i?, d?}
+partita:  rec:'a' (assente = semplice) · rv:1 (versione del formato) · sq:n (contatore degli id) · fld:{L,W,Z} (metri) · hk:n (soglia huck, metri)
+meta:     ra:n = indice dell'evento da cui si registra in avanzato (0 = dall'inizio; assente = mai)
+ps:       {t:'ps', r:ricevitore, f?:lanciatore, c?:'e88c8d9u', y?, q, d}
+goal:     {t:'goal', s, a, k, c?, q?, d?}                 to: {t:'to', p, k, loc?, f?, r?, c?, y?, q?, d?}
+def:      {t:'def', p, k, ic?, c?, q?, d?}                 pull/opp: {…, c?, q?, d?}
 ```
-- **Coordinate**: interi 0–1000 in un riferimento **relativo all'attacco della nostra squadra** (x: 0 = fondo dell'end zone che difendiamo, 1000 = fondo di quella che attacchiamo; y: da sinistra a destra guardando verso l'attacco). Il cambio campo dopo l'half **non cambia i dati**; l'orientamento sullo schermo (verticale/orizzontale, direzione) è solo una scelta di visualizzazione.
-- **Distanze**: da coordinate × dimensioni `fld`. Mai misure fisse nel codice.
-- **Posizione ignota = campo `c` assente.** Un validatore rifiuta coordinate parziali, fuori scala o non intere; le heatmap contano e mostrano quanti eventi hanno coordinate.
-- **Chiavi brevi ASCII**, valori numerici/codici corti: compatibili con `impClean`.
+- **Campi nuovi** (chiavi brevi, perché lo stato intero sta in un solo `localStorage`): `q` progressivo dell'evento (stabile: non si riusa dopo un annulla), `d` secondi dall'inizio della meta, `c` posizioni come testo base 36 a 2 caratteri per numero (`'e88c8d9u'` = x0,y0,x1,y1), `r` ricevitore, `f` lanciatore, `y` tipo di lancio, `ic` intercetto.
+- **Il lanciatore `f` si salva solo quando non si ricava**: al primo lancio di un possesso, o se la catena si interrompe. Altrimenti è il ricevitore del passaggio precedente (verificato dai controlli di coerenza).
+- **ATTENZIONE ai nomi dei campi**: gli eventi di prima usano già `t s a k p loc out o i n` (in particolare `inj` usa `i` per il giocatore che entra). Nella Fase 2 una prima versione usava `i` per il progressivo: il **golden master** ha rivelato l'errore (la pulizia alla lettura avrebbe cancellato il giocatore entrato dagli eventi `inj`). Ora il progressivo è `q`, e un test verifica che i nomi nuovi e vecchi non si incrocino mai.
+- **Coordinate**: interi 0–1000 in un riferimento **relativo all'attacco della nostra squadra** (x: 0 = fondo dell'end zone che difendiamo, 1000 = fondo di quella che attacchiamo; y: da sinistra a destra guardando verso l'attacco). Il cambio campo dopo l'half **non cambia i dati**; l'orientamento sullo schermo è solo visualizzazione.
+- **Distanze**: da coordinate × dimensioni `fld`. Mai misure fisse nel codice. Le misure del beach sono **provvisorie e segnalate** (`prov`).
+- **Posizione ignota = campo `c` assente.** Il validatore rifiuta coordinate di lunghezza sbagliata, fuori scala o malformate; alla lettura si tolgono (mai inventate).
+- Compatibili con `impClean` (backup, importazione, sincronizzazione): verificato con test di andata e ritorno.
 
 ### 6.3 Possessi (derivati, mai salvati)
 `advPoss(meta)` scorre gli eventi e restituisce i possessi: `{di:'us'|'them', inizio, passaggi, fine:'goal'|'to'|'def'|…, tracciato}`.
@@ -202,8 +202,8 @@ opp:      {t:'opp', c?:[x,y], i?, d?}
 
 Il resto si riusa. **La barra, il vetro liquido e la modalità semplice non si toccano.**
 
-### 6.7 Spazio (rischio 1) — come lo si controlla
-Misura sulla partita sintetica; budget per partita; formato compatto (nessun id su `ps`: l'ordine nell'array è la sequenza; `i` solo dove serve riferirsi a un evento); indicatore di spazio nella card «Salvataggio» (già c'è `STOR.usage`); avviso sopra il 70 % del tetto con l'invito a esportare e archiviare le stagioni vecchie. Se la misura mostra che non basta, la decisione («spostare i dettagli in IndexedDB») viene presa **dopo** i numeri e con la tua conferma, perché cambia il salvataggio.
+### 6.7 Spazio (rischio 1)
+Misurato nella Fase 2 (§10). Contromisure: formato compatto (fatto); indicatore di spazio nella card «Salvataggio» (c'è già `STOR.usage`); avviso sopra il 70 % del tetto con l'invito a esportare e archiviare le stagioni vecchie. La decisione sull'eventuale spostamento dei dettagli in IndexedDB è in §10.3.
 
 ---
 
@@ -230,9 +230,9 @@ Misura sulla partita sintetica; budget per partita; formato compatto (nessun id 
 
 Ogni fase: moduli piccoli, test mirati, `npm test` verde, commit descrittivo sul ramo `modalita-avanzata`, documentazione aggiornata. **Nessuna pubblicazione.**
 
-### Fase 2 — Fondamenta (senza interfaccia)
-`27a-avanzata-modello.js`: schema degli eventi, validatori, coordinate e distanze, soglia huck, `advPoss`, estensione di `issues()`. Generatore sintetico di partite avanzate (in `tests/fixtures`). **Misura dello spazio** e decisione sul formato. `SCHEMA` → 4 con migrazione e test; prova di andata e ritorno con backup/importazione/sincronizzazione.
-Test: unitari del modello e dei possessi (partita senza turnover, con molti turnover, goal dopo recupero, turnover e recupero dello stesso possesso, passaggi incompleti, drop, block, Callahan, azioni annullate, cambio lato), coerenza semplice = avanzata, mutazioni.
+### Fase 2 — Fondamenta (senza interfaccia) — **FATTA**
+`27a-avanzata-modello.js`: schema degli eventi, validatori, coordinate e distanze, soglia huck, possessi derivati (`trkPoss`), lanci con lanciatore risolto (`trkThrows`), pulizia alla lettura, estensione di `issues()`. Generatore sintetico di partite avanzate (`tests/fixtures/avanzata.mjs`). Misura dello spazio. **Nessun cambio di `SCHEMA`** (vedi §5.4). Prova di andata e ritorno con backup/importazione e con la sincronizzazione.
+Esito e numeri in §10.
 
 ### Fase 3 — Tracking
 Scelta della modalità nel form «Nuova partita» e salvataggio nella partita; campo SVG interattivo; flusso dal vivo (passaggio, turnover, goal, assist, block, stall, pull, recupero); correzioni rapide; annullamento; cambio di modalità a partita in corso; uso a una mano su telefono e layout tablet; tema chiaro/scuro.
@@ -262,3 +262,38 @@ CSV (statistiche, eventi, passaggi con coordinate; apostrofi e accenti), JSON st
 | Beach 5v5 / Beach 4s | numero di giocatori per partita configurabile; 5v5 come oggi | nessuna |
 | Definizione di «tocco» e «utilization» | ricezioni + riprese del disco; utilization = quota dei tocchi della squadra nelle mete giocate | confermata o corretta in `STATISTICHE-AVANZATE.md` |
 | Cambio di modalità mid-meta | ammesso, il possesso in corso diventa «non tracciato» | nessuna |
+
+---
+
+## 10. Esito della Fase 2
+
+### 10.1 Cosa c'è
+- **Modello** (`app/js/27a-avanzata-modello.js`, funzioni pure): campo e dimensioni, coordinate (codifica compatta), distanze, huck, zone, forma e validazione degli eventi, progressivi e tempi, pulizia alla lettura, **possessi derivati**, **lanci con lanciatore risolto**, copertura (mete e possessi tracciati), controlli di coerenza, id duplicati. Collegato a: `03-stato-dati.js` (pulizia alla lettura), `36-regole-modifica.js` (`issues()` ora controlla anche la catena dei passaggi), `06-regole-partita.js` (etichetta di «annulla passaggio»), `main.js`.
+- **Generatore sintetico** `tests/fixtures/avanzata.mjs`: da una partita normale produce la **stessa partita registrata in modo avanzato** (stessi giocatori e stessi esiti), e `toSemplice` fa il percorso inverso.
+
+### 10.2 Test (tutti verdi)
+- **36 test nuovi** del modello e **1 di sincronizzazione**; **20 difetti nuovi** nel «test dei test», **tutti rilevati** (66 su 66 in totale).
+- **La modalità semplice non cambia**: `stats`, `teamNums`, punteggio, possesso e break chance sono **identici** con o senza i dati avanzati, sulla stessa partita registrata nei due modi (3 partite sintetiche, Open e Mixed). Golden master (11 scenari, 144/144 azioni) e **75 screenshot invariati** senza nessuna approvazione.
+- **Controllo incrociato fra livelli**: assist, turnover e goal contati dai lanci coincidono con quelli contati dagli eventi di sempre (5 partite sintetiche): nessun doppio conteggio.
+- **Sincronizzazione**: una partita avanzata va online e torna identica, una modifica a un passaggio arriva sull'altro dispositivo, nessun duplicato.
+- **Un errore vero trovato e corretto** (golden master s2): collisione del campo `i` con `inj` (§6.2). Aggiunto un test che impedisce collisioni future.
+
+### 10.3 Spazio: i numeri e la decisione da prendere
+Partita sintetica da 28 mete, **id reali dei giocatori** (17 caratteri), 172 passaggi (6,1 per meta):
+
+| Formato | Dimensione | Per passaggio | 50 partite | 100 partite |
+|---|---|---|---|---|
+| Partita **semplice** | 14,8 KB | — | 0,7 MB | 1,5 MB |
+| Avanzata, **primo disegno** (oggetti, id lunghi, ms) | 34,8 KB | 116 byte | 1,7 MB | 3,5 MB |
+| Avanzata, **formato attuale** (coordinate base 36, lanciatore ricavato, secondi) | **29,0 KB** | **82 byte** | **1,4 MB** | **2,9 MB** |
+| Idee non adottate: indice dei giocatori / tabella di alias / stringa per meta | 20–26 KB | 28–67 byte | 1,0–1,3 MB | 2,0–2,6 MB |
+
+Una partita vera ha 200–350 passaggi (non 172): contare **circa 35–40 KB**, cioè **3,5–4 MB per 100 partite avanzate** (contro il tetto tipico di ~5 MB del `localStorage`, che contiene anche le copie di sicurezza di migrazione/sincronizzazione). Una stagione (30–40 partite) sta comoda; **più stagioni di partite avanzate si avvicinano al tetto**.
+
+Scartati: *indici nella lista dei giocatori della meta* (la modifica meta può togliere giocatori: gli indici si sposterebbero), *stringa per meta* (perde id e struttura per evento).
+
+**Decisione, da prendere con te prima di pubblicare:**
+1. **Restare nel `localStorage`** con avviso al 70 % e invito ad archiviare (esportare ed eliminare) le stagioni vecchie. Semplice e affidabile (salvataggio sincrono, sicuro in caso di crash). Limite: circa 80–100 partite avanzate in tutto.
+2. **Spostare il solo dettaglio dei passaggi di partite concluse in IndexedDB** (restano nel `localStorage` partita, eventi di sempre e punteggio). Più capienza, ma salvataggio asincrono e codice nuovo: da provare con cura (crash, offline, sincronizzazione).
+3. **Ridurre ancora** (tabella di alias dei giocatori per partita, −25 %): rimanda il problema, non lo risolve.
+La mia raccomandazione: **1 adesso** (nessun rischio nuovo) e l'**avviso di spazio**; passare alla 2 solo se i dati reali lo richiedono. Non cambia nulla per le Fasi 3–5.
