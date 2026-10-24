@@ -323,3 +323,13 @@
 **Motivo:** Registrazione avanzata: scheda Passaggi compattata (griglia a 4 colonne, evidenza del portatore, testo più breve) e pannello Misure del campo/Soglia huck nei dati partita; solo scenari s12 e s13 (nuovi, solo app). Le schermate della modalità semplice non cambiano.
 - istantanee cambiate o nuove: 7/15
 - 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 10_meta3-iniziata, 15_statistiche
+
+## 2026-10-24 · s12-avanzata
+**Motivo:** Registrazione avanzata: tipo di lancio facoltativo (interruttore nei dati partita, riga di pulsanti nella scheda Passaggi solo se attivo) negli scenari nuovi s12/s13; la modalità semplice non cambia.
+- istantanee cambiate o nuove: 10/51 · rimosse: 3
+- 42_dati-partita-semplice, 43_dati-partita-avanzata, 44_dati-partita-campo-modificato, 45_dati-partita-campo-standard, 46_dati-partita-tipo-lancio, 47_meta5-tipo-lancio-riga, 48_meta5-tipo-scelto, 49_meta5-goal-con-tipo, 50_partita-finita, 51_statistiche
+
+## 2026-10-24 · s13-cambio-modalita
+**Motivo:** Registrazione avanzata: tipo di lancio facoltativo (interruttore nei dati partita, riga di pulsanti nella scheda Passaggi solo se attivo) negli scenari nuovi s12/s13; la modalità semplice non cambia.
+- istantanee cambiate o nuove: 2/15
+- 04_dati-partita-avanzata, 15_statistiche

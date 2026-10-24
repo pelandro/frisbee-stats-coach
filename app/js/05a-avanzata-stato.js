@@ -1,7 +1,7 @@
 /* ---- Registrazione avanzata: stato dell'interfaccia e regole usate da più schermate (nessun disegno, nessun DOM) ----
    La posizione toccata sul campo e il giocatore scelto «a mano» non sono dati: finché non diventano un evento stanno in UI.T e valgono SOLO per lo stato in cui
    sono stati scelti (la meta e il numero di eventi). Se si registra, si annulla o si cambia meta, si buttano: nessuna posizione «vecchia» può finire su un evento nuovo.
-     UI.T.x  posizione toccata, in attesa del giocatore o dell'evento · UI.T.s  posizione del disco quando si è scelto a mano chi lo ha · UI.T.h  chi ha il disco, scelto a mano
+     UI.T.x  posizione toccata, in attesa del giocatore o dell'evento · UI.T.s  posizione del disco quando si è scelto a mano chi lo ha · UI.T.h  chi ha il disco, scelto a mano · UI.T.y  tipo di lancio scelto, per il prossimo evento
      UI.T.ch  «scegli chi ha il disco» attivo · UI.T.k  stato a cui si riferiscono · UI.T.o  orientamento del campo sullo schermo (solo visualizzazione) */
 import {UI} from './00a-stato.js';
 import {trkDisc, trkFld, trkHuckM, trkMode, TRK_RV} from './27a-avanzata-modello.js';
@@ -13,7 +13,7 @@ export const trkLive = g => !!g && !!g.cur && trkMode(g) === 'a' && g.cur.ra != 
 /* UI.T pulito se lo stato è cambiato; si chiama prima di leggerlo o di scriverlo */
 export function trkPend(g) {
   const T = UI.T, k = trkLive(g) ? keyOf(g) : null;
-  if (T.k !== k) { T.x = null; T.s = null; T.h = null; T.ch = false; T.k = k; }
+  if (T.k !== k) { T.x = null; T.s = null; T.h = null; T.y = null; T.ch = false; T.k = k; }
   return T;
 }
 /* il disco adesso: chi lo ha (dai passaggi o scelto a mano), dove, e se il possesso in corso è tracciato */

@@ -77,3 +77,7 @@
 **Motivo:** Registrazione avanzata: nuove schermate solo-app (campo verticale, dati partita con misure del campo, tipo di assist).
 - immagini cambiate o nuove: 9/93
 - [light] 29_avanzata-verticale.png, [light] 30_avanzata-dati-partita.png, [light] 31_avanzata-tipo-assist.png, [dark] 29_avanzata-verticale.png, [dark] 30_avanzata-dati-partita.png, [dark] 31_avanzata-tipo-assist.png, [wide] 29_avanzata-verticale.png, [wide] 30_avanzata-dati-partita.png, [wide] 31_avanzata-tipo-assist.png
+
+## 2026-10-24 · screenshot
+**Motivo:** Registrazione avanzata: il pannello «Modifica dati partita» mostra anche l'interruttore del tipo di lancio (schermata solo-app 30, telefono chiaro). Gli altri file rigenerati dall'esecuzione, regolati dalla sfocatura del vetro, sono stati lasciati com'erano (entro la tolleranza).
+- immagini cambiate: 1 ([light] 30_avanzata-dati-partita.png)

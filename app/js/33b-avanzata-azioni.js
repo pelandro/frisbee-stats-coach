@@ -3,14 +3,15 @@
    ha il disco — dice chi ce l'ha. Goal, turnover, difesa, errore avversario e pull restano le azioni di sempre: qui si aggiungono solo id, tempo e posizione (trkSnap/trkAfter). */
 import {UI} from './00a-stato.js';
 import {toast} from './21-avvisi.js';
-import {trkFldSet, trkHold, trkLive, trkPend, trkSwitch} from './05a-avanzata-stato.js';
-import {trkEnc, trkStamp, trkUnscr} from './27a-avanzata-modello.js';
+import {trkFldSet, trkHold, trkLive, trkPend, trkSwitch, trkTySet} from './05a-avanzata-stato.js';
+import {trkEnc, trkStamp, trkUnscr, TRK_TIPI} from './27a-avanzata-modello.js';
 
 const FLIP = {r: 'l', l: 'r', u: 'd', d: 'u'}, TURN = {r: 'u', u: 'r', l: 'd', d: 'l'};
 /* chiamata dal gestore dei tocchi per le azioni av_*: `b` è l'elemento toccato, `ev` il tocco (serve la posizione sul campo) */
 export function trkAct(a, v, b, ev, g) {
   if (a === 'av_sw') { const m = trkSwitch(g, v === 'a' ? 'a' : 's'); if (m) toast(m); return; }
   if (a === 'av_fld') { trkFldSet(g, String(v)); return; }
+  if (a === 'av_ty') { trkTySet(g, String(v)); return; }
   if (!trkLive(g)) return;
   const T = trkPend(g);
   if (a === 'av_f') {
@@ -21,6 +22,7 @@ export function trkAct(a, v, b, ev, g) {
   else if (a === 'av_fl') { T.o = FLIP[T.o || 'r']; }
   else if (a === 'av_vh') { T.o = TURN[T.o || 'r']; }
   else if (a === 'av_ch') { T.ch = !T.ch; }
+  else if (a === 'av_y') { T.y = T.y === v || !TRK_TIPI.includes(v) ? null : v; }
   else if (a === 'av_p') {
     const k = trkHold(g), c = g.cur;
     if (!k.us || !k.tr) return;
@@ -31,6 +33,7 @@ export function trkAct(a, v, b, ev, g) {
     const e = {t: 'ps', r: v};
     if (k.man) e.f = k.h;   /* chi lancia si salva solo se non è il ricevitore del passaggio precedente */
     if (T.x) e.c = trkEnc(k.man && T.s ? [T.s[0], T.s[1], T.x[0], T.x[1]] : T.x);   /* si salva l'ARRIVO; la partenza solo se non è l'arrivo del passaggio prima (portatore scelto a mano) */
+    if (T.y) e.y = T.y;
     trkStamp(g, c, e);
     c.events.push(e);
   }
@@ -40,7 +43,7 @@ export function trkAct(a, v, b, ev, g) {
 export function trkSnap(g) {
   if (!g || UI.ED !== null || !trkLive(g)) return null;
   const k = trkHold(g), T = UI.T;
-  return {p: g.cur, n: g.cur.events.length, x: T.x ? T.x.slice() : null, s: k.man && T.s ? T.s.slice() : null, from: k.from ? k.from.slice() : null, h: k.h, ph: k.d.h};
+  return {p: g.cur, n: g.cur.events.length, x: T.x ? T.x.slice() : null, s: k.man && T.s ? T.s.slice() : null, y: T.y || null, from: k.from ? k.from.slice() : null, h: k.h, ph: k.d.h};
 }
 /* dopo il tocco: gli eventi nuovi senza id ricevono id e tempo; il primo riceve anche la posizione, se c'era */
 export function trkAfter(g, sn) {
@@ -53,10 +56,10 @@ export function trkAfter(g, sn) {
     if (i !== sn.n) continue;
     const x = sn.x, f = sn.from, arr = () => trkEnc(sn.s ? [sn.s[0], sn.s[1], x[0], x[1]] : x);   /* posizione dell'evento: l'arrivo (la partenza solo se scelta a mano) */
     if (e.t === 'pull' || e.t === 'def' || e.t === 'opp') { if (x) e.c = trkEnc(x); }
-    else if (e.t === 'goal') { if (e.a) { if (x) e.c = arr(); } else if (x) e.c = trkEnc(x); }
+    else if (e.t === 'goal') { if (e.a) { if (x) e.c = arr(); if (sn.y) e.y = sn.y; } else if (x) e.c = trkEnc(x); }
     else if (e.t === 'to') {
       if (e.k === 's') { const s = x || f; if (s) e.c = trkEnc(s); }
-      else if (x) e.c = arr();
+      else { if (x) e.c = arr(); if (sn.y) e.y = sn.y; }
       if (e.k === 'p' && sn.h && !sn.ph && sn.h !== e.p) e.f = sn.h;   /* drop: chi lanciava, se non si ricava dal passaggio precedente */
     }
   }

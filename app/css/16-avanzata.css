@@ -13,3 +13,4 @@ svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fs{fill:none;strok
 .avp{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:8px}.avp>button{min-height:48px;padding:4px 5px;font-size:14px;min-width:0;overflow-wrap:anywhere}
 .avp>button.on,.avp>button.on.off{background:var(--acf);color:var(--acx);opacity:1;font-weight:800}
 .avc .chips{margin-top:8px}
+.avy{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.avy::-webkit-scrollbar{display:none}.avy .chip{flex:none;min-height:36px;padding:4px 10px;font-size:14px}

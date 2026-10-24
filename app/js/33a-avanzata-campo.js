@@ -5,7 +5,7 @@
 import {esc, offA} from './01-util.js';
 import {nm} from './05-helper-partita.js';
 import {trkHold, trkPend} from './05a-avanzata-stato.js';
-import {TRK_MAX, trkFld, trkHuckM, trkMode, trkScr, trkThrows} from './27a-avanzata-modello.js';
+import {TRK_MAX, TRK_TIPI, TRK_YL, trkFld, trkHuckM, trkMode, trkScr, trkThrows} from './27a-avanzata-modello.js';
 
 const n1 = v => String(Math.round(v * 10) / 10);
 export function trkSvg(g, c) {
@@ -35,14 +35,15 @@ export function trkCard(g) {
     : k.h ? 'Tocca il punto sul campo (facoltativo) e chi riceve il disco'
     : 'Chi ha il disco? Tocca il punto sul campo (facoltativo) e il giocatore';
   const hold = ok && k.h, wH = 'Ha già il disco';
+  const yr = g.ty === 1 && ok ? `<div class="chips avy" role="group" aria-label="Tipo di lancio (facoltativo)">${TRK_TIPI.map(t => `<button class="chip ${T.y === t ? 'on' : 'alt'}" data-a="av_y" data-v="${t}" aria-pressed="${T.y === t}">${TRK_YL[t]}</button>`).join('')}</div>` : '';
   const pl = ok ? `<div class="avp">${c.field.map(id => `<button data-a="av_p" data-v="${id}"${hold && id === k.h ? offA(wH, 'on') : ''}>${hold && id === k.h ? '🥏 ' : ''}${esc(nm(id))}</button>`).join('')}${hold ? '<button data-a="av_p" data-v="unk" class="alt">Non ricordo</button>' : ''}</div>` : '';
   const ch = `<div class="chips avc">${ok && k.h ? `<button class="chip alt" data-a="av_ch">${T.ch ? '✓ Tocca chi ha il disco' : '✎ Chi ha il disco?'}</button>` : ''}${T.x ? '<button class="chip alt" data-a="av_cx">⌖ Togli punto</button>' : ''}<button class="chip alt" data-a="av_fl">⇄ Cambia lato</button><button class="chip alt" data-a="av_vh">⟳ ${T.o === 'u' || T.o === 'd' ? 'Orizzontale' : 'Verticale'}</button></div>`;
-  return `<div class="card avc"><div class="pch"><b>🎯 Passaggi</b><span class="pill ${k.us ? 'us' : 'them'}">${lock ? '🥏 Pull' : k.us ? (k.h ? '🥏 ' + esc(nm(k.h)) : '🥏 Disco nostro') : 'Disco avversario'}</span></div><div class="mu mt4 avs">${st}</div>${trkSvg(g, c)}${pl}${ch}</div>`;
+  return `<div class="card avc"><div class="pch"><b>🎯 Passaggi</b><span class="pill ${k.us ? 'us' : 'them'}">${lock ? '🥏 Pull' : k.us ? (k.h ? '🥏 ' + esc(nm(k.h)) : '🥏 Disco nostro') : 'Disco avversario'}</span></div><div class="mu mt4 avs">${st}</div>${trkSvg(g, c)}${yr}${pl}${ch}</div>`;
 }
 
 /* misure del campo e soglia huck, dentro «Modifica dati partita» (solo per le partite con registrazione avanzata) */
 export function trkFldHtml(g) {
   if (trkMode(g) !== 'a' && !g.points.concat(g.cur ? [g.cur] : []).some(p => p.ra != null)) return '';
   const f = trkFld(g), row = (l, k, v, u) => `<div class='row' style='align-items:center;margin-top:6px'><span class="fx2">${l}</span><button data-a='av_fld' data-v='${k}-' class="stb" aria-label="${l}: meno">−</button><b style='flex:none;min-width:64px;text-align:center'>${v} ${u}</b><button data-a='av_fld' data-v='${k}+' class="stb" aria-label="${l}: più">+</button></div>`;
-  return `<b class="lb">Campo (registrazione avanzata)</b>${row('Lunghezza', 'L', f.L, 'm')}${row('Larghezza', 'W', f.W, 'm')}${row('End zone', 'Z', f.Z, 'm')}${row('Soglia huck', 'H', trkHuckM(g), 'm')}<div class='mu fs13 mt4'>${f.prov ? '<b>Misure del beach provvisorie</b>: non sono verificate sul regolamento, imposta quelle del tuo campo. ' : ''}Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div><button data-a='av_fld' data-v='R' class='mt8'>Misure standard</button>`;
+  return `<b class="lb">Campo (registrazione avanzata)</b>${row('Lunghezza', 'L', f.L, 'm')}${row('Larghezza', 'W', f.W, 'm')}${row('End zone', 'Z', f.Z, 'm')}${row('Soglia huck', 'H', trkHuckM(g), 'm')}<b class="lb">Tipo di lancio</b><div class='row segc'><button data-a='av_ty' data-v='0' class='${g.ty === 1 ? '' : 'on'}'>Non registrarlo</button><button data-a='av_ty' data-v='1' class='${g.ty === 1 ? 'on' : ''}'>Chiedilo a ogni lancio</button></div><div class='mu fs13 mt4'>${f.prov ? '<b>Misure del beach provvisorie</b>: non sono verificate sul regolamento, imposta quelle del tuo campo. ' : ''}Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div><button data-a='av_fld' data-v='R' class='mt8'>Misure standard</button>`;
 }

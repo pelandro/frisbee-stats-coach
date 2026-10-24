@@ -61,8 +61,10 @@ export default {
     await h.act('av_sw', 'a'); await h.snap('dati-partita-avanzata');
     await h.act('av_fld', 'L+'); await h.act('av_fld', 'Z+'); await h.act('av_fld', 'W-'); await h.act('av_fld', 'H+'); await h.snap('dati-partita-campo-modificato');
     await h.act('av_fld', 'L-'); await h.act('av_fld', 'Z-'); await h.act('av_fld', 'W+'); await h.act('av_fld', 'H-'); await h.act('av_fld', 'R'); await h.snap('dati-partita-campo-standard');
+    await h.act('av_ty', '1'); await h.snap('dati-partita-tipo-lancio');
     await h.act('tab', 'game');
-    await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await pick('in'); await h.act('them'); await h.tick(15000); await h.snap('meta5-subita');
+    await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await pick('in'); await h.act('def'); await pick(I[4]); await pick('n'); await h.snap('meta5-tipo-lancio-riga');
+    await h.act('av_p', I[4]); await h.act('av_y', 'fh'); await h.snap('meta5-tipo-scelto'); await h.act('av_p', I[5]); await h.act('av_y', 'ha'); await h.act('av_y', 'ha'); await h.act('av_y', 'bl'); await h.field(.9, .5); await h.act('goal'); await pick(I[0]); await pick('s'); await h.tick(15000); await h.snap('meta5-goal-con-tipo');
     await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.tick(15000); await h.snap('partita-finita');
     await h.act('tab', 'stats'); await h.snap('statistiche');
   }

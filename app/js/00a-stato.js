@@ -63,7 +63,7 @@ export const UI = {
   SELOPEN: false,
   ADVGO: false,
   BASEGO: false,
-  T: {x: null, s: null, h: null, ch: false, k: null, o: 'r'}
+  T: {x: null, s: null, h: null, y: null, ch: false, k: null, o: 'r'}
 };
 export const SYS = {
   SAVELOCK: false,

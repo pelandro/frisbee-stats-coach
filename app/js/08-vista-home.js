@@ -8,9 +8,9 @@ import {empty, onbHtml} from './17-stati-vuoti.js';
 import {isMx} from './24-regole-mixed.js';
 import {OPEN} from './26-filtri.js';
 import {CHEV, cloudShort, ICTROPHY, svgI} from './30-icone-navigazione.js';
-import {trkMode} from './27a-avanzata-modello.js';
+import {TRK_YL, trkMode} from './27a-avanzata-modello.js';
 import {cnt} from './39-gestori-input.js';
-export function evText(e){return evTextB(e)+(e&&e.c?' 📍':'')}   /* 📍 = l'evento ha una posizione sul campo (solo registrazione avanzata) */
+export function evText(e){return evTextB(e)+(e&&e.y&&TRK_YL[e.y]?' · '+TRK_YL[e.y].toLowerCase():'')+(e&&e.c?' 📍':'')}   /* 📍 = l'evento ha una posizione sul campo (solo registrazione avanzata) */
 function evTextB(e){
  if(e.t==='ps')return '🥏 Passaggio '+(e.f?esc(nm(e.f))+' → ':'→ ')+esc(nm(e.r));
  if(e.t==='to')return '↻ '+esc(nm(e.p))+' – '+(KL[e.k]||'turnover')+(e.loc==='c'?' · centro campo':e.loc==='m'?' · in meta':'');

@@ -13,9 +13,9 @@
 </div>
 <div class="hscore">
 <small>NOI</small>
-<span class="lead">3</span>
+<span class="lead bump">4</span>
 <i>–</i>
-<span class="bump">2</span>
+<span class="">1</span>
 <small>LORO</small>
 </div>
 </div>
@@ -49,16 +49,16 @@
 </div>
 <div class="card">
 <b>Prossima meta: si parte in</b>
-<div class="mu">Hanno segnato: si parte in attacco</div>
+<div class="mu">Avete segnato: tirate voi il pull, si parte in difesa</div>
 <div class="row segc mt8">
-<button data-a="typ" data-v="O" class="on off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
+<button data-a="typ" data-v="O" class="off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4.5 12h14">
 </path>
 <path d="M13 6l6 6-6 6">
 </path>
 </svg>Attacco</button>
-<button data-a="typ" data-v="D" class="off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
+<button data-a="typ" data-v="D" class="on off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
@@ -80,38 +80,7 @@
 </path>
 </svg>Stessa linea della meta 5</button>
 </div>
-<div class="mu lb">Linea attacco · consigliata</div>
-<div class="grid">
-<button data-a="tog" data-v="p1" class="ptile ">
-<span class="pn rH">1</span>
-<span class="pi">
-<b>Anna</b>
-<span>Handler · 5 su 5</span>
-</span>
-</button>
-<button data-a="tog" data-v="p5" class="ptile ">
-<span class="pn rH">5</span>
-<span class="pi">
-<b>Elena</b>
-<span>Handler · 5 su 5</span>
-</span>
-</button>
-<button data-a="tog" data-v="p2" class="ptile ">
-<span class="pn rC">2</span>
-<span class="pi">
-<b>Bruno</b>
-<span>Cutter · 5 su 5</span>
-</span>
-</button>
-<button data-a="tog" data-v="p6" class="ptile ">
-<span class="pn ">6</span>
-<span class="pi">
-<b>Fabio</b>
-<span>5 su 5 mete</span>
-</span>
-</button>
-</div>
-<div class="mu lb">Linea difesa</div>
+<div class="mu lb">Linea difesa · consigliata</div>
 <div class="grid">
 <button data-a="tog" data-v="p7" class="ptile ">
 <span class="pn rH">7</span>
@@ -142,6 +111,37 @@
 </span>
 </button>
 </div>
+<div class="mu lb">Linea attacco</div>
+<div class="grid">
+<button data-a="tog" data-v="p1" class="ptile ">
+<span class="pn rH">1</span>
+<span class="pi">
+<b>Anna</b>
+<span>Handler · 5 su 5</span>
+</span>
+</button>
+<button data-a="tog" data-v="p5" class="ptile ">
+<span class="pn rH">5</span>
+<span class="pi">
+<b>Elena</b>
+<span>Handler · 5 su 5</span>
+</span>
+</button>
+<button data-a="tog" data-v="p2" class="ptile ">
+<span class="pn rC">2</span>
+<span class="pi">
+<b>Bruno</b>
+<span>Cutter · 5 su 5</span>
+</span>
+</button>
+<button data-a="tog" data-v="p6" class="ptile ">
+<span class="pn ">6</span>
+<span class="pi">
+<b>Fabio</b>
+<span>5 su 5 mete</span>
+</span>
+</button>
+</div>
   <div style="height:10px">
 </div>
 <button data-a="start" class="big pri stick off" aria-disabled="true" aria-description="Servono 7 giocatori (0/7)" data-why="Servono 7 giocatori (0/7)">Servono 7 giocatori (0/7)</button>
@@ -161,19 +161,21 @@
 </svg>Modifica ultima meta</button>
 <h2>Recap per meta</h2>
 <div class="recaps">
-<div class="rc loss">
+<div class="rc win" style="background-image:linear-gradient(rgba(25,133,92,.12),rgba(25,133,92,.12))">
 <div class="rch">
 <span class="rcb">5</span>
 <div class="rcm">
 <div>
-<span class="rtag">SUBITA</span>
+<span class="rtag">BREAK</span>
 </div>
-<div class="mu">🛡 Difesa · ⏱ 0:00</div>
+<div class="mu">🛡 Difesa · ⏱ 0:00 · break chance 1</div>
 </div>
-<div class="rsc">3<i>–</i>2</div>
+<div class="rsc">4<i>–</i>1</div>
 </div>
 <div class="rev">
 <div>🥏 Pull: #8 Hugo (dentro)</div>
+<div>🛡 #5 Elena – difesa normale</div>
+<div>🎯 Goal #1 Anna (assist #6 Fabio, sparo) · blade 📍</div>
 </div>
 <div class="mu mt8">👥 In linea · tocca un giocatore per ⭐/💀</div>
 <div class="chips">

@@ -360,3 +360,35 @@ test('modifica meta su partita avanzata: la scheda mostra i passaggi (con 📍 s
   assert.match(h, /Passaggio/); assert.match(h, /📍/); assert.match(h, /data-a='eedit' data-i='0'/); assert.match(h, /data-a='eadd' data-v='ps'/);
   live({ rec: 's', ra: null, events: [{ t: 'to', p: A, k: 'l' }] }); R('UI.ED=0'); assert.doesNotMatch(R('editHtml(G())'), /data-v='ps'/);   // partita semplice: nessun tasto in più
 });
+
+test('tipo di lancio (facoltativo): si attiva per partita; la riga compare solo allora; si sceglie prima dell\'evento e vale per quello solo', APP_ONLY, () => {
+  live(); who(A);
+  assert.doesNotMatch(R('trkCard(G())'), /data-a="av_y"/);                                 // di norma nessuna domanda in più (né spazio sullo schermo)
+  R('trkTySet(G(),"1")'); assert.equal(game().ty, 1);
+  const h = R('trkCard(G())'); assert.equal((h.match(/data-a="av_y"/g) || []).length, 6); assert.match(h, /Backhand/); assert.match(h, /aria-pressed="false"/);
+  act('av_y', 'fh'); assert.equal(ui().y, 'fh'); assert.match(R('trkCard(G())'), /class="chip on" data-a="av_y" data-v="fh" aria-pressed="true"/);
+  act('av_y', 'fh'); assert.equal(ui().y, null);                                           // di nuovo lo stesso: si toglie
+  act('av_y', 'zz'); assert.equal(ui().y, null);                                           // un tipo che non esiste non si accetta
+  act('av_y', 'ha'); who(B);
+  assert.equal(cur().events[0].y, 'ha'); who(C);
+  assert.equal(cur().events[1].y, undefined);                                              // il tipo non resta per il passaggio dopo
+  R('trkTySet(G(),"0")'); assert.equal(game().ty, undefined); assert.doesNotMatch(R('trkCard(G())'), /data-a="av_y"/);
+});
+
+test('tipo di lancio: arriva anche su assist e turnover (non su stall, pull, difesa); `y` non valido si toglie alla lettura; si legge nell\'elenco eventi', APP_ONLY, () => {
+  live({ extra: { ty: 1 } }); who(A); who(B);
+  act('av_y', 'sc'); R('UI.P={k:"g1"}'); pk(C); pk('n');
+  assert.equal(game().points[0].events[1].y, 'sc');
+  live({ extra: { ty: 1 } }); who(A); who(B);
+  act('av_y', 'bl'); R('UI.P=trkToP(G())'); pk('l'); pk('n'); assert.equal(cur().events[1].y, 'bl');
+  assert.equal(J('trkThrows(G().cur)')[1].y, 'bl');
+  live({ extra: { ty: 1 } }); who(A); who(B);
+  act('av_y', 'bl'); R('UI.P=trkToP(G())'); pk('p'); pk(C); pk('n'); assert.equal(J('trkThrows(G().cur)').find(t => t.kind === 'to').y, 'bl');   // errore di presa: il lancio c'è stato
+  live({ extra: { ty: 1 } }); who(A); who(B);
+  act('av_y', 'ot'); R('UI.P=trkToP(G())'); pk('s'); pk('n'); assert.equal(cur().events[1].y, undefined);
+  live({ type: 'D', extra: { ty: 1 } }); act('av_y', 'bh');                                // tipo scelto senza avere il disco (non serve): non si attacca a nulla
+  R('UI.P={k:"pl1"}'); pk(A); pk('in'); assert.equal(cur().events[0].y, undefined);
+  assert.match(R('evText({t:"ps",r:"p2",y:"ha"})'), /passaggio.*· hammer/i); assert.doesNotMatch(R('evText({t:"ps",r:"p2",y:"zz"})'), /·/);
+  const g = JSON.parse(JSON.stringify(game())); g.ty = 2; g.points.push({ players: [A], field: [A], events: [{ t: 'ps', r: B, y: 'zz' }], type: 'O', t0: 1 });
+  app.setS({ roster, games: [g], events: [], teams: [], gid: 'g1' }); assert.equal(app.S().games[0].ty, undefined); assert.equal(app.S().games[0].points[0].events[0].y, undefined);
+});
