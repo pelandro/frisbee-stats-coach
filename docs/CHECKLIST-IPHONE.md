@@ -96,3 +96,19 @@ Servono **due dispositivi** (ad esempio iPhone e un altro telefono o il computer
 - [ ] Un dispositivo con dati propri che accede per la prima volta: compare «Collegare i dati online?» → **Unisci**
 - [ ] **Esci dall'account**: i dati restano sul telefono
 
+
+## Registrazione avanzata (campo e passaggi) — da provare con il dito vero
+Finora provata solo in Chromium simulato (telefono e schermo largo), **non** su iPhone/Safari né su Android reali.
+- [ ] *Nuova partita*: c'è «Registrazione: Semplice · Avanzata»; scelgo Avanzata e creo la partita: nell'intestazione compare «Avanzata»
+- [ ] Meta in attacco: la scheda **Passaggi** con il campo sta sotto la scheda Meta e **Goal / Turnover restano raggiungibili senza scorrere** (iPhone piccolo compreso)
+- [ ] Tocco sul campo: il cerchio giallo compare **dove ho toccato** (non spostato, nemmeno con il campo verticale o girato); il dito non fa zoom né selezione
+- [ ] «punto sul campo → giocatore» è abbastanza veloce da seguire il gioco con **una mano**; i pulsanti dei giocatori si toccano senza sbagliare
+- [ ] Senza toccare il campo basta toccare il giocatore: il passaggio si registra senza posizione
+- [ ] Inizio attacco: il primo tocco dice chi ha il disco (non registra nulla); i successivi registrano i passaggi; «Annulla ultima azione» toglie l'ultimo passaggio
+- [ ] **Goal** con il disco in mano a qualcuno: chiede solo «Chi ha segnato?» e il tipo di assist (l'assist è già il portatore); **Turnover**: chiede il tipo; con «errore di presa» chiede chi ha lasciato cadere
+- [ ] Campo girato («Cambia lato») e verticale: le frecce vanno nel verso giusto (l'attacco è sempre dal lato scelto)
+- [ ] Tema scuro: campo, frecce e pulsanti leggibili; il portatore si riconosce anche senza colori (disco 🥏 accanto al nome)
+- [ ] Tablet / telefono in orizzontale: campo a sinistra, pulsanti Goal/Turnover a destra
+- [ ] Chiudo l'app a metà meta e la riapro: la meta e i passaggi ci sono
+- [ ] *Statistiche → Modifica dati partita*: passo da Semplice ad Avanzata a partita iniziata; misure del campo e soglia huck si cambiano; le statistiche di sempre non cambiano
+- [ ] Modalità aereo: tutto funziona (e poi si sincronizza al ritorno della rete)

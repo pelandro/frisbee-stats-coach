@@ -124,6 +124,11 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       await page.evaluate(s => { const e = document.querySelector(s); if (!e) throw new Error('elemento mancante: ' + s); e.click(); }, sel);
       await h.quiet(); await h.tick(40);
     },
+    // tocco sul campo (SVG) della registrazione avanzata, a una frazione fx,fy (0…1) della larghezza e dell'altezza dello schermo
+    async field(fx, fy) {
+      await page.evaluate(([x, y]) => { const s = document.querySelector('svg.fld'); if (!s) throw new Error('campo mancante'); const r = s.getBoundingClientRect(); s.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + x * r.width, clientY: r.top + y * r.height })); }, [fx, fy]);
+      await h.quiet(); await h.tick(40);
+    },
     async act(a, v, o = {}) {
       let sel = `[data-a="${a}"]`;
       if (v !== undefined && v !== null) sel += `[data-v="${css(v)}"]`;

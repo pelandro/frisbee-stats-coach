@@ -75,11 +75,13 @@ Una partita registrata «passaggio per passaggio» ha gli stessi dati di sempre 
 | Dove | Campo | Significato |
 |---|---|---|
 | partita | `rec:'a'` · `rv:1` · `sq` · `fld:{L,W,Z}` · `hk` | registrazione avanzata (assente = semplice) · versione del formato · contatore degli id evento · dimensioni del campo in metri · soglia huck in metri |
-| meta | `ra` | indice dell'evento da cui si registra in avanzato (0 = dall'inizio; assente = mai) |
+| meta | `ra` · `rz` | indice dell'evento da cui si registra in avanzato (0 = dall'inizio; assente = mai) · indice da cui si è tornati alla registrazione semplice (assente = mai). Un possesso nostro è «tracciato» solo se inizia a partire da `ra` e finisce prima di `rz` |
 | evento | `q` · `d` | progressivo stabile nella partita · secondi dall'inizio della meta |
-| evento | `c` | posizioni, testo base 36 a 2 caratteri per numero (x0,y0,x1,y1); interi 0–1000, riferimento relativo all'attacco della nostra squadra; assente = posizione ignota |
+| evento | `c` | posizioni, testo base 36 a 2 caratteri per numero; interi 0–1000, riferimento relativo all'attacco della nostra squadra; assente = posizione ignota. Passaggio, goal con assist e turnover (non stall): **4 numeri** (x0,y0,x1,y1 = partenza e arrivo) oppure **2 numeri = solo l'ARRIVO**; la partenza allora è l'arrivo dell'evento prima nello stesso possesso e non si ricava se la catena è interrotta. Gli altri eventi (pull, difesa, errore avversario, stall, Callahan) hanno un punto solo. Nell'app si salva di norma il solo arrivo |
 | `ps` (nuovo) | `{t:'ps', r, f?, c?, y?, q, d}` | passaggio completato: ricevitore, lanciatore (solo se non si ricava dal passaggio precedente), posizioni, tipo di lancio |
 | `to` / `def` | `f` `r` `y` `ic` | lanciatore di un drop, ricevitore previsto, tipo di lancio, intercetto |
+
+**Dal vivo** (`js/05a-avanzata-stato.js`, `33a-avanzata-campo.js`, `33b-avanzata-azioni.js`): il punto toccato sul campo e il portatore scelto a mano non sono dati, stanno in `UI.T` e valgono solo per lo stato in cui sono stati scelti (meta e numero di eventi). Un tocco su un giocatore registra il passaggio (o, se non si sa chi ha il disco, dice chi lo ha); goal, turnover, difesa, errore avversario e pull restano le azioni di sempre e ricevono id, tempo e posizione dopo il tocco. Il cambio di modalità a partita iniziata imposta `ra`/`rz` della meta in corso; `annulla` e le modifiche agli eventi li riallineano.
 
 **Non riusare** i campi che gli eventi di prima usano già: `t s a k p loc out o i n`. Le statistiche non sono salvate: si ricalcolano dagli eventi. `SCHEMA` resta 3.
 

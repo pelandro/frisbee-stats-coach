@@ -1,0 +1,69 @@
+// S12 — Registrazione AVANZATA (solo app): scelta della modalità alla creazione, campo SVG, passaggi con e senza posizione, portatore del disco scelto a mano,
+// «non ricordo», orientamento del campo, goal con assist automatico, pull/difesa/errore avversario con posizione, turnover (lancio e presa), passaggio a semplice
+// a metà meta, modifica meta con i passaggi, fine partita e statistiche (invariate rispetto alla registrazione semplice).
+import { makeRoster, makeState } from '../../fixtures/builders.mjs';
+const roster = makeRoster(8, { gender: false });
+export default {
+  name: 's12-avanzata',
+  appOnly: true,
+  seed: makeState({ roster }),
+  async run(h) {
+    const I = await h.ids(), line1 = I.slice(0, 7), line2 = [I[7], ...I.slice(0, 6)];
+    const sel = async list => { for (const i of list) await h.act('tog', i); };
+    const pick = v => h.act('pick', v);
+    await h.act('newg'); await h.set('#nn', 'vs Avanzata'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.snap('nuova-partita-semplice');
+    await h.act('nfr', 'a'); await h.snap('nuova-partita-avanzata');
+    await h.act('nfr', 's'); await h.snap('nuova-partita-di-nuovo-semplice');
+    await h.act('nfr', 'a'); await h.act('nfc'); await h.tick(15000); await h.snap('partita-creata');
+
+    // meta 1 (attacco): portatore, passaggi con e senza posizione, «non ricordo», portatore a mano, orientamento, goal con assist automatico
+    await sel(line1); await h.act('start'); await h.tick(5000); await h.snap('meta1-iniziata');
+    await h.field(.12, .5); await h.snap('meta1-punto-scelto');
+    await h.act('av_p', I[0]); await h.snap('meta1-portatore');
+    await h.field(.30, .35); await h.act('av_p', I[1]); await h.tick(4000); await h.snap('meta1-passaggio-1');
+    await h.act('av_p', I[2]); await h.tick(3000); await h.snap('meta1-passaggio-senza-posizione');
+    await h.field(.55, .62); await h.act('av_p', I[3]); await h.tick(3000); await h.snap('meta1-passaggio-solo-arrivo');
+    await h.field(.20, .20); await h.act('av_cx'); await h.snap('meta1-punto-tolto');
+    await h.act('av_p', 'unk'); await h.snap('meta1-non-ricordo');
+    await h.act('av_p', I[4]); await h.snap('meta1-chi-ha-il-disco');
+    await h.field(.70, .45); await h.act('av_p', I[5]); await h.tick(3000); await h.snap('meta1-lanciatore-a-mano');
+    await h.act('av_fl'); await h.snap('campo-lato-opposto'); await h.act('av_vh'); await h.snap('campo-verticale'); await h.field(.5, .5); await h.snap('campo-verticale-punto'); await h.act('av_fl'); await h.act('av_vh'); await h.snap('campo-orizzontale');
+    await h.act('av_ch'); await h.snap('meta1-cambia-portatore-attivo'); await h.act('av_ch'); await h.snap('meta1-cambia-portatore-spento');
+    await h.act('av_p', I[6]); await h.tick(3000);
+    await h.field(.93, .50); await h.act('goal'); await h.snap('meta1-goal-scelta-marcatore'); await pick(I[0]); await h.snap('meta1-goal-tipo-assist'); await pick('s'); await h.tick(15000); await h.snap('meta1-goal');
+
+    // meta 2 (difesa): pull con punto, difesa con punto, passaggi, turnover di presa, errore avversario con punto, goal
+    await sel(line2); await h.act('start'); await h.snap('meta2-iniziata');
+    await h.field(.80, .30); await h.act('pull'); await pick(I[7]); await pick('in'); await h.snap('meta2-pull');
+    await h.field(.40, .70); await h.act('def'); await pick(I[4]); await pick('n'); await h.snap('meta2-difesa');
+    await h.act('av_p', I[4]); await h.field(.50, .50); await h.act('av_p', I[5]); await h.tick(3000); await h.snap('meta2-passaggio');
+    await h.field(.60, .40); await h.act('to'); await h.snap('meta2-turnover-tipo'); await pick('p'); await h.snap('meta2-turnover-chi-ha-sbagliato'); await pick(I[0]); await pick('c'); await h.snap('meta2-turnover-presa');
+    await h.field(.30, .30); await h.act('to'); await h.snap('meta2-errore-avversario');
+    await h.act('av_p', I[0]); await h.act('av_p', I[1]); await h.tick(3000);
+    await h.act('goal'); await pick(I[2]); await pick('n'); await h.tick(15000); await h.snap('meta2-goal');
+
+    // meta 3 (difesa): pull e meta subita, tutto in avanzata
+    await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await pick('in'); await h.act('them'); await h.tick(15000); await h.snap('meta3-subita');
+    // meta 4 (attacco): si passa a semplice a metà meta (il possesso già registrato resta), poi tutto come sempre
+    await sel(line1); await h.act('start'); await h.act('av_p', I[0]); await h.act('av_p', I[1]); await h.tick(3000);
+    await h.act('to'); await pick('l'); await pick('n'); await h.snap('meta4-turnover-avanzato');
+    await h.act('tab', 'stats'); await h.act('open', 'meta'); await h.act('av_sw', 's'); await h.act('tab', 'game'); await h.snap('meta4-passato-a-semplice');
+    await h.act('def'); await pick(I[3]); await pick('n'); await h.act('goal'); await pick(I[4]); await pick(I[3]); await pick('n'); await h.tick(15000); await h.snap('meta4-goal-semplice');
+
+    // modifica meta: passaggi nell'elenco, modifica di un passaggio, passaggio aggiunto a mano
+    await h.act('ed', null, { i: 3 }); await h.snap('modifica-meta4');
+    await h.act('eedit', null, { i: 0 }); await h.snap('modifica-passaggio-ricevitore'); await pick(I[6]); await h.snap('modifica-passaggio-lanciatore'); await pick(I[0]); await h.snap('modifica-passaggio-fatto');
+    await h.act('eadd', 'ps'); await pick(I[2]); await pick('auto'); await h.snap('modifica-passaggio-aggiunto');
+    await h.act('edx');
+
+    // dal pannello «Dati partita» si torna ad avanzata (la partita era passata a semplice); poi fine partita e statistiche (le stesse di una partita registrata in modo semplice)
+    await h.act('tab', 'stats'); await h.snap('dati-partita-semplice');
+    await h.act('av_sw', 'a'); await h.snap('dati-partita-avanzata');
+    await h.act('av_fld', 'L+'); await h.act('av_fld', 'Z+'); await h.act('av_fld', 'W-'); await h.act('av_fld', 'H+'); await h.snap('dati-partita-campo-modificato');
+    await h.act('av_fld', 'L-'); await h.act('av_fld', 'Z-'); await h.act('av_fld', 'W+'); await h.act('av_fld', 'H-'); await h.act('av_fld', 'R'); await h.snap('dati-partita-campo-standard');
+    await h.act('tab', 'game');
+    await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await pick('in'); await h.act('them'); await h.tick(15000); await h.snap('meta5-subita');
+    await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.tick(15000); await h.snap('partita-finita');
+    await h.act('tab', 'stats'); await h.snap('statistiche');
+  }
+};

@@ -1,0 +1,470 @@
+{
+ "roster": [
+  {
+   "id": "p1",
+   "name": "Anna",
+   "num": 1,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p2",
+   "name": "Bruno",
+   "num": 2,
+   "role": "C",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p3",
+   "name": "Carla",
+   "num": 3,
+   "role": null,
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p4",
+   "name": "Dario",
+   "num": 4,
+   "role": "C",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p5",
+   "name": "Elena",
+   "num": 5,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p6",
+   "name": "Fabio",
+   "num": 6,
+   "role": null,
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p7",
+   "name": "Giulia",
+   "num": 7,
+   "role": "H",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p8",
+   "name": "Hugo",
+   "num": 8,
+   "role": "C",
+   "line": "D",
+   "gen": null
+  }
+ ],
+ "games": [
+  {
+   "id": "g1792483200000",
+   "name": "vs Avanzata",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": "10:00",
+   "mode": "grass",
+   "maxp": 7,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "ps",
+       "r": "p2",
+       "f": "p1",
+       "c": "3cds8a9n",
+       "q": 1,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p3",
+       "q": 2,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p4",
+       "c": "f9h0",
+       "q": 3,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "unk",
+       "q": 4,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p6",
+       "f": "p5",
+       "c": "jfce",
+       "q": 5,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p7",
+       "c": "dve1",
+       "q": 6,
+       "d": 0
+      },
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p7",
+       "k": "s",
+       "q": 7,
+       "d": 0,
+       "c": "ptds"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "ra": 0,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p8",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6"
+     ],
+     "field": [
+      "p8",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p8",
+       "out": false,
+       "q": 8,
+       "d": 0,
+       "c": "m689"
+      },
+      {
+       "t": "def",
+       "p": "p5",
+       "k": "n",
+       "q": 9,
+       "d": 0,
+       "c": "b3jb"
+      },
+      {
+       "t": "ps",
+       "r": "p6",
+       "f": "p5",
+       "c": "dwds",
+       "q": 10,
+       "d": 0
+      },
+      {
+       "t": "to",
+       "p": "p1",
+       "k": "p",
+       "loc": "c",
+       "q": 11,
+       "d": 0,
+       "c": "gmb1"
+      },
+      {
+       "t": "opp",
+       "q": 12,
+       "d": 0,
+       "c": "8a89"
+      },
+      {
+       "t": "ps",
+       "r": "p2",
+       "f": "p1",
+       "q": 13,
+       "d": 0
+      },
+      {
+       "t": "goal",
+       "s": "p3",
+       "a": "p2",
+       "k": "n",
+       "q": 14,
+       "d": 0
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "ra": 0,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p8",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6"
+     ],
+     "field": [
+      "p8",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p8",
+       "out": false,
+       "q": 15,
+       "d": 0
+      },
+      {
+       "t": "them",
+       "q": 16,
+       "d": 0
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "ra": 0,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "ps",
+       "r": "p7",
+       "f": "p1",
+       "q": 17,
+       "d": 0
+      },
+      {
+       "t": "to",
+       "p": "p2",
+       "k": "l",
+       "q": 18,
+       "d": 0
+      },
+      {
+       "t": "def",
+       "p": "p4",
+       "k": "n"
+      },
+      {
+       "t": "ps",
+       "r": "p3",
+       "q": 19
+      },
+      {
+       "t": "goal",
+       "s": "p5",
+       "a": "p4",
+       "k": "n"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "ra": 0,
+     "rz": 2,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p8",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6"
+     ],
+     "field": [
+      "p8",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p8",
+       "out": false,
+       "q": 20,
+       "d": 0
+      },
+      {
+       "t": "them",
+       "q": 21,
+       "d": 0
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "ra": 0,
+     "t1": 1792483200000
+    }
+   ],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": 1792483200000,
+   "tend": 1792483200000,
+   "rv": 1,
+   "sq": 21,
+   "u": 1792483200000,
+   "mj": null,
+   "rec": "a"
+  }
+ ],
+ "events": [],
+ "evId": null,
+ "gid": "g1792483200000",
+ "tab": "stats",
+ "nf": null,
+ "teams": [],
+ "tmv": 1,
+ "exc": [],
+ "dels": [],
+ "pf": {
+  "name": "",
+  "c": "0",
+  "logo": ""
+ },
+ "schema": 3
+}

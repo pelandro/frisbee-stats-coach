@@ -283,3 +283,43 @@
 **Motivo:** Scheda Impostazioni: le card Aspetto e Salvataggio passano da Squadra alla nuova quarta scheda (barra a 4 schede con icona a ingranaggio; Squadra resta con Squadre e Rosa). Negli scenari i passi verso Salvataggio passano da Impostazioni: un tocco in piu' in alcuni punti, quindi anche l'orologio finto avanza di un istante in piu' (s10, un timer di 1 s)
 - istantanee cambiate o nuove: 15/15
 - 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
+
+## 2026-10-24 · s1-base
+**Motivo:** Registrazione avanzata (richiesta esplicita): nel modulo Nuova partita compare la scelta Registrazione Semplice/Avanzata; nel pannello Dati partita compare lo stesso interruttore. Nuovi scenari s12 (partita avanzata) e s13 (cambio di modalità). Nessuna altra schermata della modalità semplice cambia.
+- istantanee cambiate o nuove: 1/30
+- 04_nuova-partita
+
+## 2026-10-24 · s12-avanzata
+**Motivo:** Registrazione avanzata (richiesta esplicita): nel modulo Nuova partita compare la scelta Registrazione Semplice/Avanzata; nel pannello Dati partita compare lo stesso interruttore. Nuovi scenari s12 (partita avanzata) e s13 (cambio di modalità). Nessuna altra schermata della modalità semplice cambia.
+- istantanee cambiate o nuove: 46/46
+- 01_nuova-partita-semplice, 02_nuova-partita-avanzata, 03_nuova-partita-di-nuovo-semplice, 04_partita-creata, 05_meta1-iniziata, 06_meta1-punto-scelto, 07_meta1-portatore, 08_meta1-passaggio-1, 09_meta1-passaggio-senza-posizione, 10_meta1-passaggio-solo-arrivo, 11_meta1-punto-tolto, 12_meta1-non-ricordo, 13_meta1-chi-ha-il-disco, 14_meta1-lanciatore-a-mano, 15_campo-lato-opposto, 16_campo-verticale, 17_campo-verticale-punto, 18_campo-orizzontale, 19_meta1-cambia-portatore-attivo, 20_meta1-cambia-portatore-spento, 21_meta1-goal-scelta-marcatore, 22_meta1-goal-tipo-assist, 23_meta1-goal, 24_meta2-iniziata, 25_meta2-pull, 26_meta2-difesa, 27_meta2-passaggio, 28_meta2-turnover-tipo, 29_meta2-turnover-chi-ha-sbagliato, 30_meta2-turnover-presa, 31_meta2-errore-avversario, 32_meta2-goal, 33_meta3-subita, 34_meta4-turnover-avanzato, 35_meta4-passato-a-semplice, 36_meta4-goal-semplice, 37_modifica-meta4, 38_modifica-passaggio-ricevitore, 39_modifica-passaggio-lanciatore, 40_modifica-passaggio-fatto, …
+
+## 2026-10-24 · s13-cambio-modalita
+**Motivo:** Registrazione avanzata (richiesta esplicita): nel modulo Nuova partita compare la scelta Registrazione Semplice/Avanzata; nel pannello Dati partita compare lo stesso interruttore. Nuovi scenari s12 (partita avanzata) e s13 (cambio di modalità). Nessuna altra schermata della modalità semplice cambia.
+- istantanee cambiate o nuove: 15/15
+- 01_meta1-semplice, 02_dati-partita-semplice, 03_meta2-semplice-in-corso, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 09_meta2-goal, 10_meta3-iniziata, 11_meta4-pronta-semplice, 12_meta4-semplice, 13_meta5-break-semplice, 14_partita-finita, 15_statistiche
+
+## 2026-10-24 · s2-mixed-live
+**Motivo:** Registrazione avanzata (richiesta esplicita): nel modulo Nuova partita compare la scelta Registrazione Semplice/Avanzata; nel pannello Dati partita compare lo stesso interruttore. Nuovi scenari s12 (partita avanzata) e s13 (cambio di modalità). Nessuna altra schermata della modalità semplice cambia.
+- istantanee cambiate o nuove: 10/81
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 74_dati-partita, 75_dati-salvati, 76_dati-evento-squadra, 77_dati-aggiungi-half, 78_dati-inizio-attacco, 79_dati-beach, 80_dati-open, 81_partita-riaperta
+
+## 2026-10-24 · s3-eventi-squadre-generali
+**Motivo:** Registrazione avanzata (richiesta esplicita): nel modulo Nuova partita compare la scelta Registrazione Semplice/Avanzata; nel pannello Dati partita compare lo stesso interruttore. Nuovi scenari s12 (partita avanzata) e s13 (cambio di modalità). Nessuna altra schermata della modalità semplice cambia.
+- istantanee cambiate o nuove: 2/60
+- 16_nuova-partita-evento, 17_nuova-partita-beach
+
+## 2026-10-24 · s4-esporta-importa
+**Motivo:** Registrazione avanzata (richiesta esplicita): nel modulo Nuova partita compare la scelta Registrazione Semplice/Avanzata; nel pannello Dati partita compare lo stesso interruttore. Nuovi scenari s12 (partita avanzata) e s13 (cambio di modalità). Nessuna altra schermata della modalità semplice cambia.
+- istantanee cambiate o nuove: 3/29
+- 21_nfc-senza-tipo, 22_nfc-senza-inizio, 23_nfc-senza-giocatori
+
+## 2026-10-24 · s12-avanzata
+**Motivo:** Registrazione avanzata: scheda Passaggi compattata (griglia a 4 colonne, evidenza del portatore, testo più breve) e pannello Misure del campo/Soglia huck nei dati partita; solo scenari s12 e s13 (nuovi, solo app). Le schermate della modalità semplice non cambiano.
+- istantanee cambiate o nuove: 35/48 · rimosse: 3
+- 05_meta1-iniziata, 06_meta1-punto-scelto, 07_meta1-portatore, 08_meta1-passaggio-1, 09_meta1-passaggio-senza-posizione, 10_meta1-passaggio-solo-arrivo, 11_meta1-punto-tolto, 12_meta1-non-ricordo, 13_meta1-chi-ha-il-disco, 14_meta1-lanciatore-a-mano, 15_campo-lato-opposto, 16_campo-verticale, 17_campo-verticale-punto, 18_campo-orizzontale, 19_meta1-cambia-portatore-attivo, 20_meta1-cambia-portatore-spento, 21_meta1-goal-scelta-marcatore, 22_meta1-goal-tipo-assist, 24_meta2-iniziata, 25_meta2-pull, 26_meta2-difesa, 27_meta2-passaggio, 28_meta2-turnover-tipo, 29_meta2-turnover-chi-ha-sbagliato, 30_meta2-turnover-presa, 31_meta2-errore-avversario, 34_meta4-turnover-avanzato, 35_meta4-passato-a-semplice, 42_dati-partita-semplice, 43_dati-partita-avanzata, 44_dati-partita-campo-modificato, 45_dati-partita-campo-standard, 46_meta5-subita, 47_partita-finita, 48_statistiche
+
+## 2026-10-24 · s13-cambio-modalita
+**Motivo:** Registrazione avanzata: scheda Passaggi compattata (griglia a 4 colonne, evidenza del portatore, testo più breve) e pannello Misure del campo/Soglia huck nei dati partita; solo scenari s12 e s13 (nuovi, solo app). Le schermate della modalità semplice non cambiano.
+- istantanee cambiate o nuove: 7/15
+- 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 10_meta3-iniziata, 15_statistiche

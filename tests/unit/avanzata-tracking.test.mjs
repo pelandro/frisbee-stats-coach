@@ -122,6 +122,7 @@ test('meta non tracciata (nessun `ra`) o tornata al semplice (`rz`): i comandi a
   live({ ra: null }); who(A); who(B); assert.equal(cur().events.length, 0);
   live({ ra: 0, extra: {} }); R('G().cur.rz=0'); who(A); who(B); assert.equal(cur().events.length, 0);
   live({ rec: 's', ra: null }); who(A); who(B); assert.equal(cur().events.length, 0);
+  live({ rec: 's', ra: 0 }); who(A); who(B); assert.equal(cur().events.length, 0);   // partita tornata semplice ma la meta conserva `ra` (dati importati o vecchi): non si registrano passaggi
 });
 
 test('possesso già iniziato prima del passaggio ad avanzata: i suoi passaggi non si registrano; dal possesso dopo sì', APP_ONLY, () => {
@@ -130,6 +131,8 @@ test('possesso già iniziato prima del passaggio ad avanzata: i suoi passaggi no
   assert.equal(R('trkDisc(G().cur).q.tr'), false);
   who(C); who(D);                                                          // i tocchi non registrano nulla in un possesso non tracciato
   assert.equal(cur().events.length, 1);
+  R('UI.P={k:"g1"}'); pk(C); assert.equal(picker().k, 'g2');              // anche se un passaggio c'è (aggiunto a mano), in un possesso non tracciato l'assist si chiede come sempre
+  R('UI.P=null');
   R('G().cur.events.push({t:"to",p:"' + B + '",k:"l"},{t:"def",p:"' + C + '",k:"n"})');   // turnover e recupero: nuovo possesso nostro
   assert.equal(R('trkDisc(G().cur).q.tr'), true);                          // il possesso aperto dalla difesa inizia da ra o dopo: tracciato
   who(D); who(E_);
@@ -223,7 +226,8 @@ test('difesa, errore avversario, pull: ricevono il punto toccato (uno solo) e id
 test('partita semplice: nessun id, tempo o posizione sugli eventi (stessi eventi di sempre, byte per byte)', APP_ONLY, () => {
   live({ rec: 's', ra: null, type: 'D' });
   R('UI.P={k:"pl1"}'); pk(A); pk('in'); R('UI.P={k:"d1"}'); pk(B); pk('n'); R('UI.P=trkToP(G())'); pk(C); pk('l'); pk('n');
-  assert.deepEqual(cur().events, [{ t: 'pull', p: A, out: false }, { t: 'def', p: B, k: 'n' }, { t: 'to', p: C, k: 'l' }]);
+  R('UI.P={k:"d1"}'); pk(D); pk('t'); R('UI.P=trkToP(G())'); assert.deepEqual(picker(), { k: 'to1' }); pk(E_); pk('p'); assert.equal(picker().k, 'to3'); assert.equal(picker().p, E_); pk('m');   // «errore di presa» come sempre: nessuna domanda in più
+  assert.deepEqual(cur().events, [{ t: 'pull', p: A, out: false }, { t: 'def', p: B, k: 'n' }, { t: 'to', p: C, k: 'l' }, { t: 'def', p: D, k: 't' }, { t: 'to', p: E_, k: 'p', loc: 'm' }]);
   assert.equal(game().rec, undefined); assert.equal(game().sq, undefined);
 });
 
@@ -281,7 +285,7 @@ test('modifica di un passaggio: ricevitore e lanciatore (o «come il precedente�
 test('scheda dei passaggi: stato, giocatori, il portatore non si può toccare di nuovo', APP_ONLY, () => {
   live(); who(A);
   const h = R('trkCard(G())');
-  assert.match(h, /Disco a <b>/); assert.match(h, /data-a="av_f"/); assert.equal((h.match(/data-a="av_p"/g) || []).length, 8);   // 7 in campo + «Non ricordo»
+  assert.match(h, /chi riceve il disco/); assert.match(h, /pill us">🥏 #1 Anna/); assert.match(h, /data-a="av_f"/); assert.equal((h.match(/data-a="av_p"/g) || []).length, 8);   // 7 in campo + «Non ricordo»
   assert.match(h, /class="on off"[^>]*data-why="Ha già il disco"/);        // il portatore è evidenziato e disattivato
   live({ type: 'D' }); assert.match(R('trkCard(G())'), /Pull da fare/);
   assert.equal((R('trkCard(G())').match(/data-a="av_p"/g) || []).length, 0);   // senza il disco non ci sono giocatori da toccare
@@ -307,4 +311,52 @@ test('modalità dal pannello «dati partita»: i due pulsanti riflettono la moda
   R('G().rec="a"'); assert.match(R('metaInner(G())'), /data-a='av_sw' data-v='a' class='on'/);
   assert.match(R('hdr(G())'), /🎯 Avanzata/);
   R('delete G().rec'); assert.doesNotMatch(R('hdr(G())'), /Avanzata/);
+});
+
+test('misure del campo e soglia huck: passi e limiti, ripristino delle misure standard; chi sceglie le misure toglie l\'avviso sul beach', APP_ONLY, () => {
+  live();
+  const set = v => R(`trkFldSet(G(),${JSON.stringify(v)})`);
+  assert.equal(game().fld, undefined); assert.deepEqual(J('trkFld(G())'), { L: 100, W: 37, Z: 18, prov: 0 });
+  set('L+'); assert.deepEqual(game().fld, { L: 105, W: 37, Z: 18 });
+  set('Z+'); set('Z+'); set('W-'); assert.deepEqual(game().fld, { L: 105, W: 36, Z: 20 });
+  for (let i = 0; i < 40; i++) set('L-'); assert.deepEqual(game().fld, { L: 20, W: 36, Z: 6 });   // l'end zone non supera un terzo della lunghezza
+  for (let i = 0; i < 400; i++) set('L+'); assert.equal(game().fld.L, 200);
+  for (let i = 0; i < 200; i++) set('W-'); assert.equal(game().fld.W, 10);
+  for (let i = 0; i < 200; i++) set('Z-'); assert.equal(game().fld.Z, 0);
+  assert.equal(game().hk, undefined); assert.equal(J('trkHuckM(G())'), 30);
+  set('H+'); assert.equal(game().hk, 35); for (let i = 0; i < 40; i++) set('H-'); assert.equal(game().hk, 5); for (let i = 0; i < 40; i++) set('H+'); assert.equal(game().hk, 100);
+  assert.deepEqual(J('trkFld(G())'), { L: 200, W: 10, Z: 0, prov: 0 });                       // anche i valori estremi sono accettati dal modello, senza ripiegare sul predefinito
+  set('X'); set('?'); assert.equal(game().fld.L, 200);                                         // comandi sconosciuti non fanno nulla
+  set('R'); assert.equal(game().fld, undefined); assert.equal(game().hk, undefined);
+  live({ extra: { mode: 'beach' } });
+  assert.match(R('trkFldHtml(G())'), /provvisorie/); set('W+'); assert.doesNotMatch(R('trkFldHtml(G())'), /provvisorie/);
+});
+
+test('il pannello del campo compare solo per le partite con registrazione avanzata (anche se poi si è tornati al semplice); la partita semplice resta com\'era', APP_ONLY, () => {
+  live({ rec: 's', ra: null }); assert.equal(R('trkFldHtml(G())'), ''); assert.doesNotMatch(R('metaInner(G())'), /av_fld/);
+  live(); assert.match(R('metaInner(G())'), /data-a='av_fld' data-v='L\+'/); assert.match(R('metaInner(G())'), /data-a='av_fld' data-v='R'/);
+  live({ rec: 's', ra: 0 }); assert.match(R('trkFldHtml(G())'), /Soglia huck/);           // modalità tornata a semplice ma la partita ha dati avanzati
+});
+
+test('le misure cambiate si riflettono sul campo disegnato e sulle distanze (stesse posizioni, altro campo)', APP_ONLY, () => {
+  live(); R('trkFldSet(G(),"L+")');
+  assert.match(R('trkSvg(G(),G().cur)'), /viewBox="0 0 105 37"/);
+  assert.equal(J('trkFwd(G(),[100,500,400,500])'), 31.5);                                   // 300/1000 × 105 m
+});
+
+test('modifica meta: un evento aggiunto prima di `ra` sposta `ra`; eliminarne uno lo riporta indietro (così i possessi tracciati non cambiano)', APP_ONLY, () => {
+  live({ events: [{ t: 'ps', f: A, r: B }, { t: 'ps', r: C }, { t: 'goal', s: C, a: B, k: 'n' }], ra: 3, extra: { rec: undefined } });   // tutta la meta sta prima di `ra`: registrata in semplice, poi chiusa
+  R('putEv(G().cur,{pi:0,ei:-1},{t:"inj",o:"p1",i:"p8",n:false})');                           // inserito prima dell'ultimo evento (il goal): indice 2 < ra
+  assert.equal(cur().events.length, 4); assert.equal(cur().ra, 4);
+  live({ events: [{ t: 'ps', f: A, r: B }, { t: 'ps', r: C }, { t: 'to', p: C, k: 'l' }], ra: 2 });
+  R('UI.ED=0;act2({dataset:{a:"edel",i:"0"}})');                                              // elimina il primo passaggio dall\'elenco
+  assert.equal(cur().events.length, 2); assert.equal(cur().ra, 1);
+  R('act2({dataset:{a:"edel",i:"1"}})'); assert.equal(cur().ra, 1);                           // eliminato proprio l\'evento all\'indice `ra`: `ra` resta (ora punta all\'evento dopo)
+});
+
+test('modifica meta su partita avanzata: la scheda mostra i passaggi (con 📍 se hanno posizione) e il tasto per aggiungerne uno', APP_ONLY, () => {
+  live({ events: [{ t: 'ps', f: A, r: B, c: R('trkEnc([100,500,300,400])') }, { t: 'ps', r: C }], ra: 0 }); R('UI.ED=0');
+  const h = R('editHtml(G())');
+  assert.match(h, /Passaggio/); assert.match(h, /📍/); assert.match(h, /data-a='eedit' data-i='0'/); assert.match(h, /data-a='eadd' data-v='ps'/);
+  live({ rec: 's', ra: null, events: [{ t: 'to', p: A, k: 'l' }] }); R('UI.ED=0'); assert.doesNotMatch(R('editHtml(G())'), /data-v='ps'/);   // partita semplice: nessun tasto in più
 });

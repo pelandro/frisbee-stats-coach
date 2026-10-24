@@ -14,12 +14,12 @@ export const IRRAGGIUNGIBILI = ['lead'];
 export function universe(target = 'original') {
   const h = fs.readFileSync(ORIG, 'utf8');
   const js = h.slice(h.indexOf('<script>') + 8, h.lastIndexOf('</script>'));
-  const set = new Set([...js.matchAll(/data-a=(?:\\?["'])([a-z0-9]+)/gi)].map(m => m[1]));
+  const set = new Set([...js.matchAll(/data-a=(?:\\?["'])([a-z0-9_]+)/gi)].map(m => m[1]));
   DINAMICHE.forEach(a => set.add(a));
   IRRAGGIUNGIBILI.forEach(a => set.delete(a));
   if (target === 'app') {   // azioni che esistono solo nell'app (Fase 3 in poi): anche queste devono essere toccate dai test
     const dir = path.join(ROOT, 'app/js');
-    for (const f of fs.readdirSync(dir)) if (f.endsWith('.js')) for (const m of fs.readFileSync(path.join(dir, f), 'utf8').matchAll(/data-a=(?:\\?["'])([a-z0-9]+)/gi)) set.add(m[1]);
+    for (const f of fs.readdirSync(dir)) if (f.endsWith('.js')) for (const m of fs.readFileSync(path.join(dir, f), 'utf8').matchAll(/data-a=(?:\\?["'])([a-z0-9_]+)/gi)) set.add(m[1]);
     for (const m of fs.readFileSync(path.join(dir, '33-gestore-click.js'), 'utf8').matchAll(/a==='([a-z0-9]+)'/g)) if (/^(rcv|snap|shx|savenow|retrydb)/.test(m[1])) set.add(m[1]);
     IRRAGGIUNGIBILI.forEach(a => set.delete(a));
   }

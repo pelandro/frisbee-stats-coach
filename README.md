@@ -51,7 +51,7 @@ Tutti i comandi e come si leggono i risultati: [`docs/TEST.md`](docs/TEST.md).
 
 | Cartella | Contenuto |
 |---|---|
-| `app/` | **L'app**: `index.html`, `css/` (15 file), `js/` (54 moduli ES: `main.js` li carica e avvia), `sw.js`, `manifest.webmanifest`, `sync-config.js`, `icons/`, `_headers` |
+| `app/` | **L'app**: `index.html`, `css/` (16 file), `js/` (57 moduli ES: `main.js` li carica e avvia), `sw.js`, `manifest.webmanifest`, `sync-config.js`, `icons/`, `_headers` |
 | `original/` | Copia **congelata** dell'app originale (file unico, ex Artifact) con `SHA256SUMS.txt` |
 | `docs/` | Documentazione (indice qui sotto), schema SQL in `docs/supabase/`, prototipi dell'analisi iniziale |
 | `tests/` | Test: `unit/`, `golden/` (scenari nel browser), `visual/`, `pwa/`, `security/`, `sql/`, `fixtures/`, `helpers/` (servizio online finto) |

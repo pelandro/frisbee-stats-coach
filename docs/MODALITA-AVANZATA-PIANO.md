@@ -285,7 +285,8 @@ Partita sintetica da 28 mete, **id reali dei giocatori** (17 caratteri), 172 pas
 |---|---|---|---|---|
 | Partita **semplice** | 14,8 KB | — | 0,7 MB | 1,5 MB |
 | Avanzata, **primo disegno** (oggetti, id lunghi, ms) | 34,8 KB | 116 byte | 1,7 MB | 3,5 MB |
-| Avanzata, **formato attuale** (coordinate base 36, lanciatore ricavato, secondi) | **29,0 KB** | **82 byte** | **1,4 MB** | **2,9 MB** |
+| Avanzata, formato della Fase 2 (coordinate base 36, lanciatore ricavato, secondi) | 29,0 KB | 82 byte | 1,4 MB | 2,9 MB |
+| Avanzata, **formato attuale** (+ solo l'arrivo di ogni passaggio, la partenza si ricava: Fase 3) | **28,2 KB** | **78 byte** | **1,4 MB** | **2,8 MB** |
 | Idee non adottate: indice dei giocatori / tabella di alias / stringa per meta | 20–26 KB | 28–67 byte | 1,0–1,3 MB | 2,0–2,6 MB |
 
 Una partita vera ha 200–350 passaggi (non 172): contare **circa 35–40 KB**, cioè **3,5–4 MB per 100 partite avanzate** (contro il tetto tipico di ~5 MB del `localStorage`, che contiene anche le copie di sicurezza di migrazione/sincronizzazione). Una stagione (30–40 partite) sta comoda; **più stagioni di partite avanzate si avvicinano al tetto**.
@@ -297,3 +298,27 @@ Scartati: *indici nella lista dei giocatori della meta* (la modifica meta può t
 2. **Spostare il solo dettaglio dei passaggi di partite concluse in IndexedDB** (restano nel `localStorage` partita, eventi di sempre e punteggio). Più capienza, ma salvataggio asincrono e codice nuovo: da provare con cura (crash, offline, sincronizzazione).
 3. **Ridurre ancora** (tabella di alias dei giocatori per partita, −25 %): rimanda il problema, non lo risolve.
 La mia raccomandazione: **1 adesso** (nessun rischio nuovo) e l'**avviso di spazio**; passare alla 2 solo se i dati reali lo richiedono. Non cambia nulla per le Fasi 3–5.
+
+
+## 11. Esito della Fase 3 (registrazione dal vivo)
+
+### 11.1 Cosa c'è
+- **Scelta della modalità**: nel modulo *Nuova partita* («Registrazione: ⚡ Semplice · 🎯 Avanzata») e, **anche a partita iniziata**, in *Statistiche → Modifica dati partita*. La partita avanzata ha `rec:'a'`, `rv`, `sq`; la semplice non cambia di un byte.
+- **Cambio a partita in corso** (§6.4 realizzato): semplice → avanzata a metà meta imposta `ra` (il possesso già iniziato **resta non tracciato**: i suoi passaggi non esistono e non vengono inventati; dal possesso dopo sì); avanzata → semplice imposta `rz`; un solo cambio per meta (un secondo vale dalla meta dopo). `annulla`, «elimina evento» e «aggiungi evento» riallineano `ra`/`rz`.
+- **Campo interattivo** (SVG disegnato in metri veri dalle misure della partita): attacco verso destra, sinistra, alto o basso (solo visualizzazione: i dati non cambiano mai), end zone distinte, passaggi del possesso in corso con frecce, disco e punto in attesa. Misure e **soglia huck configurabili** per partita (pannello nei dati partita); le misure del beach sono **provvisorie** e lo dicono.
+- **Flusso dei passaggi** (due tocchi, uno facoltativo): *punto sul campo* (facoltativo) poi *giocatore*. Se si sa chi ha il disco il tocco su un giocatore registra il passaggio verso di lui; se non si sa (inizio attacco, dopo una difesa, dopo «non ricordo») il primo tocco dice chi ha il disco (non è un evento). «Chi ha il disco?» corregge a mano; «Non ricordo» per un ricevitore dimenticato; il portatore non si può toccare di nuovo.
+- **Goal, turnover, difesa, errore avversario, pull** restano le azioni di sempre, ma: con il portatore noto il goal **salta «Assist di chi?»**, il turnover **salta «chi è coinvolto»**, l'errore di presa chiede **chi ha lasciato cadere il disco**; il punto toccato diventa la posizione dell'evento (un solo punto per pull/difesa/errore avversario/stall/Callahan; arrivo per goal e turnover). Tutti gli eventi ricevono id e tempo.
+- **Correzioni**: «Annulla» toglie l'ultimo passaggio; in *Modifica meta* i passaggi si vedono (📍 = con posizione), si modificano (ricevitore e lanciatore o «come il precedente») e se ne aggiunge uno mancante; la modifica di un evento conserva id, tempo e posizioni (`trkKeep`).
+
+### 11.2 Una correzione di formato fatta in corsa (e perché)
+Un test sul flusso reale ha mostrato che con «partenza e arrivo sempre insieme» **saltare un solo tocco sul campo faceva perdere anche la posizione del passaggio dopo**: sotto pressione si salta, quindi i dati sarebbero stati poveri. Ora `c` può portare **solo l'arrivo** (2 numeri); la partenza è l'arrivo dell'evento prima nello stesso possesso e **non si ricava mai se la catena è interrotta** (chi lancia non è chi aveva ricevuto) o la posizione prima non si sa. Nulla è inventato; si salva meno (78 byte per passaggio contro 82). Il formato non era ancora pubblicato: nessuna migrazione.
+
+### 11.3 Test
+Vedi `docs/TEST.md`. Nuovi: 42 test del modello (+7) e 32 del flusso dal vivo (tocchi sul campo e sui giocatori, portatore, posizioni, goal/turnover con portatore noto, cambio di modalità, annulla, modifica meta, misure del campo); 42 difetti nuovi nel «test dei test», tutti rilevati (108 su 108); 2 scenari nel browser (`s12-avanzata`, `s13-cambio-modalita`) con **tutte le 153 azioni** dell'interfaccia toccate; 18 screenshot nuovi (telefono chiaro/scuro e schermo largo). **Le schermate della modalità semplice non cambiano** tranne le due volute: la scelta «Registrazione» nel modulo *Nuova partita* e nei dati partita.
+
+### 11.4 Limiti noti e cose non ancora fatte
+- **Nessuna statistica nuova ancora** (Fase 4), né heatmap, play-by-play, confronti, rotazioni, esportazioni (Fasi 5–6): per ora si registra e si corregge.
+- Il **tipo di lancio** (`y`: backhand, forehand, hammer, scoober, blade, altro) esiste nel modello ma **non è ancora chiesto dall'interfaccia**.
+- Provato in Chromium simulato (telefono e schermo largo): **non** su iPhone/Safari o Android reali. Il tocco sul campo va provato con il dito vero (precisione, velocità, una mano): lista in `docs/CHECKLIST-IPHONE.md` (da aggiornare con i punti della registrazione avanzata).
+- Le misure del **beach** sono provvisorie; il regolamento Beach 4s/5v5 non è stato verificato (fonti non raggiungibili).
+- La decisione sullo **spazio** (§10.3) resta da prendere prima di pubblicare.

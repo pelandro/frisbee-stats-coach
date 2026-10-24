@@ -10,6 +10,6 @@ svg.fld .fp{stroke:#fff;stroke-width:.5;stroke-linecap:round;opacity:.9}svg.fld 
 svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fs{fill:none;stroke:#ffe14d;stroke-width:.4;stroke-dasharray:1 .8}svg.fld .fx{fill:rgba(255,225,77,.35);stroke:#ffe14d;stroke-width:.5}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) svg.fld .fa{fill:#2f6a36}}
 :root[data-theme=dark] svg.fld .fa{fill:#2f6a36}
-.avp{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px;margin-top:8px}.avp>button{min-height:48px;padding:4px 6px;font-size:15px;min-width:0;overflow-wrap:anywhere}
-.avp>button.on{background:var(--acf);color:var(--acx)}
+.avp{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:8px}.avp>button{min-height:48px;padding:4px 5px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.avp>button.on,.avp>button.on.off{background:var(--acf);color:var(--acx);opacity:1;font-weight:800}
 .avc .chips{margin-top:8px}

@@ -33,18 +33,18 @@ Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `
 
 **Avvio vero:** i moduli vengono valutati → `init02a()` … `init39()` (ascoltatori, lettura dell'archivio, ritocchi ai dati) → `init40()` (`render()`, avvio delle copie e della sincronizzazione) → `init41()` (registra il service worker). `main.js` è «differito» dal browser: parte dopo che la pagina è stata letta (come gli script in fondo alla pagina di prima).
 
-## 3. Mappa dei file di `app/js/` (54 moduli)
+## 3. Mappa dei file di `app/js/` (57 moduli)
 
 | Fascia | File | Contenuto |
 |---|---|---|
 | **Ingresso e stato** | `main` · `00a-stato` | `main.js` importa tutto e chiama le `initNN()`; `00a-stato.js` esporta `S`, `setS`, `UI`, `SYS` |
 | **Base** | `00-piattaforma-file` · `01-util` · `02-molle-ios` | Salvataggio di file con il foglio di condivisione (`saveFile`), utilità (`esc`…), curve d'animazione |
 | **Archivio** | `02a-archivio-base` · `02b-archivio-copie` | Chiavi e schema, lettura protetta, quarantena; copie automatiche in IndexedDB |
-| **Stato** | `03-stato-dati` · `04-tema` · `05-helper-partita` | Oggetto `S`, normalizzazione e migrazioni, tema e colori, `save()`/`G()`/`nm()` |
+| **Stato** | `03-stato-dati` · `04-tema` · `05-helper-partita` · `05a-avanzata-stato` | Oggetto `S`, normalizzazione e migrazioni, tema e colori, `save()`/`G()`/`nm()`; **stato della registrazione avanzata dal vivo** (`05a`: punto e portatore in attesa `UI.T`, assist automatico, cambio di modalità, misure del campo) |
 | **Regole e calcoli** | `06-regole-partita` · `07-statistiche` · `24-regole-mixed` · `29-regole-varie` · `36-regole-modifica` · `16-aggregati-linee` · `26-filtri` · `27-statistiche-avanzate` · `27a-avanzata-modello` | Punteggio, possesso, undo, timeout, half; statistiche per giocatore e squadra; regole del Mixed; aggregati su più partite, linee, filtri; **modello della registrazione avanzata** (`27a`: passaggi, coordinate, possessi derivati; vedi `docs/MODALITA-AVANZATA-PIANO.md`) |
 | **Viste** | `08-vista-home` · `09-vista-squadra` · `10-vista-nuova-partita` · `11-vista-partita` · `12-vista-statistiche` · `18-vista-andamento` · `19-vista-generali` · `23-vista-partita-finita` · `25-vista-recap` · `28-vista-linea` · `35-vista-tabella-giocatori` · `37-vista-modifica` · `17-stati-vuoti` · `13-aiuto` | Ogni schermata è una funzione che restituisce HTML (`homeX`, `gameHtml`, `statsHtml`, `allHtml`, `teamHtml`…) |
-| **Interazione** | `14-scorrimento-menu` · `15-conferme-selettori` · `21-avvisi` · `31-effetti` · `31a-barra-schede` · `31b-vetro` · `38-azioni-modifica` · `39-gestori-input` · `33-gestore-click` | Menu e righe a scorrimento, pannello di conferma e selettori, avvisi (`toast`), effetti e vibrazione, trascinamento sulla barra delle schede, **vetro liquido** (livello e rifrazione della barra, §4a), gestione di input/trascinamento, **gestore dei tocchi** |
-| **Disegno** | `30-icone-navigazione` · `32-render` | Icone SVG, barra di navigazione, `render()`, scorrimento |
+| **Interazione** | `14-scorrimento-menu` · `15-conferme-selettori` · `21-avvisi` · `31-effetti` · `31a-barra-schede` · `31b-vetro` · `38-azioni-modifica` · `39-gestori-input` · `33-gestore-click` · `33b-avanzata-azioni` | Menu e righe a scorrimento, pannello di conferma e selettori, avvisi (`toast`), effetti e vibrazione, trascinamento sulla barra delle schede, **vetro liquido** (livello e rifrazione della barra, §4a), gestione di input/trascinamento, **gestore dei tocchi** |
+| **Disegno** | `30-icone-navigazione` · `32-render` · `33a-avanzata-campo` | Icone SVG, barra di navigazione, `render()`, scorrimento; **campo SVG interattivo** e scheda «Passaggi» della registrazione avanzata (`33a`) |
 | **Esportazione** | `20-report` · `22-esporta-pdf` | Report e testo; generatore PDF proprio (`MiniPDF`, senza librerie) con il backup incorporato |
 | **Salvataggio e dati** | `34-persistenza-cloud` · `34a-backup-importa` · `36a-archivio-pannelli` | Card Aspetto e Salvataggio (mostrate nella scheda **Impostazioni**, non in Squadra), backup v2 e importazione sicura, fogli dell'archivio (dati illeggibili, copie, ripristino) |
 | **Sincronizzazione** | `34b-sync-rete` · `34c-sync-motore` · `36b-sync-pannelli` | Accesso e richieste a Supabase, motore di sincronizzazione, fogli di accesso |

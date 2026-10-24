@@ -8,18 +8,19 @@
         (partenza e arrivo scritti) oppure SOLO 2 = l'ARRIVO (dove il disco è stato preso o è finito); la partenza allora è l'arrivo dell'evento precedente nello stesso possesso
         (trkThrows la ricava) e non si ricava se la catena è interrotta o la posizione prima non si sa. Gli altri eventi hanno un solo punto.
      r  ricevitore · f  lanciatore: si salva SOLO se non si ricava, cioè al primo lancio di un possesso o se la catena si interrompe; altrimenti è il ricevitore del passaggio precedente
-     y  tipo di lancio (facoltativo) · ic  intercetto (facoltativo, su `def`)
+     y  tipo di lancio (facoltativo: chiesto solo se la partita ha `ty:1`; assente = non registrato) · ic  intercetto (facoltativo, su `def`)
    Evento `ps` = passaggio completato: {t:'ps', r, f?, c?, y?, q, d}.  Su `to`: `p` è chi commette l'errore (lanciatore se k='l'/'d'/'s', ricevitore se k='p', cioè un drop), `f` il lanciatore di un drop, `r` il ricevitore previsto.
    Posizioni: interi 0…1000 nel riferimento della NOSTRA squadra in attacco. x: 0 = fondo dell'end zone che difendiamo, 1000 = fondo di quella che attacchiamo; y: da 0 (sinistra) a 1000 (destra)
    guardando verso l'attacco. Il cambio di campo non altera i dati; come lo si vede sullo schermo è solo una scelta di visualizzazione. Posizione sconosciuta = nessun campo `c`: mai valori inventati.
    Campi già usati dagli eventi di prima (da NON riusare): t s a k p loc out o i n.
-   Partita: `rec:'a'` (registrazione avanzata; assente = semplice) · `rv` (versione di questo formato) · `sq` (contatore degli id) · `fld:{L,W,Z}` (metri) · `hk` (soglia huck, metri).
+   Partita: `rec:'a'` (registrazione avanzata; assente = semplice) · `rv` (versione di questo formato) · `sq` (contatore degli id) · `fld:{L,W,Z}` (metri) · `hk` (soglia huck, metri) · `ty:1` (chiedi il tipo di lancio).
    Meta: `ra` = indice dell'evento da cui si registra in avanzato (0 = dall'inizio della meta; assente = mai) · `rz` = indice da cui si è tornati alla registrazione semplice (assente = mai).
    Un possesso è «tracciato» solo se inizia a partire da `ra` ed è finito prima di `rz`.
    Piano e decisioni: docs/MODALITA-AVANZATA-PIANO.md. */
 export const TRK_MAX=1000;
 export const TRK_RV=1;
 export const TRK_TIPI=['bh','fh','ha','sc','bl','ot'];   /* backhand, forehand, hammer, scoober, blade, altro (facoltativo) */
+export const TRK_YL={bh:'Backhand',fh:'Forehand',ha:'Hammer',sc:'Scoober',bl:'Blade',ot:'Altro'};
 /* metri (L = lunghezza totale comprese le end zone). BEACH: valori PROVVISORI (non verificati sul regolamento): `prov` lo segnala all'interfaccia e ai calcoli */
 const TRK_FLD={grass:{L:100,W:37,Z:18,prov:0},beach:{L:70,W:28,Z:15,prov:1}};
 const isN=v=>typeof v==='number'&&isFinite(v);
@@ -68,6 +69,7 @@ export function trkNormG(g){
  if(g.rec!==undefined&&g.rec!=='a')delete g.rec;
  if(g.fld!=null&&!(typeof g.fld==='object'&&isN(g.fld.L)&&isN(g.fld.W)))delete g.fld;
  if(g.hk!=null&&!(isN(g.hk)&&g.hk>=5&&g.hk<=100))delete g.hk;
+ if(g.ty!==undefined&&g.ty!==1)delete g.ty;
  let m=0;g.points.concat(g.cur?[g.cur]:[]).forEach(p=>p.events.forEach(e=>{if(Number.isInteger(e.q)&&e.q>m)m=e.q}));
  if(m||g.sq!=null)g.sq=Math.max(Number.isInteger(g.sq)?g.sq:0,m);   /* il contatore non scende mai sotto il massimo id presente */
  return g}
@@ -127,7 +129,7 @@ export function trkThrows(p){const E=p.events,Q=trkPoss(p),out=[];
    else if(e.t==='goal'&&e.a)out.push(Object.assign(base,{kind:'goal',ok:true,f:e.a,r:e.s},geo(e.a,h),{y:e.y||null,prev:h}));
    else if(e.t==='to'){
     if(e.k==='s')out.push(Object.assign(base,{kind:'stall',ok:null,f:e.p,r:null,s:null,e:null,c:null,at:c&&c.length===2?c:null}));
-    else if(e.k==='p'){const f=e.f||h||null;out.push(Object.assign(base,{kind:'to',ok:false,err:'r',f,r:e.p},geo(f,h),{prev:h}))}
+    else if(e.k==='p'){const f=e.f||h||null;out.push(Object.assign(base,{kind:'to',ok:false,err:'r',f,r:e.p},geo(f,h),{y:e.y||null,prev:h}))}
     else out.push(Object.assign(base,{kind:'to',ok:false,err:'t',f:e.p,r:e.r||null},geo(e.p,h),{y:e.y||null,prev:h}))}}});
  return out}
 

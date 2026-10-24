@@ -91,6 +91,18 @@ for (const cfg of CONFIGS) {
       const [da, a] = [await ctr(3), await ctr(1)];
       await h.page.mouse.move(da.x, da.y); await h.page.mouse.down(); await h.page.mouse.move(a.x, a.y, { steps: 8 }); await new Promise(r => setTimeout(r, 700));   // la molla del vetro corre in tempo reale
       await shot('barra-trascinamento'); await h.page.mouse.up();
+      // registrazione avanzata (solo app): modulo, campo con i passaggi, campo verticale, scelta del tipo di assist, misure del campo
+      await h.close();
+      h = await createHarness({ target, seed: sc.seed, viewport: cfg.viewport, colorScheme: cfg.colorScheme });
+      const I = await h.ids();
+      await h.act('newg'); await h.set('#nn', 'vs Avanzata'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfr', 'a'); await shot('avanzata-nuova-partita', true);
+      await h.act('nfc'); await h.tick(15000); for (const i of I.slice(0, 7)) await h.act('tog', i); await h.act('start'); await h.tick(5000);
+      await shot('avanzata-inizio');
+      await h.field(.12, .5); await h.act('av_p', I[0]); await h.field(.30, .35); await h.act('av_p', I[1]); await h.field(.5, .6); await h.act('av_p', I[2]); await h.field(.62, .3); await h.act('av_p', I[3]); await h.field(.8, .45);
+      await shot('avanzata-passaggi');
+      await h.act('av_vh'); await shot('avanzata-verticale'); await h.act('av_vh');
+      await h.act('tab', 'stats'); await h.act('open', 'meta'); await shot('avanzata-dati-partita', true); await h.act('tab', 'game');
+      await h.act('goal'); await h.act('pick', I[4]); await shot('avanzata-tipo-assist');
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }
   if (h.errors.length) { failed++; console.log(`✗ [${cfg.name}] errori nella pagina: ${h.errors.slice(0, 2).join(' | ')}`); }

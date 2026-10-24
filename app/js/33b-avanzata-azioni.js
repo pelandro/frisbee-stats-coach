@@ -3,13 +3,14 @@
    ha il disco — dice chi ce l'ha. Goal, turnover, difesa, errore avversario e pull restano le azioni di sempre: qui si aggiungono solo id, tempo e posizione (trkSnap/trkAfter). */
 import {UI} from './00a-stato.js';
 import {toast} from './21-avvisi.js';
-import {trkHold, trkLive, trkPend, trkSwitch} from './05a-avanzata-stato.js';
+import {trkFldSet, trkHold, trkLive, trkPend, trkSwitch} from './05a-avanzata-stato.js';
 import {trkEnc, trkStamp, trkUnscr} from './27a-avanzata-modello.js';
 
 const FLIP = {r: 'l', l: 'r', u: 'd', d: 'u'}, TURN = {r: 'u', u: 'r', l: 'd', d: 'l'};
 /* chiamata dal gestore dei tocchi per le azioni av_*: `b` è l'elemento toccato, `ev` il tocco (serve la posizione sul campo) */
 export function trkAct(a, v, b, ev, g) {
   if (a === 'av_sw') { const m = trkSwitch(g, v === 'a' ? 'a' : 's'); if (m) toast(m); return; }
+  if (a === 'av_fld') { trkFldSet(g, String(v)); return; }
   if (!trkLive(g)) return;
   const T = trkPend(g);
   if (a === 'av_f') {
