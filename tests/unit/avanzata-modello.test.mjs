@@ -349,3 +349,71 @@ test('spazio: misura reale di una partita avanzata rispetto alla semplice (28 me
   assert.ok(sa < 60000, 'una partita avanzata deve restare sotto i 60 KB: ' + sa);
   assert.ok((sa - s0) / n < 130, 'ogni passaggio deve pesare meno di 130 byte: ' + ((sa - s0) / n));
 });
+
+test('ritorno al semplice a metà meta (`rz`): il possesso che finisce dopo `rz` (o è ancora aperto) non è più tracciato; quelli già chiusi restano', () => {
+  const ev = [ps('a', 'b'), E.to('b', 'l'), E.def('c'), ps('c', 'd'), E.goal('a', 'd', 'n')];
+  const tr = rz => T.trkPoss(pt('O', ev, 0, rz == null ? {} : { rz })).filter(q => q.di === 'us').map(q => q.tr);
+  assert.deepEqual(tr(null), [true, true]);
+  assert.deepEqual(tr(2), [true, false]);    // il turnover (indice 1) è prima di rz: il primo possesso resta; il secondo finisce dopo
+  assert.deepEqual(tr(1), [false, false]);   // rz subito prima del turnover: il primo possesso finisce dopo rz
+  assert.deepEqual(tr(5), [true, true]);     // rz dopo tutto
+  assert.deepEqual(T.trkPoss(pt('O', ev.slice(0, 4), 0, { rz: 4 })).filter(q => q.di === 'us').map(q => q.tr), [true, false]);   // possesso aperto al momento del ritorno: non è completo
+  assert.deepEqual(T.trkCover([pt('O', ev, 0, { rz: 2 })]), { pt: 1, pk: 1, poss: 2, tr: 1 });
+  const issues = T.trkIssues(pt('O', [ps('a', 'b'), ps(null, 'c'), E.goal('c', 'd', 'n')], 0, { rz: 2 }));   // dopo rz il goal è registrato «alla vecchia»: nessuna catena da controllare
+  assert.deepEqual(issues, []);
+});
+
+test('ritorno al semplice: `rz` non valido si toglie alla lettura', () => {
+  const p = T.trkNormP(pt('O', [ps('a', 'b')], 0, { rz: -1 })); assert.equal(p.rz, undefined);
+  assert.equal(T.trkNormP(pt('O', [ps('a', 'b')], 0, { rz: 1.5 })).rz, undefined);
+  assert.equal(T.trkNormP(pt('O', [ps('a', 'b')], 0, { rz: 3 })).rz, 3);
+});
+
+test('il disco adesso: inizio attacco, dopo un passaggio, dopo un recupero, dopo un turnover, in difesa', () => {
+  const at = (type, ev, ra = 0) => T.trkDisc(pt(type, ev, ra));
+  assert.deepEqual(at('O', [], 0), { us: true, h: null, x: null, q: T.trkPoss(pt('O', [], 0))[0] });       // inizio meta in attacco: il disco è nostro, ma non si sa di chi
+  const p1 = at('O', [ps('a', 'b', [100, 500, 300, 400])]);
+  assert.equal(p1.us, true); assert.equal(p1.h, 'b'); assert.deepEqual(p1.x, [300, 400]);
+  const p2 = at('O', [ps('a', 'b'), ps(null, 'c')]);                                                      // senza posizioni: il portatore si sa, il punto no
+  assert.equal(p2.h, 'c'); assert.equal(p2.x, null);
+  assert.equal(at('O', [ps('a', 'b'), E.to('b', 'l')]).us, false);                                          // turnover: disco loro
+  const rc = at('O', [ps('a', 'b'), E.to('b', 'l'), Object.assign(E.def('c'), { c: C([600, 300]) })]);     // recuperato con una difesa: nostro, il disco sta dove è stato preso, ma NON si sa chi lo prende
+  assert.equal(rc.us, true); assert.equal(rc.h, null); assert.deepEqual(rc.x, [600, 300]);
+  assert.equal(at('O', [ps('a', 'b'), E.to('b', 'l'), E.opp()]).x, null);                                   // errore avversario senza posizione
+  assert.equal(at('D', []).us, false); assert.equal(at('D', [E.pull('a')]).us, false);                      // in difesa prima del pull e dopo: disco loro
+  assert.equal(at('O', [ps('a', 'b'), E.goal('b', 'a', 'n')]).us, false);                                   // dopo il goal la meta è finita
+  assert.equal(at('O', [ps('a', 'b'), { t: 'inj', o: 'b', i: 'z', n: false }]).h, 'b');                     // un cambio per infortunio non cambia il disco
+  assert.equal(at('O', [ps('a', 'unk')]).h, null);                                                          // ricevitore «non ricordo»: non si sa chi lo ha
+});
+
+test('modifica di un evento: id, tempo, posizioni e tipo di lancio restano solo se l\'evento è dello stesso tipo e le posizioni tornano', () => {
+  const old = { t: 'to', p: 'a', k: 'l', c: C([100, 200, 300, 400]), q: 7, d: 41, y: 'fh', r: 'b' };
+  const k1 = T.trkKeep(old, { t: 'to', p: 'c', k: 'l' });
+  assert.equal(k1.p, 'c'); assert.equal(k1.q, 7); assert.equal(k1.d, 41); assert.equal(k1.y, 'fh'); assert.equal(k1.r, 'b'); assert.equal(k1.c, old.c);
+  const k2 = T.trkKeep(old, { t: 'to', p: 'a', k: 's' });                    // diventa uno stall: serve UN punto, non due → le posizioni si perdono, non si adattano
+  assert.equal(k2.c, undefined); assert.equal(k2.q, 7); assert.equal(k2.r, undefined);
+  const g0 = { t: 'goal', s: 'a', a: 'b', k: 'n', c: C([100, 200, 900, 400]), q: 3 };
+  assert.equal(T.trkKeep(g0, { t: 'goal', s: 'c', a: 'b', k: 's' }).c, g0.c);
+  assert.equal(T.trkKeep(g0, { t: 'goal', s: 'c', a: null, k: null }).c, undefined);   // Callahan: un solo punto
+  assert.equal(T.trkKeep(g0, { t: 'to', p: 'c', k: 'l' }).q, undefined);              // tipo diverso: niente passa
+  const sem = { t: 'goal', s: 'a', a: 'b', k: 'n' }, nuovo = { t: 'goal', s: 'c', a: 'b', k: 'n' };
+  assert.deepEqual(T.trkKeep(sem, nuovo), { t: 'goal', s: 'c', a: 'b', k: 'n' });       // evento semplice: nulla cambia
+  assert.deepEqual(T.trkKeep(undefined, nuovo), nuovo);
+  assert.equal(T.trkKeep({ t: 'def', p: 'a', k: 'n', ic: 1, c: C([500, 500]) }, { t: 'def', p: 'b', k: 't' }).ic, 1);
+  assert.equal(T.trkKeep({ t: 'to', p: 'a', k: 'p', f: 'b' }, { t: 'to', p: 'c', k: 'p' }).f, 'b');   // drop: il lanciatore scritto resta
+  assert.equal(T.trkKeep({ t: 'to', p: 'a', k: 'p', f: 'b' }, { t: 'to', p: 'c', k: 'l' }).f, undefined);
+});
+
+test('campo sullo schermo: i quattro orientamenti ruotano senza toccare i dati; andata e ritorno esatti su tutto il campo', () => {
+  assert.deepEqual(T.TRK_ORI, ['r', 'l', 'u', 'd']);
+  // attacco verso destra: in alto = a sinistra guardando l'attacco
+  assert.deepEqual(T.trkScr('r', 250, 100), [.25, .1]); assert.deepEqual(T.trkScr('l', 250, 100), [.75, .9]);
+  assert.deepEqual(T.trkScr('u', 250, 100), [.1, .75]); assert.deepEqual(T.trkScr('d', 250, 100), [.9, .25]);
+  // la linea di meta che attacchiamo (x = 1000) sta sempre dal lato verso cui si attacca
+  assert.equal(T.trkScr('r', 1000, 500)[0], 1); assert.equal(T.trkScr('l', 1000, 500)[0], 0); assert.equal(T.trkScr('u', 1000, 500)[1], 0); assert.equal(T.trkScr('d', 1000, 500)[1], 1);
+  for (const o of T.TRK_ORI) for (let x = 0; x <= 1000; x += 37) for (let y = 0; y <= 1000; y += 41) {
+    const [fx, fy] = T.trkScr(o, x, y); assert.ok(fx >= 0 && fx <= 1 && fy >= 0 && fy <= 1);
+    assert.deepEqual(T.trkUnscr(o, fx, fy), [x, y], o + ' ' + x + ',' + y);
+  }
+  assert.deepEqual(T.trkUnscr('r', 1.4, -.2), [1000, 0]);   // fuori dal campo: si limita ai bordi
+});

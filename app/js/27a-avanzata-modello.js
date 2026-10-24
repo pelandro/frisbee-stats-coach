@@ -12,7 +12,8 @@
    guardando verso l'attacco. Il cambio di campo non altera i dati; come lo si vede sullo schermo è solo una scelta di visualizzazione. Posizione sconosciuta = nessun campo `c`: mai valori inventati.
    Campi già usati dagli eventi di prima (da NON riusare): t s a k p loc out o i n.
    Partita: `rec:'a'` (registrazione avanzata; assente = semplice) · `rv` (versione di questo formato) · `sq` (contatore degli id) · `fld:{L,W,Z}` (metri) · `hk` (soglia huck, metri).
-   Meta: `ra` = indice dell'evento da cui si registra in avanzato (0 = dall'inizio della meta; assente = mai). Un possesso è «tracciato» solo se inizia a partire da `ra`.
+   Meta: `ra` = indice dell'evento da cui si registra in avanzato (0 = dall'inizio della meta; assente = mai) · `rz` = indice da cui si è tornati alla registrazione semplice (assente = mai).
+   Un possesso è «tracciato» solo se inizia a partire da `ra` ed è finito prima di `rz`.
    Piano e decisioni: docs/MODALITA-AVANZATA-PIANO.md. */
 export const TRK_MAX=1000;
 export const TRK_RV=1;
@@ -68,6 +69,7 @@ export function trkNormG(g){
  return g}
 export function trkNormP(p){
  if(p.ra!=null&&!(Number.isInteger(p.ra)&&p.ra>=0))delete p.ra;
+ if(p.rz!=null&&!(Number.isInteger(p.rz)&&p.rz>=0))delete p.rz;
  p.events.forEach(e=>{
   if(e.c!=null&&!cOk(e))delete e.c;
   if(e.y!=null&&!TRK_TIPI.includes(e.y))delete e.y;
@@ -79,7 +81,7 @@ export function trkNormP(p){
    Ogni possesso: {di:'us'|'them', from, a, b, n, end, tr, t0, t1}
    from = come inizia ('start' inizio meta in attacco · 'pull' dopo il nostro pull · 'to' dopo un nostro turnover · 'def'/'opp' dopo un recupero · 'callahan'),
    a/b = primo e ultimo evento (b = null se in corso), n = passaggi COMPLETATI (i `ps` più l'ultimo lancio di un goal con assist), end = 'goal'|'to'|'def'|'opp'|'them'|'callahan'|null,
-   tr = tracciato (solo nostri): inizia a partire da `ra`, quindi ogni passaggio dovrebbe essere registrato · t0/t1 = tempi (secondi dall'inizio della meta) se noti. */
+   tr = tracciato (solo nostri): inizia a partire da `ra` e finisce prima di `rz` (se si è tornati al semplice), quindi ogni passaggio dovrebbe essere registrato · t0/t1 = tempi (secondi dall'inizio della meta) se noti. */
 export function trkPoss(p){
  const E=p.events,ra=p.ra==null?Infinity:p.ra,out=[];let cur=null;
  const tm=e=>isN(e.d)?e.d:null;
@@ -95,6 +97,7 @@ export function trkPoss(p){
   else if(e.t==='to'){if(cur&&cur.di==='us'){shut('to',i,tm(e));open('them','to',i+1,tm(e))}}
   else if(e.t==='def'||e.t==='opp'){if(cur&&cur.di==='them'){shut(e.t,i,tm(e));open('us',e.t,i+1,tm(e))}}
   else if(e.t==='them'){if(cur&&cur.di==='them')shut('them',i,tm(e))}});
+ if(p.rz!=null)out.forEach(q=>{if(q.b==null||q.b>=p.rz)q.tr=false});   /* si è tornati al semplice: il possesso che finisce dopo (o è ancora aperto) ha passaggi non registrati */
  return out}
 export const trkDur=q=>q.t0!=null&&q.t1!=null&&q.t1>=q.t0?q.t1-q.t0:null;   /* durata in secondi, solo se si conoscono entrambi i tempi: mai stimata */
 /* copertura: quante mete e quanti nostri possessi sono tracciati (serve a dire «su N di M» accanto a ogni statistica dei passaggi) */
@@ -134,3 +137,31 @@ export function trkIssues(p){const o=[],E=p.events,Q=trkPoss(p),n=i=>'Evento '+(
  return o}
 export function trkDupIds(g){const seen=new Set(),dup=new Set();   /* id ripetuti nella stessa partita (non dovrebbero esistere) */
  g.points.concat(g.cur?[g.cur]:[]).forEach(p=>p.events.forEach(e=>{if(e.q!=null){if(seen.has(e.q))dup.add(e.q);seen.add(e.q)}}));return[...dup]}
+
+/* ---- il disco ADESSO (serve a registrare il passaggio successivo; si ricava dagli eventi, non si salva) ----
+   {us, h, x, q}: us = il disco è nostro · h = chi lo ha (il ricevitore dell'ultimo passaggio), null se non si sa · x = dove si trova [x,y] se nota ·
+   q = il possesso nostro in corso (o null). Dopo un recupero (difesa/errore avversario) il disco è nostro ma NON si assume chi lo prende: h resta null. */
+export function trkDisc(p){const Q=trkPoss(p),E=p.events,l=Q.length?Q[Q.length-1]:null;
+ if(!l||l.b!=null||l.di!=='us')return{us:false,h:null,x:null,q:null};
+ for(let i=E.length-1;i>=l.a;i--){const e=E[i];
+  if(e.t==='ps'){const c=trkC(e);return{us:true,h:real(e.r)?e.r:null,x:c&&c.length===4?[c[2],c[3]]:null,q:l}}}
+ const o=l.a>0?E[l.a-1]:null,c=o&&(o.t==='def'||o.t==='opp')?trkC(o):null;   /* appena recuperato: il disco sta dove è stato preso */
+ return{us:true,h:null,x:c&&c.length===2?c:null,q:l}}
+
+/* ---- modifica di un evento già registrato: ciò che l'evento nuovo non ridice resta (id, tempo, posizioni, tipo di lancio…) se ha ancora senso ---- */
+export function trkKeep(old,ev){
+ if(!old||!ev||old.t!==ev.t)return ev;
+ ['q','d'].forEach(k=>{if(old[k]!=null&&ev[k]==null)ev[k]=old[k]});
+ if(old.y!=null&&ev.y==null)ev.y=old.y;
+ if(old.ic!=null&&ev.ic==null&&ev.t==='def')ev.ic=old.ic;
+ if(old.t==='to'&&old.k===ev.k)['f','r'].forEach(k=>{if(old[k]!=null&&ev[k]==null)ev[k]=old[k]});
+ if(old.c!=null&&ev.c==null){const c=trkDec(old.c);if(c&&c.length===trkLen(ev)*2)ev.c=old.c}   /* le posizioni restano solo se l'evento ne porta ancora lo stesso numero */
+ return ev}
+
+/* ---- campo sullo schermo: orientamento 'r' attacco verso destra · 'l' sinistra · 'u' in alto · 'd' in basso ----
+   Le coordinate salvate non cambiano mai: x lungo l'attacco, y da sinistra a destra guardando verso l'attacco. Qui si passa da coordinate a frazioni dello schermo (0…1) e ritorno. */
+export const TRK_ORI=['r','l','u','d'];
+export function trkScr(o,x,y){const a=x/TRK_MAX,b=y/TRK_MAX;
+ return o==='l'?[1-a,1-b]:o==='u'?[b,1-a]:o==='d'?[1-b,a]:[a,b]}
+export function trkUnscr(o,fx,fy){
+ return o==='l'?trkNorm(1-fx,1-fy):o==='u'?trkNorm(1-fy,fx):o==='d'?trkNorm(fy,1-fx):trkNorm(fx,fy)}
