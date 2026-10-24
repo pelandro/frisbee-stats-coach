@@ -6,6 +6,7 @@ import {dec, esc} from './01-util.js';
 import {fmt, nm} from './05-helper-partita.js';
 import {CHD} from './30-icone-navigazione.js';
 import {trkAvg, trkPct, trkStatAll, TRK_BK, TRK_FROM} from './27b-avanzata-statistiche.js';
+import {anHtml} from './27e-avanzata-vista-analisi.js';
 
 const vFL = {start: 'Inizio attacco', def: 'Dopo una difesa', opp: 'Dopo un errore avversario', callahan: 'Callahan'};
 const vPc = (a, b) => { const v = trkPct(a, b); return v == null ? '–' : Math.round(v * 100) + '%'; };   // «–» se il denominatore è 0
@@ -54,5 +55,5 @@ export function trkStatsHtml(b) {
   const R = trkStatAll(b.gm || [b]);
   if (!R.T.cov.tr) return '';
   const k = 'legp';
-  return `<h2 class="advh">🎯 Avanzate · passaggi</h2>${trkTeamHtml(R.T)}<h2 class="advh">🎯 Avanzate · passaggi per giocatore</h2>${trkPlayersHtml(R.P)}<div class='lgr'><button class='lgb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}">ⓘ Legenda${CHD}</button></div>${OPEN[k] ? `<div class='legend mu'>${LEGP}</div>` : ''}`;
+  return `<h2 class="advh">🎯 Avanzate · passaggi</h2>${trkTeamHtml(R.T)}<h2 class="advh">🎯 Avanzate · passaggi per giocatore</h2>${trkPlayersHtml(R.P)}<div class='lgr'><button class='lgb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}">ⓘ Legenda${CHD}</button></div>${OPEN[k] ? `<div class='legend mu'>${LEGP}</div>` : ''}${anHtml(b)}`;
 }

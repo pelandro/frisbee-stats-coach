@@ -44,6 +44,14 @@ const exportsOf = f => {
 };
 const exp = Object.fromEntries(Object.keys(mods).map(f => [f, exportsOf(f)]));
 
+// nomi di primo livello UNICI fra i moduli: i test unitari concatenano i moduli in un solo script, due dichiarazioni con lo stesso nome lo romperebbero
+{
+  const seen = new Map();
+  for (const f of Object.keys(mods)) for (const st of mods[f].ast.body) {
+    const d = st.type === 'ExportNamedDeclaration' && st.declaration ? st.declaration : st, names = d.type === 'VariableDeclaration' ? d.declarations.map(x => x.id.name).filter(Boolean) : (d.type === 'FunctionDeclaration' || d.type === 'ClassDeclaration') && d.id ? [d.id.name] : [];
+    for (const n of names) { if (seen.has(n) && seen.get(n) !== f) bad(`${f}:${st.loc.start.line}`, `«${n}» è già dichiarato in ${seen.get(n)}: i nomi di primo livello devono essere unici fra i moduli (il caricatore dei test li concatena)`); else seen.set(n, f); }
+  }
+}
 const reach = new Set(), inits = [];
 for (const f of Object.keys(mods)) {
   const isMain = f === 'main.js';

@@ -8,21 +8,27 @@ import {trkHold, trkPend} from './05a-avanzata-stato.js';
 import {TRK_MAX, TRK_TIPI, TRK_YL, trkFld, trkHuckM, trkMode, trkScr, trkThrows} from './27a-avanzata-modello.js';
 
 const n1 = v => String(Math.round(v * 10) / 10);
-export function trkSvg(g, c) {
-  const T = trkPend(g), o = T.o || 'r', f = trkFld(g), hz = o === 'r' || o === 'l', vw = hz ? f.L : f.W, vh = hz ? f.W : f.L, z = f.Z / f.L * TRK_MAX;
+/* il campo disegnato in metri, per qualunque orientamento: funzioni per i punti (P), le forme e il contenitore SVG; usato dal campo dal vivo e dalle analisi (heatmap, play-by-play) */
+export function trkGeom(g, o) {
+  const f = trkFld(g), hz = o === 'r' || o === 'l', vw = hz ? f.L : f.W, vh = hz ? f.W : f.L, z = f.Z / f.L * TRK_MAX;
   const P = (x, y) => { const s = trkScr(o, x, y); return [s[0] * vw, s[1] * vh]; };
   const box = (x0, x1, cls) => { const a = P(x0, 0), b = P(x1, TRK_MAX); return `<rect class="${cls}" x="${n1(Math.min(a[0], b[0]))}" y="${n1(Math.min(a[1], b[1]))}" width="${n1(Math.abs(b[0] - a[0]))}" height="${n1(Math.abs(b[1] - a[1]))}"/>`; };
   const line = (x0, y0, x1, y1, cls, mk) => { const a = P(x0, y0), b = P(x1, y1); return `<line class="${cls}" x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}"${mk ? ' marker-end="url(#fah)"' : ''}/>`; };
   const dot = (p, cls, r) => { const a = P(p[0], p[1]); return `<circle class="${cls}" cx="${n1(a[0])}" cy="${n1(a[1])}" r="${r}"/>`; };
-  const k = trkHold(g), q = k.d.q, Q = q ? trkThrows(c).filter(t => t.tr && t.kind === 'ps' && t.c) : [];
-  let s = box(0, z, 'fz fzd') + box(TRK_MAX - z, TRK_MAX, 'fz fza') + line(z, 0, z, TRK_MAX, 'fl') + line(TRK_MAX - z, 0, TRK_MAX - z, TRK_MAX, 'fl');
-  /* i passaggi del possesso in corso (solo quelli con posizioni) */
-  if (q) Q.filter(t => t.ei >= q.a).forEach(t => { s += line(t.c[0], t.c[1], t.c[2], t.c[3], 'fp', 1); });
-  if (k.us && k.from && !T.x) s += dot(k.from, 'fd', 1.1);
-  if (T.s) s += dot(T.s, 'fs', 1.1);
-  if (T.x) s += dot(T.x, 'fx', 1.5);
+  const base = box(0, z, 'fz fzd') + box(TRK_MAX - z, TRK_MAX, 'fz fza') + line(z, 0, z, TRK_MAX, 'fl') + line(TRK_MAX - z, 0, TRK_MAX - z, TRK_MAX, 'fl');
   const w = 'min(100%,' + n1(60 * vw / vh) + 'vh)';   /* mai più alto del 60% dello schermo */
-  return `<svg class="fld" data-a="av_f" viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="Campo di gioco: tocca il punto in cui si trova il disco"><defs><marker id="fah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${s}</svg>`;
+  const wrap = (inner, attrs, aria) => `<svg class="fld"${attrs} viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="${aria}"><defs><marker id="fah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${base}${inner}</svg>`;
+  return { f, hz, vw, vh, z, P, box, line, dot, base, wrap, n1 };
+}
+export function trkSvg(g, c) {
+  const T = trkPend(g), G = trkGeom(g, T.o || 'r'), k = trkHold(g), q = k.d.q, Q = q ? trkThrows(c).filter(t => t.tr && t.kind === 'ps' && t.c) : [];
+  let s = '';
+  /* i passaggi del possesso in corso (solo quelli con posizioni) */
+  if (q) Q.filter(t => t.ei >= q.a).forEach(t => { s += G.line(t.c[0], t.c[1], t.c[2], t.c[3], 'fp', 1); });
+  if (k.us && k.from && !T.x) s += G.dot(k.from, 'fd', 1.1);
+  if (T.s) s += G.dot(T.s, 'fs', 1.1);
+  if (T.x) s += G.dot(T.x, 'fx', 1.5);
+  return G.wrap(s, ' data-a="av_f"', 'Campo di gioco: tocca il punto in cui si trova il disco');
 }
 
 /* la scheda sotto la scheda «Meta»: stato del disco, campo, giocatori in campo, comandi del campo */

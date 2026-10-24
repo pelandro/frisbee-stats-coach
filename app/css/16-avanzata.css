@@ -17,3 +17,12 @@ svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fs{fill:none;strok
 
 /* statistiche dei passaggi: la terza colonna («su quanti») va a capo invece di uscire dallo schermo */
 #app .avst table.cmp{width:100%;table-layout:fixed}#app .avst table.cmp td:nth-child(2),#app .avst table.cmp th:nth-child(2){width:22%}#app .avst table.cmp td:last-child,#app .avst table.cmp th:last-child{white-space:normal;font-size:12.5px;line-height:1.25;width:32%}
+
+/* analisi sul campo: mappa di calore, play-by-play, radar */
+svg.fld:not([data-a]){cursor:default}
+svg.fld .hm{fill:#ffcf33}svg.fld .ht{font-size:2.3px;fill:#1b1b1b;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-weight:700}
+svg.fld .fto{stroke:#ff7b7b}svg.fld .frx{fill:#ff7b7b;stroke:#222;stroke-width:.3}svg.fld .fg{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdf{fill:#7fd0ff;stroke:#222;stroke-width:.3}svg.fld .fcur{stroke-width:1}
+.pbcur{font-weight:800;color:var(--ac)}.pbfut{opacity:.45}
+.radar{display:block;width:100%;max-width:340px;margin:8px auto}.radar .rg{fill:none;stroke:var(--sep);stroke-width:.3}.radar .rl{font-size:3.6px;fill:var(--mu);text-anchor:middle;dominant-baseline:central}.radar .rp{fill-opacity:.14;stroke-width:.8}
+.radar .rp0{fill:#2e9e5b;stroke:#2e9e5b}.radar .rp1{fill:#e8892b;stroke:#e8892b}.radar .rp2{fill:#3b82f6;stroke:#3b82f6}.radar .rp3{fill:#b34fd1;stroke:#b34fd1}
+.rk0{color:#2e9e5b}.rk1{color:#e8892b}.rk2{color:#3b82f6}.rk3{color:#b34fd1}

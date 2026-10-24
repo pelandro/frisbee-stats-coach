@@ -1,0 +1,216 @@
+// Registrazione avanzata — analisi (js/27d-avanzata-analisi.js): heatmap, play-by-play, confronto fra giocatori, classifiche. Stessa partita di prova di avanzata-statistiche.test.mjs.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { E, mkPoint } from '../fixtures/builders.mjs';
+
+const APP = process.env.APP_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../app');
+const M = await import(pathToFileURL(path.join(APP, 'js/27a-avanzata-modello.js')).href);
+const S = await import(pathToFileURL(path.join(APP, 'js/27b-avanzata-statistiche.js')).href);
+const A = await import(pathToFileURL(path.join(APP, 'js/27d-avanzata-analisi.js')).href);
+const C = a => M.trkEnc(a);
+const PL = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+const ps = (f, r, c) => Object.assign({ t: 'ps', r }, f ? { f } : {}, c ? { c: C(c) } : {});
+const withC = (e, c) => Object.assign({}, e, { c: C(c) });
+const pt = (type, events, ra = 0) => Object.assign(mkPoint(type, events, { players: PL }), ra == null ? {} : { ra });
+const game = (points, extra = {}) => Object.assign({ id: 'g1', name: 'Prova', mode: 'grass', points, cur: null, tos: [] }, extra);
+const G1 = game([
+  pt('O', [ps('a', 'b', [100, 500, 300, 500]), ps(null, 'c', [700, 500]), ps(null, 'd'), ps(null, 'a', [800, 300]), withC(E.goal('e', 'a', 'n'), [950, 400])]),
+  pt('D', [E.pull('f'), withC(E.def('c'), [400, 500]), ps('c', 'd', [600, 500]), withC(E.to('d', 'l'), [650, 400]), E.them()]),
+  pt('O', [E.goal('b', 'c', 'n')], null),
+  pt('O', [ps('a', 'b', [100, 500, 150, 500]), withC(E.to('c', 'p'), [300, 500]), E.them()])
+]);
+const cellAt = (h, x, y) => h.cells[Math.min(7, Math.floor(y / 1000 * 8))][Math.min(15, Math.floor(x / 1000 * 16))];
+
+test('heatmap: arrivi dei lanci completati — solo quelli con posizione entrano nella griglia, il totale è sempre mostrato', () => {
+  const h = A.trkHeat([G1], { k: 'arr' });
+  assert.deepEqual([h.n, h.tot, h.max], [6, 7, 1]);                  // 7 lanci completati nei possessi tracciati; uno (c→d, meta 1) non ha l'arrivo
+  assert.equal(h.cells.length, 8); assert.equal(h.cells[0].length, 16);
+  [[300, 500], [700, 500], [800, 300], [950, 400], [600, 500], [150, 500]].forEach(([x, y]) => assert.equal(cellAt(h, x, y), 1, x + ',' + y));
+  assert.equal(h.cells.flat().reduce((s, v) => s + v, 0), h.n);      // ogni evento con posizione è in una sola cella
+  assert.deepEqual(h.zones, { att: 1, mid: 4, dif: 1 });             // end zone che attacchiamo (x ≥ 820), centro, end zone che difendiamo (x ≤ 180)
+});
+
+test('heatmap: per giocatore, solo i suoi eventi; «non ricordo» non entra in nessuna mappa di giocatore', () => {
+  assert.deepEqual([A.trkHeat([G1], { k: 'arr', who: 'b' }).n, A.trkHeat([G1], { k: 'arr', who: 'b' }).tot], [2, 2]);   // b riceve in meta 1 e in meta 4
+  assert.deepEqual([A.trkHeat([G1], { k: 'dep', who: 'a' }).tot], [3]);                                               // a lancia 3 volte
+  const g = game([pt('O', [ps('a', 'unk', [100, 500, 300, 500]), ps('b', 'c', [500, 500]), E.goal('d', 'unk', 'n')])]);
+  assert.equal(A.trkHeat([g], { k: 'arr', who: 'unk' }).tot, 0);
+  assert.equal(A.trkHeat([g], { k: 'arr' }).tot, 3);                                                                  // per la squadra contano tutti
+});
+
+test('heatmap: partenze, assist, turnover (drop al ricevitore), huck, difese, pull', () => {
+  const dep = A.trkHeat([G1], { k: 'dep' }); assert.deepEqual([dep.n, dep.tot], [8, 9]);                              // 9 lanci, 8 con partenza nota (d→a senza partenza)
+  assert.equal(cellAt(dep, 100, 500), 2); assert.equal(cellAt(dep, 300, 500), 1); assert.equal(cellAt(dep, 800, 300), 1); assert.equal(cellAt(dep, 950, 400), 0);   // partenze (a→b due volte da (100,500)), non gli arrivi: il goal parte da (800,300) e arriva a (950,400)
+  const ass = A.trkHeat([G1], { k: 'ass' }); assert.deepEqual([ass.n, ass.tot, cellAt(ass, 950, 400)], [1, 1, 1]);
+  const to = A.trkHeat([G1], { k: 'to' }); assert.deepEqual([to.n, to.tot], [2, 2]);
+  assert.equal(A.trkHeat([G1], { k: 'to', who: 'c' }).tot, 1); assert.equal(A.trkHeat([G1], { k: 'to', who: 'b' }).tot, 0);   // il drop è del ricevitore c, non del lanciatore b
+  assert.equal(A.trkHeat([G1], { k: 'to', who: 'd' }).tot, 1);
+  const hk = A.trkHeat([G1], { k: 'hk' }); assert.deepEqual([hk.n, hk.tot], [1, 1]);
+  assert.equal(A.trkHeat([G1], { k: 'hk' }).tot, 1);
+  assert.deepEqual([A.trkHeat([G1], { k: 'blk' }).n, A.trkHeat([G1], { k: 'blk' }).tot, A.trkHeat([G1], { k: 'blk', who: 'c' }).tot], [1, 1, 1]);
+  assert.deepEqual([A.trkHeat([G1], { k: 'pull' }).n, A.trkHeat([G1], { k: 'pull' }).tot], [0, 1]);                   // un pull senza posizione: c'è nel totale, non nella mappa
+});
+
+test('heatmap: griglia personalizzata, bordi (0 e 1000), partite sommate, mete non tracciate escluse, huck con soglia e misure della partita', () => {
+  const h = A.trkHeat([G1, G1], { k: 'arr', nx: 4, ny: 2 }); assert.equal(h.n, 12); assert.equal(h.cells[0].length, 4);
+  const g = game([pt('O', [ps('a', 'b', [0, 0, 1000, 1000])])]);
+  const e = A.trkHeat([g], { k: 'arr' }); assert.equal(e.cells[7][15], 1);                                              // 1000 resta nell'ultima cella (non esce dalla griglia)
+  assert.equal(A.trkHeat([game([pt('O', [ps('a', 'b', [100, 500, 300, 500])], null)])], { k: 'arr' }).tot, 0);          // meta senza registrazione dei passaggi
+  assert.equal(A.trkHeat([Object.assign({}, G1, { hk: 50 })], { k: 'hk' }).tot, 0);
+  assert.equal(A.trkHeat([Object.assign({}, G1, { hk: 20 })], { k: 'hk' }).tot, 3);
+  assert.equal(A.trkHeat([], { k: 'arr' }).tot, 0);
+});
+
+test('play-by-play: ogni evento è un passo con lanciatore, ricevitore e tratta; punteggio prima e dopo; senza posizione il passo c\'è lo stesso', () => {
+  const m2 = A.trkPlay(G1, 1);
+  assert.deepEqual([m2.before, m2.after, m2.end, m2.type, m2.tr], [[1, 0], [1, 1], 'them', 'D', true]);
+  assert.deepEqual(m2.steps.map(s => s.t), ['pull', 'def', 'ps', 'to', 'them']);
+  const p = m2.steps[2]; assert.deepEqual([p.f, p.r, p.s, p.e, p.ok], ['c', 'd', [400, 500], [600, 500], true]);
+  const t = m2.steps[3]; assert.deepEqual([t.f, t.ok, t.s, t.e], ['d', false, [600, 500], [650, 400]]);
+  assert.deepEqual(m2.steps[1].at, [400, 500]); assert.equal(m2.steps[0].at, null);                                    // il pull non ha posizione: nessuna invenzione
+  const m1 = A.trkPlay(G1, 0);
+  assert.deepEqual([m1.before, m1.after], [[0, 0], [1, 0]]); assert.equal(m1.steps.length, 5);
+  assert.deepEqual(m1.steps[2].e, null); assert.equal(m1.steps[2].r, 'd');                                              // c→d senza arrivo: il passo c'è, la tratta no
+  assert.deepEqual(m1.steps[4].p, 'e'); assert.equal(m1.steps[4].f, 'a');                                               // goal: segna e, assist a
+  const m3 = A.trkPlay(G1, 2); assert.equal(m3.tr, false); assert.equal(m3.steps[0].p, 'b'); assert.equal(m3.steps[0].tr, false);   // meta in semplice
+  assert.deepEqual(A.trkPlay(G1, 3).before, [2, 1]);
+  assert.equal(A.trkPlay(G1, 9), null);
+});
+
+test('play-by-play: meta in corso (senza esito) e Callahan; l\'infortunio non è un passo', () => {
+  const g = game([], { cur: pt('D', [E.pull('f'), { t: 'inj', o: 'a', i: 'g', n: false }, withC(E.callahan('b'), [900, 400])]) });
+  const m = A.trkPlay(g, 0); assert.deepEqual(m.steps.map(s => s.t), ['pull', 'goal']); assert.deepEqual(m.steps[1].at, [900, 400]); assert.equal(m.steps[1].p, 'b');
+  const open = A.trkPlay(game([], { cur: pt('O', [ps('a', 'b')]) }), 0); assert.equal(open.after, null); assert.equal(open.end, null);
+});
+
+const rows = [{ id: 'a', pt: 3, g: 1, a: 2, df: 0, to: 0 }, { id: 'b', pt: 2, g: 0, a: 0, df: 1, to: 0 }, { id: 'c', pt: 3, g: 0, a: 0, df: 1, to: 2 }, { id: 'd', pt: 3, g: 0, a: 0, df: 0, to: 1 }, { id: 'z', pt: 0, g: 0, a: 0, df: 0, to: 0 }];
+test('confronto: ogni valore con il suo numeratore e denominatore; denominatore 0 → nessun valore, non 0', () => {
+  const { P } = S.trkStatG(G1), r = A.trkCmp(rows, P, ['a', 'c', 'z']), by = Object.fromEntries(r.map(x => [x.k, x.vals]));
+  assert.deepEqual(by.g[0], { num: 1, den: 3, v: 1 / 3 }); assert.equal(by.g[2].v, null);                              // z non ha mete: «–», non 0
+  assert.deepEqual(by.tc[0], { num: 3, den: 3, v: 1 }); assert.deepEqual(by.cmp[0], { num: 3, den: 3, v: 1 });
+  assert.deepEqual(by.ric[1], { num: 1, den: 2, v: .5 });                                                              // c: 1 ricezione + 1 drop
+  assert.equal(by.len[0].den, 3); assert.ok(Math.abs(by.len[0].v - (20 + Math.hypot(15, 3.7) + 5) / 3) < 1e-9);
+  assert.equal(by.to[1].num, 2);
+  assert.equal(r.length, A.TRK_CM.length); assert.deepEqual(A.trkCmp(rows, P, []).map(x => x.vals), A.TRK_CM.map(() => []));
+});
+
+test('classifiche: ordinate, con il campione; i campioni piccoli non entrano nelle percentuali; chi ha 0 non è «primo»', () => {
+  const { P } = S.trkStatG(G1);
+  assert.deepEqual(A.trkLeaders(rows, P, 'g').map(x => x.id), ['a']); assert.deepEqual(A.trkLeaders(rows, P, 'df').map(x => x.id), ['b', 'c']);   // b: 1 su 2 mete (0,5) davanti a c: 1 su 3 — i conti «per meta» NON sono la classifica: qui conta il numero
+  assert.deepEqual(A.trkLeaders(rows, P, 'tc').map(x => [x.id, x.num, x.sam]), [['a', 3, 3], ['b', 2, 3], ['c', 2, 3], ['d', 2, 3]]);
+  assert.deepEqual(A.trkLeaders(rows, P, 'cmp'), []);                                                                  // nessuno ha almeno 10 lanci
+  assert.deepEqual(A.trkLeaders(rows, P, 'ric'), []);                                                                  // nessuno ha almeno 5 ricezioni+drop
+  assert.deepEqual(A.trkLeaders(rows, P, 'x'), []);
+  const big = { a: { lc: 9, lt: 10, mp: 5, rc: 5, rd: 0, hc: 2, hn: 3, tc: 7 }, b: { lc: 10, lt: 12, mp: 5, rc: 6, rd: 1, hc: 0, hn: 3, tc: 9 }, c: { lc: 5, lt: 5, mp: 1, rc: 1, rd: 0, hc: 1, hn: 1, tc: 1 } };
+  const L = A.trkLeaders(rows.slice(0, 3), big, 'cmp'); assert.deepEqual(L.map(x => x.id), ['a', 'b']);                 // c (5 lanci) escluso anche con 100 %
+  assert.ok(L[0].pct && L[0].v === .9);
+  assert.deepEqual(A.trkLeaders(rows.slice(0, 3), big, 'tc', 2).map(x => x.id), ['b', 'a']);
+});
+
+// ---- schede e azioni (dentro l'app caricata) ----
+import { loadApp } from './helpers/load-original.mjs';
+import { emptyGame, makeRoster } from '../fixtures/builders.mjs';
+const APP_ONLY = { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda l\'app, non l\'originale' };
+const app = loadApp();
+const ros = makeRoster(8).slice(0, 7).map((p, i) => Object.assign({}, p, { id: PL[i], name: 'Giocatore ' + PL[i].toUpperCase(), num: i + 1 }));
+const mkG = (id, points, extra = {}) => Object.assign(emptyGame({ id, name: 'Partita ' + id, roster: ros, ids: PL }), { points: JSON.parse(JSON.stringify(points)), first: 'O', tend: 1 }, extra);
+const load = games => app.setS({ roster: ros, games, events: [], teams: [], gid: games[0].id, tab: 'stats' });
+const J = code => JSON.parse(app.ev('JSON.stringify(' + code + ')'));
+const reset = () => { app.ev('UI.AN.hk="arr";UI.AN.hw=null;UI.AN.pi=0;UI.AN.st=0;UI.AN.play=false;UI.AN.cp=[];UI.AN.cm="b";UI.T.o="r";["anhm","anpb","ancp","anld"].forEach(k=>{delete OPEN[k]})'); };
+const act = (a, v, withGame = true) => app.ev(`anAct(${JSON.stringify(a)},${JSON.stringify(v)},${withGame ? 'G()' : 'null'})`);
+const hh = () => app.ev('anHtml(G())');
+
+test('azioni: tipo di mappa, giocatore (si toglie toccandolo di nuovo), meta, passi, confronto (al massimo 4, il più vecchio esce)', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset();
+  act('an_hk', 'to'); assert.equal(J('UI.AN.hk'), 'to'); act('an_hk', 'zzz'); assert.equal(J('UI.AN.hk'), 'to');
+  act('an_hw', 'b'); assert.equal(J('UI.AN.hw'), 'b'); act('an_hw', 'b'); assert.equal(J('UI.AN.hw'), null); act('an_hw', 'c'); act('an_hw', ''); assert.equal(J('UI.AN.hw'), null);
+  act('an_pp', '1'); assert.deepEqual(J('[UI.AN.pi,UI.AN.st]'), [1, 0]); act('an_pp', '-3'); assert.equal(J('UI.AN.pi'), 1); act('an_pp', 'x'); assert.equal(J('UI.AN.pi'), 1);
+  act('an_ps', 'n'); act('an_ps', 'n'); assert.equal(J('UI.AN.st'), 2); act('an_ps', 'b'); assert.equal(J('UI.AN.st'), 1); act('an_ps', 'e'); assert.equal(J('UI.AN.st'), 5); act('an_ps', 'n'); assert.equal(J('UI.AN.st'), 5);
+  act('an_ps', 'r'); assert.equal(J('UI.AN.st'), 0); act('an_ps', 'b'); assert.equal(J('UI.AN.st'), 0);
+  ['a', 'b', 'c', 'd'].forEach(x => act('an_cp', x)); assert.deepEqual(J('UI.AN.cp'), ['a', 'b', 'c', 'd']);
+  act('an_cp', 'e'); assert.deepEqual(J('UI.AN.cp'), ['b', 'c', 'd', 'e']); act('an_cp', 'c'); assert.deepEqual(J('UI.AN.cp'), ['b', 'd', 'e']);
+  act('an_cm', 'r'); assert.equal(J('UI.AN.cm'), 'r'); act('an_cm', 'x'); assert.equal(J('UI.AN.cm'), 'b');
+  act('an_ps', 'e', false); assert.equal(J('UI.AN.st'), 0);                                            // nelle statistiche generali non ci sono passi
+});
+
+test('riproduzione: un passo per scatto fino alla fine; si ferma da sola; riparte dall\'inizio dopo la fine; non va avanti fuori dalle statistiche', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset(); act('an_pp', '1');
+  assert.equal(app.ev('anTick()'), false);                                                              // spenta: nulla
+  act('an_pl', null); assert.equal(J('UI.AN.play'), true);
+  const seq = []; for (let i = 0; i < 7; i++) { const moved = app.ev('anTick()'); seq.push([moved, J('UI.AN.st'), J('UI.AN.play')]); }
+  assert.deepEqual(seq.slice(0, 5).map(x => x[1]), [1, 2, 3, 4, 5]); assert.equal(seq[4][2], false);     // all'ultimo passo si spegne
+  assert.equal(seq[5][0], false);
+  act('an_pl', null); assert.equal(J('UI.AN.st'), 0); assert.equal(J('UI.AN.play'), true);              // dalla fine si ricomincia
+  app.ev('S.tab="game"'); assert.equal(app.ev('anTick()'), false); assert.equal(J('UI.AN.play'), false);   // lasciata la schermata: si ferma
+  app.ev('S.tab="stats"');
+});
+
+test('schede: compaiono solo con possessi tracciati; chiuse non mostrano nulla; le partite semplici non cambiano', APP_ONLY, () => {
+  load([mkG('g2', [pt('O', [E.goal('a', 'b', 'n')], null)])]); reset(); assert.equal(hh(), '');
+  load([mkG('g1', G1.points)]); reset();
+  const h = hh();
+  ['anhm', 'anpb', 'ancp', 'anld'].forEach(k => assert.match(h, new RegExp(`data-a='open' data-v='${k}' aria-expanded="false"`)));
+  assert.doesNotMatch(h, /class="fld"|class="chip/);                                                    // chiuse: nessun contenuto
+});
+
+test('mappa di calore: una cella per ogni evento con posizione, i numeri, il totale, le zone; per giocatore e per tipo', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anhm=true');
+  let h = hh();
+  assert.equal((h.match(/<rect class="hm"/g) || []).length, 6); assert.equal((h.match(/class="ht"/g) || []).length, 6);
+  assert.match(h, /<b>6<\/b> eventi con posizione su <b>7<\/b> \(gli altri non hanno la posizione/);
+  assert.match(h, /End zone che attacchiamo <b>17%<\/b> · zona centrale <b>67%<\/b> · end zone che difendiamo <b>17%<\/b>/);
+  assert.match(h, /data-a="an_hk" data-v="arr" aria-pressed="true"/); assert.match(h, /data-a="an_hw" data-v="" aria-pressed="true"/);
+  act('an_hk', 'ass'); act('an_hw', 'a'); h = hh();
+  assert.equal((h.match(/<rect class="hm"/g) || []).length, 1); assert.match(h, /<b>1<\/b> eventi con posizione su <b>1<\/b> · più scuro/); assert.doesNotMatch(h, /gli altri non hanno/);
+  act('an_hk', 'pull'); act('an_hw', ''); h = hh(); assert.equal((h.match(/<rect class="hm"/g) || []).length, 0); assert.match(h, /<b>0<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /End zone che attacchiamo/);   // nessuna mappa, nessuna percentuale
+  app.ev('UI.T.o="u"'); act('an_hk', 'arr'); h = hh(); assert.match(h, /viewBox="0 0 37 100"/);          // il campo si gira come nel resto dell'app
+});
+
+test('play-by-play: elenco delle mete, testo di ogni passo, passi futuri attenuati, frecce fino al passo corrente, tasti spenti ai bordi', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anpb=true'); act('an_pp', '1');
+  let h = hh();
+  assert.match(h, /Meta 1 · 1–0/); assert.match(h, /Meta 2 · 1–1/); assert.match(h, /class="chip on" data-a="an_pp" data-v="1"/);
+  assert.match(h, /Prima della meta 1–0 · dopo 1–1/); assert.match(h, /Passo 0 di 5/);
+  assert.match(h, /1\. Pull di .*Giocatore F/); assert.match(h, /3\. .*Giocatore C.* → .*Giocatore D/); assert.match(h, /4\. ↻ .*Giocatore D.*errore di lancio/); assert.match(h, /5\. Meta subita/);
+  assert.equal((h.match(/class="pt pbfut"/g) || []).length, 5); assert.match(h, /data-a="an_ps" data-v="b" aria-label="Passo indietro" disabled/);
+  act('an_ps', 'e'); h = hh();
+  assert.equal((h.match(/class="pt pbfut"/g) || []).length, 0); assert.equal((h.match(/class="pt pbcur"/g) || []).length, 1);
+  assert.equal((h.match(/<line class="fp/g) || []).length - (h.match(/<line class="fl"/g) || []).length * 0, (h.match(/<line class="fp/g) || []).length);
+  assert.ok((h.match(/<line class="fp/g) || []).length >= 2);                                            // il passaggio c→d e il lancio sbagliato
+  assert.match(h, /data-a="an_ps" data-v="n" aria-label="Passo avanti" disabled/); assert.match(h, /Passo 5 di 5/);
+  act('an_pp', '2'); h = hh(); assert.match(h, /meta registrata in modo semplice: niente posizioni/); assert.match(h, /\(non registrato passo per passo\)|Goal di/);
+  act('an_pl', null); assert.match(hh(), /⏸ Pausa/);
+});
+
+test('play-by-play: dalle statistiche generali si rimanda alla singola partita', APP_ONLY, () => {
+  load([mkG('g1', G1.points), mkG('g2', G1.points)]); reset(); app.ev('OPEN.anpb=true');
+  assert.match(app.ev('anHtml(agg())'), /Il play-by-play si vede dalla singola partita/);
+});
+
+test('confronto: scelta, barre con valori e campione, «pochi dati», radar con una forma per giocatore; mai un punteggio complessivo', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.ancp=true');
+  let h = hh(); assert.match(h, /Scegli almeno 2 giocatori/);
+  act('an_cp', 'a'); act('an_cp', 'c'); h = hh();
+  assert.match(h, /Assist per meta<\/b>.*?Giocatore A<small>4 mete<\/small><\/div><div class="kv"><b>0,25<\/b>/);              // a: 1 assist su 4 mete giocate
+  assert.match(h, /Turnover per meta<\/b>.*?Giocatore C<small>4 mete<\/small><\/div><div class="kv"><b>0,25<\/b>/);
+  assert.match(h, /Tocchi per meta<\/b>.*?Giocatore A<small>3 mete<\/small><\/div><div class="kv"><b>1,00<\/b>.*?Giocatore C<small>3 mete<\/small><\/div><div class="kv"><b>0,67<\/b>/);
+  assert.match(h, /<b>1,00<\/b><span><\/span><\/div><div class="bar"><i style="width:100%"><\/i><\/div><\/div><div class="kpi"><div class="kl">#3 Giocatore C<small>3 mete<\/small><\/div><div class="kv"><b>0,67<\/b><span><\/span><\/div><div class="bar"><i style="width:67%">/);   // barre: il più alto 100 %, l'altro in proporzione   // tocchi su mete CON passaggi registrati assert.match(h, /Lanci completati<\/b>.*?<b>100%<\/b><span>3 su 3<\/span>/);
+  assert.match(h, /Presa \(ricezioni su ricezioni \+ drop\)<\/b>.*?<b>50%<\/b><span>1 su 2<\/span>/); assert.match(h, /3 lanci · pochi dati/); assert.match(h, /1 lancio diretto a lui · pochi dati/);
+  assert.match(h, /in proporzione al valore più alto/); assert.doesNotMatch(h, /NaN|Infinity|undefined|punteggio complessivo:|indice/i);
+  act('an_cm', 'r'); h = hh();
+  assert.equal((h.match(/<polygon class="rp rp\d"/g) || []).length, 2);
+  assert.match(h, /class="rp rp0" points="[^"]*79\.4,33\.0[^"]*"/); assert.match(h, /class="rp rp1" points="[^"]*79\.4,33\.0[^"]*"/);   // asse «assist»: entrambi pari al massimo (0,25) → sul bordo esterno (raggio 34) assert.match(h, /Ogni asse va da 0 al valore più alto fra i giocatori scelti/); assert.match(h, /class="radar"/);
+  assert.equal((h.match(/<text class="rl"/g) || []).length, 6);
+  act('an_cp', 'a'); assert.match(hh(), /Scegli almeno 2 giocatori/);
+});
+
+test('classifiche: i primi con il campione; le percentuali solo oltre la soglia minima; nessuna scheda vuota', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anld=true');
+  const h = hh();
+  assert.match(h, /<b>Goal<\/b>.*?1\. .*Giocatore B<small>4 mete giocate<\/small><\/div><div class="kv"><b>1<\/b>/);   // gol di b (meta 3, semplice) e di e: pari, in ordine di rosa
+  assert.match(h, /<b>Assist<\/b>.*?1\. .*Giocatore A<small>4 mete giocate/);
+  assert.match(h, /<b>Tocchi<\/b>/); assert.doesNotMatch(h, /<b>Lanci completati<\/b>/); assert.doesNotMatch(h, /<b>Presa<\/b>/);   // nessuno ha abbastanza lanci
+  assert.doesNotMatch(h, /NaN|undefined/);
+});

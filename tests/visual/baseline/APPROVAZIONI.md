@@ -90,3 +90,7 @@
 **Motivo:** Registrazione avanzata, Fase 4: la terza colonna delle tabelle dei passaggi va a capo (schermata solo-app 31).
 - immagini cambiate o nuove: 3/96
 - [light] 31_avanzata-statistiche.png, [dark] 31_avanzata-statistiche.png, [wide] 31_avanzata-statistiche.png
+
+## 2026-10-24 · screenshot
+**Motivo:** Registrazione avanzata, Fase 5: nuova schermata solo-app 32 (analisi sul campo: mappa di calore, play-by-play, confronto) e «tipo di assist» che diventa la 33; la 31 (statistiche avanzate, telefono chiaro a pagina intera) mostra anche le schede di analisi chiuse. Gli altri file rigenerati dall'esecuzione, regolati dalla sfocatura del vetro, sono stati lasciati com'erano (entro la tolleranza).
+- immagini nuove: 6 (32_avanzata-analisi e 33_avanzata-tipo-assist × 3 configurazioni) · cambiata: 1 ([light] 31_avanzata-statistiche.png) · eliminate le 3 vecchie 32_avanzata-tipo-assist (rinumerate)

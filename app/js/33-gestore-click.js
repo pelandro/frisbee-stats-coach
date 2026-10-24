@@ -26,6 +26,7 @@ import {archRestore, archWhen, recoverNew, recoverRaw, recoverSkip} from './36a-
 import {syUiLink, syUiNoLink, syUiOut, syUiPw, syUiRetry, syUiSend, syUiVerify} from './36b-sync-pannelli.js';
 import {TRK_RV} from './27a-avanzata-modello.js';
 import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
+import {anAct} from './33c-analisi-azioni.js';
 import {act2} from './38-azioni-modifica.js';
 
 
@@ -147,6 +148,7 @@ document.addEventListener('click',ev=>{
  else if(a==='pdf'){toast('Creo il PDF…');pdfDownload(v).then(toast)}
  else if(a==='opg'){S.gid=v;S.tab='game';UI.P=null;UI.cpy=''}
  else if(a==='delg'){if(S.games.some(x=>x.id===v))UI.CFM=mkCfm('delg',v)}
+ else if(a.charAt(0)==='a'&&a.charAt(1)==='n'&&a.charAt(2)==='_')anAct(a,v,g)
  else if(a==='cfmgo'){if(C0){if(performance.now()-C0.t<250)UI.CFM=C0;else{cfmRun(C0);scrt=C0.k}}}
  else if(g){
   if(a==='tog'){if(g.sel.includes(v))g.sel=g.sel.filter(i=>i!==v);else if(g.sel.length>=(g.maxp||5))UI.msg='Massimo '+(g.maxp||5)+' giocatori in campo';else g.sel.push(v)}

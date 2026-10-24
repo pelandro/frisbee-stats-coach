@@ -353,3 +353,13 @@
 **Motivo:** Registrazione avanzata, Fase 4: le schede delle statistiche dei passaggi hanno la classe avst (a capo della terza colonna); solo scenari nuovi s12/s13.
 - istantanee cambiate o nuove: 1/16
 - 16_statistiche-avanzate
+
+## 2026-10-24 · s12-avanzata
+**Motivo:** Registrazione avanzata, Fase 5: nella vista Avanzate compaiono le schede di analisi (mappa di calore, play-by-play, confronto, classifiche); solo scenari nuovi s12/s13, le schermate della modalità semplice non cambiano.
+- istantanee cambiate o nuove: 13/64
+- 52_statistiche-avanzate, 53_statistiche-avanzate-legenda, 54_analisi-mappa, 55_analisi-mappa-partenze-di-un-giocatore, 56_analisi-mappa-difese, 57_analisi-play-passo-2, 58_analisi-play-fine, 59_analisi-play-riproduzione, 60_analisi-play-meta-2, 61_analisi-confronto-vuoto, 62_analisi-confronto-barre, 63_analisi-confronto-radar, 64_analisi-classifiche
+
+## 2026-10-24 · s13-cambio-modalita
+**Motivo:** Registrazione avanzata, Fase 5: nella vista Avanzate compaiono le schede di analisi (mappa di calore, play-by-play, confronto, classifiche); solo scenari nuovi s12/s13, le schermate della modalità semplice non cambiano.
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate
