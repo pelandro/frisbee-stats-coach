@@ -4,7 +4,7 @@
      UI.T.x  posizione toccata, in attesa del giocatore o dell'evento · UI.T.s  posizione del disco quando si è scelto a mano chi lo ha · UI.T.h  chi ha il disco, scelto a mano · UI.T.y  tipo di lancio scelto, per il prossimo evento
      UI.T.ch  «scegli chi ha il disco» attivo · UI.T.k  stato a cui si riferiscono · UI.T.o  orientamento del campo sullo schermo (solo visualizzazione) */
 import {UI} from './00a-stato.js';
-import {trkDisc, trkFld, trkHuckM, trkMode, TRK_RV} from './27a-avanzata-modello.js';
+import {trkDisc, trkFld, trkHuck, trkHuckM, trkMode, trkZona, TRK_RV} from './27a-avanzata-modello.js';
 
 const realId = x => !!x && x !== 'unk' && x !== 'team';
 const keyOf = g => g.id + '|' + g.points.length + '|' + g.cur.events.length;
@@ -26,6 +26,18 @@ export function trkAssist(g, s) {
   if (!trkLive(g)) return null;
   const k = trkHold(g);
   return k.us && k.tr && realId(k.h) && k.h !== s ? k.h : null;
+}
+/* sparo automatico: il lancio dell'assist avanza almeno quanto la soglia (35 m di base) fra l'ultima posizione nota del disco e il punto toccato */
+export function trkSparo(g) {
+  if (!trkLive(g)) return false;
+  const T = trkPend(g), f = trkHold(g).from;
+  return !!(T.x && f && trkHuck(g, [f[0], f[1], T.x[0], T.x[1]]));
+}
+/* dove è finito un turnover, dal punto toccato: zona centrale = 'c' (centro campo), qualunque end zone = 'm' (in meta); senza punto null (si chiede come sempre) */
+export function trkLoc(g) {
+  if (!trkLive(g)) return null;
+  const T = trkPend(g);
+  return T.x ? (trkZona(g, T.x[0]) === 'mid' ? 'c' : 'm') : null;
 }
 /* «Turnover» con il disco nostro: se si sa chi lo ha, non si chiede (è lui: si chiede subito il tipo); altrimenti come sempre */
 export function trkToP(g) { const h = trkAssist(g, null); return h ? { k: 'to2', p: h, av: 1 } : { k: 'to1' }; }

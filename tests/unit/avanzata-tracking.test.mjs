@@ -151,7 +151,7 @@ test('goal con il portatore noto: «Chi ha segnato?» → l\'assist è il portat
 });
 
 test('disco ricevuto nella end zone AVVERSARIA = meta: il tocco sul giocatore avvia il goal (marcatore = il giocatore toccato, assist = chi aveva il disco), non registra un passaggio', APP_ONLY, () => {
-  live(); field(100, 500); who(A); field(400, 500); who(B);               // il disco è a B, in (400,500)
+  live(); field(100, 500); who(A); field(700, 500); who(B);               // il disco è a B, in (700,500)
   field(900, 480); who(C);                                               // punto dentro la end zone avversaria (da x = 820) e C lo riceve
   assert.equal(cur().events.length, 1); assert.equal(cur().events[0].t, 'ps');   // nessun secondo passaggio: c'è solo A → B
   assert.deepEqual([picker().k, picker().s, picker().a], ['g3', C, B]);   // «tipo di assist», con C che segna e B che ha fatto l'assist
@@ -159,7 +159,7 @@ test('disco ricevuto nella end zone AVVERSARIA = meta: il tocco sul giocatore av
   const e = game().points[0].events; assert.equal(e.length, 2);
   assert.deepEqual([e[1].t, e[1].s, e[1].a, e[1].k], ['goal', C, B, 'n']);
   assert.deepEqual(dec(e[1].c), [900, 480]); assert.equal(e[1].q, 2);
-  assert.deepEqual(thr0().find(t => t.kind === 'goal').c, [400, 500, 900, 480]);   // il punto toccato è l'arrivo dell'assist
+  assert.deepEqual(thr0().find(t => t.kind === 'goal').c, [700, 500, 900, 480]);   // il punto toccato è l'arrivo dell'assist
   assert.equal(game().points.length, 1);                                  // la meta è chiusa
 });
 
@@ -184,7 +184,7 @@ test('nella PROPRIA end zone si passa normalmente (non è una meta); un lancio s
 test('end zone avversaria: se non si sa chi ha il disco il tocco avvia comunque la meta (assist di chi?); «Non ricordo» può segnare; la correzione «Chi ha il disco?» e i tocchi fuori campo non c\'entrano', APP_ONLY, () => {
   live(); field(900, 500); who(C);                                       // nessun portatore noto: C ha preso il disco nella end zone avversaria → meta
   assert.equal(cur().events.length, 0); assert.deepEqual([picker().k, picker().s], ['g2', C]);
-  live(); field(100, 500); who(A); field(400, 500); who(B); field(900, 500); who('unk');   // chi ha ricevuto non si ricorda: segna «non ricordo»
+  live(); field(100, 500); who(A); field(700, 500); who(B); field(900, 500); who('unk');   // chi ha ricevuto non si ricorda: segna «non ricordo»
   assert.deepEqual([picker().k, picker().s, picker().a], ['g3', 'unk', B]);
   live(); who(A); act('av_ch'); field(900, 500); who(C);                 // «Chi ha il disco?» attivo: è una correzione, non una meta
   assert.equal(picker(), null); assert.equal(ui().h, C); assert.equal(cur().events.length, 0);
@@ -372,8 +372,8 @@ test('misure del campo e soglia huck: passi e limiti, ripristino delle misure st
   for (let i = 0; i < 400; i++) set('L+'); assert.equal(game().fld.L, 200);
   for (let i = 0; i < 200; i++) set('W-'); assert.equal(game().fld.W, 10);
   for (let i = 0; i < 200; i++) set('Z-'); assert.equal(game().fld.Z, 0);
-  assert.equal(game().hk, undefined); assert.equal(J('trkHuckM(G())'), 30);
-  set('H+'); assert.equal(game().hk, 35); for (let i = 0; i < 40; i++) set('H-'); assert.equal(game().hk, 5); for (let i = 0; i < 40; i++) set('H+'); assert.equal(game().hk, 100);
+  assert.equal(game().hk, undefined); assert.equal(J('trkHuckM(G())'), 35);
+  set('H+'); assert.equal(game().hk, 40); for (let i = 0; i < 40; i++) set('H-'); assert.equal(game().hk, 5); for (let i = 0; i < 40; i++) set('H+'); assert.equal(game().hk, 100);
   assert.deepEqual(J('trkFld(G())'), { L: 200, W: 10, Z: 0, prov: 0 });                       // anche i valori estremi sono accettati dal modello, senza ripiegare sul predefinito
   set('X'); set('?'); assert.equal(game().fld.L, 200);                                         // comandi sconosciuti non fanno nulla
   set('R'); assert.equal(game().fld, undefined); assert.equal(game().hk, undefined);
@@ -443,4 +443,36 @@ test('tipo di lancio: arriva anche su assist e turnover (non su stall, pull, dif
   assert.match(R('evText({t:"ps",r:"p2",y:"ha"})'), /passaggio.*· hammer/i); assert.doesNotMatch(R('evText({t:"ps",r:"p2",y:"zz"})'), /·/);
   const g = JSON.parse(JSON.stringify(game())); g.ty = 2; g.points.push({ players: [A], field: [A], events: [{ t: 'ps', r: B, y: 'zz' }], type: 'O', t0: 1 });
   app.setS({ roster, games: [g], events: [], teams: [], gid: 'g1' }); assert.equal(app.S().games[0].ty, undefined); assert.equal(app.S().games[0].points[0].events[0].y, undefined);
+});
+
+test('assist di sparo automatico: il lancio verso il goal avanza almeno 35 m (soglia di base) → k:\'s\' senza chiedere il tipo; sotto soglia o senza posizioni si chiede come prima', APP_ONLY, () => {
+  live(); field(100, 500); who(A); field(400, 500); who(B);                // B ha il disco in (400,500)
+  field(750, 500); R('UI.P={k:"g1"}'); pk(C);                                       // 35 m esatti di avanzamento (350/1000 di 100 m)
+  assert.equal(picker(), null); const e = game().points[0].events.at(-1);
+  assert.deepEqual([e.t, e.s, e.a, e.k], ['goal', C, B, 's']);
+  live(); field(100, 500); who(A); field(400, 500); who(B);
+  field(749, 500); R('UI.P={k:"g1"}'); pk(C); assert.equal(picker().k, 'g3');      // 34,9 m: si chiede il tipo (passaggio normale / sparo)
+  live(); who(A); field(900, 500); R('UI.P={k:"g1"}'); pk(C); assert.equal(picker().k, 'g3');   // partenza ignota: non si può misurare
+  live(); field(100, 500); who(A); field(300, 500); who(B); field(750, 500); who(C);    // meta con un tocco nell'end zone... a 45 m da B ma end zone da 820: qui no
+  assert.equal(picker(), null); assert.equal(cur().events.length, 2);
+  live({ extra: { hk: 20 } }); field(100, 500); who(A); field(400, 500); who(B); field(650, 500); R('UI.P={k:"g1"}'); pk(C);   // soglia della partita a 20 m
+  assert.equal(game().points[0].events.at(-1).k, 's');
+});
+
+test('dove è finito il turnover, dal punto toccato: centro campo = c, qualunque end zone = m; senza punto si chiede come prima', APP_ONLY, () => {
+  live(); field(100, 500); who(A); field(500, 500); R('UI.P=trkToP(G())'); pk('l');
+  assert.equal(picker(), null); assert.deepEqual([cur().events.at(-1).k, cur().events.at(-1).loc], ['l', 'c']);
+  live(); field(100, 500); who(A); field(900, 500); R('UI.P=trkToP(G())'); pk('l'); assert.equal(cur().events.at(-1).loc, 'm');   // end zone avversaria
+  live(); field(100, 500); who(A); field(50, 500); R('UI.P=trkToP(G())'); pk('l'); assert.equal(cur().events.at(-1).loc, 'm');    // la nostra end zone
+  live(); who(A); R('UI.P=trkToP(G())'); pk('l'); assert.equal(picker().k, 'to3');                                               // niente punto: «dove?»
+  live({ type: 'O', rec: 's', ra: null }); R('UI.P={k:"to1"}'); pk(A); pk('l'); assert.equal(picker().k, 'to3');      // partita semplice: come sempre
+});
+
+test('intercetto avversario: una causa di turnover in più (errore del lanciatore), contata a parte e leggibile nei testi', APP_ONLY, () => {
+  live(); who(A); R('UI.P=trkToP(G())'); pk('i'); pk('c');
+  const e = cur().events.at(-1); assert.deepEqual([e.t, e.p, e.k, e.loc], ['to', A, 'i', 'c']);
+  assert.equal(J('teamNums(G())').ix, 1); assert.equal(J('teamNums(G())').tot, 1);
+  assert.match(R('evText(G().cur.events[0])'), /intercetto avversario/);
+  assert.match(R('statsHtml(G())'), /intercetto 1/);
+  assert.equal(J('trkThrows(G().cur)').filter(t => t.kind === 'to')[0].err, 't');   // è il lancio a essere sbagliato, non la presa
 });

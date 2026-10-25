@@ -1,6 +1,6 @@
 import {UI} from './00a-stato.js';
 import {allPts, isEnd, last, poss, sc} from './05-helper-partita.js';
-import {trkAssist, trkClamp} from './05a-avanzata-stato.js';
+import {trkAssist, trkClamp, trkLoc, trkSparo} from './05a-avanzata-stato.js';
 import {trkId} from './27a-avanzata-modello.js';
 import {putEv, retype} from './36-regole-modifica.js';
 export function score(g){const u=g.points.filter(sc).length;return[u,g.points.filter(p=>isEnd(p)&&!sc(p)).length]}
@@ -18,12 +18,13 @@ export function undo(g){
 }
 export function pick(g,v){if(!UI.P||UI.P.k==='mk'||UI.P.k==='help')return;const k=UI.P.k,ed=UI.P.ed,c=ed?allPts(g)[ed.pi]:g.cur;if(!c){UI.P=null;return}
  const nx=o=>{UI.P=Object.assign({ed},o)};
+ const tp=(p,kd)=>{const l=ed?null:trkLoc(g);if(l)fin(Object.assign({t:'to',p,k:kd},{loc:l}));else nx({k:'to3',p,kd})};
  const fin=ev=>{if(ed){const was=isEnd(c)?sc(c):null;putEv(c,ed,ev);const now=isEnd(c)?sc(c):null;if(was!==now)retype(g);UI.P=null}else{c.events.push(ev);UI.P=null;if(ev.t==='goal')endCheck(g)}};
- if(k==='to1'){if(v==='opp')fin({t:'opp'});else if(v==='team'||v==='unk')nx({k:'to3',p:v,kd:null});else nx({k:'to2',p:v})}
- else if(k==='to2'){if(UI.P.av&&v==='p')nx({k:'to2r',p:UI.P.p});else nx({k:'to3',p:UI.P.p,kd:v})}
- else if(k==='to2r')nx({k:'to3',p:v,kd:'p'});
+ if(k==='to1'){if(v==='opp')fin({t:'opp'});else if(v==='team'||v==='unk')tp(v,null);else nx({k:'to2',p:v})}
+ else if(k==='to2'){if(UI.P.av&&v==='p')nx({k:'to2r',p:UI.P.p});else tp(UI.P.p,v)}
+ else if(k==='to2r')tp(v,'p');
  else if(k==='to3')fin(Object.assign({t:'to',p:UI.P.p,k:UI.P.kd},v==='c'||v==='m'?{loc:v}:{}));
- else if(k==='g1'){if(ed||poss(c)){const h=ed?null:trkAssist(g,v);if(h)nx({k:'g3',s:v,a:h});else nx({k:'g2',s:v})}else nx({k:'cal',s:v})}
+ else if(k==='g1'){if(ed||poss(c)){const h=ed?null:trkAssist(g,v);if(h&&trkSparo(g))fin({t:'goal',s:v,a:h,k:'s'});else if(h)nx({k:'g3',s:v,a:h});else nx({k:'g2',s:v})}else nx({k:'cal',s:v})}
  else if(k==='cal'){if(v==='ok')fin({t:'goal',s:UI.P.s,a:null,k:null});else nx({k:'g1'})}
  else if(k==='g2'){if(v==='none')fin({t:'goal',s:UI.P.s,a:null,k:null});else if(v==='unk')fin({t:'goal',s:UI.P.s,a:'unk',k:null});else nx({k:'g3',s:UI.P.s,a:v})}
  else if(k==='g3')fin({t:'goal',s:UI.P.s,a:UI.P.a,k:v});

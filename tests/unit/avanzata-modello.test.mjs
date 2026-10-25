@@ -46,15 +46,16 @@ test('distanze: da coordinate e dimensioni del campo, mai da misure fisse; avanz
   assert.equal(T.trkFwd(h, [100, 500, 400, 500]), 18);
 });
 
-test('huck: guadagno in avanti pari o oltre la soglia (30 m di partenza, configurabile); un lancio laterale lungo non lo è', () => {
+test('huck: guadagno in avanti pari o oltre la soglia (35 m di partenza, configurabile); un lancio laterale lungo non lo è', () => {
   const g = { mode: 'grass' };
-  assert.equal(T.trkHuck(g, [100, 500, 400, 500]), true);        // 30 m esatti
-  assert.equal(T.trkHuck(g, [100, 500, 399, 500]), false);       // 29,9 m
+  assert.equal(T.trkHuck(g, [100, 500, 450, 500]), true);        // 35 m esatti
+  assert.equal(T.trkHuck(g, [100, 500, 449, 500]), false);       // 34,9 m
   assert.equal(T.trkHuck(g, [100, 0, 100, 1000]), false);        // 37 m di traverso, 0 in avanti
   assert.equal(T.trkHuck(g, [400, 500, 100, 500]), false);       // lungo ma all'indietro
+  assert.equal(T.trkHuck(Object.assign({ hk: 40 }, g), [100, 500, 450, 500]), false);
   assert.equal(T.trkHuck(Object.assign({ hk: 40 }, g), [100, 500, 400, 500]), false);
   assert.equal(T.trkHuck(Object.assign({ hk: 25 }, g), [100, 500, 400, 500]), true);
-  assert.equal(T.trkHuckM({ hk: 2 }), 30); assert.equal(T.trkHuckM({ hk: 'x' }), 30);   // soglia assurda: si torna a 30
+  assert.equal(T.trkHuckM({ hk: 2 }), 35); assert.equal(T.trkHuckM({ hk: 'x' }), 35);   // soglia assurda: si torna a 35
   assert.equal(T.trkHuck(g, [1, 2]), false); assert.equal(T.trkHuck(g, null), false);   // senza coordinate non è un huck (e non si inventa)
 });
 
