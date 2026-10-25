@@ -31,14 +31,14 @@ export default {
     await h.act('av_fl'); await h.snap('campo-lato-opposto'); await h.act('av_vh'); await h.snap('campo-verticale'); await h.field(.5, .5); await h.snap('campo-verticale-punto'); await h.act('av_fl'); await h.act('av_vh'); await h.snap('campo-orizzontale');
     await h.act('av_ch'); await h.snap('meta1-cambia-portatore-attivo'); await h.act('av_ch'); await h.snap('meta1-cambia-portatore-spento');
     await h.act('av_p', I[6]); await h.tick(3000);
-    await h.field(.93, .50); await h.act('goal'); await h.snap('meta1-goal-scelta-marcatore'); await pick(I[0]); await h.snap('meta1-goal-tipo-assist'); await pick('s'); await h.tick(15000); await h.snap('meta1-goal');
+    await h.field(.80, .50); await h.act('goal'); await h.snap('meta1-goal-scelta-marcatore'); await pick(I[0]); await h.snap('meta1-goal-tipo-assist'); await pick('s'); await h.tick(15000); await h.snap('meta1-goal');
 
     // meta 2 (difesa): pull con punto, difesa con punto, passaggi, turnover di presa, errore avversario con punto, goal
     await sel(line2); await h.act('start'); await h.snap('meta2-iniziata');
     await h.field(.80, .30); await h.act('pull'); await pick(I[7]); await pick('in'); await h.snap('meta2-pull');
     await h.field(.40, .70); await h.act('def'); await pick(I[4]); await pick('n'); await h.snap('meta2-difesa');
     await h.act('av_p', I[4]); await h.field(.50, .50); await h.act('av_p', I[5]); await h.tick(3000); await h.snap('meta2-passaggio');
-    await h.field(.60, .40); await h.act('to'); await h.snap('meta2-turnover-tipo'); await pick('p'); await h.snap('meta2-turnover-chi-ha-sbagliato'); await pick(I[0]); await pick('c'); await h.snap('meta2-turnover-presa');
+    await h.field(.60, .40); await h.act('to'); await h.snap('meta2-turnover-tipo'); await pick('p'); await h.snap('meta2-turnover-chi-ha-sbagliato'); await pick(I[0]); await h.snap('meta2-turnover-presa');
     await h.field(.30, .30); await h.act('to'); await h.snap('meta2-errore-avversario');
     await h.act('av_p', I[0]); await h.act('av_p', I[1]); await h.tick(3000);
     await h.act('goal'); await pick(I[2]); await pick('n'); await h.tick(15000); await h.snap('meta2-goal');

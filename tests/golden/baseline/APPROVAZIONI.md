@@ -498,3 +498,38 @@
 **Motivo:** Registrazione avanzata: disco ricevuto nella end zone avversaria 
 - istantanee cambiate o nuove: 22/68 · rimosse: 18
 - 21_meta1-goal-scelta-marcatore, 22_meta1-goal-tipo-assist, 49_meta5-punto-in-end-zone-avversaria, 50_meta5-meta-con-un-tocco, 51_meta5-goal-con-tipo, 52_partita-finita, 53_statistiche, 54_statistiche-avanzate, 55_statistiche-avanzate-legenda, 56_analisi-mappa, 57_analisi-mappa-partenze-di-un-giocatore, 58_analisi-mappa-difese, 59_analisi-play-passo-2, 60_analisi-play-fine, 61_analisi-play-riproduzione, 62_analisi-play-meta-2, 63_analisi-confronto-vuoto, 64_analisi-confronto-barre, 65_analisi-confronto-radar, 66_analisi-esporta, 67_analisi-esporta-internazionale, 68_analisi-esporta-fatto
+
+## 2026-10-25 · s1-base
+**Motivo:** Tolti S.pf e l'accesso con codice (otp: scenario s11 senza il passo 7c); sparo automatico (soglia 35 m), «dove» del turnover automatico, intercetto avversario tra le cause di turnover; statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte le colonne TO centro/meta (anche nel PDF); s12: goal a 80% del campo e turnover di presa con «dove» automatico; stato finale senza il campo pf
+- istantanee cambiate o nuove: 8/30
+- 22_statistiche-avanzate, 23_statistiche-1-half, 24_statistiche-ordinate, 25_anteprima-report, 26_copia-testo, 27_pdf-partita, 28_generali, 29_generali-avanzate
+
+## 2026-10-25 · s11-sincronizzazione
+**Motivo:** Tolti S.pf e l'accesso con codice (otp: scenario s11 senza il passo 7c); sparo automatico (soglia 35 m), «dove» del turnover automatico, intercetto avversario tra le cause di turnover; statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte le colonne TO centro/meta (anche nel PDF); s12: goal a 80% del campo e turnover di presa con «dove» automatico; stato finale senza il campo pf
+- istantanee cambiate o nuove: 1/20 · rimosse: 5
+- 20_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Tolti S.pf e l'accesso con codice (otp: scenario s11 senza il passo 7c); sparo automatico (soglia 35 m), «dove» del turnover automatico, intercetto avversario tra le cause di turnover; statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte le colonne TO centro/meta (anche nel PDF); s12: goal a 80% del campo e turnover di presa con «dove» automatico; stato finale senza il campo pf
+- istantanee cambiate o nuove: 24/68
+- 21_meta1-goal-scelta-marcatore, 22_meta1-goal-tipo-assist, 28_meta2-turnover-tipo, 42_dati-partita-semplice, 43_dati-partita-avanzata, 44_dati-partita-campo-modificato, 45_dati-partita-campo-standard, 46_dati-partita-tipo-lancio, 53_statistiche, 54_statistiche-avanzate, 55_statistiche-avanzate-legenda, 56_analisi-mappa, 57_analisi-mappa-partenze-di-un-giocatore, 58_analisi-mappa-difese, 59_analisi-play-passo-2, 60_analisi-play-fine, 61_analisi-play-riproduzione, 62_analisi-play-meta-2, 63_analisi-confronto-vuoto, 64_analisi-confronto-barre, 65_analisi-confronto-radar, 66_analisi-esporta, 67_analisi-esporta-internazionale, 68_analisi-esporta-fatto
+
+## 2026-10-25 · s13-cambio-modalita
+**Motivo:** Tolti S.pf e l'accesso con codice (otp: scenario s11 senza il passo 7c); sparo automatico (soglia 35 m), «dove» del turnover automatico, intercetto avversario tra le cause di turnover; statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte le colonne TO centro/meta (anche nel PDF); s12: goal a 80% del campo e turnover di presa con «dove» automatico; stato finale senza il campo pf
+- istantanee cambiate o nuove: 3/16
+- 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-25 · s2-mixed-live
+**Motivo:** Tolti S.pf e l'accesso con codice (otp: scenario s11 senza il passo 7c); sparo automatico (soglia 35 m), «dove» del turnover automatico, intercetto avversario tra le cause di turnover; statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte le colonne TO centro/meta (anche nel PDF); s12: goal a 80% del campo e turnover di presa con «dove» automatico; stato finale senza il campo pf
+- istantanee cambiate o nuove: 23/81
+- 57_stat-avanzate, 58_stat-ctx-ao, 60_stat-ctx-do, 61_stat-ctx-dz, 62_stat-ctx-all, 63_stat-uomini, 64_stat-donne, 65_stat-h1, 66_stat-h2, 67_stat-linee-terzetti, 68_vai-ai-recap, 70_stella-da-recap, 71_note-salvate, 72_copia-testo, 73_report-copiato, 74_dati-partita, 75_dati-salvati, 76_dati-evento-squadra, 77_dati-aggiungi-half, 78_dati-inizio-attacco, 79_dati-beach, 80_dati-open, 81_partita-riaperta
+
+## 2026-10-25 · s3-eventi-squadre-generali
+**Motivo:** Tolti S.pf e l'accesso con codice (otp: scenario s11 senza il passo 7c); sparo automatico (soglia 35 m), «dove» del turnover automatico, intercetto avversario tra le cause di turnover; statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte le colonne TO centro/meta (anche nel PDF); s12: goal a 80% del campo e turnover di presa con «dove» automatico; stato finale senza il campo pf
+- istantanee cambiate o nuove: 20/62
+- 41_generali-avanzate, 42_vai-a-giocatori, 43_linee-terzetti-tutte, 44_connection-tutte, 45_generali-1-half, 46_generali-2-half, 47_generali-ctx-ao, 48_generali-ctx-az, 49_generali-ctx-do, 50_generali-ctx-dz, 51_generali-ordinate, 52_seleziona-partite, 54_solo-evento, 55_filtro-per-gruppo, 56_filtro-squadra, 58_generali-mixed, 59_generali-mixed-donne, 60_report-generali, 61_report-copia, 62_pdf-generali
+
+## 2026-10-25 · s9-copie-automatiche
+**Motivo:** Tolti S.pf e l'accesso con codice (otp: scenario s11 senza il passo 7c); sparo automatico (soglia 35 m), «dove» del turnover automatico, intercetto avversario tra le cause di turnover; statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte le colonne TO centro/meta (anche nel PDF); s12: goal a 80% del campo e turnover di presa con «dove» automatico; stato finale senza il campo pf
+- istantanee cambiate o nuove: 2/15
+- 06_conferma-ripristino, 07_annulla-torna-all-elenco

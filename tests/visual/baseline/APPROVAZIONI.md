@@ -119,3 +119,8 @@
 ## 2026-10-25 · screenshot
 **Motivo:** Analisi sul campo: tolte le schede Classifiche e Rotazioni (richiesta dell'utente: le classifiche sono già nella tabella ordinabile); nessun'altra riga cambia (le due pagine a schermo intero sono più corte di 168 px: le due schede)
 - immagini cambiate: 2 ([light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png); gli altri file rigenerati dall'esecuzione (sfocatura entro la tolleranza) sono stati lasciati com'erano.
+
+## 2026-10-25 · screenshot
+**Motivo:** Statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte TO centro/meta, soglia di sparo 35 m, colonna «Mete reg.»; s12 con il goal spostato e l'intercetto nel selettore
+- immagini cambiate o nuove: 7/99
+- [light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png, [dark] 31_avanzata-statistiche.png, [dark] 32_avanzata-analisi.png, [wide] 11_statistiche-avanzate.png, [wide] 31_avanzata-statistiche.png, [wide] 32_avanzata-analisi.png
