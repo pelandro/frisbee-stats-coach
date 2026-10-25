@@ -4,7 +4,7 @@
 
 const KEY_AUTH='ult-auth',KEY_SYNC='ult-sync';
 export const SY={expired:false,cfg:null,sess:null,busy:false,again:'',tm:0,retry:0,tries:0,last:0,err:'',linked:false,known:{},del:{},uid:'',email:'',ask:null};
-export const SYUI={email:'',pw:'',code:'',err:'',busy:false,stage:'syin'};   /* testi del foglio di accesso (restano se la pagina si ridisegna) */
+export const SYUI={email:'',pw:'',err:'',busy:false};   /* testi del foglio di accesso (restano se la pagina si ridisegna) */
 const syCfg=()=>{const c=window.FSC_SYNC||{};return c.url&&c.key&&/^https:\/\/[a-z0-9.-]+$/i.test(String(c.url).replace(/\/+$/,''))?{url:String(c.url).replace(/\/+$/,''),key:String(c.key)}:null};
 export const syOn=()=>!!SY.cfg;                 /* il servizio è configurato */
 export const syIn=()=>!!(SY.cfg&&SY.sess&&SY.sess.refresh_token);   /* c'è un accesso su questo dispositivo */
@@ -38,13 +38,10 @@ function sySet(j){const s={access_token:j.access_token,refresh_token:j.refresh_t
  if(s.user.id!==SY.uid){SY.linked=false;SY.known={};SY.del={};SY.last=0}   /* un altro utente: si riparte da zero */
  SY.sess=s;SY.uid=s.user.id;SY.email=s.user.email;sySave()}
 
-/* ---- accesso: email → codice → sessione ---- */
+/* ---- accesso: email e password → sessione ---- */
 export const syEmailOk=e=>/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(e)&&e.length<=254;
 /* accesso con email e password (l'account si crea una volta nel pannello di Supabase: Authentication → Users). La password non si salva: resta solo la sessione. */
 export async function syLoginPw(email,pw){const j=await syReq('POST','/auth/v1/token?grant_type=password',{body:{email,password:pw}});SY.email=email;sySet(j)}
-export const syOtpOn=()=>!!(window.FSC_SYNC&&window.FSC_SYNC.otp);
-export async function sySendCode(email){return syReq('POST','/auth/v1/otp',{body:{email,create_user:true}})}
-export async function syVerify(email,code){const j=await syReq('POST','/auth/v1/verify',{body:{type:'email',email,token:code}});SY.email=email;sySet(j)}
 let syRefreshing=null;
 async function syRefresh(){   /* una sola richiesta alla volta */
  if(syRefreshing)return syRefreshing;

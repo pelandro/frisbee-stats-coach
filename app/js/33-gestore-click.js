@@ -23,7 +23,7 @@ import {backupDl, impApply} from './34a-backup-importa.js';
 import {SYUI} from './34b-sync-rete.js';
 import {skey} from './35-vista-tabella-giocatori.js';
 import {archRestore, archWhen, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
-import {syUiLink, syUiNoLink, syUiOut, syUiPw, syUiRetry, syUiSend, syUiVerify} from './36b-sync-pannelli.js';
+import {syUiLink, syUiNoLink, syUiOut, syUiPw, syUiRetry} from './36b-sync-pannelli.js';
 import {TRK_RV} from './27a-avanzata-modello.js';
 import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
 import {anAct} from './33c-analisi-azioni.js';
@@ -108,10 +108,8 @@ document.addEventListener('click',ev=>{
  else if(a==='snapq'){UI.SHEET={k:'snapq',id:v}}
  else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok?'Copia ripristinata ✓':'Non riesco a leggere questa copia');render()})}
  else if(a==='retrydb'){syUiRetry()}
- else if(a==='syin'){SYUI.err='';SYUI.stage='syin';UI.SHEET={k:'syin'}}
+ else if(a==='syin'){SYUI.err='';UI.SHEET={k:'syin'}}
  else if(a==='sypw'){syUiPw()}
- else if(a==='sysend'){syUiSend()}
- else if(a==='syver'){syUiVerify()}
  else if(a==='syout'){syUiOut()}
  else if(a==='sylink'){syUiLink()}
  else if(a==='synolink'){syUiNoLink()}

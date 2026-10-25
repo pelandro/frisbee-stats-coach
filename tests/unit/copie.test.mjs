@@ -143,9 +143,9 @@ test('archivio illeggibile senza copie: nessuna offerta, il blocco resta finché
 test('ripristino: prima si salva una copia dei dati attuali; restano le impostazioni di sessione e le firme si rifanno', APP_ONLY, async () => {
   const app = loadApp({ state: STATE() }), db = fakeDb(); const c = attach(app, db); await boot(app);
   const old = await app.ev('archSnapshot("avvio","")');
-  c.setT(T0 + 9000); app.ev("S.roster.push({id:'x',name:'Extra'});S.pf.name='Mio';S.tab='stats';save()");
+  c.setT(T0 + 9000); app.ev("S.roster.push({id:'x',name:'Extra'});S.tab='stats';save()");
   assert.equal(await app.ev(`archRestore(${JSON.stringify(old)})`), true);
-  assert.equal(app.S().roster.length, 2); assert.equal(app.S().pf.name, 'Mio'); assert.equal(app.S().tab, 'home');
+  assert.equal(app.S().roster.length, 2); assert.equal(app.S().tab, 'home');
   const pre = [...db.snaps.values()].find(m => m.kind === 'prima-ripristino');
   assert.ok(pre); assert.equal(pre.roster, 3);                                                   // i dati di prima del ripristino sono salvi
   assert.equal(JSON.parse(db.data.get(pre.id)).roster.length, 3);

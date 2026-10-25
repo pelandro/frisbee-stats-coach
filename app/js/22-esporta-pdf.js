@@ -1,7 +1,7 @@
 /* ---- mini generatore PDF (offline, nessuna libreria esterna) ---- */
 import {S} from './00a-stato.js';
 import {saveFile} from './00-piattaforma-file.js';
-import {hx, pfCol} from './04-tema.js';
+import {accCol, hx} from './04-tema.js';
 import {inc} from './16-aggregati-linee.js';
 import {repDoc} from './20-report.js';
 import {b64e} from './34-persistenza-cloud.js';
@@ -95,7 +95,7 @@ export async function pdfDownload(id){
   const tx=el=>{el.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return clean(el.textContent)};
   const M=40,W=d.internal.pageSize.getWidth(),Hh=d.internal.pageSize.getHeight();let y=52;
   const g=id==='all'?null:S.games.find(x=>x.id===id);
-  const PAL=[hx(pfCol()[0]),[10,100,210],[88,86,214],[196,98,0],[14,128,140],[200,40,85]];let sc=PAL[0],si=0;
+  const PAL=[hx(accCol()[0]),[10,100,210],[88,86,214],[196,98,0],[14,128,140],[200,40,85]];let sc=PAL[0],si=0;
   [...root.children].forEach(el=>{const tg=el.tagName,k=el.getAttribute('data-k');
    if(tg==='H2'){d.setFillColor(...PAL[0]);d.rect(0,0,W,82,'F');d.setTextColor(255);const lw=0;
     d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(19);d.text(d.splitTextToSize(tx(el),W-2*M-lw)[0],M,38);y=96}

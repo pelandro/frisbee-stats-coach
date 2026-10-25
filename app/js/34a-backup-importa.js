@@ -19,7 +19,7 @@ const BK_FORMAT='frisbee-stats-backup';
 const impSum=o=>h53(JSON.stringify([o.roster,o.events,o.teams,o.pf,o.games,o.settings])).toString(36);
 function backupBuild(){
  const settings={};['glass','cat','tf'].forEach(k=>{if(S[k]!=null)settings[k]=S[k]});settings.exc=(S.exc||[]).slice();
- const body={roster:S.roster,events:S.events,teams:S.teams,pf:S.pf,games:S.games.map(g=>Object.assign({},g,{cur:null,sel:[],ov:null})),settings};
+ const body={roster:S.roster,events:S.events,teams:S.teams,games:S.games.map(g=>Object.assign({},g,{cur:null,sel:[],ov:null})),settings};
  return Object.assign({v:2,format:BK_FORMAT,version:2,app:'Frisbee Stats',schema:SCHEMA,exportedAt:new Date().toISOString(),counts:{games:body.games.length,roster:body.roster.length,events:body.events.length,teams:body.teams.length},checksum:impSum(body)},body)}
 export async function backupDl(){try{const blob=new Blob([JSON.stringify(backupBuild())],{type:'application/json'});const r=await saveFile('frisbee-backup-'+new Date().toISOString().slice(0,10)+'.json',blob);if(r.status==='declined')return 'Download annullato';META.lb=Date.now();metaWrite();storPersist().then(storRefresh);return 'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
 

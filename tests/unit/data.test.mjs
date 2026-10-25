@@ -101,7 +101,7 @@ test('backup JSON: contenuto e forma (via Artifacts)', ORIG_ONLY, async () => {
   assert.equal(msg, 'Backup salvato ✓');
   assert.match(saved.filename, /^frisbee-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const j = JSON.parse(await saved.data.text());
-  assert.deepEqual(Object.keys(j), ['v', 'roster', 'events', 'teams', 'pf', 'games']);
+  assert.deepEqual(Object.keys(j), ['v', 'roster', 'events', 'teams', 'games']);
   assert.equal(j.v, 1); assert.equal(j.games.length, 1); assert.equal(j.games[0].cur, null); assert.deepEqual(j.games[0].sel, []); assert.equal(j.games[0].ov, null);
   assert.equal(j.teams[0].nums.a, 11);
 });
@@ -212,7 +212,7 @@ test('backup JSON: contenuto e forma (via saveFile)', APP_ONLY, async () => {
   assert.match(saved.name, /^frisbee-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const j = JSON.parse(await saved.text());
   // formato 2 = formato 1 + intestazione: le chiavi di prima ci sono tutte (così l'originale lo legge ancora)
-  assert.deepEqual(Object.keys(j), ['v', 'format', 'version', 'app', 'schema', 'exportedAt', 'counts', 'checksum', 'roster', 'events', 'teams', 'pf', 'games', 'settings']);
+  assert.deepEqual(Object.keys(j), ['v', 'format', 'version', 'app', 'schema', 'exportedAt', 'counts', 'checksum', 'roster', 'events', 'teams', 'games', 'settings']);
   assert.equal(j.v, 2); assert.equal(j.format, 'frisbee-stats-backup'); assert.equal(j.games.length, 1); assert.equal(j.games[0].cur, null); assert.deepEqual(j.games[0].sel, []); assert.equal(j.games[0].ov, null);
 });
 

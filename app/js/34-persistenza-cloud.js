@@ -14,11 +14,11 @@ const bkTxt=()=>META.lb?archWhen(META.lb):'mai';
 const kvr=(k,v)=>`<div class="kvr"><span>${k}</span><span>${v}</span></div>`;   /* riga etichetta · valore, come nelle Impostazioni di iOS */
 export const saveCard=()=>`<h2>Salvataggio</h2><div class="card"><div class="sst">${cloudTxt()}</div><div class="kvl">${kvr('Memoria del telefono',SYS.localOk===false?'non disponibile':'attiva'+(STOR.persisted?' · protetta':''))}${kvr('Copie automatiche',copTxt())}${kvr('Ultimo backup',bkTxt())}</div>${syLines()}<div class="grid mt12"><button class="pri" data-a="savenow">💾 Salva ora</button><button data-a="retrydb">🔄 Riprova online</button><button data-a="bkdl">⬇ Scarica backup</button><button data-a="impick">⬆ Importa backup / PDF</button></div><div class="grid g1 mt8"><button data-a="snaplist">🕘 Copie automatiche</button></div>${syBtn()}<p class="mu">Il backup (.json) contiene tutti i dati e si può reimportare quando vuoi.</p>${SYS.APPVER?`<div class="mu fs12">Versione dell\u2019app: ${esc(SYS.APPVER)}</div>`:''}</div>`;
 const sig=x=>JSON.stringify(Object.assign({},x,{u:0}));
-export function stamp(){S.games.forEach(g=>{const s=sig(g);if(LS[g.id]!==s){LS[g.id]=s;g.u=Date.now()}});const r=JSON.stringify([S.roster,S.events,S.pf,S.teams]);if(LS._r!==r){LS._r=r;S.ru=Date.now()}}
+export function stamp(){S.games.forEach(g=>{const s=sig(g);if(LS[g.id]!==s){LS[g.id]=s;g.u=Date.now()}});const r=JSON.stringify([S.roster,S.events,S.teams]);if(LS._r!==r){LS._r=r;S.ru=Date.now()}}
 /* La sincronizzazione online è in 34b-sync-rete.js e 34c-sync-motore.js (schedSync() viene chiamata a ogni salvataggio). */
 export const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)};
 /* firme di partite e rosa: servono a capire cosa è cambiato a ogni salvataggio. Si rifanno quando i dati vengono sostituiti (ripristino di una copia). */
-export function lsRebuild(){Object.keys(LS).forEach(k=>delete LS[k]);S.games.forEach(g=>{LS[g.id]=sig(g)});LS._r=JSON.stringify([S.roster,S.events,S.pf,S.teams])}
+export function lsRebuild(){Object.keys(LS).forEach(k=>delete LS[k]);S.games.forEach(g=>{LS[g.id]=sig(g)});LS._r=JSON.stringify([S.roster,S.events,S.teams])}
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init34(){

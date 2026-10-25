@@ -29,7 +29,7 @@ export async function shutdown() {
 const css = v => String(v).replace(/["\\]/g, '\\$&');
 export const pretty = html => html.replace(/></g, '>\n<');
 
-export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, idb = false, syncFake = null, syncOtp = false, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
+export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, idb = false, syncFake = null, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
   const { srv, browser } = await boot();
   const context = await browser.newContext({ serviceWorkers: 'block', viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome', colorScheme, reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -40,9 +40,9 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
   page.on('request', r => { if (!r.url().startsWith(srv.url) && !r.url().startsWith('data:') && !r.url().startsWith('blob:') && !(syncFake && r.url().startsWith('https://fake.supabase.co/'))) external.push(r.url()); });
 
   const isApp = target === 'app';   // 'original' o un percorso di prova (mutante) = codice con i servizi degli Artifacts
-  await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails, isApp, shareMode, idb, syncOn, syncOtp }) => {
+  await page.addInitScript(({ seedState, seedRaw, seedLegacy, storageFails, isApp, shareMode, idb, syncOn }) => {
     // I test non devono mai parlare col servizio vero: di norma la sincronizzazione è spenta; con `sync: true` va al servizio FINTO (tests/helpers/fake-supabase.mjs)
-    window.FSC_SYNC = syncOn ? { url: 'https://fake.supabase.co', key: 'chiave-anon-di-prova', otp: syncOtp } : { url: '', key: '' };
+    window.FSC_SYNC = syncOn ? { url: 'https://fake.supabase.co', key: 'chiave-anon-di-prova' } : { url: '', key: '' };
     // Di norma IndexedDB è spenta: la seconda copia dei dati è asincrona e non deve rendere i test dipendenti dai tempi.
     // Gli scenari che la provano la accendono con `idb: true`.
     if (!idb) { try { Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true }); } catch (e) {} }
@@ -95,7 +95,7 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       }
     } catch (e) {}
     if (storageFails) Storage.prototype.setItem = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); };
-  }, { seedState: seed ? JSON.stringify(seed) : null, seedRaw, seedLegacy: seedLegacy ? JSON.stringify(seedLegacy) : null, storageFails, isApp, shareMode, idb, syncOn: !!syncFake, syncOtp });
+  }, { seedState: seed ? JSON.stringify(seed) : null, seedRaw, seedLegacy: seedLegacy ? JSON.stringify(seedLegacy) : null, storageFails, isApp, shareMode, idb, syncOn: !!syncFake });
 
   if (syncFake) {   // le richieste al servizio online vanno al servizio finto (stesso orologio della pagina)
     syncFake.t = T0;

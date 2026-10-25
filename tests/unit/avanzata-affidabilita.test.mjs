@@ -98,7 +98,7 @@ function device(fake, { state = null, email = 'anna@esempio.it' } = {}) {
   app.ev('SYNET=__net; Date.now=__now; render=()=>{}; renderKeep=()=>{}; setTimeout=(f,ms)=>{__q.push([f,ms]);return __q.length}');
   const d = {
     app,
-    async login() { app.ev('SHEET=null'); await app.ev(`sySendCode(${JSON.stringify(email)})`); await app.ev(`syVerify(${JSON.stringify(email)}, ${JSON.stringify(fake.lastCode(email))})`); },
+    async login() { app.ev('SHEET=null'); fake.pw.has(email) || fake.addUser(email, 'password-di-prova-lunga'); await app.ev(`syLoginPw(${JSON.stringify(email)}, 'password-di-prova-lunga')`); },
     async sync(mode = 'full') { await app.ev(`syncNow(${JSON.stringify(mode)})`); await d.flush(); },
     async flush() { for (let i = 0; i < 6; i++) { const q = app.sb.__q.filter(x => x[1] <= 100); app.sb.__q = app.sb.__q.filter(x => x[1] > 100); if (!q.length) break; for (const [f] of q) await f(); } },
     S: () => app.S(), ev: c => app.ev(c),

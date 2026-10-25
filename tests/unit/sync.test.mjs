@@ -22,7 +22,7 @@ function device(fake, { state = null, auth = false, email = 'anna@esempio.it' } 
   app.ev('SYNET=__net; Date.now=__now; render=()=>{}; renderKeep=()=>{}; setTimeout=(f,ms)=>{__q.push([f,ms]);return __q.length}');
   const d = {
     app, fake, email,
-    async login() { app.ev('SHEET=null'); await app.ev(`sySendCode(${JSON.stringify(email)})`); await app.ev(`syVerify(${JSON.stringify(email)}, ${JSON.stringify(fake.lastCode(email))})`); },
+    async login() { app.ev('SHEET=null'); fake.pw.has(email) || fake.addUser(email, 'password-di-prova-lunga'); await app.ev(`syLoginPw(${JSON.stringify(email)}, 'password-di-prova-lunga')`); },
     async sync(mode = 'full') { await app.ev(`syncNow(${JSON.stringify(mode)})`); await d.flush(); },
     async flush() { for (let i = 0; i < 6; i++) { const q = app.sb.__q.filter(x => x[1] <= 100); app.sb.__q = app.sb.__q.filter(x => x[1] > 100); if (!q.length) break; for (const [f] of q) await f(); } },
     S: () => app.S(), ev: c => app.ev(c),
@@ -40,28 +40,20 @@ test('senza configurazione la sincronizzazione è spenta e la card non dice null
   const bad = loadApp({ globals: { FSC_SYNC: { url: 'http://non-sicuro.example', key: 'x' } } }); assert.equal(bad.ev('syOn()'), false);   // solo https
 });
 
-test('accesso: codice per email, errori comprensibili, sessione salvata e riletta', APP_ONLY, async () => {
+test('accesso: email e password, errori comprensibili, sessione salvata e riletta', APP_ONLY, async () => {
   const fake = new FakeSupabase(), d = device(fake);
   assert.equal(d.ev('syOn()'), true); assert.equal(d.ev('syIn()'), false);
   assert.match(d.ev('saveCard()'), /Online: non hai ancora fatto l’accesso/); assert.match(d.ev('saveCard()'), /data-a="syin"/);
-  await assert.rejects(d.ev("sySendCode('non-una-email')"), e => /non valido/.test(e.msg));
-  fake.otpLimit = true; await assert.rejects(d.ev("sySendCode('anna@esempio.it')"), e => /troppi tentativi/.test(e.msg)); fake.otpLimit = false;
-  await d.ev("sySendCode('anna@esempio.it')");
-  await assert.rejects(d.ev("syVerify('anna@esempio.it','000000')"), e => /codice errato o scaduto/.test(e.msg));
-  await d.ev(`syVerify('anna@esempio.it', ${JSON.stringify(fake.lastCode('anna@esempio.it'))})`);
+  fake.addUser('anna@esempio.it', 'una-password-lunga');
+  await assert.rejects(d.ev("syLoginPw('anna@esempio.it','sbagliata')"), e => /email o password errate/.test(e.msg));
+  fake.pwLimit = true; await assert.rejects(d.ev("syLoginPw('anna@esempio.it','una-password-lunga')"), e => /troppi tentativi/.test(e.msg)); fake.pwLimit = false;
+  await d.ev("syLoginPw('anna@esempio.it','una-password-lunga')");
   assert.equal(d.ev('syIn()'), true); assert.equal(d.ev('SY.email'), 'anna@esempio.it');
   assert.ok(JSON.parse(d.app.store.get('ult-auth')).refresh_token);
   // riavvio: la sessione si rilegge
   const again = loadApp({ globals: Object.assign({}, CFG), preStore: { 'ult-auth': d.app.store.get('ult-auth'), 'ult-sync': d.app.store.get('ult-sync') || '' } });
   assert.equal(again.ev('syIn()'), true); assert.equal(again.ev('SY.email'), 'anna@esempio.it');
   assert.match(d.ev('saveCard()'), /Account: anna@esempio.it/); assert.match(d.ev('saveCard()'), /data-a="syout"/);
-});
-
-test('codice scaduto dopo un\'ora; senza rete l\'invio del codice dice «senza rete»', APP_ONLY, async () => {
-  const fake = new FakeSupabase(), d = device(fake);
-  await d.ev("sySendCode('anna@esempio.it')"); const c = fake.lastCode('anna@esempio.it'); fake.advance(3600001 + 1);
-  await assert.rejects(d.ev(`syVerify('anna@esempio.it', '${c}')`), e => /codice errato o scaduto/.test(e.msg));
-  fake.offline = true; await assert.rejects(d.ev("sySendCode('anna@esempio.it')"), e => e.net === true && /senza rete/.test(e.msg));
 });
 
 test('piano: scaricare / inviare / già allineati, con lapidi', APP_ONLY, () => {
@@ -310,11 +302,10 @@ test('accesso con email e password: sessione, errori comprensibili, la password 
   assert.doesNotMatch(JSON.stringify(fake.log.map(l => l.path)), /una-password-lunga/);                                       // e non compare negli indirizzi
 });
 
-test('foglio di accesso: email e password; il pulsante «codice via email» compare solo se abilitato in configurazione', APP_ONLY, async () => {
+test('foglio di accesso: email e password', APP_ONLY, async () => {
   const fake = new FakeSupabase(), d = device(fake); fake.addUser('anna@esempio.it', 'una-password-lunga');
   d.ev("SHEET={k:'syin'}"); let h = d.ev('sheetHtml()');
-  assert.match(h, /id="syem"/); assert.match(h, /id="sypwd" type="password" autocomplete="current-password"/); assert.match(h, /data-a="sypw"/); assert.doesNotMatch(h, /data-a="sysend"/);
-  const otp = loadApp({ globals: { FSC_SYNC: { url: 'https://fake.supabase.co', key: 'k', otp: true } } }); otp.ev("SHEET={k:'syin'}"); assert.match(otp.ev('sheetHtml()'), /data-a="sysend"/);
+  assert.match(h, /id="syem"/); assert.match(h, /id="sypwd" type="password" autocomplete="current-password"/); assert.match(h, /data-a="sypw"/);
   // dal foglio: validazioni, errore, successo
   d.ev('syInputs=()=>{}; toast=()=>{}');   // niente DOM: i campi si leggono da SYUI
   d.ev("SYUI.email='non-email';SYUI.pw='x';syUiPw()"); assert.equal(d.ev('SYUI.err'), 'Scrivi un indirizzo email valido.');

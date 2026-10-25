@@ -48,7 +48,7 @@ export function recoverSkip(){const o=ARCH.offer,k=ARCH.offerK;UI.SHEET=null;SYS
  (o?archLoadJson(o.id).then(j=>j&&archSnapshot(k==='rcvn'?'prima-scelta':'prima-ripartenza',k==='rcvn'?'Dati più recenti non usati':'Prima di ricominciare da zero',j)):Promise.resolve()).catch(()=>{}).then(()=>{archResume();render()});
  toast(k==='rcvn'?'Ho tenuto i dati del telefono: gli altri restano fra le copie automatiche':'Ho ricominciato da zero: la copia resta fra le copie automatiche')}
 /* i dati di una copia diventano i dati dell'app */
-function adoptState(o){const pf=S.pf;setS(Object.assign({roster:[],games:[],events:[],evId:null,gid:null,tab:'home',nf:null},o));S.pf=pf;
+function adoptState(o){setS(Object.assign({roster:[],games:[],events:[],evId:null,gid:null,tab:'home',nf:null},o));
  normS();S.tab='home';S.gid=null;S.evId=null;UI.P=null;UI.CFM=null;UI.MENU=null;lsRebuild()}
 /* id = 'current' o l'identificativo di una copia. Prima di sostituire i dati di adesso se ne salva una copia. */
 export async function archRestore(id){const j=await archLoadJson(id);let o;try{o=JSON.parse(j)}catch(e){}

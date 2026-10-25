@@ -85,8 +85,8 @@ test('sotto soglia l\'archivio è JSON in chiaro, byte per byte come prima di qu
 
 test('soglia esatta: fino a ZMIN caratteri l\'archivio resta in chiaro, un carattere in più e si comprime', APP_ONLY, () => {
   const app = loadApp({ state: stateOf(mkGames(37)) }), zmin = app.ev('ZMIN'); assert.equal(zmin, 1000000);
-  app.ev(`S.pf.name=''`); const base = app.ev('JSON.stringify(S)').length; assert.ok(base < zmin && base > zmin - 100000, 'base appena sotto soglia: ' + base);
-  const at = n => { app.ev(`S.pf.name='x'.repeat(${n - base})`); assert.equal(app.ev('JSON.stringify(S)').length, n); app.ev('ZC.on=false'); return app.ev('statePack(S)'); };
+  app.ev("S.zz=''"); const base = app.ev('JSON.stringify(S)').length; assert.ok(base < zmin && base > zmin - 100000, 'base appena sotto soglia: ' + base);
+  const at = n => { app.ev(`S.zz='x'.repeat(${n - base})`); assert.equal(app.ev('JSON.stringify(S)').length, n); app.ev('ZC.on=false'); return app.ev('statePack(S)'); };
   const atMin = at(zmin), over = at(zmin + 1);
   assert.equal(atMin.length, zmin); assert.equal(atMin.slice(0, 1), '{');                                         // esattamente ZMIN: in chiaro, come sempre
   assert.equal(over.slice(0, 5), 'FSZ1:');                                                                      // ZMIN + 1: compresso

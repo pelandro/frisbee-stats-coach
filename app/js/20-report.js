@@ -1,7 +1,7 @@
 import {S, UI} from './00a-stato.js';
 import {dec, esc, fpm} from './01-util.js';
 import {TM} from './03-stato-dati.js';
-import {mixc, pfCol} from './04-tema.js';
+import {accCol, mixc} from './04-tema.js';
 import {allPts, bk, dur, fmt, isEnd, nm, pct, sc} from './05-helper-partita.js';
 import {score} from './06-regole-partita.js';
 import {stats, teamNums} from './07-statistiche.js';
@@ -17,7 +17,7 @@ function grpPdf(H,T,N){const mk=(t,rows)=>rows.length?H(t)+T(['','Partite','V-P'
 function repDoc0(id){
  const all=id==='all',g=all?agg():S.games.find(x=>x.id===id);if(!g)return '';
  const n=teamNums(g),R=srt(stats(g).filter(r=>r.pt));
- const PA=pfCol()[0],PD=mixc(PA,'#000000',.25);
+ const PA=accCol()[0],PD=mixc(PA,'#000000',.25);
  const H=s=>`<h3 style='margin:18px 0 6px;font-size:15px;color:${PD};border-bottom:2px solid ${PA};padding-bottom:3px'>${s}</h3>`;
  const T=(hd,rows,o)=>{o=o||{};const al=o.al||'c',ta=j=>j&&al!=='l'?'center':'left';return `<table data-al='${al}' style='border-collapse:collapse;width:100%;font-size:12px'><tr>${hd.map((x,j)=>`<th style='border:1px solid #bbb;padding:5px;background:${PA};color:#fff;text-align:${ta(j)}'>${x}</th>`).join('')}</tr>${rows.map((r,i)=>{const b=o.bk&&o.bk[i];return `<tr${b?` data-bk='${b}'`:''} style='background:${b==='f'?'#d9f2e6':b==='s'?'#fbe0dd':i%2?'#f4f6f8':'#fff'}'>${r.map((x,j)=>`<td style='border:1px solid #ccc;padding:5px;vertical-align:top;text-align:${ta(j)}${j?'':';font-weight:600'}'>${x}</td>`).join('')}</tr>`}).join('')}</table>`};
  const N=x=>`<div data-k='n' style='font-size:11px;color:#555;margin-top:5px;line-height:1.5'>${x}</div>`;

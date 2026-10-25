@@ -42,7 +42,7 @@ else try{
 }catch(e){}
 }
 try{normS()}catch(e){if(!SYS.RECOVER){const raw=JSON.stringify(S);SYS.RECOVER={raw,key:storedQuarantine(raw),err:String(e&&e.message||e)};SYS.SAVELOCK=true}setS({roster:[],games:[],events:[],evId:null,gid:null,tab:'home',nf:null});normS()}
-S.pf={name:'',c:'0',logo:''};
+delete S.pf;   /* campo ritirato: colore e logo del PDF non esistono più */
 S.teams=S.teams||[];
 preV=S.schema||(S.tmv?2:1);
 if(!S.tmv){S.games.forEach(g=>{if(g.tmax===1)g.tmax=2});S.events.forEach(e=>{if(e.tmax===1)e.tmax=2});S.tmv=1}
