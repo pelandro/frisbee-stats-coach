@@ -12,6 +12,7 @@ import {trkGeom} from './33a-avanzata-campo.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
 import {TRK_HK, TRK_HKD, TRK_HKL, TRK_LD, trkCmp, trkHeat, trkLeaders, trkPlay} from './27d-avanzata-analisi.js';
 import {TRK_RK, TRK_ROT_MIN, trkForm, trkGrpOf, trkRot} from './27f-avanzata-rotazioni.js';
+import {TRK_EXP, TRK_EXPL} from './27g-avanzata-esporta.js';
 import {trkMode} from './27a-avanzata-modello.js';
 
 const aHd = (k, t) => `<button class='hdb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}"><span>${t}</span>${CHD}</button>`;
@@ -128,6 +129,13 @@ export function anRotHtml(b, single) {
   ${L.length ? L.map(x => `<div class="pl"><span><b>${esc(x.name)}</b> <span class="mu fs13">${x.p.map(pn).join(', ')}</span></span><button data-a="an_gd" data-v="${esc(x.id)}" aria-label="Elimina ${esc(x.name)}">🗑</button></div>`).join('') : '<p class="mu">Nessun gruppo ancora.</p>'}
   <div class="mt8"><span class="mu">Nuovo gruppo — tipo:</span><div class="chips">${kinds}</div><div class="mu mt6">Giocatori (${sel.length}):</div><div class="chips avy">${pl}</div><button data-a="an_gn"${offA(sel.length ? '' : 'Scegli prima i giocatori del gruppo', 'mt8')}>＋ Salva gruppo</button></div>`;
 }
+/* ---- esportazioni: un file per tocco (il foglio di condivisione di iPhone vuole il gesto dell'utente) ---- */
+export function anExpHtml() {
+  const sp = UI.AN.sp === ',' ? ',' : ';';
+  return `<div class="mu mb6">Si esporta ciò che stai guardando: partite incluse, periodo e contesto scelti. I CSV hanno le posizioni 0–1000 (e le distanze in metri) e una cella vuota dove il dato non c'è. Per ripristinare i dati usa il backup in Impostazioni.</div>
+  <div class="mu">Formato dei numeri:</div><div class="row segc"><button data-a="an_sp" data-v=";" class="${sp === ';' ? 'on' : ''}">Excel italiano (;)</button><button data-a="an_sp" data-v="," class="${sp === ',' ? 'on' : ''}">Internazionale (,)</button></div>
+  <div class="grid mt8">${TRK_EXP.map(k => `<button data-a="an_ex" data-v="${k}">⬇ ${TRK_EXPL[k]}</button>`).join('')}</div>`;
+}
 /* a inizio meta, nelle partite registrate in avanzato: i gruppi della squadra a un tocco e «salva questa linea» */
 export function anGrpRow(g) {
   if (trkMode(g) !== 'a') return '';
@@ -147,5 +155,6 @@ export function anHtml(b) {
   <div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${single ? anPlayHtml(b) : '<p class="mu">Il play-by-play si vede dalla singola partita.</p>'}</div>` : ''}</div>
   <div class="card swc">${aHd('ancp', '⚖ Confronto giocatori')}${OPEN.ancp ? `<div class="mt8">${anCompareHtml(rows, R.P)}</div>` : ''}</div>
   <div class="card swc">${aHd('anld', '🏆 Classifiche')}${OPEN.anld ? `<div class="mt8">${anLeadHtml(rows, R.P)}</div>` : ''}</div>
-  <div class="card swc">${aHd('anrt', '🔄 Rotazioni')}${OPEN.anrt ? `<div class="mt8">${anRotHtml(b, single)}</div>` : ''}</div>`;
+  <div class="card swc">${aHd('anrt', '🔄 Rotazioni')}${OPEN.anrt ? `<div class="mt8">${anRotHtml(b, single)}</div>` : ''}</div>
+  <div class="card swc">${aHd('anex', '📤 Esporta dati')}${OPEN.anex ? `<div class="mt8">${anExpHtml()}</div>` : ''}</div>`;
 }

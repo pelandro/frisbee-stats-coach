@@ -112,3 +112,16 @@ Finora provata solo in Chromium simulato (telefono e schermo largo), **non** su 
 - [ ] Chiudo l'app a metà meta e la riapro: la meta e i passaggi ci sono
 - [ ] *Statistiche → Modifica dati partita*: passo da Semplice ad Avanzata a partita iniziata; misure del campo e soglia huck si cambiano; le statistiche di sempre non cambiano
 - [ ] Modalità aereo: tutto funziona (e poi si sincronizza al ritorno della rete)
+
+### Analisi e esportazioni della modalità avanzata (Fasi 4–6) — da provare con il dito vero
+Anche qui: finora provate solo in Chromium simulato.
+- [ ] Una partita avanzata finita → *Statistiche → Avanzate*: le schede dei passaggi (tocchi, lanci, percentuali) hanno numeri plausibili e sotto ogni percentuale c'è il numero di casi
+- [ ] **Mappa di calore**: si apre e si chiude con un tocco, si cambia tipo (arrivi, partenze, assist, turnover, difese, huck, pull), la scritta «N eventi con posizione su M» c'è; con il campo girato la mappa segue
+- [ ] **Play-by-play**: ◀ ▶ ⏮ ⏭ avanzano di un passo; **Riproduci** muove il disco (un passo ogni ~1 s) e si ferma da solo; cambiando scheda o partita si ferma
+- [ ] **Confronto** fra 2–4 giocatori (barre e radar): leggibile anche con 4 nomi lunghi; nessun «punteggio» complessivo
+- [ ] **Rotazioni**: «salva questa linea come gruppo» a inizio meta; a inizio meta successiva un tocco sul gruppo sceglie i suoi giocatori; il gruppo viaggia con la squadra dopo una sincronizzazione su un secondo dispositivo
+- [ ] **📤 Esporta dati**: ogni tasto (statistiche, eventi, passaggi, possessi, JSON) apre il **foglio di condivisione** (iPhone) o scarica il file (Android/computer); *Salva su File* / *Numbers* / *Excel*: accenti, apostrofi (D'Angelo) e numeri leggibili con «Excel italiano (;)»; se i numeri compaiono con il punto, prova «Internazionale (,)»
+- [ ] Un giocatore con il nome che comincia con `=` o `-` (prova) compare nel foglio come **testo** (con un apice davanti), mai come formula
+- [ ] Nelle statistiche generali l'esportazione include solo le partite incluse nella pagina
+- [ ] Con 20–30 partite avanzate l'app si apre e le schede si aprono **senza attese lunghe** (se no: segna quante partite e quale telefono)
+- [ ] Memoria: la card *Salvataggio* (Impostazioni) mostra «spazio usato» delle copie; con tante partite avanzate non compaiono avvisi di memoria piena (se compaiono: vedi «limiti» in `docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md`)

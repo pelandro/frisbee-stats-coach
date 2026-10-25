@@ -1,0 +1,12 @@
+﻿partita;id_partita;meta;possesso;di;tracciato;origine;esito;passaggi_completati;durata_s
+vs Avanzata;g1792483200000;1;1;noi;1;inizio attacco;goal;7;
+vs Avanzata;g1792483200000;2;1;avversari;;dopo il pull;recuperato con una difesa;;0
+vs Avanzata;g1792483200000;2;2;noi;1;dopo una difesa;turnover;1;0
+vs Avanzata;g1792483200000;2;3;avversari;;dopo un nostro turnover;errore avversario;;0
+vs Avanzata;g1792483200000;2;4;noi;1;dopo un errore avversario;goal;2;0
+vs Avanzata;g1792483200000;3;1;avversari;;dopo il pull;meta subita;;0
+vs Avanzata;g1792483200000;4;1;noi;1;inizio attacco;turnover;1;
+vs Avanzata;g1792483200000;4;2;avversari;;dopo un nostro turnover;recuperato con una difesa;;
+vs Avanzata;g1792483200000;4;3;noi;0;dopo una difesa;goal;2;
+vs Avanzata;g1792483200000;5;1;avversari;;dopo il pull;recuperato con una difesa;;0
+vs Avanzata;g1792483200000;5;2;noi;1;dopo una difesa;goal;2;0

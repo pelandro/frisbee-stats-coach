@@ -15,6 +15,7 @@ App per registrare le partite di **Ultimate Frisbee** meta per meta e ottenere s
 | Dati al sicuro | ✅ archivio protetto dalla corruzione, copie automatiche, backup con controllo di integrità, importazione sicura |
 | Sincronizzazione online (Supabase) | ✅ email + password, più dispositivi, eliminazioni propagate |
 | Test | ✅ unitari, scenari nel browser, screenshot, PWA, sicurezza, schema SQL, «test dei test» |
+| Modalità avanzata (opzionale, ramo `modalita-avanzata`, **non ancora pubblicata**) | ✅ costruita e provata in browser simulato; ⏳ da provare su iPhone/Android veri e da pubblicare solo dopo le tue decisioni: [`docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md`](docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md) |
 | Moduli ES (Fase 7) | ✅ conversione meccanica, baseline identiche, pubblicata (da confermare su iPhone reale: sezione «Moduli ES» di [`docs/CHECKLIST-IPHONE.md`](docs/CHECKLIST-IPHONE.md)). Com'è fatta: [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md#2-moduli-es-come-si-avvia-lapp-e-perché-lordine-non-dipende-più-dai-file) |
 
 Cronologia completa e motivazioni: [`docs/REGISTRO-PASSI.md`](docs/REGISTRO-PASSI.md).
@@ -64,6 +65,9 @@ Tutti i comandi e come si leggono i risultati: [`docs/TEST.md`](docs/TEST.md).
 |---|---|
 | [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md) | Com'è fatta l'app: file, ordine di caricamento, disegno dell'interfaccia, strati di salvataggio, PWA, sicurezza, come aggiungere una funzione |
 | [`docs/DATI.md`](docs/DATI.md) | Modello dei dati, chiavi di archivio, versioni dello schema e migrazioni, formato del backup, importazione, documenti della sincronizzazione |
+| [`docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md`](docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md) | Modalità avanzata (passaggio per passaggio): cosa c'è, cosa si è riusato, dati toccati, file, test, limiti, cosa fare a mano, consigli |
+| [`docs/MODALITA-AVANZATA-PIANO.md`](docs/MODALITA-AVANZATA-PIANO.md) | Analisi, decisioni e esito di ogni fase della modalità avanzata |
+| [`docs/STATISTICHE-AVANZATE.md`](docs/STATISTICHE-AVANZATE.md) | Formula e denominatore di ogni statistica avanzata, analisi sul campo, rotazioni, formati di esportazione |
 | [`docs/TEST.md`](docs/TEST.md) | Strategia di test, comandi, baseline e approvazioni, servizio online finto, errori tipici |
 | [`docs/REGISTRO-PASSI.md`](docs/REGISTRO-PASSI.md) | Cosa è stato fatto in ogni fase, perché, cosa hanno trovato i test |
 | [`docs/ANALISI-E-PIANO.md`](docs/ANALISI-E-PIANO.md) | Analisi iniziale e piano di lavoro (documento storico) |

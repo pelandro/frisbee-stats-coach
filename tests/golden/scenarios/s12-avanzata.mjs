@@ -1,6 +1,7 @@
 // S12 — Registrazione AVANZATA (solo app): scelta della modalità alla creazione, campo SVG, passaggi con e senza posizione, portatore del disco scelto a mano,
 // «non ricordo», orientamento del campo, goal con assist automatico, pull/difesa/errore avversario con posizione, turnover (lancio e presa), passaggio a semplice
 // a metà meta, modifica meta con i passaggi, fine partita e statistiche (invariate rispetto alla registrazione semplice).
+import assert from 'node:assert/strict';
 import { makeRoster, makeState } from '../../fixtures/builders.mjs';
 const roster = makeRoster(8, { gender: false });
 export default {
@@ -75,5 +76,21 @@ export default {
     await h.act('open', 'ancp'); await h.snap('analisi-confronto-vuoto'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await h.act('an_cp', I[2]); await h.snap('analisi-confronto-barre'); await h.act('an_cm', 'r'); await h.snap('analisi-confronto-radar'); await h.act('an_cm', 'b');
     await h.act('open', 'anld'); await h.snap('analisi-classifiche');
     await h.act('open', 'anrt'); await h.snap('analisi-rotazioni'); await h.act('an_rs', 'max'); await h.act('an_rs', 'cur'); await h.snap('analisi-rotazioni-ordine');
+    // esportazione dei dati delle analisi: un file per tocco, separatore scelto (Excel italiano o internazionale)
+    await h.act('open', 'anex'); await h.snap('analisi-esporta');
+    await h.act('an_sp', ','); await h.snap('analisi-esporta-internazionale'); await h.act('an_sp', ';');
+    for (const k of ['sta', 'eve', 'pas', 'pos', 'jso']) { await h.act('an_ex', k); await h.tick(300); }
+    await h.snap('analisi-esporta-fatto');
+    // i file scaricati sono quelli giusti: CSV con BOM e righe CRLF (separatore ';', virgola decimale), JSON leggibile e coerente con i CSV
+    const F = (await h.files()).filter(f => /^frisbee-vs-avanzata-/.test(f.filename)), tx = f => Buffer.from(f.b64, 'base64').toString('utf8'), by = k => F.find(f => f.filename.includes('-' + k + '-'));
+    assert.equal(F.length, 5);
+    const csv = k => { const t = tx(by(k)); assert.equal(t.charCodeAt(0), 0xFEFF); return t.slice(1).split('\r\n').filter(Boolean).map(r => r.split(';')); };
+    const sta = csv('statistiche'), pas = csv('passaggi'), pos = csv('possessi'), eve = csv('eventi'), js = JSON.parse(tx(by('dati')));
+    assert.ok(sta[0].length > 10 && sta.every(r => r.length === sta[0].length) && pas.every(r => r.length === pas[0].length) && pos.every(r => r.length === pos[0].length) && eve.every(r => r.length === eve[0].length));
+    assert.equal(js.formato, 'frisbee-stats-analisi'); assert.equal(js.partite.length, 1);
+    assert.equal(pas.length - 1, js.partite[0].mete.reduce((a, m) => a + m.lanci.length, 0));
+    assert.equal(pos.length - 1, js.partite[0].mete.reduce((a, m) => a + m.possessi.length, 0));
+    assert.equal(eve.length - 1, js.partite[0].mete.reduce((a, m) => a + m.eventi.length, 0));
+    assert.ok(pas.length > 5 && pos.length > 5);
   }
 };

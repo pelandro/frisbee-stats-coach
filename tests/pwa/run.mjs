@@ -95,6 +95,29 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
     return olga();
   });
   await safe('OFFLINE: il dato resta dopo la riapertura', async () => { await page.reload(); await page.waitForLoadState('load'); return olga(); });
+  // partita in modalità AVANZATA registrata senza rete: i passaggi con posizione si salvano, restano dopo la riapertura, le analisi e l'esportazione sono disponibili
+  const frame = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));   // l'app ridisegna al fotogramma dopo il tocco
+  const click = async sel => { await page.evaluate(q => { const e = document.querySelector(q); if (!e) throw new Error('manca ' + q); e.click(); }, sel); await frame(); };
+  const adv = () => page.evaluate(() => { const s = JSON.parse(localStorage.getItem('ult-stats2') || '{}'), g = (s.games || []).find(x => x.name === 'vs Offline'); if (!g) return null; const ps = [].concat(...g.points.concat(g.cur ? [g.cur] : []).map(p => p.events)).filter(e => e.t === 'ps'); return { rec: g.rec, ps: ps.length, pos: ps.filter(e => e.c).length }; });
+  await safe('OFFLINE: si registra una partita in modalità AVANZATA (passaggio con posizione) e resta dopo la riapertura', async () => {
+    await click('[data-a=tab][data-v=team]'); await page.fill('#np', 'Offline Bruno'); await page.fill('#npn', '10'); await click('[data-a=add]');
+    await click('[data-a=tab][data-v=home]'); await click('[data-a=newg]'); await page.fill('#nn', 'vs Offline'); await click('[data-a=nfm][data-v=grass]'); await click('[data-a=nff][data-v=O]'); await click('[data-a=nfr][data-v=a]');
+    const ids = await page.evaluate(() => [...document.querySelectorAll('[data-a=nfs]')].map(b => b.dataset.v)); if (ids.length < 2) return false;   // i giocatori sono già tutti scelti
+    await click('[data-a=nfc]'); await sleep(700);   // la schermata nuova arriva con una transizione
+    for (const i of ids.slice(0, 2)) await click(`[data-a=tog][data-v="${i}"]`);
+    await click('[data-a=start]'); await sleep(300);
+    await click(`[data-a=av_p][data-v="${ids[0]}"]`);
+    await page.evaluate(() => { const s = document.querySelector('svg.fld'), r = s.getBoundingClientRect(); s.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + .4 * r.width, clientY: r.top + .5 * r.height })); }); await frame();
+    await click(`[data-a=av_p][data-v="${ids[1]}"]`); await sleep(300);
+    const a = await adv(); return !!a && a.rec === 'a' && a.ps === 1 && a.pos === 1;
+  });
+  await safe('OFFLINE: la partita avanzata resta dopo la riapertura e le analisi con l\'esportazione si aprono', async () => {
+    await page.reload(); await page.waitForLoadState('load'); const a = await adv(); if (!a || a.ps !== 1 || a.pos !== 1) return false;
+    const gid = await page.evaluate(() => JSON.parse(localStorage.getItem('ult-stats2')).games.find(x => x.name === 'vs Offline').id);
+    if (await page.evaluate(q => !!document.querySelector(q), `[data-a=opg][data-v="${gid}"]`)) { await click(`[data-a=opg][data-v="${gid}"]`); await sleep(700); }   // la partita in corso si riapre da sola
+    await click('[data-a=tab][data-v=stats]'); await click('[data-a=view][data-v=a]');
+    return page.evaluate(() => /Esporta dati/.test(document.getElementById('app').innerText) && /Passaggi/.test(document.getElementById('app').innerText));
+  });
   ok('nessun errore nella pagina e nessuna richiesta fallita (offline)', !errs.length && !failed.length, [...errs, ...failed].slice(0, 2).join(' | '));
 
   // ---- aggiornamento: nuova versione pubblicata → arriva senza perdere i dati

@@ -1,0 +1,26 @@
+﻿partita;id_partita;meta;tipo_meta;n_evento;id_evento;tempo_s;evento;giocatore;lanciatore;ricevitore;dettaglio;tipo_lancio;tracciato;x0;y0;x1;y1
+vs Avanzata;g1792483200000;1;O;1;1;0;passaggio;Bruno;Anna;Bruno;;;1;120;496;298;347
+vs Avanzata;g1792483200000;1;O;2;2;0;passaggio;Carla;Bruno;Carla;;;1;;;;
+vs Avanzata;g1792483200000;1;O;3;3;0;passaggio;Dario;Carla;Dario;;;1;;;549;612
+vs Avanzata;g1792483200000;1;O;4;4;0;passaggio;non ricordo;Dario;;;;1;;;;
+vs Avanzata;g1792483200000;1;O;5;5;0;passaggio;Fabio;Elena;Fabio;;;1;;;699;446
+vs Avanzata;g1792483200000;1;O;6;6;0;passaggio;Giulia;Fabio;Giulia;;;1;;;499;505
+vs Avanzata;g1792483200000;1;O;7;7;0;goal;Anna;Giulia;;assist di sparo;;1;;;929;496
+vs Avanzata;g1792483200000;2;D;1;8;0;pull;Hugo;;;dentro;;;;;798;297
+vs Avanzata;g1792483200000;2;D;2;9;0;difesa;Elena;;;normale;;;;;399;695
+vs Avanzata;g1792483200000;2;D;3;10;0;passaggio;Fabio;Elena;Fabio;;;1;;;500;496
+vs Avanzata;g1792483200000;2;D;4;11;0;turnover;Anna;Fabio;Anna;errore di presa;;1;;;598;397
+vs Avanzata;g1792483200000;2;D;5;12;0;errore avversario;;;;;;;;;298;297
+vs Avanzata;g1792483200000;2;D;6;13;0;passaggio;Bruno;Anna;Bruno;;;1;;;;
+vs Avanzata;g1792483200000;2;D;7;14;0;goal;Carla;Bruno;;assist;;1;;;;
+vs Avanzata;g1792483200000;3;D;1;15;0;pull;Hugo;;;dentro;;;;;;
+vs Avanzata;g1792483200000;3;D;2;16;0;meta subita;;;;;;;;;;
+vs Avanzata;g1792483200000;4;O;1;17;0;passaggio;Giulia;Anna;Giulia;;;1;;;;
+vs Avanzata;g1792483200000;4;O;2;18;0;turnover;Bruno;Bruno;;errore di lancio;;1;;;;
+vs Avanzata;g1792483200000;4;O;3;;;difesa;Dario;;;normale;;;;;;
+vs Avanzata;g1792483200000;4;O;4;19;;passaggio;Carla;;Carla;;;0;;;;
+vs Avanzata;g1792483200000;4;O;5;;;goal;Elena;Dario;;assist;;0;;;;
+vs Avanzata;g1792483200000;5;D;1;20;0;pull;Hugo;;;dentro;;;;;;
+vs Avanzata;g1792483200000;5;D;2;21;0;difesa;Elena;;;normale;;;;;;
+vs Avanzata;g1792483200000;5;D;3;22;0;passaggio;Fabio;Elena;Fabio;;fh;1;;;;
+vs Avanzata;g1792483200000;5;D;4;23;0;goal;Anna;Fabio;;assist di sparo;bl;1;;;899;496

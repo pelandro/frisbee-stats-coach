@@ -98,3 +98,7 @@
 ## 2026-10-25 · screenshot
 **Motivo:** Registrazione avanzata, Fase 5: la scheda Rotazioni compare (chiusa) nella vista Avanzate: cambiano le due schermate solo-app 31 (statistiche avanzate) e 32 (analisi) del telefono chiaro a pagina intera. Gli altri file rigenerati dall'esecuzione, regolati dalla sfocatura del vetro, sono stati lasciati com'erano (entro la tolleranza).
 - immagini cambiate: 2 ([light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png)
+
+## 2026-10-25 · screenshot
+**Motivo:** Fase 6: nelle analisi compare la scheda «Esporta dati» (la schermata è più lunga); screenshot 31 e 32 della partita avanzata
+- immagini cambiate: 2 ([light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png). Gli altri file rigenerati dall'esecuzione, regolati dalla sfocatura del vetro, sono stati lasciati com'erano (entro la tolleranza).

@@ -378,3 +378,18 @@
 **Motivo:** Registrazione avanzata, Fase 5: scheda Rotazioni e gruppi di linea nella vista Avanzate (scenari s12/s13) e nuovo scenario solo-app s14 sui gruppi; le schermate della modalità semplice non cambiano.
 - istantanee cambiate o nuove: 9/9
 - 01_inizio-senza-gruppi, 02_gruppo-salvato-da-inizio-meta, 03_rotazioni-con-gruppo, 04_nuovo-gruppo-scelta, 05_gruppo-swing-salvato, 06_gruppo-eliminato, 07_gruppo-ripristinato, 08_inizio-meta-con-gruppi, 09_gruppo-applicato
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Fase 6: scheda «Esporta dati» nelle analisi (solo con dati avanzati) e i 5 file scaricati (CSV statistiche/eventi/passaggi/possessi, JSON); nessuna altra schermata cambia
+- istantanee cambiate o nuove: 18/69
+- 52_statistiche-avanzate, 53_statistiche-avanzate-legenda, 54_analisi-mappa, 55_analisi-mappa-partenze-di-un-giocatore, 56_analisi-mappa-difese, 57_analisi-play-passo-2, 58_analisi-play-fine, 59_analisi-play-riproduzione, 60_analisi-play-meta-2, 61_analisi-confronto-vuoto, 62_analisi-confronto-barre, 63_analisi-confronto-radar, 64_analisi-classifiche, 65_analisi-rotazioni, 66_analisi-rotazioni-ordine, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto
+
+## 2026-10-25 · s13-cambio-modalita
+**Motivo:** Fase 6: la vista «Avanzate» ha la scheda «Esporta dati» (chiusa) in più; nessun'altra riga cambia
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate
+
+## 2026-10-25 · s14-gruppi-di-linea
+**Motivo:** Fase 6: la vista «Avanzate» ha la scheda «Esporta dati» (chiusa) in più; nessun'altra riga cambia
+- istantanee cambiate o nuove: 5/9
+- 03_rotazioni-con-gruppo, 04_nuovo-gruppo-scelta, 05_gruppo-swing-salvato, 06_gruppo-eliminato, 07_gruppo-ripristinato

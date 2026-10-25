@@ -45,7 +45,7 @@ export function trkForm(g) {
 export const trkGrpOf = t => Array.isArray(t && t.lg) ? t.lg : [];
 export function trkGrpClean(t) {   /* alla lettura: tiene solo gruppi ben formati; non aggiunge nulla alle squadre che non ne hanno */
   if (t.lg === undefined) return t;
-  const ids = new Set(); const l = Array.isArray(t.lg) ? t.lg.filter(x => x && typeof x === 'object' && typeof x.id === 'string' && x.id && Array.isArray(x.p) && !ids.has(x.id) && ids.add(x.id)).slice(0, 40).map(x => ({id: x.id, k: x.k === 'D' || x.k === 'S' ? x.k : 'O', name: String(x.name == null ? '' : x.name).slice(0, 40), p: x.p.filter(v => typeof v === 'string' && v).slice(0, 12)})) : [];
+  const ids = new Set(); const l = Array.isArray(t.lg) ? t.lg.filter(x => x && typeof x === 'object' && typeof x.id === 'string' && x.id && Array.isArray(x.p) && !ids.has(x.id) && ids.add(x.id)).slice(0, 40).map(x => ({id: x.id, k: x.k === 'D' || x.k === 'S' ? x.k : 'O', name: String(x.name == null ? '' : x.name).slice(0, 40), p: x.p.filter((v, i) => typeof v === 'string' && v && x.p.indexOf(v) === i).slice(0, 12)})) : [];
   if (l.length) t.lg = l; else delete t.lg;
   return t;
 }

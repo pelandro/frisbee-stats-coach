@@ -38,6 +38,7 @@ import './27c-avanzata-vista-statistiche.js';
 import './27d-avanzata-analisi.js';
 import './27e-avanzata-vista-analisi.js';
 import './27f-avanzata-rotazioni.js';
+import './27g-avanzata-esporta.js';
 import './28-vista-linea.js';
 import './29-regole-varie.js';
 import './30-icone-navigazione.js';
