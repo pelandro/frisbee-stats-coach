@@ -95,7 +95,7 @@ function anRadar(R, sel) {
   s += axes.map((r, i) => { const p = pt(i, 1), q = pt(i, 1.2); return `<line class="rg" x1="50" y1="50" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/><text class="rl" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}">${esc(r.label.replace(' per meta', '/m').replace('Lanci completati', 'Compl.').replace(/ \(.*\)/, '').replace('Tocchi/m', 'Tocchi/m'))}</text>`; }).join('');
   sel.forEach((id, j) => { s += `<polygon class="rp rp${j}" points="${axes.map((r, i) => pt(i, mx[i] > 0 && r.vals[j].v != null ? r.vals[j].v / mx[i] : 0).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`; });
   const leg = sel.map((id, j) => `<span class="rk rk${j}">■</span> ${esc(nm(id))}`).join(' · ');
-  return `<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">${s}</svg><div class="mu fs13">${leg}</div><div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti (non è un punteggio). Dove manca il dato (nessun caso) il punto è a 0. Valori e campione nella vista «Barre».</div>`;
+  return `<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">${s}</svg><div class="mu fs13">${leg}</div><div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti (non è un punteggio). Valori e campione in «Barre».</div>`;
 }
 
 /* ---- classifiche ---- */
@@ -119,20 +119,20 @@ export function anRotHtml(b, single) {
   let h = `<div class="mu mb6">Mete, non minuti: nessun tempo in campo è stimato. Il ruolo è derivato da come si è giocato (almeno ${TRK_ROT_MIN} mete): ${TRK_RK.O} se ≥ 75 % delle mete in attacco, ${TRK_RK.D} se ≤ 25 %, altrimenti ${TRK_RK.S}.</div><div class="chips avy">${ord}</div><div class="card wrap pw" style="padding:6px 10px"><table class="ptab"><tr>${th.map(t => `<th>${t}</th>`).join('')}</tr>${tb}</table></div>`;
   if (!single) return h + '<p class="mu fs13 mt6">Di fila, riposo, cronologia e gruppi si vedono dalla singola partita.</p>';
   const F = trkForm(b), pn = id => esc(nm(id).replace(/^#\S+\s/, ''));
-  h += `<div class="mt12"><b>Cronologia delle formazioni</b></div><div class="mu fs13 mb6">Linea di inizio meta; ＋ entra, − esce rispetto all'ultima meta dello stesso tipo (attacco o difesa).</div>${F.map(f => `<div class="pt">Meta ${f.i + 1} · ${f.type === 'O' ? '🏃' : '🛡'}${f.res ? (f.res === 'g' ? ' ✓' : ' ✗') : ''} · ${f.line.map(pn).join(', ')}${f.same ? ' · come l\'ultima' : (f.ins.length || f.outs.length ? ` <span class="mu">(${f.ins.map(i => '＋' + pn(i)).concat(f.outs.map(i => '−' + pn(i))).join(' ')})</span>` : '')}</div>`).join('')}<div class="mu fs13 mt4">Le prestazioni di ogni formazione sono in «Combinazioni di linea» (vista Base).</div>`;
+  h += `<div class="mt12"><b>Cronologia delle formazioni</b></div><div class="mu fs13 mb6">Linea a inizio meta: ＋ entra, − esce rispetto all'ultima meta dello stesso tipo.</div>${F.map(f => `<div class="pt">Meta ${f.i + 1} · ${f.type === 'O' ? '🏃' : '🛡'}${f.res ? (f.res === 'g' ? ' ✓' : ' ✗') : ''} · ${f.line.map(pn).join(', ')}${f.same ? ' · come l\'ultima' : (f.ins.length || f.outs.length ? ` <span class="mu">(${f.ins.map(i => '＋' + pn(i)).concat(f.outs.map(i => '−' + pn(i))).join(' ')})</span>` : '')}</div>`).join('')}<div class="mu fs13 mt4">Le prestazioni di ogni formazione sono in «Combinazioni di linea» (vista Base).</div>`;
   const T = TM(b.team);
   if (!T) return h + '<p class="mu mt12">Per salvare i gruppi di linea scegli una squadra per questa partita (Modifica dati partita).</p>';
   const L = trkGrpOf(T), sel = A.rg.filter(id => b.roster.some(r => r.id === id));
   const kinds = ['O', 'D', 'S'].map(k => `<button class="chip ${A.rk === k ? 'on' : 'alt'}" data-a="an_rk" data-v="${k}" aria-pressed="${A.rk === k}">${TRK_RK[k]}</button>`).join('');
   const pl = b.roster.map(r => `<button class="chip ${sel.includes(r.id) ? 'on' : 'alt'}" data-a="an_gr" data-v="${esc(r.id)}" aria-pressed="${sel.includes(r.id)}">${esc(nm(r.id))}</button>`).join('');
-  return h + `<div class="mt12"><b>Gruppi di linea di ${esc(T.name)}</b></div><div class="mu fs13 mb6">Salvati nella squadra: a inizio meta (partite registrate in avanzato) si scelgono con un tocco.</div>
+  return h + `<div class="mt12"><b>Gruppi di linea di ${esc(T.name)}</b></div><div class="mu fs13 mb6">Salvati nella squadra: a inizio meta si scelgono con un tocco.</div>
   ${L.length ? L.map(x => `<div class="pl"><span><b>${esc(x.name)}</b> <span class="mu fs13">${x.p.map(pn).join(', ')}</span></span><button data-a="an_gd" data-v="${esc(x.id)}" aria-label="Elimina ${esc(x.name)}">🗑</button></div>`).join('') : '<p class="mu">Nessun gruppo ancora.</p>'}
   <div class="mt8"><span class="mu">Nuovo gruppo — tipo:</span><div class="chips">${kinds}</div><div class="mu mt6">Giocatori (${sel.length}):</div><div class="chips avy">${pl}</div><button data-a="an_gn"${offA(sel.length ? '' : 'Scegli prima i giocatori del gruppo', 'mt8')}>＋ Salva gruppo</button></div>`;
 }
 /* ---- esportazioni: un file per tocco (il foglio di condivisione di iPhone vuole il gesto dell'utente) ---- */
 export function anExpHtml() {
   const sp = UI.AN.sp === ',' ? ',' : ';';
-  return `<div class="mu mb6">Si esporta ciò che stai guardando: partite incluse, periodo e contesto scelti. I CSV hanno le posizioni 0–1000 (e le distanze in metri) e una cella vuota dove il dato non c'è. Per ripristinare i dati usa il backup in Impostazioni.</div>
+  return `<div class="mu mb6">Si esporta ciò che stai guardando (partite, periodo e contesto scelti). Per ripristinare i dati usa il backup in Impostazioni.</div>
   <div class="mu">Formato dei numeri:</div><div class="row segc"><button data-a="an_sp" data-v=";" class="${sp === ';' ? 'on' : ''}">Excel italiano (;)</button><button data-a="an_sp" data-v="," class="${sp === ',' ? 'on' : ''}">Internazionale (,)</button></div>
   <div class="grid mt8">${TRK_EXP.map(k => `<button data-a="an_ex" data-v="${k}">⬇ ${TRK_EXPL[k]}</button>`).join('')}</div>`;
 }
