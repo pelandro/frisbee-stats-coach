@@ -146,8 +146,6 @@ export function trkIssues(p){const o=[],E=p.events,Q=trkPoss(p),n=i=>'Evento '+(
   else if(t.kind==='to'&&t.err==='t'&&real(t.f)&&real(t.prev)&&t.f!==t.prev)o.push(n(t.ei)+'chi lancia non è chi ha ricevuto il passaggio precedente');
   else if(t.kind==='to'&&t.err==='r'&&e.f&&real(e.f)&&real(t.prev)&&e.f!==t.prev)o.push(n(t.ei)+'chi lancia non è chi ha ricevuto il passaggio precedente')});
  return o}
-export function trkDupIds(g){const seen=new Set(),dup=new Set();   /* id ripetuti nella stessa partita (non dovrebbero esistere) */
- g.points.concat(g.cur?[g.cur]:[]).forEach(p=>p.events.forEach(e=>{if(e.q!=null){if(seen.has(e.q))dup.add(e.q);seen.add(e.q)}}));return[...dup]}
 
 /* ---- il disco ADESSO (serve a registrare il passaggio successivo; si ricava dagli eventi, non si salva) ----
    {us, h, x, q}: us = il disco è nostro · h = chi lo ha (il ricevitore dell'ultimo passaggio), null se non si sa · x = dove si trova [x,y] se nota ·
@@ -170,7 +168,6 @@ export function trkKeep(old,ev){
 
 /* ---- campo sullo schermo: orientamento 'r' attacco verso destra · 'l' sinistra · 'u' in alto · 'd' in basso ----
    Le coordinate salvate non cambiano mai: x lungo l'attacco, y da sinistra a destra guardando verso l'attacco. Qui si passa da coordinate a frazioni dello schermo (0…1) e ritorno. */
-export const TRK_ORI=['r','l','u','d'];
 export function trkScr(o,x,y){const a=x/TRK_MAX,b=y/TRK_MAX;
  return o==='l'?[1-a,1-b]:o==='u'?[b,1-a]:o==='d'?[1-b,a]:[a,b]}
 export function trkUnscr(o,fx,fy){

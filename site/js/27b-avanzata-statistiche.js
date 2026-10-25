@@ -17,7 +17,6 @@ import {trkCover, trkDur, trkFwd, trkHuck, trkPoss, trkThrows, TRK_TIPI} from '.
 const sReal = x => !!x && x !== 'unk' && x !== 'team';
 const SNP = ['mp', 'tcT', 'tc', 'rc', 'pk', 'rd', 'ri', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'rn', 'rf'];
 const SNT = ['tc', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'unk'];   // unk = lanci con lanciatore non attribuibile ('non ricordo' o mancante)
-export const TRK_FROM = ['start', 'def', 'opp', 'callahan'];   // come inizia un nostro possesso: inizio attacco, dopo difesa, dopo errore avversario, Callahan
 /* fasce ADATTIVE dei passaggi per possesso: si calcolano sui possessi registrati (quartili), così hanno senso sia per chi fa possessi da 3 passaggi sia da 15.
    ps = elenco [passaggi, 1 se chiuso a goal] dei possessi tracciati chiusi; con meno di TRK_BKMIN possessi non si fanno fasce (il campione è troppo piccolo).
    Ogni fascia {a, b, n, g}: da a a b passaggi (b = null: da a in su), n possessi, g chiusi a goal. Le fasce vuote o doppie (stessi valori ai bordi) si fondono. */
@@ -34,7 +33,6 @@ export function trkBands(ps) {
 }
 const sZero = names => { const o = {}; names.forEach(k => { o[k] = 0; }); return o; };
 const sNewT = () => Object.assign(sZero(SNT), {
-  po: { start: { n: 0, g: 0, o: 0 }, def: { n: 0, g: 0, o: 0 }, opp: { n: 0, g: 0, o: 0 }, callahan: { n: 0, g: 0, o: 0 } },   // TUTTI i nostri possessi (anche delle mete non tracciate): n chiusi, g chiusi a goal, o ancora aperti
   tp: { n: 0, g: 0, t: 0, pass: 0, dur: 0, durN: 0, ps: [] },                                                                     // possessi TRACCIATI chiusi: n, a goal, a turnover, Σ passaggi completati, durata (se nota), ps = [passaggi, a goal] di ciascuno (per le fasce adattive)
   ty: {},                                                                                                                         // lanci per tipo (se registrato): {bh: {n tentati, c completati}, …}
   op: { n: 0, dur: 0, durN: 0 },                                                                                                   // possessi AVVERSARI chiusi, durata dove si conoscono i tempi (mai stimata)
@@ -48,8 +46,7 @@ export function trkStatG(g) {
   pts.forEach(p => {
     const Q = trkPoss(p), Th = trkThrows(p).filter(t => t.tr);
     Q.forEach(q => {
-      if (q.di === 'us') { const o = T.po[q.from]; if (o) { if (q.b == null) o.o++; else { o.n++; if (q.end === 'goal') o.g++; } } }
-      else if (q.b != null) { T.op.n++; const d = trkDur(q); if (d != null) { T.op.dur += d; T.op.durN++; } }
+      if (q.di !== 'us' && q.b != null) { T.op.n++; const d = trkDur(q); if (d != null) { T.op.dur += d; T.op.durN++; } }
     });
     // possessi tracciati chiusi: passaggi, esito, durata
     Q.forEach(q => {
@@ -94,7 +91,6 @@ export function trkStatMerge(list) {
   const add = (a, b) => { Object.keys(b).forEach(k => { if (typeof b[k] === 'number') a[k] = (a[k] || 0) + b[k]; }); };
   list.forEach(r => {
     add(out.T, r.T); add(out.T.cov, r.T.cov); add(out.T.tp, r.T.tp); add(out.T.op, r.T.op);
-    TRK_FROM.forEach(f => add(out.T.po[f], r.T.po[f]));
     out.T.tp.ps = out.T.tp.ps.concat(r.T.tp.ps);
     Object.keys(r.T.ty).forEach(y => { const o = out.T.ty[y] || (out.T.ty[y] = { n: 0, c: 0 }); add(o, r.T.ty[y]); });
     Object.keys(r.P).forEach(id => { const x = out.P[id] || (out.P[id] = sZero(SNP)); add(x, r.P[id]); });
