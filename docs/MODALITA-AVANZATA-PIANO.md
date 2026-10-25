@@ -339,3 +339,27 @@ Vedi `docs/TEST.md`. Nuovi: 42 test del modello (+7) e 34 del flusso dal vivo (t
 
 ### 12.4 Non ancora fatto
 Intercetti (il campo `ic` esiste, l'interfaccia non lo chiede), confronto fra giocatori con grafici (Fase 5), heatmap, play-by-play, rotazioni, esportazioni.
+
+
+## 13. Esito della Fase 5 (analisi)
+
+### 13.1 Cosa c'è
+Nella vista **«Avanzate»** (di una partita e di «Generali»), sotto le statistiche dei passaggi, cinque schede chiuse finché non si aprono (`hdb`, stesso tasto di sempre), **solo se c'è almeno un possesso tracciato** (nessun cambiamento per la modalità semplice):
+- **🔥 Mappa di calore** — 7 tipi di evento, squadra o giocatore, con «N eventi con posizione su M» e la quota nelle tre zone del campo; si gira come il campo dal vivo.
+- **▶ Play-by-play** — mete della partita, passi con lanciatore/ricevitore, ricostruzione sul campo, passo avanti/indietro, riproduzione del solo disco (un passo ogni 0,9 s).
+- **⚖ Confronto giocatori** — barre (valore e campione per riga) e radar, fino a 4 giocatori, nessun punteggio complessivo.
+- **🏆 Classifiche** — primi 5 per 8 metriche, con soglie minime di casi per le percentuali.
+- **🔄 Rotazioni** — partecipazione, serie di mete consecutive, ruolo derivato (attacco/difesa/swing), cronologia delle formazioni, **gruppi di linea** salvati nella squadra e scelti a un tocco a inizio meta (partite registrate in avanzato).
+Formule e regole: `docs/STATISTICHE-AVANZATE.md` §7–§8. Moduli: `27d` (calcoli), `27e` (schede), `27f` (rotazioni), `33c` (azioni `an_*` e riproduzione).
+
+### 13.2 Scelte
+- **Nessun nuovo schermo**: tutto dentro la vista «Avanzate» già esistente, così la barra e le schermate di sempre non cambiano.
+- **Gruppi nella squadra** (`lg`), non nella partita: valgono per tutte le partite della squadra, e viaggiano con la rosa nel backup e nella sincronizzazione senza cambiare lo schema (la squadra senza gruppi non ha il campo). Nome automatico per tipo («Attacco 1»): nessun campo di testo da gestire.
+- **Il ruolo attacco/difesa/swing è derivato**, non impostato: non cambia le impostazioni di giocatori e rose che l'app ha già (campo `line` O/D).
+- **Una piccola regola per i test**: il controllo statico (`tools/lint-app.mjs`) ora segnala anche i **nomi di primo livello duplicati** fra moduli (il caricatore dei test li concatena: una collisione rompeva tutto).
+
+### 13.3 Test
+Nuovi: 17 test dei calcoli e delle schede di analisi (heatmap a mano su una partita di prova, play-by-play, confronto, classifiche, azioni, riproduzione) e 9 sulle rotazioni (soglie al limite, serie, cronologia, gruppi, lettura, backup); 41 difetti nuovi nel «test dei test»; lo scenario `s12` percorre tutte le schede e azioni (162 azioni dell'interfaccia toccate su 162).
+
+### 13.4 Limiti
+Le schede mostrano numeri e mappe semplici: niente grafici di tendenza nuovi (restano quelli di sempre); il play-by-play è della singola partita; la riproduzione non è un'animazione fluida ma un passo ogni 0,9 s (scelta di affidabilità su Safari/iPhone vecchi); i gruppi non si rinominano (nome automatico).

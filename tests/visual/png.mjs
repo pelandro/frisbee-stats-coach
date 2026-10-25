@@ -30,11 +30,13 @@ export function decodePng(buf) {
 }
 
 // Conta i pixel che differiscono "visibilmente" (scarto massimo di canale > soglia).
-export function diffPng(bufA, bufB, threshold = 3) {
+// mask = [x0, y0, x1, y1]: zona da NON confrontare (serve alle foto a pagina intera, dove la barra di vetro, fissa in basso nella prima schermata, a ogni esecuzione si disegna con piccole differenze ai bordi)
+export function diffPng(bufA, bufB, threshold = 3, mask = null) {
   const A = decodePng(bufA), B = decodePng(bufB);
   if (A.width !== B.width || A.height !== B.height) return { sameSize: false, visible: Infinity, any: Infinity, max: 255, pixels: A.width * A.height };
   let any = 0, visible = 0, max = 0;
   for (let i = 0; i < A.data.length; i += 4) {
+    if (mask) { const p = i >> 2, x = p % A.width, y = (p / A.width) | 0; if (x >= mask[0] && x < mask[2] && y >= mask[1] && y < mask[3]) continue; }
     const d = Math.max(Math.abs(A.data[i] - B.data[i]), Math.abs(A.data[i + 1] - B.data[i + 1]), Math.abs(A.data[i + 2] - B.data[i + 2]));
     if (d) { any++; if (d > max) max = d; if (d > threshold) visible++; }
   }

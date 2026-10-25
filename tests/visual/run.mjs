@@ -56,7 +56,8 @@ for (const cfg of CONFIGS) {
     const ref = fs.readFileSync(f);
     if (ref.equals(png)) return;
     // Tolleranza: la sfocatura del "vetro" non è bit-a-bit ripetibile. Accetto fino allo 0,05% di pixel con scarto > 3/255.
-    const d = diffPng(ref, png), limit = Math.ceil(d.pixels * 0.0005);
+    // foto a pagina intera: la barra di vetro (in fondo alla PRIMA schermata) non si confronta; è provata dai test della barra e del vetro. Le foto della sola schermata la confrontano come sempre.
+    const d = diffPng(ref, png, 3, full && cfg.full ? [0, cfg.viewport.height - 110, cfg.viewport.width, cfg.viewport.height] : null), limit = Math.ceil(d.pixels * 0.0005);
     if (d.sameSize && d.visible <= limit) { minor++; return; }
     failed++; fs.mkdirSync(act, { recursive: true }); fs.writeFileSync(path.join(act, fn), png);
     console.log(`✗ [${cfg.name}] ${fn}: ${d.sameSize ? `${d.visible} pixel visibilmente diversi (limite ${limit}), scarto max ${d.max}/255` : 'dimensioni diverse'}; vedi tests/visual/actual/`);

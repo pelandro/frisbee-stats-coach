@@ -1,0 +1,287 @@
+{
+ "roster": [
+  {
+   "id": "p1",
+   "name": "Anna",
+   "num": 1,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p2",
+   "name": "Bruno",
+   "num": 2,
+   "role": "C",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p3",
+   "name": "Carla",
+   "num": 3,
+   "role": null,
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p4",
+   "name": "Dario",
+   "num": 4,
+   "role": "C",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p5",
+   "name": "Elena",
+   "num": 5,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p6",
+   "name": "Fabio",
+   "num": 6,
+   "role": null,
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p7",
+   "name": "Giulia",
+   "num": 7,
+   "role": "H",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p8",
+   "name": "Hugo",
+   "num": 8,
+   "role": "C",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p9",
+   "name": "Irene",
+   "num": 9,
+   "role": null,
+   "line": "O",
+   "gen": null
+  }
+ ],
+ "games": [
+  {
+   "id": "g1792483200000",
+   "name": "vs Gruppi",
+   "date": "20/10/2026",
+   "team": "tA",
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p9",
+     "name": "Irene",
+     "num": 9,
+     "role": null,
+     "line": "O",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": "10:00",
+   "mode": "grass",
+   "maxp": 7,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [
+    "p8",
+    "p9",
+    "p1"
+   ],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "ps",
+       "r": "p2",
+       "f": "p1",
+       "q": 1,
+       "d": 0
+      },
+      {
+       "t": "goal",
+       "s": "p3",
+       "a": "p2",
+       "k": "n",
+       "q": 2,
+       "d": 0
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "ra": 0,
+     "t1": 1792483200000
+    }
+   ],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": 1792483200000,
+   "tend": null,
+   "rec": "a",
+   "rv": 1,
+   "sq": 2,
+   "u": 1792483200000,
+   "mj": null
+  }
+ ],
+ "events": [],
+ "evId": null,
+ "gid": "g1792483200000",
+ "tab": "game",
+ "nf": null,
+ "teams": [
+  {
+   "id": "tA",
+   "name": "Squadra A",
+   "cat": "O",
+   "mode": null,
+   "mem": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9"
+   ],
+   "nums": {},
+   "lg": [
+    {
+     "id": "lmvge7sw0",
+     "k": "O",
+     "name": "Attacco 1",
+     "p": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ]
+    },
+    {
+     "id": "lmvge7sw0_1",
+     "k": "S",
+     "name": "Swing 1",
+     "p": [
+      "p8",
+      "p9",
+      "p1"
+     ]
+    }
+   ]
+  }
+ ],
+ "tmv": 1,
+ "exc": [],
+ "dels": [],
+ "pf": {
+  "name": "",
+  "c": "0",
+  "logo": ""
+ },
+ "schema": 3,
+ "ru": 1792483200000
+}

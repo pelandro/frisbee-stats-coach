@@ -94,3 +94,7 @@
 ## 2026-10-24 · screenshot
 **Motivo:** Registrazione avanzata, Fase 5: nuova schermata solo-app 32 (analisi sul campo: mappa di calore, play-by-play, confronto) e «tipo di assist» che diventa la 33; la 31 (statistiche avanzate, telefono chiaro a pagina intera) mostra anche le schede di analisi chiuse. Gli altri file rigenerati dall'esecuzione, regolati dalla sfocatura del vetro, sono stati lasciati com'erano (entro la tolleranza).
 - immagini nuove: 6 (32_avanzata-analisi e 33_avanzata-tipo-assist × 3 configurazioni) · cambiata: 1 ([light] 31_avanzata-statistiche.png) · eliminate le 3 vecchie 32_avanzata-tipo-assist (rinumerate)
+
+## 2026-10-25 · screenshot
+**Motivo:** Registrazione avanzata, Fase 5: la scheda Rotazioni compare (chiusa) nella vista Avanzate: cambiano le due schermate solo-app 31 (statistiche avanzate) e 32 (analisi) del telefono chiaro a pagina intera. Gli altri file rigenerati dall'esecuzione, regolati dalla sfocatura del vetro, sono stati lasciati com'erano (entro la tolleranza).
+- immagini cambiate: 2 ([light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png)

@@ -2,7 +2,8 @@
    Solo disegno: i numeri vengono da 27b e 27d. Ogni scheda si apre con il tasto di sempre (OPEN) e compare solo se c'è almeno un possesso tracciato; le partite semplici non cambiano.
    Le tre cose che non si fanno apposta: nessun indice composto, nessun valore senza il suo campione, nessuna posizione inventata (un evento senza posizione non è sulla mappa e il totale lo dice). */
 import {S, UI} from './00a-stato.js';
-import {dec, esc} from './01-util.js';
+import {TM} from './03-stato-dati.js';
+import {dec, esc, offA} from './01-util.js';
 import {KL, nm} from './05-helper-partita.js';
 import {stats} from './07-statistiche.js';
 import {OPEN} from './26-filtri.js';
@@ -10,6 +11,8 @@ import {CHD} from './30-icone-navigazione.js';
 import {trkGeom} from './33a-avanzata-campo.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
 import {TRK_HK, TRK_HKD, TRK_HKL, TRK_LD, trkCmp, trkHeat, trkLeaders, trkPlay} from './27d-avanzata-analisi.js';
+import {TRK_RK, TRK_ROT_MIN, trkForm, trkGrpOf, trkRot} from './27f-avanzata-rotazioni.js';
+import {trkMode} from './27a-avanzata-modello.js';
 
 const aHd = (k, t) => `<button class='hdb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}"><span>${t}</span>${CHD}</button>`;
 const aPc = v => v == null ? '–' : Math.round(v * 100) + '%';
@@ -102,6 +105,38 @@ export function anLeadHtml(rows, P) {
   }).join('') || '<p class="mu">Non ci sono ancora abbastanza dati.</p>';
 }
 
+/* ---- rotazioni: partecipazione e mete consecutive (derivate dalle mete), cronologia delle formazioni, gruppi di linea della squadra ---- */
+export function anRotHtml(b, single) {
+  const A = UI.AN, gl = (b.gm || [b]).filter(g => g.points.length || g.cur), R = trkRot(gl), ids = Object.keys(R);
+  if (!ids.length) return '<p class="mu">Ancora nessuna meta.</p>';
+  const key = A.rs === 'cur' && single ? 'cur' : A.rs === 'max' ? 'max' : 'mp';
+  const rows = ids.map(id => R[id]).sort((x, y) => (y[key] || 0) - (x[key] || 0) || y.mp - x.mp);
+  const ord = [['mp', 'Mete giocate'], ['max', 'Serie più lunga']].concat(single ? [['cur', 'Di fila adesso']] : []).map(([k, l]) => `<button class="chip ${key === k ? 'on' : 'alt'}" data-a="an_rs" data-v="${k}" aria-pressed="${key === k}">${l}</button>`).join('');
+  const th = ['Giocatore', 'Mete', 'Att.', 'Dif.', 'Ruolo', 'Serie max'].concat(single ? ['Di fila', 'Riposo'] : []);
+  const rk = x => x.k ? TRK_RK[x.k] : 'pochi dati';
+  const tb = rows.map(x => `<tr><td data-a='pl' data-v='${esc(x.id)}' class='pname'>${esc(nm(x.id))}</td><td>${x.mp}</td><td>${x.po}</td><td>${x.pd}</td><td>${rk(x)}</td><td>${x.max}</td>${single ? `<td>${x.cur}</td><td>${x.rest == null ? '–' : x.rest}</td>` : ''}</tr>`).join('');
+  let h = `<div class="mu mb6">Mete, non minuti: nessun tempo in campo è stimato. Il ruolo è derivato da come si è giocato (almeno ${TRK_ROT_MIN} mete): ${TRK_RK.O} se ≥ 75 % delle mete in attacco, ${TRK_RK.D} se ≤ 25 %, altrimenti ${TRK_RK.S}.</div><div class="chips avy">${ord}</div><div class="card wrap pw" style="padding:6px 10px"><table class="ptab"><tr>${th.map(t => `<th>${t}</th>`).join('')}</tr>${tb}</table></div>`;
+  if (!single) return h + '<p class="mu fs13 mt6">Di fila, riposo, cronologia e gruppi si vedono dalla singola partita.</p>';
+  const F = trkForm(b), pn = id => esc(nm(id).replace(/^#\S+\s/, ''));
+  h += `<div class="mt12"><b>Cronologia delle formazioni</b></div><div class="mu fs13 mb6">Linea di inizio meta; ＋ entra, − esce rispetto all'ultima meta dello stesso tipo (attacco o difesa).</div>${F.map(f => `<div class="pt">Meta ${f.i + 1} · ${f.type === 'O' ? '🏃' : '🛡'}${f.res ? (f.res === 'g' ? ' ✓' : ' ✗') : ''} · ${f.line.map(pn).join(', ')}${f.same ? ' · come l\'ultima' : (f.ins.length || f.outs.length ? ` <span class="mu">(${f.ins.map(i => '＋' + pn(i)).concat(f.outs.map(i => '−' + pn(i))).join(' ')})</span>` : '')}</div>`).join('')}<div class="mu fs13 mt4">Le prestazioni di ogni formazione sono in «Combinazioni di linea» (vista Base).</div>`;
+  const T = TM(b.team);
+  if (!T) return h + '<p class="mu mt12">Per salvare i gruppi di linea scegli una squadra per questa partita (Modifica dati partita).</p>';
+  const L = trkGrpOf(T), sel = A.rg.filter(id => b.roster.some(r => r.id === id));
+  const kinds = ['O', 'D', 'S'].map(k => `<button class="chip ${A.rk === k ? 'on' : 'alt'}" data-a="an_rk" data-v="${k}" aria-pressed="${A.rk === k}">${TRK_RK[k]}</button>`).join('');
+  const pl = b.roster.map(r => `<button class="chip ${sel.includes(r.id) ? 'on' : 'alt'}" data-a="an_gr" data-v="${esc(r.id)}" aria-pressed="${sel.includes(r.id)}">${esc(nm(r.id))}</button>`).join('');
+  return h + `<div class="mt12"><b>Gruppi di linea di ${esc(T.name)}</b></div><div class="mu fs13 mb6">Salvati nella squadra: a inizio meta (partite registrate in avanzato) si scelgono con un tocco.</div>
+  ${L.length ? L.map(x => `<div class="pl"><span><b>${esc(x.name)}</b> <span class="mu fs13">${x.p.map(pn).join(', ')}</span></span><button data-a="an_gd" data-v="${esc(x.id)}" aria-label="Elimina ${esc(x.name)}">🗑</button></div>`).join('') : '<p class="mu">Nessun gruppo ancora.</p>'}
+  <div class="mt8"><span class="mu">Nuovo gruppo — tipo:</span><div class="chips">${kinds}</div><div class="mu mt6">Giocatori (${sel.length}):</div><div class="chips avy">${pl}</div><button data-a="an_gn"${offA(sel.length ? '' : 'Scegli prima i giocatori del gruppo', 'mt8')}>＋ Salva gruppo</button></div>`;
+}
+/* a inizio meta, nelle partite registrate in avanzato: i gruppi della squadra a un tocco e «salva questa linea» */
+export function anGrpRow(g) {
+  if (trkMode(g) !== 'a') return '';
+  const T = TM(g.team); if (!T) return '';
+  const L = trkGrpOf(T);
+  if (!L.length && !g.sel.length) return '';
+  return `<div class="chips lnq">${L.map(x => `<button class="chip alt" data-a="an_ga" data-v="${esc(x.id)}">${esc(x.name)}</button>`).join('')}${g.sel.length ? '<button class="chip alt" data-a="an_gs">💾 Salva questa linea come gruppo</button>' : ''}</div>`;
+}
+
 /* b = una partita (anche filtrata) oppure le statistiche generali (b.gm); '' se non c'è nessun possesso tracciato */
 export function anHtml(b) {
   const gl = (b.gm || [b]).filter(g => g.points.length || g.cur), R = trkStatAll(gl);
@@ -111,5 +146,6 @@ export function anHtml(b) {
   <div class="card swc">${aHd('anhm', '🔥 Mappa di calore')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, R.P, rows)}</div>` : ''}</div>
   <div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${single ? anPlayHtml(b) : '<p class="mu">Il play-by-play si vede dalla singola partita.</p>'}</div>` : ''}</div>
   <div class="card swc">${aHd('ancp', '⚖ Confronto giocatori')}${OPEN.ancp ? `<div class="mt8">${anCompareHtml(rows, R.P)}</div>` : ''}</div>
-  <div class="card swc">${aHd('anld', '🏆 Classifiche')}${OPEN.anld ? `<div class="mt8">${anLeadHtml(rows, R.P)}</div>` : ''}</div>`;
+  <div class="card swc">${aHd('anld', '🏆 Classifiche')}${OPEN.anld ? `<div class="mt8">${anLeadHtml(rows, R.P)}</div>` : ''}</div>
+  <div class="card swc">${aHd('anrt', '🔄 Rotazioni')}${OPEN.anrt ? `<div class="mt8">${anRotHtml(b, single)}</div>` : ''}</div>`;
 }

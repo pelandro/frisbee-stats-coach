@@ -74,5 +74,6 @@ export default {
     await h.act('an_pl'); await h.tick(2000); await h.snap('analisi-play-riproduzione'); await h.act('an_pl'); await h.act('an_pp', '1'); await h.snap('analisi-play-meta-2');
     await h.act('open', 'ancp'); await h.snap('analisi-confronto-vuoto'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await h.act('an_cp', I[2]); await h.snap('analisi-confronto-barre'); await h.act('an_cm', 'r'); await h.snap('analisi-confronto-radar'); await h.act('an_cm', 'b');
     await h.act('open', 'anld'); await h.snap('analisi-classifiche');
+    await h.act('open', 'anrt'); await h.snap('analisi-rotazioni'); await h.act('an_rs', 'max'); await h.act('an_rs', 'cur'); await h.snap('analisi-rotazioni-ordine');
   }
 };
