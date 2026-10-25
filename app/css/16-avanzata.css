@@ -26,3 +26,4 @@ svg.fld .fto{stroke:#ff7b7b}svg.fld .frx{fill:#ff7b7b;stroke:#222;stroke-width:.
 .radar{display:block;width:100%;max-width:340px;margin:8px auto}.radar .rg{fill:none;stroke:var(--sep);stroke-width:.3}.radar .rl{font-size:3.6px;fill:var(--mu);text-anchor:middle;dominant-baseline:central}.radar .rp{fill-opacity:.14;stroke-width:.8}
 .radar .rp0{fill:#2e9e5b;stroke:#2e9e5b}.radar .rp1{fill:#e8892b;stroke:#e8892b}.radar .rp2{fill:#3b82f6;stroke:#3b82f6}.radar .rp3{fill:#b34fd1;stroke:#b34fd1}
 .rk0{color:#2e9e5b}.rk1{color:#e8892b}.rk2{color:#3b82f6}.rk3{color:#b34fd1}
+svg.fld .fx.fz{fill:rgba(52,199,89,.45);stroke:#34c759}

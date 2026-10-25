@@ -150,6 +150,55 @@ test('goal con il portatore noto: «Chi ha segnato?» → l\'assist è il portat
   assert.deepEqual(game().points.length, 1);                              // il goal ha chiuso la meta
 });
 
+test('disco ricevuto nella end zone AVVERSARIA = meta: il tocco sul giocatore avvia il goal (marcatore = il giocatore toccato, assist = chi aveva il disco), non registra un passaggio', APP_ONLY, () => {
+  live(); field(100, 500); who(A); field(400, 500); who(B);               // il disco è a B, in (400,500)
+  field(900, 480); who(C);                                               // punto dentro la end zone avversaria (da x = 820) e C lo riceve
+  assert.equal(cur().events.length, 1); assert.equal(cur().events[0].t, 'ps');   // nessun secondo passaggio: c'è solo A → B
+  assert.deepEqual([picker().k, picker().s, picker().a], ['g3', C, B]);   // «tipo di assist», con C che segna e B che ha fatto l'assist
+  pk('n');
+  const e = game().points[0].events; assert.equal(e.length, 2);
+  assert.deepEqual([e[1].t, e[1].s, e[1].a, e[1].k], ['goal', C, B, 'n']);
+  assert.deepEqual(dec(e[1].c), [900, 480]); assert.equal(e[1].q, 2);
+  assert.deepEqual(thr0().find(t => t.kind === 'goal').c, [400, 500, 900, 480]);   // il punto toccato è l'arrivo dell'assist
+  assert.equal(game().points.length, 1);                                  // la meta è chiusa
+});
+
+test('end zone avversaria: il limite è la linea (820 su 1000 nel grass con end zone da 18 m); dentro si fa meta, fuori si passa; con altre misure del campo segue le misure', APP_ONLY, () => {
+  live(); who(A); field(819, 500); who(B);                               // appena fuori dalla end zone: passaggio normale
+  assert.deepEqual(cur().events.map(e => e.t), ['ps']); assert.equal(picker(), null);
+  field(820, 500); who(C);                                               // sulla linea: è dentro
+  assert.equal(cur().events.length, 1); assert.equal(picker().k, 'g3');
+  live({ extra: { fld: { L: 100, W: 37, Z: 30 } } }); who(A); field(750, 500); who(B);   // end zone da 30 m: la linea è a 700
+  assert.equal(cur().events.length, 0); assert.equal(picker().k, 'g3');
+  live({ extra: { mode: 'beach' } }); who(A); field(850, 500); who(B);  // beach 75 × 25 m, end zone 15 m: la linea è a 800
+  assert.equal(cur().events.length, 0); assert.equal(picker().k, 'g3');
+});
+
+test('nella PROPRIA end zone si passa normalmente (non è una meta); un lancio sbagliato o un turnover nella end zone avversaria non cambiano', APP_ONLY, () => {
+  live(); field(500, 500); who(A); field(60, 500); who(B);               // passaggio indietro nella nostra end zone
+  assert.deepEqual(cur().events.map(e => [e.t, e.f, e.r]), [['ps', A, B]]); assert.equal(picker(), null);
+  field(950, 500); R('UI.P={k:"to1"}'); pk(B); pk('l'); pk('n');         // lancio sbagliato che arriva nella end zone avversaria: turnover, non una meta
+  assert.equal(game().points.length, 0); assert.equal(cur().events.at(-1).t, 'to');
+});
+
+test('end zone avversaria: se non si sa chi ha il disco il tocco avvia comunque la meta (assist di chi?); «Non ricordo» può segnare; la correzione «Chi ha il disco?» e i tocchi fuori campo non c\'entrano', APP_ONLY, () => {
+  live(); field(900, 500); who(C);                                       // nessun portatore noto: C ha preso il disco nella end zone avversaria → meta
+  assert.equal(cur().events.length, 0); assert.deepEqual([picker().k, picker().s], ['g2', C]);
+  live(); field(100, 500); who(A); field(400, 500); who(B); field(900, 500); who('unk');   // chi ha ricevuto non si ricorda: segna «non ricordo»
+  assert.deepEqual([picker().k, picker().s, picker().a], ['g3', 'unk', B]);
+  live(); who(A); act('av_ch'); field(900, 500); who(C);                 // «Chi ha il disco?» attivo: è una correzione, non una meta
+  assert.equal(picker(), null); assert.equal(ui().h, C); assert.equal(cur().events.length, 0);
+  live({ rec: 's', ra: null }); field(900, 500); who(C); assert.equal(picker(), null);   // partita semplice: i comandi avanzati non fanno nulla
+});
+
+test('end zone avversaria: il punto diventa verde e la scheda dice che è meta; fuori dalla end zone nulla cambia', APP_ONLY, () => {
+  live(); who(A); field(400, 500);
+  assert.doesNotMatch(R('trkSvg(G(),G().cur)'), /class="fx fz"/); assert.doesNotMatch(R('trkCard(G())'), /End zone avversaria/);
+  field(900, 500);
+  assert.match(R('trkSvg(G(),G().cur)'), /class="fx fz"/); assert.match(R('trkCard(G())'), /End zone avversaria: tocca chi ha segnato/);
+  act('av_cx'); assert.doesNotMatch(R('trkCard(G())'), /End zone avversaria/);                     // «Togli punto»: di nuovo come prima
+});
+
 test('goal: se chi segna è il portatore, o il portatore non si sa, si chiede l\'assist come sempre', APP_ONLY, () => {
   live(); who(A); who(B);
   R('UI.P={k:"g1"}'); pk(B); assert.equal(picker().k, 'g2');              // B ha il disco e segna: l'assist non può essere lui

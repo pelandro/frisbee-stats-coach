@@ -260,6 +260,12 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - Insieme alle schede sono andati via: il modulo `27f-avanzata-rotazioni`, la funzione delle classifiche, le azioni `an_rs/an_rk/an_gr/an_gn/an_gd/an_ga/an_gs` e la riga dei **gruppi di linea a inizio meta** (si poteva gestire solo da lì: senza la scheda non si sarebbero più potuti eliminare). Il campo `lg` nelle squadre, se c'è, resta nei dati ma è ignorato.
 - Test: tolti quelli delle classifiche e delle rotazioni, lo scenario `s14` e i 19 difetti simulati relativi; baseline approvate con motivo. Ripristino: tag locale `checkpoint-prima-rimozione-classifiche-rotazioni`.
 
+## Registrazione avanzata: disco ricevuto nell'end zone avversaria = meta (richiesta dell'utente)
+- **Regola:** nel campo della registrazione avanzata, se il punto toccato sta **nell'end zone che attacchiamo** (grass: x ≥ 820 su 1000; beach 75 × 25 m: x ≥ 800; si calcola con le misure della partita, `trkZona`) e poi si tocca chi ha ricevuto il disco, **non si registra un passaggio: parte la meta**: il giocatore toccato è **chi ha segnato**, l'assist è chi aveva il disco (se non si sa chi lo aveva, chiede «assist di chi?»; poi chiede solo il tipo di assist) e il punto toccato è la posizione d'arrivo del goal. Nella **propria** end zone e in centro campo i passaggi restano liberi.
+- **Cosa non cambia:** il pulsante Goal di sempre; la correzione «Chi ha il disco?» (il tocco serve a dire chi ha il disco, non è un lancio); i tocchi senza punto sul campo; la modalità semplice; i dati già salvati (nessuna migrazione).
+- **Interfaccia:** il punto in attesa diventa **verde** quando è nell'end zone avversaria e il testo di aiuto dice «🎯 End zone avversaria: tocca chi ha segnato».
+- **Test:** 5 test nuovi (meta con un tocco, confine e misure del beach, end zone propria e turnover non toccati, casi senza portatore/correzione/modalità semplice, testo e punto verde); scenario golden `s12` con 2 istantanee nuove (68 totali) e baseline approvata con motivo.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

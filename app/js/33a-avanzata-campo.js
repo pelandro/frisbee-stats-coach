@@ -5,7 +5,7 @@
 import {esc, offA} from './01-util.js';
 import {nm} from './05-helper-partita.js';
 import {trkHold, trkPend} from './05a-avanzata-stato.js';
-import {TRK_MAX, TRK_TIPI, TRK_YL, trkFld, trkHuckM, trkMode, trkScr, trkThrows} from './27a-avanzata-modello.js';
+import {TRK_MAX, TRK_TIPI, TRK_YL, trkFld, trkHuckM, trkMode, trkScr, trkThrows, trkZona} from './27a-avanzata-modello.js';
 
 const n1 = v => String(Math.round(v * 10) / 10);
 /* il campo disegnato in metri, per qualunque orientamento: funzioni per i punti (P), le forme e il contenitore SVG; usato dal campo dal vivo e dalle analisi (heatmap, play-by-play) */
@@ -27,7 +27,7 @@ export function trkSvg(g, c) {
   if (q) Q.filter(t => t.ei >= q.a).forEach(t => { s += G.line(t.c[0], t.c[1], t.c[2], t.c[3], 'fp', 1); });
   if (k.us && k.from && !T.x) s += G.dot(k.from, 'fd', 1.1);
   if (T.s) s += G.dot(T.s, 'fs', 1.1);
-  if (T.x) s += G.dot(T.x, 'fx', 1.5);
+  if (T.x) s += G.dot(T.x, trkZona(g, T.x[0]) === 'att' ? 'fx fz' : 'fx', 1.5);   /* verde: il punto è nella end zone che attacchiamo (sarà una meta) */
   return G.wrap(s, ' data-a="av_f"', 'Campo di gioco: tocca il punto in cui si trova il disco');
 }
 
@@ -38,6 +38,7 @@ export function trkCard(g) {
   const st = lock ? 'Pull da fare: tocca il campo dove arriva (facoltativo), poi «Registra pull»'
     : !k.us ? 'Disco avversario: se lo recuperate, tocca il campo dove succede (facoltativo), poi «Difesa» o «Turnover»'
     : !k.tr ? 'Possesso già iniziato prima di passare alla registrazione avanzata: i passaggi di questo possesso non si registrano. Dal prossimo sì.'
+    : ok && !T.ch && T.x && trkZona(g, T.x[0]) === 'att' ? '🎯 End zone avversaria: tocca chi ha segnato'
     : k.h ? 'Tocca il punto sul campo (facoltativo) e chi riceve il disco'
     : 'Chi ha il disco? Tocca il punto sul campo (facoltativo) e il giocatore';
   const hold = ok && k.h, wH = 'Ha già il disco';

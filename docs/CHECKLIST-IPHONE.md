@@ -106,6 +106,7 @@ Finora provata solo in Chromium simulato (telefono e schermo largo), **non** su 
 - [ ] Senza toccare il campo basta toccare il giocatore: il passaggio si registra senza posizione
 - [ ] Inizio attacco: il primo tocco dice chi ha il disco (non registra nulla); i successivi registrano i passaggi; «Annulla ultima azione» toglie l'ultimo passaggio
 - [ ] **Goal** con il disco in mano a qualcuno: chiede solo «Chi ha segnato?» e il tipo di assist (l'assist è già il portatore); **Turnover**: chiede il tipo; con «errore di presa» chiede chi ha lasciato cadere
+- [ ] **End zone avversaria = meta**: tocco il campo **dentro l'end zone che attacchiamo** (il punto diventa verde e il testo dice «End zone avversaria: tocca chi ha segnato»), poi tocco il giocatore che ha preso il disco: parte subito la meta (quel giocatore ha segnato, l'assist è chi aveva il disco; chiede solo il tipo di assist), **non** si registra un passaggio. Nella **nostra** end zone e in centro campo i passaggi si registrano come sempre; «Chi ha il disco?» e la modalità semplice non cambiano
 - [ ] Campo girato («Cambia lato») e verticale: le frecce vanno nel verso giusto (l'attacco è sempre dal lato scelto)
 - [ ] Tema scuro: campo, frecce e pulsanti leggibili; il portatore si riconosce anche senza colori (disco 🥏 accanto al nome)
 - [ ] Tablet / telefono in orizzontale: campo a sinistra, pulsanti Goal/Turnover a destra

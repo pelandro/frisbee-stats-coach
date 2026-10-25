@@ -493,3 +493,8 @@
 **Motivo:** Analisi sul campo: tolte le schede Classifiche e Rotazioni (richiesta dell'utente: le classifiche sono già nella tabella ordinabile); nessun'altra riga cambia
 - istantanee cambiate o nuove: 1/16
 - 16_statistiche-avanzate
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Registrazione avanzata: disco ricevuto nella end zone avversaria 
+- istantanee cambiate o nuove: 22/68 · rimosse: 18
+- 21_meta1-goal-scelta-marcatore, 22_meta1-goal-tipo-assist, 49_meta5-punto-in-end-zone-avversaria, 50_meta5-meta-con-un-tocco, 51_meta5-goal-con-tipo, 52_partita-finita, 53_statistiche, 54_statistiche-avanzate, 55_statistiche-avanzate-legenda, 56_analisi-mappa, 57_analisi-mappa-partenze-di-un-giocatore, 58_analisi-mappa-difese, 59_analisi-play-passo-2, 60_analisi-play-fine, 61_analisi-play-riproduzione, 62_analisi-play-meta-2, 63_analisi-confronto-vuoto, 64_analisi-confronto-barre, 65_analisi-confronto-radar, 66_analisi-esporta, 67_analisi-esporta-internazionale, 68_analisi-esporta-fatto
