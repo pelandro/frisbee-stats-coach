@@ -41,24 +41,26 @@ Documenti collegati: piano e decisioni → [`MODALITA-AVANZATA-PIANO.md`](MODALI
 
 ## 4. File principali
 
-Nuovi moduli (`app/js/`): `27a-avanzata-modello` (campo, coordinate, possessi, lanci, controlli) · `05a-avanzata-stato` (disco adesso, cambio modalità) · `33a-avanzata-campo` (campo SVG e scheda Passaggi) · `33b-avanzata-azioni` (azioni `av_*`) · `27b-avanzata-statistiche` (contatori e formule) · `27c-avanzata-vista-statistiche` · `27d-avanzata-analisi` + `27e-avanzata-vista-analisi` (mappa, play-by-play, confronto, classifiche) · `27f-avanzata-rotazioni` · `27g-avanzata-esporta` (CSV/JSON) · `33c-analisi-azioni` (azioni `an_*`, riproduzione, esportazione) · `css/16-avanzata.css`.
-Ritoccati: `00a-stato`, `03-stato-dati` (pulizia alla lettura), `06-regole-partita`, `08-vista-home`, `10-vista-nuova-partita`, `11-vista-partita`, `15-conferme-selettori`, `27-statistiche-avanzate`, `33-gestore-click`, `36-regole-modifica`, `37-vista-modifica`, `38-azioni-modifica`, `main.js`, `index.html`.
-Test e strumenti: `tests/unit/avanzata-*.test.mjs` (7 file), `tests/fixtures/avanzata.mjs`, scenari `s12`–`s14`, `tests/pwa`, `tests/security`, `tools/mutation-check-app.mjs`, `tools/lint-app.mjs`.
+Nuovi moduli (`app/js/`): `27a-avanzata-modello` (campo, coordinate, possessi, lanci, controlli) · `05a-avanzata-stato` (disco adesso, cambio modalità) · `33a-avanzata-campo` (campo SVG e scheda Passaggi) · `33b-avanzata-azioni` (azioni `av_*`) · `27b-avanzata-statistiche` (contatori e formule) · `27c-avanzata-vista-statistiche` · `27d-avanzata-analisi` + `27e-avanzata-vista-analisi` (mappa, play-by-play, confronto, classifiche) · `27f-avanzata-rotazioni` · `27g-avanzata-esporta` (CSV/JSON) · `33c-analisi-azioni` (azioni `an_*`, riproduzione, esportazione) · `02c-archivio-compresso` (compressore, funzioni pure) · `css/16-avanzata.css`.
+Ritoccati: `00a-stato`, `02a-archivio-base` (formato in chiaro o compresso dell'archivio principale), `03-stato-dati` (pulizia alla lettura), `06-regole-partita`, `08-vista-home`, `10-vista-nuova-partita`, `11-vista-partita`, `15-conferme-selettori`, `27-statistiche-avanzate`, `33-gestore-click`, `36-regole-modifica`, `37-vista-modifica`, `38-azioni-modifica`, `main.js`, `index.html`.
+Test e strumenti: `tests/unit/avanzata-*.test.mjs` (7 file) e `tests/unit/archivio-compresso.test.mjs`, `tests/fixtures/avanzata.mjs`, scenari `s12`–`s15`, `tests/pwa`, `tests/security`, `tools/mutation-check-app.mjs`, `tools/lint-app.mjs`.
 
 ## 5. Test (tutto verde)
 
-Ultima esecuzione completa (`node tests/run-all.mjs`, 242 s): **tutto verde**.
+Ultima esecuzione completa (`node tests/run-all.mjs`, 271 s, macchina scarica): **tutto verde**. (Lanciata insieme al test dei test, che carica molto la macchina, la stessa suite ha dato due falsi allarmi di sola velocità: un limite di tempo e uno screenshot con sfocatura; rieseguita da sola passa. I limiti di tempo sono larghi apposta.)
 
 | Livello | Esito |
 |---|---|
-| Controllo statico (64 moduli) | nessun errore (7 avvisi di codice non usato, tutti in file di prima) |
-| Unitari | **304 test**, 301 per l'app, 0 falliti (3 valgono solo per l'originale e si saltano); di cui **7 file** sulla modalità avanzata: modello, flusso dal vivo, statistiche, analisi, rotazioni, esportazioni, affidabilità |
-| Scenari nel browser (golden master) | **14 scenari**, **171/171 azioni** dell'interfaccia toccate; la modalità semplice resta identica alla baseline dell'originale, tranne le differenze approvate con motivo (`baseline/APPROVAZIONI.md`) |
+| Controllo statico (65 moduli) | nessun errore (7 avvisi di codice non usato, tutti in file di prima) |
+| Unitari | **318 test**, 315 per l'app, 0 falliti (3 valgono solo per l'originale e si saltano); di cui **8 file** sulla modalità avanzata e sull'archivio: modello, flusso dal vivo, statistiche, analisi, rotazioni, esportazioni, affidabilità, archivio compresso |
+| Scenari nel browser (golden master) | **15 scenari** (4 solo app), **171/171 azioni** dell'interfaccia toccate; la modalità semplice resta identica alla baseline dell'originale, tranne le differenze approvate con motivo (`baseline/APPROVAZIONI.md`) |
 | Screenshot | 99 immagini (telefono chiaro/scuro e schermo largo), tutte uguali entro la tolleranza di sfocatura |
 | PWA | 81 controlli, **compresa una partita avanzata registrata e ritrovata senza rete** |
 | Sicurezza | 20 controlli: file ostili con campi avanzati (anche in una partita in corso) e gruppi di linea ostili; nessun elemento iniettato, la Content-Security-Policy tiene |
 | Schema SQL, barra, vetro | invariati e verdi (nessuna modifica) |
-| «Test dei test» | 244 difetti introdotti uno alla volta nel codice nuovo (formule, denominatori, formati, copie dei dati, nome del file…): **tutti rilevati** (243 nella corsa completa; l'ultimo, sui giocatori doppi di un gruppo, verificato a parte) |
+| «Test dei test» | **274 difetti** introdotti uno alla volta nel codice (formule, denominatori, formati, copie dei dati, nome del file, compressore e formato dell'archivio…): **tutti rilevati** (273 nella corsa completa; l'ultimo aveva un testo da modificare ambiguo, corretto e riprovato da solo) |
+
+Prove dell'archivio compresso: compressore (andata e ritorno su 1500 testi casuali, testi rovinati, flusso scritto a mano, tetto sull'uscita), formato in chiaro identico sotto soglia, riavvio con partita in corso, dati rovinati mai sovrascritti, **300 partite avanzate dentro un limite simulato di 2,6 milioni di caratteri** (in chiaro: 8 milioni), e uno scenario in Chromium (`s15`) con 48 partite che si salvano compresse, si rileggono dopo il ricaricamento, si modificano e restano con la meta in corso.
 
 Prove di affidabilità specifiche: backup → ripristino identico (eventi, posizioni, gruppi, statistiche); file ritoccato rifiutato; file ostile ripulito senza perdere la partita; riavvio a metà meta; memoria piena senza perdere i dati in memoria; conflitto fra due dispositivi (vince la più recente, l'altra versione resta in una copia di sicurezza); **100 partite avanzate**: 16 034 passaggi, archivio 2,65 MB, lettura 0,1 s, statistiche 0,1 s, analisi 0,13 s, esportazione di tutti i passaggi 0,26 s (su questa macchina di prova, non su un telefono).
 
