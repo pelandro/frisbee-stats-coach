@@ -255,6 +255,11 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Verifica:** corsa completa verde (318 unitari, 171/171 azioni, 99 screenshot, PWA 81, sicurezza 20, barra 37, vetro 47). Non provata su telefoni veri: checklist «Revisione UX/UI» in `docs/CHECKLIST-IPHONE.md`. Pubblicata (versione `31ebe701bb79`).
 - **Da fare (idee non ancora realizzate, in ordine di utilità):** scheda Passaggi della modalità avanzata più compatta (comandi del campo in una sola riga di icone, così Goal e Turnover restano sopra la piega); righe di stato a etichetta·valore anche in altre card; «⏱» che va a capo separato dal tempo nelle schede partita della home; rinomina dei gruppi di linea.
 
+## Analisi sul campo: tolte Classifiche e Rotazioni (richiesta dell'utente)
+- Le schede **Classifiche** (ridondanti con la tabella ordinabile) e **Rotazioni** (partecipazione, serie, ruolo derivato, cronologia delle formazioni, **gruppi di linea**) sono state rimosse dalla vista «Avanzate»: restano mappa di calore, play-by-play, confronto fra giocatori ed esportazione.
+- Insieme alle schede sono andati via: il modulo `27f-avanzata-rotazioni`, la funzione delle classifiche, le azioni `an_rs/an_rk/an_gr/an_gn/an_gd/an_ga/an_gs` e la riga dei **gruppi di linea a inizio meta** (si poteva gestire solo da lì: senza la scheda non si sarebbero più potuti eliminare). Il campo `lg` nelle squadre, se c'è, resta nei dati ma è ignorato.
+- Test: tolti quelli delle classifiche e delle rotazioni, lo scenario `s14` e i 19 difetti simulati relativi; baseline approvate con motivo. Ripristino: tag locale `checkpoint-prima-rimozione-classifiche-rotazioni`.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

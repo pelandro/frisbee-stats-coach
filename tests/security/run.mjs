@@ -13,7 +13,7 @@ const C = f => `"><img src=x id=pwn_${f} onerror="window.__x=1">`;
 // ---- dati di prova: tutto con id "normali", poi gli id e i campi vengono sostituiti con testi pericolosi
 const roster = makeRoster(8);
 const events = [{ id: eid(1), name: 'Torneo', cat: 'O', mode: 'grass', tmax: 2, team: tid(1) }];
-const teams = [{ id: tid(1), name: 'Open', cat: 'O', mode: 'grass', mem: roster.map(p => p.id), nums: { p1: 11, p2: 12 }, lg: [{ id: 'lg1', k: 'O', name: 'Attacco Alfa', p: ['p1', 'p2', 'p3', 'p4', 'p5'] }] }];
+const teams = [{ id: tid(1), name: 'Open', cat: 'O', mode: 'grass', mem: roster.map(p => p.id), nums: { p1: 11, p2: 12 }, lg: [{ id: 'lg1', k: 'O', name: 'Attacco Alfa', p: ['p1', 'p2', 'p3', 'p4', 'p5'] }] }];   // gruppi di linea: dati di una versione precedente, ormai ignorati dall'app (non si mostrano): devono restare innocui
 const games = [1, 2].map(k => Object.assign(genGame({ id: gid(k), name: 'vs Torino', roster, date: '20/10/2026', startTs: BASE_TS - k * 86400000, seed: 10 + k, nPoints: 10, ev: eid(1), day: 1, team: tid(1), marksP: 0.6 }), { notes: 'note', time: '10:30' }));
 games.push(Object.assign(toAvanzata(genGame({ id: gid(0), name: 'vs Live', roster, seed: 5, nPoints: 3, live: true, team: tid(1) }), { seed: 5, kmin: 1, kspan: 4 }), { notes: 'x' }));   // in corso, registrata in avanzato
 games.push(Object.assign(toAvanzata(genGame({ id: gid(4), name: 'vs Avanzata', roster, date: '20/10/2026', startTs: BASE_TS - 5 * 86400000, seed: 21, nPoints: 8, team: tid(1) }), { seed: 4, kmin: 1, kspan: 4 }), { notes: 'note', time: '10:30', hk: 25, fld: { L: 90, W: 35, Z: 16 } }));
@@ -38,7 +38,7 @@ const steps = h => [
   ['avanzate', () => h.act('view', 'a').catch(() => {})],
   ['partita-avanzata', () => h.page.evaluate(() => { const g = S.games.find(x => x.rec === 'a' && x.tend); if (g) { S.evId = null; S.gid = g.id; S.tab = 'stats'; render(); } })],
   ['avanzate-avanzata', () => h.act('view', 'a').catch(() => {})],
-  ['analisi-aperte', async () => { for (const k of ['anhm', 'anpb', 'ancp', 'anld', 'anrt', 'anex', 'legp']) await h.act('open', k).catch(() => {}); }],
+  ['analisi-aperte', async () => { for (const k of ['anhm', 'anpb', 'ancp', 'anex', 'legp']) await h.act('open', k).catch(() => {}); }],
   ['analisi-mappa-e-play', async () => { await h.act('an_hk', 'dep').catch(() => {}); await h.act('an_pp', '1').catch(() => {}); await h.act('an_ps', 'n').catch(() => {}); await h.act('an_cm', 'r').catch(() => {}); }],
   ['analisi-esporta', async () => { for (const k of ['sta', 'eve', 'pas', 'pos', 'jso']) await h.act('an_ex', k).catch(() => {}); }],
   ['report', () => h.act('rep').catch(() => {})], ['report-chiuso', () => h.act('repx').catch(() => {})],
@@ -69,20 +69,19 @@ async function inspect(h, label, hits) {
   await h.importFile('malevolo.json', fileFields, 'application/json');
   const st = await h.state();
   ok(st.games.length === 4 && st.roster.length === 8 && st.events.length === 1 && st.teams.length === 1, `A1: i dati con id buoni vengono importati davvero (${st.games.length} partite, ${st.roster.length} giocatori, ${st.events.length} evento, ${st.teams.length} squadra)`);
-  const hits = []; let notesShown = false, namesShown = false, anShown = false, fieldShown = false, grpShown = false;
+  const hits = []; let notesShown = false, namesShown = false, anShown = false, fieldShown = false;
   for (const [label, f] of steps(h)) {
     try { await f(); } catch (e) { /* schermata non raggiungibile con questi dati */ }
     await h.tick(80); await inspect(h, label, hits);
     const t = await h.page.evaluate(() => ({ n: [...document.querySelectorAll('textarea')].some(x => x.value.includes('pwn_notes')), g: document.body.innerHTML.includes('pwn_gname') }));
     notesShown = notesShown || t.n; namesShown = namesShown || t.g;
-    const av = await h.page.evaluate(() => ({ an: !!document.querySelector('[data-a=an_ex]') && !!document.querySelector('svg.fld'), live: !!document.querySelector('.card.avc svg.fld[data-a=av_f]'), grp: !!document.querySelector('[data-a=an_gr]') }));
-    anShown = anShown || av.an; fieldShown = fieldShown || av.live; grpShown = grpShown || av.grp;
+    const av = await h.page.evaluate(() => ({ an: !!document.querySelector('[data-a=an_ex]') && !!document.querySelector('svg.fld'), live: !!document.querySelector('.card.avc svg.fld[data-a=av_f]') }));
+    anShown = anShown || av.an; fieldShown = fieldShown || av.live;
   }
   ok(hits.length === 0, 'A1: nessun elemento iniettato in nessuna schermata' + (hits.length ? ': ' + hits.slice(0, 4).join(' | ') : ''));
   ok(namesShown, 'A1: prova di controllo: i nomi pericolosi (ripuliti) vengono davvero mostrati, come semplice testo');
   ok(anShown, 'A1: prova di controllo: le analisi della partita avanzata (mappa, esportazione) vengono davvero mostrate con i dati ripuliti');
   ok(fieldShown, 'A1: prova di controllo: il campo della partita avanzata in corso viene davvero mostrato');
-  ok(grpShown, 'A1: prova di controllo: i gruppi di linea nelle rotazioni vengono davvero mostrati');
   ok(notesShown, 'A1: prova di controllo: le note pericolose vengono mostrate come semplice testo (campo di testo)');
   ok(h.errors.filter(e => !/404/.test(e)).length === 0, 'A1: nessun errore nella pagina, compresi gli avvisi della Content-Security-Policy' + (h.errors.length ? ': ' + h.errors.slice(0, 2).join(' | ') : ''));
   const stored = JSON.parse(await h.page.evaluate(() => localStorage.getItem('ult-stats2') || '{}'));

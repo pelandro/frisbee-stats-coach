@@ -74,12 +74,10 @@ export default {
     await h.act('open', 'anpb'); await h.act('an_pp', '0'); await h.act('an_ps', 'n'); await h.act('an_ps', 'n'); await h.snap('analisi-play-passo-2'); await h.act('an_ps', 'e'); await h.snap('analisi-play-fine'); await h.act('an_ps', 'b'); await h.act('an_ps', 'r');
     await h.act('an_pl'); await h.tick(2000); await h.snap('analisi-play-riproduzione'); await h.act('an_pl'); await h.act('an_pp', '1'); await h.snap('analisi-play-meta-2');
     await h.act('open', 'ancp'); await h.snap('analisi-confronto-vuoto'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await h.act('an_cp', I[2]); await h.snap('analisi-confronto-barre'); await h.act('an_cm', 'r'); await h.snap('analisi-confronto-radar'); await h.act('an_cm', 'b');
-    await h.act('open', 'anld'); await h.snap('analisi-classifiche');
     // le righe che scorrono di lato (mete, giocatori, tipi, filtri) scorrono SOLO in orizzontale: il dito non può spostarle in verticale (prima i nomi «rimbalzavano»)
     const rows = await h.page.evaluate(() => [...document.querySelectorAll('.avy,.lbm+.chips,.secx')].map(e => ({ c: e.className, ox: getComputedStyle(e).overflowX, oy: getComputedStyle(e).overflowY })));
     assert.ok(rows.length >= 4, 'righe trovate: ' + rows.length);
     for (const r of rows) { assert.equal(r.oy, 'hidden', r.c); assert.equal(r.ox, 'auto', r.c); }
-    await h.act('open', 'anrt'); await h.snap('analisi-rotazioni'); await h.act('an_rs', 'max'); await h.act('an_rs', 'cur'); await h.snap('analisi-rotazioni-ordine');
     // esportazione dei dati delle analisi: un file per tocco, separatore scelto (Excel italiano o internazionale)
     await h.act('open', 'anex'); await h.snap('analisi-esporta');
     await h.act('an_sp', ','); await h.snap('analisi-esporta-internazionale'); await h.act('an_sp', ';');

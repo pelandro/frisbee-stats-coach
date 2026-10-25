@@ -483,3 +483,13 @@
 **Motivo:** Nuova partita: la sezione Evento compare solo dopo la scelta della squadra e mostra solo gli eventi di quella squadra (cambiando squadra l'evento dell'altra non resta); una partita in un evento senza squadra si crea dall'interno dell'evento; animazione d'ingresso della sezione
 - istantanee cambiate o nuove: 47/62 · rimosse: 45
 - 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 19_nuova-partita-beach, 20_partita-creata, 21_nuova-partita-annullata, 22_partita-conclusa, 23_partita-in-corso, 24_squadra, 25_squadra-open-a, 26_squadra-nuova, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti, 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_generali-open, 41_generali-avanzate, 42_vai-a-giocatori, 43_linee-terzetti-tutte, 44_connection-tutte, 45_generali-1-half, 46_generali-2-half, 47_generali-ctx-ao, 48_generali-ctx-az, 49_generali-ctx-do, 50_generali-ctx-dz, 51_generali-ordinate, 52_seleziona-partite, 53_nessuna-partita, 54_solo-evento, 55_filtro-per-gruppo, …
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Analisi sul campo: tolte le schede Classifiche e Rotazioni (richiesta dell'utente: le classifiche sono già nella tabella ordinabile); nessun'altra riga cambia
+- istantanee cambiate o nuove: 15/66 · rimosse: 6
+- 52_statistiche-avanzate, 53_statistiche-avanzate-legenda, 54_analisi-mappa, 55_analisi-mappa-partenze-di-un-giocatore, 56_analisi-mappa-difese, 57_analisi-play-passo-2, 58_analisi-play-fine, 59_analisi-play-riproduzione, 60_analisi-play-meta-2, 61_analisi-confronto-vuoto, 62_analisi-confronto-barre, 63_analisi-confronto-radar, 64_analisi-esporta, 65_analisi-esporta-internazionale, 66_analisi-esporta-fatto
+
+## 2026-10-25 · s13-cambio-modalita
+**Motivo:** Analisi sul campo: tolte le schede Classifiche e Rotazioni (richiesta dell'utente: le classifiche sono già nella tabella ordinabile); nessun'altra riga cambia
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate

@@ -96,19 +96,6 @@ test('confronto: ogni valore con il suo numeratore e denominatore; denominatore 
   assert.equal(r.length, A.TRK_CM.length); assert.deepEqual(A.trkCmp(rows, P, []).map(x => x.vals), A.TRK_CM.map(() => []));
 });
 
-test('classifiche: ordinate, con il campione; i campioni piccoli non entrano nelle percentuali; chi ha 0 non è «primo»', () => {
-  const { P } = S.trkStatG(G1);
-  assert.deepEqual(A.trkLeaders(rows, P, 'g').map(x => x.id), ['a']); assert.deepEqual(A.trkLeaders(rows, P, 'df').map(x => x.id), ['b', 'c']);   // b: 1 su 2 mete (0,5) davanti a c: 1 su 3 — i conti «per meta» NON sono la classifica: qui conta il numero
-  assert.deepEqual(A.trkLeaders(rows, P, 'tc').map(x => [x.id, x.num, x.sam]), [['a', 3, 3], ['b', 2, 3], ['c', 2, 3], ['d', 2, 3]]);
-  assert.deepEqual(A.trkLeaders(rows, P, 'cmp'), []);                                                                  // nessuno ha almeno 10 lanci
-  assert.deepEqual(A.trkLeaders(rows, P, 'ric'), []);                                                                  // nessuno ha almeno 5 ricezioni+drop
-  assert.deepEqual(A.trkLeaders(rows, P, 'x'), []);
-  const big = { a: { lc: 9, lt: 10, mp: 5, rc: 5, rd: 0, hc: 2, hn: 3, tc: 7 }, b: { lc: 10, lt: 12, mp: 5, rc: 6, rd: 1, hc: 0, hn: 3, tc: 9 }, c: { lc: 5, lt: 5, mp: 1, rc: 1, rd: 0, hc: 1, hn: 1, tc: 1 } };
-  const L = A.trkLeaders(rows.slice(0, 3), big, 'cmp'); assert.deepEqual(L.map(x => x.id), ['a', 'b']);                 // c (5 lanci) escluso anche con 100 %
-  assert.ok(L[0].pct && L[0].v === .9);
-  assert.deepEqual(A.trkLeaders(rows.slice(0, 3), big, 'tc', 2).map(x => x.id), ['b', 'a']);
-});
-
 // ---- schede e azioni (dentro l'app caricata) ----
 import { loadApp } from './helpers/load-original.mjs';
 import { emptyGame, makeRoster } from '../fixtures/builders.mjs';
@@ -118,7 +105,7 @@ const ros = makeRoster(8).slice(0, 7).map((p, i) => Object.assign({}, p, { id: P
 const mkG = (id, points, extra = {}) => Object.assign(emptyGame({ id, name: 'Partita ' + id, roster: ros, ids: PL }), { points: JSON.parse(JSON.stringify(points)), first: 'O', tend: 1 }, extra);
 const load = games => app.setS({ roster: ros, games, events: [], teams: [], gid: games[0].id, tab: 'stats' });
 const J = code => JSON.parse(app.ev('JSON.stringify(' + code + ')'));
-const reset = () => { app.ev('UI.AN.hk="arr";UI.AN.hw=null;UI.AN.pi=0;UI.AN.st=0;UI.AN.play=false;UI.AN.cp=[];UI.AN.cm="b";UI.T.o="r";["anhm","anpb","ancp","anld"].forEach(k=>{delete OPEN[k]})'); };
+const reset = () => { app.ev('UI.AN.hk="arr";UI.AN.hw=null;UI.AN.pi=0;UI.AN.st=0;UI.AN.play=false;UI.AN.cp=[];UI.AN.cm="b";UI.T.o="r";["anhm","anpb","ancp"].forEach(k=>{delete OPEN[k]})'); };
 const act = (a, v, withGame = true) => app.ev(`anAct(${JSON.stringify(a)},${JSON.stringify(v)},${withGame ? 'G()' : 'null'})`);
 const hh = () => app.ev('anHtml(G())');
 
@@ -151,7 +138,7 @@ test('schede: compaiono solo con possessi tracciati; chiuse non mostrano nulla; 
   load([mkG('g2', [pt('O', [E.goal('a', 'b', 'n')], null)])]); reset(); assert.equal(hh(), '');
   load([mkG('g1', G1.points)]); reset();
   const h = hh();
-  ['anhm', 'anpb', 'ancp', 'anld'].forEach(k => assert.match(h, new RegExp(`data-a='open' data-v='${k}' aria-expanded="false"`)));
+  ['anhm', 'anpb', 'ancp'].forEach(k => assert.match(h, new RegExp(`data-a='open' data-v='${k}' aria-expanded="false"`)));
   assert.doesNotMatch(h, /class="fld"|class="chip/);                                                    // chiuse: nessun contenuto
 });
 
@@ -204,13 +191,4 @@ test('confronto: scelta, barre con valori e campione, «pochi dati», radar con 
   assert.match(h, /class="rp rp0" points="[^"]*79\.4,33\.0[^"]*"/); assert.match(h, /class="rp rp1" points="[^"]*79\.4,33\.0[^"]*"/);   // asse «assist»: entrambi pari al massimo (0,25) → sul bordo esterno (raggio 34) assert.match(h, /Ogni asse va da 0 al valore più alto fra i giocatori scelti/); assert.match(h, /class="radar"/);
   assert.equal((h.match(/<text class="rl"/g) || []).length, 6);
   act('an_cp', 'a'); assert.match(hh(), /Scegli almeno 2 giocatori/);
-});
-
-test('classifiche: i primi con il campione; le percentuali solo oltre la soglia minima; nessuna scheda vuota', APP_ONLY, () => {
-  load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anld=true');
-  const h = hh();
-  assert.match(h, /<b>Goal<\/b>.*?1\. .*Giocatore B<small>4 mete giocate<\/small><\/div><div class="kv"><b>1<\/b>/);   // gol di b (meta 3, semplice) e di e: pari, in ordine di rosa
-  assert.match(h, /<b>Assist<\/b>.*?1\. .*Giocatore A<small>4 mete giocate/);
-  assert.match(h, /<b>Tocchi<\/b>/); assert.doesNotMatch(h, /<b>Lanci completati<\/b>/); assert.doesNotMatch(h, /<b>Presa<\/b>/);   // nessuno ha abbastanza lanci
-  assert.doesNotMatch(h, /NaN|undefined/);
 });

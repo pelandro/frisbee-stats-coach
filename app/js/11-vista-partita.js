@@ -12,7 +12,6 @@ import {lineup} from './28-vista-linea.js';
 import {tmoWhy} from './29-regole-varie.js';
 import {trkLive} from './05a-avanzata-stato.js';
 import {trkCard} from './33a-avanzata-campo.js';
-import {anGrpRow} from './27e-avanzata-vista-analisi.js';
 
 export function gameHtml(g){
  if(g.tend)return finishedHtml(g);
@@ -28,7 +27,7 @@ export function gameHtml(g){
   const lp=n?g.points[n-1]:null,lastL=lp?(lp.field&&lp.field.length?lp.field:startLine(lp)).filter(id=>g.roster.some(p=>p.id===id)):[],same=lastL.length===g.sel.length&&lastL.every(id=>g.sel.includes(id));
   const lq=(lastL.length&&!same)||g.sel.length?`<div class="chips lnq">${lastL.length&&!same?`<button class="chip" data-a="sellast">🔄 Stessa linea della meta ${n}</button>`:''}${g.sel.length?`<button class="chip alt" data-a="selclr">✕ Svuota</button>`:''}</div>`:'';
   h+=`${capHit?`<div class="card"><b>Punteggio massimo raggiunto (${g.cap||15})</b><div class="mu">La partita è finita. Se hai sbagliato qualcosa, usa Annulla qui sotto.</div><button class="big pri mt12" data-a="endg">Termina partita</button></div>`:''}<div class="card"><b>${n?'Prossima meta':'Inizio partita'}: si parte in</b>${n?`<div class="mu">${hh?'Half: possesso cambiato':sc(g.points[n-1])?'Avete segnato: tirate voi il pull, si parte in difesa':'Hanno segnato: si parte in attacco'}</div>`:''}<div class="row segc mt8"><button data-a="typ" data-v="O"${offA(n&&wTyp,st==='O'?'on':'')}>🏃 Attacco</button><button data-a="typ" data-v="D"${offA(n&&wTyp,st==='D'?'on':'')}>🛡 Difesa</button></div>${n&&g.half==null?'<button data-a="half" class="mt8 w100">Segna half (cambio possesso)</button>':''}${hh?'<button data-a="half" class="mt8 w100">Annulla half</button>':''}</div>
-  <h2>Meta ${n+1}: chi gioca? (${g.sel.length}/${needN(g)})</h2>${lq}${anGrpRow(g)}${UI.msg?`<p class="red">${UI.msg}</p>`:''}${mixCard(g)}${lineup(g,st)}
+  <h2>Meta ${n+1}: chi gioca? (${g.sel.length}/${needN(g)})</h2>${lq}${UI.msg?`<p class="red">${UI.msg}</p>`:''}${mixCard(g)}${lineup(g,st)}
   <div style="height:10px"></div><button data-a="start"${offA(stOk?'':stL,'big pri stick')}>${stL}</button>`;
  }else{
   const c=g.cur,i=g.points.length;

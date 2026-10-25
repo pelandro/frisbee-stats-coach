@@ -119,7 +119,6 @@ Anche qui: finora provate solo in Chromium simulato.
 - [ ] **Mappa di calore**: si apre e si chiude con un tocco, si cambia tipo (arrivi, partenze, assist, turnover, difese, huck, pull), la scritta «N eventi con posizione su M» c'è; con il campo girato la mappa segue
 - [ ] **Play-by-play**: ◀ ▶ ⏮ ⏭ avanzano di un passo; **Riproduci** muove il disco (un passo ogni ~1 s) e si ferma da solo; cambiando scheda o partita si ferma
 - [ ] **Confronto** fra 2–4 giocatori (barre e radar): leggibile anche con 4 nomi lunghi; nessun «punteggio» complessivo
-- [ ] **Rotazioni**: «salva questa linea come gruppo» a inizio meta; a inizio meta successiva un tocco sul gruppo sceglie i suoi giocatori; il gruppo viaggia con la squadra dopo una sincronizzazione su un secondo dispositivo
 - [ ] **📤 Esporta dati**: ogni tasto (statistiche, eventi, passaggi, possessi, JSON) apre il **foglio di condivisione** (iPhone) o scarica il file (Android/computer); *Salva su File* / *Numbers* / *Excel*: accenti, apostrofi (D'Angelo) e numeri leggibili con «Excel italiano (;)»; se i numeri compaiono con il punto, prova «Internazionale (,)»
 - [ ] Un giocatore con il nome che comincia con `=` o `-` (prova) compare nel foglio come **testo** (con un apice davanti), mai come formula
 - [ ] Nelle statistiche generali l'esportazione include solo le partite incluse nella pagina

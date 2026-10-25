@@ -115,3 +115,7 @@
 ## 2026-10-25 · screenshot
 **Motivo:** Nuova partita: la sezione Evento compare solo dopo la scelta della squadra (senza squadra il modulo è più corto)
 - immagini cambiate: 6 ([dark|light|wide] 05_nuova-partita.png, [dark|light|wide] 26_avanzata-nuova-partita.png); gli altri file rigenerati dall'esecuzione (sfocatura entro la tolleranza) sono stati lasciati com'erano.
+
+## 2026-10-25 · screenshot
+**Motivo:** Analisi sul campo: tolte le schede Classifiche e Rotazioni (richiesta dell'utente: le classifiche sono già nella tabella ordinabile); nessun'altra riga cambia (le due pagine a schermo intero sono più corte di 168 px: le due schede)
+- immagini cambiate: 2 ([light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png); gli altri file rigenerati dall'esecuzione (sfocatura entro la tolleranza) sono stati lasciati com'erano.

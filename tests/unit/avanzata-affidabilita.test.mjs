@@ -12,7 +12,7 @@ const J = x => JSON.parse(JSON.stringify(x));
 const roster = makeRoster(10), ids = roster.map(p => p.id);
 const mk = (k, o = {}) => genGame(Object.assign({ id: gid(k), name: 'vs ' + k, roster, date: '20/10/2026', startTs: BASE_TS - k * 86400000, seed: 30 + k, nPoints: 8 }, o));
 const adv = (k, o = {}, g = {}) => Object.assign(toAvanzata(mk(k), Object.assign({ seed: k, kmin: 1, kspan: 5 }, o)), { u: 1000 + k }, g);
-const TEAMS = () => [{ id: 't1', name: 'Open A', mem: ids, nums: {}, lg: [{ id: 'lg1', k: 'O', name: 'Attacco A', p: ids.slice(0, 7) }, { id: 'lg2', k: 'D', name: 'Difesa A', p: ids.slice(3, 10) }] }];
+const TEAMS = () => [{ id: 't1', name: 'Open A', mem: ids, nums: {} }];
 const STATE = games => ({ roster, games, events: [], teams: TEAMS(), tmv: 1, schema: 3, ru: 1000 });
 const bytes = c => Buffer.from(c, 'utf8');
 const file = (name, content) => ({ name, type: 'application/json', size: content.length, text: async () => content, arrayBuffer: async () => { const b = bytes(content); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); } });
@@ -21,7 +21,7 @@ const stats = app => J(app.ev('trkStatAll(S.games)'));
 const advCount = g => g.points.concat(g.cur ? [g.cur] : []).flatMap(p => p.events).filter(e => e.t === 'ps').length;
 
 // ---- backup e ripristino ----
-test('backup → ripristino: partite avanzate (anche con cambio di modalità), gruppi di linea e statistiche dei passaggi tornano identici', APP_ONLY, async () => {
+test('backup → ripristino: partite avanzate (anche con cambio di modalità) e statistiche dei passaggi tornano identici', APP_ONLY, async () => {
   const a = loadApp({ state: STATE([adv(1), adv(2, { from: 4 }), mk(3)]) });
   assert.ok(advCount(a.S().games[0]) > 10 && advCount(a.S().games[1]) > 0 && advCount(a.S().games[2]) === 0);
   const b = loadApp(), c = await prep(b, file('b.json', JSON.stringify(a.ev('backupBuild()'))));
@@ -29,7 +29,6 @@ test('backup → ripristino: partite avanzate (anche con cambio di modalità), g
   b.sb.__c = c; b.ev('impRestore(__c)');
   assert.deepEqual(b.S().games.map(g => g.points), a.S().games.map(g => g.points));                          // eventi, coordinate, id e tempi: identici
   assert.deepEqual(b.S().games.map(g => [g.rec, g.rv, g.sq, g.fld, g.hk, g.ty]), a.S().games.map(g => [g.rec, g.rv, g.sq, g.fld, g.hk, g.ty]));
-  assert.deepEqual(b.S().teams[0].lg, TEAMS()[0].lg);                                                            // i gruppi di linea viaggiano con la squadra
   assert.deepEqual(stats(b), stats(a));                                                                          // e le statistiche dei passaggi tornano uguali
   assert.ok(stats(b).T.tc > 0);
   // «Unisci» su un archivio che ha già le partite non cambia nulla né duplica
@@ -47,7 +46,7 @@ test('file ostile: campi avanzati con testi pericolosi o valori assurdi si ripul
   const g = adv(1), evil = '"><img src=x onerror=window.__x=1>', pt = g.points[0], ps = pt.events.filter(e => e.t === 'ps');
   ps[0].c = evil; ps[1].y = evil; ps[2].r = evil; ps[3].q = evil; ps[3].d = -5; ps[4].c = 'zz'; ps[4].y = 'xx';
   g.fld = { L: evil, W: 1e9, Z: -3 }; g.hk = evil; g.ty = 7; g.sq = 'x'; g.points[1].ra = evil; g.points[1].rz = -1;
-  const t = TEAMS(); t[0].lg[0].name = evil; t[0].lg[0].id = evil; t[0].lg[1].p = [evil, 'p1', 'p1'];
+  const t = TEAMS();
   const file0 = JSON.stringify({ v: 1, roster, events: [], teams: t, pf: {}, games: [g] });
   const app = loadApp(), c = await prep(app, file('evil.json', file0));
   assert.equal(c.games.length, 1); assert.ok(c.fields > 0);
@@ -55,7 +54,6 @@ test('file ostile: campi avanzati con testi pericolosi o valori assurdi si ripul
   app.sb.__c = c; app.ev('impRestore(__c);normS()');                                                             // come fa l'app dopo un'importazione (impAfter)
   const S = app.S(), gg = S.games[0]; assert.ok(gg);
   assert.doesNotMatch(JSON.stringify(S), /[<>]/);
-  assert.deepEqual(S.teams[0].lg.map(x => x.id), ['lg2']); assert.deepEqual(S.teams[0].lg[0].p, ['p1']);        // il gruppo senza id valido si toglie, quello rimasto non ha giocatori doppi
   assert.deepEqual([gg.fld, gg.hk, gg.ty, gg.sq === undefined || Number.isInteger(gg.sq)], [undefined, undefined, undefined, true]);   // misure, soglia, tipo di lancio e contatore assurdi si tolgono
   assert.equal(gg.points[1].ra, undefined); assert.equal(gg.points[1].rz, undefined);
   const e = gg.points[0].events.filter(x => x.t === 'ps'); assert.equal(e[0].c, undefined); assert.equal(e[1].y, undefined); assert.equal(e[4].c, undefined); assert.equal(e[4].y, undefined);   // coordinate e tipo non validi si tolgono, il passaggio resta
@@ -123,14 +121,6 @@ test('conflitto su una partita avanzata: vince la modifica più recente (passagg
   assert.equal(b.pending(), 0);
   // la statistica dei passaggi è la stessa sui due dispositivi dopo la sincronizzazione
   await a.sync(); assert.deepEqual(stats(b.app), stats(a.app));
-});
-
-test('gruppi di linea: viaggiano con la squadra fra due dispositivi (rinomina compresa nella versione più recente)', APP_ONLY, async () => {
-  const fake = new FakeSupabase(), a = device(fake, { state: STATE([adv(1)]) }); await a.login(); await a.sync();
-  const b = device(fake); await b.login(); await b.sync();
-  assert.deepEqual(b.S().teams[0].lg, TEAMS()[0].lg);
-  a.edit(`TM('t1').lg=TM('t1').lg.concat([{id:'lg3',k:'O',name:'Attacco B',p:['p1','p2','p3']}]);S.tmv=(S.tmv||1)+1`); await a.sync(); await b.sync();
-  assert.equal(b.S().teams[0].lg.length, 3); assert.equal(b.S().teams[0].lg[2].name, 'Attacco B');
 });
 
 // ---- prestazioni e peso ----
