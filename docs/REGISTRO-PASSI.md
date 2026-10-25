@@ -266,6 +266,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Interfaccia:** il punto in attesa diventa **verde** quando è nell'end zone avversaria e il testo di aiuto dice «🎯 End zone avversaria: tocca chi ha segnato».
 - **Test:** 5 test nuovi (meta con un tocco, confine e misure del beach, end zone propria e turnover non toccati, casi senza portatore/correzione/modalità semplice, testo e punto verde); scenario golden `s12` con 2 istantanee nuove (68 totali) e baseline approvata con motivo.
 
+**Pubblicazione** (su richiesta dell'utente: tolte Classifiche e Rotazioni + regola dell'end zone, insieme): versione `2c41b6bc91b3` (commit `063ca65` su `gh-pages`, dal commit `aa6ff79` di `sviluppo`, unito dai rami `rimozione-classifiche-rotazioni` e `meta-in-end-zone` con avanzamento semplice). Prima: corsa completa verde (311 unitari, 164/164 azioni, 99 screenshot, PWA 81, barra 37, vetro 47, sicurezza); i 260 difetti simulati sono tutti rilevati; aggiornamento provato da `77964562ca59` (stessi dati, anche senza rete). Nella prima corsa il test visivo ha segnalato la solita sfocatura instabile del vetro (`wide/14_generali`, solo dentro la barra delle schede): due corse successive sono passate. Il sito pubblico **non** è stato aperto dal sandbox (rete bloccata): da controllare sul telefono (Impostazioni → Salvataggio → «Versione dell'app: 2c41b6bc»). Per tornare alla versione precedente: `git checkout -b ripristino 675d957 && npm run publish:pages && git checkout sviluppo`.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
