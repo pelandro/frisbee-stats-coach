@@ -21,6 +21,7 @@ const G1 = game([
   pt('O', [E.goal('b', 'c', 'n')], null),
   pt('O', [ps('a', 'b', [100, 500, 150, 500]), withC(E.to('c', 'p'), [300, 500]), E.them()])
 ]);
+const rects = h => (h.match(/<rect class="hm"/g) || []).length;
 const cellAt = (h, x, y) => h.cells[Math.min(7, Math.floor(y / 1000 * 8))][Math.min(15, Math.floor(x / 1000 * 16))];
 
 test('heatmap: arrivi dei lanci completati — solo quelli con posizione entrano nella griglia, il totale è sempre mostrato', () => {
@@ -50,7 +51,11 @@ test('heatmap: partenze, assist, turnover (drop al ricevitore), huck, difese, pu
   const la = A.trkHeat([G1], { k: 'lanci', who: 'a' });          // frecce dei lanci di a: partenza → arrivo, solo se si sanno entrambe
   assert.equal(la.cells.flat().reduce((x, y) => x + y, 0), 0);   // niente griglia
   assert.equal(la.n, la.arrows.length); assert.ok(la.tot >= la.n && la.n >= 1);
-  assert.ok(la.arrows.every(r => r.s.length === 2 && r.e.length === 2 && typeof r.ok === 'boolean'));
+  assert.ok(la.arrows.every(r => r.s.length === 2 && r.e.length === 2 && typeof r.bad === 'boolean'));
+  const hkA = A.trkHeat([G1], { k: 'hk' }); assert.deepEqual([hkA.n, hkA.tot, hkA.arrows.length], [1, 1, 1]); assert.equal(hkA.cells.flat().reduce((x, y) => x + y, 0), 0);   // huck: freccia partenza → arrivo (b→c, 40 m), niente celle
+  assert.deepEqual(hkA.arrows[0], { s: [300, 500], e: [700, 500], bad: false });
+  const lb = A.trkHeat([G1], { k: 'lanci', who: 'b' }); assert.equal(lb.arrows.length, 2); assert.ok(lb.arrows.every(r => r.bad === false));   // il lancio di b non preso da c (drop) NON è un errore di lancio: freccia normale
+  assert.equal(A.trkHeat([G1], { k: 'lanci', who: 'd' }).arrows.filter(r => r.bad).length, 1);                                                    // d ha sbagliato un lancio (errore di lancio): freccia arancione
   assert.deepEqual(A.trkHkFor(null), ['arr', 'dep', 'goal', 'ass', 'to', 'blk', 'hk', 'pull']); assert.deepEqual(A.trkHkFor('a'), ['arr', 'lanci', 'goal', 'ass', 'to', 'blk', 'hk', 'pull']);
   assert.equal(A.trkHkFix('dep', 'a'), 'lanci'); assert.equal(A.trkHkFix('lanci', null), 'dep'); assert.equal(A.trkHkFix('to', 'a'), 'to');
   const to = A.trkHeat([G1], { k: 'to' }); assert.deepEqual([to.n, to.tot], [2, 2]);
@@ -154,22 +159,24 @@ test('schede: compaiono solo con possessi tracciati; chiuse non mostrano nulla; 
 test('mappa di calore: una cella per ogni evento con posizione, i numeri, il totale, le zone; per giocatore e per tipo', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anhm=true');
   let h = hh();
-  assert.equal((h.match(/<rect class="hm"/g) || []).length, 6); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
+  assert.ok(rects(h) > 6, 'densità liscia: più riquadri fini che eventi'); assert.match(h, /<filter id="hmb"/); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
   assert.match(h, /<b>6<\/b> eventi con posizione su <b>7<\/b> \(gli altri non hanno la posizione/);
   assert.match(h, /aria-label="End zone che attacchiamo 17%, zona centrale 67%, end zone che difendiamo 17%"/); assert.match(h, /Difendiamo <b>17%<\/b><\/span><span>Centro <b>67%<\/b><\/span><span>Attacchiamo <b>17%<\/b>/);   // barra delle zone
-  assert.match(h, /ogni riquadro colorato = 1 evento/);
+  assert.match(h, /<span>meno<\/span><i class="hmbar"><\/i><span>più eventi<\/span>/); assert.doesNotMatch(h, /i numeri sono gli eventi del riquadro/);
   assert.match(h, /data-a="an_hk" data-v="arr" aria-pressed="true"/); assert.match(h, /data-a="an_hw" data-v="" aria-pressed="true"/);
   act('an_hk', 'ass'); act('an_hw', 'a'); h = hh();
-  assert.equal((h.match(/<rect class="hm"/g) || []).length, 1); assert.match(h, /<b>1<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /gli altri non hanno/);
-  act('an_hk', 'pull'); act('an_hw', ''); h = hh(); assert.equal((h.match(/<rect class="hm"/g) || []).length, 0); assert.match(h, /<b>0<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /class="zb"/);   // nessuna mappa, nessuna percentuale
+  assert.ok(rects(h) > 0); assert.match(h, /<b>1<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /gli altri non hanno/);
+  act('an_hk', 'pull'); act('an_hw', ''); h = hh(); assert.equal(rects(h), 0); assert.match(h, /<b>0<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /class="zb"/);   // nessuna mappa, nessuna percentuale
   app.ev('UI.T.o="u"'); act('an_hk', 'arr'); h = hh(); assert.match(h, /viewBox="0 0 37 100"/);          // il campo si gira come nel resto dell'app
   app.ev('UI.T.o="r"'); act('an_hk', 'goal'); act('an_hw', ''); h = hh();                                   // mete: dove si segna
-  assert.equal((h.match(/<rect class="hm"/g) || []).length, 1); assert.match(h, /<b>1<\/b> eventi con posizione su <b>2<\/b>/);
+  assert.ok(rects(h) > 0); assert.match(h, /<b>1<\/b> eventi con posizione su <b>2<\/b>/);
   act('an_hk', 'dep'); act('an_hw', 'a'); h = hh();                                                          // un giocatore: «Lanci (partenze)» diventa «Lanci», con le frecce
   assert.match(h, /data-a="an_hk" data-v="lanci" aria-pressed="true"><i class="hkd"><\/i>Lanci</); assert.doesNotMatch(h, /data-v="dep"/);
-  assert.equal((h.match(/<rect class="hm"/g) || []).length, 0); assert.match(h, /<line class="fp fpa/); assert.match(h, /lanci con partenza e arrivo su <b>\d+<\/b>/);
+  assert.equal(rects(h), 0); assert.match(h, /<line class="fp fpa/); assert.match(h, /lanci con partenza e arrivo su <b>\d+<\/b>/);
   assert.match(h, /Cosa mostrare/); assert.match(h, /chips avy avw/);                                         // le scelte vanno a capo (nessuna tagliata)
   act('an_hw', 'a'); h = hh(); assert.match(h, /data-a="an_hk" data-v="dep" aria-pressed="true"><i class="hkd"><\/i>Lanci \(partenze\)</);   // tornando alla squadra
+  act('an_hk', 'hk'); act('an_hw', ''); h = hh();                                                           // huck: frecce partenza → arrivo, anche per la squadra, con la legenda dei colori
+  assert.equal(rects(h), 0); assert.match(h, /<line class="fp fpa"/); assert.match(h, /huck con partenza e arrivo su <b>1<\/b>/); assert.match(h, /errore di lancio o difesa avversaria/); assert.doesNotMatch(h, /class="zb"/);
   assert.match(h, /Heat map|Prese/); assert.doesNotMatch(h, /Arrivi dei lanci|Partenze dei lanci/);
 });
 
@@ -250,4 +257,14 @@ test('PDF di fine partita: mappa di calore di turnover e difese solo per la sing
   g.points.forEach(p => p.events.forEach(e => delete e.c));
   app.setS({ roster, games: [g], events: [], teams: [], gid: null, tab: 'home' });
   assert.equal((app.ev(`repDoc('g1')`).match(/data-k='hm'/g) || []).length, 0);        // senza posizioni niente sezione vuota
+});
+
+test('sfumatura della heat map: la massa si conserva, il picco sta sul punto, i lati lunghi del campo pesano per i metri', () => {
+  const cells = Array.from({ length: 24 }, () => new Array(48).fill(0)); cells[12][24] = 4;
+  const S2 = A.trkSoft(cells, 100, 37, 3.5), tot = S2.cells.flat().reduce((x, y) => x + y, 0);
+  assert.ok(Math.abs(tot - 4) < 1e-6, 'massa conservata: ' + tot);
+  assert.equal(S2.cells[12][24], S2.max); assert.ok(S2.cells[12][22] > 0 && S2.cells[12][22] < S2.max); assert.ok(S2.cells[0][0] < 1e-6);   // scende piano piano e lontano è zero
+  const wide = S2.cells[12].filter(v => v > S2.max * 0.1).length, tall = S2.cells.map(r => r[24]).filter(v => v > S2.max * 0.1).length;
+  assert.ok(wide >= 3 && tall >= 3);
+  assert.deepEqual(A.trkSoft([], 100, 37, 3).cells, []);                                              // griglia vuota: nessun errore
 });

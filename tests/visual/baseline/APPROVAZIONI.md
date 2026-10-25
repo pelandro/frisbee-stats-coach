@@ -154,3 +154,8 @@
 **Motivo:** Lato di partenza nel form, radar nella scheda giocatore, esporta dati in Esporta, colori coerenti
 - immagini cambiate o nuove: 9/99
 - [light] 13_scheda-giocatore.png, [light] 26_avanzata-nuova-partita.png, [light] 30_avanzata-dati-partita.png, [light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png, [dark] 13_scheda-giocatore.png, [dark] 26_avanzata-nuova-partita.png, [wide] 13_scheda-giocatore.png, [wide] 26_avanzata-nuova-partita.png
+
+## 2026-10-25 · screenshot
+**Motivo:** Heat map con sfumatura liscia e legende
+- immagini cambiate o nuove: 1/99
+- [light] 32_avanzata-analisi.png

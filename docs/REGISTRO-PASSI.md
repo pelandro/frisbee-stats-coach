@@ -303,6 +303,11 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Esporta dati**: i file CSV/JSON dei passaggi stanno nella sezione «Esporta» (con PDF e testo), non più sotto le analisi.
 - **Colori coerenti con l'app**: turnover arancione, difesa blu, goal (e assist) verde, pull indaco; frecce dei lanci non riusciti arancioni; campo smorzato nella heat map per far risaltare i colori.
 
+## Heat map: frecce per huck e lanci, sfumatura, barra fissa (richiesta dell'utente; ramo `heat-frecce-huck`)
+- **Huck** (squadra e giocatore): una freccia dalla partenza all'arrivo di ogni lancio che avanza almeno la soglia, completato o no. **Lanci e huck**: freccia arancione solo per errore di lancio o difesa avversaria; un lancio non preso per un errore di ricezione (drop) resta bianco. Vale anche per il play-by-play. Legenda dei colori sotto la mappa.
+- **Sfumatura**: densità liscia (ogni evento è una macchia gaussiana di ~3,5 m, griglia fine 48 × 24, più scura dove si sommano; scala relativa al picco), con i numeri esatti dei riquadri da 2 eventi in su.
+- **Barra Base/Avanzate** fissata in alto: lascia passare i tocchi fuori dal suo pulsante, così i comandi che si vedono sotto (es. «Cosa mostrare») si possono toccare.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
