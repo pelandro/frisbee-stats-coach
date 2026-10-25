@@ -131,7 +131,7 @@ document.addEventListener('click',ev=>{
  else if(a==='evdel'){if(S.events.some(e=>e.id===v))UI.CFM=mkCfm('evdel',v)}
  else if(a==='nff')S.nf.first=v;
  else if(a==='nfcat')S.nf.cat=v;
- else if(a==='nftm'){S.nf.team=v||null;const T=TM(v);if(T)applyTm(S.nf,T);else S.nf.sel=S.roster.map(p=>p.id);applyEv(S.nf,S.events.find(e=>e.id===S.nf.ev))}
+ else if(a==='nftm'){S.nf.team=v||null;const T=TM(v);if(T)applyTm(S.nf,T);else S.nf.sel=S.roster.map(p=>p.id);{const e=S.events.find(x=>x.id===S.nf.ev);if(S.nf.ev&&(!e||e.team!==S.nf.team)){S.nf.ev=null;S.nf.day=1}}applyEv(S.nf,S.events.find(e=>e.id===S.nf.ev))}   /* un evento di un'altra squadra non resta scelto */
  else if(a==='nfm'){S.nf.mode=v;S.nf.tmax=v==='beach'?1:2}
  else if(a==='nfr'){if(v==='a')S.nf.rec='a';else delete S.nf.rec}
  else if(a==='nft')S.nf.tmax=Math.max(0,Math.min(2,S.nf.tmax+(v==='+'?1:-1)));

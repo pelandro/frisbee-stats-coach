@@ -5,29 +5,15 @@
 <input id="nn" placeholder="Nome partita (es. vs Torino)" value="" autocomplete="off">
  <b class="lb">Squadra</b>
 <div class="grid">
-<button data-a="nftm" data-v="" class="">Nessuna</button>
+<button data-a="nftm" data-v="" class="on">Nessuna</button>
 <button data-a="nftm" data-v="t1792396800000" class="">Open A</button>
-<button data-a="nftm" data-v="t1792310400000" class="on">Mixed B</button>
+<button data-a="nftm" data-v="t1792310400000" class="">Mixed B</button>
 </div>
- <b class="lb">Evento</b>
-<div class="grid">
-<button data-a="nfe" data-v="" class="">Nessuno</button>
-<button data-a="nfe" data-v="e1792396800000" class="on">Torneo di Roma</button>
-<button data-a="nfe" data-v="e1792310400000" class="">Beach Cup</button>
-</div>
-<div class="stpr mt12">
-<b>Giorno del torneo · Day 3</b>
-<div class="stp">
-<button data-a="nfd" data-v="-">−</button>
-<i>
-</i>
-<button data-a="nfd" data-v="+">+</button>
-</div>
-</div>
+ 
  <b class="lb">Categoria</b>
 <div class="row segc">
-<button data-a="nfcat" data-v="O" class="">Open</button>
-<button data-a="nfcat" data-v="M" class="on">Mixed</button>
+<button data-a="nfcat" data-v="O" class="on">Open</button>
+<button data-a="nfcat" data-v="M" class="">Mixed</button>
 </div> <b class="lb">Tipo di partita</b>
 <div class="row segc tall">
 <button data-a="nfm" data-v="grass" class="">
@@ -39,7 +25,7 @@
 </svg>Grass<br>
 <span class="fs12">7v7 · fino a 15</span>
 </button>
-<button data-a="nfm" data-v="beach" class="on">
+<button data-a="nfm" data-v="beach" class="">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="4">
 </circle>
@@ -79,14 +65,14 @@
 <path d="M13 6l6 6-6 6">
 </path>
 </svg>Attacco</button>
-<button data-a="nff" data-v="D" class="on">
+<button data-a="nff" data-v="D" class="">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>Difesa</button>
 </div>
  <div class="stpr mt12">
-<b>Timeout per squadra · 0</b>
+<b>Timeout per squadra · 2</b>
 <div class="stp">
 <button data-a="nft" data-v="-">−</button>
 <i>
@@ -94,9 +80,10 @@
 <button data-a="nft" data-v="+">+</button>
 </div>
 </div>
- <b class="lb">Giocatori presenti (9)</b>
+<div class="mu" style="margin:4px 0 0;font-size:13px">Massimo 2 a partita: al massimo 1 per squadra in ogni tempo.</div>
+ <b class="lb">Giocatori presenti (10)</b>
 <div class="grid">
-<button data-a="nfs" data-v="p1" class="">#1 Anna</button>
+<button data-a="nfs" data-v="p1" class="on">#1 Anna</button>
 <button data-a="nfs" data-v="p2" class="on">#2 Bruno</button>
 <button data-a="nfs" data-v="p3" class="on">#3 Carla</button>
 <button data-a="nfs" data-v="p4" class="on">#4 Dario</button>
@@ -110,7 +97,7 @@
 </div>
  <div style="height:8px">
 </div>
-<button data-a="nfc" class="big pri stick stick0">Crea partita</button>
+<button data-a="nfc" class="big pri stick stick0 off" aria-disabled="true" aria-description="Scegli il tipo di partita" data-why="Scegli il tipo di partita">Scegli il tipo di partita</button>
 <div style="height:12px">
 </div>
 [tabs]

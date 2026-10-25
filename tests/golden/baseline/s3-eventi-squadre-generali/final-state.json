@@ -78,7 +78,7 @@
    "id": "g1792483200000",
    "name": "vs Ancona",
    "date": "20/10/2026",
-   "team": "t1792310400000",
+   "team": "t1792396800000",
    "roster": [
     {
      "id": "p2",
@@ -134,22 +134,6 @@
      "num": 8,
      "role": "C",
      "line": "D",
-     "gen": "M"
-    },
-    {
-     "id": "p9",
-     "name": "Irene",
-     "num": 9,
-     "role": null,
-     "line": "O",
-     "gen": "F"
-    },
-    {
-     "id": "p10",
-     "name": "Luca",
-     "num": 10,
-     "role": "C",
-     "line": "O",
      "gen": "M"
     }
    ],

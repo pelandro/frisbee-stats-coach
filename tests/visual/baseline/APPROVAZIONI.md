@@ -111,3 +111,7 @@
 ## 2026-10-25 · screenshot
 **Motivo:** Revisione UX/UI: Nuova partita con scelta di squadra ed evento in stile selezione iOS (tinta chiara, bordo, più bassa); pulsante fisso disattivato grigio pieno, riconoscibile in chiaro e in scuro
 - immagini cambiate: 6 ([dark|light|wide] 05_nuova-partita.png, [dark|light|wide] 26_avanzata-nuova-partita.png); [wide] 14_generali.png aveva solo la sfocatura instabile del vetro ed è stato lasciato com'era.
+
+## 2026-10-25 · screenshot
+**Motivo:** Nuova partita: la sezione Evento compare solo dopo la scelta della squadra (senza squadra il modulo è più corto)
+- immagini cambiate: 6 ([dark|light|wide] 05_nuova-partita.png, [dark|light|wide] 26_avanzata-nuova-partita.png); gli altri file rigenerati dall'esecuzione (sfocatura entro la tolleranza) sono stati lasciati com'erano.

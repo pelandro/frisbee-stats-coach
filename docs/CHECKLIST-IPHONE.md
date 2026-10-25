@@ -131,6 +131,7 @@ Anche qui: finora provate solo in Chromium simulato.
 - [ ] All'aperto, in pieno sole: i quattro colori (verde, arancio, blu, rosso) si distinguono e le scritte si leggono, in tema chiaro **e** scuro
 - [ ] Un tocco su un pulsante: affonda subito e torna con una piccola molla, senza ritardi (anche con tante partite nell'archivio)
 - [ ] Nuova partita: Squadra ed Evento si scelgono con un tocco (selezione verde chiara con bordo); il pulsante in basso disattivato è un pulsante grigio, non testo sospeso
+- [ ] Nuova partita: **Evento compare solo dopo aver scelto una squadra** (con una piccola animazione) e mostra solo gli eventi di quella squadra; cambiando squadra l'evento scelto si toglie; una partita in un evento senza squadra si crea entrando nell'evento e toccando «Crea partita»
 - [ ] Statistiche → filtri di Contesto: una riga che scorre con il dito, senza andare a capo
 - [ ] Impostazioni: card Salvataggio leggibile; con «Riduci movimento» e «Riduci trasparenza» attivi l'app resta chiara e senza animazioni
 

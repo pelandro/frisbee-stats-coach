@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 // S3 — Dati precaricati (9 partite sintetiche): eventi, squadre, menu, nuova partita, Generali con filtri, report, PDF.
 import { makeRoster, makeState, genGame, gid, eid, tid, BASE_TS } from '../../fixtures/builders.mjs';
 
@@ -50,7 +51,17 @@ export default {
     await h.act('menu', gid(8)); await h.act('delg', gid(8)); await cfm(h, false); await h.snap('elimina-partita-annullato');
     await h.act('delg', gid(8), { root: '#app' }); await cfm(h, true); await h.snap('partita-eliminata');
     // ---- nuova partita con evento/squadra/giorno
-    await h.act('newg'); await h.act('nfe', eid(1)); await h.act('nfd', '+'); await h.act('nftm', tid(2)); await h.act('nfcat', 'M'); await h.snap('nuova-partita-evento');
+    // (app) la sezione Evento compare solo dopo la scelta della squadra e mostra solo i suoi eventi; cambiando squadra l'evento dell'altra non resta
+    await h.act('newg'); await h.snap('nuova-partita-senza-squadra');
+    if (h.target === 'app') {
+      assert.equal(await h.has('[data-a="nfe"]'), false);
+      await h.act('nftm', tid(1)); await h.snap('nuova-partita-eventi-della-squadra');
+      assert.deepEqual(await h.page.evaluate(() => [...document.querySelectorAll('[data-a="nfe"]')].map(b => b.dataset.v)), ['', eid(1)]);   // «Nessuno» e Torneo Roma (di Open A); non Beach Cup (senza squadra)
+      assert.equal(await h.has('.nfev.enter'), true);                                                                                    // entra con l'animazione la prima volta
+      await h.act('nfe', eid(1)); await h.act('nfd', '+'); await h.act('nftm', tid(2));
+      assert.equal(await h.page.evaluate(() => S.nf.ev), null); assert.equal(await h.has('[data-a="nfe"]'), false);                       // Mixed B non ha eventi: Torneo Roma non resta scelto
+      await h.act('nftm', tid(1)); await h.act('nfe', eid(1)); await h.act('nfd', '+'); await h.act('nfcat', 'M'); await h.snap('nuova-partita-evento');
+    } else { await h.act('nfe', eid(1)); await h.act('nfd', '+'); await h.act('nftm', tid(2)); await h.act('nfcat', 'M'); await h.snap('nuova-partita-evento'); }
     await h.act('nfm', 'beach'); await h.act('nft', '-'); await h.act('nfs', 'p1'); await h.act('nff', 'D'); await h.set('#nn', 'vs Ancona'); await h.snap('nuova-partita-beach');
     await h.act('nfc'); await h.snap('partita-creata'); await h.act('back');
     await h.act('newg'); await h.act('nfx'); await h.snap('nuova-partita-annullata');

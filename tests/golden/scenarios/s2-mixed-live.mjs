@@ -19,8 +19,9 @@ export default {
     // ---- evento e nuova partita Mixed
     await h.act('tab', 'home'); await h.snap('home-con-giocatori');
     await h.act('open', 'evnew'); await h.set('#en', 'Torneo Mixed'); await h.act('evadd');
-    const ev = (await h.state()).events[0].id; await h.act('evx');
-    await h.act('newg'); await h.set('#nn', 'Mixed vs Roma'); await h.act('nfe', ev); await h.act('nfcat', 'M'); await h.act('nfm', 'grass'); await h.act('nff', 'D'); await h.act('nft', '-'); await h.snap('nuova-mixed-con-zed');
+    // l'evento è senza squadra: la partita si crea dall'interno dell'evento (nel modulo gli eventi compaiono solo per la squadra scelta)
+    const ev = (await h.state()).events[0].id;
+    await h.act('newg'); await h.set('#nn', 'Mixed vs Roma'); await h.act('nfcat', 'M'); await h.act('nfm', 'grass'); await h.act('nff', 'D'); await h.act('nft', '-'); await h.snap('nuova-mixed-con-zed');
     await h.act('nfs', P(10)); await h.snap('nuova-mixed-senza-zed'); await h.act('nfc'); await h.snap('partita-mixed-creata');
     await h.act('help'); await h.snap('aiuto'); await h.act('close');
 

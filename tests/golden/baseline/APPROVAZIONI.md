@@ -473,3 +473,13 @@
 **Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
 - istantanee cambiate o nuove: 7/15
 - 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata
+
+## 2026-10-25 · s2-mixed-live
+**Motivo:** Nuova partita: la sezione Evento compare solo dopo la scelta della squadra e mostra solo gli eventi di quella squadra (cambiando squadra l'evento dell'altra non resta); una partita in un evento senza squadra si crea dall'interno dell'evento; animazione d'ingresso della sezione
+- istantanee cambiate o nuove: 2/81
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed
+
+## 2026-10-25 · s3-eventi-squadre-generali
+**Motivo:** Nuova partita: la sezione Evento compare solo dopo la scelta della squadra e mostra solo gli eventi di quella squadra (cambiando squadra l'evento dell'altra non resta); una partita in un evento senza squadra si crea dall'interno dell'evento; animazione d'ingresso della sezione
+- istantanee cambiate o nuove: 47/62 · rimosse: 45
+- 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 19_nuova-partita-beach, 20_partita-creata, 21_nuova-partita-annullata, 22_partita-conclusa, 23_partita-in-corso, 24_squadra, 25_squadra-open-a, 26_squadra-nuova, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti, 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_generali-open, 41_generali-avanzate, 42_vai-a-giocatori, 43_linee-terzetti-tutte, 44_connection-tutte, 45_generali-1-half, 46_generali-2-half, 47_generali-ctx-ao, 48_generali-ctx-az, 49_generali-ctx-do, 50_generali-ctx-dz, 51_generali-ordinate, 52_seleziona-partite, 53_nessuna-partita, 54_solo-evento, 55_filtro-per-gruppo, …

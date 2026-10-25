@@ -55,3 +55,8 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
    il verde pieno resta al pulsante principale */
 .grid>button[data-a=nftm],.grid>button[data-a=nfe],.card .grid>button[data-a=nftm],.card .grid>button[data-a=nfe]{min-height:46px;font-size:16px}
 .grid>button[data-a=nftm].on,.grid>button[data-a=nfe].on,.card .grid>button[data-a=nftm].on,.card .grid>button[data-a=nfe].on{background:rgba(var(--acr),.14);background-image:none;color:var(--ac);box-shadow:inset 0 0 0 1.5px rgba(var(--acr),.55)}
+
+/* Nuova partita: la sezione Evento compare dopo la scelta della squadra, salendo e schiarendosi (una volta, quando appare) */
+@keyframes nfev{from{opacity:0;transform:translateY(-6px)}}
+.nfev.enter{animation:nfev .32s var(--ease-out) both}
+@media (prefers-reduced-motion:reduce){.nfev.enter{animation:none}}
