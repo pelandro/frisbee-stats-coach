@@ -344,7 +344,7 @@ Intercetti (il campo `ic` esiste, l'interfaccia non lo chiede), confronto fra gi
 ## 13. Esito della Fase 5 (analisi)
 
 ### 13.1 Cosa c'è
-Nella vista **«Avanzate»** (di una partita e di «Generali»), sotto le statistiche dei passaggi, cinque schede chiuse finché non si aprono (`hdb`, stesso tasto di sempre), **solo se c'è almeno un possesso tracciato** (nessun cambiamento per la modalità semplice):
+Nella vista **«Avanzate»** (di una partita e di «Generali»), sotto le statistiche dei passaggi, cinque schede (più la scheda «Esporta dati» della Fase 6, §14) chiuse finché non si aprono (`hdb`, stesso tasto di sempre), **solo se c'è almeno un possesso tracciato** (nessun cambiamento per la modalità semplice):
 - **🔥 Mappa di calore** — 7 tipi di evento, squadra o giocatore, con «N eventi con posizione su M» e la quota nelle tre zone del campo; si gira come il campo dal vivo.
 - **▶ Play-by-play** — mete della partita, passi con lanciatore/ricevitore, ricostruzione sul campo, passo avanti/indietro, riproduzione del solo disco (un passo ogni 0,9 s).
 - **⚖ Confronto giocatori** — barre (valore e campione per riga) e radar, fino a 4 giocatori, nessun punteggio complessivo.
@@ -363,3 +363,28 @@ Nuovi: 17 test dei calcoli e delle schede di analisi (heatmap a mano su una part
 
 ### 13.4 Limiti
 Le schede mostrano numeri e mappe semplici: niente grafici di tendenza nuovi (restano quelli di sempre); il play-by-play è della singola partita; la riproduzione non è un'animazione fluida ma un passo ogni 0,9 s (scelta di affidabilità su Safari/iPhone vecchi); i gruppi non si rinominano (nome automatico).
+
+
+## 14. Esito della Fase 6 (esportazioni, affidabilità, chiusura)
+
+### 14.1 Cosa c'è
+- **Esportazioni** (`27g-avanzata-esporta.js`, scheda «📤 Esporta dati» nella vista «Avanzate»): CSV di **statistiche per giocatore, eventi, passaggi (con posizioni e metri), possessi** e **JSON strutturato**; Excel italiano (`;`, virgola decimale) o internazionale (`,`, punto); UTF-8 con BOM, righe CRLF, formule neutralizzate, cella vuota = dato mancante (mai 0), un file per tocco. Formati e colonne: `docs/STATISTICHE-AVANZATE.md` §9.
+- **Rinforzo alla lettura**: i gruppi di linea non tengono più giocatori doppi.
+- **Prove di affidabilità** (nessuna funzione nuova, solo prove): backup → ripristino identico; file ritoccato rifiutato; file ostile ripulito; riavvio a metà meta; memoria piena; conflitto fra due dispositivi con copia di sicurezza; gruppi di linea che viaggiano con la squadra; 100 partite avanzate (tempi e peso); partita avanzata registrata **senza rete** e ritrovata alla riapertura (suite PWA); campi avanzati ostili nelle schermate (suite sicurezza).
+
+### 14.2 Scelte
+- **Esportare ciò che si guarda** (stessi filtri della pagina) invece di una finestra a parte: nessun nuovo schermo, nessuna scelta in più.
+- **Un file per tocco**: su iPhone il foglio di condivisione parte solo da un tocco diretto; cinque tasti separati sono più affidabili di un archivio unico.
+- **`;` e virgola decimale come predefinito** (Excel italiano), con l'alternativa internazionale a un tocco.
+- **Nessun PDF con il campo**: richiederebbe disegnare l'SVG nel generatore PDF proprio; i CSV/JSON portano già tutte le posizioni per rifare mappe fuori dall'app.
+- **Nessuna modifica di formato**: schema locale (3) e Supabase invariati.
+
+### 14.3 Misure (macchina di prova, dati sintetici)
+100 partite avanzate da 28 mete con id reali: **16 034 passaggi, 2,65 MB** (165 byte per passaggio con tutto compreso); lettura e pulizia 0,1 s; statistiche dei passaggi 0,1 s; analisi 0,13 s; esportazione di tutti i passaggi 0,26 s; salvataggio 0,02 s. I limiti dei test (4 s) servono a fermare peggioramenti di ordine di grandezza, non a misurare un telefono vero.
+
+### 14.4 Test
+21 test unitari nuovi (13 esportazioni, 8 affidabilità); 2 controlli PWA, 3 di sicurezza; il golden `s12` scarica e rilegge i 5 file; 56 difetti nuovi nel «test dei test» (244 in totale, tutti rilevati). Corsa completa verde (vedi `docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md` §5).
+
+### 14.5 Limiti
+Vedi `docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md` §6: spazio (decisione da prendere), beach provvisorio, definizioni da confermare, intercetti non chiesti dall'interfaccia, gruppi non rinominabili, nessuna prova su telefoni veri.
+
