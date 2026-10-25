@@ -60,3 +60,8 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 @keyframes nfev{from{opacity:0;transform:translateY(-6px)}}
 .nfev.enter{animation:nfev .32s var(--ease-out) both}
 @media (prefers-reduced-motion:reduce){.nfev.enter{animation:none}}
+
+/* righe che scorrono di lato (mete del play-by-play, giocatori e tipi della mappa, confronto, rotazioni, filtri, scorciatoie delle statistiche, tabelle larghe):
+   SOLO in orizzontale. Con overflow-x:auto anche l'asse verticale diventa scorrevole, e il riflesso decorativo dei chip sporge di qualche pixel
+   sotto la riga: su iPhone, scorrendo di lato, i nomi «rimbalzavano» su e giù. Con overflow-y:hidden il dito non può più spostarli in verticale. */
+.avy,.secx,.lbm+.chips,.wrap:not(.pw){overflow-y:hidden;overscroll-behavior-x:contain}
