@@ -129,3 +129,8 @@
 **Motivo:** Comandi campo in una riga di icone, ⏱ unito al tempo, campo girato dopo la prima meta
 - immagini cambiate o nuove: 13/99
 - [light] 01_home.png, [light] 03_menu-partita.png, [light] 27_avanzata-inizio.png, [light] 28_avanzata-passaggi.png, [light] 33_avanzata-tipo-assist.png, [dark] 01_home.png, [dark] 03_menu-partita.png, [dark] 27_avanzata-inizio.png, [dark] 28_avanzata-passaggi.png, [dark] 33_avanzata-tipo-assist.png, [wide] 27_avanzata-inizio.png, [wide] 28_avanzata-passaggi.png, [wide] 33_avanzata-tipo-assist.png
+
+## 2026-10-25 · screenshot
+**Motivo:** Riga icone del campo separata dai nomi dei giocatori (linea, più spazio, icone a contorno)
+- immagini cambiate o nuove: 9/99
+- [light] 27_avanzata-inizio.png, [light] 28_avanzata-passaggi.png, [light] 33_avanzata-tipo-assist.png, [dark] 27_avanzata-inizio.png, [dark] 28_avanzata-passaggi.png, [dark] 33_avanzata-tipo-assist.png, [wide] 27_avanzata-inizio.png, [wide] 28_avanzata-passaggi.png, [wide] 33_avanzata-tipo-assist.png
