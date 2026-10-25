@@ -268,6 +268,13 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 
 **Pubblicazione** (su richiesta dell'utente: tolte Classifiche e Rotazioni + regola dell'end zone, insieme): versione `2c41b6bc91b3` (commit `063ca65` su `gh-pages`, dal commit `aa6ff79` di `sviluppo`, unito dai rami `rimozione-classifiche-rotazioni` e `meta-in-end-zone` con avanzamento semplice). Prima: corsa completa verde (311 unitari, 164/164 azioni, 99 screenshot, PWA 81, barra 37, vetro 47, sicurezza); i 260 difetti simulati sono tutti rilevati; aggiornamento provato da `77964562ca59` (stessi dati, anche senza rete). Nella prima corsa il test visivo ha segnalato la solita sfocatura instabile del vetro (`wide/14_generali`, solo dentro la barra delle schede): due corse successive sono passate. Il sito pubblico **non** è stato aperto dal sandbox (rete bloccata): da controllare sul telefono (Impostazioni → Salvataggio → «Versione dell'app: 2c41b6bc»). Per tornare alla versione precedente: `git checkout -b ripristino 675d957 && npm run publish:pages && git checkout sviluppo`.
 
+## Pulizia e registrazione avanzata più automatica (richiesta dell'utente; ramo `pulizia-sparo-auto`, non ancora pubblicata)
+- **Tolti**: colore e logo del PDF (`S.pf`; il PDF e il tema usano sempre l'accento verde, i vecchi backup con `pf` si leggono e il campo viene ignorato) e l'accesso con codice via email (`otp`); codice mai usato (`leadHtml`, `flowHtml`, `richHtml`, azioni `lead`/`showx`/`savenums`/`egd`).
+- **Sparo automatico**: soglia huck/sparo **35 m** (era 30); un goal il cui assist avanza almeno la soglia (portatore con posizione nota e punto d'arrivo) riceve `k:'s'` senza chiedere il tipo; sotto soglia o senza posizioni si chiede come prima.
+- **«Dove» del turnover automatico** (solo avanzata, con il punto toccato): zona centrale = centro campo, qualunque end zone = in meta. **Intercetto avversario** come causa di turnover (`k:'i'`, contato a parte).
+- **Statistiche**: «Avanzate · passaggi per giocatore» subito sotto «Avanzate · giocatori»; tolte le colonne TO centro/TO meta (restano la scheda «Turnover per zona di campo» e la mappa di calore); «Mete» dei passaggi diventa «Mete reg.».
+- **Verifica**: unitari completi, golden (baseline approvate con motivo), screenshot, sicurezza e PWA; nessun «test dei test».
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

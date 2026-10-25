@@ -50,7 +50,7 @@ Le definizioni **«tocco»**, **«uso»** e **«huck»** sono **nostre** (le fon
 
 **Lunghezza** di un lancio = distanza in metri fra partenza e arrivo, dalle dimensioni del campo della partita (`fld`, 100 × 37 m di base): `√((Δx/1000·L)² + (Δy/1000·W)²)`.
 **Avanzamento** = `Δx/1000·L`: metri guadagnati verso la meta che attacchiamo (negativo se il lancio va indietro).
-**Huck** = lancio con avanzamento **pari o oltre la soglia** (30 m di base, configurabile per partita). Conta anche se incompleto (huck *tentato*). Un lancio laterale lungo non è un huck.
+**Huck** = lancio con avanzamento **pari o oltre la soglia** (35 m di base, configurabile per partita). È anche la soglia dello **sparo**: un goal il cui assist avanza almeno quanto la soglia riceve da solo il tipo «sparo» (senza chiederlo). Conta anche se incompleto (huck *tentato*). Un lancio laterale lungo non è un huck.
 
 ## 4. Statistiche individuali (formule)
 

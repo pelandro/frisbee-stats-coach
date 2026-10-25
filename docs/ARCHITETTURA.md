@@ -131,7 +131,7 @@ Dettagli del formato in `DATI.md`. Funzionamento:
 - **iOS non sincronizza in background**: le modifiche partono quando l'app è aperta.
 - Tutto passa da una funzione di rete sostituibile (`SYNET`): nei test c'è un **servizio finto** (`tests/helpers/fake-supabase.mjs`) con le stesse regole del server.
 - **Progetto sempre attivo:** il piano gratuito va in pausa dopo ~7 giorni senza richieste; un flusso di GitHub (`.github/workflows/supabase-attivo.yml`, ramo `main`) chiama due volte a settimana la funzione `ping()` con `tools/keepalive-supabase.mjs` (vedi `SUPABASE-GUIDA.md`).
-- Accesso con **email e password** (account creato a mano nel pannello Supabase, registrazioni chiuse); il codice via email è un'opzione (`otp: true`) che richiede un server email proprio.
+- Accesso con **email e password** (account creato a mano nel pannello Supabase, registrazioni chiuse)
 
 ## 7. Moduli ES (Fase 7): com'è stata fatta e cosa resta
 
