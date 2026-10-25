@@ -19,7 +19,7 @@ export function gameHtml(g){
  let h='',tm='';
  const us=g.tos.filter(x=>x.team==='us').length,th=g.tos.length-us;
  tm+=`<div class="row mb8"><button data-a="tmo" data-v="us"${offA(tmoWhy(g,'us',g.points.length))}>⏸ Timeout noi ${us}/${g.tmax}</button><button data-a="tmo" data-v="them"${offA(tmoWhy(g,'them',g.points.length))}>⏸ Timeout loro ${th}/${g.tmax}</button></div>`;
- if(g.tos.length)tm+=`<div class="mu" style="margin:0 0 8px">${g.tos.map(x=>(x.team==='us'?'Noi':'Loro')+' (meta '+(x.pt+1)+')').join(' · ')} <button data-a="tmundo" style="min-height:30px;padding:2px 8px">↩ togli ultimo</button></div>`;
+ if(g.tos.length)tm+=`<div class="mu" style="margin:0 0 8px">Timeout presi: ${g.tos.map(x=>(x.team==='us'?'noi':'loro')+' (meta '+(x.pt+1)+')').join(' · ')} <button data-a="tmundo" style="min-height:30px;padding:2px 8px">↩ togli ultimo</button></div>`;
  if(!g.cur){
   h+=tm;
   const st=selType(g),n=g.points.length,hh=n>0&&g.half===n,capHit=score(g).some(x=>x>=(g.cap||15)),wTyp='Il tipo della meta si calcola dal risultato precedente',
@@ -34,15 +34,14 @@ export function gameHtml(g){
   const c=g.cur,i=g.points.length;
   const lock=locked(c),hp=poss(c);
   const A=`<div class="card"><div class="pch"><b>Meta ${i+1} · ${typ(c)}</b><span class="pill ${lock?'':hp?'us':'them'}">${lock?'🥏 Pull da fare':hp?'🥏 Disco nostro':'Disco avversario'}</span></div><div class="mu mt4">Turnover in questa meta: <b>${evs(c,'to').length}</b></div>${zoneBar(c)}</div>`;
-  const E=`<div class="card"><div class="mu">👥 In campo · tocca per ⭐/💀</div><div class="chips">${chips(c,i)}</div></div>`;
+  const E=`<div class="card"><div class="mu">👥 In campo · tocca un nome per ⭐ o 💀</div><div class="chips">${chips(c,i)}</div></div>`;
   let B='';if(lock)B+='<button class="big pri mb8" data-a="pull">🥏 Registra pull</button>';
   const wP='Prima registra il pull',wD='Avete il disco: prima serve un turnover',wDef=lock?wP:hp?wD:'';
   B+=`<div class="row mb8"><button data-a="goal"${offA(lock&&wP,'big pri')}>🎯 Goal</button><button data-a="to"${offA(lock&&wP,'big')}>↻ Turnover</button></div>
-  <button data-a="def"${offA(wDef,'big')} class="mb8">🛡 Difesa</button>
-  <div class="row mb8"><button class="big" data-a="inj">🩹 Infortunio</button><button data-a="them"${offA(wDef,'big')}>✖ Meta subita</button></div>`;
+  <div class="row mb8"><button data-a="def"${offA(wDef,'big')}>🛡 Difesa</button><button data-a="them"${offA(wDef,'big')}>✖ Meta subita</button></div>`;
   const ev=c.events.filter(e=>['pull','to','opp','def','inj'].includes(e.t));
   let C='';if(ev.length)C+=`<div class="card">${ev.map(e=>`<div class="pt">${evText(e)}</div>`).join('')}</div>`;
- const D=`<button class="big" data-a="undo">↩ Annulla ultima azione</button><div class="row mt8"><button data-a="ed" data-i="${i}">✏ Modifica meta</button>${i?`<button data-a="ed" data-i="${i-1}">✏ Meta precedente</button>`:''}</div>`;
+ const D=`<div class="row lvS"><button class="big" data-a="undo">↩ Annulla</button><button class="big" data-a="inj">🩹 Infortunio</button></div><div class="row mt8"><button data-a="ed" data-i="${i}">✏ Modifica meta</button>${i?`<button data-a="ed" data-i="${i-1}">✏ Meta precedente</button>`:''}</div>`;
   const F=trkLive(g)?trkCard(g):'';
   h+=`<div class="live${F?' av':''}"><div class="lvA">${A}</div>${F?`<div class="lvF">${F}</div>`:''}<div class="lvR"><div class="lvB">${B}</div><div class="lvD">${D}</div></div><div class="lvT">${tm}</div><div class="lvE">${E}</div><div class="lvC">${C}</div></div>`;
  }

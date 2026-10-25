@@ -256,10 +256,10 @@ test('ultimo salvataggio: se cambia solo lo stato della memoria del telefono, si
 test('ultimo backup: si ricorda solo se il backup è stato davvero salvato', APP_ONLY, async () => {
   const mk = share => { const app = loadApp({ state: STATE() }); app.sb.navigator.canShare = () => true; app.sb.navigator.share = share; app.ev('Date.now=()=>1792483200000'); return app; };
   const ok = mk(async () => {});
-  assert.equal(ok.ev('META.lb'), 0); assert.match(ok.ev('saveCard()'), /Ultimo backup: mai/);
+  assert.equal(ok.ev('META.lb'), 0); assert.match(ok.ev('saveCard()'), /Ultimo backup<\/span><span>mai</);
   assert.equal(await ok.ev('backupDl()'), 'Backup pronto ✓');
   assert.equal(ok.ev('META.lb'), 1792483200000); assert.equal(JSON.parse(ok.store.get('ult-meta')).lb, 1792483200000);
-  assert.ok(ok.ev('saveCard()').includes('Ultimo backup: ' + when(1792483200000)));
+  assert.ok(ok.ev('saveCard()').includes('Ultimo backup</span><span>' + when(1792483200000)));
   const no = mk(async () => { throw Object.assign(new Error('x'), { name: 'AbortError' }); });
   assert.equal(await no.ev('backupDl()'), 'Download annullato'); assert.equal(no.ev('META.lb'), 0); assert.equal(no.store.get('ult-meta'), undefined);
   const back = loadApp({ state: STATE(), preStore: { 'ult-meta': JSON.stringify({ lb: 1792400000000 }) } }); assert.equal(back.ev('META.lb'), 1792400000000);   // al riavvio resta
@@ -283,7 +283,7 @@ test('archiviazione protetta e spazio usato: richiesti con prudenza, mostrati ne
 
 test('card Salvataggio: copie automatiche (numero) o non disponibili', APP_ONLY, async () => {
   const app = loadApp({ state: STATE() }), db = fakeDb(); attach(app, db);
-  assert.match(app.ev('saveCard()'), /Copie automatiche: non disponibili</);
-  await boot(app); assert.match(app.ev('saveCard()'), /Copie automatiche: 1\b/);                      // ultimo salvataggio, inizio sessione e del giorno hanno gli stessi dati: una sola voce
+  assert.match(app.ev('saveCard()'), /Copie automatiche<\/span><span>non disponibili</);
+  await boot(app); assert.match(app.ev('saveCard()'), /Copie automatiche<\/span><span>1\b/);                      // ultimo salvataggio, inizio sessione e del giorno hanno gli stessi dati: una sola voce
   assert.match(app.ev('saveCard()'), /data-a="snaplist"/);
 });

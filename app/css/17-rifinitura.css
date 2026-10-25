@@ -1,0 +1,52 @@
+/* ====== Rifinitura (revisione UX/UI): ultimo strato del design system ======
+   Regole comuni a tutta l'app: movimenti, colori delle azioni di gioco, pulsanti secondari, filtri, pulsante fisso.
+   Sta in fondo alla catena dei fogli di stile: corregge, non riscrive. Chiaro e scuro, «riduci movimento» rispettato. */
+:root{--ease-out:cubic-bezier(.2,.8,.2,1);--ease-spring:cubic-bezier(.3,1.35,.55,1);
+ /* azioni di gioco: tinta (sfondo) e testo, scelti per leggersi anche al sole */
+ --a-to-b:rgba(255,149,0,.15);--a-to-t:#9c4a00;--a-to-r:rgba(255,149,0,.42);
+ --a-df-b:rgba(0,122,255,.11);--a-df-t:#0a5bbd;--a-df-r:rgba(0,122,255,.34);
+ --a-rd-b:rgba(255,59,48,.10);--a-rd-t:#c4291d;--a-rd-r:rgba(255,59,48,.34);--a-base:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --a-to-b:rgba(255,159,10,.22);--a-to-t:#ffb547;--a-to-r:rgba(255,159,10,.40);
+ --a-df-b:rgba(10,132,255,.24);--a-df-t:#7cbcff;--a-df-r:rgba(10,132,255,.42);
+ --a-rd-b:rgba(255,69,58,.21);--a-rd-t:#ff7b71;--a-rd-r:rgba(255,69,58,.40);--a-base:#1c1c1e}}
+:root[data-theme="dark"]{
+ --a-to-b:rgba(255,159,10,.22);--a-to-t:#ffb547;--a-to-r:rgba(255,159,10,.40);
+ --a-df-b:rgba(10,132,255,.24);--a-df-t:#7cbcff;--a-df-r:rgba(10,132,255,.42);
+ --a-rd-b:rgba(255,69,58,.21);--a-rd-t:#ff7b71;--a-rd-r:rgba(255,69,58,.40);--a-base:#1c1c1e}
+
+/* pressione: affonda subito, torna con una piccola molla (come i controlli di iOS) */
+button{transition:transform .34s var(--ease-spring),opacity .2s,background-color .2s,color .2s,box-shadow .2s}
+button:active:not(:disabled):not(.off){transition-duration:.07s,.07s,.2s,.2s,.2s}
+
+/* azioni di gioco (partita in corso): stessa forma, colori pieni ma non accesi, bordo sottile che le stacca al sole */
+button.big[data-a=to],.card button.big[data-a=to]{background:linear-gradient(var(--a-to-b),var(--a-to-b)),var(--a-base);color:var(--a-to-t);box-shadow:inset 0 0 0 1px var(--a-to-r)}
+button.big[data-a=def],.card button.big[data-a=def]{background:linear-gradient(var(--a-df-b),var(--a-df-b)),var(--a-base);color:var(--a-df-t);box-shadow:inset 0 0 0 1px var(--a-df-r)}
+button.big[data-a=them],.card button.big[data-a=them]{background:linear-gradient(var(--a-rd-b),var(--a-rd-b)),var(--a-base);color:var(--a-rd-t);box-shadow:inset 0 0 0 1px var(--a-rd-r)}
+button.big[data-a=to]:disabled,button.big[data-a=to].off,button.big[data-a=def]:disabled,button.big[data-a=def].off,button.big[data-a=them]:disabled,button.big[data-a=them].off{box-shadow:none}
+.lvB .big{min-height:60px;font-size:18px;letter-spacing:-.01em}
+/* riga secondaria sotto le azioni: Annulla (testo) e Infortunio, più basse */
+.lvS>button{min-height:46px;font-size:16px}
+
+/* pulsante fisso in basso quando non si può ancora premere: deve sembrare un pulsante (in chiaro il fondo era uguale alla pagina) */
+button.stick:disabled,button.stick.off{background:var(--card);color:var(--mu);box-shadow:0 0 0 .5px var(--sep),0 10px 28px rgba(0,0,0,.12)}
+
+/* azioni secondarie della schermata Partite: meno peso della principale «Crea partita» */
+button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;font-size:16px;background:var(--fill);box-shadow:none}
+
+/* filtri a scelta (contesto, giocatori nelle tabelle): una riga che scorre di lato invece di tre righe che vanno a capo */
+.lbm+.chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:calc(0px - var(--sp-4));margin-right:calc(0px - var(--sp-4));padding:2px var(--sp-4) 4px;scroll-padding-inline:var(--sp-4)}
+.lbm+.chips::-webkit-scrollbar{display:none}
+.lbm+.chips>.chip{flex:none}
+
+@media (prefers-reduced-motion:reduce){button,button:active{transition:none}}
+.lvS>button[data-a=undo]{background:var(--card);color:var(--ac)}
+
+/* Impostazioni → Salvataggio: stato in evidenza, poi righe etichetta · valore separate da linee sottili */
+.sst{font-size:16px;font-weight:600;line-height:1.3}
+.kvl{margin:8px 0 2px}
+.kvr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:.5px solid var(--sep);font-size:15px}
+.kvr>span:last-child{color:var(--mu);text-align:right;font-variant-numeric:tabular-nums}
+
+/* scheda giocatore: riquadri senza la striscia colorata in alto, valori più grandi */
+.pst::before{display:none}.pst>.pv{font-size:26px;letter-spacing:-.02em;margin:2px 0}

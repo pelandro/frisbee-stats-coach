@@ -398,3 +398,78 @@
 **Motivo:** Fase 6 (spazio): nuovo scenario s15, solo app: archivio grande salvato compresso, riletto dopo il ricaricamento, modifica, partita nuova con meta in corso; nessuna schermata esistente cambia
 - istantanee cambiate o nuove: 4/4
 - 01_salvato-ora, 02_partite-dopo-il-ricaricamento, 03_statistiche-di-una-partita, 04_partita-nuova-con-meta-in-corso
+
+## 2026-10-25 · s1-base
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 14/30
+- 02_squadra-vuota, 03_squadra-8-giocatori, 07_meta1-iniziata, 08_meta1-turnover, 09_meta1-difesa, 11_meta2-pull, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 20_partita-finita, 30_backup
+
+## 2026-10-25 · s10-memoria-piena
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 4/10
+- 02_avviso-nessun-salvataggio, 03_salva-ora-non-riesce, 04_backup-ancora-possibile, 05_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno
+
+## 2026-10-25 · s11-sincronizzazione
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 24/24
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_collegato-ok-accesso-in-attesa-0, 07_dati-online-g_g1792310400000+g_g1792396800000+roster, 08_modifica-in-attesa-ok-accesso-in-attesa-1, 09_modifica-inviata-ok-accesso-in-attesa-0, 10_giocatori-online-9, 11_secondo-dispositivo-partite-2-giocatori-9, 12_riprova-online-giocatori-10, 13_senza-rete-err-accesso-in-attesa-1, 14_rete-tornata-ok-accesso-in-attesa-0, 15_primo-collegamento-scelta, 16_tocco-fuori-non-chiude, 17_uniti-partite-3-giocatori-11, 18_uscito-off-senza-accesso-in-attesa-0, 19_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 20_foglio-accesso-con-opzione-codice, 21_foglio-codice, 22_codice-errato, 23_accesso-con-codice-partite-3-giocatori-11, 24_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-2
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 56/69
+- 02_nuova-partita-avanzata, 05_meta1-iniziata, 06_meta1-punto-scelto, 07_meta1-portatore, 08_meta1-passaggio-1, 09_meta1-passaggio-senza-posizione, 10_meta1-passaggio-solo-arrivo, 11_meta1-punto-tolto, 12_meta1-non-ricordo, 13_meta1-chi-ha-il-disco, 14_meta1-lanciatore-a-mano, 15_campo-lato-opposto, 16_campo-verticale, 17_campo-verticale-punto, 18_campo-orizzontale, 19_meta1-cambia-portatore-attivo, 20_meta1-cambia-portatore-spento, 21_meta1-goal-scelta-marcatore, 22_meta1-goal-tipo-assist, 24_meta2-iniziata, 25_meta2-pull, 26_meta2-difesa, 27_meta2-passaggio, 28_meta2-turnover-tipo, 29_meta2-turnover-chi-ha-sbagliato, 30_meta2-turnover-presa, 31_meta2-errore-avversario, 34_meta4-turnover-avanzato, 35_meta4-passato-a-semplice, 42_dati-partita-semplice, 43_dati-partita-avanzata, 44_dati-partita-campo-modificato, 45_dati-partita-campo-standard, 46_dati-partita-tipo-lancio, 47_meta5-tipo-lancio-riga, 48_meta5-tipo-scelto, 50_partita-finita, 51_statistiche, 52_statistiche-avanzate, 53_statistiche-avanzate-legenda, …
+
+## 2026-10-25 · s13-cambio-modalita
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 12/16
+- 02_dati-partita-semplice, 03_meta2-semplice-in-corso, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 10_meta3-iniziata, 12_meta4-semplice, 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-25 · s14-gruppi-di-linea
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 5/9
+- 03_rotazioni-con-gruppo, 04_nuovo-gruppo-scelta, 05_gruppo-swing-salvato, 06_gruppo-eliminato, 07_gruppo-ripristinato
+
+## 2026-10-25 · s15-archivio-compresso
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 2/4
+- 01_salvato-ora, 04_partita-nuova-con-meta-in-corso
+
+## 2026-10-25 · s2-mixed-live
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 54/81
+- 01_numeri-sistemati, 02_squadra-creata, 04_nuova-mixed-con-zed, 12_meta1-iniziata, 13_goal-bloccato-prima-del-pull, 14_pull-scelta-giocatore, 15_pull-dove, 16_pull-registrato, 17_zona, 18_infortunio-chi-entra, 19_infortunio-fatto, 20_stelle-teschi, 21_timeout-loro-non-ammesso, 22_timeout-noi, 23_picker-chiuso-con-esc, 24_meta1-break, 25_half-segnato, 26_half-annullato, 27_stessa-linea-non-valida, 28_rapporto-genere-errato, 29_linea-3-uomini-4-donne, 30_meta2-hold, 31_meta3-subita, 32_meta4-goal-non-ricordo, 33_annulla-goal, 34_meta4-goal, 52_modifica-chiusa, 54_meta4-eliminata, 55_partita-finita, 57_stat-avanzate, 58_stat-ctx-ao, 59_stat-ctx-az, 60_stat-ctx-do, 61_stat-ctx-dz, 62_stat-ctx-all, 63_stat-uomini, 64_stat-donne, 65_stat-h1, 66_stat-h2, 67_stat-linee-terzetti, …
+
+## 2026-10-25 · s3-eventi-squadre-generali
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 38/60
+- 20_partita-conclusa, 22_squadra, 23_squadra-open-a, 24_squadra-nuova, 25_squadra-con-tutti, 26_squadra-giocatore-tolto, 27_squadra-annulla-togli, 28_numeri-ripetuti, 29_ordina-numero, 30_giocatore-ruolo-linea-genere, 31_squadra-modifica, 32_squadra-eliminata, 33_giocatore-eliminato, 34_squadra-tutti, 35_salva-ora, 36_riprova-online, 37_effetto-vetro, 39_generali-avanzate, 40_vai-a-giocatori, 41_linee-terzetti-tutte, 42_connection-tutte, 43_generali-1-half, 44_generali-2-half, 45_generali-ctx-ao, 46_generali-ctx-az, 47_generali-ctx-do, 48_generali-ctx-dz, 49_generali-ordinate, 50_seleziona-partite, 52_solo-evento, 53_filtro-per-gruppo, 54_filtro-squadra, 55_scheda-giocatore, 56_generali-mixed, 57_generali-mixed-donne, 58_report-generali, 59_report-copia, 60_pdf-generali
+
+## 2026-10-25 · s4-esporta-importa
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 6/29
+- 01_backup-json, 02_partita-conclusa-beach, 03_pdf-dalla-partita, 20_nome-mancante, 28_turnover-con-disco-scelta-giocatore, 29_timeout-finiti
+
+## 2026-10-25 · s5-casi-limite
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-10-25 · s6-formato-vecchio
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 1/4
+- 02_squadra-migrata
+
+## 2026-10-25 · s7-half-e-tetto
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 2/20
+- 13_annulla-oltre-il-tetto, 14_partita-finita
+
+## 2026-10-25 · s8-salvataggio-file
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 5/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download
+
+## 2026-10-25 · s9-copie-automatiche
+**Motivo:** Revisione UX/UI: azioni di gioco in griglia 2×2 (Annulla e Infortunio in una riga secondaria), card Salvataggio a righe etichetta·valore, testi lunghi o ripetuti accorciati (squadra, rosa, Mixed, registrazione avanzata, recap, analisi, esportazione, vetro, backup, scheda giocatore), timeout presi con etichetta; nessuna funzione cambiata
+- istantanee cambiate o nuove: 7/15
+- 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata
