@@ -329,7 +329,10 @@ test('misure del campo e soglia huck: passi e limiti, ripristino delle misure st
   set('X'); set('?'); assert.equal(game().fld.L, 200);                                         // comandi sconosciuti non fanno nulla
   set('R'); assert.equal(game().fld, undefined); assert.equal(game().hk, undefined);
   live({ extra: { mode: 'beach' } });
-  assert.match(R('trkFldHtml(G())'), /provvisorie/); set('W+'); assert.doesNotMatch(R('trkFldHtml(G())'), /provvisorie/);
+  assert.deepEqual(J('trkFld(G())'), { L: 75, W: 25, Z: 15, prov: 0 }); assert.doesNotMatch(R('trkFldHtml(G())'), /provvisorie/);   // beach: 75 × 25 m scelti dall'utente, nessun avviso
+  assert.match(R('trkFldHtml(G())'), />75 m</); assert.match(R('trkFldHtml(G())'), />25 m</);                                      // e le misure del pannello sono quelle
+  R('TRK_FLD.beach.prov=1');                                                                                                     // il meccanismo dell'avviso c'è ancora, per un valore di partenza da confermare
+  assert.match(R('trkFldHtml(G())'), /provvisorie/); set('W+'); assert.doesNotMatch(R('trkFldHtml(G())'), /provvisorie/); R('TRK_FLD.beach.prov=0');
 });
 
 test('il pannello del campo compare solo per le partite con registrazione avanzata (anche se poi si è tornati al semplice); la partita semplice resta com\'era', APP_ONLY, () => {

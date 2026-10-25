@@ -258,7 +258,7 @@ CSV (statistiche, eventi, passaggi con coordinate; apostrofi e accenti), JSON st
 | Spazio / IndexedDB | formato compatto; decisione dopo la misura | se la misura (Fase 2) mostra che non basta |
 | Unità | **metri**, con impostazione «yard» (lo hai scritto «yard»: se preferisci le yard come predefinite, dimmelo) | nessuna: è un'impostazione |
 | Soglia huck predefinita | 30 m, configurabile | nessuna |
-| Dimensioni campo | grass 100 × 37 m, end zone 18 m (da confermare); **beach da impostare** (non verificate) | quando avrai il PDF del regolamento a portata |
+| Dimensioni campo | grass 100 × 37 m, end zone 18 m (da confermare); **beach 75 × 25 m, end zone 15 m: deciso dall'utente prima della pubblicazione** (end zone 15 m ≈ 16 yard, da un documento di USA Ultimate; non verificata sul regolamento WFDF) | tutto modificabile per partita |
 | Beach 5v5 / Beach 4s | numero di giocatori per partita configurabile; 5v5 come oggi | nessuna |
 | Definizione di «tocco» e «utilization» | ricezioni + riprese del disco; utilization = quota dei tocchi della squadra nelle mete giocate | confermata o corretta in `STATISTICHE-AVANZATE.md` |
 | Cambio di modalità mid-meta | ammesso, il possesso in corso diventa «non tracciato» | nessuna |

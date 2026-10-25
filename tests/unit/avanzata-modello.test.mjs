@@ -16,9 +16,11 @@ const ps = (f, r, c) => Object.assign({ t: 'ps', r }, f ? { f } : {}, c ? { c: C
 const pt = (type, events, ra = 0, extra = {}) => Object.assign(mkPoint(type, events, { players: ['a', 'b', 'c', 'd'] }), ra == null ? {} : { ra }, extra);
 const gen = (seed, o = {}) => genGame(Object.assign({ id: 'g' + seed, name: 'vs Prova ' + seed, roster: makeRoster(12), seed, nPoints: 14, startTs: BASE_TS }, o));
 
-test('campo: grass 100×37 con end zone da 18 m; beach provvisorio e segnalato; misure personalizzate; valori assurdi ignorati', () => {
+test('campo: grass 100×37 con end zone da 18 m; beach 75×25 con end zone da 15 m; misure personalizzate; valori assurdi ignorati', () => {
   assert.deepEqual(T.trkFld({ mode: 'grass' }), { L: 100, W: 37, Z: 18, prov: 0 });
-  assert.equal(T.trkFld({ mode: 'beach' }).prov, 1);   // misure del beach NON verificate sul regolamento: l'interfaccia deve dirlo
+  assert.deepEqual(T.trkFld({ mode: 'beach' }), { L: 75, W: 25, Z: 15, prov: 0 });   // misure del beach scelte dall'utente (end zone 15 m ≈ 16 yard)
+  assert.deepEqual(T.trkFld({ mode: 'beach', fld: { L: 5, W: 25 } }), { L: 75, W: 25, Z: 15, prov: 0 });   // misure assurde: si torna a quelle del beach, non a quelle del grass
+  assert.deepEqual(T.trkFld({ mode: 'beach', fld: { L: 70, W: 28, Z: 99 } }), { L: 70, W: 28, Z: 15, prov: 0 });   // end zone enorme: si torna a quella del beach
   assert.deepEqual(T.trkFld({ mode: 'grass', fld: { L: 90, W: 35, Z: 16 } }), { L: 90, W: 35, Z: 16, prov: 0 });
   assert.deepEqual(T.trkFld({ mode: 'grass', fld: { L: 5, W: 35 } }), { L: 100, W: 37, Z: 18, prov: 0 });
   assert.deepEqual(T.trkFld({ mode: 'grass', fld: { L: 'x', W: 35 } }), { L: 100, W: 37, Z: 18, prov: 0 });

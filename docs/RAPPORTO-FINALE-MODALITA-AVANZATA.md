@@ -9,7 +9,7 @@ Documenti collegati: piano e decisioni → [`MODALITA-AVANZATA-PIANO.md`](MODALI
 | Area | Cosa fa |
 |---|---|
 | **Scelta della modalità** | Nel modulo *Nuova partita*: «Registrazione: ⚡ Semplice · 🎯 Avanzata». Si può cambiare **anche a partita iniziata** (*Statistiche → Modifica dati partita*), senza perdere nessun evento. Se si passa ad avanzata a metà meta, il possesso già iniziato **resta non tracciato** (nessun passaggio inventato). |
-| **Campo interattivo** | Campo SVG disegnato in metri veri (grass 100 × 37 m, end zone 18 m; beach **provvisorio**, vedi §6). Attacco verso destra, sinistra, alto o basso (solo visualizzazione). Misure e soglia *huck* (30 m) modificabili per partita. |
+| **Campo interattivo** | Campo SVG disegnato in metri veri (grass 100 × 37 m, end zone 18 m; beach 75 × 25 m, end zone 15 m, scelti dall'utente, vedi §6). Attacco verso destra, sinistra, alto o basso (solo visualizzazione). Misure e soglia *huck* (30 m) modificabili per partita. |
 | **Registrazione dei passaggi** | Due tocchi, uno facoltativo: *punto sul campo* → *giocatore*. Senza toccare il campo si registra lo stesso, **senza posizione** (mai coordinate finte). «Chi ha il disco?» corregge a mano; «Non ricordo» per un ricevitore dimenticato; tipo di lancio (backhand, forehand…) facoltativo. Goal, turnover, difesa, errore avversario, pull e Callahan sono le azioni di sempre, ma **saltano le domande già note** e salvano la posizione. Solo la **nostra** squadra è tracciata. |
 | **Correzioni** | «Annulla» toglie l'ultimo passaggio; in *Modifica meta* i passaggi si vedono, si correggono e se ne aggiunge uno mancante. |
 | **Possessi e statistiche** | Possessi derivati (origine, esito, passaggi, durata solo se nota). Individuali: tocchi, riprese, ricezioni, drop, lanci (completati, incompleti, per drop), % completamento, precisione, % presa, uso, lunghezza e avanzamento medi, huck. Di squadra: lanci, tocchi, passaggi per possesso, conversione per origine, durate. **Ogni numero ha il suo «su quanti»**; senza dati si scrive «–», mai 0 %. |
@@ -69,7 +69,7 @@ Cosa **non** è stato provato (e non si può dire provato): iPhone/Safari reali,
 ## 6. Limiti e punti aperti
 
 1. **Spazio — risolto con la compressione** (decisione presa insieme: restare nel `localStorage` e comprimere, §14.6 del piano). Il limite resta ~5 MB (forse ~2,5 milioni di caratteri su Safari), ma con la compressione 100 partite avanzate occupano 0,38 milioni di caratteri e ne stanno circa 700 sotto 2,6 milioni. **Da provare su un telefono vero**: tempo del primo salvataggio sopra soglia (una tantum, ~2 s su 100 partite nelle prove) e della riapertura. Resta l'avviso di memoria piena di sempre; un avviso dedicato non è stato aggiunto (non serve finché i numeri restano questi).
-2. **Beach**: le misure del campo (70 × 28 m, end zone 15 m) sono **provvisorie e non verificate** sul regolamento (le fonti non erano raggiungibili); l'app lo dice e si possono cambiare.
+2. **Beach**: **75 × 25 m** (scelti dall'utente). L'**end zone di 15 m** è una mia scelta, coerente con un documento di USA Ultimate (campo 82 × 27 yard, end zone 16 yard ≈ 14,6 m; conversione mia): **non è verificata sul regolamento WFDF** (i PDF del regolamento non erano raggiungibili). L'end zone serve solo a colorare il campo e a classificare le zone (non cambia distanze né huck) e si modifica per partita («Modifica dati partita»).
 3. **Definizioni nostre**: *tocco*, *uso*, *precisione*, *% presa*, *huck ≥ 30 m* non hanno una definizione pubblica uguale per tutti: sono scritte in `STATISTICHE-AVANZATE.md` e si cambiano in un punto solo. **Da confermare.**
 4. **Intercetti**: il campo `ic` esiste ma l'interfaccia non lo chiede (i blocchi e le difese sono quelli di sempre).
 5. **Gruppi di linea**: nome automatico («Attacco 1»), non rinominabili; ruolo attacco/difesa/swing **derivato** dalle mete, non impostabile.
@@ -82,7 +82,7 @@ Cosa **non** è stato provato (e non si può dire provato): iPhone/Safari reali,
 ## 7. Cosa devi fare tu (a mano)
 
 1. **Provare su un telefono vero** la lista «Registrazione avanzata» e «Analisi e esportazioni» di [`CHECKLIST-IPHONE.md`](CHECKLIST-IPHONE.md), meglio in una partita di allenamento (campo, velocità con una mano, foglio di condivisione dei CSV, modalità aereo).
-2. **Decidere** (prima di pubblicare): misure del beach (§6.2) e definizioni delle statistiche (§6.3). Lo spazio è risolto con la compressione (§6.1): resta da provare su un telefono.
+2. **Decidere**: le definizioni delle statistiche (§6.3). Le misure del beach sono decise (§6.2) e lo spazio è risolto con la compressione (§6.1): resta da provare su un telefono.
 3. **Dirmi di unire e pubblicare**: non lo faccio da solo. La pubblicazione resta `npm run publish:pages` dopo il tuo ok esplicito; subito dopo aggiornare tutti i dispositivi (§3).
 4. Dopo la pubblicazione, controllare dal telefono che la versione mostrata in *Impostazioni → Salvataggio* sia quella nuova.
 

@@ -22,7 +22,7 @@ export const TRK_RV=1;
 export const TRK_TIPI=['bh','fh','ha','sc','bl','ot'];   /* backhand, forehand, hammer, scoober, blade, altro (facoltativo) */
 export const TRK_YL={bh:'Backhand',fh:'Forehand',ha:'Hammer',sc:'Scoober',bl:'Blade',ot:'Altro'};
 /* metri (L = lunghezza totale comprese le end zone). BEACH: valori PROVVISORI (non verificati sul regolamento): `prov` lo segnala all'interfaccia e ai calcoli */
-const TRK_FLD={grass:{L:100,W:37,Z:18,prov:0},beach:{L:70,W:28,Z:15,prov:1}};
+const TRK_FLD={grass:{L:100,W:37,Z:18,prov:0},beach:{L:75,W:25,Z:15,prov:0}};   /* beach: 75 × 25 m scelti dall'utente; end zone 15 m (≈ 16 yard). `prov:1` fa comparire l'avviso «misure provvisorie» nel pannello del campo */
 const isN=v=>typeof v==='number'&&isFinite(v);
 const real=x=>!!x&&x!=='unk'&&x!=='team';
 export const trkMode=g=>g&&g.rec==='a'?'a':'s';
