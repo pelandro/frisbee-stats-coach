@@ -648,3 +648,18 @@
 **Motivo:** Legenda delle frecce con il drop
 - istantanee cambiate o nuove: 1/74
 - 59_analisi-mappa-partenze-di-un-giocatore
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Posizione di scorrimento diversa per le schede fuori schermo (content-visibility), heat map a livelli, azioni dell'esportazione nella sezione Esporta
+- istantanee cambiate o nuove: 16/74
+- 58_analisi-mappa, 60_analisi-mappa-mete, 61_analisi-mappa-assist, 62_analisi-mappa-difese, 63_analisi-play-passo-2, 64_analisi-play-fine, 65_analisi-play-passo-da-elenco, 66_analisi-play-riproduzione, 67_analisi-play-meta-2, 68_analisi-confronto-vuoto, 69_analisi-confronto-barre, 70_analisi-confronto-radar, 71_analisi-esporta, 72_analisi-esporta-internazionale, 73_analisi-esporta-fatto, 74_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-25 · s2-mixed-live
+**Motivo:** Posizione di scorrimento diversa per le schede fuori schermo (content-visibility), heat map a livelli, azioni dell'esportazione nella sezione Esporta
+- istantanee cambiate o nuove: 13/81
+- 68_vai-ai-recap, 70_stella-da-recap, 71_note-salvate, 72_copia-testo, 73_report-copiato, 74_dati-partita, 75_dati-salvati, 76_dati-evento-squadra, 77_dati-aggiungi-half, 78_dati-inizio-attacco, 79_dati-beach, 80_dati-open, 81_partita-riaperta
+
+## 2026-10-25 · s3-eventi-squadre-generali
+**Motivo:** Posizione di scorrimento diversa per le schede fuori schermo (content-visibility), heat map a livelli, azioni dell'esportazione nella sezione Esporta
+- istantanee cambiate o nuove: 8/62
+- 54_solo-evento, 55_filtro-per-gruppo, 56_filtro-squadra, 58_generali-mixed, 59_generali-mixed-donne, 60_report-generali, 61_report-copia, 62_pdf-generali

@@ -159,3 +159,8 @@
 **Motivo:** Heat map con sfumatura liscia e legende
 - immagini cambiate o nuove: 1/99
 - [light] 32_avanzata-analisi.png
+
+## 2026-10-25 · screenshot
+**Motivo:** Heat map a livelli di intensità (stessa resa, meno elementi); schermate intere con le schede sempre disegnate
+- immagini cambiate o nuove: 1/99
+- [light] 32_avanzata-analisi.png

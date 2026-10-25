@@ -116,7 +116,7 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
     const gid = await page.evaluate(() => JSON.parse(localStorage.getItem('ult-stats2')).games.find(x => x.name === 'vs Offline').id);
     if (await page.evaluate(q => !!document.querySelector(q), `[data-a=opg][data-v="${gid}"]`)) { await click(`[data-a=opg][data-v="${gid}"]`); await sleep(700); }   // la partita in corso si riapre da sola
     await click('[data-a=tab][data-v=stats]'); await click('[data-a=view][data-v=a]');
-    return page.evaluate(() => /Esporta dati/.test(document.getElementById('app').innerText) && /Passaggi/.test(document.getElementById('app').innerText));
+    return page.evaluate(() => /Dati per analisi/.test(document.getElementById('app').innerText) && /Passaggi/.test(document.getElementById('app').innerText));
   });
   ok('nessun errore nella pagina e nessuna richiesta fallita (offline)', !errs.length && !failed.length, [...errs, ...failed].slice(0, 2).join(' | '));
 

@@ -308,6 +308,11 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Sfumatura**: densità liscia (ogni evento è una macchia gaussiana di ~3,5 m, griglia fine 48 × 24, più scura dove si sommano; scala relativa al picco), con i numeri esatti dei riquadri da 2 eventi in su.
 - **Barra Base/Avanzate** fissata in alto: lascia passare i tocchi fuori dal suo pulsante, così i comandi che si vedono sotto (es. «Cosa mostrare») si possono toccare.
 
+## Revisione generale: codice non usato e prestazioni (richiesta dell'utente; ramo `revisione-generale`)
+- **Tolto il non usato**: `trkDupIds`, `TRK_ORI`, `trkSideFlip` (e i loro test), regole CSS di funzioni già tolte (classifica a barre, riquadro MVP, interruttori, selettore colori, marcatori vecchi del campo). Nessuna azione dell'interfaccia senza un pulsante che la emetta; nessun `@keyframes` inutilizzato.
+- **Più veloce** (misurato con CPU 4 volte più lenta, come un telefono): le schede dei riepiloghi per meta e quelle delle analisi avanzate fuori schermo non si disegnano finché non servono (`content-visibility:auto`): statistiche di una partita da ~480 a ~220 ms, play-by-play da ~350 a ~140 ms. La heat map usa un tracciato per livello di intensità (10) invece di centinaia di riquadri (meno elementi, stessa resa). La variabile `--stk` si riscrive solo se cambia (evita di ricalcolare gli stili di tutta la pagina a ogni disegno).
+- **Test**: negli screenshot di pagina intera le schede si mostrano sempre (`tests/visual/run.mjs`); la prova PWA cerca «Dati per analisi» nella sezione Esporta.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

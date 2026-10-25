@@ -48,6 +48,8 @@ for (const cfg of CONFIGS) {
   let n = 0; const names = [];
   const shot = async (name, full = false) => {
     await h.settle();
+    // nelle pagine intere le schede fuori schermo (content-visibility:auto, per alleggerire l'app) non si disegnerebbero: negli screenshot si mostrano sempre
+    await h.page.evaluate(() => { if (!document.getElementById('__cv')) { const st = document.createElement('style'); st.id = '__cv'; st.textContent = '.rc,.advwrap .card{content-visibility:visible!important}'; document.head.appendChild(st); } });
     const png = await h.page.screenshot({ fullPage: !!(full && cfg.full), animations: 'disabled', caret: 'initial' });
     const fn = String(++n).padStart(2, '0') + '_' + name + '.png'; names.push(fn); total++;
     const f = path.join(dir, fn);
