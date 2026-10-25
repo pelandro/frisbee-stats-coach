@@ -253,11 +253,43 @@ const M = [
   ["esporta: il nome del giocatore perde il pezzo «#…»", "js/33c-analisi-azioni.js", "name: id => String((ros[id] || {name: '?'}).name),", "name: id => String((ros[id] || {name: '?'}).name).replace(/^#\\S+\\s/, ''),"],
   ["esporta: nome del file con accenti", "js/33c-analisi-azioni.js", ".normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')", ""],
   ["rotazioni: la lettura tiene i giocatori doppi in un gruppo", "js/27f-avanzata-rotazioni.js", "x.p.filter((v, i) => typeof v === 'string' && v && x.p.indexOf(v) === i).slice(0, 12)", "x.p.filter(v => typeof v === 'string' && v).slice(0, 12)"],
+  ["compresso: il carattere di base non evita i caratteri di controllo","js/02c-archivio-compresso.js","const ZOFF = 32,","const ZOFF = 0,"],
+  ["compresso: 16 bit per carattere invece di 15","js/02c-archivio-compresso.js","ZBITS = 15,","ZBITS = 16,"],
+  ["compresso: tetto sul testo da comprimere ignorato","js/02c-archivio-compresso.js","if (b.length > ZMAXIN) return null;",""],
+  ["compresso: la fine non viene scritta","js/02c-archivio-compresso.js","  emit(256);\n  if (nb > 0)","  if (nb > 0)"],
+  ["compresso: l'ultimo carattere parziale non viene scritto","js/02c-archivio-compresso.js","if (nb > 0) out.push(String.fromCharCode(ZOFF + Math.floor(acc * 2 ** (ZBITS - nb))));",""],
+  ["compresso: l'ultima frase non viene scritta","js/02c-archivio-compresso.js","    emit(w);\n  }\n  emit(256);","  }\n  emit(256);"],
+  ["compresso: la frase appena creata non si riconosce","js/02c-archivio-compresso.js","else if (idx === starts.length && prevS >= 0)","else if (idx > starts.length && prevS >= 0)"],
+  ["compresso: la nuova frase è più corta di uno","js/02c-archivio-compresso.js","lens.push(prevL + 1);","lens.push(prevL);"],
+  ["compresso: la nuova frase parte dal posto sbagliato","js/02c-archivio-compresso.js","starts.push(prevS);","starts.push(s);"],
+  ["compresso: tetto sull'uscita ignorato","js/02c-archivio-compresso.js","if (m > ZMAXIN) throw new Error('troppo lungo');",""],
+  ["compresso: tetto sull'uscita sbagliato di uno","js/02c-archivio-compresso.js","if (m > ZMAXIN) throw new Error('troppo lungo');","if (m >= ZMAXIN) throw new Error('troppo lungo');"],
+  ["compresso: tetto sull'ingresso sbagliato di uno","js/02c-archivio-compresso.js","if (b.length > ZMAXIN) return null;","if (b.length >= ZMAXIN) return null;"],
+  ["compresso: un carattere fuori intervallo viene accettato","js/02c-archivio-compresso.js","if (c < 0 || c >= ZBASE) return -2;",""],
+  ["compresso: la fine anticipata non si segnala","js/02c-archivio-compresso.js","if (pos >= N) return -1;","if (pos >= N) return 256;"],
+  ["compresso: un codice mai definito viene accettato","js/02c-archivio-compresso.js","        else return null;\n      }","        else { l = 1; ensure(len + 1); out[len] = 63; s = len; len++; }\n      }"],
+  ["archivio: sotto soglia si comprime comunque","js/02a-archivio-base.js","if(plain.length<=ZMIN)return plain;","if(plain.length<=0)return plain;"],
+  ["archivio: la soglia è esclusiva","js/02a-archivio-base.js","if(plain.length<=ZMIN)return plain;","if(plain.length<ZMIN)return plain;"],
+  ["archivio: le partite con meta in corso si comprimono","js/02a-archivio-base.js","if(g.cur||j.length<ZGAME)return g;","if(j.length<ZGAME)return g;"],
+  ["archivio: anche le partite piccole si comprimono","js/02a-archivio-base.js","if(g.cur||j.length<ZGAME)return g;","if(g.cur)return g;"],
+  ["archivio: nessuna verifica dopo la compressione","js/02a-archivio-base.js","if(z==null||zDec(z)!==j)return g;","if(z==null)return g;"],
+  ["archivio: l'impronta del blocco non si controlla alla lettura","js/02a-archivio-base.js","if(j==null||h53(j)!==b.h)throw new Error('partita compressa non valida');","if(j==null)throw new Error('partita compressa non valida');"],
+  ["archivio: la cache delle partite non si aggiorna al salvataggio","js/02a-archivio-base.js","ZC.map=next;if(tot<ZMIN/2)ZC.on=false;","if(tot<ZMIN/2)ZC.on=false;"],
+  ["archivio: la cache non si riempie alla lettura","js/02a-archivio-base.js","ZC.map=next;ZC.on=true;return o}","ZC.on=true;return o}"],
+  ["archivio: non si torna al formato in chiaro quando i dati calano","js/02a-archivio-base.js","if(tot<ZMIN/2)ZC.on=false;",""],
+  ["archivio: le partite in chiaro dentro l'archivio compresso non si leggono","js/02a-archivio-base.js","if(!b||typeof b!=='object'||typeof b.fsz!=='string')return b;","if(!b||typeof b!=='object')return b;"],
+  ["archivio: il formato compresso non si riconosce alla lettura","js/02a-archivio-base.js","if(raw.slice(0,ZPRE.length)!==ZPRE)return JSON.parse(raw);","return JSON.parse(raw);"],
+  ["archivio: il formato compresso non si scrive","js/02a-archivio-base.js","localStorage.setItem(KEY_STATE,statePack(S))","localStorage.setItem(KEY_STATE,JSON.stringify(S))"],
+  ["archivio: l'ordine delle partite non si conserva","js/02a-archivio-base.js","const games=St.games.map(g=>","const games=St.games.slice().reverse().map(g=>"],
+  ["archivio: la partita compressa perde un campo (id)","js/02a-archivio-base.js","b={fsz:z,h:h53(j)}}","b={fsz:z,h:h53(j),id:g.id}}"],
+  ["archivio: un errore di compressione non torna al formato in chiaro","js/02a-archivio-base.js","catch(e){ZC.on=false;return JSON.stringify(St)}}","catch(e){ZC.on=false;throw e}}"],
 ];
 // Prova di controllo: l'app non modificata deve passare, altrimenti i risultati non valgono.
-const TESTS = fs.readdirSync(path.join(ROOT, 'tests/unit')).filter(f => f.endsWith('.test.mjs')).map(f => 'tests/unit/' + f);
-const run = dir => spawnSync('node', ['--test', ...TESTS], { cwd: ROOT, encoding: 'utf8', env: Object.assign({}, process.env, { APP_TARGET: 'app', APP_DIR: dir }) });
-const c = run(path.join(ROOT, 'app'));
+const ALL = fs.readdirSync(path.join(ROOT, 'tests/unit')).filter(f => f.endsWith('.test.mjs')).map(f => 'tests/unit/' + f);
+const HEAVY = ['tests/unit/archivio-compresso.test.mjs'];   // lungo (~35 s): la prova di controllo lo esegue; i difetti sull'archivio compresso girano solo contro di lui, gli altri non lo includono
+const TESTS = ALL.filter(f => !HEAVY.includes(f)), ONLY = { 'archivio-compresso': HEAVY };
+const run = (dir, files = TESTS) => spawnSync('node', ['--test', ...files], { cwd: ROOT, encoding: 'utf8', env: Object.assign({}, process.env, { APP_TARGET: 'app', APP_DIR: dir }) });
+const c = run(path.join(ROOT, 'app'), ALL);
 if (c.status !== 0) { console.log('✗ Prova di controllo FALLITA sull\'app non modificata: il test dei test non è affidabile.\n' + c.stdout.slice(-600)); process.exit(2); }
 console.log('✓ Prova di controllo: l\'app non modificata passa i test unitari\n');
 let missed = 0; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mut-app-'));
@@ -266,7 +298,7 @@ for (const [name, file, from, to] of M) {
   const f = path.join(tmp, file), src = fs.readFileSync(f, 'utf8'), n = src.split(from).length - 1;
   if (n !== 1) { console.log(`? ${name}: il testo da modificare compare ${n} volte (deve essere 1)`); missed++; continue; }
   fs.writeFileSync(f, src.replace(from, () => to));
-  const r = run(tmp), bad = [...r.stdout.matchAll(/^not ok \d+ - (.*)$/gm)].map(m => m[1]);
+  const r = run(tmp, /^(compresso|archivio): /.test(name) ? ONLY['archivio-compresso'] : TESTS), bad = [...r.stdout.matchAll(/^not ok \d+ - (.*)$/gm)].map(m => m[1]);
   if (r.status !== 0 && bad.length) console.log(`✓ rilevato   — ${name}  (${bad.length} test falliti, es.: ${bad[0].slice(0, 70)})`);
   else { console.log(`✗ NON RILEVATO — ${name}`); missed++; }
 }

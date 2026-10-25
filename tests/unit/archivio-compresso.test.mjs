@@ -47,6 +47,7 @@ test('compressore: testi rovinati (a caso, troncati, con un carattere cambiato, 
     const k = Math.floor(rnd() * z.length), t = z.slice(0, k) + String.fromCharCode(32 + ((z.charCodeAt(k) - 32 + 1 + Math.floor(rnd() * 32000)) % 32768)) + z.slice(k + 1);
     assert.doesNotThrow(() => Z.zDec(t)); assert.notEqual(Z.zDec(t), s);                                             // un carattere cambiato: o nulla o un testo diverso
   }
+  for (const bad of ['\uFFFF', '\u0001', '\n', '\ud800', '\u8001']) { const k = Math.floor(z.length / 2); assert.equal(Z.zDec(z.slice(0, k) + (bad === '\u8001' ? String.fromCharCode(32800) : bad) + z.slice(k + 1)), null, 'carattere fuori intervallo ' + bad.charCodeAt(0)); }   // fuori da 32…32799: rifiutato, non «interpretato»
   // una «bomba»: pochi caratteri che chiedono moltissima uscita non superano il tetto
   const bomb = Z.zEnc('a'.repeat(3e6)); assert.ok(bomb.length < 3000); assert.equal(Z.zDec(bomb).length, 3e6);
 });
@@ -151,6 +152,9 @@ test('un blocco che non si ricomprime uguale resta in chiaro (nessun dato si per
   const raw = stored(app), o = JSON.parse(raw.startsWith('FSZ1:') ? raw.slice(5) : raw);
   assert.ok(o.games.every(g => g.fsz === undefined) && o.games.length === 60);                                       // tutte in chiaro
   assert.deepEqual(J(app.ev('stateUnpack(statePack(S))').games), app.S().games);
+  // se il compressore stesso lancia un errore, si salva comunque tutto in chiaro (e il salvataggio riesce)
+  const b = loadApp({ state: stateOf(mkGames(60)) }); b.ev('zEnc=function(){throw new Error("rotto")}'); b.ev('save()');
+  assert.equal(b.ev('SYS.localOk'), true); assert.equal(stored(b), b.ev('JSON.stringify(S)')); assert.equal(stored(b).slice(0, 1), '{');
 });
 
 test('spazio: con un limite simulato di 2,6 milioni di caratteri (il caso peggiore di Safari) 100 e 300 partite avanzate si salvano; in chiaro non ci stavano', APP_ONLY, () => {
