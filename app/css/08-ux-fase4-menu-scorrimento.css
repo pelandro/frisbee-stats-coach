@@ -47,3 +47,4 @@ body.edm .swp.rw>.swpc{margin-left:34px}
 .ctxm .msep{display:block;height:8px;margin:4px -6px;background:var(--fill)}
 @media (prefers-reduced-motion:reduce){.swp>.swpc,.swp>.swpa,.ctxm{transition:none}}
 @media (prefers-reduced-transparency:reduce){.ctxm{background-color:var(--card);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (hover:hover) and (pointer:fine){.swp .swpc{cursor:grab}.swp.swd .swpc{cursor:grabbing;-webkit-user-select:none;user-select:none}}

@@ -10,7 +10,7 @@ import {DRAFT} from './26-filtri.js';
 import {fixNums} from './29-regole-varie.js';
 import {fromISO} from './30-icone-navigazione.js';
 import {RM} from './31-effetti.js';
-import {render, renderKeep} from './32-render.js';
+import {render, renderKeep, typing} from './32-render.js';
 import {fixTies} from './37-vista-modifica.js';
 export const cnt=(l,k)=>l.filter(x=>x===k).length;
 let GLT=0;
@@ -39,6 +39,8 @@ document.addEventListener('keydown',e=>{
  if(UI.MENU&&(e.key==='ArrowDown'||e.key==='ArrowUp')){const it=[...document.querySelectorAll('#ctxm .mi')],k=it.indexOf(document.activeElement);e.preventDefault();if(it.length)it[e.key==='ArrowDown'?(k+1)%it.length:(k-1+it.length)%it.length].focus();return}
  if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('#app .gc,#app .pinl')){e.preventDefault();e.target.click();return}
  if(e.key==='Escape'&&(UI.P||UI.CFM||sheetClosable())&&document.querySelector('#app .modal')){UI.P=null;UI.CFM=null;if(sheetClosable())UI.SHEET=null;UI.LOCKT=performance.now()+260;render();return}
+ /* tasti rapidi dal computer: durante una partita G goal · T turnover · D difesa · M meta subita · P pull · U annulla */
+ if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&S.tab==='game'&&S.gid&&!UI.P&&!UI.CFM&&!UI.SHEET&&!typing()&&!(e.target&&e.target.matches&&e.target.matches('input,textarea,select'))){const A={g:'goal',t:'to',d:'def',m:'them',p:'pull',u:'undo'}[String(e.key).toLowerCase()];if(A){const b=document.querySelector('#app button[data-a="'+A+'"]');if(b&&!b.disabled&&!b.classList.contains('off')){e.preventDefault();b.click();return}}}
  if(e.key==='Tab'||e.key.indexOf('Arrow')===0)document.body.classList.add('kbd');
  if(e.key==='Tab'){const sh=document.querySelector('#app .modal .sheet');if(!sh)return;
   const f=[...sh.querySelectorAll('button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.getClientRects().length),i=f.indexOf(document.activeElement);
