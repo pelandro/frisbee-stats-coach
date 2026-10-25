@@ -44,7 +44,7 @@ export function trkStatG(g) {
   const P = {}, T = sNewT(), pl = id => P[id] || (P[id] = sZero(SNP)), pts = g.points.concat(g.cur ? [g.cur] : []);
   const cov = trkCover(pts); T.cov.pt += cov.pt; T.cov.pk += cov.pk; T.cov.poss += cov.poss; T.cov.tr += cov.tr; T.cov.gm++; if (cov.tr) T.cov.gk++;
   pts.forEach(p => {
-    const Q = trkPoss(p), Th = trkThrows(p).filter(t => t.tr);
+    const Q = trkPoss(p), Th = trkThrows(p, g).filter(t => t.tr);
     Q.forEach(q => {
       if (q.di !== 'us' && q.b != null) { T.op.n++; const d = trkDur(q); if (d != null) { T.op.dur += d; T.op.durN++; } }
     });

@@ -43,6 +43,11 @@ export const trkFwd=(g,c)=>(c[2]-c[0])/TRK_MAX*trkFld(g).L;                     
 export const trkHuck=(g,c)=>trkCo(c,2)&&trkFwd(g,c)>=trkHuckM(g);                             /* huck = guadagno in avanti pari o oltre la soglia */
 export function trkZona(g,x){const f=trkFld(g),z=f.Z/f.L*TRK_MAX;return x>=TRK_MAX-z?'att':x<=z?'dif':'mid'}   /* end zone che attacchiamo / che difendiamo / zona centrale */
 
+/* Dentro la end zone che attacchiamo non si passa: chi riceve lì ha segnato. Un disco RECUPERATO (difesa o errore avversario) dentro quella end zone si rimette in gioco dalla linea di meta:
+   `trkGoalX` è l'ultima x del campo di gioco prima della end zone, `trkRecov` porta lì un punto di recupero che sta dentro la meta (g facoltativo: senza, il campo standard). */
+export const trkGoalX=g=>{const f=trkFld(g);return Math.ceil(TRK_MAX-f.Z/f.L*TRK_MAX)-1};
+export const trkRecov=(g,pt)=>pt&&pt[0]>trkGoalX(g)?[trkGoalX(g),pt[1]]:pt;
+
 /* ---- forma degli eventi ---- */
 export function trkLen(e){   /* quanti punti porta `c`: 2 = origine e arrivo, 1 = un solo punto, 0 = l'evento non ha posizioni */
  if(e.t==='ps')return 2;
@@ -119,9 +124,9 @@ export function trkCover(pts){let pt=0,pk=0,poss=0,tr=0;
    s = partenza [x,y] e e = arrivo [x,y]: o null se non si sanno. La partenza è quella scritta (4 numeri) oppure l'arrivo dell'evento prima (o il punto in cui si è recuperato il disco),
    ma NON se la catena è interrotta (chi lancia non è chi aveva ricevuto: un passaggio non è stato registrato, il disco potrebbe stare altrove). c = [x0,y0,x1,y1] solo se si sanno entrambe.
    Lo stall non ha partenza né arrivo: `at` = dove si tiene il disco. Un lancio con f o r «non ricordo» ('unk') resta un lancio ma non si attribuisce a nessuno. */
-export function trkThrows(p){const E=p.events,Q=trkPoss(p),out=[];
+export function trkThrows(p,g){const E=p.events,Q=trkPoss(p),out=[];
  Q.forEach((q,qi)=>{if(q.di!=='us')return;let h=null,pos=null;
-  const o=q.a>0?E[q.a-1]:null;if(o&&(o.t==='def'||o.t==='opp'))pos=trkEnd(o);   /* appena recuperato: il disco sta dove è stato preso */
+  const o=q.a>0?E[q.a-1]:null;if(o&&(o.t==='def'||o.t==='opp'))pos=trkRecov(g,trkEnd(o));   /* appena recuperato: il disco sta dove è stato preso (se è dentro la end zone che attacchiamo, si riparte dalla linea di meta) */
   for(let i=q.a;i<=(q.b==null?E.length-1:q.b);i++){const e=E[i],c=trkC(e),base={ei:i,q:qi,tr:q.tr};
    const geo=(f,prev)=>{const s=c&&c.length===4?[c[0],c[1]]:(!real(f)||!real(prev)||f===prev?pos:null),en=c?[c[c.length-2],c[c.length-1]]:null;pos=en;
     return{s,e:en,c:s&&en?[s[0],s[1],en[0],en[1]]:null}};
@@ -134,10 +139,12 @@ export function trkThrows(p){const E=p.events,Q=trkPoss(p),out=[];
  return out}
 
 /* ---- coerenza (si aggiunge ai controlli di issues() in 36-regole-modifica.js) ---- */
-export function trkIssues(p){const o=[],E=p.events,Q=trkPoss(p),n=i=>'Evento '+(i+1)+': ';
+export function trkIssues(p,g){const o=[],E=p.events,Q=trkPoss(p),n=i=>'Evento '+(i+1)+': ';
  E.forEach((e,i)=>{const bad=trkEvOk(e);if(bad)o.push(n(i)+bad);
   if(e.t==='ps'&&!Q.some(q=>q.di==='us'&&i>=q.a&&(q.b==null||i<=q.b)))o.push(n(i)+'passaggio senza avere il disco')});
- trkThrows(p).forEach(t=>{if(!t.tr)return;const e=E[t.ei];   /* la catena si controlla solo dove si è registrato ogni passaggio */
+ trkThrows(p,g).forEach(t=>{if(!t.tr)return;const e=E[t.ei];
+  if(t.kind==='ps'&&t.e&&trkZona(g,t.e[0])==='att')o.push(n(t.ei)+'passaggio con arrivo nella end zone che attacchiamo: chi riceve lì ha segnato (è una meta)');
+  if((t.kind==='ps'||t.kind==='goal')&&t.s&&trkZona(g,t.s[0])==='att')o.push(n(t.ei)+'lancio che parte dalla end zone che attacchiamo: da lì non si passa');   /* la catena si controlla solo dove si è registrato ogni passaggio */
   if(t.kind==='ps'){
    if(!t.f)o.push(n(t.ei)+'passaggio senza lanciatore: il primo lancio di un possesso va indicato');
    else if(e.f&&real(e.f)&&real(t.prev)&&e.f!==t.prev)o.push(n(t.ei)+'il lanciatore non è chi ha ricevuto il passaggio precedente');
@@ -150,11 +157,11 @@ export function trkIssues(p){const o=[],E=p.events,Q=trkPoss(p),n=i=>'Evento '+(
 /* ---- il disco ADESSO (serve a registrare il passaggio successivo; si ricava dagli eventi, non si salva) ----
    {us, h, x, q}: us = il disco è nostro · h = chi lo ha (il ricevitore dell'ultimo passaggio), null se non si sa · x = dove si trova [x,y] se nota ·
    q = il possesso nostro in corso (o null). Dopo un recupero (difesa/errore avversario) il disco è nostro ma NON si assume chi lo prende: h resta null. */
-export function trkDisc(p){const Q=trkPoss(p),E=p.events,l=Q.length?Q[Q.length-1]:null;
- if(!l||l.b!=null||l.di!=='us')return{us:false,h:null,x:null,q:null};
- const o=l.a>0?E[l.a-1]:null;let h=null,x=o&&(o.t==='def'||o.t==='opp')?trkEnd(o):null;   /* appena recuperato: il disco sta dove è stato preso */
- for(let i=l.a;i<E.length;i++){const e=E[i];if(e.t==='ps'){h=real(e.r)?e.r:null;x=trkEnd(e)}}   /* dopo un passaggio: il disco sta dove è arrivato (null se non si sa) */
- return{us:true,h,x,q:l}}
+export function trkDisc(p,g){const Q=trkPoss(p),E=p.events,l=Q.length?Q[Q.length-1]:null;
+ if(!l||l.b!=null||l.di!=='us')return{us:false,h:null,x:null,q:null,ez:false};
+ const o=l.a>0?E[l.a-1]:null;let h=null,x=o&&(o.t==='def'||o.t==='opp')?trkEnd(o):null,ez=!!x&&x[0]>trkGoalX(g);if(ez)x=trkRecov(g,x);   /* appena recuperato: il disco sta dove è stato preso */
+ for(let i=l.a;i<E.length;i++){const e=E[i];if(e.t==='ps'){h=real(e.r)?e.r:null;x=trkEnd(e);ez=false}}   /* dopo un passaggio: il disco sta dove è arrivato (null se non si sa) */
+ return{us:true,h,x,q:l,ez}}
 
 /* ---- modifica di un evento già registrato: ciò che l'evento nuovo non ridice resta (id, tempo, posizioni, tipo di lancio…) se ha ancora senso ---- */
 export function trkKeep(old,ev){

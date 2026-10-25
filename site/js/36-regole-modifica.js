@@ -1,4 +1,5 @@
-import {isEnd, sc} from './05-helper-partita.js';
+import {S} from './00a-stato.js';
+import {G, isEnd, sc} from './05-helper-partita.js';
 import {gOf} from './24-regole-mixed.js';
 import {trkShift} from './05a-avanzata-stato.js';
 import {trkIssues, trkKeep} from './27a-avanzata-modello.js';
@@ -17,4 +18,4 @@ export function issues(p){const o=[];let ps=p.type==='O',pulled=false;
   [e.p,e.s,e.a,e.f,e.r].forEach(x=>{if(x&&x!=='team'&&x!=='unk'&&!p.players.includes(x))o.push(n+'giocatore non in linea in questa meta')});
  });
  if(isEnd(p)&&p.events.slice(0,-1).some(e=>e.t==='goal'||e.t==='them'))o.push('Ci sono più esiti finali nella stessa meta');
- return o.concat(trkIssues(p))}
+ return o.concat(trkIssues(p,S.gid?G():undefined))}
