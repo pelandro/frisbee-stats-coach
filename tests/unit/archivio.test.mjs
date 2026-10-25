@@ -85,3 +85,12 @@ test('Esc e trascinamento chiudono i pannelli normali ma non quello di recupero'
   const a = loadApp({ raw: RAW }); assert.equal(a.ev('sheetClosable()'), false);
   const b = loadApp(); b.ev("SHEET={k:'snaps'}"); assert.equal(b.ev('sheetClosable()'), true);
 });
+
+test('avviso di spazio: sotto il 70 % del tetto nessun avviso; sopra compare in Home e nella card Salvataggio con l\'invito a esportare', APP_ONLY, () => {
+  const app = loadApp();
+  app.ev('SYS.stored=1700000'); assert.equal(app.ev('spacePct()'), 68); assert.equal(app.ev('spaceNote()'), '');   // 68 %: niente
+  assert.doesNotMatch(app.ev('homeX()'), /Archivio pieno/);
+  app.ev('SYS.stored=1750000'); assert.equal(app.ev('spacePct()'), 70); assert.match(app.ev('spaceNote()'), /Archivio pieno al 70 %/);   // 70 %: avviso
+  assert.match(app.ev('homeX()'), /Archivio pieno al 70 %[\s\S]*data-a="bkdl"/); assert.match(app.ev('saveCard()'), /Archivio pieno al 70 %/);
+  app.ev('S.games=[]; persistLocal()'); assert.equal(app.ev('SYS.stored') > 0, true); assert.equal(app.ev('spacePct()'), 0);   // si aggiorna a ogni salvataggio
+});

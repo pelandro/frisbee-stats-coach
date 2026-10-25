@@ -13,7 +13,7 @@ export const h53=(s,seed=0)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=
  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)};
 export function storedRead(){let raw=null;try{raw=localStorage.getItem(KEY_STATE)}catch(e){return{status:'unavailable'}}
  if(raw==null)return{status:'none'};
- try{const o=stateUnpack(raw);if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('forma inattesa');return{status:'ok',state:o,raw}}
+ try{const o=stateUnpack(raw);if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('forma inattesa');SYS.stored=raw.length;return{status:'ok',state:o,raw}}
  catch(e){return{status:'corrupt',raw,err:String(e&&e.message||e)}}}
 /* copia del valore illeggibile sotto una chiave che dipende dal contenuto: ripetere l'operazione non crea duplicati */
 export function storedQuarantine(raw){const k=KEY_STATE+'.corrupt-'+h53(raw).toString(36);try{if(localStorage.getItem(k)==null)localStorage.setItem(k,raw)}catch(e){}return k}
@@ -45,7 +45,10 @@ export function stateUnpack(raw){
   const j=zDec(b.fsz);ZC.dec++;if(j==null||h53(j)!==b.h)throw new Error('partita compressa non valida');next.set(j,{fsz:b.fsz,h:b.h});return JSON.parse(j)});
  ZC.map=next;ZC.on=true;return o}
 /* scrive tutto lo stato sul dispositivo, tranne se l'archivio precedente era illeggibile e non si è ancora deciso cosa farne */
-export function persistLocal(){if(SYS.SAVELOCK)return false;try{localStorage.setItem(KEY_STATE,statePack(S));SYS.localOk=true}catch(e){SYS.localOk=false}return SYS.localOk}
+/* spazio: il localStorage regge circa 5 MB per sito (su Safari forse 2,5 milioni di caratteri): per prudenza si ragiona su quest'ultimo valore. Sopra il 70 % compare l'invito a esportare e archiviare le stagioni vecchie. */
+export const SPACECAP=2500000,SPACEWARN=70;
+export const spacePct=()=>Math.round((SYS.stored||0)/SPACECAP*100);
+export function persistLocal(){if(SYS.SAVELOCK)return false;try{const v=statePack(S);localStorage.setItem(KEY_STATE,v);SYS.stored=v.length;SYS.localOk=true}catch(e){SYS.localOk=false}return SYS.localOk}
 /* informazioni sul dispositivo (non fanno parte dei dati): per ora la data dell'ultimo backup scaricato */
 export const META={lb:0};
 function metaRead(){try{const o=JSON.parse(localStorage.getItem(KEY_META)||'null');if(o&&typeof o==='object'&&typeof o.lb==='number'&&isFinite(o.lb))META.lb=o.lb}catch(e){}}

@@ -70,6 +70,7 @@ export const SYS = {
   RECOVER: null,
   BOOTST: 'none',
   localOk: null,
+  stored: 0,
   cloudErr: '',
   cloud: 'off',
   APPVER: '',
