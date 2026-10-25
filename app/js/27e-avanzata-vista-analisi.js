@@ -4,6 +4,7 @@
 import {S, UI} from './00a-stato.js';
 import {dec, esc} from './01-util.js';
 import {KL, nm} from './05-helper-partita.js';
+import {trkAnOri} from './05a-avanzata-stato.js';
 import {stats} from './07-statistiche.js';
 import {OPEN} from './26-filtri.js';
 import {CHD} from './30-icone-navigazione.js';
@@ -18,7 +19,7 @@ const ANCP_N = 4;
 
 /* ---- heatmap ---- */
 export function anHeatHtml(gl, P, rows) {
-  const A = UI.AN, o = UI.T.o || 'r', who = A.hw && P[A.hw] ? A.hw : null, h = trkHeat(gl, {k: A.hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
+  const A = UI.AN, o = trkAnOri(UI.T.o), who = A.hw && P[A.hw] ? A.hw : null, h = trkHeat(gl, {k: A.hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
   let cs = '';
   h.cells.forEach((row, iy) => row.forEach((c, ix) => {
     if (!c) return;
@@ -51,7 +52,7 @@ export function anPlayHtml(g) {
   if (!pts.length) return '';
   if (A.pi >= pts.length) A.pi = pts.length - 1;
   const list = pts.map((p, i) => { const pl = trkPlay(g, i); return `<button class="chip ${A.pi === i ? 'on' : 'alt'}" data-a="an_pp" data-v="${i}" aria-pressed="${A.pi === i}">Meta ${i + 1}${pl.after ? ' · ' + pl.after[0] + '–' + pl.after[1] : ''}${pl.tr ? '' : ' ·'}</button>`; }).join('');
-  const m = trkPlay(g, A.pi), N = m.steps.length, st = Math.max(0, Math.min(A.st, N)), G = trkGeom(g, UI.T.o || 'r');
+  const m = trkPlay(g, A.pi), N = m.steps.length, st = Math.max(0, Math.min(A.st, N)), G = trkGeom(g, trkAnOri(UI.T.o));
   let s = '';
   m.steps.slice(0, st).forEach((x, i) => {
     const cur = i === st - 1, c = cur ? ' fcur' : '';

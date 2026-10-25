@@ -27,6 +27,17 @@ export function trkAssist(g, s) {
   const k = trkHold(g);
   return k.us && k.tr && realId(k.h) && k.h !== s ? k.h : null;
 }
+/* cambio campo: a ogni meta si cambia lato, e dopo l'half si riparte nella metà opposta a quella da cui è iniziata la partita (quindi al passaggio dell'half il lato cambia solo se l'half cade dopo un numero DISPARI di mete). Vale per il campo dal vivo; le analisi restano nel riferimento d'attacco. */
+const FLIPO = {r: 'l', l: 'r', u: 'd', d: 'u'};
+export function trkSideFlip(g) { const i = g.points.length; if (!i) return false; return g.half != null && i === g.half ? i % 2 === 1 : true; }
+export function trkSideStart(g) {
+  if (trkMode(g) !== 'a' || !trkSideFlip(g)) return;
+  const T = UI.T, k = g.id + ':' + g.points.length;
+  if (T.sd === k) return;   /* una sola volta per meta (anche se l'inizio meta viene annullato e rifatto) */
+  T.sd = k; T.o = FLIPO[T.o || 'r'];
+}
+/* nelle analisi il campo sta sempre nel riferimento d'attacco (attacco verso destra o verso l'alto), qualunque sia il lato del campo dal vivo */
+export const trkAnOri = o => (o === 'u' || o === 'd' ? 'u' : 'r');
 /* sparo automatico: il lancio dell'assist avanza almeno quanto la soglia (35 m di base) fra l'ultima posizione nota del disco e il punto toccato */
 export function trkSparo(g) {
   if (!trkLive(g)) return false;

@@ -3,7 +3,7 @@ import {persistLocal, SHEETKEEP} from './02a-archivio-base.js';
 import {ARCH, archFlush, archResume, storPersist, storRefresh} from './02b-archivio-copie.js';
 import {applyTm, dupMsg, rosDup, TM, tnum} from './03-stato-dati.js';
 import {fmt, G, locked, poss, save} from './05-helper-partita.js';
-import {trkToP} from './05a-avanzata-stato.js';
+import {trkSideStart, trkToP} from './05a-avanzata-stato.js';
 import {endCheck, pick, score, selType, undo, undoLabel} from './06-regole-partita.js';
 import {applyEv, defDay, evTarget, livG} from './08-vista-home.js';
 import {textExport} from './12-vista-statistiche.js';
@@ -153,7 +153,7 @@ document.addEventListener('click',ev=>{
   else if(a==='maj'){g.mj=g.mj===v?null:v}
   else if(a==='typ'){if(!g.points.length)g.ov=v}
   else if(a==='half'){g.half=g.half===g.points.length?null:g.points.length;g.ov=null}
-  else if(a==='start'){const ty=selType(g);if(g.sel.length===needN(g)&&ty&&mxOk(g).ok&&!score(g).some(x=>x>=(g.cap||15))){if(!g.points.length)g.first=ty;if(!g.t0){g.t0=Date.now();try{g.time=new Date(g.t0).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}catch(e){}}g.cur={players:g.sel.slice(),field:g.sel.slice(),events:[],type:ty,t0:Date.now()};if(g.rec==='a')g.cur.ra=0;if(isMx(g)&&needN(g)>=(g.maxp||5)){const mj=effMaj(g);g.cur.maj=mj;if(!g.A)g.A=mj}g.mj=null;g.ov=null}}
+  else if(a==='start'){const ty=selType(g);if(g.sel.length===needN(g)&&ty&&mxOk(g).ok&&!score(g).some(x=>x>=(g.cap||15))){if(!g.points.length)g.first=ty;if(!g.t0){g.t0=Date.now();try{g.time=new Date(g.t0).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}catch(e){}}g.cur={players:g.sel.slice(),field:g.sel.slice(),events:[],type:ty,t0:Date.now()};if(g.rec==='a'){g.cur.ra=0;trkSideStart(g)}if(isMx(g)&&needN(g)>=(g.maxp||5)){const mj=effMaj(g);g.cur.maj=mj;if(!g.A)g.A=mj}g.mj=null;g.ov=null}}
   else if(a==='to'){if(g.cur&&!locked(g.cur)){if(poss(g.cur))UI.P=trkToP(g);else{g.cur.events.push({t:'opp'});toast('Errore avversario registrato ✓')}}}
   else if(a==='goal'){if(g.cur&&!locked(g.cur))UI.P={k:'g1'}}
   else if(a==='pull')UI.P={k:'pl1'};
