@@ -60,7 +60,7 @@ svg.fld .fbd.cur circle{r:2;stroke:#fff;stroke-width:.5}svg.fld .fbd.cur text{fo
 svg.fld .hm{fill:var(--hc)}
 svg.fld .ht{fill:#fff;stroke:rgba(0,0,0,.6);stroke-width:.4;paint-order:stroke;font-size:2.4px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .hkd{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--hc);margin-right:6px;vertical-align:baseline;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-.hml{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--mu);margin-top:6px}.hml>span{white-space:nowrap}.hml>span.mu{white-space:normal;flex-basis:100%}
+.hml{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--mu);margin-top:6px}.hml>span{white-space:nowrap}.hml>span.mu{white-space:normal;flex-basis:100%}.hml>span.hlt{white-space:normal;flex:1 1 0;min-width:0}
 .hmbar{flex:0 0 96px;height:8px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--hc)),rgba(120,130,125,.25);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .zb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:10px;background:rgba(120,130,125,.2)}.zb i{display:block;min-width:0}.zb .zd{background:#3f7f4a}.zb .zm{background:#8cc795}.zb .za{background:#34c759}
 .zbl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mu);margin-top:4px}.zbl b{color:var(--tx)}
@@ -79,5 +79,6 @@ svg.fld .ht{fill:#fff;stroke:rgba(0,0,0,.6);stroke-width:.4;paint-order:stroke;f
 @media (hover:hover) and (pointer:fine){#app .pbr:hover{background:rgba(120,130,125,.12)}}
 .hmbar.hmone{flex:0 0 22px;background:var(--hc)}
 .pbc button{white-space:nowrap;border-radius:14px}.pbr.pbcur .pbt{color:inherit;opacity:.8}
-.hmbar{flex:0 0 96px}.hla{flex:0 0 30px;height:10px;border-radius:5px;background:#365c3d;position:relative}.hla::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:2px;border-radius:2px;background:#fff}.hlb::after{background:#ff9500}
+.hmbar{flex:0 0 96px}.hla{flex:0 0 30px;height:10px;border-radius:5px;background:#365c3d;position:relative}.hla::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:2px;border-radius:2px;background:#fff}.hlb::after{background:#ff9500}.hld::before{content:"";position:absolute;right:3px;top:2px;width:6px;height:6px;border-radius:50%;background:#ff9500;box-shadow:0 0 0 1px #fff}.hld::after{right:10px}
+svg.fld .fdd{fill:#ff9500;stroke:#fff;stroke-width:.35}
 svg.fld .hmc{fill:#fff}

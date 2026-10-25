@@ -53,8 +53,8 @@ test('heatmap: partenze, assist, turnover (drop al ricevitore), huck, difese, pu
   assert.equal(la.n, la.arrows.length); assert.ok(la.tot >= la.n && la.n >= 1);
   assert.ok(la.arrows.every(r => r.s.length === 2 && r.e.length === 2 && typeof r.bad === 'boolean'));
   const hkA = A.trkHeat([G1], { k: 'hk' }); assert.deepEqual([hkA.n, hkA.tot, hkA.arrows.length], [1, 1, 1]); assert.equal(hkA.cells.flat().reduce((x, y) => x + y, 0), 0);   // huck: freccia partenza → arrivo (b→c, 40 m), niente celle
-  assert.deepEqual(hkA.arrows[0], { s: [300, 500], e: [700, 500], bad: false });
-  const lb = A.trkHeat([G1], { k: 'lanci', who: 'b' }); assert.equal(lb.arrows.length, 2); assert.ok(lb.arrows.every(r => r.bad === false));   // il lancio di b non preso da c (drop) NON è un errore di lancio: freccia normale
+  assert.deepEqual(hkA.arrows[0], { s: [300, 500], e: [700, 500], bad: false, drop: false });
+  const lb = A.trkHeat([G1], { k: 'lanci', who: 'b' }); assert.equal(lb.arrows.length, 2); assert.ok(lb.arrows.every(r => r.bad === false)); assert.deepEqual(lb.arrows.map(r => r.drop), [false, true]); assert.deepEqual(lb.arrows[1].e, [300, 500]);   // il lancio di b non preso da c (drop) NON è un errore di lancio: freccia bianca, con il «drop» segnato dove è caduto
   assert.equal(A.trkHeat([G1], { k: 'lanci', who: 'd' }).arrows.filter(r => r.bad).length, 1);                                                    // d ha sbagliato un lancio (errore di lancio): freccia arancione
   assert.deepEqual(A.trkHkFor(null), ['arr', 'dep', 'goal', 'ass', 'to', 'blk', 'hk', 'pull']); assert.deepEqual(A.trkHkFor('a'), ['arr', 'lanci', 'goal', 'ass', 'to', 'blk', 'hk', 'pull']);
   assert.equal(A.trkHkFix('dep', 'a'), 'lanci'); assert.equal(A.trkHkFix('lanci', null), 'dep'); assert.equal(A.trkHkFix('to', 'a'), 'to');
@@ -176,7 +176,7 @@ test('mappa di calore: una cella per ogni evento con posizione, i numeri, il tot
   assert.match(h, /Cosa mostrare/); assert.match(h, /chips avy avw/);                                         // le scelte vanno a capo (nessuna tagliata)
   act('an_hw', 'a'); h = hh(); assert.match(h, /data-a="an_hk" data-v="dep" aria-pressed="true"><i class="hkd"><\/i>Lanci \(partenze\)</);   // tornando alla squadra
   act('an_hk', 'hk'); act('an_hw', ''); h = hh();                                                           // huck: frecce partenza → arrivo, anche per la squadra, con la legenda dei colori
-  assert.equal(rects(h), 0); assert.match(h, /<line class="fp fpa"/); assert.match(h, /huck con partenza e arrivo su <b>1<\/b>/); assert.match(h, /errore di lancio o difesa avversaria/); assert.doesNotMatch(h, /class="zb"/);
+  assert.equal(rects(h), 0); assert.match(h, /<line class="fp fpa"/); assert.match(h, /huck con partenza e arrivo su <b>1<\/b>/); assert.match(h, /errore di lancio o difesa avversaria/); assert.match(h, /<i class="hla hld">/); assert.doesNotMatch(h, /class="zb"/);
   assert.match(h, /Heat map|Prese/); assert.doesNotMatch(h, /Arrivi dei lanci|Partenze dei lanci/);
 });
 

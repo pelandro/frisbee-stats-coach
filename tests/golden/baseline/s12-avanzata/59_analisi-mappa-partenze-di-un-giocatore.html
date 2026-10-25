@@ -797,7 +797,7 @@
 </button>
 <div class="mt8">
 <div class="hmk hk-lanci">
-<div class="mu mb6">Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Arancione = errore di lancio o difesa avversaria (come i turnover); bianca = tutti gli altri, anche il lancio non preso per un errore di ricezione.</div>
+<div class="mu mb6">Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Arancione = errore di lancio o difesa avversaria (come i turnover); bianca = tutti gli altri; bianca con un pallino arancione = lancio giusto ma non preso (drop), il pallino è dove è caduto.</div>
 <div class="mu fs12">Cosa mostrare</div>
 <div class="chips avy avw hmc">
 <button class="chip hk-arr alt" data-a="an_hk" data-v="arr" aria-pressed="false">
@@ -882,12 +882,17 @@
   <div class="hml">
 <i class="hla">
 </i>
-<span>lancio riuscito, o non preso per un errore di ricezione</span>
+<span class="hlt">lancio riuscito</span>
 </div>
 <div class="hml">
 <i class="hla hlb">
 </i>
-<span>errore di lancio o difesa avversaria</span>
+<span class="hlt">errore di lancio o difesa avversaria</span>
+</div>
+<div class="hml">
+<i class="hla hld">
+</i>
+<span class="hlt">lancio giusto ma non preso (drop): il pallino è dove è caduto</span>
 </div>
   <div class="mu fs13 mt4">
 <b>1</b> lanci con partenza e arrivo su <b>3</b> (gli altri non hanno la posizione e non sono sulla mappa). Attacchiamo sempre verso destra.</div>

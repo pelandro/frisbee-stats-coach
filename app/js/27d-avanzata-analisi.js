@@ -14,17 +14,17 @@ export const TRK_HKL = {arr: 'Prese', dep: 'Lanci (partenze)', lanci: 'Lanci', g
 export const TRK_HKD = {
   arr: 'Prese: dove viene preso il disco (arrivo dei lanci completati). Per un giocatore, dove prende il disco lui.',
   dep: 'Lanci: da dove si lancia (la partenza di tutti i lanci, completati o no).',
-  lanci: 'Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Arancione = errore di lancio o difesa avversaria (come i turnover); bianca = tutti gli altri, anche il lancio non preso per un errore di ricezione.',
+  lanci: 'Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Arancione = errore di lancio o difesa avversaria (come i turnover); bianca = tutti gli altri; bianca con un pallino arancione = lancio giusto ma non preso (drop), il pallino è dove è caduto.',
   goal: 'Mete: dove è stata fatta la meta, cioè il punto in cui chi segna prende il disco.',
   ass: 'Assist: da dove è partito il lancio dell\'assist (non dove ha segnato chi riceve: quello è in «Mete»).',
   to: 'Turnover: dove finisce il lancio sbagliato o cade il disco.',
-  blk: 'Difese: dove la nostra difesa recupera il disco.', hk: 'Huck: una freccia dalla partenza all\'arrivo di ogni lancio che guadagna almeno la soglia huck (35 m di base), completato o no. Arancione = errore di lancio o difesa avversaria.', pull: 'Pull: dove atterra il nostro pull.'
+  blk: 'Difese: dove la nostra difesa recupera il disco.', hk: 'Huck: una freccia dalla partenza all\'arrivo di ogni lancio che guadagna almeno la soglia huck (35 m di base), completato o no. Arancione = errore di lancio o difesa avversaria; bianca con pallino arancione = drop.', pull: 'Pull: dove atterra il nostro pull.'
 };
 
 /* ---- heatmap: griglia nx × ny; o = {k tipo, who giocatore o null, nx, ny}; games = elenco di partite (anche filtrate con fv()) ----
    Restituisce {cells[ny][nx], n eventi con posizione (contati nella griglia), tot eventi di quel tipo (anche senza posizione), max, zones {att, mid, dif}, arrows}.
-   k 'lanci' (di un giocatore) e 'hk' (huck): niente griglia, ma l'elenco `arrows` [{s partenza, e arrivo, bad}] dei lanci con partenza e arrivo noti; n = quanti. bad = errore di lancio o difesa
-   avversaria (kind 'to' con err 't'): un lancio non preso per un errore di RICEZIONE (drop) non è «bad». */
+   k 'lanci' (di un giocatore) e 'hk' (huck): niente griglia, ma l'elenco `arrows` [{s partenza, e arrivo, bad, drop}] dei lanci con partenza e arrivo noti; n = quanti. bad = errore di lancio o difesa
+   avversaria (kind 'to' con err 't'); drop = lancio giusto non preso per un errore di RICEZIONE (non è «bad»: si disegna bianco, con un pallino arancione dove è caduto). */
 export function trkHeat(games, o) {
   const nx = o.nx || 16, ny = o.ny || 8, k = o.k, who = o.who || null, cells = Array.from({length: ny}, () => new Array(nx).fill(0)), zones = {att: 0, mid: 0, dif: 0};
   let n = 0, tot = 0, max = 0;
@@ -52,7 +52,7 @@ export function trkHeat(games, o) {
       else if (k === 'to') { take = t.kind === 'to'; who1 = t.err === 'r' ? t.r : t.f; pt = t.e; }
       else if (k === 'hk') { take = !!t.c && trkHuck(g, t.c); pt = t.e; }   /* huck: tutti i lanci che avanzano almeno la soglia, completati o no */
       if (!take || !ok(who1) || (who && !aReal(who1))) return;
-      tot++; if (k === 'lanci' || k === 'hk') { if (t.s && t.e) { n++; arrows.push({s: t.s, e: t.e, bad: t.kind === 'to' && t.err === 't'}); } } else if (pt) put(pt, g);
+      tot++; if (k === 'lanci' || k === 'hk') { if (t.s && t.e) { n++; arrows.push({s: t.s, e: t.e, bad: t.kind === 'to' && t.err === 't', drop: t.kind === 'to' && t.err === 'r'}); } } else if (pt) put(pt, g);
     });
   }));
   return {cells, n, tot, max, zones, arrows};

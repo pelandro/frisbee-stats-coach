@@ -38,7 +38,7 @@ export function anHeatHtml(gl, P, rows) {
     nums += `<text class="ht" x="${G.n1((a[0] + b[0]) / 2)}" y="${G.n1((a[1] + b[1]) / 2)}">${c}</text>`;
   }));
   let ar = '';
-  h.arrows.slice().sort((a, b) => a.bad - b.bad).forEach(r => { ar += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.bad ? 'fp fpa fto' : 'fp fpa', 1) + G.dot(r.s, 'fds', 0.7); });
+  h.arrows.slice().sort((a, b) => a.bad - b.bad).forEach(r => { ar += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.bad ? 'fp fpa fto' : 'fp fpa', 1) + G.dot(r.s, 'fds', 0.7) + (r.drop ? G.dot(r.e, 'fdd', 1.1) : ''); });
   const kinds = trkHkFor(who).map(k => `<button class="chip hk-${k} ${hk === k ? 'on' : 'alt'}" data-a="an_hk" data-v="${k}" aria-pressed="${hk === k}"><i class="hkd"></i>${TRK_HKL[k]}</button>`).join('');
   const ids = Object.keys(P).filter(id => P[id].mp > 0 || P[id].lt > 0), pl = [`<button class="chip ${who ? 'alt' : 'on'}" data-a="an_hw" data-v="" aria-pressed="${!who}">Squadra</button>`].concat(ids.map(id => `<button class="chip ${who === id ? 'on' : 'alt'}" data-a="an_hw" data-v="${esc(id)}" aria-pressed="${who === id}">${esc(nm(id))}</button>`)).join('');
   const arrow = TRK_HKA.includes(hk), z = h.zones, n = h.n;
@@ -47,7 +47,7 @@ export function anHeatHtml(gl, P, rows) {
   const zs = !arrow && n ? `End zone che attacchiamo ${pc(z.att)}%, zona centrale ${pc(z.mid)}%, end zone che difendiamo ${pc(z.dif)}%` : '';
   const zbar = zs ? `<div class="zb" role="img" aria-label="${esc(zs)}"><i class="zd" style="flex:${z.dif}"></i><i class="zm" style="flex:${z.mid}"></i><i class="za" style="flex:${z.att}"></i></div>
     <div class="zbl"><span>Difendiamo <b>${aPc(z.dif / n)}</b></span><span>Centro <b>${aPc(z.mid / n)}</b></span><span>Attacchiamo <b>${aPc(z.att / n)}</b></span></div>` : '';
-  const legend = arrow ? (n ? '<div class="hml"><i class="hla"></i><span>lancio riuscito, o non preso per un errore di ricezione</span></div><div class="hml"><i class="hla hlb"></i><span>errore di lancio o difesa avversaria</span></div>' : '')
+  const legend = arrow ? (n ? '<div class="hml"><i class="hla"></i><span class="hlt">lancio riuscito</span></div><div class="hml"><i class="hla hlb"></i><span class="hlt">errore di lancio o difesa avversaria</span></div><div class="hml"><i class="hla hld"></i><span class="hlt">lancio giusto ma non preso (drop): il pallino è dove è caduto</span></div>' : '')
     : h.max ? `<div class="hml"><span>meno</span><i class="hmbar"></i><span>più eventi</span>${h.max >= 2 ? '<span class="mu">· i numeri sono gli eventi del riquadro</span>' : ''}</div>` : '';
   cs = cs ? `<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".55"/></filter><g filter="url(#hmb)">${cs}${core}</g>` : '';
   return `<div class="hmk hk-${hk}"><div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>

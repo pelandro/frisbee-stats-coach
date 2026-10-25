@@ -304,7 +304,7 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Colori coerenti con l'app**: turnover arancione, difesa blu, goal (e assist) verde, pull indaco; frecce dei lanci non riusciti arancioni; campo smorzato nella heat map per far risaltare i colori.
 
 ## Heat map: frecce per huck e lanci, sfumatura, barra fissa (richiesta dell'utente; ramo `heat-frecce-huck`)
-- **Huck** (squadra e giocatore): una freccia dalla partenza all'arrivo di ogni lancio che avanza almeno la soglia, completato o no. **Lanci e huck**: freccia arancione solo per errore di lancio o difesa avversaria; un lancio non preso per un errore di ricezione (drop) resta bianco. Vale anche per il play-by-play. Legenda dei colori sotto la mappa.
+- **Huck** (squadra e giocatore): una freccia dalla partenza all'arrivo di ogni lancio che avanza almeno la soglia, completato o no. **Lanci e huck**: freccia arancione solo per errore di lancio o difesa avversaria; un lancio giusto non preso per un errore di ricezione (drop) resta bianco, con un pallino arancione dove è caduto. Vale anche per il play-by-play. Legenda dei colori sotto la mappa.
 - **Sfumatura**: densità liscia (ogni evento è una macchia gaussiana di ~3,5 m, griglia fine 48 × 24, più scura dove si sommano; scala relativa al picco), con i numeri esatti dei riquadri da 2 eventi in su.
 - **Barra Base/Avanzate** fissata in alto: lascia passare i tocchi fuori dal suo pulsante, così i comandi che si vedono sotto (es. «Cosa mostrare») si possono toccare.
 

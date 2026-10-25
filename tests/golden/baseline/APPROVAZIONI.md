@@ -643,3 +643,8 @@
 **Motivo:** Heat map: sfumatura liscia, huck e lanci con frecce (arancione solo per errore di lancio o difesa avversaria), legende
 - istantanee cambiate o nuove: 17/74
 - 58_analisi-mappa, 59_analisi-mappa-partenze-di-un-giocatore, 60_analisi-mappa-mete, 61_analisi-mappa-assist, 62_analisi-mappa-difese, 63_analisi-play-passo-2, 64_analisi-play-fine, 65_analisi-play-passo-da-elenco, 66_analisi-play-riproduzione, 67_analisi-play-meta-2, 68_analisi-confronto-vuoto, 69_analisi-confronto-barre, 70_analisi-confronto-radar, 71_analisi-esporta, 72_analisi-esporta-internazionale, 73_analisi-esporta-fatto, 74_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Legenda delle frecce con il drop
+- istantanee cambiate o nuove: 1/74
+- 59_analisi-mappa-partenze-di-un-giocatore
