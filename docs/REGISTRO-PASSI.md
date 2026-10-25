@@ -244,6 +244,11 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Incidente corretto:** il golden master ha trovato che il nuovo campo `i` (progressivo) collideva con `i` dell'evento `inj` (giocatore che entra): la pulizia lo avrebbe cancellato. Ora è `q`, con un test contro future collisioni.
 - **Spazio:** una partita avanzata da 28 mete pesa ~28 KB (semplice: 14,8 KB), 78 byte per passaggio; ~3,5–4 MB per 100 partite reali. Decisione sullo spazio da prendere con l'utente **prima di pubblicare** (piano §10.3).
 
+## Revisione UX/UI (ramo `revisione-ux`, checkpoint `checkpoint-prima-revisione-ux`)
+- **Richiesta:** rendere l'app più curata, coerente e veloce da usare (soprattutto a bordo campo), senza cambiare funzioni, dati, statistiche e sincronizzazione.
+- **Fatto:** strato finale del design system (`css/17-rifinitura.css`); partita in corso con le quattro azioni principali in una griglia 2×2 e colori leggibili in chiaro e scuro (bordo sottile per il sole), Annulla e Infortunio in una riga secondaria; Impostazioni → Salvataggio a righe etichetta·valore; Nuova partita con selezione in stile iOS e pulsante disattivato visibile; filtri delle statistiche su una riga scorrevole; scheda giocatore più pulita; testi lunghi o ripetuti accorciati. Baseline golden e screenshot approvate con motivo.
+- **Scelte:** nessuna riscrittura dei fogli di stile esistenti (molti strati, già provati da test del vetro e della barra): un ultimo strato che corregge; nessuna libreria; la base iOS (numeri a larghezza fissa, focus da tastiera, molle, transizioni, «riduci movimento») c'era già e resta.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

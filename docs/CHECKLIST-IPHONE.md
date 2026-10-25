@@ -33,7 +33,7 @@ Da eseguire insieme nella **Fase 4**, con l'app installata dalla schermata Home 
 
 ## Salvataggio affidabile (Fase 3)
 Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Usa dati di prova, non quelli veri.
-- [ ] Impostazioni → card **Salvataggio**: si vedono le righe «Memoria del telefono: attiva», «Copie automatiche: N · spazio usato …», «Ultimo backup: mai» e sotto il bottone **Copie automatiche** (a tutta larghezza, icona a orologio)
+- [ ] Impostazioni → card **Salvataggio**: in alto lo stato («Dati salvati sul telefono»), poi le righe «Memoria del telefono · attiva», «Copie automatiche · N · spazio», «Ultimo backup · mai» e sotto il bottone **Copie automatiche** (a tutta larghezza, icona a orologio)
 - [ ] Se compare «attiva · protetta» l'iPhone ha concesso l'archiviazione persistente (se non compare non è un errore)
 - [ ] **Scarica backup** → «Salva su File» → torna nell'app: «Ultimo backup» ora mostra data e ora
 - [ ] **Importa backup / PDF** → scelgo il backup appena salvato → compare **«Importare il backup?»** con i conteggi → **Unisci** → «Partite già presenti: nessuna importata.»
@@ -124,4 +124,13 @@ Anche qui: finora provate solo in Chromium simulato.
 - [ ] Un giocatore con il nome che comincia con `=` o `-` (prova) compare nel foglio come **testo** (con un apice davanti), mai come formula
 - [ ] Nelle statistiche generali l'esportazione include solo le partite incluse nella pagina
 - [ ] Con 20–30 partite avanzate l'app si apre e le schede si aprono **senza attese lunghe** (se no: segna quante partite e quale telefono)
-- [ ] Memoria: la card *Salvataggio* (Impostazioni) mostra «spazio usato» delle copie; con tante partite avanzate non compaiono avvisi di memoria piena (se compaiono: vedi «limiti» in `docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md`)
+- [ ] Memoria: la card *Salvataggio* (Impostazioni) mostra lo spazio delle copie nella riga «Copie automatiche»; con tante partite avanzate non compaiono avvisi di memoria piena (se compaiono: vedi «limiti» in `docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md`)
+
+### Revisione UX/UI (azioni di gioco, colori, Impostazioni) — da provare con il dito vero, anche al sole
+- [ ] Partita in corso: **Goal · Turnover · Difesa · Meta subita** in una griglia 2×2, tutti della stessa misura e facili da colpire con il pollice; sotto, **Annulla** e **Infortunio** più bassi
+- [ ] All'aperto, in pieno sole: i quattro colori (verde, arancio, blu, rosso) si distinguono e le scritte si leggono, in tema chiaro **e** scuro
+- [ ] Un tocco su un pulsante: affonda subito e torna con una piccola molla, senza ritardi (anche con tante partite nell'archivio)
+- [ ] Nuova partita: Squadra ed Evento si scelgono con un tocco (selezione verde chiara con bordo); il pulsante in basso disattivato è un pulsante grigio, non testo sospeso
+- [ ] Statistiche → filtri di Contesto: una riga che scorre con il dito, senza andare a capo
+- [ ] Impostazioni: card Salvataggio leggibile; con «Riduci movimento» e «Riduci trasparenza» attivi l'app resta chiara e senza animazioni
+

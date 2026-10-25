@@ -50,7 +50,7 @@ Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `
 | **Sincronizzazione** | `34b-sync-rete` · `34c-sync-motore` · `36b-sync-pannelli` | Accesso e richieste a Supabase, motore di sincronizzazione, fogli di accesso |
 | **Avvio e PWA** | `40-avvio` · `41-pwa` | Primo disegno, avvio di copie e sincronizzazione; service worker |
 
-Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` (service worker), `manifest.webmanifest`, `_headers` (intestazioni HTTP per Cloudflare), `icons/`. I fogli di stile sono in `css/` e **si sovrappongono in ordine** (i successivi correggono i precedenti: quello che conta è la regola finale).
+Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` (service worker), `manifest.webmanifest`, `_headers` (intestazioni HTTP per Cloudflare), `icons/`. I fogli di stile sono in `css/` e **si sovrappongono in ordine** (i successivi correggono i precedenti: quello che conta è la regola finale). L'ultimo, `css/17-rifinitura.css`, è lo strato finale del design system (revisione UX/UI): colori delle azioni di gioco in chiaro e scuro, molla al rilascio dei pulsanti, pulsante fisso disattivato, filtri su una riga, righe etichetta·valore delle Impostazioni.
 
 ## 4. Come funziona l'interfaccia
 
