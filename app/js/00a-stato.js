@@ -30,7 +30,6 @@ export const UI = {
   EVF: {cat:null,mode:null,tmax:null,team:null},
   LNV: 'l',
   LNALL: false,
-  LEAD: 'g',
   TOASTUNDO: null,
   PER: 'all',
   CTX: 'all',

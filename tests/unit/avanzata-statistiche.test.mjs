@@ -196,7 +196,7 @@ test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo de
 
 test('scheda per giocatore: tocchi, uso, lanci, presa e huck; i giocatori senza dati non compaiono; ordine per tocchi', APP_ONLY, () => {
   const g = mkG('g1', G1.points); load([g]);
-  const h = html('trkStatsHtml', g), rows = [...h.matchAll(/<tr><td data-a='pl' data-v='(\w)' class='pname'>([^<]*)<\/td>((?:<td>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td>([^<]*)<\/td>/g).map(x => x.replace(/<\/?td>/g, ''))]);
+  const h = html('trkPlayersSection', g), rows = [...h.matchAll(/<tr><td data-a='pl' data-v='(\w)' class='pname'>([^<]*)<\/td>((?:<td>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td>([^<]*)<\/td>/g).map(x => x.replace(/<\/?td>/g, ''))]);
   const by = Object.fromEntries(rows);
   // colonne: Mete, Tocchi, Uso, Lanci, Compl., Prec., Ric., Drop, Presa, Huck, Lungh., Avanz.
   assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '100%', '1', '0', '100%', '–', '13,5', '13,3']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3
@@ -229,7 +229,7 @@ test('statistiche generali: più partite si sommano (mete, lanci, possessi), anc
 test('legenda: si apre e si chiude con il tasto di sempre', APP_ONLY, () => {
   const g = mkG('g1', G1.points); load([g]);
   app.ev('delete OPEN.legp'); assert.doesNotMatch(html('trkStatsHtml', g), /class='legend mu'/);
-  app.ev('OPEN.legp=true'); assert.match(html('trkStatsHtml', g), /class='legend mu'>Mete = mete con passaggi registrati/); app.ev('delete OPEN.legp');
+  app.ev('OPEN.legp=true'); assert.match(html('trkStatsHtml', g), /class='legend mu'>Mete reg. = mete con passaggi registrati/); app.ev('delete OPEN.legp');
 });
 
 test('conversione dopo un recupero: difesa ed errore avversario insieme', APP_ONLY, () => {

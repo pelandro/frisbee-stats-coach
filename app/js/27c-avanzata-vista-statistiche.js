@@ -43,17 +43,23 @@ export function trkTeamHtml(T) {
 export function trkPlayersHtml(P) {
   const rows = Object.keys(P).map(id => Object.assign({ id }, P[id])).filter(x => x.mp > 0 || x.lt > 0 || x.rc > 0 || x.pk > 0).sort((a, b) => b.tc - a.tc || b.lt - a.lt);
   if (!rows.length) return '';
-  const th = ['Giocatore', 'Mete', 'Tocchi', 'Uso', 'Lanci', 'Compl.', 'Prec.', 'Ric.', 'Drop', 'Presa', 'Huck', 'Lungh.', 'Avanz.'];
+  const th = ['Giocatore', 'Mete reg.', 'Tocchi', 'Uso', 'Lanci', 'Compl.', 'Prec.', 'Ric.', 'Drop', 'Presa', 'Huck', 'Lungh.', 'Avanz.'];
   const td = x => [`<td data-a='pl' data-v='${esc(x.id)}' class='pname'>${esc(nm(x.id))}</td>`, x.mp, x.tc, vPc(x.tc, x.tcT), x.lc + '/' + x.lt, vPc(x.lc, x.lt), vPc(x.lc, x.lt - x.ld), x.rc, x.rd, vPc(x.rc, x.rc + x.rd), x.hn ? x.hc + '/' + x.hn : '–', x.gn ? vAv(x.gd, x.gn, 1) : '–', x.cn ? vAv(x.cf, x.cn, 1) : '–'];
   return `<div class='card wrap pw' style='padding:6px 10px'><table class='ptab'><tr>${th.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(x => '<tr>' + td(x).map((v, i) => i ? `<td>${v}</td>` : v).join('') + '</tr>').join('')}</table></div>`;
 }
 
-const LEGP = 'Mete = mete con passaggi registrati in cui era in campo · Tocchi = ricezioni + riprese del disco · Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è ~14 %) · Lanci = completati/tentati (il passaggio dell\'assist conta) · Compl. = completati / tentati · Prec. = completati / (tentati − drop) · Ric. = ricezioni · Drop = lanci diretti a lui non presi · Presa = ricezioni / (ricezioni + drop) · Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta) · Lungh. e Avanz. = medie in metri sui soli lanci con posizione. «–» = nessun dato. Formule complete: docs/STATISTICHE-AVANZATE.md';
+const LEGP = 'Mete reg. = mete con passaggi registrati in cui era in campo · Tocchi = ricezioni + riprese del disco · Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è ~14 %) · Lanci = completati/tentati (il passaggio dell\'assist conta) · Compl. = completati / tentati · Prec. = completati / (tentati − drop) · Ric. = ricezioni · Drop = lanci diretti a lui non presi · Presa = ricezioni / (ricezioni + drop) · Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta) · Lungh. e Avanz. = medie in metri sui soli lanci con posizione. «–» = nessun dato. Formule complete: docs/STATISTICHE-AVANZATE.md';
+
+/* la tabella dei passaggi per giocatore: sta subito sotto «Avanzate · giocatori» (vedi advHtml in 27) */
+export function trkPlayersSection(b) {
+  const R = trkStatAll(b.gm || [b]);
+  return R.T.cov.tr ? `<h2 class="advh">🎯 Avanzate · passaggi per giocatore</h2>${trkPlayersHtml(R.P)}` : '';
+}
 
 /* b = una partita (anche filtrata) oppure le statistiche generali (b.gm = elenco di partite filtrate); '' se non ci sono possessi tracciati */
 export function trkStatsHtml(b) {
   const R = trkStatAll(b.gm || [b]);
   if (!R.T.cov.tr) return '';
   const k = 'legp';
-  return `<h2 class="advh">🎯 Avanzate · passaggi</h2>${trkTeamHtml(R.T)}<h2 class="advh">🎯 Avanzate · passaggi per giocatore</h2>${trkPlayersHtml(R.P)}<div class='lgr'><button class='lgb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}">ⓘ Legenda${CHD}</button></div>${OPEN[k] ? `<div class='legend mu'>${LEGP}</div>` : ''}${anHtml(b)}`;
+  return `<h2 class="advh">🎯 Avanzate · passaggi</h2>${trkTeamHtml(R.T)}<div class='lgr'><button class='lgb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}">ⓘ Legenda${CHD}</button></div>${OPEN[k] ? `<div class='legend mu'>${LEGP}</div>` : ''}${anHtml(b)}`;
 }

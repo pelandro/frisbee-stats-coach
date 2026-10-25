@@ -5,7 +5,6 @@ import {score} from './06-regole-partita.js';
 import {stats, teamNums} from './07-statistiche.js';
 import {lineData, lineSection, lnName} from './16-aggregati-linee.js';
 import {empty} from './17-stati-vuoti.js';
-import {richHtml} from './18-vista-andamento.js';
 import {isMx} from './24-regole-mixed.js';
 import {recapCard} from './25-vista-recap.js';
 import {ctxOk, filtBar, fv, inPer, viewBar} from './26-filtri.js';
@@ -23,7 +22,7 @@ export function teamStats(g){const fa=UI.CTX==='ao'||UI.CTX==='az',fd=UI.CTX==='
 export function expCard(id,txt){return `<h2 id="exh">Esporta</h2><div class="card"><button class="big pri" data-a="pdf" data-v="${id}">⬇ Scarica PDF</button><div class="row mt8"><button data-a="rep" data-v="${id}">👁 Anteprima e copia</button>${txt?'<button data-a="copy">📋 Copia come testo</button>':''}</div>${txt&&UI.cpy?`<textarea readonly style="width:100%;height:160px;margin-top:8px;border-radius:12px;padding:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd)">${esc(UI.cpy)}</textarea>`:''}</div>`}
 export function statsHtml(g){const A=allPts(g),b=fv(g);
  if(!A.length)return `${empty('chart','Ancora nessuna meta','Le statistiche della partita compaiono appena registri la prima meta.',[['Torna alla partita','tab','game','pri']])}${notesCard(g)}${metaCard(g)}`;
- const body=`${teamStats(b)}${richHtml(b,g.tend?'Giocatore della partita':'Migliore finora')}<h2 id="plh">Per giocatore</h2>${ptable(b,false,false,false)}${genCard(b)}${advHtml(b,fv(g,true),false)}${lineSection(b)}${notesCard(g)}${expCard(g.id,true)}${metaCard(g)}<h2 id="rch">Recap per meta</h2><p class="mu fs13 hint">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>
+ const body=`${teamStats(b)}<h2 id="plh">Per giocatore</h2>${ptable(b,false,false,false)}${genCard(b)}${advHtml(b,fv(g,true),false)}${lineSection(b)}${notesCard(g)}${expCard(g.id,true)}${metaCard(g)}<h2 id="rch">Recap per meta</h2><p class="mu fs13 hint">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>
  <div class="recaps">${A.length?A.map((p,i)=>inPer(g,i)&&ctxOk(p)?recapCard(g,p,i):'').join(''):'<p class="mu">Nessuna meta ancora.</p>'}</div>`;
  return `${filtBar(g)}${viewBar()}${secx(body)}${body}`}
 export function textExport(g){const[u,t]=score(g),n=teamNums(g);

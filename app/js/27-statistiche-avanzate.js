@@ -4,7 +4,7 @@ import {allPts, fmt, pct} from './05-helper-partita.js';
 import {teamNums} from './07-statistiche.js';
 import {gOf} from './24-regole-mixed.js';
 import {ptable} from './35-vista-tabella-giocatori.js';
-import {trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
+import {trkPlayersSection, trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
 export function cmpData(nc){const pts=nc.points;if(!pts.some(p=>p.z))return [];
  const sub=f=>teamNums(Object.assign({},nc,{points:pts.filter(f),cur:null}));
  const ao=sub(p=>p.type==='O'&&!p.z),az=sub(p=>p.type==='O'&&p.z),dm=sub(p=>p.type==='D'&&!p.z),dz=sub(p=>p.type==='D'&&p.z);
@@ -15,9 +15,9 @@ export function cmpData(nc){const pts=nc.points;if(!pts.some(p=>p.z))return [];
  if(pts.some(p=>p.type==='D'&&p.z))o.push({t:'La nostra difesa: a uomo e a zona',h:['Noi a uomo','Noi a zona'],r:[row('Mete giocate',dm.nd,dz.nd),row('Break',pc(dm.brk,dm.nd),pc(dz.brk,dz.nd),q(dm.brk,dm.nd),q(dz.brk,dz.nd),1),row('Break chance per meta',r2(dm.bc,dm.nd),r2(dz.bc,dz.nd),q(dm.bc,dm.nd),q(dz.bc,dz.nd),1),row('Difese per meta',r2(dm.df,dm.nd),r2(dz.df,dz.nd),q(dm.df,dm.nd),q(dz.df,dz.nd),1),row('Nostri turnover totali',dm.tot,dz.tot),row('Nostri turnover per meta',r2(dm.tot,dm.nd),r2(dz.tot,dz.nd),q(dm.tot,dm.nd),q(dz.tot,dz.nd),-1),row('Durata media meta',av(dm),av(dz))]});
  return o}
 function cmpHtml(nc){return cmpData(nc).concat(majData(nc)).map(x=>`<div class="card"><b>${x.t}</b><div class="wrap mt6"><table class="cmp"><tr><th></th><th>${x.h[0]}</th><th>${x.h[1]}</th></tr>${x.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div><div class="mu fs12 mt6">${x.n||'In verde il valore migliore. La durata media in difesa è quanto dura l’attacco avversario.'}</div></div>`).join('')}
-export function genData(b){if(b.cat!=='M')return null;const t={M:{g:0,a:0,df:0,to:0},F:{g:0,a:0,df:0,to:0}},pr={MM:0,MF:0,FM:0,FF:0};let any=0;
+export function genData(b){if(b.cat!=='M')return null;const t={M:{g:0,a:0,df:0,to:0},F:{g:0,a:0,df:0,to:0}},pr={MM:0,MF:0,FM:0,FF:0};
  allPts(b).forEach(p=>p.events.forEach(e=>{
-  if(e.t==='goal'){const sg=gOf(e.s);if(sg&&t[sg]){t[sg].g++;any++}if(e.a){const ag=gOf(e.a);if(ag&&t[ag])t[ag].a++;if(ag&&sg)pr[ag+sg]++}else if(sg&&t[sg])t[sg].a++}
+  if(e.t==='goal'){const sg=gOf(e.s);if(sg&&t[sg]){t[sg].g++}if(e.a){const ag=gOf(e.a);if(ag&&t[ag])t[ag].a++;if(ag&&sg)pr[ag+sg]++}else if(sg&&t[sg])t[sg].a++}
   if(e.t==='def'){const k=gOf(e.p);if(k&&t[k])t[k].df++}
   if(e.t==='to'&&e.p&&e.p!=='team'&&e.p!=='unk'){const k=gOf(e.p);if(k&&t[k])t[k].to++}}));
  const tot=['g','a','df','to'].reduce((s,k)=>s+t.M[k]+t.F[k],0);return tot?{t,pr}:null}
@@ -35,4 +35,4 @@ function locHtml(b){const d=locData(b);if(!d.k)return '';
  return `<div class="card"><b>Turnover per zona di campo</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">${tl('Centro campo',d.c)}${tl('In meta',d.m)}${tl('Non indicato',d.n)}</div></div>`}
 export function advHtml(b,nc,gen){if(!UI.SHOWX)return '';const cd=cmpData(nc).concat(majData(nc)).length,lk=locData(b).k,x=cmpHtml(nc)+locHtml(b);
  const tip=[cd?'':'Per confrontare uomo e zona, scegli “Zona” nelle mete in cui viene usata.',lk?'':'Per vedere dove perdete il disco, indica centro campo o meta quando registri un turnover.'].filter(Boolean).join(' ');
- return `<div class="advwrap"><h2 class="advh" id="advtop">📈 Avanzate · giocatori</h2>${ptable(b,true,true,gen)}${x?`<h2 class="advh">📈 Avanzate · squadra</h2>${x}`:''}${tip?`<p class="mu" style="margin:0 4px 12px;font-size:13px">${tip}</p>`:''}${trkStatsHtml(b)}</div>`}
+ return `<div class="advwrap"><h2 class="advh" id="advtop">📈 Avanzate · giocatori</h2>${ptable(b,true,true,gen)}${trkPlayersSection(b)}${x?`<h2 class="advh">📈 Avanzate · squadra</h2>${x}`:''}${tip?`<p class="mu" style="margin:0 4px 12px;font-size:13px">${tip}</p>`:''}${trkStatsHtml(b)}</div>`}

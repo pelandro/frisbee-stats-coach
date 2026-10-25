@@ -1,7 +1,7 @@
 import {S, SYS, UI} from './00a-stato.js';
 import {persistLocal, SHEETKEEP} from './02a-archivio-base.js';
 import {ARCH, archFlush, archResume, storPersist, storRefresh} from './02b-archivio-copie.js';
-import {applyTm, dupMsg, gnum, rosDup, TM, tnum} from './03-stato-dati.js';
+import {applyTm, dupMsg, rosDup, TM, tnum} from './03-stato-dati.js';
 import {fmt, G, locked, poss, save} from './05-helper-partita.js';
 import {trkToP} from './05a-avanzata-stato.js';
 import {endCheck, pick, score, selType, undo, undoLabel} from './06-regole-partita.js';
@@ -74,7 +74,6 @@ document.addEventListener('click',ev=>{
  else if(a==='prole'||a==='pline'||a==='pgen'){const q=S.roster.find(x=>x.id===v);if(q){const f=a==='prole'?'role':a==='pline'?'line':'gen',r=b.dataset.r;q[f]=q[f]===r?null:r;S.games.forEach(g=>g.roster.forEach(z=>{if(z.id===q.id)z[f]=q[f]}))}}
  else if(a==='del'){if(S.roster.some(p=>p.id===v))UI.CFM=mkCfm('del',v)}
  else if(a==='open'){OPEN[v]=!OPEN[v];if(OPEN[v])UI.OPA=v;else if(v==='evnew'){UI.EVF={cat:null,mode:null,tmax:null,team:null};delete DRAFT.en}}
- else if(a==='lead'){UI.LEAD=v}
  else if(a==='newg'){S.nf={name:'',cat:'O',first:null,mode:null,tmax:2,team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
  else if(a==='per'){UI.PER=v}
  else if(a==='ctx'){UI.CTX=v}
@@ -87,13 +86,12 @@ document.addEventListener('click',ev=>{
  else if(a==='selnone'){S.exc=S.games.map(g=>g.id)}
  else if(a==='exct'){const e=S.exc||[];S.exc=e.includes(v)?e.filter(x=>x!==v):e.concat([v])}
  else if(a==='exev'){S.exc=S.games.filter(g=>g.ev!==v).map(g=>g.id)}
- else if(a==='showx'||a==='view'){const nv=a==='view'?v==='a':!UI.SHOWX;if(nv!==UI.SHOWX){if(!nv){const w=document.querySelector('#app .advwrap');if(w&&w.getBoundingClientRect().top<innerHeight*.5)UI.BASEGO=true}UI.SHOWX=nv;if(UI.SHOWX)UI.ADVGO=true}}
+ else if(a==='view'){const nv=v==='a';if(nv!==UI.SHOWX){if(!nv){const w=document.querySelector('#app .advwrap');if(w&&w.getBoundingClientRect().top<innerHeight*.5)UI.BASEGO=true}UI.SHOWX=nv;if(UI.SHOWX)UI.ADVGO=true}}
  else if(a==='grp'){const ids=GRP[+v]||[],c=curCat(),cg=S.games.filter(x=>catOf(x)===c).map(x=>x.id);S.exc=(S.exc||[]).filter(id=>!cg.includes(id)).concat(cg.filter(id=>!ids.includes(id)))}
  else if(a==='conall'){if(UI.CONALL)UI.MOREGO='conh';else UI.XPD='con';UI.CONALL=!UI.CONALL}
  else if(a==='lnall'){if(UI.LNALL)UI.MOREGO='lnh';else UI.XPD='ln';UI.LNALL=!UI.LNALL}
  else if(a==='lnv'){UI.LNV=v;UI.LNALL=false}
  else if(a==='fixnums'){const n=fixNums();toast(n?n+' nomi sistemati ✓':'Nessun nome da sistemare')}
- else if(a==='savenums'){const T=TM(S.tm);S.roster.forEach(p=>{const el=document.getElementById('rn_'+p.id);if(el){const v=String(el.value||'').trim();if(T){if(v==='')delete T.nums[p.id];else T.nums[p.id]=+v}else p.num=v===''?null:+v;delete DRAFT['rn_'+p.id]}});S.games.forEach(g=>g.roster.forEach(r=>{const p=S.roster.find(x=>x.id===r.id);if(p)r.num=gnum(g,p)}));toast('Numeri salvati ✓')}
  else if(a==='savenow'){persistLocal();storPersist().then(storRefresh);archFlush();toast(SYS.SAVELOCK?'Salvataggio sospeso: prima scegli cosa fare dei dati illeggibili':SYS.localOk?'Salvato sul telefono ✓':'Salvataggio non riuscito: scarica un backup da Squadra')}
  else if(a==='shx'){UI.SHEET=null}
  else if(a==='rcvno'){}
@@ -120,7 +118,6 @@ document.addEventListener('click',ev=>{
  else if(a==='evo'){S.evId=v}
  else if(a==='evx'){S.evId=null}
  else if(a==='egadd'){const x=S.games.find(y=>y.id===v);if(x&&S.evId){const d=defDay(S.evId);x.ev=S.evId;x.day=d}}
- else if(a==='egd'){const x=S.games.find(y=>y.id===v);if(x)x.day=Math.max(1,Math.min(30,(x.day||1)+(+b.dataset.i)))}
  else if(a==='egx'){const x=S.games.find(y=>y.id===v);if(x){const e0=x.ev,d0=x.day;x.ev=null;x.day=null;toast(x.name+' tolta dall\u2019evento',{undo:()=>{x.ev=e0;x.day=d0}})}}
  else if(a==='evcat'||a==='evmode'||a==='evtmo'){const o=evTarget();if(a==='evtmo')o.tmax=Math.max(0,Math.min(2,(o.tmax==null?2:o.tmax)+(v==='+'?1:-1)));else{const k=a==='evcat'?'cat':'mode';o[k]=o[k]===v?null:v;if(k==='mode'&&o.mode)o.tmax=o.mode==='beach'?1:2}}
  else if(a==='evtm'){const o=evTarget();o.team=v||null;const T=TM(v);if(T){if(T.cat)o.cat=T.cat;if(T.mode){o.mode=T.mode;o.tmax=T.mode==='beach'?1:2}}if(!o.team&&o!==UI.EVF)delete o.team}

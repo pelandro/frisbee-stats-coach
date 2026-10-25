@@ -68,7 +68,7 @@ class Doc{
   R.forEach(r=>{if(y+rh(r)>d.H-MB){d.addPage();y=MT;draw(H)}draw(r)});
   d.lastAutoTable={finalY:y}}
  output(){const ch=[],off=[];let len=0;const put=x=>{const u=typeof x==='string'?B(x):x;ch.push(u);len+=u.length};
-  const objs=[];const np=this.pages.length,ni=this.imgs.length;
+  const np=this.pages.length,ni=this.imgs.length;
   const idF1=3,idF2=4,idInfo=5,idIm=6,idPg=6+ni;
   put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
   const obj=(id,body)=>{off[id]=len;put(id+' 0 obj\n');put(body);put('\nendobj\n')};
