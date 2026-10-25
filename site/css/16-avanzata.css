@@ -1,0 +1,28 @@
+/* Registrazione avanzata: campo interattivo e scheda «Passaggi». Solo funzionale (nessun ridisegno dell'app); tema chiaro e scuro dalle variabili già esistenti. */
+.live.av{grid-template-areas:"a r" "f r" "t r" "e r" "c r";grid-template-rows:auto auto auto auto 1fr}
+.lvF{order:2}
+@media (min-width:700px){.lvF{grid-area:f}}
+.avc .avs{font-size:13px;line-height:1.35}.avc .avs b{color:var(--tx)}
+svg.fld{display:block;margin:8px auto;border-radius:10px;touch-action:manipulation;cursor:crosshair;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+svg.fld .fa{fill:#4b9a52}svg.fld .fz{fill:rgba(255,255,255,.14)}svg.fld .fzd{fill:rgba(0,0,0,.14)}svg.fld .fza{fill:rgba(255,255,255,.24)}
+svg.fld .fl{stroke:rgba(255,255,255,.85);stroke-width:.35}
+svg.fld .fp{stroke:#fff;stroke-width:.5;stroke-linecap:round;opacity:.9}svg.fld .fm{fill:#fff}
+svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fs{fill:none;stroke:#ffe14d;stroke-width:.4;stroke-dasharray:1 .8}svg.fld .fx{fill:rgba(255,225,77,.35);stroke:#ffe14d;stroke-width:.5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) svg.fld .fa{fill:#2f6a36}}
+:root[data-theme=dark] svg.fld .fa{fill:#2f6a36}
+.avp{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:8px}.avp>button{min-height:48px;padding:4px 5px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.avp>button.on,.avp>button.on.off{background:var(--acf);color:var(--acx);opacity:1;font-weight:800}
+.avc .chips{margin-top:8px}
+.avy{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.avy::-webkit-scrollbar{display:none}.avy .chip{flex:none;min-height:36px;padding:4px 10px;font-size:14px}
+
+/* statistiche dei passaggi: la terza colonna («su quanti») va a capo invece di uscire dallo schermo */
+#app .avst table.cmp{width:100%;table-layout:fixed}#app .avst table.cmp td:nth-child(2),#app .avst table.cmp th:nth-child(2){width:22%}#app .avst table.cmp td:last-child,#app .avst table.cmp th:last-child{white-space:normal;font-size:12.5px;line-height:1.25;width:32%}
+
+/* analisi sul campo: mappa di calore, play-by-play, radar */
+svg.fld:not([data-a]){cursor:default}
+svg.fld .hm{fill:#ffcf33}svg.fld .ht{font-size:2.3px;fill:#1b1b1b;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-weight:700}
+svg.fld .fto{stroke:#ff7b7b}svg.fld .frx{fill:#ff7b7b;stroke:#222;stroke-width:.3}svg.fld .fg{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdf{fill:#7fd0ff;stroke:#222;stroke-width:.3}svg.fld .fcur{stroke-width:1}
+.pbcur{font-weight:800;color:var(--ac)}.pbfut{opacity:.45}
+.radar{display:block;width:100%;max-width:340px;margin:8px auto}.radar .rg{fill:none;stroke:var(--sep);stroke-width:.3}.radar .rl{font-size:3.6px;fill:var(--mu);text-anchor:middle;dominant-baseline:central}.radar .rp{fill-opacity:.14;stroke-width:.8}
+.radar .rp0{fill:#2e9e5b;stroke:#2e9e5b}.radar .rp1{fill:#e8892b;stroke:#e8892b}.radar .rp2{fill:#3b82f6;stroke:#3b82f6}.radar .rp3{fill:#b34fd1;stroke:#b34fd1}
+.rk0{color:#2e9e5b}.rk1{color:#e8892b}.rk2{color:#3b82f6}.rk3{color:#b34fd1}

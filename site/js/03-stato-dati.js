@@ -1,15 +1,17 @@
 import {S, setS, SYS, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {KEY_STATE, SCHEMA, storedQuarantine, storedRead, storedSafetyCopy} from './02a-archivio-base.js';
-function normP(p){p.players=Array.isArray(p.players)?p.players.filter(Boolean):[];p.field=Array.isArray(p.field)?p.field.filter(Boolean):p.players.slice();p.events=Array.isArray(p.events)?p.events.filter(e=>e&&typeof e==='object'&&e.t):[];if(p.type!=='O'&&p.type!=='D')p.type='O';if(p.marks&&typeof p.marks!=='object')delete p.marks;return p}
+import {trkNormG, trkNormP} from './27a-avanzata-modello.js';
+import {trkGrpClean} from './27f-avanzata-rotazioni.js';
+function normP(p){p.players=Array.isArray(p.players)?p.players.filter(Boolean):[];p.field=Array.isArray(p.field)?p.field.filter(Boolean):p.players.slice();p.events=Array.isArray(p.events)?p.events.filter(e=>e&&typeof e==='object'&&e.t):[];if(p.type!=='O'&&p.type!=='D')p.type='O';if(p.marks&&typeof p.marks!=='object')delete p.marks;return trkNormP(p)}
 function normG(g){if(!g||typeof g!=='object'||!g.id)return null;
  g.roster=Array.isArray(g.roster)?g.roster.filter(p=>p&&p.id):[];g.points=(Array.isArray(g.points)?g.points:[]).filter(p=>p&&typeof p==='object').map(normP);
  g.cur=g.cur&&typeof g.cur==='object'?normP(g.cur):null;g.tos=Array.isArray(g.tos)?g.tos.filter(x=>x&&(x.team==='us'||x.team==='them')&&typeof x.pt==='number'):[];
  g.sel=Array.isArray(g.sel)?g.sel.filter(id=>g.roster.some(p=>p.id===id)):[];if(g.tmax==null||isNaN(+g.tmax))g.tmax=2;if(!g.name)g.name='Partita';
- if(g.half!=null&&(typeof g.half!=='number'||g.half<1))g.half=null;return g}
+ if(g.half!=null&&(typeof g.half!=='number'||g.half<1))g.half=null;return trkNormG(g)}
 export function normS(){['roster','games','events','teams'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
  S.roster=S.roster.filter(p=>p&&p.id);S.games=S.games.map(normG).filter(Boolean);S.events=S.events.filter(e=>e&&e.id);
- S.teams=S.teams.filter(t=>t&&t.id).map(t=>{t.mem=Array.isArray(t.mem)?t.mem:[];t.nums=t.nums&&typeof t.nums==='object'?t.nums:{};return t});
+ S.teams=S.teams.filter(t=>t&&t.id).map(t=>{t.mem=Array.isArray(t.mem)?t.mem:[];t.nums=t.nums&&typeof t.nums==='object'?t.nums:{};return trkGrpClean(t)});
  if(!Array.isArray(S.exc))S.exc=[];if(!Array.isArray(S.dels))S.dels=[];if(!['home','all','team','set','game','stats'].includes(S.tab))S.tab='home'}
 export const TM=id=>id?S.teams.find(t=>t.id===id)||null:null;
 export const dupNums=(L,f)=>{const m={};L.forEach(p=>{const v=f(p);if(v==null||v==='')return;(m[+v]=m[+v]||[]).push(p)});return Object.keys(m).filter(k=>m[k].length>1).map(k=>[k,m[k]])};

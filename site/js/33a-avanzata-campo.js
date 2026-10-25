@@ -1,0 +1,55 @@
+/* ---- Registrazione avanzata: campo interattivo (SVG) e scheda «Passaggi» della meta in corso ----
+   Solo disegno: le azioni (av_*) stanno in 33b-avanzata-azioni.js, lo stato in 05a-avanzata-stato.js, i dati in 27a-avanzata-modello.js.
+   Il campo è disegnato in METRI (unità del viewBox = metri veri, dalle misure della partita), così un tocco si converte in coordinate senza deformazioni.
+   Colori e tratti sono classi CSS (css/16-avanzata.css): niente colori nel codice, tema chiaro e scuro dal CSS. */
+import {esc, offA} from './01-util.js';
+import {nm} from './05-helper-partita.js';
+import {trkHold, trkPend} from './05a-avanzata-stato.js';
+import {TRK_MAX, TRK_TIPI, TRK_YL, trkFld, trkHuckM, trkMode, trkScr, trkThrows} from './27a-avanzata-modello.js';
+
+const n1 = v => String(Math.round(v * 10) / 10);
+/* il campo disegnato in metri, per qualunque orientamento: funzioni per i punti (P), le forme e il contenitore SVG; usato dal campo dal vivo e dalle analisi (heatmap, play-by-play) */
+export function trkGeom(g, o) {
+  const f = trkFld(g), hz = o === 'r' || o === 'l', vw = hz ? f.L : f.W, vh = hz ? f.W : f.L, z = f.Z / f.L * TRK_MAX;
+  const P = (x, y) => { const s = trkScr(o, x, y); return [s[0] * vw, s[1] * vh]; };
+  const box = (x0, x1, cls) => { const a = P(x0, 0), b = P(x1, TRK_MAX); return `<rect class="${cls}" x="${n1(Math.min(a[0], b[0]))}" y="${n1(Math.min(a[1], b[1]))}" width="${n1(Math.abs(b[0] - a[0]))}" height="${n1(Math.abs(b[1] - a[1]))}"/>`; };
+  const line = (x0, y0, x1, y1, cls, mk) => { const a = P(x0, y0), b = P(x1, y1); return `<line class="${cls}" x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}"${mk ? ' marker-end="url(#fah)"' : ''}/>`; };
+  const dot = (p, cls, r) => { const a = P(p[0], p[1]); return `<circle class="${cls}" cx="${n1(a[0])}" cy="${n1(a[1])}" r="${r}"/>`; };
+  const base = box(0, z, 'fz fzd') + box(TRK_MAX - z, TRK_MAX, 'fz fza') + line(z, 0, z, TRK_MAX, 'fl') + line(TRK_MAX - z, 0, TRK_MAX - z, TRK_MAX, 'fl');
+  const w = 'min(100%,' + n1(60 * vw / vh) + 'vh)';   /* mai più alto del 60% dello schermo */
+  const wrap = (inner, attrs, aria) => `<svg class="fld"${attrs} viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="${aria}"><defs><marker id="fah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${base}${inner}</svg>`;
+  return { f, hz, vw, vh, z, P, box, line, dot, base, wrap, n1 };
+}
+export function trkSvg(g, c) {
+  const T = trkPend(g), G = trkGeom(g, T.o || 'r'), k = trkHold(g), q = k.d.q, Q = q ? trkThrows(c).filter(t => t.tr && t.kind === 'ps' && t.c) : [];
+  let s = '';
+  /* i passaggi del possesso in corso (solo quelli con posizioni) */
+  if (q) Q.filter(t => t.ei >= q.a).forEach(t => { s += G.line(t.c[0], t.c[1], t.c[2], t.c[3], 'fp', 1); });
+  if (k.us && k.from && !T.x) s += G.dot(k.from, 'fd', 1.1);
+  if (T.s) s += G.dot(T.s, 'fs', 1.1);
+  if (T.x) s += G.dot(T.x, 'fx', 1.5);
+  return G.wrap(s, ' data-a="av_f"', 'Campo di gioco: tocca il punto in cui si trova il disco');
+}
+
+/* la scheda sotto la scheda «Meta»: stato del disco, campo, giocatori in campo, comandi del campo */
+export function trkCard(g) {
+  const c = g.cur, T = trkPend(g), k = trkHold(g), lock = c.type === 'D' && !c.events.some(e => e.t === 'pull');
+  const ok = k.us && k.tr;
+  const st = lock ? 'Pull da fare: tocca il campo dove arriva (facoltativo), poi «Registra pull»'
+    : !k.us ? 'Disco avversario: se lo recuperate, tocca il campo dove succede (facoltativo), poi «Difesa» o «Turnover»'
+    : !k.tr ? 'Possesso già iniziato prima di passare alla registrazione avanzata: i passaggi di questo possesso non si registrano. Dal prossimo sì.'
+    : k.h ? 'Tocca il punto sul campo (facoltativo) e chi riceve il disco'
+    : 'Chi ha il disco? Tocca il punto sul campo (facoltativo) e il giocatore';
+  const hold = ok && k.h, wH = 'Ha già il disco';
+  const yr = g.ty === 1 && ok ? `<div class="chips avy" role="group" aria-label="Tipo di lancio (facoltativo)">${TRK_TIPI.map(t => `<button class="chip ${T.y === t ? 'on' : 'alt'}" data-a="av_y" data-v="${t}" aria-pressed="${T.y === t}">${TRK_YL[t]}</button>`).join('')}</div>` : '';
+  const pl = ok ? `<div class="avp">${c.field.map(id => `<button data-a="av_p" data-v="${id}"${hold && id === k.h ? offA(wH, 'on') : ''}>${hold && id === k.h ? '🥏 ' : ''}${esc(nm(id))}</button>`).join('')}${hold ? '<button data-a="av_p" data-v="unk" class="alt">Non ricordo</button>' : ''}</div>` : '';
+  const ch = `<div class="chips avc">${ok && k.h ? `<button class="chip alt" data-a="av_ch">${T.ch ? '✓ Tocca chi ha il disco' : '✎ Chi ha il disco?'}</button>` : ''}${T.x ? '<button class="chip alt" data-a="av_cx">⌖ Togli punto</button>' : ''}<button class="chip alt" data-a="av_fl">⇄ Cambia lato</button><button class="chip alt" data-a="av_vh">⟳ ${T.o === 'u' || T.o === 'd' ? 'Orizzontale' : 'Verticale'}</button></div>`;
+  return `<div class="card avc"><div class="pch"><b>🎯 Passaggi</b><span class="pill ${k.us ? 'us' : 'them'}">${lock ? '🥏 Pull' : k.us ? (k.h ? '🥏 ' + esc(nm(k.h)) : '🥏 Disco nostro') : 'Disco avversario'}</span></div><div class="mu mt4 avs">${st}</div>${trkSvg(g, c)}${yr}${pl}${ch}</div>`;
+}
+
+/* misure del campo e soglia huck, dentro «Modifica dati partita» (solo per le partite con registrazione avanzata) */
+export function trkFldHtml(g) {
+  if (trkMode(g) !== 'a' && !g.points.concat(g.cur ? [g.cur] : []).some(p => p.ra != null)) return '';
+  const f = trkFld(g), row = (l, k, v, u) => `<div class='row' style='align-items:center;margin-top:6px'><span class="fx2">${l}</span><button data-a='av_fld' data-v='${k}-' class="stb" aria-label="${l}: meno">−</button><b style='flex:none;min-width:64px;text-align:center'>${v} ${u}</b><button data-a='av_fld' data-v='${k}+' class="stb" aria-label="${l}: più">+</button></div>`;
+  return `<b class="lb">Campo (registrazione avanzata)</b>${row('Lunghezza', 'L', f.L, 'm')}${row('Larghezza', 'W', f.W, 'm')}${row('End zone', 'Z', f.Z, 'm')}${row('Soglia huck', 'H', trkHuckM(g), 'm')}<b class="lb">Tipo di lancio</b><div class='row segc'><button data-a='av_ty' data-v='0' class='${g.ty === 1 ? '' : 'on'}'>Non registrarlo</button><button data-a='av_ty' data-v='1' class='${g.ty === 1 ? 'on' : ''}'>Chiedilo a ogni lancio</button></div><div class='mu fs13 mt4'>${f.prov ? '<b>Misure del beach provvisorie</b>: non sono verificate sul regolamento, imposta quelle del tuo campo. ' : ''}Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div><button data-a='av_fld' data-v='R' class='mt8'>Misure standard</button>`;
+}

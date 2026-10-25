@@ -3,6 +3,7 @@ import {persistLocal, SHEETKEEP} from './02a-archivio-base.js';
 import {ARCH, archFlush, archResume, storPersist, storRefresh} from './02b-archivio-copie.js';
 import {applyTm, dupMsg, gnum, rosDup, TM, tnum} from './03-stato-dati.js';
 import {fmt, G, locked, poss, save} from './05-helper-partita.js';
+import {trkToP} from './05a-avanzata-stato.js';
 import {endCheck, pick, score, selType, undo, undoLabel} from './06-regole-partita.js';
 import {applyEv, defDay, evTarget, livG} from './08-vista-home.js';
 import {textExport} from './12-vista-statistiche.js';
@@ -23,6 +24,9 @@ import {SYUI} from './34b-sync-rete.js';
 import {skey} from './35-vista-tabella-giocatori.js';
 import {archRestore, archWhen, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
 import {syUiLink, syUiNoLink, syUiOut, syUiPw, syUiRetry, syUiSend, syUiVerify} from './36b-sync-pannelli.js';
+import {TRK_RV} from './27a-avanzata-modello.js';
+import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
+import {anAct} from './33c-analisi-azioni.js';
 import {act2} from './38-azioni-modifica.js';
 
 
@@ -54,6 +58,7 @@ document.addEventListener('click',ev=>{
  if(['tab','back','opg','evo','evx','newg','nfx','nfc','pl','plx','tmsel','tmnew','tmdel','tmrm','tmadd'].includes(a))Object.keys(DRAFT).forEach(k=>delete DRAFT[k]);
  const C0=UI.CFM;UI.CFM=null;if(mnuId)UI.LASTB={a:'menu',v:mnuId};else if(!b.closest('.modal'))UI.LASTB={a,v,i:b.dataset.i};let scrt=null;if(['tab','back','opg','ed','edx','pl','plx','evo','evx','newg','nfx','nfc'].includes(a))UI.EDM=false;
  if(a!=='tog')UI.msg='';
+ const tsn=trkSnap(g);
  if(a==='tab'){S.tab=v;UI.P=null;UI.cpy=''}
  else if(a==='back'){S.gid=null;S.tab='home';UI.P=null;UI.cpy=''}
  else if(a==='add'){const n=((document.getElementById('np')||{}).value||'').trim(),nu=((document.getElementById('npn')||{}).value||'').trim();if(n){{const q={id:'p'+Date.now()+Math.floor(Math.random()*999),name:n,num:nu===''?null:+nu,role:UI.NR,line:UI.NL,gen:UI.NG};S.roster.push(q);const T=TM(S.tm);if(T){T.mem.push(q.id);if(nu!=='')T.nums[q.id]=+nu}const dm=nu===''?'':dupMsg(rosDup().filter(([k])=>+k===+nu));if(dm)setTimeout(()=>toast(dm),0)}UI.NR=null;UI.NL=null;UI.NG=null;delete DRAFT.np;delete DRAFT.npn}else toast('Scrivi prima il nome del giocatore')}
@@ -128,11 +133,13 @@ document.addEventListener('click',ev=>{
  else if(a==='nfcat')S.nf.cat=v;
  else if(a==='nftm'){S.nf.team=v||null;const T=TM(v);if(T)applyTm(S.nf,T);else S.nf.sel=S.roster.map(p=>p.id);applyEv(S.nf,S.events.find(e=>e.id===S.nf.ev))}
  else if(a==='nfm'){S.nf.mode=v;S.nf.tmax=v==='beach'?1:2}
+ else if(a==='nfr'){if(v==='a')S.nf.rec='a';else delete S.nf.rec}
  else if(a==='nft')S.nf.tmax=Math.max(0,Math.min(2,S.nf.tmax+(v==='+'?1:-1)));
  else if(a==='nfs')S.nf.sel=S.nf.sel.includes(v)?S.nf.sel.filter(i=>i!==v):S.nf.sel.concat([v]);
  else if(a==='nfx')S.nf=null;
  else if(a==='nfc'){const f=S.nf;let dt='';try{dt=new Date().toLocaleDateString('it-IT')}catch(e){}
   const ng={id:'g'+Date.now(),name:(f.name||'').trim()||'Partita '+(S.games.length+1),date:dt,team:TM(f.team)?f.team:null,roster:S.roster.filter(p=>f.sel.includes(p.id)).map(p=>({id:p.id,name:p.name,num:tnum(TM(f.team),p),role:p.role||null,line:p.line||null,gen:p.gen||null})),cat:f.cat==='M'?'M':'O',first:f.first,ev:f.ev||null,day:f.ev?(f.day||1):null,time:null,mode:f.mode,maxp:f.mode==='beach'?5:7,cap:f.mode==='beach'?13:15,half:null,ov:null,sel:[],points:[],cur:null,tmax:f.tmax,tos:[],t0:null,tend:null};
+  if(f.rec==='a'){ng.rec='a';ng.rv=TRK_RV;ng.sq=0}
   S.games.unshift(ng);S.gid=ng.id;S.nf=null;S.tab='game'}
  else if(a==='impick'){document.getElementById('pdfin').click()}
  else if(a==='rep'){UI.REP=v;UI.repMsg=''}
@@ -141,6 +148,7 @@ document.addEventListener('click',ev=>{
  else if(a==='pdf'){toast('Creo il PDF…');pdfDownload(v).then(toast)}
  else if(a==='opg'){S.gid=v;S.tab='game';UI.P=null;UI.cpy=''}
  else if(a==='delg'){if(S.games.some(x=>x.id===v))UI.CFM=mkCfm('delg',v)}
+ else if(a.charAt(0)==='a'&&a.charAt(1)==='n'&&a.charAt(2)==='_')anAct(a,v,g)
  else if(a==='cfmgo'){if(C0){if(performance.now()-C0.t<250)UI.CFM=C0;else{cfmRun(C0);scrt=C0.k}}}
  else if(g){
   if(a==='tog'){if(g.sel.includes(v))g.sel=g.sel.filter(i=>i!==v);else if(g.sel.length>=(g.maxp||5))UI.msg='Massimo '+(g.maxp||5)+' giocatori in campo';else g.sel.push(v)}
@@ -150,8 +158,8 @@ document.addEventListener('click',ev=>{
   else if(a==='maj'){g.mj=g.mj===v?null:v}
   else if(a==='typ'){if(!g.points.length)g.ov=v}
   else if(a==='half'){g.half=g.half===g.points.length?null:g.points.length;g.ov=null}
-  else if(a==='start'){const ty=selType(g);if(g.sel.length===needN(g)&&ty&&mxOk(g).ok&&!score(g).some(x=>x>=(g.cap||15))){if(!g.points.length)g.first=ty;if(!g.t0){g.t0=Date.now();try{g.time=new Date(g.t0).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}catch(e){}}g.cur={players:g.sel.slice(),field:g.sel.slice(),events:[],type:ty,t0:Date.now()};if(isMx(g)&&needN(g)>=(g.maxp||5)){const mj=effMaj(g);g.cur.maj=mj;if(!g.A)g.A=mj}g.mj=null;g.ov=null}}
-  else if(a==='to'){if(g.cur&&!locked(g.cur)){if(poss(g.cur))UI.P={k:'to1'};else{g.cur.events.push({t:'opp'});toast('Errore avversario registrato ✓')}}}
+  else if(a==='start'){const ty=selType(g);if(g.sel.length===needN(g)&&ty&&mxOk(g).ok&&!score(g).some(x=>x>=(g.cap||15))){if(!g.points.length)g.first=ty;if(!g.t0){g.t0=Date.now();try{g.time=new Date(g.t0).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}catch(e){}}g.cur={players:g.sel.slice(),field:g.sel.slice(),events:[],type:ty,t0:Date.now()};if(g.rec==='a')g.cur.ra=0;if(isMx(g)&&needN(g)>=(g.maxp||5)){const mj=effMaj(g);g.cur.maj=mj;if(!g.A)g.A=mj}g.mj=null;g.ov=null}}
+  else if(a==='to'){if(g.cur&&!locked(g.cur)){if(poss(g.cur))UI.P=trkToP(g);else{g.cur.events.push({t:'opp'});toast('Errore avversario registrato ✓')}}}
   else if(a==='goal'){if(g.cur&&!locked(g.cur))UI.P={k:'g1'}}
   else if(a==='pull')UI.P={k:'pl1'};
   else if(a==='inj')UI.P={k:'in1'};
@@ -165,9 +173,11 @@ document.addEventListener('click',ev=>{
   else if(a==='tmo'){if(tmoCan(g,v,g.points.length)&&tmoOk(g,v))g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length)})}
   else if(a==='tmundo')g.tos.pop();
   else if(a==='endg'){if(!g.tend&&score(g)[0]!==score(g)[1])UI.CFM=mkCfm('endg',g.id)}
+  else if(a.charAt(0)==='a'&&a.charAt(1)==='v'&&a.charAt(2)==='_')trkAct(a,v,b,ev,g);
   else if(a==='copy'){UI.cpy=textExport(g);const no=()=>toast('Copia automatica non riuscita: tieni premuto sul testo qui sotto per copiarlo');try{navigator.clipboard.writeText(UI.cpy).then(()=>toast('Testo copiato ✓'),no)}catch(e){no()}}
  }
  act2(b);
+ trkAfter(g,tsn);
  save();
  if((UI.NAV==='push'||UI.NAV==='pop')&&document.startViewTransition&&!window.__noVT&&!RM()&&!document.querySelector('#app .modal')){const dir=UI.NAV,de=document.documentElement;UI.NAV='vt';de.classList.add('vt-'+dir);UI.LOCKT=performance.now()+420;
   try{const vt=document.startViewTransition(()=>{render()});vt.finished.finally(()=>de.classList.remove('vt-'+dir))}catch(e){de.classList.remove('vt-'+dir);render()}return}

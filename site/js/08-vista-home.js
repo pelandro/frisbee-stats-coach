@@ -8,8 +8,11 @@ import {empty, onbHtml} from './17-stati-vuoti.js';
 import {isMx} from './24-regole-mixed.js';
 import {OPEN} from './26-filtri.js';
 import {CHEV, cloudShort, ICTROPHY, svgI} from './30-icone-navigazione.js';
+import {TRK_YL, trkMode} from './27a-avanzata-modello.js';
 import {cnt} from './39-gestori-input.js';
-export function evText(e){
+export function evText(e){return evTextB(e)+(e&&e.y&&TRK_YL[e.y]?' · '+TRK_YL[e.y].toLowerCase():'')+(e&&e.c?' 📍':'')}   /* 📍 = l'evento ha una posizione sul campo (solo registrazione avanzata) */
+function evTextB(e){
+ if(e.t==='ps')return '🥏 Passaggio '+(e.f?esc(nm(e.f))+' → ':'→ ')+esc(nm(e.r));
  if(e.t==='to')return '↻ '+esc(nm(e.p))+' – '+(KL[e.k]||'turnover')+(e.loc==='c'?' · centro campo':e.loc==='m'?' · in meta':'');
  if(e.t==='opp')return '🔄 Errore avversario';
  if(e.t==='pull')return '🥏 Pull: '+esc(nm(e.p))+' ('+(e.out?'fuori':'dentro')+')';
@@ -22,7 +25,7 @@ export function chips(p,i){const inj=evs(p,'inj').map(e=>e.o);
   return `<button class="chip" data-a="mk" data-i="${i}" data-v="${id}">${esc(nm(id))}${inj.includes(id)?' 🩹':''}${cnt(l,'star')?' ⭐'+(cnt(l,'star')>1?'×'+cnt(l,'star'):''):''}${cnt(l,'skull')?' 💀'+(cnt(l,'skull')>1?'×'+cnt(l,'skull'):''):''}${to?' ↻'+to:''}</button>`}).join('')}
 
 export function hdr(g){const[u,t]=score(g),evn=g.ev?(S.events.find(e=>e.id===g.ev)||{name:''}).name:'';
- const info=[evn,tmName(g),g.day?'Day '+g.day:'',tOf(g)?'ore '+tOf(g):'',isMx(g)?'Mixed':'',g.mode==='beach'?'🏖 Beach 5v5':g.mode==='grass'?'🌱 Grass 7v7':''].filter(Boolean).map(esc).join(' · ');
+ const info=[evn,tmName(g),g.day?'Day '+g.day:'',tOf(g)?'ore '+tOf(g):'',isMx(g)?'Mixed':'',g.mode==='beach'?'🏖 Beach 5v5':g.mode==='grass'?'🌱 Grass 7v7':'',trkMode(g)==='a'?'🎯 Avanzata':''].filter(Boolean).map(esc).join(' · ');
  return `<div class="hdr"><div class="hrow"><button class="back" data-a="back">‹ Partite</button><div class="htitle"><b>${esc(g.name)}</b><div class="mu">${info}</div></div><div class="hscore"><small>NOI</small><span class="${u>t?'lead':''}">${u}</span><i>–</i><span class="${t>u?'lead':''}">${t}</span><small>LORO</small></div></div><div class="mu hinfo"><span class="hit">${g.tend?'Terminata':g.t0?'<span class="ldot"></span>In corso':'Non ancora iniziata'}${g.t0?' · ⏱ <span id="gt">'+dur(g)+'</span>':''}${g.cur?' · meta <span id="pt">'+fmt(Date.now()-g.cur.t0)+'</span>':''} · si gioca a ${g.cap||15}</span><button class="gbtn" data-a="help" aria-label="Come funziona">ⓘ</button></div></div>`}
 export const chW=h=>{const a=document.getElementById('app'),cw=Math.max(250,((a&&a.clientWidth)||innerWidth-24)-30),k=Math.min(1.45,Math.max(1,innerHeight*.5/h),Math.max(1,cw/340));return{W:Math.round(cw/k),k}};
 export const tOf=g=>g.time||(g.t0?new Date(g.t0).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'');
