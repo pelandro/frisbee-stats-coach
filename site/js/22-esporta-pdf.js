@@ -1,7 +1,7 @@
 /* ---- mini generatore PDF (offline, nessuna libreria esterna) ---- */
 import {S} from './00a-stato.js';
 import {saveFile} from './00-piattaforma-file.js';
-import {hx, pfCol} from './04-tema.js';
+import {accCol, hx} from './04-tema.js';
 import {inc} from './16-aggregati-linee.js';
 import {repDoc} from './20-report.js';
 import {b64e} from './34-persistenza-cloud.js';
@@ -68,7 +68,7 @@ class Doc{
   R.forEach(r=>{if(y+rh(r)>d.H-MB){d.addPage();y=MT;draw(H)}draw(r)});
   d.lastAutoTable={finalY:y}}
  output(){const ch=[],off=[];let len=0;const put=x=>{const u=typeof x==='string'?B(x):x;ch.push(u);len+=u.length};
-  const objs=[];const np=this.pages.length,ni=this.imgs.length;
+  const np=this.pages.length,ni=this.imgs.length;
   const idF1=3,idF2=4,idInfo=5,idIm=6,idPg=6+ni;
   put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
   const obj=(id,body)=>{off[id]=len;put(id+' 0 obj\n');put(body);put('\nendobj\n')};
@@ -95,11 +95,17 @@ export async function pdfDownload(id){
   const tx=el=>{el.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return clean(el.textContent)};
   const M=40,W=d.internal.pageSize.getWidth(),Hh=d.internal.pageSize.getHeight();let y=52;
   const g=id==='all'?null:S.games.find(x=>x.id===id);
-  const PAL=[hx(pfCol()[0]),[10,100,210],[88,86,214],[196,98,0],[14,128,140],[200,40,85]];let sc=PAL[0],si=0;
+  const PAL=[hx(accCol()[0]),[10,100,210],[88,86,214],[196,98,0],[14,128,140],[200,40,85]];let sc=PAL[0],si=0;
   [...root.children].forEach(el=>{const tg=el.tagName,k=el.getAttribute('data-k');
    if(tg==='H2'){d.setFillColor(...PAL[0]);d.rect(0,0,W,82,'F');d.setTextColor(255);const lw=0;
     d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(19);d.text(d.splitTextToSize(tx(el),W-2*M-lw)[0],M,38);y=96}
    else if(tg==='DIV'&&k==='sub'){d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(255);d.text(d.splitTextToSize(tx(el),W-2*M).slice(0,2),M,58);d.setTextColor(0);y=100}
+   else if(tg==='DIV'&&k==='hm'){const o=JSON.parse(el.getAttribute('data-d')),fw=W-2*M,fh=Math.round(fw*o.W/o.L),z=fw*o.Z/o.L,nx=o.c[0].length,ny=o.c.length,cw=fw/nx,chh=fh/ny;
+    if(y+fh+30>Hh-50){d.addPage();y=52}
+    d.setFillColor(210,232,220);d.rect(M,y,fw,fh,'F');d.setFillColor(195,214,234);d.rect(M,y,z,fh,'F');d.setFillColor(169,220,192);d.rect(M+fw-z,y,z,fh,'F');
+    o.c.forEach((r,iy)=>r.forEach((v,ix)=>{if(!v)return;const a=.25+.75*v/o.mx;d.setFillColor(...o.col.map(q=>Math.round(255-(255-q)*a)));d.rect(M+ix*cw,y+iy*chh,cw,chh,'F')}));
+    d.setDrawColor(90,110,100);d.setLineWidth(.8);d.line(M,y,M+fw,y);d.line(M,y+fh,M+fw,y+fh);d.line(M,y,M,y+fh);d.line(M+fw,y,M+fw,y+fh);d.line(M+z,y,M+z,y+fh);d.line(M+fw-z,y,M+fw-z,y+fh);
+    d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(95);d.text(o.n+' eventi con posizione su '+o.t+' · attacco verso destra · più scuro = più eventi',M,y+fh+11);d.setTextColor(0);y+=fh+24}
    else if(tg==='DIV'){const fs=k==='p'?10.5:8;d.setFont('helvetica','normal');d.setFontSize(fs);d.setTextColor(k==='p'?25:95);d.splitTextToSize(tx(el),W-2*M).forEach(L=>{if(y>Hh-50){d.addPage();y=52}d.text(L,M,y+fs);y+=fs*1.4});y+=6;d.setTextColor(0)}
    else if(tg==='H3'){if(y>Hh-120){d.addPage();y=52}y+=14;sc=PAL[si++%PAL.length];d.setFillColor(sc[0],sc[1],sc[2]);d.rect(M,y-10,4,13,'F');d.setFont('helvetica','bold');d.setFontSize(12.5);d.setTextColor(Math.round(sc[0]*.8),Math.round(sc[1]*.8),Math.round(sc[2]*.8));d.text(tx(el),M+10,y);d.setDrawColor(sc[0],sc[1],sc[2]);d.setLineWidth(1);d.line(M,y+5,W-M,y+5);d.setTextColor(0);y+=13}
    else if(tg==='TABLE'){const al=el.getAttribute('data-al')||'c',rows=[...el.rows].map(r=>[...r.cells].map(tx)),bks=[...el.rows].slice(1).map(r=>r.getAttribute('data-bk')||'');

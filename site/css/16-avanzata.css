@@ -27,3 +27,6 @@ svg.fld .fto{stroke:#ff7b7b}svg.fld .frx{fill:#ff7b7b;stroke:#222;stroke-width:.
 .radar .rp0{fill:#2e9e5b;stroke:#2e9e5b}.radar .rp1{fill:#e8892b;stroke:#e8892b}.radar .rp2{fill:#3b82f6;stroke:#3b82f6}.radar .rp3{fill:#b34fd1;stroke:#b34fd1}
 .rk0{color:#2e9e5b}.rk1{color:#e8892b}.rk2{color:#3b82f6}.rk3{color:#b34fd1}
 svg.fld .fx.fz{fill:rgba(52,199,89,.45);stroke:#34c759}
+/* comandi del campo: una sola riga di icone (Goal e Turnover restano più in alto) */
+.avc2{display:flex;gap:8px;margin-top:8px}.avc2 .ib{flex:0 0 56px;min-height:44px;padding:0;font-size:19px;line-height:1;border-radius:var(--r-m,14px)}.avc2 .ib.on{background:var(--acf);color:var(--acx);border-color:transparent}
+.nw{white-space:nowrap}

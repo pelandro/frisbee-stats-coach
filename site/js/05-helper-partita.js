@@ -21,5 +21,5 @@ export const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
 const pad=n=>String(n).padStart(2,'0');
 export const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+pad(m):m)+':'+pad(s%60)};
 export const dur=g=>fmt((g.tend>1?g.tend:Date.now())-g.t0);
-export const KL={l:'errore di lancio',p:'errore di presa',d:'grande difesa avversaria',s:'stall out'};
+export const KL={l:'errore di lancio',p:'errore di presa',d:'grande difesa avversaria',i:'intercetto avversario',s:'stall out'};
 export const typ=p=>p.type==='D'?'🛡 Difesa':p.type==='O'?'🏃 Attacco':'';

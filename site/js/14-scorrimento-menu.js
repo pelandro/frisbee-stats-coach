@@ -15,8 +15,8 @@ export function swClose(except){UI.SWP=null;document.querySelectorAll('#app .swp
 function swOpen(el){swClose(el);UI.SWP=el.dataset.sid;UI.SWY=window.scrollY;el.classList.add('shw','opn');swSet(el,-SWL)}
 export function swToggle(sid){const el=[...document.querySelectorAll('#app .swp')].find(x=>x.dataset.sid===sid);if(!el)return;if(el.classList.contains('opn'))swClose();else swOpen(el)}
 export function swRestore(){document.body.classList.toggle('edm',!!UI.EDM);if(!UI.SWP)return;const el=[...document.querySelectorAll('#app .swp')].find(x=>x.dataset.sid===UI.SWP);if(el){el.classList.add('shw','opn');swSet(el,-SWL)}else UI.SWP=null}
-function swStop(){document.removeEventListener('touchmove',swMove,{passive:false});UI.SW=null}
-function swMove(e){const d=UI.SW;if(!d)return;const t=e.touches[0],dx=t.clientX-d.x0,dy=t.clientY-d.y0;
+function swStop(){document.removeEventListener('touchmove',swMove,{passive:false});document.removeEventListener('mousemove',swMove);UI.SW=null}
+function swMove(e){const d=UI.SW;if(!d)return;const t=e.touches?e.touches[0]:e,dx=t.clientX-d.x0,dy=t.clientY-d.y0;
  if(!d.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){swStop();return}
   if(Math.abs(dx)>12&&Math.abs(dx)>=1.5*Math.abs(dy)){d.on=true;d.sw.classList.add('shw','swd');clearTimeout(UI.LPT);unPrs()}else return}
  if(e.cancelable)e.preventDefault();
@@ -49,7 +49,7 @@ export function menuToggle(b,id){if(UI.MENU&&UI.MENU.id===id)menuClose();else me
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init14(){
-document.addEventListener('touchstart',e=>{const tg=e.target;if(!tg||!tg.closest||e.touches.length>1)return;
+document.addEventListener('touchstart',e=>{UI.TTS=performance.now();const tg=e.target;if(!tg||!tg.closest||e.touches.length>1)return;
  const sw=tg.closest('#app .swp'),gc=tg.closest('#app .gc'),t=e.touches[0];
  if(UI.SWP&&(!sw||sw.dataset.sid!==UI.SWP))swClose();
  clearTimeout(UI.LPT);
@@ -58,9 +58,17 @@ document.addEventListener('touchstart',e=>{const tg=e.target;if(!tg||!tg.closest
  UI.SW={sw,a:sw.querySelector('.swpa'),x0:t.clientX,y0:t.clientY,lx:t.clientX,lt:performance.now(),v:0,on:false,x:0,full:false,base:sw.classList.contains('opn')?-SWL:0,w:sw.offsetWidth};
  document.addEventListener('touchmove',swMove,{passive:false})},{passive:true});
 document.addEventListener('touchmove',e=>{if(UI.LPT&&UI.LPS){const t=e.touches[0];if(Math.hypot(t.clientX-UI.LPS.x,t.clientY-UI.LPS.y)>8){clearTimeout(UI.LPT);UI.LPT=0}}},{passive:true});
+/* mouse (computer): si trascina una riga come con il dito; il tasto destro su una riga mostra «Elimina» (sulle partite apre il menu) */
+document.addEventListener('mousedown',e=>{if(e.button!==0||performance.now()-(UI.TTS||0)<900)return;const tg=e.target;if(!tg||!tg.closest)return;
+ const sw=tg.closest('#app .swp');if(UI.SWP&&(!sw||sw.dataset.sid!==UI.SWP))swClose();
+ if(!sw||tg.closest('input,textarea,select,button,.swpa,.swpm')||typing())return;
+ UI.SW={sw,a:sw.querySelector('.swpa'),x0:e.clientX,y0:e.clientY,lx:e.clientX,lt:performance.now(),v:0,on:false,x:0,full:false,base:sw.classList.contains('opn')?-SWL:0,w:sw.offsetWidth};
+ document.addEventListener('mousemove',swMove)});
+document.addEventListener('mouseup',()=>{if(UI.SW)swEnd()});
 document.addEventListener('touchend',swEnd,{passive:true});
 document.addEventListener('touchcancel',swEnd,{passive:true});
-document.addEventListener('contextmenu',e=>{const gc=e.target.closest&&e.target.closest('#app .gc');if(gc){e.preventDefault();const bt=gc.querySelector('.mre');if(bt)menuOpen(bt,gc.dataset.v,false)}});
+document.addEventListener('contextmenu',e=>{const gc=e.target.closest&&e.target.closest('#app .gc');if(gc){e.preventDefault();const bt=gc.querySelector('.mre');if(bt)menuOpen(bt,gc.dataset.v,false);return}
+ const sw=e.target.closest&&e.target.closest('#app .swp');if(sw&&!e.target.closest('input,textarea,select')){e.preventDefault();swOpen(sw)}});
 document.addEventListener('focusin',e=>{const a=e.target.closest&&e.target.closest('#app .swpa');if(a){const s=a.closest('.swp');if(s&&!s.classList.contains('opn')&&!s.classList.contains('swd'))swOpen(s)}});
 document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('#app .swpa'))setTimeout(()=>{const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('.swpa')))swClose()},0)});
 }

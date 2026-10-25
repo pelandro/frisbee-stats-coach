@@ -1,11 +1,10 @@
 import {S} from './00a-stato.js';
-const PFC=[['Verde','#0c7a55','#34d17a','#18864b'],['Blu','#0a6be0','#64a8ff','#1a6fd6'],['Viola','#6a4fd6','#a594ff','#6a56d0'],['Arancio','#d45f00','#ff9f3f','#c25a00'],['Teal','#0e8c98','#3fd0dc','#0f8a94'],['Rosso','#d3294f','#ff6b8a','#c2284a'],['Grafite','#3a3a42','#c8c8d0','#55555e']];
+const ACC=['#0c7a55','#34d17a','#18864b'];   /* accento: chiaro · scuro · pieno scuro */
 export const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 export const mixc=(a,b,t)=>{const x=hx(a),y=hx(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
-const lumc=h=>{const[r,g,b]=hx(h);return(.299*r+.587*g+.114*b)/255};
-export function pfCol(){const c=S.pf.c;if(/^#[0-9a-f]{6}$/i.test(c)){let a=c.toLowerCase(),n=0;while(lumc(a)>.5&&n++<8)a=mixc(a,'#000000',.15);return[a,lumc(a)<.45?mixc(a,'#ffffff',.45):a,mixc(a,'#000000',.1)]}const q=PFC[+c]||PFC[0];return[q[1],q[2],q[3]]}
-let PFK='';
-export function applyPf(){const[a,da,df]=pfCol(),k=a+da+df;if(k===PFK)return;PFK=k;
+export const accCol=()=>ACC;
+let ACK='';
+export function applyAcc(){const[a,da,df]=accCol(),k=a+da+df;if(k===ACK)return;ACK=k;
  const sl=mixc(a,'#ffffff',.9),sd=mixc(da,'#000000',.8),rg=hx(a).join(','),rd=hx(da).join(',');
  const lt=`--ac:${a};--acf:${a};--sortbg:${sl};--acr:${rg}`,dk=`--ac:${da};--acf:${df};--sortbg:${sd};--acr:${hx(df).join(',')}`;
  const bg=r=>`#app::before{background:radial-gradient(90% 300px at 18% 0,rgba(${r},.13),transparent 70%),radial-gradient(70% 260px at 95% 10%,rgba(10,132,255,.08),transparent 70%)}`;

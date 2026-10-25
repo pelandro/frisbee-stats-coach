@@ -65,3 +65,5 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
    SOLO in orizzontale. Con overflow-x:auto anche l'asse verticale diventa scorrevole, e il riflesso decorativo dei chip sporge di qualche pixel
    sotto la riga: su iPhone, scorrendo di lato, i nomi «rimbalzavano» su e giù. Con overflow-y:hidden il dito non può più spostarli in verticale. */
 .avy,.secx,.lbm+.chips,.wrap:not(.pw){overflow-y:hidden;overscroll-behavior-x:contain}
+/* avviso di spazio dell'archivio (oltre il 70 %) */
+.card.spw{background:linear-gradient(var(--a-to-b),var(--a-to-b)),var(--card);box-shadow:inset 0 0 0 1px var(--a-to-r)}.card.spw>b{color:var(--a-to-t)}

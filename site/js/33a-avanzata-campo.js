@@ -39,12 +39,14 @@ export function trkCard(g) {
     : !k.us ? 'Disco avversario: se lo recuperate, tocca il campo dove succede (facoltativo), poi «Difesa» o «Turnover»'
     : !k.tr ? 'Possesso già iniziato prima di passare alla registrazione avanzata: i passaggi di questo possesso non si registrano. Dal prossimo sì.'
     : ok && !T.ch && T.x && trkZona(g, T.x[0]) === 'att' ? '🎯 End zone avversaria: tocca chi ha segnato'
+    : ok && T.ch ? '✎ Correzione: tocca chi ha il disco'
     : k.h ? 'Tocca il punto sul campo (facoltativo) e chi riceve il disco'
     : 'Chi ha il disco? Tocca il punto sul campo (facoltativo) e il giocatore';
   const hold = ok && k.h, wH = 'Ha già il disco';
   const yr = g.ty === 1 && ok ? `<div class="chips avy" role="group" aria-label="Tipo di lancio (facoltativo)">${TRK_TIPI.map(t => `<button class="chip ${T.y === t ? 'on' : 'alt'}" data-a="av_y" data-v="${t}" aria-pressed="${T.y === t}">${TRK_YL[t]}</button>`).join('')}</div>` : '';
   const pl = ok ? `<div class="avp">${c.field.map(id => `<button data-a="av_p" data-v="${id}"${hold && id === k.h ? offA(wH, 'on') : ''}>${hold && id === k.h ? '🥏 ' : ''}${esc(nm(id))}</button>`).join('')}${hold ? '<button data-a="av_p" data-v="unk" class="alt">Non ricordo</button>' : ''}</div>` : '';
-  const ch = `<div class="chips avc">${ok && k.h ? `<button class="chip alt" data-a="av_ch">${T.ch ? '✓ Tocca chi ha il disco' : '✎ Chi ha il disco?'}</button>` : ''}${T.x ? '<button class="chip alt" data-a="av_cx">⌖ Togli punto</button>' : ''}<button class="chip alt" data-a="av_fl">⇄ Cambia lato</button><button class="chip alt" data-a="av_vh">⟳ ${T.o === 'u' || T.o === 'd' ? 'Orizzontale' : 'Verticale'}</button></div>`;
+  const vert = T.o === 'u' || T.o === 'd', ib = (a, ic, lb, on) => `<button class="ib${on ? ' on' : ''}" data-a="${a}" title="${lb}" aria-label="${lb}"${on ? ' aria-pressed="true"' : ''}>${ic}</button>`;
+  const ch = `<div class="avc2" role="group" aria-label="Comandi del campo">${ok && k.h ? ib('av_ch', '✎', T.ch ? 'Tocca chi ha il disco' : 'Chi ha il disco?', T.ch) : ''}${T.x ? ib('av_cx', '⌖', 'Togli punto') : ''}${ib('av_fl', '⇄', 'Cambia lato')}${ib('av_vh', '⟳', vert ? 'Orizzontale' : 'Verticale')}</div>`;
   return `<div class="card avc"><div class="pch"><b>🎯 Passaggi</b><span class="pill ${k.us ? 'us' : 'them'}">${lock ? '🥏 Pull' : k.us ? (k.h ? '🥏 ' + esc(nm(k.h)) : '🥏 Disco nostro') : 'Disco avversario'}</span></div><div class="mu mt4 avs">${st}</div>${trkSvg(g, c)}${yr}${pl}${ch}</div>`;
 }
 

@@ -1,7 +1,7 @@
 import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {SPR} from './02-molle-ios.js';
-import {applyGlass, applyPf} from './04-tema.js';
+import {applyAcc, applyGlass} from './04-tema.js';
 import {G} from './05-helper-partita.js';
 import {hdr, homeX} from './08-vista-home.js';
 import {teamHtml} from './09-vista-squadra.js';
@@ -24,7 +24,7 @@ export function renderKeep(){if(typing()){UI.PENDR=true;return}render()}
 let RZW=innerWidth,RZH=innerHeight,RZT=0;
 export function shakeEl(el){if(RM()||!el.animate)return;const x=4;try{el.animate([{transform:'translateX(0)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX(0)'}],{duration:300,easing:'ease-in-out'})}catch(e){}}
 export function render(){
- applyPf();applyGlass();
+ applyAcc();applyGlass();
  let g=S.gid?G():null;if(S.gid&&!g){S.gid=null;S.tab='home';g=null}
  if(UI.CFM&&!cfmOk())UI.CFM=null;
  fixP(g);

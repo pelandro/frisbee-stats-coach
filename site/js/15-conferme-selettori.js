@@ -45,7 +45,7 @@ export function pickerHtml(g){if(UI.P.k==='help')return helpHtml();const f=UI.P.
  const names=a=>a.map(i=>B(i,esc(nm(i)))).join('');
  const k=UI.P.k;
  if(k==='to1'){if(UI.P.ed){t='Turnover: chi è il giocatore coinvolto?';o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')+B('opp','Errore avversario')}else if(poss(g.cur)){t='Turnover: chi è il giocatore coinvolto? (lanciatore)';o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')}else{t='Turnover avversario';o=B('opp','Errore avversario');sub='Errore degli avversari, senza nostri giocatori'}}
- else if(k==='to2'){t='Tipo di turnover ('+esc(nm(UI.P.p))+')';o=B('l','Errore di lancio')+B('p','Errore di presa')+B('s','Stall out')}
+ else if(k==='to2'){t='Tipo di turnover ('+esc(nm(UI.P.p))+')';o=B('l','Errore di lancio')+B('i','Intercetto avversario')+B('p','Errore di presa')+B('s','Stall out')}
  else if(k==='to2r'){t='Chi ha lasciato cadere il disco?';o=names(f.filter(i=>i!==UI.P.p))+B('team','Non attribuibile')+B('unk','Non ricordo');sub='Errore di presa: il turnover va a chi doveva prendere il disco'}
  else if(k==='ps1'){t='Passaggio: chi riceve?';o=names(f)+B('unk','Non ricordo')}
  else if(k==='ps2'){t='Passaggio a '+esc(nm(UI.P.r))+': chi lancia?';o=B('auto','Come il ricevitore precedente')+names(f.filter(i=>i!==UI.P.r))+B('unk','Non ricordo');sub='Di solito è chi ha ricevuto il passaggio prima'}
