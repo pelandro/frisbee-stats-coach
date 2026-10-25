@@ -4,14 +4,14 @@
 import {S, UI} from './00a-stato.js';
 import {dec, esc} from './01-util.js';
 import {KL, nm} from './05-helper-partita.js';
-import {TRK_YL} from './27a-avanzata-modello.js';
+import {TRK_YL, trkFld} from './27a-avanzata-modello.js';
 import {trkAnOri} from './05a-avanzata-stato.js';
 import {stats} from './07-statistiche.js';
 import {OPEN} from './26-filtri.js';
 import {CHD} from './30-icone-navigazione.js';
 import {trkGeom, trkZoneLabels} from './33a-avanzata-campo.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
-import {TRK_HKD, TRK_HKL, trkCmp, trkHeat, trkHkFix, trkHkFor, trkPlay} from './27d-avanzata-analisi.js';
+import {TRK_HKA, TRK_HKD, TRK_HKL, trkCmp, trkHeat, trkHkFix, trkHkFor, trkPlay, trkSoft} from './27d-avanzata-analisi.js';
 import {TRK_EXP, TRK_EXPL} from './27g-avanzata-esporta.js';
 
 const aHd = (k, t) => `<button class='hdb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}"><span>${t}</span>${CHD}</button>`;
@@ -19,28 +19,37 @@ const aPc = v => v == null ? '–' : Math.round(v * 100) + '%';
 const ANCP_N = 4;
 
 /* ---- heat map ---- */
-/* le celle sono sfumate (colore del tipo di evento, più scuro = più eventi); i numeri si scrivono solo dove ce ne sono almeno 2 */
+/* la densità è liscia (ogni evento è una macchia gaussiana di ~3,5 m, più scura dove si sommano; il picco è sempre il colore pieno: la scala è relativa) e sopra restano i numeri esatti
+   dei riquadri con almeno 2 eventi; le frecce (lanci, huck) sono arancioni solo per errore di lancio o difesa avversaria, non per un errore di ricezione */
 export function anHeatHtml(gl, P, rows) {
   const A = UI.AN, o = trkAnOri(UI.T.o), who = A.hw && P[A.hw] ? A.hw : null, hk = trkHkFix(A.hk, who), h = trkHeat(gl, {k: hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
-  let cs = '', nums = '';
+  const FN = 48, FM = 24, hs = TRK_HKA.includes(hk) || !h.n ? null : trkSoft(trkHeat(gl, {k: hk, who, nx: FN, ny: FM}).cells, trkFld(gl[0]).L, trkFld(gl[0]).W, 3.5);
+  let cs = '', core = '', nums = '';
+  if (hs) hs.cells.forEach((row, iy) => row.forEach((v, ix) => {
+    const r = v / hs.max; if (r < 0.05) return;
+    const a = G.P(ix / FN * 1000, iy / FM * 1000), b = G.P((ix + 1) / FN * 1000, (iy + 1) / FM * 1000), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), hh = Math.abs(b[1] - a[1]);
+    const rc = `x="${G.n1(x - .05)}" y="${G.n1(y - .05)}" width="${G.n1(w + .1)}" height="${G.n1(hh + .1)}"`;
+    cs += `<rect class="hm" ${rc} fill-opacity="${Math.min(0.9, Math.pow(r, 0.8) * 0.9).toFixed(2)}"/>`;
+    if (r > 0.55) core += `<rect class="hmc" ${rc} fill-opacity="${((r - 0.55) / 0.45 * 0.32).toFixed(2)}"/>`;
+  }));
   h.cells.forEach((row, iy) => row.forEach((c, ix) => {
-    if (!c) return;
-    const a = G.P(ix / 16 * 1000, iy / 8 * 1000), b = G.P((ix + 1) / 16 * 1000, (iy + 1) / 8 * 1000), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), hh = Math.abs(b[1] - a[1]);
-    cs += `<rect class="hm" x="${G.n1(x)}" y="${G.n1(y)}" width="${G.n1(w)}" height="${G.n1(hh)}" rx="1.2" fill-opacity="${(0.28 + 0.67 * c / h.max).toFixed(2)}"/>`;
-    if (c >= 2) nums += `<text class="ht" x="${G.n1(x + w / 2)}" y="${G.n1(y + hh / 2)}">${c}</text>`;
+    if (c < 2) return;
+    const a = G.P(ix / 16 * 1000, iy / 8 * 1000), b = G.P((ix + 1) / 16 * 1000, (iy + 1) / 8 * 1000);
+    nums += `<text class="ht" x="${G.n1((a[0] + b[0]) / 2)}" y="${G.n1((a[1] + b[1]) / 2)}">${c}</text>`;
   }));
   let ar = '';
-  h.arrows.forEach(r => { ar += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.ok ? 'fp fpa' : 'fp fpa fto', 1) + G.dot(r.s, 'fds', 0.7); });
+  h.arrows.slice().sort((a, b) => a.bad - b.bad).forEach(r => { ar += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.bad ? 'fp fpa fto' : 'fp fpa', 1) + G.dot(r.s, 'fds', 0.7) + (r.drop ? G.dot(r.e, 'fdd', 1.1) : ''); });
   const kinds = trkHkFor(who).map(k => `<button class="chip hk-${k} ${hk === k ? 'on' : 'alt'}" data-a="an_hk" data-v="${k}" aria-pressed="${hk === k}"><i class="hkd"></i>${TRK_HKL[k]}</button>`).join('');
   const ids = Object.keys(P).filter(id => P[id].mp > 0 || P[id].lt > 0), pl = [`<button class="chip ${who ? 'alt' : 'on'}" data-a="an_hw" data-v="" aria-pressed="${!who}">Squadra</button>`].concat(ids.map(id => `<button class="chip ${who === id ? 'on' : 'alt'}" data-a="an_hw" data-v="${esc(id)}" aria-pressed="${who === id}">${esc(nm(id))}</button>`)).join('');
-  const arrow = hk === 'lanci', z = h.zones, n = h.n;
-  const what = arrow ? 'lanci con partenza e arrivo' : 'eventi con posizione', sum = `${TRK_HKL[hk]}${who ? ' di ' + nm(who) : ''}: ${n} ${what} su ${h.tot}`;
+  const arrow = TRK_HKA.includes(hk), z = h.zones, n = h.n;
+  const what = arrow ? (hk === 'hk' ? 'huck con partenza e arrivo' : 'lanci con partenza e arrivo') : 'eventi con posizione', sum = `${TRK_HKL[hk]}${who ? ' di ' + nm(who) : ''}: ${n} ${what} su ${h.tot}`;
   const pc = v => Math.round(v / n * 100);
   const zs = !arrow && n ? `End zone che attacchiamo ${pc(z.att)}%, zona centrale ${pc(z.mid)}%, end zone che difendiamo ${pc(z.dif)}%` : '';
   const zbar = zs ? `<div class="zb" role="img" aria-label="${esc(zs)}"><i class="zd" style="flex:${z.dif}"></i><i class="zm" style="flex:${z.mid}"></i><i class="za" style="flex:${z.att}"></i></div>
     <div class="zbl"><span>Difendiamo <b>${aPc(z.dif / n)}</b></span><span>Centro <b>${aPc(z.mid / n)}</b></span><span>Attacchiamo <b>${aPc(z.att / n)}</b></span></div>` : '';
-  const legend = arrow || !h.max ? '' : h.max === 1 ? '<div class="hml"><i class="hmbar hmone"></i><span>ogni riquadro colorato = 1 evento</span></div>' : `<div class="hml"><span>1</span><i class="hmbar"></i><span>${h.max}</span><span>eventi per riquadro</span></div>`;
-  cs = cs ? `<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".7"/></filter><g filter="url(#hmb)">${cs}</g>` : '';
+  const legend = arrow ? (n ? '<div class="hml"><i class="hla"></i><span class="hlt">lancio riuscito</span></div><div class="hml"><i class="hla hlb"></i><span class="hlt">errore di lancio o difesa avversaria</span></div><div class="hml"><i class="hla hld"></i><span class="hlt">lancio giusto ma non preso (drop): il pallino è dove è caduto</span></div>' : '')
+    : h.max ? `<div class="hml"><span>meno</span><i class="hmbar"></i><span>più eventi</span>${h.max >= 2 ? '<span class="mu">· i numeri sono gli eventi del riquadro</span>' : ''}</div>` : '';
+  cs = cs ? `<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".55"/></filter><g filter="url(#hmb)">${cs}${core}</g>` : '';
   return `<div class="hmk hk-${hk}"><div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>
   ${G.wrap(cs + nums + ar + trkZoneLabels(G), '', esc(sum) + (zs ? '. ' + esc(zs) : ''))}
   ${legend}${zbar}
@@ -72,7 +81,7 @@ export function anPlayHtml(g) {
   m.steps.slice(0, st).forEach((x, i) => {
     const isCur = i === st - 1, c = isCur ? ' fcur' : ' fold', num = i + 1;
     if (x.t === 'ps' || (x.t === 'to' && x.k !== 's') || (x.t === 'goal' && x.f)) {
-      if (x.s && x.e) s += G.line(x.s[0], x.s[1], x.e[0], x.e[1], (x.t === 'to' ? 'fp fto' : 'fp') + c, 1);
+      if (x.s && x.e) s += G.line(x.s[0], x.s[1], x.e[0], x.e[1], (x.t === 'to' && x.err !== 'r' ? 'fp fto' : 'fp') + c, 1);   /* arancione solo per errore di lancio o difesa avversaria, non per un drop */
       if (x.e) { s += G.badge(x.e, num, (x.t === 'goal' ? 'bg' : x.t === 'to' ? 'bt' : '') + (isCur ? ' cur' : '')); if (isCur) cur = x; }
     } else if (x.at) { s += G.badge(x.at, num, (x.t === 'def' || x.t === 'opp' ? 'bd' : x.t === 'goal' ? 'bg' : 'bs') + (isCur ? ' cur' : '')); if (isCur) cur = x; }
   });
