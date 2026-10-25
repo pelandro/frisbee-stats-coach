@@ -57,7 +57,7 @@ export function trkHeat(games, o) {
 }
 
 /* ---- play-by-play di una meta (indice nell'elenco delle mete della partita, meta in corso compresa) ----
-   Ogni evento diventa un «passo»: {ei, t: tipo, f lanciatore, r ricevitore, p giocatore dell'evento, s partenza, e arrivo, at punto singolo, ok, poss: indice del possesso, k: tipo di turnover/difesa, y tipo di lancio}.
+   Ogni evento diventa un «passo»: {ei, t: tipo, f lanciatore, r ricevitore, p giocatore dell'evento, s partenza, e arrivo, at punto singolo, ok, poss: indice del possesso (pdi: 'us' nostro / 'them' avversario), d: secondi dall'inizio meta se noti, k: tipo di turnover/difesa, y tipo di lancio}.
    s/e/at sono null dove la posizione non si conosce (il passo c'è lo stesso, con il testo: mai coordinate inventate). Il punteggio è quello PRIMA della meta; `after` quello dopo, se finita. */
 export function trkPlay(g, pi) {
   const pts = g.points.concat(g.cur ? [g.cur] : []), p = pts[pi];
@@ -69,7 +69,7 @@ export function trkPlay(g, pi) {
   const steps = [];
   p.events.forEach((e, i) => {
     if (e.t === 'inj') return;
-    const t = TH[i], c = trkC(e), at = c && c.length === 2 ? c : null, st = {ei: i, t: e.t, k: e.k || null, y: e.y || null, poss: qOf(i), f: null, r: null, p: e.p || null, s: null, e: null, at: null, ok: null, tr: !!(t && t.tr)};
+    const t = TH[i], c = trkC(e), at = c && c.length === 2 ? c : null, qi = qOf(i), st = {ei: i, t: e.t, k: e.k || null, y: e.y || null, poss: qi, pdi: qi >= 0 ? Q[qi].di : null, d: e.d == null ? null : e.d, f: null, r: null, p: e.p || null, s: null, e: null, at: null, ok: null, tr: !!(t && t.tr)};
     if (t && t.kind !== 'stall') { st.f = t.f; st.r = t.r; st.s = t.s; st.e = t.e; st.ok = t.ok; if (t.err) st.err = t.err; }
     else if (e.t === 'goal') { st.p = e.s; st.at = at; }
     else if (e.t === 'to' && e.k === 's') st.at = at;

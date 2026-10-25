@@ -796,17 +796,34 @@
 </svg>
 </button>
 <div class="mt8">
+<div class="hmk hk-lanci">
 <div class="mu mb6">Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Bianche = completati, rosse = non riusciti.</div>
 <div class="mu fs12">Cosa mostrare</div>
-<div class="chips avy avw">
-<button class="chip alt" data-a="an_hk" data-v="arr" aria-pressed="false">Prese</button>
-<button class="chip on" data-a="an_hk" data-v="lanci" aria-pressed="true">Lanci</button>
-<button class="chip alt" data-a="an_hk" data-v="goal" aria-pressed="false">Mete</button>
-<button class="chip alt" data-a="an_hk" data-v="ass" aria-pressed="false">Assist</button>
-<button class="chip alt" data-a="an_hk" data-v="to" aria-pressed="false">Turnover</button>
-<button class="chip alt" data-a="an_hk" data-v="blk" aria-pressed="false">Difese</button>
-<button class="chip alt" data-a="an_hk" data-v="hk" aria-pressed="false">Huck</button>
-<button class="chip alt" data-a="an_hk" data-v="pull" aria-pressed="false">Pull</button>
+<div class="chips avy avw hmc">
+<button class="chip hk-arr alt" data-a="an_hk" data-v="arr" aria-pressed="false">
+<i class="hkd">
+</i>Prese</button>
+<button class="chip hk-lanci on" data-a="an_hk" data-v="lanci" aria-pressed="true">
+<i class="hkd">
+</i>Lanci</button>
+<button class="chip hk-goal alt" data-a="an_hk" data-v="goal" aria-pressed="false">
+<i class="hkd">
+</i>Mete</button>
+<button class="chip hk-ass alt" data-a="an_hk" data-v="ass" aria-pressed="false">
+<i class="hkd">
+</i>Assist</button>
+<button class="chip hk-to alt" data-a="an_hk" data-v="to" aria-pressed="false">
+<i class="hkd">
+</i>Turnover</button>
+<button class="chip hk-blk alt" data-a="an_hk" data-v="blk" aria-pressed="false">
+<i class="hkd">
+</i>Difese</button>
+<button class="chip hk-hk alt" data-a="an_hk" data-v="hk" aria-pressed="false">
+<i class="hkd">
+</i>Huck</button>
+<button class="chip hk-pull alt" data-a="an_hk" data-v="pull" aria-pressed="false">
+<i class="hkd">
+</i>Pull</button>
 </div>
 <div class="mu fs12 mt6">Di chi</div>
 <div class="chips avy avw">
@@ -822,12 +839,18 @@
 </div>
   <svg class="fld" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Lanci di #1 Anna: 1 lanci con partenza e arrivo su 3">
 <defs>
-<marker id="fah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+<marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
 <path class="fm" d="M0 0L6 3L0 6z">
 </path>
 </marker>
 </defs>
 <rect class="fa" x="0" y="0" width="100" height="37">
+</rect>
+<rect class="fgr" x="28.7" y="0" width="10.7" height="37">
+</rect>
+<rect class="fgr" x="50" y="0" width="10.7" height="37">
+</rect>
+<rect class="fgr" x="71.3" y="0" width="10.7" height="37">
 </rect>
 <rect class="fz fzd" x="0" y="0" width="18" height="37">
 </rect>
@@ -837,13 +860,29 @@
 </line>
 <line class="fl" x1="82" y1="0" x2="82" y2="37">
 </line>
+<line class="fl fmid" x1="50" y1="0" x2="50" y2="37">
+</line>
+<polyline class="fch" points="39,16.5 41,18.5 39,20.5">
+</polyline>
+<polyline class="fch" points="48,16.5 50,18.5 48,20.5">
+</polyline>
+<polyline class="fch" points="57,16.5 59,18.5 57,20.5">
+</polyline>
+<rect class="fo" x=".3" y=".3" width="99.4" height="36.4" rx="1.2">
+</rect>
+<line class="fpc" x1="12" y1="18.4" x2="29.8" y2="12.8">
+</line>
 <line class="fp fpa" x1="12" y1="18.4" x2="29.8" y2="12.8" marker-end="url(#fah)">
 </line>
 <circle class="fds" cx="12" cy="18.4" r="0.7">
 </circle>
+<text class="fzt fzta" x="91" y="18.5" font-size="3.2" transform="rotate(-90 91 18.5)">SEGNIAMO</text>
+<text class="fzt fztd" x="9" y="18.5" font-size="3.2" transform="rotate(-90 9 18.5)">DIFENDIAMO</text>
 </svg>
-  <div class="mu fs13">
+  
+  <div class="mu fs13 mt4">
 <b>1</b> lanci con partenza e arrivo su <b>3</b> (gli altri non hanno la posizione e non sono sulla mappa). Attacchiamo sempre verso destra.</div>
+</div>
 </div>
 </div>
   <div class="card swc">

@@ -144,3 +144,8 @@
 **Motivo:** Statistiche avanzate senza lunghezza dei lanci
 - immagini cambiate o nuove: 4/99
 - [light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png, [wide] 31_avanzata-statistiche.png, [wide] 32_avanzata-analisi.png
+
+## 2026-10-25 · screenshot
+**Motivo:** Grafica del campo, heat map e play-by-play rinnovate
+- immagini cambiate o nuove: 13/99
+- [light] 27_avanzata-inizio.png, [light] 28_avanzata-passaggi.png, [light] 29_avanzata-verticale.png, [light] 32_avanzata-analisi.png, [light] 33_avanzata-tipo-assist.png, [dark] 27_avanzata-inizio.png, [dark] 28_avanzata-passaggi.png, [dark] 29_avanzata-verticale.png, [dark] 33_avanzata-tipo-assist.png, [wide] 27_avanzata-inizio.png, [wide] 28_avanzata-passaggi.png, [wide] 29_avanzata-verticale.png, [wide] 33_avanzata-tipo-assist.png

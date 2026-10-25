@@ -21,6 +21,9 @@ export function anAct(a, v, g) {
   else if (a === 'an_ps') {
     const N = g ? (trkPlay(g, A.pi) || {steps: []}).steps.length : 0; A.play = false;
     if (v === 'r') A.st = 0; else if (v === 'b') A.st = Math.max(0, A.st - 1); else if (v === 'n') A.st = Math.min(N, A.st + 1); else if (v === 'e') A.st = N;
+  } else if (a === 'an_pj') {   /* si va a un passo preciso dell'elenco (v = indice del passo: si vede fino a quello) */
+    const N = g ? (trkPlay(g, A.pi) || {steps: []}).steps.length : 0, i = +v; A.play = false;
+    if (Number.isInteger(i) && i >= 0 && i < N) A.st = i + 1;
   } else if (a === 'an_pl') {
     A.play = !A.play;
     if (A.play) { const m = g ? trkPlay(g, A.pi) : null; if (!m || A.st >= m.steps.length) A.st = 0; }

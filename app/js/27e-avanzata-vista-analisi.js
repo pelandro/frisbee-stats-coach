@@ -9,7 +9,7 @@ import {trkAnOri} from './05a-avanzata-stato.js';
 import {stats} from './07-statistiche.js';
 import {OPEN} from './26-filtri.js';
 import {CHD} from './30-icone-navigazione.js';
-import {trkGeom} from './33a-avanzata-campo.js';
+import {trkGeom, trkZoneLabels} from './33a-avanzata-campo.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
 import {TRK_HKD, TRK_HKL, trkCmp, trkHeat, trkHkFix, trkHkFor, trkPlay} from './27d-avanzata-analisi.js';
 import {TRK_EXP, TRK_EXPL} from './27g-avanzata-esporta.js';
@@ -19,22 +19,32 @@ const aPc = v => v == null ? '–' : Math.round(v * 100) + '%';
 const ANCP_N = 4;
 
 /* ---- heat map ---- */
+/* le celle sono sfumate (colore del tipo di evento, più scuro = più eventi); i numeri si scrivono solo dove ce ne sono almeno 2 */
 export function anHeatHtml(gl, P, rows) {
   const A = UI.AN, o = trkAnOri(UI.T.o), who = A.hw && P[A.hw] ? A.hw : null, hk = trkHkFix(A.hk, who), h = trkHeat(gl, {k: hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
-  let cs = '';
+  let cs = '', nums = '';
   h.cells.forEach((row, iy) => row.forEach((c, ix) => {
     if (!c) return;
     const a = G.P(ix / 16 * 1000, iy / 8 * 1000), b = G.P((ix + 1) / 16 * 1000, (iy + 1) / 8 * 1000), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), hh = Math.abs(b[1] - a[1]);
-    cs += `<rect class="hm" x="${G.n1(x)}" y="${G.n1(y)}" width="${G.n1(w)}" height="${G.n1(hh)}" fill-opacity="${(0.18 + 0.72 * c / h.max).toFixed(2)}"/><text class="ht" x="${G.n1(x + w / 2)}" y="${G.n1(y + hh / 2)}">${c}</text>`;
+    cs += `<rect class="hm" x="${G.n1(x)}" y="${G.n1(y)}" width="${G.n1(w)}" height="${G.n1(hh)}" rx="1.2" fill-opacity="${(0.28 + 0.67 * c / h.max).toFixed(2)}"/>`;
+    if (c >= 2) nums += `<text class="ht" x="${G.n1(x + w / 2)}" y="${G.n1(y + hh / 2)}">${c}</text>`;
   }));
-  h.arrows.forEach(r => { cs += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.ok ? 'fp fpa' : 'fp fpa fto', 1) + G.dot(r.s, 'fds', 0.7); });
-  const kinds = trkHkFor(who).map(k => `<button class="chip ${hk === k ? 'on' : 'alt'}" data-a="an_hk" data-v="${k}" aria-pressed="${hk === k}">${TRK_HKL[k]}</button>`).join('');
+  let ar = '';
+  h.arrows.forEach(r => { ar += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.ok ? 'fp fpa' : 'fp fpa fto', 1) + G.dot(r.s, 'fds', 0.7); });
+  const kinds = trkHkFor(who).map(k => `<button class="chip hk-${k} ${hk === k ? 'on' : 'alt'}" data-a="an_hk" data-v="${k}" aria-pressed="${hk === k}"><i class="hkd"></i>${TRK_HKL[k]}</button>`).join('');
   const ids = Object.keys(P).filter(id => P[id].mp > 0 || P[id].lt > 0), pl = [`<button class="chip ${who ? 'alt' : 'on'}" data-a="an_hw" data-v="" aria-pressed="${!who}">Squadra</button>`].concat(ids.map(id => `<button class="chip ${who === id ? 'on' : 'alt'}" data-a="an_hw" data-v="${esc(id)}" aria-pressed="${who === id}">${esc(nm(id))}</button>`)).join('');
-  const arrow = hk === 'lanci', z = h.zones, zs = !arrow && h.n ? `End zone che attacchiamo <b>${aPc(z.att / h.n)}</b> · zona centrale <b>${aPc(z.mid / h.n)}</b> · end zone che difendiamo <b>${aPc(z.dif / h.n)}</b>` : '';
-  const what = arrow ? 'lanci con partenza e arrivo' : 'eventi con posizione', sum = `${TRK_HKL[hk]}${who ? ' di ' + nm(who) : ''}: ${h.n} ${what} su ${h.tot}`;
-  return `<div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>
-  ${G.wrap(cs, '', esc(sum) + (h.n && zs ? '. ' + zs.replace(/<[^>]+>/g, '') : ''))}
-  <div class="mu fs13"><b>${h.n}</b> ${what} su <b>${h.tot}</b>${h.n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}${arrow ? '' : h.max ? ' · più scuro = più eventi, al massimo ' + h.max + ' in un riquadro' : ''}. Attacchiamo sempre verso ${o === 'u' ? 'l\'alto' : 'destra'}.</div>${zs ? `<div class="mu fs13 mt4">${zs}</div>` : ''}`;
+  const arrow = hk === 'lanci', z = h.zones, n = h.n;
+  const what = arrow ? 'lanci con partenza e arrivo' : 'eventi con posizione', sum = `${TRK_HKL[hk]}${who ? ' di ' + nm(who) : ''}: ${n} ${what} su ${h.tot}`;
+  const pc = v => Math.round(v / n * 100);
+  const zs = !arrow && n ? `End zone che attacchiamo ${pc(z.att)}%, zona centrale ${pc(z.mid)}%, end zone che difendiamo ${pc(z.dif)}%` : '';
+  const zbar = zs ? `<div class="zb" role="img" aria-label="${esc(zs)}"><i class="zd" style="flex:${z.dif}"></i><i class="zm" style="flex:${z.mid}"></i><i class="za" style="flex:${z.att}"></i></div>
+    <div class="zbl"><span>Difendiamo <b>${aPc(z.dif / n)}</b></span><span>Centro <b>${aPc(z.mid / n)}</b></span><span>Attacchiamo <b>${aPc(z.att / n)}</b></span></div>` : '';
+  const legend = arrow || !h.max ? '' : h.max === 1 ? '<div class="hml"><i class="hmbar hmone"></i><span>ogni riquadro colorato = 1 evento</span></div>' : `<div class="hml"><span>1</span><i class="hmbar"></i><span>${h.max}</span><span>eventi per riquadro</span></div>`;
+  cs = cs ? `<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".7"/></filter><g filter="url(#hmb)">${cs}</g>` : '';
+  return `<div class="hmk hk-${hk}"><div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>
+  ${G.wrap(cs + nums + ar + trkZoneLabels(G), '', esc(sum) + (zs ? '. ' + esc(zs) : ''))}
+  ${legend}${zbar}
+  <div class="mu fs13 mt4"><b>${n}</b> ${what} su <b>${h.tot}</b>${n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}. Attacchiamo sempre verso ${o === 'u' ? 'l\'alto' : 'destra'}.</div></div>`;
 }
 
 /* ---- play-by-play ---- */
@@ -49,27 +59,45 @@ function stepText(s) {
   if (s.t === 'to') return '↻ ' + (s.k === 's' ? n(s.p) + ' – ' + KL.s : s.err === 'r' ? n(s.r) + ' – ' + KL.p + (s.f ? ' (lancio di ' + n(s.f) + ')' : '') : n(s.f || s.p) + ' – ' + (KL[s.k] || 'turnover')) + tr;
   return '';
 }
+/* nome corto per i cartellini sul campo: numero maglia o prima parola */
+const short = id => { const t = String(nm(id)), m = t.match(/^#?(\d+)\s*(.*)$/); return esc(m ? '#' + m[1] + (m[2] ? ' ' + m[2].split(' ')[0] : '') : t.split(' ')[0]); };
+const mmss = d => d == null ? '' : Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0');
 export function anPlayHtml(g) {
   const A = UI.AN, pts = g.points.concat(g.cur ? [g.cur] : []);
   if (!pts.length) return '';
   if (A.pi >= pts.length) A.pi = pts.length - 1;
-  const list = pts.map((p, i) => { const pl = trkPlay(g, i); return `<button class="chip ${A.pi === i ? 'on' : 'alt'}" data-a="an_pp" data-v="${i}" aria-pressed="${A.pi === i}">Meta ${i + 1}${pl.after ? ' · ' + pl.after[0] + '–' + pl.after[1] : ''}${pl.tr ? '' : ' ·'}</button>`; }).join('');
+  const list = pts.map((p, i) => { const pl = trkPlay(g, i), r = pl.end === 'goal' ? 'win' : pl.end === 'them' ? 'lose' : 'open'; return `<button class="chip pbm ${A.pi === i ? 'on' : 'alt'}" data-a="an_pp" data-v="${i}" aria-pressed="${A.pi === i}"><i class="pbd ${r}"></i>Meta ${i + 1}${pl.after ? ' · ' + pl.after[0] + '–' + pl.after[1] : ''}${pl.tr ? '' : ' ·'}</button>`; }).join('');
   const m = trkPlay(g, A.pi), N = m.steps.length, st = Math.max(0, Math.min(A.st, N)), G = trkGeom(g, trkAnOri(UI.T.o));
-  let s = '';
+  let s = trkZoneLabels(G), cur = null;
   m.steps.slice(0, st).forEach((x, i) => {
-    const cur = i === st - 1, c = cur ? ' fcur' : '';
+    const isCur = i === st - 1, c = isCur ? ' fcur' : ' fold', num = i + 1;
     if (x.t === 'ps' || (x.t === 'to' && x.k !== 's') || (x.t === 'goal' && x.f)) {
       if (x.s && x.e) s += G.line(x.s[0], x.s[1], x.e[0], x.e[1], (x.t === 'to' ? 'fp fto' : 'fp') + c, 1);
-      if (x.e) s += G.dot(x.e, x.t === 'goal' ? 'fg' : x.t === 'to' ? 'frx' : 'fd', cur ? 1.6 : 1.1);
-    } else if (x.at) s += G.dot(x.at, x.t === 'def' ? 'fdf' : x.t === 'goal' ? 'fg' : x.t === 'opp' ? 'fdf' : 'fs', cur ? 1.8 : 1.2);
+      if (x.e) { s += G.badge(x.e, num, (x.t === 'goal' ? 'bg' : x.t === 'to' ? 'bt' : '') + (isCur ? ' cur' : '')); if (isCur) cur = x; }
+    } else if (x.at) { s += G.badge(x.at, num, (x.t === 'def' || x.t === 'opp' ? 'bd' : x.t === 'goal' ? 'bg' : 'bs') + (isCur ? ' cur' : '')); if (isCur) cur = x; }
   });
-  const rows = m.steps.map((x, i) => `<div class="pt${i === st - 1 ? ' pbcur' : ''}${i >= st ? ' pbfut' : ''}">${i + 1}. ${stepText(x)}</div>`).join('');
+  /* cartellini col nome, solo sul passo corrente */
+  if (cur) {
+    if (cur.t === 'ps' || cur.t === 'to' || cur.t === 'goal') {
+      if (cur.s && cur.f && cur.f !== 'unk' && cur.f !== 'team') s += G.pill(cur.s, short(cur.f), 'fpf', 0, -3.4);
+      const who = cur.t === 'goal' ? cur.p : cur.r || cur.p;
+      if (cur.e && who && who !== 'unk' && who !== 'team') s += G.pill(cur.e, short(who), 'fpr', 0, 3.4);
+    } else if (cur.at && cur.p && cur.p !== 'unk') s += G.pill(cur.at, short(cur.p), 'fpr', 0, 3.4);
+  }
+  let rows = '', lastQ = null;
+  m.steps.forEach((x, i) => {
+    const key = x.poss < 0 ? 'in' : x.poss;
+    if (key !== lastQ) { lastQ = key; rows += `<div class="pbg">${key === 'in' ? 'Inizio meta' : (x.pdi === 'us' ? '🥏 Noi col disco' : '🛡 Disco avversario') + ' · possesso ' + (x.poss + 1)}</div>`; }
+    const k = x.t === 'ps' ? 'ps' : x.t === 'to' ? 'to' : x.t === 'goal' ? 'goal' : x.t === 'def' || x.t === 'opp' ? 'def' : x.t === 'them' ? 'them' : 'pull', tm = mmss(x.d);
+    rows += `<button class="pt pbr t-${k}${i === st - 1 ? ' pbcur' : ''}${i >= st ? ' pbfut' : ''}" data-a="an_pj" data-v="${i}"${i === st - 1 ? ' aria-current="step"' : ''}><span class="pbn">${i + 1}</span><span class="pbx">${stepText(x)}</span>${tm ? `<span class="pbt mu">${tm}</span>` : ''}</button>`;
+  });
   const score = `Prima della meta ${m.before[0]}–${m.before[1]}${m.after ? ' · dopo ' + m.after[0] + '–' + m.after[1] : ' · meta in corso'}`;
   const bt = (v, l, why, dis) => `<button data-a="an_ps" data-v="${v}" aria-label="${why}"${dis ? ' disabled' : ''}>${l}</button>`;
-  return `<div class="chips avy">${list}</div><div class="mu mt6">${m.type === 'O' ? '🏃 Attacco' : '🛡 Difesa'} · ${score}${m.tr ? '' : ' · meta registrata in modo semplice: niente posizioni'}</div>
+  return `<div class="chips avy avw">${list}</div><div class="pbh"><span class="pill ${m.type === 'O' ? 'us' : 'them'}">${m.type === 'O' ? '🏃 Attacco' : '🛡 Difesa'}</span><span class="mu">${score}${m.tr ? '' : ' · meta registrata in modo semplice: niente posizioni'}</span></div>
   ${G.wrap(s, '', 'Ricostruzione della meta ' + (A.pi + 1) + ': passo ' + st + ' di ' + N)}
-  <div class="row mt6">${bt('r', '⏮', 'Dall\'inizio', st === 0)}${bt('b', '◀', 'Passo indietro', st === 0)}${bt('n', '▶', 'Passo avanti', st >= N)}${bt('e', '⏭', 'Alla fine', st >= N)}<button data-a="an_pl" aria-pressed="${!!A.play}">${A.play ? '⏸ Pausa' : '⏵ Riproduci'}</button></div>
-  <div class="mu fs13 mt4">Passo ${st} di ${N}. Si muove solo il disco lungo le traiettorie registrate; dove la posizione manca il passo c'è ma non si disegna nulla.</div><div class="mt6">${rows}</div>`;
+  <div class="pbp" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${st}"><i style="width:${N ? Math.round(st / N * 100) : 0}%"></i></div>
+  <div class="row mt6 pbc">${bt('r', '⏮', 'Dall\'inizio', st === 0)}${bt('b', '◀', 'Passo indietro', st === 0)}${bt('n', '▶', 'Passo avanti', st >= N)}${bt('e', '⏭', 'Alla fine', st >= N)}<button data-a="an_pl" aria-pressed="${!!A.play}">${A.play ? '⏸ Pausa' : '⏵ Riproduci'}</button></div>
+  <div class="mu fs13 mt4">Passo ${st} di ${N}. Tocca un passo dell'elenco per andarci. Dove la posizione manca il passo c'è ma non si disegna nulla.</div><div class="mt6 pbl">${rows}</div>`;
 }
 
 /* ---- confronto fra giocatori ---- */

@@ -518,7 +518,7 @@ test('difesa: il disco riparte dal punto della difesa (anello sul campo), il pri
   field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in');                    // pull
   field(300, 700); R('UI.P={k:"d1"}'); pk(B); pk('n');                      // difesa nel punto (300,700)
   assert.deepEqual(J('trkHold(G()).from'), [300, 700]);
-  const svg = R('trkSvg(G(),G().cur)'); assert.match(svg, /class="fdr"/); assert.match(svg, /class="fd"/);
+  const svg = R('trkSvg(G(),G().cur)'); assert.match(svg, /class="fdr"/); assert.match(svg, /class="fdk"/);   // anello e disco
   assert.match(R('trkCard(G())'), /Il disco è nel punto giallo: tocca chi lo ha preso/);
   who(C); field(500, 500); who(D);                                          // C prende il disco (senza toccare il campo), poi D riceve in (500,500)
   assert.deepEqual(dec(thr()[0].c ? R('trkEnc(' + JSON.stringify(thr()[0].c) + ')') : ''), [300, 700, 500, 500]);   // il lancio parte dal punto della difesa

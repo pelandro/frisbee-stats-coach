@@ -290,6 +290,12 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Statistiche**: tabella «passaggi per giocatore» ordinabile (tocco sul titolo della colonna); tolta la «precisione» (anche dai CSV); fasce dei goal per passaggi adattive (quartili dei possessi registrati); nuova scheda «Tipo di lancio» (solo Backhand, Forehand e «Altri»); **tolta la lunghezza dei lanci** (restano l'avanzamento verso la meta e, nel confronto, l'avanzamento medio al suo posto); nel play-by-play il tipo di lancio è scritto per esteso.
 - **Verifica**: test mirati, controllo con sequenze casuali di azioni (40 partite sintetiche: coordinate, statistiche, heat map, play-by-play e report coerenti), golden e screenshot con baseline approvate.
 
+## Grafica di campo, heat map e play-by-play (richiesta dell'utente; ramo `grafica-campo`)
+- **Campo** (dal vivo e nelle analisi): erba a fasce, bordo bianco, end zone più marcate, linea di metà campo tratteggiata e frecce lievi nel verso dell'attacco; disco disegnato come disco (con ombra e anello pulsante, fermo se si riducono le animazioni), mirino sul punto toccato, frecce con bordo scuro per leggerle su ogni sfondo.
+- **Heat map**: celle sfumate con il colore del tipo di evento (arancio prese/lanci, giallo mete, viola assist, rosso turnover, azzurro difese…), numeri solo dove ci sono almeno 2 eventi, legenda a scala, barra delle zone (difendiamo / centro / attacchiamo) e scritte SEGNIAMO / DIFENDIAMO; ogni scelta ha il pallino del suo colore.
+- **Play-by-play**: passi numerati sul campo (i vecchi più chiari, il corrente evidenziato con i cartellini del nome di chi lancia e chi riceve), mete con pallino di esito (verde goal, rosso subita), barra di avanzamento, comandi grandi, elenco raggruppato per possesso con tempo e **passi toccabili** (nuova azione `an_pj`: si va a quel passo).
+- **Verifica**: test mirati, golden e screenshot (chiaro e scuro) con baseline approvate.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

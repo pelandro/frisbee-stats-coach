@@ -154,36 +154,44 @@ test('schede: compaiono solo con possessi tracciati; chiuse non mostrano nulla; 
 test('mappa di calore: una cella per ogni evento con posizione, i numeri, il totale, le zone; per giocatore e per tipo', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anhm=true');
   let h = hh();
-  assert.equal((h.match(/<rect class="hm"/g) || []).length, 6); assert.equal((h.match(/class="ht"/g) || []).length, 6);
+  assert.equal((h.match(/<rect class="hm"/g) || []).length, 6); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
   assert.match(h, /<b>6<\/b> eventi con posizione su <b>7<\/b> \(gli altri non hanno la posizione/);
-  assert.match(h, /End zone che attacchiamo <b>17%<\/b> · zona centrale <b>67%<\/b> · end zone che difendiamo <b>17%<\/b>/);
+  assert.match(h, /aria-label="End zone che attacchiamo 17%, zona centrale 67%, end zone che difendiamo 17%"/); assert.match(h, /Difendiamo <b>17%<\/b><\/span><span>Centro <b>67%<\/b><\/span><span>Attacchiamo <b>17%<\/b>/);   // barra delle zone
+  assert.match(h, /ogni riquadro colorato = 1 evento/);
   assert.match(h, /data-a="an_hk" data-v="arr" aria-pressed="true"/); assert.match(h, /data-a="an_hw" data-v="" aria-pressed="true"/);
   act('an_hk', 'ass'); act('an_hw', 'a'); h = hh();
-  assert.equal((h.match(/<rect class="hm"/g) || []).length, 1); assert.match(h, /<b>1<\/b> eventi con posizione su <b>1<\/b> · più scuro/); assert.doesNotMatch(h, /gli altri non hanno/);
-  act('an_hk', 'pull'); act('an_hw', ''); h = hh(); assert.equal((h.match(/<rect class="hm"/g) || []).length, 0); assert.match(h, /<b>0<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /End zone che attacchiamo/);   // nessuna mappa, nessuna percentuale
+  assert.equal((h.match(/<rect class="hm"/g) || []).length, 1); assert.match(h, /<b>1<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /gli altri non hanno/);
+  act('an_hk', 'pull'); act('an_hw', ''); h = hh(); assert.equal((h.match(/<rect class="hm"/g) || []).length, 0); assert.match(h, /<b>0<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /class="zb"/);   // nessuna mappa, nessuna percentuale
   app.ev('UI.T.o="u"'); act('an_hk', 'arr'); h = hh(); assert.match(h, /viewBox="0 0 37 100"/);          // il campo si gira come nel resto dell'app
   app.ev('UI.T.o="r"'); act('an_hk', 'goal'); act('an_hw', ''); h = hh();                                   // mete: dove si segna
   assert.equal((h.match(/<rect class="hm"/g) || []).length, 1); assert.match(h, /<b>1<\/b> eventi con posizione su <b>2<\/b>/);
   act('an_hk', 'dep'); act('an_hw', 'a'); h = hh();                                                          // un giocatore: «Lanci (partenze)» diventa «Lanci», con le frecce
-  assert.match(h, /data-a="an_hk" data-v="lanci" aria-pressed="true">Lanci</); assert.doesNotMatch(h, /data-v="dep"/);
+  assert.match(h, /data-a="an_hk" data-v="lanci" aria-pressed="true"><i class="hkd"><\/i>Lanci</); assert.doesNotMatch(h, /data-v="dep"/);
   assert.equal((h.match(/<rect class="hm"/g) || []).length, 0); assert.match(h, /<line class="fp fpa/); assert.match(h, /lanci con partenza e arrivo su <b>\d+<\/b>/);
   assert.match(h, /Cosa mostrare/); assert.match(h, /chips avy avw/);                                         // le scelte vanno a capo (nessuna tagliata)
-  act('an_hw', 'a'); h = hh(); assert.match(h, /data-a="an_hk" data-v="dep" aria-pressed="true">Lanci \(partenze\)</);   // tornando alla squadra
+  act('an_hw', 'a'); h = hh(); assert.match(h, /data-a="an_hk" data-v="dep" aria-pressed="true"><i class="hkd"><\/i>Lanci \(partenze\)</);   // tornando alla squadra
   assert.match(h, /Heat map|Prese/); assert.doesNotMatch(h, /Arrivi dei lanci|Partenze dei lanci/);
 });
 
 test('play-by-play: elenco delle mete, testo di ogni passo, passi futuri attenuati, frecce fino al passo corrente, tasti spenti ai bordi', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anpb=true'); act('an_pp', '1');
   let h = hh();
-  assert.match(h, /Meta 1 · 1–0/); assert.match(h, /Meta 2 · 1–1/); assert.match(h, /class="chip on" data-a="an_pp" data-v="1"/);
+  assert.match(h, /Meta 1 · 1–0/); assert.match(h, /Meta 2 · 1–1/); assert.match(h, /class="chip pbm on" data-a="an_pp" data-v="1"/);
   assert.match(h, /Prima della meta 1–0 · dopo 1–1/); assert.match(h, /Passo 0 di 5/);
-  assert.match(h, /1\. Pull di .*Giocatore F/); assert.match(h, /3\. .*Giocatore C.* → .*Giocatore D/); assert.match(h, /4\. ↻ .*Giocatore D.*errore di lancio/); assert.match(h, /5\. Meta subita/);
-  assert.equal((h.match(/class="pt pbfut"/g) || []).length, 5); assert.match(h, /data-a="an_ps" data-v="b" aria-label="Passo indietro" disabled/);
+  const row = n => (h.match(new RegExp('<span class="pbn">' + n + '</span><span class="pbx">([^]*?)</span>')) || [])[1] || '';
+  assert.match(row(1), /Pull di .*Giocatore F/); assert.match(row(3), /Giocatore C.* → .*Giocatore D/); assert.match(row(4), /↻ .*Giocatore D.*errore di lancio/); assert.match(row(5), /Meta subita/);
+  assert.match(h, /<div class="pbg">🛡 Disco avversario · possesso 1<\/div>/); assert.match(h, /<div class="pbg">🥏 Noi col disco · possesso 2<\/div>/);   // l'elenco è raggruppato per possesso
+  assert.match(h, /data-a="an_pj" data-v="2"/);                                                           // ogni passo si tocca per andarci
+  assert.equal((h.match(/class="pt pbr t-\w+ pbfut"/g) || []).length, 5); assert.match(h, /data-a="an_ps" data-v="b" aria-label="Passo indietro" disabled/);
   act('an_ps', 'e'); h = hh();
-  assert.equal((h.match(/class="pt pbfut"/g) || []).length, 0); assert.equal((h.match(/class="pt pbcur"/g) || []).length, 1);
+  assert.equal((h.match(/ pbfut"/g) || []).length, 0); assert.equal((h.match(/ pbcur"/g) || []).length, 1);
   assert.equal((h.match(/<line class="fp/g) || []).length - (h.match(/<line class="fl"/g) || []).length * 0, (h.match(/<line class="fp/g) || []).length);
   assert.ok((h.match(/<line class="fp/g) || []).length >= 2);                                            // il passaggio c→d e il lancio sbagliato
-  assert.match(h, /data-a="an_ps" data-v="n" aria-label="Passo avanti" disabled/); assert.match(h, /Passo 5 di 5/);
+  assert.match(h, /data-a="an_ps" data-v="n" aria-label="Passo avanti" disabled/); assert.match(h, /Passo 5 di 5/); assert.match(h, /role="progressbar"[^>]*aria-valuenow="5"/);
+  act('an_pj', '1'); assert.equal(J('UI.AN.st'), 2); h = hh(); assert.match(h, /Passo 2 di 5/);          // tocco su un passo dell'elenco
+  act('an_pj', '3'); h = hh(); assert.match(h, /<g class="fbd bt cur">/); assert.match(h, /class="fpl fpr"/);   // passi numerati sul campo; il passo corrente ha il cartellino col nome
+  act('an_pj', '1'); act('an_pj', '9'); assert.equal(J('UI.AN.st'), 2); act('an_pj', 'x'); assert.equal(J('UI.AN.st'), 2);   // indici non validi: non cambia nulla
+  act('an_ps', 'e');
   act('an_pp', '2'); h = hh(); assert.match(h, /meta registrata in modo semplice: niente posizioni/); assert.match(h, /\(non registrato passo per passo\)|Goal di/);
   act('an_pl', null); assert.match(hh(), /⏸ Pausa/);
 });
