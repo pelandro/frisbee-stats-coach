@@ -42,7 +42,7 @@ export function trkZoneLabels(G) {
   return lab(TRK_MAX - G.z / 2, 'fzta', 'SEGNIAMO') + lab(G.z / 2, 'fztd', 'DIFENDIAMO');
 }
 export function trkSvg(g, c) {
-  const T = trkPend(g), o = T.o || 'r', G = trkGeom(g, o), k = trkHold(g), q = k.d.q, Q = q ? trkThrows(c).filter(t => t.tr && t.kind === 'ps' && t.c) : [];
+  const T = trkPend(g), o = T.o || 'r', G = trkGeom(g, o), k = trkHold(g), q = k.d.q, Q = q ? trkThrows(c, g).filter(t => t.tr && t.kind === 'ps' && t.c) : [];
   let s = trkZoneLabels(G);
   /* i passaggi del possesso in corso (solo quelli con posizioni) */
   if (q) Q.filter(t => t.ei >= q.a).forEach(t => { s += G.line(t.c[0], t.c[1], t.c[2], t.c[3], 'fp', 1); });
@@ -62,6 +62,7 @@ export function trkCard(g) {
     : ok && !T.ch && T.x && trkZona(g, T.x[0]) === 'att' ? '🎯 End zone avversaria: tocca chi ha segnato'
     : ok && T.ch ? '✎ Correzione: tocca chi ha il disco'
     : k.h ? 'Tocca il punto sul campo (facoltativo) e chi riceve il disco'
+    : ok && k.d.ez && !k.h && !T.x && !T.ch ? 'Disco recuperato dentro la end zone che attacchiamo: si riparte dalla linea di meta (non si passa da dentro). Tocca chi lo ha preso'
     : ok && k.from && !T.x && !T.ch ? 'Il disco è nel punto giallo: tocca chi lo ha preso (il lancio parte da lì). Se è altrove, tocca prima il campo'
     : 'Chi ha il disco? Tocca il punto sul campo (facoltativo) e il giocatore';
   const hold = ok && k.h, wH = 'Ha già il disco';

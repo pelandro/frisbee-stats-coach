@@ -530,3 +530,26 @@ test('lato di partenza scelto a inizio partita (g.sl): la prima meta segna a sin
   act('av_sl', 'r'); assert.equal(R('G().sl'), undefined); R('trkPend(G())'); assert.equal(ui().o, 'r');
   assert.equal(R('(()=>{const g={rec:"a",points:[],sl:"x"};trkNormG(g);return g.sl})()'), undefined); assert.equal(R('(()=>{const g={rec:"a",points:[],sl:"l"};trkNormG(g);return g.sl})()'), 'l');
 });
+
+test('dentro la end zone che attacchiamo non si passa: chi riceve lì ha segnato (anche in correzione); un disco recuperato lì riparte dalla linea di meta; i dati con passaggi lì si segnalano', APP_ONLY, () => {
+  // 1) correzione «chi ha il disco» con un tocco dentro la end zone che attacchiamo: il portatore sta sulla linea di meta (non si passa da dentro)
+  live(); act('av_ch'); field(900, 500); who(B);
+  assert.deepEqual(J('trkHold(G()).from'), [819, 500]); assert.equal(cur().events.length, 0);
+  // 2) difesa DENTRO la end zone che attacchiamo: il disco riparte dalla linea di meta
+  live({ type: 'D' });
+  field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in');
+  field(900, 600); R('UI.P={k:"d1"}'); pk(B); pk('n');                         // difesa a x = 900 (dentro la meta)
+  const gx = R('trkGoalX(G())'); assert.equal(gx, 819);
+  assert.deepEqual(J('trkHold(G()).from'), [819, 600]); assert.equal(J('trkHold(G()).d.ez'), true);
+  assert.match(R('trkCard(G())'), /Disco recuperato dentro la end zone che attacchiamo: si riparte dalla linea di meta/);
+  who(C); field(600, 600); who(D);
+  assert.deepEqual(thr()[0].s, [819, 600]); assert.deepEqual(thr()[0].e, [600, 600]);                  // il lancio parte dalla linea, non da dentro la meta
+  assert.deepEqual(J('trkIssues(G().cur,G())'), []);
+  // 3) un recupero fuori dalla meta non cambia
+  live({ type: 'D' }); field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in'); field(500, 500); R('UI.P={k:"d1"}'); pk(B); pk('n');
+  assert.deepEqual(J('trkHold(G()).from'), [500, 500]); assert.equal(J('trkHold(G()).d.ez'), false);
+  // 4) dati già scritti con un passaggio da/dentro la end zone: si segnala (non si cambia nulla)
+  const p = { players: [], field: [], type: 'O', ra: 0, events: [{ t: 'ps', f: A, r: B, c: R('trkEnc([700,500,900,500])'), q: 1 }, { t: 'ps', r: C, c: R('trkEnc([700,500])'), q: 2 }, { t: 'goal', s: D, a: C, k: 'n', c: R('trkEnc([950,500])'), q: 3 }] };
+  R(`globalThis.__p=${JSON.stringify(p)}`); const iss = R('trkIssues(__p,{mode:"grass"}).join("|")');
+  assert.match(iss, /Evento 1: passaggio con arrivo nella end zone che attacchiamo/); assert.match(iss, /Evento 2: lancio che parte dalla end zone che attacchiamo/);
+});

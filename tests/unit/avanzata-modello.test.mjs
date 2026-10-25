@@ -367,7 +367,7 @@ test('ritorno al semplice: `rz` non valido si toglie alla lettura', () => {
 
 test('il disco adesso: inizio attacco, dopo un passaggio, dopo un recupero, dopo un turnover, in difesa', () => {
   const at = (type, ev, ra = 0) => T.trkDisc(pt(type, ev, ra));
-  assert.deepEqual(at('O', [], 0), { us: true, h: null, x: null, q: T.trkPoss(pt('O', [], 0))[0] });       // inizio meta in attacco: il disco è nostro, ma non si sa di chi
+  assert.deepEqual(at('O', [], 0), { us: true, h: null, x: null, q: T.trkPoss(pt('O', [], 0))[0], ez: false });       // inizio meta in attacco: il disco è nostro, ma non si sa di chi
   const p1 = at('O', [ps('a', 'b', [100, 500, 300, 400])]);
   assert.equal(p1.us, true); assert.equal(p1.h, 'b'); assert.deepEqual(p1.x, [300, 400]);
   const p2 = at('O', [ps('a', 'b'), ps(null, 'c')]);                                                      // senza posizioni: il portatore si sa, il punto no
@@ -375,6 +375,9 @@ test('il disco adesso: inizio attacco, dopo un passaggio, dopo un recupero, dopo
   assert.equal(at('O', [ps('a', 'b'), E.to('b', 'l')]).us, false);                                          // turnover: disco loro
   const rc = at('O', [ps('a', 'b'), E.to('b', 'l'), Object.assign(E.def('c'), { c: C([600, 300]) })]);     // recuperato con una difesa: nostro, il disco sta dove è stato preso, ma NON si sa chi lo prende
   assert.equal(rc.us, true); assert.equal(rc.h, null); assert.deepEqual(rc.x, [600, 300]);
+  const ez = T.trkDisc(pt('O', [ps('a', 'b'), E.to('b', 'l'), Object.assign(E.def('c'), { c: C([900, 300]) })]), { mode: 'grass' });   // recuperato DENTRO la end zone che attacchiamo: si riparte dalla linea di meta
+  assert.deepEqual(ez.x, [819, 300]); assert.equal(ez.ez, true); assert.equal(T.trkGoalX({ mode: 'grass' }), 819); assert.equal(T.trkGoalX({ mode: 'beach' }), 799);
+  assert.deepEqual(T.trkRecov(null, [700, 100]), [700, 100]); assert.deepEqual(T.trkRecov(null, [950, 100]), [819, 100]); assert.equal(T.trkRecov(null, null), null);
   assert.equal(at('O', [ps('a', 'b'), E.to('b', 'l'), E.opp()]).x, null);                                   // errore avversario senza posizione
   assert.equal(at('D', []).us, false); assert.equal(at('D', [E.pull('a')]).us, false);                      // in difesa prima del pull e dopo: disco loro
   assert.equal(at('O', [ps('a', 'b'), E.goal('b', 'a', 'n')]).us, false);                                   // dopo il goal la meta è finita

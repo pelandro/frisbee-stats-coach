@@ -48,7 +48,7 @@ export function trkHeat(games, o) {
       p.events.forEach(e => { if (e.t === 'def' && ok(e.p)) { tot++; const c = trkC(e); if (c && c.length === 2) put(c, g); } });
       return;
     }
-    trkThrows(p).forEach(t => {
+    trkThrows(p, g).forEach(t => {
       if (!t.tr || t.kind === 'stall') return;
       let take = false, who1 = t.f, pt = null;
       if (k === 'arr') { take = t.ok; who1 = t.r; pt = t.e; }
@@ -85,7 +85,7 @@ export function trkPlay(g, pi) {
   if (!p) return null;
   let u = 0, th = 0; pts.slice(0, pi).forEach(x => { const e = x.events[x.events.length - 1]; if (e && e.t === 'goal') u++; else if (e && e.t === 'them') th++; });
   const last = p.events[p.events.length - 1], end = last && (last.t === 'goal' || last.t === 'them') ? last.t : null;
-  const TH = {}; trkThrows(p).forEach(t => { TH[t.ei] = t; });
+  const TH = {}; trkThrows(p, g).forEach(t => { TH[t.ei] = t; });
   const Q = trkPoss(p), qOf = i => Q.findIndex(q => i >= q.a && (q.b == null || i <= q.b));
   const steps = [];
   p.events.forEach((e, i) => {

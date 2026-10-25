@@ -318,6 +318,10 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Heat map**: 5 livelli netti (il più alto è il colore pieno, opacità 34–100 %), macchie meno sfumate e più larghe solo quando gli eventi sono tanti (così la squadra non diventa un mosaico), numeri più piccoli, legenda a 5 gradini; «Prese» e «Lanci (partenze)» in rosa, per non confonderli con gli altri colori dell'app.
 - **Pull**: un pallino nel punto preciso dove è finito il disco (nessuna zona colorata).
 
+## Regola della end zone che attacchiamo (richiesta dell'utente; ramo `regola-end-zone`)
+- Dentro la end zone che attacchiamo non si passa. Un disco recuperato (difesa/errore avversario) o un portatore scelto a mano dentro quella meta riparte dalla linea di meta; la scheda Passaggi lo dice. I passaggi che arrivano o partono da dentro la meta sono segnalati in «Modifica meta». I dati già registrati non cambiano (la partenza «dalla linea» è derivata, non salvata).
+- Controllata la partita Mixed di prova: 2 passaggi partivano da dentro la meta, ora partono dalla linea.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

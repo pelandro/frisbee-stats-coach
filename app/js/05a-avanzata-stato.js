@@ -19,7 +19,7 @@ export function trkPend(g) {
 }
 /* il disco adesso: chi lo ha (dai passaggi o scelto a mano), dove, e se il possesso in corso è tracciato */
 export function trkHold(g) {
-  const T = trkPend(g), d = trkDisc(g.cur), h = d.us ? (T.h || d.h || null) : null;
+  const T = trkPend(g), d = trkDisc(g.cur, g), h = d.us ? (T.h || d.h || null) : null;
   return { us: d.us, tr: !!d.q && d.q.tr, h, man: !!T.h, from: T.h ? (T.s || d.x) : d.x, d };
 }
 /* chi ha fatto l'assist di un goal segnato da `s`: il portatore del disco, se si sa e il possesso è tracciato; altrimenti null (e si chiede come sempre) */

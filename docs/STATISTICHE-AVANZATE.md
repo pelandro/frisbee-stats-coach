@@ -130,3 +130,8 @@ Codice: `27g-avanzata-esporta.js` (funzioni pure), `33c-analisi-azioni.js` (azio
 «Rispetto ai compagni»: sulla partita singola se si guardano le statistiche di una partita, sulle partite incluse se si guardano le generali. I compagni sono i giocatori con almeno una meta giocata lì dentro. Categorie: goal, assist, difese, tocchi (per meta), lanci completati, presa, avanzamento medio (solo quelle su cui almeno un compagno ha un dato; se sono meno di 3, il radar non si disegna). Ogni asse va da 0 al valore più alto fra i compagni — **è una scala, non un voto**; la linea tratteggiata è la media degli altri compagni; la tabella sotto dà valore, media e posto («2° su 7»).
 
 > Le schede «Possessi chiusi a goal» e «per come iniziano» sono state tolte (ripetevano hold, break e break chance delle statistiche di sempre): restano le fasce dei goal per passaggi.
+
+## Regola della end zone che attacchiamo
+Dentro la end zone che attacchiamo **non si passa**: chi riceve lì ha segnato (il tocco sul campo in quella zona avvia sempre la meta). Di conseguenza:
+- un disco **recuperato** (difesa o errore avversario) dentro quella end zone si rimette in gioco dalla **linea di meta**: il primo lancio parte da lì (`trkGoalX`/`trkRecov`; il punto registrato della difesa non cambia), e lo stesso vale per un portatore scelto a mano con «Chi ha il disco?»;
+- un `ps` che arriva, o un lancio che parte, dentro la end zone che attacchiamo è segnalato come incoerente nei controlli di «Modifica meta».

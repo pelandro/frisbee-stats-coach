@@ -44,7 +44,7 @@ export function trkRowsSta(ctx) {
 export function trkRowsEve(ctx) {
   const out = [['partita', 'id_partita', 'meta', 'tipo_meta', 'n_evento', 'id_evento', 'tempo_s', 'evento', 'giocatore', 'lanciatore', 'ricevitore', 'dettaglio', 'tipo_lancio', 'tracciato', 'x0', 'y0', 'x1', 'y1']];
   ctx.games.forEach(g => eAll(g).forEach((p, pi) => {
-    const TH = {}; trkThrows(p).forEach(t => { TH[t.ei] = t; });
+    const TH = {}; trkThrows(p, g).forEach(t => { TH[t.ei] = t; });
     p.events.forEach((e, ei) => {
       const t = TH[ei], c = trkC(e), c4 = c && c.length === 4, c2 = c && c.length === 2;
       const who = e.t === 'goal' ? e.s : e.t === 'inj' ? e.i : e.t === 'ps' ? (t ? t.r : e.r) : e.p;
@@ -63,7 +63,7 @@ export function trkRowsPas(ctx) {
   const out = [['partita', 'id_partita', 'meta', 'possesso', 'tracciato', 'n_evento', 'id_evento', 'tempo_s', 'lancio', 'lanciatore', 'ricevitore', 'completato', 'errore_di', 'tipo_lancio', 'x0', 'y0', 'x1', 'y1', 'avanzamento_m', 'huck', 'zona_arrivo']];
   const ZN = {att: 'end zone che attacchiamo', mid: 'centro', dif: 'end zone che difendiamo'};
   ctx.games.forEach(g => eAll(g).forEach((p, pi) => {
-    trkThrows(p).forEach(t => {
+    trkThrows(p, g).forEach(t => {
       if (t.kind === 'stall') return;
       const e = p.events[t.ei], nmx = id => id && id !== 'unk' && id !== 'team' ? ctx.name(id) : id === 'unk' ? 'non ricordo' : null;
       out.push([g.name, g.id, pi + 1, t.q + 1, t.tr, t.ei + 1, e.q == null ? null : e.q, e.d == null ? null : e.d, t.kind === 'ps' ? 'passaggio' : t.kind === 'goal' ? 'assist' : 'turnover', nmx(t.f), nmx(t.r), t.ok, t.ok ? null : t.err === 'r' ? 'ricevitore' : 'lanciatore', t.y || e.y || null,
@@ -92,7 +92,7 @@ export function trkJson(ctx, now) {
       id: g.id, nome: g.name, data: g.date || null, modalita: trkMode(g) === 'a' ? 'avanzata' : 'semplice', tipo: g.mode || null, campo: (({L, W, Z}) => ({L, W, Z}))(trkFld(g)), soglia_huck_m: trkHuckM(g),
       mete: eAll(g).map((p, i) => ({n: i + 1, tipo: p.type, giocatori: p.players.slice(), ra: p.ra == null ? null : p.ra, rz: p.rz == null ? null : p.rz,
         possessi: trkPoss(p).map(q => ({di: q.di, tracciato: q.di === 'us' ? q.tr : null, origine: q.from, esito: q.end, passaggi: q.di === 'us' ? q.n : null, durata_s: trkDur(q)})),
-        lanci: trkThrows(p).filter(t => t.kind !== 'stall').map(t => ({evento: t.ei + 1, tracciato: t.tr, tipo: t.kind, lanciatore: t.f, ricevitore: t.r, completato: t.ok, errore_di: t.ok ? null : t.err === 'r' ? 'ricevitore' : 'lanciatore', tipo_lancio: t.y || null, partenza: t.s, arrivo: t.e})),
+        lanci: trkThrows(p, g).filter(t => t.kind !== 'stall').map(t => ({evento: t.ei + 1, tracciato: t.tr, tipo: t.kind, lanciatore: t.f, ricevitore: t.r, completato: t.ok, errore_di: t.ok ? null : t.err === 'r' ? 'ricevitore' : 'lanciatore', tipo_lancio: t.y || null, partenza: t.s, arrivo: t.e})),
         eventi: p.events.map(e => Object.assign({}, e))}))
     })),
     statistiche: {giocatori: R.P, squadra: R.T}

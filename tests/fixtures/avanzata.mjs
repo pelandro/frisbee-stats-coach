@@ -28,7 +28,7 @@ export function toAvanzata(g0, { seed = 1, from = 0, fld = { L: 100, W: 37, Z: 1
       let h = other(need);
       for (let j = 0; j < k; j++) {
         const last = j === k - 1, r = last ? need : other(h, need);
-        const x1 = clamp(pos[0] + (-80 + R.int(330))), y1 = clamp(pos[1] + (-250 + R.int(500)));
+        const x1 = Math.min(clamp(pos[0] + (-80 + R.int(330))), Math.round(1000 - zE) - 10), y1 = clamp(pos[1] + (-250 + R.int(500)));   // un passaggio completato non arriva mai nella end zone che attacchiamo (sarebbe una meta)
         out.push(stamp(Object.assign({ t: 'ps' }, j === 0 ? { f: h } : {}, { r, c: cOf([x1, y1]) }), tick()));   // il lanciatore si salva solo al primo lancio del possesso
         h = r;
       }
