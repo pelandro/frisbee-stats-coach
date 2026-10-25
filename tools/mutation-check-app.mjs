@@ -11,7 +11,7 @@ const M = [
   // [nome, file, testo da cambiare, testo nuovo]
   ['il blocco dei salvataggi non c\'è', 'js/02a-archivio-base.js', 'function persistLocal(){if(SYS.SAVELOCK)return false;', 'function persistLocal(){'],
   ['la quarantena non scrive nulla', 'js/02a-archivio-base.js', 'if(localStorage.getItem(k)==null)localStorage.setItem(k,raw)', 'void 0'],
-  ['un valore che non è un oggetto sembra valido', 'js/02a-archivio-base.js', "if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('forma inattesa');", ''],
+  ['un valore che non è un oggetto sembra valido', 'js/02a-archivio-base.js', "const o=stateUnpack(raw);if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('forma inattesa');", "const o=stateUnpack(raw);"],
   ['copia prima della migrazione con versione sbagliata', 'js/03-stato-dati.js', "'premig-v'+preV", "'premig-v'+S.tmv"],
   ['i pannelli bloccanti si chiudono toccando fuori', 'js/02a-archivio-base.js', 'const sheetClosable=()=>!!UI.SHEET&&!UI.SHEET.lock;', 'const sheetClosable=()=>!!UI.SHEET;'],
   ['uno stato vuoto sostituisce l\'ultimo salvataggio', 'js/02b-archivio-copie.js', 'async function archPutCur(){if(archEmpty())return false;', 'async function archPutCur(){'],
