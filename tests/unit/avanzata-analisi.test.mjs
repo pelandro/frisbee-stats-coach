@@ -21,7 +21,7 @@ const G1 = game([
   pt('O', [E.goal('b', 'c', 'n')], null),
   pt('O', [ps('a', 'b', [100, 500, 150, 500]), withC(E.to('c', 'p'), [300, 500]), E.them()])
 ]);
-const rects = h => (h.match(/<rect class="hm"/g) || []).length;
+const rects = h => (h.match(/<path class="hm"/g) || []).length;   // un riquadro per livello di intensità
 const cellAt = (h, x, y) => h.cells[Math.min(7, Math.floor(y / 1000 * 8))][Math.min(15, Math.floor(x / 1000 * 16))];
 
 test('heatmap: arrivi dei lanci completati — solo quelli con posizione entrano nella griglia, il totale è sempre mostrato', () => {
@@ -159,7 +159,7 @@ test('schede: compaiono solo con possessi tracciati; chiuse non mostrano nulla; 
 test('mappa di calore: una cella per ogni evento con posizione, i numeri, il totale, le zone; per giocatore e per tipo', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anhm=true');
   let h = hh();
-  assert.ok(rects(h) > 6, 'densità liscia: più riquadri fini che eventi'); assert.match(h, /<filter id="hmb"/); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
+  assert.ok(rects(h) >= 2 && rects(h) <= 10, 'densità liscia a livelli'); assert.match(h, /<filter id="hmb"/); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
   assert.match(h, /<b>6<\/b> eventi con posizione su <b>7<\/b> \(gli altri non hanno la posizione/);
   assert.match(h, /aria-label="End zone che attacchiamo 17%, zona centrale 67%, end zone che difendiamo 17%"/); assert.match(h, /Difendiamo <b>17%<\/b><\/span><span>Centro <b>67%<\/b><\/span><span>Attacchiamo <b>17%<\/b>/);   // barra delle zone
   assert.match(h, /<span>meno<\/span><i class="hmbar"><\/i><span>più eventi<\/span>/); assert.doesNotMatch(h, /i numeri sono gli eventi del riquadro/);

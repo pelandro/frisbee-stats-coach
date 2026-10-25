@@ -21,7 +21,7 @@ svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdr{fill:none;stro
 /* analisi sul campo: mappa di calore, play-by-play, radar */
 svg.fld:not([data-a]){cursor:default}
 svg.fld .hm{fill:#ffcf33}svg.fld .ht{font-size:2.3px;fill:#1b1b1b;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-weight:700}
-svg.fld .fto{stroke:#ff9500}svg.fld .frx{fill:#ff9500;stroke:#222;stroke-width:.3}svg.fld .fg{fill:#34d17a;stroke:#222;stroke-width:.3}svg.fld .fdf{fill:#7fd0ff;stroke:#222;stroke-width:.3}svg.fld .fcur{stroke-width:1}
+svg.fld .fto{stroke:#ff9500}svg.fld .fcur{stroke-width:1}
 .pbcur{font-weight:800;color:var(--ac)}.pbfut{opacity:.45}
 .radar{display:block;width:100%;max-width:340px;margin:8px auto}.radar .rg{fill:none;stroke:var(--sep);stroke-width:.3}.radar .rl{font-size:3.6px;fill:var(--mu);text-anchor:middle;dominant-baseline:central}.radar .rp{fill-opacity:.14;stroke-width:.8}
 .radar .rp0{fill:#2e9e5b;stroke:#2e9e5b}.radar .rp1{fill:#e8892b;stroke:#e8892b}.radar .rp2{fill:#3b82f6;stroke:#3b82f6}.radar .rp3{fill:#b34fd1;stroke:#b34fd1}
@@ -77,7 +77,7 @@ svg.fld .ht{fill:#fff;stroke:rgba(0,0,0,.6);stroke-width:.4;paint-order:stroke;f
 .pbr .pbx{flex:1;min-width:0}.pbr .pbt{flex:none;font-size:12.5px;font-variant-numeric:tabular-nums}
 #app .pbr.pbcur{background:var(--acf);color:var(--acx);border-radius:10px;font-weight:700;border-bottom-color:transparent}.pbr.pbcur .pbn{background:var(--ac);color:#fff}
 @media (hover:hover) and (pointer:fine){#app .pbr:hover{background:rgba(120,130,125,.12)}}
-.hmbar.hmone{flex:0 0 22px;background:var(--hc)}
+
 .pbc button{white-space:nowrap;border-radius:14px}.pbr.pbcur .pbt{color:inherit;opacity:.8}
 .hmbar{flex:0 0 96px}.hla{flex:0 0 30px;height:10px;border-radius:5px;background:#365c3d;position:relative}.hla::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:2px;border-radius:2px;background:#fff}.hlb::after{background:#ff9500}.hld::before{content:"";position:absolute;right:3px;top:2px;width:6px;height:6px;border-radius:50%;background:#ff9500;box-shadow:0 0 0 1px #fff}.hld::after{right:10px}
 svg.fld .fdd{fill:#ff9500;stroke:#fff;stroke-width:.35}

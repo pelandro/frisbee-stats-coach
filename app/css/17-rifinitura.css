@@ -70,3 +70,7 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 
 /* le barre fissate in alto (Base/Avanzate) lasciano passare i tocchi fuori dal loro pulsante: sotto la barra si possono toccare i comandi che si vedono */
 .vbar{pointer-events:none}.vbar>*{pointer-events:auto}
+
+/* le schede dei riepiloghi per meta fuori schermo non si disegnano finché non servono (le pagine con molte mete si aprono molto più in fretta) */
+.rc{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.advwrap .card{content-visibility:auto;contain-intrinsic-size:auto 220px}

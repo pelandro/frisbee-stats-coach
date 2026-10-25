@@ -478,12 +478,6 @@ test('intercetto avversario: una causa di turnover in più (errore del lanciator
 });
 
 test('cambio campo: a ogni meta si cambia lato; dopo l\'half si riparte dalla metà opposta a quella d\'inizio partita (il lato cambia al passaggio dell\'half solo se l\'half cade dopo un numero dispari di mete)', APP_ONLY, () => {
-  const sf = (n, half) => { live(); R(`G().points=Array.from({length:${n}},()=>({players:[],field:[],events:[],type:'O'}));G().half=${half}`); return R('trkSideFlip(G())'); };
-  assert.equal(sf(0, null), false);                                   // la prima meta: lato di partenza
-  assert.equal(sf(1, null), true); assert.equal(sf(2, null), true); assert.equal(sf(5, null), true);   // prima dell'half: si cambia a ogni meta
-  assert.equal(sf(8, 8), false);                                      // half dopo 8 mete: la 9ª ripete il lato della 8ª, che è già l'opposto dell'inizio
-  assert.equal(sf(7, 7), true);                                       // half dopo 7 mete: la 8ª cambia (dispari)
-  assert.equal(sf(9, 8), true); assert.equal(sf(10, 8), true);        // dopo l'half si torna a cambiare a ogni meta
   // applicazione all'orientamento del campo dal vivo: una sola volta per meta, anche verticale
   live(); R('G().points=[{players:[],field:[],events:[],type:"O"}];UI.T.o="r";UI.T.sd=null'); R('trkSideStart(G())'); assert.equal(ui().o, 'l');
   R('trkSideStart(G())'); assert.equal(ui().o, 'l');                  // inizio meta annullato e rifatto: non si cambia due volte

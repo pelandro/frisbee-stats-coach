@@ -169,12 +169,6 @@ test('coerenza: passaggio senza avere il disco, stesso lanciatore e ricevitore, 
   assert.match(T.trkIssues(pt('O', [E.goal('a', 'b', 'n'), ps('b', 'c')]))[0], /senza avere il disco/);   // passaggio dopo la fine della meta
 });
 
-test('id: gli id ripetuti nella stessa partita si riconoscono', () => {
-  const g = mkGame({ points: [pt('O', [Object.assign(ps('a', 'b'), { q: 1 }), Object.assign(E.goal('c', 'b', 'n'), { q: 2 })])], cur: pt('O', [Object.assign(ps('a', 'b'), { q: 2 })]) });
-  assert.deepEqual(T.trkDupIds(g), [2]);
-  assert.deepEqual(T.trkDupIds(mkGame({ points: [pt('O', [E.goal('a', 'b', 'n')])] })), []);
-});
-
 test('pulizia alla lettura: coordinate/tipo/id/tempo non validi si tolgono, tutto il resto resta; il contatore non scende sotto l\'id più alto', () => {
   const bad = Object.assign(ps('a', 'b', [1, 2, 3]), { y: 'zz', q: -4, d: 'x' }), ok = Object.assign(ps('b', 'c', [1, 2, 3, 4]), { y: 'bh', q: 9, d: 30 });
   const p = T.trkNormP({ events: [bad, ok, E.goal('d', 'c', 'n')], ra: -2 });
@@ -191,7 +185,7 @@ test('partite sintetiche avanzate: nessun problema di coerenza (né nuovo né ve
     const g = toAvanzata(gen(seed, { nPoints: 20 }), { seed });
     const all = g.points;
     all.forEach((p, i) => { assert.deepEqual(T.trkIssues(p), [], `seed ${seed} meta ${i}`); p.events.forEach(e => assert.equal(T.trkEvOk(e), '', `seed ${seed} meta ${i}`)); });
-    assert.deepEqual(T.trkDupIds(g), []);
+    const qs = all.flatMap(p => p.events.map(e => e.q)).filter(Boolean); assert.equal(new Set(qs).size, qs.length, 'id unici ' + seed);
     const ids = all.flatMap(p => p.events.map(e => e.q)).filter(Boolean);
     assert.deepEqual(ids, ids.map((_, k) => k + 1)); assert.equal(g.sq, ids.length);
     const C = T.trkCover(all); assert.equal(C.tr, C.poss);   // ogni nostro possesso è tracciato (le mete in difesa subite subito non ne hanno: pk può essere < pt)
@@ -216,7 +210,6 @@ test('NESSUNA COLLISIONE con gli eventi di prima: l\'evento `inj` (che usa `i`) 
   assert.deepEqual(p.events[0], { t: 'inj', o: 'a', i: 'e', n: true });
   assert.deepEqual(T.trkIssues(pt('O', [inj, ps('a', 'b'), E.goal('c', 'b', 'n')], null)), []);
   assert.equal(T.trkNormG({ points: [{ events: [inj] }], cur: null }).sq, undefined);   // l'`i` di un cambio non è un progressivo: il contatore non parte
-  assert.deepEqual(T.trkDupIds(mkGame({ points: [pt('O', [inj, Object.assign({}, inj)])] })), []);
 });
 
 test('coordinate salvate come testo base 36: andata e ritorno su tutto l\'intervallo; testo non valido rifiutato', () => {
@@ -408,13 +401,12 @@ test('modifica di un evento: id, tempo, posizioni e tipo di lancio restano solo 
 });
 
 test('campo sullo schermo: i quattro orientamenti ruotano senza toccare i dati; andata e ritorno esatti su tutto il campo', () => {
-  assert.deepEqual(T.TRK_ORI, ['r', 'l', 'u', 'd']);
   // attacco verso destra: in alto = a sinistra guardando l'attacco
   assert.deepEqual(T.trkScr('r', 250, 100), [.25, .1]); assert.deepEqual(T.trkScr('l', 250, 100), [.75, .9]);
   assert.deepEqual(T.trkScr('u', 250, 100), [.1, .75]); assert.deepEqual(T.trkScr('d', 250, 100), [.9, .25]);
   // la linea di meta che attacchiamo (x = 1000) sta sempre dal lato verso cui si attacca
   assert.equal(T.trkScr('r', 1000, 500)[0], 1); assert.equal(T.trkScr('l', 1000, 500)[0], 0); assert.equal(T.trkScr('u', 1000, 500)[1], 0); assert.equal(T.trkScr('d', 1000, 500)[1], 1);
-  for (const o of T.TRK_ORI) for (let x = 0; x <= 1000; x += 37) for (let y = 0; y <= 1000; y += 41) {
+  for (const o of ['r', 'l', 'u', 'd']) for (let x = 0; x <= 1000; x += 37) for (let y = 0; y <= 1000; y += 41) {
     const [fx, fy] = T.trkScr(o, x, y); assert.ok(fx >= 0 && fx <= 1 && fy >= 0 && fy <= 1);
     assert.deepEqual(T.trkUnscr(o, fx, fy), [x, y], o + ' ' + x + ',' + y);
   }

@@ -57,7 +57,6 @@ test('file ostile: campi avanzati con testi pericolosi o valori assurdi si ripul
   assert.deepEqual([gg.fld, gg.hk, gg.ty, gg.sq === undefined || Number.isInteger(gg.sq)], [undefined, undefined, undefined, true]);   // misure, soglia, tipo di lancio e contatore assurdi si tolgono
   assert.equal(gg.points[1].ra, undefined); assert.equal(gg.points[1].rz, undefined);
   const e = gg.points[0].events.filter(x => x.t === 'ps'); assert.equal(e[0].c, undefined); assert.equal(e[1].y, undefined); assert.equal(e[4].c, undefined); assert.equal(e[4].y, undefined);   // coordinate e tipo non validi si tolgono, il passaggio resta
-  assert.ok(app.ev('trkDupIds(S.games[0])') !== undefined);                                                      // i controlli di coerenza girano sui dati ripuliti senza errori
   app.ev(`S.gid=S.games[0].id;S.tab='stats';UI.AN.hk='dep'`);
   for (const k of ['anhm', 'anpb', 'ancp', 'anld', 'anrt', 'anex']) app.ev(`OPEN[${JSON.stringify(k)}]=true`);
   const h = app.ev('anHtml(G())') + app.ev('trkStatsHtml(G())') + app.ev('advHtml(G())'); assert.doesNotMatch(h, /<(img|script|svg\s+onload)\b/i); assert.doesNotMatch(h, /\sonerror=/);

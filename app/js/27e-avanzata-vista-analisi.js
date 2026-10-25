@@ -25,13 +25,19 @@ export function anHeatHtml(gl, P, rows) {
   const A = UI.AN, o = trkAnOri(UI.T.o), who = A.hw && P[A.hw] ? A.hw : null, hk = trkHkFix(A.hk, who), h = trkHeat(gl, {k: hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
   const FN = 48, FM = 24, hs = TRK_HKA.includes(hk) || !h.n ? null : trkSoft(trkHeat(gl, {k: hk, who, nx: FN, ny: FM}).cells, trkFld(gl[0]).L, trkFld(gl[0]).W, 3.5);
   let cs = '', core = '', nums = '';
-  if (hs) hs.cells.forEach((row, iy) => row.forEach((v, ix) => {
-    const r = v / hs.max; if (r < 0.05) return;
-    const a = G.P(ix / FN * 1000, iy / FM * 1000), b = G.P((ix + 1) / FN * 1000, (iy + 1) / FM * 1000), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), hh = Math.abs(b[1] - a[1]);
-    const rc = `x="${G.n1(x - .05)}" y="${G.n1(y - .05)}" width="${G.n1(w + .1)}" height="${G.n1(hh + .1)}"`;
-    cs += `<rect class="hm" ${rc} fill-opacity="${Math.min(0.9, Math.pow(r, 0.8) * 0.9).toFixed(2)}"/>`;
-    if (r > 0.55) core += `<rect class="hmc" ${rc} fill-opacity="${((r - 0.55) / 0.45 * 0.32).toFixed(2)}"/>`;
-  }));
+  /* i riquadri fini sono raggruppati per livello di intensità (10 livelli): un solo <path> per livello invece di centinaia di <rect> (la pagina resta leggera e fra riquadri vicini non si vedono righe) */
+  if (hs) {
+    const lv = new Array(11).fill(''), cr = new Array(5).fill('');
+    hs.cells.forEach((row, iy) => row.forEach((v, ix) => {
+      const r = v / hs.max; if (r < 0.05) return;
+      const a = G.P(ix / FN * 1000, iy / FM * 1000), b = G.P((ix + 1) / FN * 1000, (iy + 1) / FM * 1000), x = Math.min(a[0], b[0]) - .05, y = Math.min(a[1], b[1]) - .05, w = Math.abs(b[0] - a[0]) + .1, hh = Math.abs(b[1] - a[1]) + .1;
+      const d = `M${G.n1(x)} ${G.n1(y)}h${G.n1(w)}v${G.n1(hh)}h-${G.n1(w)}z`;
+      lv[Math.max(1, Math.round(Math.min(0.9, Math.pow(r, 0.8) * 0.9) * 10))] += d;
+      if (r > 0.55) cr[Math.max(1, Math.round((r - 0.55) / 0.45 * 4))] += d;
+    }));
+    lv.forEach((d, i) => { if (d) cs += `<path class="hm" fill-opacity="${(i / 10).toFixed(1)}" d="${d}"/>`; });
+    cr.forEach((d, i) => { if (d) core += `<path class="hmc" fill-opacity="${(i * 0.08).toFixed(2)}" d="${d}"/>`; });
+  }
   h.cells.forEach((row, iy) => row.forEach((c, ix) => {
     if (c < 2) return;
     const a = G.P(ix / 16 * 1000, iy / 8 * 1000), b = G.P((ix + 1) / 16 * 1000, (iy + 1) / 8 * 1000);
