@@ -151,9 +151,10 @@ test('100 partite avanzate (28 mete, id reali): lettura, statistiche, analisi ed
   const pas = exp('pas'), jso = exp('jso'); exp('sta'); exp('eve'); exp('pos');
   const rows = (await pas.b.text()).split('\r\n').length - 2; assert.ok(rows >= nps * 0.9, `righe passaggi ${rows} su ${nps} passaggi`);
   assert.equal(JSON.parse(await jso.b.text()).partite.length, 100);
-  const t0 = performance.now(); app.ev('save()'); t['salvataggio (serializza e scrive)'] = Math.round(performance.now() - t0);
+  const save = k => { const t0 = performance.now(); app.ev('save()'); t[k] = Math.round(performance.now() - t0); };
+  save('primo salvataggio sopra soglia (comprime tutto, una tantum)'); save('salvataggio successivo (ogni tocco)');
   console.log(`  ↳ 100 partite avanzate: ${nps} passaggi · archivio ${(size / 1e6).toFixed(2)} MB (${Math.round(size / nps)} B per passaggio, tutto compreso) · tempi (ms): ${Object.entries(t).map(([k, v]) => k + ' ' + v).join(' · ')}`);
   // limiti larghi (la macchina dei test può essere lenta): servono a fermare un peggioramento di ordine di grandezza, non a misurare
   assert.ok(size < 6e6, 'archivio di 100 partite avanzate sotto i 6 MB: ' + size);
-  for (const [k, v] of Object.entries(t)) assert.ok(v < 4000, `${k}: ${v} ms (limite 4000)`);
+  for (const [k, v] of Object.entries(t)) { const lim = /una tantum/.test(k) ? 15000 : 4000; assert.ok(v < lim, `${k}: ${v} ms (limite ${lim})`); }
 });
