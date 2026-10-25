@@ -100,7 +100,7 @@ test('confronto: ogni valore con il suo numeratore e denominatore; denominatore 
   assert.deepEqual(by.g[0], { num: 1, den: 3, v: 1 / 3 }); assert.equal(by.g[2].v, null);                              // z non ha mete: «–», non 0
   assert.deepEqual(by.tc[0], { num: 3, den: 3, v: 1 }); assert.deepEqual(by.cmp[0], { num: 3, den: 3, v: 1 });
   assert.deepEqual(by.ric[1], { num: 1, den: 2, v: .5 });                                                              // c: 1 ricezione + 1 drop
-  assert.equal(by.len[0].den, 3); assert.ok(Math.abs(by.len[0].v - (20 + Math.hypot(15, 3.7) + 5) / 3) < 1e-9);
+  assert.equal(by.adv[0].den, 3); assert.ok(Math.abs(by.adv[0].v - 40 / 3) < 1e-9); assert.equal(by.len, undefined);   // avanzamento medio (20 + 15 + 5) / 3; nessuna lunghezza
   assert.equal(by.to[1].num, 2);
   assert.equal(r.length, A.TRK_CM.length); assert.deepEqual(A.trkCmp(rows, P, []).map(x => x.vals), A.TRK_CM.map(() => []));
 });

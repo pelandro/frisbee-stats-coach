@@ -55,10 +55,10 @@ test('statistiche per giocatore: una riga a testa con i contatori, percentuali c
   const R = X.trkRowsSta(ctx([G1], rows)), H = R[0], by = Object.fromEntries(R.slice(1).map(r => [r[0], Object.fromEntries(H.map((h, i) => [h, r[i]]))]));
   assert.equal(R.every(r => r.length === H.length), true);
   const a = by.a; assert.deepEqual([a.giocatore, a.numero, a.mete_giocate, a.assist, a.tocchi, a.riprese, a.ricezioni, a.lanci, a.lanci_completati], ["Anna D'Angelo", 1, 4, 1, 3, 2, 1, 3, 3]);
-  assert.deepEqual([a.perc_completati, a.perc_presa, a.uso_perc, a.lunghezza_media_m, a.avanzamento_medio_m, a.huck_tentati], [100, 100, 30, 13.5, 13.3, 0]);
+  assert.deepEqual([a.perc_completati, a.perc_presa, a.uso_perc, a.avanzamento_medio_m, a.huck_tentati], [100, 100, 30, 13.3, 0]);
   const c = by.c; assert.deepEqual([c.ricezioni, c.drop, c.perc_presa, c.lanci, c.lanci_completati], [1, 1, 50, 2, 2]);
   assert.equal(by.b.huck_tentati, 1); assert.equal(by.b.huck_completati, 1);
-  assert.equal(by.z.mete_giocate, 2); assert.equal(by.z.lanci, 0); assert.equal(by.z.perc_completati, null); assert.equal(by.z.lunghezza_media_m, null);          // chi ha solo dati di sempre: lanci 0 e percentuali vuote, non 0 %
+  assert.equal(by.z.mete_giocate, 2); assert.equal(by.z.lanci, 0); assert.equal(by.z.perc_completati, null); assert.equal(by.z.avanzamento_medio_m, null);          // chi ha solo dati di sempre: lanci 0 e percentuali vuote, non 0 %
 });
 
 test('eventi: una riga per evento, posizioni come registrate (un solo punto = arrivo), lanciatore ricavato, id e tempi', () => {
@@ -74,16 +74,16 @@ test('eventi: una riga per evento, posizioni come registrate (un solo punto = ar
   const pull = R.map((r, i) => i && row(i)).filter(Boolean).find(r => r.evento === 'pull'); assert.equal(pull.dettaglio, 'dentro');
 });
 
-test('passaggi: un lancio per riga con partenza e arrivo risolti, lunghezza e avanzamento in metri, huck, zona; gli stall non sono lanci', () => {
+test('passaggi: un lancio per riga con partenza e arrivo risolti, avanzamento in metri, huck, zona; gli stall non sono lanci', () => {
   const R = X.trkRowsPas(ctx()), H = R[0], rows = R.slice(1).map(r => Object.fromEntries(H.map((h, k) => [h, r[k]])));
   assert.equal(rows.length, 10); assert.equal(rows.filter(r => r.tracciato === false).length, 1);                    // 9 lanci tracciati + l'assist della meta 3 (registrata in semplice: nessuna posizione, «tracciato» = 0)
-  const huck = rows.filter(r => r.huck === true); assert.equal(huck.length, 1); assert.deepEqual([huck[0].x0, huck[0].x1, huck[0].lunghezza_m, huck[0].avanzamento_m, huck[0].completato], [300, 700, 40, 40, true]);
-  const first = rows[0]; assert.deepEqual([first.lancio, first.completato, first.errore_di, first.zona_arrivo, first.lunghezza_m], ['passaggio', true, null, 'centro', 20]);
-  const nopos = rows.filter(r => r.x1 === null); assert.equal(nopos.length, 2); assert.equal(nopos.every(r => r.lunghezza_m === null && r.huck === null), true);   // c→d senza arrivo e l'assist della meta semplice: la riga c'è, le misure sono vuote
+  const huck = rows.filter(r => r.huck === true); assert.equal(huck.length, 1); assert.deepEqual([huck[0].x0, huck[0].x1, huck[0].avanzamento_m, huck[0].completato], [300, 700, 40, true]);
+  const first = rows[0]; assert.deepEqual([first.lancio, first.completato, first.errore_di, first.zona_arrivo, first.avanzamento_m], ['passaggio', true, null, 'centro', 20]);
+  const nopos = rows.filter(r => r.x1 === null); assert.equal(nopos.length, 2); assert.equal(nopos.every(r => r.avanzamento_m === null && r.huck === null), true);   // c→d senza arrivo e l'assist della meta semplice: la riga c'è, le misure sono vuote
   const to = rows.filter(r => r.lancio === 'turnover'); assert.deepEqual(to.map(r => r.errore_di).sort(), ['lanciatore', 'ricevitore']);
   assert.equal(rows.find(r => r.lancio === 'assist').zona_arrivo, 'end zone che attacchiamo');
-  const diag = rows.find(r => r.lancio === 'turnover' && r.errore_di === 'lanciatore'); assert.deepEqual([diag.lunghezza_m, diag.avanzamento_m], [6.2, 5]);           // lancio in diagonale: la lunghezza (6,2) non è il guadagno verso la meta (5)
-  const back = X.trkRowsPas(ctx([game([pt('O', [ps('a', 'b', [500, 500, 300, 500])])])])); assert.deepEqual([back[1][18], back[1][19]], [20, -20]);                   // lancio all'indietro: lunghezza positiva, avanzamento negativo
+  const diag = rows.find(r => r.lancio === 'turnover' && r.errore_di === 'lanciatore'); assert.equal(diag.avanzamento_m, 5); assert.equal('lunghezza_m' in diag, false);   // lancio in diagonale: conta il guadagno verso la meta (5 m); la lunghezza non c'è
+  const back = X.trkRowsPas(ctx([game([pt('O', [ps('a', 'b', [500, 500, 300, 500])])])])); assert.equal(back[1][18], -20);                                              // lancio all'indietro: avanzamento negativo
   const st = X.trkRowsPas(ctx([game([pt('O', [ps('a', 'b', [100, 500, 300, 500]), E.to('b', 's')])])])); assert.equal(st.length, 2);   // lo stall non è un lancio
   const sol = X.trkRowsPas(ctx([game([pt('O', [E.goal('a', 'b', 'n')], null)])])); assert.equal(sol.length, 2); assert.deepEqual([sol[1][4], sol[1][14], sol[1][16]], [false, null, null]);   // solo meta semplice: l'assist c'è, senza posizioni
 });
@@ -113,9 +113,9 @@ test('statistiche: percentuali con un decimale, precisione senza i drop, medie s
   const H = X.trkRowsSta(ctx())[0], by = rows => Object.fromEntries(rows.slice(1).map(r => [r[0], Object.fromEntries(H.map((h, i) => [h, r[i]]))]));
   const g = by(X.trkRowsSta(ctx()));
   assert.deepEqual([g.b.lanci, g.b.lanci_completati, g.b.lanci_incompleti_per_drop, g.b.perc_completati], [2, 1, 1, 50]);   // 1 completato su 2 (un lancio non è stato preso)
-  assert.deepEqual([g.c.lanci, g.c.lanci_con_posizione, g.c.lunghezza_media_m, g.c.avanzamento_medio_m], [2, 1, 20, 20]);                                         // due lanci, uno solo con posizione: la media è su quello, non su due
-  assert.deepEqual([g.d.lanci, g.d.lanci_completati, g.d.lanci_con_posizione, g.d.lunghezza_media_m, g.d.avanzamento_medio_m], [2, 1, 1, 6.2, null]);          // il solo lancio con posizione è incompleto: nessun avanzamento (vuoto, non 0)
-  assert.deepEqual([g.b.lunghezza_media_m, g.b.avanzamento_medio_m], [27.5, 40]);                                                                                // lunghezza su completati e non; avanzamento solo sui completati
+  assert.deepEqual([g.c.lanci, g.c.lanci_con_posizione, g.c.avanzamento_medio_m], [2, 1, 20]);                                         // due lanci, uno solo con posizione: la media è su quello, non su due
+  assert.deepEqual([g.d.lanci, g.d.lanci_completati, g.d.lanci_con_posizione, g.d.avanzamento_medio_m], [2, 1, 1, null]);          // il solo lancio con posizione è incompleto: nessun avanzamento (vuoto, non 0)
+  assert.equal(g.b.avanzamento_medio_m, 40);                                                                                // avanzamento solo sui completati
   const g2 = by(X.trkRowsSta(ctx([game([pt('O', [ps('a', 'b'), ps(null, 'a'), E.to('a', 'l')]), pt('O', [E.goal('b', 'a', 'n')])])])));
   assert.deepEqual([g2.a.lanci, g2.a.lanci_completati, g2.a.perc_completati], [3, 2, 66.7]);                              // 2/3 = 66,7 % (un decimale), non 67
 });
@@ -147,8 +147,8 @@ test('tasti dell\'app: un file per tocco, nome sicuro, BOM, separatore scelto, s
   load([mkG('g1', 'vs Più Forti – è tardi! 2/3', G1.points)]); app.ev('UI.PER="all";UI.CTX="all";UI.AN.sp=";"');
   const f = await grab('an_ex', 'pas');
   assert.match(f.n, /^frisbee-vs-piu-forti-e-tardi-2-3-passaggi-\d{4}-\d\d-\d\d\.csv$/); assert.equal(f.type, 'text/csv;charset=utf-8'); assert.equal(f.bom, true);   // il file comincia con il BOM UTF-8 (Excel legge gli accenti)
-  assert.equal(parse(f.t).length, 1 + 10); assert.match(f.t, /;20;20;/);                                       // separatore «;» e decimali con la virgola
-  app.ev('anAct("an_sp",",",G())'); const f2 = await grab('an_ex', 'pas'); assert.match(f2.t.split('\r\n')[0], /^﻿partita,/); assert.match(f2.t, /,20,20,/);
+  assert.equal(parse(f.t).length, 1 + 10); assert.match(f.t, /;100;500;300;500;20;0;centro/);                                       // separatore «;» e decimali con la virgola
+  app.ev('anAct("an_sp",",",G())'); const f2 = await grab('an_ex', 'pas'); assert.match(f2.t.split('\r\n')[0], /^﻿partita,/); assert.match(f2.t, /,100,500,300,500,20,0,centro/);
   load([mkG('g1', 'Prova', G1.points, { half: 1 })]); app.ev('UI.PER="h1"'); const f3 = await grab('an_ex', 'eve'); assert.equal(parse(f3.t).length - 1, 5);   // 1° half = solo la meta 1
   app.ev('UI.PER="all"');
   const j = await grab('an_ex', 'jso'); assert.match(j.n, /-dati-.*\.json$/); assert.equal(j.type, 'application/json'); assert.equal(JSON.parse(j.t).formato, 'frisbee-stats-analisi');

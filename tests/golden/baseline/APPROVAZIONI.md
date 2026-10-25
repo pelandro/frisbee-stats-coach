@@ -588,3 +588,13 @@
 **Motivo:** Scritte SEGNIAMO/DIFENDIAMO nel campo, cambio campo dal numero di mete, heat map (mete, assist da dove partono, lanci a frecce, scelte a capo), tabella passaggi ordinabile senza precisione, fasce adattive, tipo di lancio
 - istantanee cambiate o nuove: 1/4
 - 04_partita-nuova-con-meta-in-corso
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Tolta la lunghezza dei lanci (resta l'avanzamento verso la meta); tipo di lancio raggruppato in Backhand, Forehand, Altri
+- istantanee cambiate o nuove: 18/71
+- 54_statistiche-avanzate, 55_statistiche-avanzate-legenda, 56_analisi-mappa, 57_analisi-mappa-partenze-di-un-giocatore, 58_analisi-mappa-mete, 59_analisi-mappa-assist, 60_analisi-mappa-difese, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-riproduzione, 64_analisi-play-meta-2, 65_analisi-confronto-vuoto, 66_analisi-confronto-barre, 67_analisi-confronto-radar, 68_analisi-esporta, 69_analisi-esporta-internazionale, 70_analisi-esporta-fatto, 71_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-25 · s13-cambio-modalita
+**Motivo:** Tolta la lunghezza dei lanci (resta l'avanzamento verso la meta); tipo di lancio raggruppato in Backhand, Forehand, Altri
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate

@@ -2,7 +2,7 @@
    Si esporta ciò che si sta guardando (partite incluse, periodo e contesto scelti). Regole: UTF-8 con BOM (Excel legge accenti e apostrofi), righe CRLF, campi tra virgolette quando serve
    (separatore, virgolette, a capo) e NEUTRALIZZATI se iniziano con = + - @ (formule di Excel); posizioni sempre come numeri 0–1000 (riferimento d'attacco) e, per i lanci, anche in metri;
    un dato mancante è una cella VUOTA, mai 0. Il formato con «;» (Excel italiano) usa la virgola come separatore dei decimali; quello con «,» usa il punto. Formule: docs/STATISTICHE-AVANZATE.md. */
-import {trkC, trkDist, trkDur, trkFld, trkFwd, trkHuck, trkHuckM, trkMode, trkPoss, trkThrows, trkZona} from './27a-avanzata-modello.js';
+import {trkC, trkDur, trkFld, trkFwd, trkHuck, trkHuckM, trkMode, trkPoss, trkThrows, trkZona} from './27a-avanzata-modello.js';
 import {trkStatMerge, trkStatG} from './27b-avanzata-statistiche.js';
 
 export const TRK_BOM = '﻿';
@@ -30,13 +30,13 @@ const eName = {pull: 'pull', ps: 'passaggio', goal: 'goal', to: 'turnover', def:
 export function trkRowsSta(ctx) {
   const R = trkStatMerge(ctx.games.map(trkStatG)), by = {}; (ctx.rows || []).forEach(r => { by[r.id] = r; });
   const ids = Object.keys(R.P).concat((ctx.rows || []).filter(r => r.pt && !R.P[r.id]).map(r => r.id));
-  const head = ['id_giocatore', 'giocatore', 'numero', 'mete_giocate', 'goal', 'assist', 'difese', 'turnover', 'mete_con_passaggi', 'tocchi', 'riprese', 'ricezioni', 'drop', 'lanci', 'lanci_completati', 'lanci_incompleti', 'lanci_incompleti_per_drop', 'perc_completati', 'perc_presa', 'uso_perc', 'lanci_con_posizione', 'lunghezza_media_m', 'avanzamento_medio_m', 'huck_tentati', 'huck_completati', 'huck_assist'];
+  const head = ['id_giocatore', 'giocatore', 'numero', 'mete_giocate', 'goal', 'assist', 'difese', 'turnover', 'mete_con_passaggi', 'tocchi', 'riprese', 'ricezioni', 'drop', 'lanci', 'lanci_completati', 'lanci_incompleti', 'lanci_incompleti_per_drop', 'perc_completati', 'perc_presa', 'uso_perc', 'lanci_con_posizione', 'avanzamento_medio_m', 'huck_tentati', 'huck_completati', 'huck_assist'];
   const out = [head];
   ids.forEach(id => {
     const x = R.P[id] || {}, r = by[id] || {}, n = k => x[k] || 0;
     out.push([id, ctx.name(id), ctx.num(id), r.pt == null ? null : r.pt, r.g == null ? null : r.g, r.a == null ? null : r.a, r.df == null ? null : r.df, r.to == null ? null : r.to,
       n('mp'), n('tc'), n('pk'), n('rc'), n('rd'), n('lt'), n('lc'), n('li'), n('ld'), pc(n('lc'), n('lt')), pc(n('rc'), n('rc') + n('rd')), pc(n('tc'), n('tcT')),
-      n('gn'), av(n('gd'), n('gn')), av(n('cf'), n('cn')), n('hn'), n('hc'), n('ha')]);
+      n('gn'), av(n('cf'), n('cn')), n('hn'), n('hc'), n('ha')]);
   });
   return out;
 }
@@ -60,14 +60,14 @@ export function trkRowsEve(ctx) {
 
 /* un lancio per riga: partenza e arrivo RISOLTI (la partenza è l'arrivo dell'evento prima se non scritta), distanze in metri dalle misure della partita */
 export function trkRowsPas(ctx) {
-  const out = [['partita', 'id_partita', 'meta', 'possesso', 'tracciato', 'n_evento', 'id_evento', 'tempo_s', 'lancio', 'lanciatore', 'ricevitore', 'completato', 'errore_di', 'tipo_lancio', 'x0', 'y0', 'x1', 'y1', 'lunghezza_m', 'avanzamento_m', 'huck', 'zona_arrivo']];
+  const out = [['partita', 'id_partita', 'meta', 'possesso', 'tracciato', 'n_evento', 'id_evento', 'tempo_s', 'lancio', 'lanciatore', 'ricevitore', 'completato', 'errore_di', 'tipo_lancio', 'x0', 'y0', 'x1', 'y1', 'avanzamento_m', 'huck', 'zona_arrivo']];
   const ZN = {att: 'end zone che attacchiamo', mid: 'centro', dif: 'end zone che difendiamo'};
   ctx.games.forEach(g => eAll(g).forEach((p, pi) => {
     trkThrows(p).forEach(t => {
       if (t.kind === 'stall') return;
       const e = p.events[t.ei], nmx = id => id && id !== 'unk' && id !== 'team' ? ctx.name(id) : id === 'unk' ? 'non ricordo' : null;
       out.push([g.name, g.id, pi + 1, t.q + 1, t.tr, t.ei + 1, e.q == null ? null : e.q, e.d == null ? null : e.d, t.kind === 'ps' ? 'passaggio' : t.kind === 'goal' ? 'assist' : 'turnover', nmx(t.f), nmx(t.r), t.ok, t.ok ? null : t.err === 'r' ? 'ricevitore' : 'lanciatore', t.y || e.y || null,
-        t.s ? t.s[0] : null, t.s ? t.s[1] : null, t.e ? t.e[0] : null, t.e ? t.e[1] : null, t.c ? Math.round(trkDist(g, t.c) * 10) / 10 : null, t.c ? Math.round(trkFwd(g, t.c) * 10) / 10 : null, t.c ? trkHuck(g, t.c) : null, t.e ? ZN[trkZona(g, t.e[0])] : null]);
+        t.s ? t.s[0] : null, t.s ? t.s[1] : null, t.e ? t.e[0] : null, t.e ? t.e[1] : null, t.c ? Math.round(trkFwd(g, t.c) * 10) / 10 : null, t.c ? trkHuck(g, t.c) : null, t.e ? ZN[trkZona(g, t.e[0])] : null]);
     });
   }));
   return out;

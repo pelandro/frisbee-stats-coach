@@ -50,11 +50,10 @@ test('statistiche a mano: lanci, ricezioni, tocchi, geometria e huck di una part
   assert.equal(P.a.tc + P.b.tc + P.c.tc + P.d.tc + P.e.tc, T.tc);
   // posizioni: ps1 (4 numeri), ps2 (partenza ricavata), goal (partenza ricavata); ps3 e ps4 no (ps3 senza arrivo; ps4 senza partenza); meta 2: ps, to; meta 4: ps, drop
   assert.equal(T.gn, 3 + 2 + 2);
-  near(T.gd, 20 + 40 + Math.hypot(15, 3.7) + 20 + Math.hypot(5, 3.7) + 5 + 15);
   assert.equal(T.cn, 3 + 1 + 1); near(T.cf, 20 + 40 + 15 + 20 + 5);
   assert.deepEqual([T.hn, T.hc, T.ha], [1, 1, 0]);                     // un solo huck: b→c, 40 m in avanti, completato
   assert.deepEqual([P.b.hn, P.b.hc, P.a.hn], [1, 1, 0]);
-  near(P.a.gd, 20 + Math.hypot(15, 3.7) + 5); assert.equal(P.a.gn, 3);
+  assert.equal(P.a.gn, 3); assert.equal(P.a.gd, undefined);              // la lunghezza dei lanci non si calcola più: conta solo l'avanzamento verso la meta
   assert.deepEqual([P.e.rn, P.d.rn], [1, 1]); near(P.e.rf, 15); near(P.d.rf, 20);   // d: solo la ricezione della meta 2 ha la tratta (quella della meta 1 no)
   assert.deepEqual([P.b.rn, P.c.rn], [2, 1]); near(P.c.rf, 40);                            // c: la ricezione di b→c ha la tratta (partenza ricavata da b)
 });
@@ -108,7 +107,7 @@ test('somma fra partite: statistiche(partita A + partita B) = somma dei contator
   const A = S.trkStatG(G1), B = S.trkStatG(Object.assign({}, G1, { id: 'g2' })), ab = S.trkStatMerge([A, B]), ba = S.trkStatMerge([B, A]);
   assert.deepEqual(ab, ba);
   assert.equal(ab.T.lt, 18); assert.equal(ab.P.a.lt, 6); assert.equal(ab.T.cov.gm, 2); assert.equal(ab.T.tp.n, 6); assert.deepEqual(ab.T.po.start, { n: 6, g: 4, o: 0 });
-  near(ab.T.gd, 2 * A.T.gd); assert.equal(ab.T.tp.ps.length, 6);
+  near(ab.T.cf, 2 * A.T.cf); assert.equal(ab.T.tp.ps.length, 6);
   assert.deepEqual(S.trkStatAll([G1, G1]), S.trkStatMerge([A, A]));
   assert.deepEqual(S.trkStatMerge([]).T.cov, { pt: 0, pk: 0, poss: 0, tr: 0, gm: 0, gk: 0 });
 });
@@ -184,7 +183,7 @@ test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo de
   assert.match(h, /Tocchi<\/td><td><b>10<\/b>/);
   assert.match(h, /Passaggi per possesso<\/td><td><b>2,3<\/b><\/td><td class="mu">7 passaggi in 3 possessi/);
   assert.match(h, /Possessi chiusi a goal<\/td><td><b>33%<\/b><\/td><td class="mu">1 su 3 possessi/);
-  assert.match(h, /Lunghezza media dei lanci <small>[^<]*<\/small><\/td><td><b>17,4 m<\/b><\/td><td class="mu">7 lanci con posizione su 9/);
+  assert.doesNotMatch(h, /Lunghezza/);                                                                     // niente lunghezza: interessa quanto il lancio si avvicina alla meta
   assert.match(h, /Avanzamento medio dei lanci completati <small>[^<]*<\/small><\/td><td><b>20,0 m<\/b><\/td><td class="mu">5 completati con posizione su 7/);
   assert.match(h, /Huck completati<\/td><td><b>100%<\/b><\/td><td class="mu">1 su 1 · huck assist 0/);
   assert.match(h, /Durata media dei nostri possessi<\/td><td><b>–<\/b><\/td><td class="mu">0 possessi con i tempi su 3/);   // nessun tempo noto: «–», non 0
@@ -198,8 +197,8 @@ test('scheda per giocatore: tocchi, uso, lanci, presa e huck; i giocatori senza 
   const g = mkG('g1', G1.points); load([g]);
   const h = html('trkPlayersSection', g), rows = [...h.matchAll(/<tr><td data-a='pl' data-v='(\w)' class='pname'>([^<]*)<\/td>((?:<td>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td>([^<]*)<\/td>/g).map(x => x.replace(/<\/?td>/g, ''))]);
   const by = Object.fromEntries(rows);
-  // colonne: Mete, Tocchi, Uso, Lanci, Compl., Ric., Drop, Presa, Huck, Lungh., Avanz.
-  assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '1', '0', '100%', '–', '13,5', '13,3']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3
+  // colonne: Mete, Tocchi, Uso, Lanci, Compl., Ric., Drop, Presa, Huck, Avanz.
+  assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '1', '0', '100%', '–', '13,3']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3
   assert.equal(by.c[7], '50%'); assert.equal(by.c[6], '1'); assert.equal(by.c[2], '20%');            // c: 1 ricezione + 1 drop → presa 1 su 2; uso 2/10
   assert.deepEqual(by.b.slice(8, 9), ['1/1']);                                                         // b ha lanciato l'unico huck
   assert.equal(by.d[3], '1/2'); assert.equal(by.d[4], '50%');                                           // d: 1 completato su 2 tentati
@@ -265,4 +264,17 @@ test('scheda per giocatore: ogni colonna si può usare per riordinare; senza dat
   const h = html('trkPlayersSection', g); assert.match(h, /<th data-a='sort' data-v='p:tc' class=''>Tocchi/);
   app.ev('UI.SORTP={k:"tc",d:-1}'); assert.match(html('trkPlayersSection', g), /<th data-a='sort' data-v='p:tc' class='sorted'>Tocchi ▼/);
   app.ev('UI.SORTP={k:null,d:-1}');
+});
+
+test('tipo di lancio nelle statistiche: solo Backhand, Forehand e «Altri» (hammer, scoober, blade, altro insieme); lanci senza tipo non contano', APP_ONLY, () => {
+  const y = (e, t) => Object.assign(e, t ? { y: t } : {});
+  const g = mkG('g1', [pt('O', [y(ps('a', 'b', [100, 500, 300, 500]), 'bh'), y(ps(null, 'c', [400, 500]), 'bh'), y(ps(null, 'd', [500, 500]), 'fh'), y(ps(null, 'e', [600, 500]), 'ha'), y(ps(null, 'a', [650, 500]), 'sc'), y(ps(null, 'b', [700, 500]), 'bl'), y(ps(null, 'c', [720, 500]), 'ot'), ps(null, 'd', [730, 500]), E.goal('e', 'd', 'n')])]); load([g]);
+  const h = html('trkStatsHtml', g);
+  assert.match(h, /<b>Tipo di lancio<\/b>/);
+  assert.match(h, /Backhand<\/td><td><b>100%<\/b><\/td><td class="mu">2 su 2 lanci/); assert.match(h, /Forehand<\/td><td><b>100%<\/b><\/td><td class="mu">1 su 1 lanci/);
+  assert.match(h, /Altri <small>\(hammer, scoober, blade, altro\)<\/small><\/td><td><b>100%<\/b><\/td><td class="mu">4 su 4 lanci/);   // ha + sc + bl + ot
+  assert.doesNotMatch(h, /Hammer<|Scoober<|Blade</);
+  assert.match(h, /Solo i lanci a cui hai indicato il tipo \(7 su \d+\)/);                                                               // 7 con tipo sul totale dei lanci
+  const none = mkG('g2', [pt('O', [ps('a', 'b', [100, 500, 300, 500]), E.goal('c', 'b', 'n')])]); load([none]);
+  assert.doesNotMatch(html('trkStatsHtml', none), /Tipo di lancio/);                                                                      // nessun tipo registrato: la scheda non compare
 });

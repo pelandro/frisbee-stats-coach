@@ -40,7 +40,6 @@ export const trkC=e=>e&&e.c!=null?trkDec(e.c):null;   /* le posizioni di un even
 
 /* ---- distanze (da coordinate e dimensioni del campo: mai misure fisse) ---- */
 export const trkFwd=(g,c)=>(c[2]-c[0])/TRK_MAX*trkFld(g).L;                                  /* metri guadagnati verso la meta che attacchiamo (negativo = indietro) */
-export const trkDist=(g,c)=>{const f=trkFld(g);return Math.hypot((c[2]-c[0])/TRK_MAX*f.L,(c[3]-c[1])/TRK_MAX*f.W)};   /* lunghezza del lancio, in metri */
 export const trkHuck=(g,c)=>trkCo(c,2)&&trkFwd(g,c)>=trkHuckM(g);                             /* huck = guadagno in avanti pari o oltre la soglia */
 export function trkZona(g,x){const f=trkFld(g),z=f.Z/f.L*TRK_MAX;return x>=TRK_MAX-z?'att':x<=z?'dif':'mid'}   /* end zone che attacchiamo / che difendiamo / zona centrale */
 

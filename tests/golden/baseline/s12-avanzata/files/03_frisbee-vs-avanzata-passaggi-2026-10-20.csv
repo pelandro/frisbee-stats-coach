@@ -1,18 +1,18 @@
-﻿partita;id_partita;meta;possesso;tracciato;n_evento;id_evento;tempo_s;lancio;lanciatore;ricevitore;completato;errore_di;tipo_lancio;x0;y0;x1;y1;lunghezza_m;avanzamento_m;huck;zona_arrivo
-vs Avanzata;g1792483200000;1;1;1;1;1;0;passaggio;Anna;Bruno;1;;;120;496;298;347;18,6;17,8;0;centro
-vs Avanzata;g1792483200000;1;1;1;2;2;0;passaggio;Bruno;Carla;1;;;298;347;;;;;;
-vs Avanzata;g1792483200000;1;1;1;3;3;0;passaggio;Carla;Dario;1;;;;;549;612;;;;centro
-vs Avanzata;g1792483200000;1;1;1;4;4;0;passaggio;Dario;non ricordo;1;;;549;612;;;;;;
-vs Avanzata;g1792483200000;1;1;1;5;5;0;passaggio;Elena;Fabio;1;;;;;699;446;;;;centro
-vs Avanzata;g1792483200000;1;1;1;6;6;0;passaggio;Fabio;Giulia;1;;;699;446;499;505;20,1;-20;0;centro
-vs Avanzata;g1792483200000;1;1;1;7;7;0;assist;Giulia;Anna;1;;;499;505;798;496;29,9;29,9;0;centro
-vs Avanzata;g1792483200000;2;2;1;3;10;0;passaggio;Elena;Fabio;1;;;601;305;500;504;12,5;-10,1;0;centro
-vs Avanzata;g1792483200000;2;2;1;4;11;0;turnover;Fabio;Anna;0;ricevitore;;500;504;402;603;10,5;-9,8;0;centro
-vs Avanzata;g1792483200000;2;4;1;6;13;0;passaggio;Anna;Bruno;1;;;702;703;;;;;;
-vs Avanzata;g1792483200000;2;4;1;7;14;0;assist;Bruno;Carla;1;;;;;;;;;;
-vs Avanzata;g1792483200000;4;1;1;1;17;0;passaggio;Anna;Giulia;1;;;;;;;;;;
-vs Avanzata;g1792483200000;4;1;1;2;18;0;turnover;Bruno;;0;lanciatore;;;;;;;;;
-vs Avanzata;g1792483200000;4;3;0;4;19;;passaggio;;Carla;1;;;;;;;;;;
-vs Avanzata;g1792483200000;4;3;0;5;;;assist;Dario;Elena;1;;;;;;;;;;
-vs Avanzata;g1792483200000;5;2;1;3;22;0;passaggio;Elena;Fabio;1;;fh;;;;;;;;
-vs Avanzata;g1792483200000;5;2;1;4;23;0;assist;Fabio;Anna;1;;bl;;;899;496;;;;end zone che attacchiamo
+﻿partita;id_partita;meta;possesso;tracciato;n_evento;id_evento;tempo_s;lancio;lanciatore;ricevitore;completato;errore_di;tipo_lancio;x0;y0;x1;y1;avanzamento_m;huck;zona_arrivo
+vs Avanzata;g1792483200000;1;1;1;1;1;0;passaggio;Anna;Bruno;1;;;120;496;298;347;17,8;0;centro
+vs Avanzata;g1792483200000;1;1;1;2;2;0;passaggio;Bruno;Carla;1;;;298;347;;;;;
+vs Avanzata;g1792483200000;1;1;1;3;3;0;passaggio;Carla;Dario;1;;;;;549;612;;;centro
+vs Avanzata;g1792483200000;1;1;1;4;4;0;passaggio;Dario;non ricordo;1;;;549;612;;;;;
+vs Avanzata;g1792483200000;1;1;1;5;5;0;passaggio;Elena;Fabio;1;;;;;699;446;;;centro
+vs Avanzata;g1792483200000;1;1;1;6;6;0;passaggio;Fabio;Giulia;1;;;699;446;499;505;-20;0;centro
+vs Avanzata;g1792483200000;1;1;1;7;7;0;assist;Giulia;Anna;1;;;499;505;798;496;29,9;0;centro
+vs Avanzata;g1792483200000;2;2;1;3;10;0;passaggio;Elena;Fabio;1;;;601;305;500;504;-10,1;0;centro
+vs Avanzata;g1792483200000;2;2;1;4;11;0;turnover;Fabio;Anna;0;ricevitore;;500;504;402;603;-9,8;0;centro
+vs Avanzata;g1792483200000;2;4;1;6;13;0;passaggio;Anna;Bruno;1;;;702;703;;;;;
+vs Avanzata;g1792483200000;2;4;1;7;14;0;assist;Bruno;Carla;1;;;;;;;;;
+vs Avanzata;g1792483200000;4;1;1;1;17;0;passaggio;Anna;Giulia;1;;;;;;;;;
+vs Avanzata;g1792483200000;4;1;1;2;18;0;turnover;Bruno;;0;lanciatore;;;;;;;;
+vs Avanzata;g1792483200000;4;3;0;4;19;;passaggio;;Carla;1;;;;;;;;;
+vs Avanzata;g1792483200000;4;3;0;5;;;assist;Dario;Elena;1;;;;;;;;;
+vs Avanzata;g1792483200000;5;2;1;3;22;0;passaggio;Elena;Fabio;1;;fh;;;;;;;
+vs Avanzata;g1792483200000;5;2;1;4;23;0;assist;Fabio;Anna;1;;bl;;;899;496;;;end zone che attacchiamo

@@ -10,13 +10,13 @@
      mp mete giocate con almeno un possesso tracciato · tcT tocchi della squadra in quelle mete (denominatore dell'uso) · tc tocchi = rc + pk
      rc ricezioni completate · pk riprese (ha preso il disco e lanciato/tenuto senza averlo ricevuto: inizio attacco, recupero, Callahan) · rd drop (lanci a lui non presi) · ri lanci incompleti diretti a lui, non drop
      lt lanci tentati · lc completati · li incompleti non per drop · ld incompleti per drop del ricevitore
-     gn lanci con posizione · gd Σ lunghezza (m) · cn completati con posizione · cd Σ lunghezza (m) · cf Σ avanzamento (m, verso la meta che attacchiamo)
+     gn lanci con posizione · cn completati con posizione · cf Σ avanzamento (m, verso la meta che attacchiamo)
      hn huck tentati · hc huck completati · ha huck assist · rn ricezioni con posizione · rf Σ avanzamento ricevuto (m) */
-import {trkCover, trkDur, trkFwd, trkDist, trkHuck, trkPoss, trkThrows, TRK_TIPI} from './27a-avanzata-modello.js';
+import {trkCover, trkDur, trkFwd, trkHuck, trkPoss, trkThrows, TRK_TIPI} from './27a-avanzata-modello.js';
 
 const sReal = x => !!x && x !== 'unk' && x !== 'team';
-const SNP = ['mp', 'tcT', 'tc', 'rc', 'pk', 'rd', 'ri', 'lt', 'lc', 'li', 'ld', 'gn', 'gd', 'cn', 'cd', 'cf', 'hn', 'hc', 'ha', 'rn', 'rf'];
-const SNT = ['tc', 'lt', 'lc', 'li', 'ld', 'gn', 'gd', 'cn', 'cd', 'cf', 'hn', 'hc', 'ha', 'unk'];   // unk = lanci con lanciatore non attribuibile ('non ricordo' o mancante)
+const SNP = ['mp', 'tcT', 'tc', 'rc', 'pk', 'rd', 'ri', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'rn', 'rf'];
+const SNT = ['tc', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'unk'];   // unk = lanci con lanciatore non attribuibile ('non ricordo' o mancante)
 export const TRK_FROM = ['start', 'def', 'opp', 'callahan'];   // come inizia un nostro possesso: inizio attacco, dopo difesa, dopo errore avversario, Callahan
 /* fasce ADATTIVE dei passaggi per possesso: si calcolano sui possessi registrati (quartili), così hanno senso sia per chi fa possessi da 3 passaggi sia da 15.
    ps = elenco [passaggi, 1 se chiuso a goal] dei possessi tracciati chiusi; con meno di TRK_BKMIN possessi non si fanno fasce (il campione è troppo piccolo).
@@ -78,8 +78,8 @@ export function trkStatG(g) {
       if (t.y && TRK_TIPI.includes(t.y)) { const y = T.ty[t.y] || (T.ty[t.y] = { n: 0, c: 0 }); y.n++; if (t.ok) y.c++; }
       if (!t.ok && r) { if (t.err === 'r') r.rd++; else r.ri++; }
       if (t.c) {
-        const d = trkDist(g, t.c), a = trkFwd(g, t.c), hk = trkHuck(g, t.c);
-        sets.forEach(x => { x.gn++; x.gd += d; if (hk) { x.hn++; if (t.ok) x.hc++; } if (t.ok) { x.cn++; x.cd += d; x.cf += a; if (hk && t.kind === 'goal') x.ha++; } });
+        const a = trkFwd(g, t.c), hk = trkHuck(g, t.c);
+        sets.forEach(x => { x.gn++; if (hk) { x.hn++; if (t.ok) x.hc++; } if (t.ok) { x.cn++; x.cf += a; if (hk && t.kind === 'goal') x.ha++; } });
         if (t.ok && r) { r.rn++; r.rf += a; }
       }
     });

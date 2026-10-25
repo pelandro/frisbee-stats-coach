@@ -40,8 +40,6 @@ test('distanze: da coordinate e dimensioni del campo, mai da misure fisse; avanz
   const g = { mode: 'grass' };                                   // 100 m × 37 m
   assert.equal(T.trkFwd(g, [100, 500, 400, 500]), 30);           // 300/1000 × 100 m
   assert.equal(T.trkFwd(g, [400, 500, 100, 500]), -30);          // indietro
-  assert.equal(T.trkDist(g, [0, 0, 0, 1000]), 37);               // tutta la larghezza
-  assert.ok(Math.abs(T.trkDist(g, [0, 0, 300, 1000]) - Math.hypot(30, 37)) < 1e-9);
   const h = { mode: 'grass', fld: { L: 60, W: 30, Z: 10 } };     // campo ridotto: stessi numeri, metri diversi
   assert.equal(T.trkFwd(h, [100, 500, 400, 500]), 18);
 });
