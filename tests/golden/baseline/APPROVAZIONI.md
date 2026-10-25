@@ -393,3 +393,8 @@
 **Motivo:** Fase 6: la vista «Avanzate» ha la scheda «Esporta dati» (chiusa) in più; nessun'altra riga cambia
 - istantanee cambiate o nuove: 5/9
 - 03_rotazioni-con-gruppo, 04_nuovo-gruppo-scelta, 05_gruppo-swing-salvato, 06_gruppo-eliminato, 07_gruppo-ripristinato
+
+## 2026-10-25 · s15-archivio-compresso
+**Motivo:** Fase 6 (spazio): nuovo scenario s15, solo app: archivio grande salvato compresso, riletto dopo il ricaricamento, modifica, partita nuova con meta in corso; nessuna schermata esistente cambia
+- istantanee cambiate o nuove: 4/4
+- 01_salvato-ora, 02_partite-dopo-il-ricaricamento, 03_statistiche-di-una-partita, 04_partita-nuova-con-meta-in-corso

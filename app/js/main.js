@@ -6,6 +6,7 @@ import './01-util.js';
 import './02-molle-ios.js';
 import {init02a} from './02a-archivio-base.js';
 import {init02b} from './02b-archivio-copie.js';
+import './02c-archivio-compresso.js';
 import {init03} from './03-stato-dati.js';
 import './04-tema.js';
 import './05-helper-partita.js';

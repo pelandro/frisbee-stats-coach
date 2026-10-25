@@ -6,7 +6,7 @@ Come sono fatti i dati dell'app, dove stanno, come cambiano di versione, come si
 
 | Posto | Chiave / nome | Contenuto | Chi lo scrive |
 |---|---|---|---|
-| `localStorage` | **`ult-stats2`** | **Archivio principale**: tutto lo stato `S` in JSON | `persistLocal()` ad ogni salvataggio (sincrono) |
+| `localStorage` | **`ult-stats2`** | **Archivio principale**: tutto lo stato `S` in JSON (**in chiaro** fino a 1 milione di caratteri; oltre, le partite senza meta in corso sono compresse: vedi «Formato dell'archivio principale» sotto) | `persistLocal()` ad ogni salvataggio (sincrono) |
 | `localStorage` | `ult-stats2.corrupt-<impronta>` | Copia di un archivio **illeggibile** trovato all'avvio (una per contenuto) | `storedQuarantine()` |
 | `localStorage` | `ult-stats2.premig-v<n>` | Copia grezza dei dati prima di una migrazione dalla versione `n` | `03-stato-dati.js` |
 | `localStorage` | `ult-stats2.presync` · `ult-stats2.preimport` | Copia prima di una sincronizzazione che sostituisce modifiche non inviate / prima di un'importazione (solo se IndexedDB non c'è) | `syBackupFirst` · `impBackupFirst` |
@@ -19,6 +19,15 @@ Come sono fatti i dati dell'app, dove stanno, come cambiano di versione, come si
 | Supabase | tabella `docs` | Copia online (§6) | motore di sincronizzazione |
 
 Il service worker ha una sola copia in memoria, `fsc-<versione>`, che contiene i file dell'app, non i dati.
+
+### Formato dell'archivio principale (`ult-stats2`): in chiaro o compresso
+Il `localStorage` ha un limite di circa 5 MB per sito (e non è certo se un browser lo conti in caratteri o in byte da 2 per carattere: per prudenza si ragiona su ~2,5 milioni di caratteri). Per non raggiungerlo con tante partite avanzate (100 partite avanzate ≈ 2,65 milioni di caratteri), `persistLocal()` usa `statePack(S)` (`02a-archivio-base.js`), il compressore è `02c-archivio-compresso.js`:
+- **Fino a 1 000 000 di caratteri (`ZMIN`): JSON in chiaro, identico a prima** (chi usa poche partite non cambia di un byte).
+- **Oltre:** il valore comincia con **`FSZ1:`** seguito da un JSON in cui ogni partita **senza una meta in corso** e lunga almeno 2000 caratteri (`ZGAME`) diventa `{fsz: "<testo compresso>", h: <impronta del testo originale>}`; le altre partite e tutto il resto restano in chiaro. L'ordine delle partite non cambia. Si legge con `storedRead()` → `stateUnpack()`, che controlla l'impronta di ogni blocco: se qualcosa non torna l'archivio risulta **illeggibile** e si segue il percorso di sempre (messo da parte in `ult-stats2.corrupt-…`, nessuna sovrascrittura, offerta della copia in IndexedDB).
+- **Compressione:** LZW sui byte UTF-8, codici di larghezza variabile (da 9 bit) impacchettati a 15 bit per carattere (caratteri 32…32799); circa **7 volte** più corta sui dati di prova (100 partite avanzate: 2,65 M → 0,38 M caratteri; 300 partite: 7,95 M → 1,13 M). Ogni blocco si **riverifica subito** (decompresso = originale) altrimenti quella partita resta in chiaro. Le partite non modificate non si ricomprimono (cache per testo); chi apre l'archivio la riempie dai blocchi letti.
+- **Non cambia nient'altro:** `S` in memoria, backup, PDF, sincronizzazione, copie automatiche e seconda copia in IndexedDB sono **sempre JSON in chiaro**. Se i dati calano sotto metà soglia si torna al formato in chiaro.
+- **Ritorno a una versione precedente dell'app:** il valore `FSZ1:…` non è JSON, quindi la versione precedente lo tratta come «dati illeggibili» (lo mette da parte, non lo sovrascrive) e propone la copia di IndexedDB, che è in chiaro. Nessuna perdita, ma conviene aggiornare tutti i dispositivi insieme.
+- Costi misurati (macchina di prova, in un contesto Node isolato più lento del browser): primo salvataggio sopra soglia con 100 partite ≈ 2 s (una tantum), salvataggio a ogni tocco con la cache calda ≈ 40 ms, riapertura ≈ 1,5 s; sono limiti larghi da riverificare su un telefono vero.
 
 ## 2. Lo stato `S` (salvato in `ult-stats2`)
 

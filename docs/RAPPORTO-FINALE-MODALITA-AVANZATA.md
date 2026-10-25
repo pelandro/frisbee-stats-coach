@@ -37,7 +37,7 @@ Documenti collegati: piano e decisioni → [`MODALITA-AVANZATA-PIANO.md`](MODALI
   - **evento**: `q` (id progressivo), `d` (secondi dall'inizio meta), `c` (posizioni 0–1000 in base 36: arrivo, oppure partenza e arrivo), `f` (lanciatore, solo se non si ricava), `r` (ricevitore), `y` (tipo di lancio), `ic` (intercetto, previsto, non ancora chiesto dall'interfaccia); nuovo tipo `ps` (passaggio);
   - **squadra**: `lg` (gruppi di linea: `{id, k, name, p[]}`).
 - **Compatibilità all'indietro:** le statistiche di sempre calcolate dalla versione vecchia su una partita avanzata sono **identiche** a quelle della stessa partita semplice (provato sul calcolo). La schermata di modifica della versione vecchia non conosce i passaggi (non provata): **aggiornare tutti i dispositivi prima di registrare partite avanzate**.
-- **Peso:** 100 partite avanzate da 28 mete (id reali, ~160 passaggi a partita) pesano **circa 2,7 MB** (165 byte per passaggio, tutto compreso) contro circa 1,5 MB di semplici. Vedi §6.
+- **Peso:** 100 partite avanzate da 28 mete (id reali, ~160 passaggi a partita) pesano **circa 2,65 milioni di caratteri** in chiaro (165 per passaggio, tutto compreso) contro circa 1,5 milioni di semplici; **nell'archivio principale, oltre 1 milione di caratteri, le partite si salvano compresse (7 volte più corte: 0,38 milioni)**. Formato e rischi: `DATI.md` («Formato dell'archivio principale») e piano §14.6.
 
 ## 4. File principali
 
@@ -66,7 +66,7 @@ Cosa **non** è stato provato (e non si può dire provato): iPhone/Safari reali,
 
 ## 6. Limiti e punti aperti
 
-1. **Spazio.** Tutto sta nel `localStorage` (tetto tipico ~5 MB, condiviso con le copie di sicurezza). Con ~2,7 MB per 100 partite avanzate una stagione sta comoda, **più stagioni si avvicinano al tetto**. Esiste già l'avviso di memoria piena di sempre; non c'è ancora un avviso «al 70 %» dedicato. Opzioni e raccomandazione: [`MODALITA-AVANZATA-PIANO.md`](MODALITA-AVANZATA-PIANO.md) §10.3. **Decisione tua prima di pubblicare.**
+1. **Spazio — risolto con la compressione** (decisione presa insieme: restare nel `localStorage` e comprimere, §14.6 del piano). Il limite resta ~5 MB (forse ~2,5 milioni di caratteri su Safari), ma con la compressione 100 partite avanzate occupano 0,38 milioni di caratteri e ne stanno circa 700 sotto 2,6 milioni. **Da provare su un telefono vero**: tempo del primo salvataggio sopra soglia (una tantum, ~2 s su 100 partite nelle prove) e della riapertura. Resta l'avviso di memoria piena di sempre; un avviso dedicato non è stato aggiunto (non serve finché i numeri restano questi).
 2. **Beach**: le misure del campo (70 × 28 m, end zone 15 m) sono **provvisorie e non verificate** sul regolamento (le fonti non erano raggiungibili); l'app lo dice e si possono cambiare.
 3. **Definizioni nostre**: *tocco*, *uso*, *precisione*, *% presa*, *huck ≥ 30 m* non hanno una definizione pubblica uguale per tutti: sono scritte in `STATISTICHE-AVANZATE.md` e si cambiano in un punto solo. **Da confermare.**
 4. **Intercetti**: il campo `ic` esiste ma l'interfaccia non lo chiede (i blocchi e le difese sono quelli di sempre).
@@ -74,13 +74,13 @@ Cosa **non** è stato provato (e non si può dire provato): iPhone/Safari reali,
 6. **PDF**: i PDF di sempre non includono i dati dei passaggi né il campo disegnato; per quelli ci sono CSV e JSON.
 7. **Solo la nostra squadra** è tracciata (come richiesto): nessuna statistica sui passaggi avversari.
 8. **Le mete già registrate in semplice** non hanno passaggi e non si possono «ricostruire»: le statistiche dei passaggi le escludono e lo dicono (copertura).
-9. **Dispositivi con la versione vecchia** non mostrano né modificano i passaggi (vedi §3).
+9. **Dispositivi con la versione vecchia** non mostrano né modificano i passaggi (vedi §3); inoltre, con l'archivio compresso (oltre 1 milione di caratteri) una versione precedente lo tratterebbe come «dati illeggibili» e proporrebbe la copia in IndexedDB (che è in chiaro): nessuna perdita, ma conviene aggiornare tutti i dispositivi insieme.
 10. **Riproduzione del play-by-play**: un passo ogni 0,9 s, non un'animazione fluida (scelta di affidabilità).
 
 ## 7. Cosa devi fare tu (a mano)
 
 1. **Provare su un telefono vero** la lista «Registrazione avanzata» e «Analisi e esportazioni» di [`CHECKLIST-IPHONE.md`](CHECKLIST-IPHONE.md), meglio in una partita di allenamento (campo, velocità con una mano, foglio di condivisione dei CSV, modalità aereo).
-2. **Decidere** (prima di pubblicare): strategia di spazio (§6.1), misure del beach (§6.2), definizioni delle statistiche (§6.3).
+2. **Decidere** (prima di pubblicare): misure del beach (§6.2) e definizioni delle statistiche (§6.3). Lo spazio è risolto con la compressione (§6.1): resta da provare su un telefono.
 3. **Dirmi di unire e pubblicare**: non lo faccio da solo. La pubblicazione resta `npm run publish:pages` dopo il tuo ok esplicito; subito dopo aggiornare tutti i dispositivi (§3).
 4. Dopo la pubblicazione, controllare dal telefono che la versione mostrata in *Impostazioni → Salvataggio* sia quella nuova.
 

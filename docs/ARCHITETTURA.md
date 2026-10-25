@@ -33,13 +33,13 @@ Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `
 
 **Avvio vero:** i moduli vengono valutati → `init02a()` … `init39()` (ascoltatori, lettura dell'archivio, ritocchi ai dati) → `init40()` (`render()`, avvio delle copie e della sincronizzazione) → `init41()` (registra il service worker). `main.js` è «differito» dal browser: parte dopo che la pagina è stata letta (come gli script in fondo alla pagina di prima).
 
-## 3. Mappa dei file di `app/js/` (63 moduli)
+## 3. Mappa dei file di `app/js/` (65 moduli)
 
 | Fascia | File | Contenuto |
 |---|---|---|
 | **Ingresso e stato** | `main` · `00a-stato` | `main.js` importa tutto e chiama le `initNN()`; `00a-stato.js` esporta `S`, `setS`, `UI`, `SYS` |
 | **Base** | `00-piattaforma-file` · `01-util` · `02-molle-ios` | Salvataggio di file con il foglio di condivisione (`saveFile`), utilità (`esc`…), curve d'animazione |
-| **Archivio** | `02a-archivio-base` · `02b-archivio-copie` | Chiavi e schema, lettura protetta, quarantena; copie automatiche in IndexedDB |
+| **Archivio** | `02a-archivio-base` · `02b-archivio-copie` · `02c-archivio-compresso` | Chiavi e schema, lettura protetta, quarantena, formato in chiaro o compresso dell'archivio principale; copie automatiche in IndexedDB; compressore LZW (funzioni pure) |
 | **Stato** | `03-stato-dati` · `04-tema` · `05-helper-partita` · `05a-avanzata-stato` | Oggetto `S`, normalizzazione e migrazioni, tema e colori, `save()`/`G()`/`nm()`; **stato della registrazione avanzata dal vivo** (`05a`: punto e portatore in attesa `UI.T`, assist automatico, cambio di modalità, misure del campo) |
 | **Regole e calcoli** | `06-regole-partita` · `07-statistiche` · `24-regole-mixed` · `29-regole-varie` · `36-regole-modifica` · `16-aggregati-linee` · `26-filtri` · `27-statistiche-avanzate` · `27a-avanzata-modello` · `27b-avanzata-statistiche` · `27d-avanzata-analisi` · `27f-avanzata-rotazioni` | Punteggio, possesso, undo, timeout, half; statistiche per giocatore e squadra; regole del Mixed; aggregati su più partite, linee, filtri; **modello della registrazione avanzata** (`27a`: passaggi, coordinate, possessi derivati; vedi `docs/MODALITA-AVANZATA-PIANO.md`); **statistiche dei passaggi** (`27b`: contatori additivi per giocatore e squadra, formule in `docs/STATISTICHE-AVANZATE.md`); **analisi** (`27d`: mappa di calore, play-by-play, confronto, classifiche) e **rotazioni** (`27f`: partecipazione, formazioni, gruppi di linea) |
 | **Viste** | `08-vista-home` · `09-vista-squadra` · `10-vista-nuova-partita` · `11-vista-partita` · `12-vista-statistiche` · `18-vista-andamento` · `19-vista-generali` · `27c-avanzata-vista-statistiche` · `27e-avanzata-vista-analisi` · `23-vista-partita-finita` · `25-vista-recap` · `28-vista-linea` · `35-vista-tabella-giocatori` · `37-vista-modifica` · `17-stati-vuoti` · `13-aiuto` | Ogni schermata è una funzione che restituisce HTML (`homeX`, `gameHtml`, `statsHtml`, `allHtml`, `teamHtml`…) |
@@ -107,13 +107,14 @@ I dispositivi molto lenti (≤ 2 GB di memoria o ≤ 2 core) o col risparmio dat
 
 ```
  tocco ─► S (memoria) ─► save()
-                          ├─► localStorage  «ult-stats2»        archivio PRINCIPALE (sincrono, ad ogni tocco)
+                          ├─► localStorage  «ult-stats2»        archivio PRINCIPALE (sincrono, ad ogni tocco; JSON in chiaro, oltre 1 M di caratteri con le partite compresse: `02c`)
                           ├─► IndexedDB     «frisbee-stats»     seconda copia + copie automatiche (dopo 1,5 s e quando l'app va in secondo piano)
                           └─► Supabase      tabella «docs»      copia online + passaggio fra dispositivi (dopo 0,8 s, solo se c'è qualcosa in attesa)
  a mano:   Scarica backup (.json, formato 2) · PDF con backup incorporato · Importa (Unisci / Ripristina tutto)
 ```
 
 Regole che tengono insieme gli strati (ognuna ha test e difetti simulati):
+- **Il limite del `localStorage` (~5 MB) non limita le partite.** Sopra 1 milione di caratteri le partite senza meta in corso si salvano **compresse** nell'archivio principale (`statePack`/`stateUnpack` in `02a`, codec in `02c`, ~7 volte più corte, ogni blocco riverificato e con impronta); sotto, JSON in chiaro come sempre. Dettagli e rischi: `docs/DATI.md`.
 - **Un archivio illeggibile non si sovrascrive mai.** All'avvio `storedRead()` distingue `none/ok/corrupt/unavailable`; se è `corrupt` si mette da parte il contenuto (`ult-stats2.corrupt-<impronta>`), si blocca ogni scrittura (`SYS.SAVELOCK`) e si chiede all'utente cosa fare (foglio «Dati non leggibili», con la copia automatica se c'è).
 - **Uno stato vuoto non sostituisce mai uno con dati** nella copia di IndexedDB.
 - **Prima di sostituire dati con altri** (ripristino di una copia, importazione, sincronizzazione che sovrascrive modifiche non inviate, migrazione di schema) **si salva una copia**: copia automatica «di sicurezza», o chiave `ult-stats2.premig-v<n>` / `.presync` / `.preimport` se IndexedDB non c'è.
