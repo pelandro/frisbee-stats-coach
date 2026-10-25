@@ -70,19 +70,24 @@ export default {
     await h.act('tab', 'stats'); await h.snap('statistiche');
     await h.act('view', 'a'); await h.snap('statistiche-avanzate'); await h.act('open', 'legp'); await h.snap('statistiche-avanzate-legenda');
     // analisi sul campo: mappa di calore, play-by-play (passi e riproduzione), confronto (barre e radar), classifiche
-    await h.act('open', 'anhm'); await h.snap('analisi-mappa'); await h.act('an_hk', 'dep'); await h.act('an_hw', I[0]); await h.snap('analisi-mappa-partenze-di-un-giocatore'); await h.act('an_hw', I[0]); await h.act('an_hk', 'blk'); await h.snap('analisi-mappa-difese');
+    await h.act('open', 'anhm'); await h.snap('analisi-mappa'); await h.act('an_hk', 'dep'); await h.act('an_hw', I[0]); await h.snap('analisi-mappa-partenze-di-un-giocatore'); await h.act('an_hw', I[0]); await h.act('an_hk', 'goal'); await h.snap('analisi-mappa-mete'); await h.act('an_hk', 'ass'); await h.snap('analisi-mappa-assist'); await h.act('an_hk', 'blk'); await h.snap('analisi-mappa-difese');
     await h.act('open', 'anpb'); await h.act('an_pp', '0'); await h.act('an_ps', 'n'); await h.act('an_ps', 'n'); await h.snap('analisi-play-passo-2'); await h.act('an_ps', 'e'); await h.snap('analisi-play-fine'); await h.act('an_ps', 'b'); await h.act('an_ps', 'r');
     await h.act('an_pl'); await h.tick(2000); await h.snap('analisi-play-riproduzione'); await h.act('an_pl'); await h.act('an_pp', '1'); await h.snap('analisi-play-meta-2');
     await h.act('open', 'ancp'); await h.snap('analisi-confronto-vuoto'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await h.act('an_cp', I[2]); await h.snap('analisi-confronto-barre'); await h.act('an_cm', 'r'); await h.snap('analisi-confronto-radar'); await h.act('an_cm', 'b');
     // le righe che scorrono di lato (mete, giocatori, tipi, filtri) scorrono SOLO in orizzontale: il dito non può spostarle in verticale (prima i nomi «rimbalzavano»)
-    const rows = await h.page.evaluate(() => [...document.querySelectorAll('.avy,.lbm+.chips,.secx')].map(e => ({ c: e.className, ox: getComputedStyle(e).overflowX, oy: getComputedStyle(e).overflowY })));
-    assert.ok(rows.length >= 4, 'righe trovate: ' + rows.length);
+    const rows = await h.page.evaluate(() => [...document.querySelectorAll('.avy:not(.avw),.lbm+.chips,.secx')].map(e => ({ c: e.className, ox: getComputedStyle(e).overflowX, oy: getComputedStyle(e).overflowY })));
+    assert.ok(rows.length >= 2, 'righe trovate: ' + rows.length);
     for (const r of rows) { assert.equal(r.oy, 'hidden', r.c); assert.equal(r.ox, 'auto', r.c); }
+    // le scelte della heat map e dei giocatori da confrontare vanno a capo: nessuna voce resta tagliata fuori dallo schermo
+    const wr = await h.page.evaluate(() => [...document.querySelectorAll('.avy.avw')].map(e => ({ fw: getComputedStyle(e).flexWrap, over: e.scrollWidth > e.clientWidth + 1 })));
+    assert.ok(wr.length >= 2, 'righe che vanno a capo: ' + wr.length);
+    for (const r of wr) { assert.equal(r.fw, 'wrap'); assert.equal(r.over, false); }
     // esportazione dei dati delle analisi: un file per tocco, separatore scelto (Excel italiano o internazionale)
     await h.act('open', 'anex'); await h.snap('analisi-esporta');
     await h.act('an_sp', ','); await h.snap('analisi-esporta-internazionale'); await h.act('an_sp', ';');
     for (const k of ['sta', 'eve', 'pas', 'pos', 'jso']) { await h.act('an_ex', k); await h.tick(300); }
     await h.snap('analisi-esporta-fatto');
+    await h.act('sort', 'p:rc'); await h.snap('statistiche-passaggi-ordinate-per-ricezioni');
     // i file scaricati sono quelli giusti: CSV con BOM e righe CRLF (separatore ';', virgola decimale), JSON leggibile e coerente con i CSV
     const F = (await h.files()).filter(f => /^frisbee-vs-avanzata-/.test(f.filename)), tx = f => Buffer.from(f.b64, 'base64').toString('utf8'), by = k => F.find(f => f.filename.includes('-' + k + '-'));
     assert.equal(F.length, 5);

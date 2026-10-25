@@ -573,3 +573,18 @@
 **Motivo:** Comandi campo compatti (icone), ⏱ non va a capo, cambio campo automatico a ogni meta, aiuto 'Da computer', avviso spazio
 - istantanee cambiate o nuove: 4/15
 - 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Scritte SEGNIAMO/DIFENDIAMO nel campo, cambio campo dal numero di mete, heat map (mete, assist da dove partono, lanci a frecce, scelte a capo), tabella passaggi ordinabile senza precisione, fasce adattive, tipo di lancio
+- istantanee cambiate o nuove: 49/71 · rimosse: 11
+- 05_meta1-iniziata, 06_meta1-punto-scelto, 07_meta1-portatore, 08_meta1-passaggio-1, 09_meta1-passaggio-senza-posizione, 10_meta1-passaggio-solo-arrivo, 11_meta1-punto-tolto, 12_meta1-non-ricordo, 13_meta1-chi-ha-il-disco, 14_meta1-lanciatore-a-mano, 15_campo-lato-opposto, 16_campo-verticale, 17_campo-verticale-punto, 18_campo-orizzontale, 19_meta1-cambia-portatore-attivo, 20_meta1-cambia-portatore-spento, 21_meta1-goal-scelta-marcatore, 22_meta1-goal-tipo-assist, 24_meta2-iniziata, 25_meta2-pull, 26_meta2-difesa, 27_meta2-passaggio, 28_meta2-turnover-tipo, 29_meta2-turnover-chi-ha-sbagliato, 30_meta2-turnover-presa, 31_meta2-errore-avversario, 34_meta4-turnover-avanzato, 47_meta5-tipo-lancio-riga, 48_meta5-tipo-scelto, 49_meta5-punto-in-end-zone-avversaria, 50_meta5-meta-con-un-tocco, 54_statistiche-avanzate, 55_statistiche-avanzate-legenda, 56_analisi-mappa, 57_analisi-mappa-partenze-di-un-giocatore, 58_analisi-mappa-mete, 59_analisi-mappa-assist, 60_analisi-mappa-difese, 61_analisi-play-passo-2, 62_analisi-play-fine, …
+
+## 2026-10-25 · s13-cambio-modalita
+**Motivo:** Scritte SEGNIAMO/DIFENDIAMO nel campo, cambio campo dal numero di mete, heat map (mete, assist da dove partono, lanci a frecce, scelte a capo), tabella passaggi ordinabile senza precisione, fasce adattive, tipo di lancio
+- istantanee cambiate o nuove: 6/16
+- 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 10_meta3-iniziata, 16_statistiche-avanzate
+
+## 2026-10-25 · s15-archivio-compresso
+**Motivo:** Scritte SEGNIAMO/DIFENDIAMO nel campo, cambio campo dal numero di mete, heat map (mete, assist da dove partono, lanci a frecce, scelte a capo), tabella passaggi ordinabile senza precisione, fasce adattive, tipo di lancio
+- istantanee cambiate o nuove: 1/4
+- 04_partita-nuova-con-meta-in-corso

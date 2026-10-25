@@ -2,28 +2,40 @@
    Stesse regole di 27b (docs/STATISTICHE-AVANZATE.md §1): si usano solo i lanci dei possessi tracciati, niente dati inventati, ogni conteggio ha il suo totale
    (eventi con posizione su eventi totali), nessun indice composto. Le posizioni sono nel riferimento relativo all'attacco della nostra squadra (x: 0 = fondo dell'end zone che
    difendiamo, 1000 = fondo di quella che attacchiamo); come le si vede sullo schermo lo decide il disegno, non questi calcoli. */
-import {trkC, trkHuck, trkPoss, trkThrows, trkZona} from './27a-avanzata-modello.js';
+import {trkC, trkEnd, trkHuck, trkPoss, trkThrows, trkZona} from './27a-avanzata-modello.js';
 
 const aReal = x => !!x && x !== 'unk' && x !== 'team';
-export const TRK_HK = ['arr', 'dep', 'ass', 'to', 'blk', 'hk', 'pull'];
-export const TRK_HKL = {arr: 'Arrivi dei lanci', dep: 'Partenze dei lanci', ass: 'Assist (dove segna chi riceve)', to: 'Turnover (dove si perde il disco)', blk: 'Difese (dove si recupera)', hk: 'Huck (dove arrivano)', pull: 'Pull (dove atterrano)'};
+/* tipi di heat map. Per la squadra: prese, lanci (partenze), mete, assist, turnover, difese, huck, pull. Per un giocatore «Lanci» (frecce) prende il posto di «partenze» */
+export const TRK_HK = ['arr', 'dep', 'lanci', 'goal', 'ass', 'to', 'blk', 'hk', 'pull'];
+export const trkHkFor = who => TRK_HK.filter(k => who ? k !== 'dep' : k !== 'lanci');
+export const trkHkFix = (k, who) => who ? (k === 'dep' ? 'lanci' : k) : (k === 'lanci' ? 'dep' : k);   /* il tipo scelto, adattato a squadra / giocatore */
+export const TRK_HKL = {arr: 'Prese', dep: 'Lanci (partenze)', lanci: 'Lanci', goal: 'Mete', ass: 'Assist', to: 'Turnover', blk: 'Difese', hk: 'Huck', pull: 'Pull'};
 export const TRK_HKD = {
-  arr: 'Dove viene preso il disco: arrivo dei lanci completati.', dep: 'Da dove si lancia: partenza di tutti i lanci, completati o no.',
-  ass: 'Dove prende il disco chi segna: arrivo dei lanci d\'assist.', to: 'Dove finisce il lancio sbagliato o cade il disco.',
-  blk: 'Dove la nostra difesa recupera il disco.', hk: 'Arrivo dei lanci che guadagnano almeno la soglia huck, completati o no.', pull: 'Dove atterra il nostro pull.'
+  arr: 'Prese: dove viene preso il disco (arrivo dei lanci completati). Per un giocatore, dove prende il disco lui.',
+  dep: 'Lanci: da dove si lancia (la partenza di tutti i lanci, completati o no).',
+  lanci: 'Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Bianche = completati, rosse = non riusciti.',
+  goal: 'Mete: dove è stata fatta la meta, cioè il punto in cui chi segna prende il disco.',
+  ass: 'Assist: da dove è partito il lancio dell\'assist (non dove ha segnato chi riceve: quello è in «Mete»).',
+  to: 'Turnover: dove finisce il lancio sbagliato o cade il disco.',
+  blk: 'Difese: dove la nostra difesa recupera il disco.', hk: 'Huck: dove arrivano i lanci che guadagnano almeno la soglia huck, completati o no.', pull: 'Pull: dove atterra il nostro pull.'
 };
 
 /* ---- heatmap: griglia nx × ny; o = {k tipo, who giocatore o null, nx, ny}; games = elenco di partite (anche filtrate con fv()) ----
-   Restituisce {cells[ny][nx], n eventi con posizione (contati nella griglia), tot eventi di quel tipo (anche senza posizione), max, zones {att, mid, dif}}. */
+   Restituisce {cells[ny][nx], n eventi con posizione (contati nella griglia), tot eventi di quel tipo (anche senza posizione), max, zones {att, mid, dif}, arrows}.
+   k 'lanci' (di un giocatore): niente griglia, ma l'elenco `arrows` [{s partenza, e arrivo, ok}] dei suoi lanci con partenza e arrivo noti; n = quanti. */
 export function trkHeat(games, o) {
   const nx = o.nx || 16, ny = o.ny || 8, k = o.k, who = o.who || null, cells = Array.from({length: ny}, () => new Array(nx).fill(0)), zones = {att: 0, mid: 0, dif: 0};
   let n = 0, tot = 0, max = 0;
-  const ok = id => !who || id === who;
+  const arrows = [], ok = id => !who || id === who;
   const put = (pt, g) => {
     n++; const ix = Math.min(nx - 1, Math.floor(pt[0] / 1000 * nx)), iy = Math.min(ny - 1, Math.floor(pt[1] / 1000 * ny));
     if (++cells[iy][ix] > max) max = cells[iy][ix]; zones[trkZona(g, pt[0])]++;
   };
   games.forEach(g => g.points.concat(g.cur ? [g.cur] : []).forEach(p => {
+    if (k === 'goal') {   /* dove si è fatta la meta: l'ultimo punto dell'evento goal (anche senza assist) */
+      p.events.forEach(e => { if (e.t === 'goal' && ok(e.s) && (!who || aReal(e.s))) { tot++; const c = trkEnd(e); if (c) put(c, g); } });
+      return;
+    }
     if (k === 'blk' || k === 'pull') {
       p.events.forEach(e => { if (e.t === (k === 'blk' ? 'def' : 'pull') && ok(e.p)) { tot++; const c = trkC(e); if (c && c.length === 2) put(c, g); } });
       return;
@@ -33,14 +45,15 @@ export function trkHeat(games, o) {
       let take = false, who1 = t.f, pt = null;
       if (k === 'arr') { take = t.ok; who1 = t.r; pt = t.e; }
       else if (k === 'dep') { take = true; pt = t.s; }
-      else if (k === 'ass') { take = t.kind === 'goal'; pt = t.e; }
+      else if (k === 'ass') { take = t.kind === 'goal'; pt = t.s; }   /* da dove parte l'assist */
+      else if (k === 'lanci') { take = true; pt = null; }
       else if (k === 'to') { take = t.kind === 'to'; who1 = t.err === 'r' ? t.r : t.f; pt = t.e; }
       else if (k === 'hk') { take = !!t.c && trkHuck(g, t.c); pt = t.e; }
       if (!take || !ok(who1) || (who && !aReal(who1))) return;
-      tot++; if (pt) put(pt, g);
+      tot++; if (k === 'lanci') { if (t.s && t.e) { n++; arrows.push({s: t.s, e: t.e, ok: t.ok}); } } else if (pt) put(pt, g);
     });
   }));
-  return {cells, n, tot, max, zones};
+  return {cells, n, tot, max, zones, arrows};
 }
 
 /* ---- play-by-play di una meta (indice nell'elenco delle mete della partita, meta in corso compresa) ----

@@ -284,6 +284,12 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **PDF di fine partita (singola partita)**: aggiunte le mappe di calore dei turnover e delle difese (disegnate con i primitivi del MiniPDF; assenti nel PDF «generali» e nelle partite senza posizioni).
 - **Verifica**: test unitari mirati (cambio campo, avviso di spazio, PDF), golden e screenshot con baseline approvate, prova in Chromium di tastiera/mouse e generazione reale del PDF.
 
+## Tracciamento passaggi: campo, heat map, statistiche (richiesta dell'utente; ramo `heatmap-passaggi`)
+- **Campo dal vivo**: scritte «SEGNIAMO» / «DIFENDIAMO» nelle end zone (girano con il campo) e nome della end zone che attacchiamo nella descrizione; il lato di ogni meta si ricava dal numero di mete giocate (regge a ricaricamento e annulla) e una correzione a mano con «Cambia lato» si porta avanti meta dopo meta. Il disco dopo una difesa è mostrato con un anello nel punto della difesa e il primo lancio parte da lì (se si tocca prima il campo, il punto scelto lo sostituisce); chi ha il disco non può passarlo a se stesso.
+- **Heat map** (nuovo nome): nuovi tipi *Mete* (dove si segna) e *Assist* (da dove parte il lancio); «Prese» al posto di «Arrivi dei lanci»; per un giocatore «Lanci» con frecce partenza → arrivo al posto di partenze; le scelte vanno a capo (prima «Huck» era tagliata); nel PDF «heat map».
+- **Statistiche**: tabella «passaggi per giocatore» ordinabile (tocco sul titolo della colonna); tolta la «precisione» (anche dai CSV); fasce dei goal per passaggi adattive (quartili dei possessi registrati); nuova scheda «Tipo di lancio»; legenda con la differenza tra lunghezza e avanzamento; nel play-by-play il tipo di lancio è scritto per esteso.
+- **Verifica**: test mirati, controllo con sequenze casuali di azioni (40 partite sintetiche: coordinate, statistiche, heat map, play-by-play e report coerenti), golden e screenshot con baseline approvate.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

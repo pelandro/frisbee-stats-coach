@@ -462,19 +462,18 @@
 <table class="ptab">
 <tbody>
 <tr>
-<th>Giocatore</th>
-<th>Mete reg.</th>
-<th>Tocchi</th>
-<th>Uso</th>
-<th>Lanci</th>
-<th>Compl.</th>
-<th>Prec.</th>
-<th>Ric.</th>
-<th>Drop</th>
-<th>Presa</th>
-<th>Huck</th>
-<th>Lungh.</th>
-<th>Avanz.</th>
+<th data-a="sort" data-v="p:name" class="">Giocatore</th>
+<th data-a="sort" data-v="p:mp" class="">Mete reg.</th>
+<th data-a="sort" data-v="p:tc" class="">Tocchi</th>
+<th data-a="sort" data-v="p:uso" class="">Uso</th>
+<th data-a="sort" data-v="p:lt" class="">Lanci</th>
+<th data-a="sort" data-v="p:cmp" class="">Compl.</th>
+<th data-a="sort" data-v="p:rc" class="">Ric.</th>
+<th data-a="sort" data-v="p:rd" class="">Drop</th>
+<th data-a="sort" data-v="p:pre" class="">Presa</th>
+<th data-a="sort" data-v="p:hn" class="">Huck</th>
+<th data-a="sort" data-v="p:len" class="">Lungh.</th>
+<th data-a="sort" data-v="p:adv" class="">Avanz.</th>
 </tr>
 <tr>
 <td data-a="pl" data-v="p1" class="pname">#1 Anna</td>
@@ -482,7 +481,6 @@
 <td>5</td>
 <td>28%</td>
 <td>3/3</td>
-<td>100%</td>
 <td>100%</td>
 <td>2</td>
 <td>1</td>
@@ -498,7 +496,6 @@
 <td>17%</td>
 <td>2/3</td>
 <td>67%</td>
-<td>100%</td>
 <td>3</td>
 <td>0</td>
 <td>100%</td>
@@ -512,7 +509,6 @@
 <td>2</td>
 <td>11%</td>
 <td>2/3</td>
-<td>67%</td>
 <td>67%</td>
 <td>2</td>
 <td>0</td>
@@ -528,7 +524,6 @@
 <td>11%</td>
 <td>3/3</td>
 <td>100%</td>
-<td>100%</td>
 <td>0</td>
 <td>0</td>
 <td>–</td>
@@ -542,7 +537,6 @@
 <td>2</td>
 <td>11%</td>
 <td>1/1</td>
-<td>100%</td>
 <td>100%</td>
 <td>2</td>
 <td>0</td>
@@ -558,7 +552,6 @@
 <td>20%</td>
 <td>1/1</td>
 <td>100%</td>
-<td>100%</td>
 <td>2</td>
 <td>0</td>
 <td>100%</td>
@@ -573,7 +566,6 @@
 <td>6%</td>
 <td>1/1</td>
 <td>100%</td>
-<td>100%</td>
 <td>1</td>
 <td>0</td>
 <td>100%</td>
@@ -587,7 +579,6 @@
 <td>0</td>
 <td>0%</td>
 <td>0/0</td>
-<td>–</td>
 <td>–</td>
 <td>0</td>
 <td>0</td>
@@ -655,14 +646,6 @@
 <td class="mu">13 su 15</td>
 </tr>
 <tr>
-<td>Precisione del lancio <small>(esclusi i drop)</small>
-</td>
-<td>
-<b>93%</b>
-</td>
-<td class="mu">13 su 14</td>
-</tr>
-<tr>
 <td>Tocchi</td>
 <td>
 <b>18</b>
@@ -684,14 +667,16 @@
 <td class="mu">3 su 5 possessi</td>
 </tr>
 <tr>
-<td>Lunghezza media dei lanci</td>
+<td>Lunghezza media dei lanci <small>(distanza in linea retta, in ogni direzione)</small>
+</td>
 <td>
 <b>18,3 m</b>
 </td>
 <td class="mu">5 lanci con posizione su 15</td>
 </tr>
 <tr>
-<td>Avanzamento medio dei lanci completati</td>
+<td>Avanzamento medio dei lanci completati <small>(metri guadagnati verso la meta che attacchiamo)</small>
+</td>
 <td>
 <b>4,4 m</b>
 </td>
@@ -769,43 +754,33 @@
 </div>
   <div class="card avst">
 <b>Goal in base ai passaggi del possesso</b>
-<div class="mu fs12 mb6">Frequenze osservate nei possessi registrati: non sono previsioni.</div>
+<div class="mu fs12">Servono almeno 8 possessi registrati e chiusi, con un numero di passaggi diverso, per fare le fasce (ora: 5).</div>
+</div>
+  <div class="card avst">
+<b>Tipo di lancio</b>
+<div class="mu fs12 mb6">Solo i lanci a cui hai indicato il tipo (2 su 15). Completati su tentati.</div>
 <div class="wrap">
 <table class="cmp">
 <tbody>
 <tr>
 <th>
 </th>
-<th>A goal</th>
+<th>Compl.</th>
 <th>Su quanti</th>
 </tr>
 <tr>
-<td>0–2 passaggi</td>
-<td>
-<b>50%</b>
-</td>
-<td class="mu">2 su 4</td>
-</tr>
-<tr>
-<td>3–5 passaggi</td>
-<td>
-<b>–</b>
-</td>
-<td class="mu">nessun dato</td>
-</tr>
-<tr>
-<td>6–9 passaggi</td>
+<td>Forehand</td>
 <td>
 <b>100%</b>
 </td>
-<td class="mu">1 su 1</td>
+<td class="mu">1 su 1 lanci</td>
 </tr>
 <tr>
-<td>10+ passaggi</td>
+<td>Blade</td>
 <td>
-<b>–</b>
+<b>100%</b>
 </td>
-<td class="mu">nessun dato</td>
+<td class="mu">1 su 1 lanci</td>
 </tr>
 </tbody>
 </table>
@@ -829,7 +804,7 @@
 <h2 class="advh">🗺 Avanzate · analisi sul campo</h2>
   <div class="card swc">
 <button class="hdb" data-a="open" data-v="anhm" aria-expanded="false">
-<span>🔥 Mappa di calore</span>
+<span>🔥 Heat map</span>
 <svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M1.5 1.5l5.5 5 5.5-5">
 </path>

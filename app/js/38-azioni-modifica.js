@@ -19,7 +19,7 @@ export function act2(b){
  if(a==='tab'||a==='back'||a==='opg'){UI.ED=null;UI.PLY=null}
  if(a==='pl'){UI.PLY=v}
  else if(a==='plx'){UI.PLY=null}
- else if(a==='sort'){UI.SORT=UI.SORT.k===v?{k:v,d:-UI.SORT.d}:{k:v,d:v==='name'?1:-1}}
+ else if(a==='sort'){if(v.startsWith('p:')){const k=v.slice(2),o=UI.SORTP||{k:null,d:-1};UI.SORTP=o.k===k?{k,d:-o.d}:{k,d:k==='name'?1:-1}}else UI.SORT=UI.SORT.k===v?{k:v,d:-UI.SORT.d}:{k:v,d:v==='name'?1:-1}}
  else if(g){
   const p=UI.ED!==null?allPts(g)[UI.ED]:null;
   if(a==='ed'){UI.ED=i;UI.P=null}

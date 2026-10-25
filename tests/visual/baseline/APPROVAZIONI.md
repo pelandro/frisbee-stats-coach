@@ -134,3 +134,8 @@
 **Motivo:** Riga icone del campo separata dai nomi dei giocatori (linea, più spazio, icone a contorno)
 - immagini cambiate o nuove: 9/99
 - [light] 27_avanzata-inizio.png, [light] 28_avanzata-passaggi.png, [light] 33_avanzata-tipo-assist.png, [dark] 27_avanzata-inizio.png, [dark] 28_avanzata-passaggi.png, [dark] 33_avanzata-tipo-assist.png, [wide] 27_avanzata-inizio.png, [wide] 28_avanzata-passaggi.png, [wide] 33_avanzata-tipo-assist.png
+
+## 2026-10-25 · screenshot
+**Motivo:** Scritte SEGNIAMO/DIFENDIAMO nel campo, anello del disco, heat map con scelte a capo, tabella passaggi ordinabile, fasce adattive
+- immagini cambiate o nuove: 17/99
+- [light] 27_avanzata-inizio.png, [light] 28_avanzata-passaggi.png, [light] 29_avanzata-verticale.png, [light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png, [light] 33_avanzata-tipo-assist.png, [dark] 27_avanzata-inizio.png, [dark] 28_avanzata-passaggi.png, [dark] 29_avanzata-verticale.png, [dark] 33_avanzata-tipo-assist.png, [wide] 14_generali.png, [wide] 27_avanzata-inizio.png, [wide] 28_avanzata-passaggi.png, [wide] 29_avanzata-verticale.png, [wide] 31_avanzata-statistiche.png, [wide] 32_avanzata-analisi.png, [wide] 33_avanzata-tipo-assist.png

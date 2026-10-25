@@ -34,6 +34,7 @@ export function trkAct(a, v, b, ev, g) {
       if (v === 'unk') return;
       T.h = v === k.d.h ? null : v; T.s = T.h ? T.x : null; T.x = null; T.ch = false; return;
     }
+    if (v === k.h) return;   /* chi ha il disco non lo passa a se stesso (il tasto è già spento nell'interfaccia) */
     const e = {t: 'ps', r: v};
     if (k.man) e.f = k.h;   /* chi lancia si salva solo se non è il ricevitore del passaggio precedente */
     if (T.x) e.c = trkEnc(k.man && T.s ? [T.s[0], T.s[1], T.x[0], T.x[1]] : T.x);   /* si salva l'ARRIVO; la partenza solo se non è l'arrivo del passaggio prima (portatore scelto a mano) */

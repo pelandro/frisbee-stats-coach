@@ -1,38 +1,40 @@
-/* ---- Registrazione avanzata: schede di analisi (heatmap, play-by-play, confronto, esportazione) dentro la vista «Avanzate» ----
+/* ---- Registrazione avanzata: schede di analisi (heat map, play-by-play, confronto, esportazione) dentro la vista «Avanzate» ----
    Solo disegno: i numeri vengono da 27b e 27d. Ogni scheda si apre con il tasto di sempre (OPEN) e compare solo se c'è almeno un possesso tracciato; le partite semplici non cambiano.
    Le tre cose che non si fanno apposta: nessun indice composto, nessun valore senza il suo campione, nessuna posizione inventata (un evento senza posizione non è sulla mappa e il totale lo dice). */
 import {S, UI} from './00a-stato.js';
 import {dec, esc} from './01-util.js';
 import {KL, nm} from './05-helper-partita.js';
+import {TRK_YL} from './27a-avanzata-modello.js';
 import {trkAnOri} from './05a-avanzata-stato.js';
 import {stats} from './07-statistiche.js';
 import {OPEN} from './26-filtri.js';
 import {CHD} from './30-icone-navigazione.js';
 import {trkGeom} from './33a-avanzata-campo.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
-import {TRK_HK, TRK_HKD, TRK_HKL, trkCmp, trkHeat, trkPlay} from './27d-avanzata-analisi.js';
+import {TRK_HKD, TRK_HKL, trkCmp, trkHeat, trkHkFix, trkHkFor, trkPlay} from './27d-avanzata-analisi.js';
 import {TRK_EXP, TRK_EXPL} from './27g-avanzata-esporta.js';
 
 const aHd = (k, t) => `<button class='hdb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}"><span>${t}</span>${CHD}</button>`;
 const aPc = v => v == null ? '–' : Math.round(v * 100) + '%';
 const ANCP_N = 4;
 
-/* ---- heatmap ---- */
+/* ---- heat map ---- */
 export function anHeatHtml(gl, P, rows) {
-  const A = UI.AN, o = trkAnOri(UI.T.o), who = A.hw && P[A.hw] ? A.hw : null, h = trkHeat(gl, {k: A.hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
+  const A = UI.AN, o = trkAnOri(UI.T.o), who = A.hw && P[A.hw] ? A.hw : null, hk = trkHkFix(A.hk, who), h = trkHeat(gl, {k: hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
   let cs = '';
   h.cells.forEach((row, iy) => row.forEach((c, ix) => {
     if (!c) return;
     const a = G.P(ix / 16 * 1000, iy / 8 * 1000), b = G.P((ix + 1) / 16 * 1000, (iy + 1) / 8 * 1000), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), hh = Math.abs(b[1] - a[1]);
     cs += `<rect class="hm" x="${G.n1(x)}" y="${G.n1(y)}" width="${G.n1(w)}" height="${G.n1(hh)}" fill-opacity="${(0.18 + 0.72 * c / h.max).toFixed(2)}"/><text class="ht" x="${G.n1(x + w / 2)}" y="${G.n1(y + hh / 2)}">${c}</text>`;
   }));
-  const kinds = TRK_HK.map(k => `<button class="chip ${A.hk === k ? 'on' : 'alt'}" data-a="an_hk" data-v="${k}" aria-pressed="${A.hk === k}">${TRK_HKL[k]}</button>`).join('');
+  h.arrows.forEach(r => { cs += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.ok ? 'fp fpa' : 'fp fpa fto', 1) + G.dot(r.s, 'fds', 0.7); });
+  const kinds = trkHkFor(who).map(k => `<button class="chip ${hk === k ? 'on' : 'alt'}" data-a="an_hk" data-v="${k}" aria-pressed="${hk === k}">${TRK_HKL[k]}</button>`).join('');
   const ids = Object.keys(P).filter(id => P[id].mp > 0 || P[id].lt > 0), pl = [`<button class="chip ${who ? 'alt' : 'on'}" data-a="an_hw" data-v="" aria-pressed="${!who}">Squadra</button>`].concat(ids.map(id => `<button class="chip ${who === id ? 'on' : 'alt'}" data-a="an_hw" data-v="${esc(id)}" aria-pressed="${who === id}">${esc(nm(id))}</button>`)).join('');
-  const z = h.zones, zs = h.n ? `End zone che attacchiamo <b>${aPc(z.att / h.n)}</b> · zona centrale <b>${aPc(z.mid / h.n)}</b> · end zone che difendiamo <b>${aPc(z.dif / h.n)}</b>` : '';
-  const sum = `${TRK_HKL[A.hk]}${who ? ' di ' + nm(who) : ''}: ${h.n} eventi con posizione su ${h.tot}`;
-  return `<div class="mu mb6">${TRK_HKD[A.hk]}</div><div class="chips avy">${kinds}</div><div class="chips avy">${pl}</div>
-  ${G.wrap(cs, '', esc(sum) + (h.n ? '. ' + zs.replace(/<[^>]+>/g, '') : ''))}
-  <div class="mu fs13"><b>${h.n}</b> eventi con posizione su <b>${h.tot}</b>${h.n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}${h.max ? ' · più scuro = più eventi, al massimo ' + h.max + ' in un riquadro' : ''}.</div>${zs ? `<div class="mu fs13 mt4">${zs}</div>` : ''}`;
+  const arrow = hk === 'lanci', z = h.zones, zs = !arrow && h.n ? `End zone che attacchiamo <b>${aPc(z.att / h.n)}</b> · zona centrale <b>${aPc(z.mid / h.n)}</b> · end zone che difendiamo <b>${aPc(z.dif / h.n)}</b>` : '';
+  const what = arrow ? 'lanci con partenza e arrivo' : 'eventi con posizione', sum = `${TRK_HKL[hk]}${who ? ' di ' + nm(who) : ''}: ${h.n} ${what} su ${h.tot}`;
+  return `<div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>
+  ${G.wrap(cs, '', esc(sum) + (h.n && zs ? '. ' + zs.replace(/<[^>]+>/g, '') : ''))}
+  <div class="mu fs13"><b>${h.n}</b> ${what} su <b>${h.tot}</b>${h.n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}${arrow ? '' : h.max ? ' · più scuro = più eventi, al massimo ' + h.max + ' in un riquadro' : ''}. Attacchiamo sempre verso ${o === 'u' ? 'l\'alto' : 'destra'}.</div>${zs ? `<div class="mu fs13 mt4">${zs}</div>` : ''}`;
 }
 
 /* ---- play-by-play ---- */
@@ -42,7 +44,7 @@ function stepText(s) {
   if (s.t === 'def') return 'Difesa di ' + n(s.p) + (s.k === 't' ? ' in tuffo' : s.k === 's' ? ' (stall out)' : '');
   if (s.t === 'opp') return 'Errore avversario';
   if (s.t === 'them') return 'Meta subita';
-  if (s.t === 'ps') return (s.f ? n(s.f) : 'Chi lancia?') + ' → ' + n(s.r) + (s.y ? ' · ' + esc(s.y) : '');
+  if (s.t === 'ps') return (s.f ? n(s.f) : 'Chi lancia?') + ' → ' + n(s.r) + (s.y ? ' · ' + esc(TRK_YL[s.y] || s.y).toLowerCase() : '');
   if (s.t === 'goal') return s.f ? '🎯 Goal di ' + n(s.p) + ' (assist ' + n(s.f) + ')' : '🎯 Goal di ' + n(s.p) + (s.at ? ' (Callahan)' : '');
   if (s.t === 'to') return '↻ ' + (s.k === 's' ? n(s.p) + ' – ' + KL.s : s.err === 'r' ? n(s.r) + ' – ' + KL.p + (s.f ? ' (lancio di ' + n(s.f) + ')' : '') : n(s.f || s.p) + ' – ' + (KL[s.k] || 'turnover')) + tr;
   return '';
@@ -74,7 +76,7 @@ export function anPlayHtml(g) {
 export function anCompareHtml(rows, P) {
   const A = UI.AN, ids = Object.keys(P).filter(id => P[id].mp > 0), sel = A.cp.filter(id => ids.includes(id));
   const chips = ids.map(id => `<button class="chip ${sel.includes(id) ? 'on' : 'alt'}" data-a="an_cp" data-v="${esc(id)}" aria-pressed="${sel.includes(id)}">${esc(nm(id))}</button>`).join('');
-  const hd = `<div class="mu mb6">Scegli da 2 a ${ANCP_N} giocatori. Ogni valore mostra i casi su cui si basa; non c'è nessun punteggio complessivo.</div><div class="chips avy">${chips}</div>`;
+  const hd = `<div class="mu mb6">Scegli da 2 a ${ANCP_N} giocatori. Ogni valore mostra i casi su cui si basa; non c'è nessun punteggio complessivo.</div><div class="chips avy avw">${chips}</div>`;
   if (sel.length < 2) return hd + `<p class="mu mt8">Scegli almeno 2 giocatori.</p>`;
   const R = trkCmp(rows, P, sel), mode = A.cm === 'r' ? 'r' : 'b';
   const tog = `<div class="row segc mt8"><button data-a="an_cm" data-v="b" class="${mode === 'b' ? 'on' : ''}">Barre</button><button data-a="an_cm" data-v="r" class="${mode === 'r' ? 'on' : ''}">Radar</button></div>`;
@@ -109,7 +111,7 @@ export function anHtml(b) {
   if (!R.T.cov.tr) return '';
   const rows = stats(b), single = !b.gm && S.gid && b.id === S.gid;
   return `<h2 class="advh">🗺 Avanzate · analisi sul campo</h2>
-  <div class="card swc">${aHd('anhm', '🔥 Mappa di calore')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, R.P, rows)}</div>` : ''}</div>
+  <div class="card swc">${aHd('anhm', '🔥 Heat map')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, R.P, rows)}</div>` : ''}</div>
   <div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${single ? anPlayHtml(b) : '<p class="mu">Il play-by-play si vede dalla singola partita.</p>'}</div>` : ''}</div>
   <div class="card swc">${aHd('ancp', '⚖ Confronto giocatori')}${OPEN.ancp ? `<div class="mt8">${anCompareHtml(rows, R.P)}</div>` : ''}</div>
   <div class="card swc">${aHd('anex', '📤 Esporta dati')}${OPEN.anex ? `<div class="mt8">${anExpHtml()}</div>` : ''}</div>`;

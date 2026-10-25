@@ -112,12 +112,12 @@ test('JSON strutturato: partite → mete → possessi, lanci ed eventi; campo e 
 test('statistiche: percentuali con un decimale, precisione senza i drop, medie sui soli lanci con posizione', () => {
   const H = X.trkRowsSta(ctx())[0], by = rows => Object.fromEntries(rows.slice(1).map(r => [r[0], Object.fromEntries(H.map((h, i) => [h, r[i]]))]));
   const g = by(X.trkRowsSta(ctx()));
-  assert.deepEqual([g.b.lanci, g.b.lanci_completati, g.b.lanci_incompleti_per_drop, g.b.perc_completati, g.b.perc_precisione_senza_drop], [2, 1, 1, 50, 100]);   // un lancio non è stato preso: tolto dal denominatore della precisione
+  assert.deepEqual([g.b.lanci, g.b.lanci_completati, g.b.lanci_incompleti_per_drop, g.b.perc_completati], [2, 1, 1, 50]);   // 1 completato su 2 (un lancio non è stato preso)
   assert.deepEqual([g.c.lanci, g.c.lanci_con_posizione, g.c.lunghezza_media_m, g.c.avanzamento_medio_m], [2, 1, 20, 20]);                                         // due lanci, uno solo con posizione: la media è su quello, non su due
   assert.deepEqual([g.d.lanci, g.d.lanci_completati, g.d.lanci_con_posizione, g.d.lunghezza_media_m, g.d.avanzamento_medio_m], [2, 1, 1, 6.2, null]);          // il solo lancio con posizione è incompleto: nessun avanzamento (vuoto, non 0)
   assert.deepEqual([g.b.lunghezza_media_m, g.b.avanzamento_medio_m], [27.5, 40]);                                                                                // lunghezza su completati e non; avanzamento solo sui completati
   const g2 = by(X.trkRowsSta(ctx([game([pt('O', [ps('a', 'b'), ps(null, 'a'), E.to('a', 'l')]), pt('O', [E.goal('b', 'a', 'n')])])])));
-  assert.deepEqual([g2.a.lanci, g2.a.lanci_completati, g2.a.perc_completati, g2.a.perc_precisione_senza_drop], [3, 2, 66.7, 66.7]);                              // 2/3 = 66,7 % (un decimale), non 67
+  assert.deepEqual([g2.a.lanci, g2.a.lanci_completati, g2.a.perc_completati], [3, 2, 66.7]);                              // 2/3 = 66,7 % (un decimale), non 67
 });
 
 test('la meta in corso si esporta come le altre; un possesso senza esito è «in corso» (mai chiuso a caso)', () => {

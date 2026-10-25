@@ -20,15 +20,23 @@ export function trkGeom(g, o) {
   const wrap = (inner, attrs, aria) => `<svg class="fld"${attrs} viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="${aria}"><defs><marker id="fah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${base}${inner}</svg>`;
   return { f, hz, vw, vh, z, P, box, line, dot, base, wrap, n1 };
 }
+/* scritte nelle end zone: dove segniamo e dove difendiamo (il lato cambia a ogni meta). Niente scritte se la end zone è troppo stretta per leggerle */
+const ZLAB = {r: 'a destra', l: 'a sinistra', u: 'in alto', d: 'in basso'};
+function trkZoneLabels(G, o) {
+  const f = G.f, size = Math.min(3.2, f.W * 0.9 / (10 * 0.62), f.Z / 1.3);
+  if (f.Z <= 0 || size < 1.8) return '';
+  const lab = (x, cls, txt) => { const a = G.P(x, 500), r = G.hz ? ` transform="rotate(-90 ${G.n1(a[0])} ${G.n1(a[1])})"` : ''; return `<text class="fzt ${cls}" x="${G.n1(a[0])}" y="${G.n1(a[1])}" font-size="${Math.round(size * 10) / 10}"${r}>${txt}</text>`; };
+  return lab(TRK_MAX - G.z / 2, 'fzta', 'SEGNIAMO') + lab(G.z / 2, 'fztd', 'DIFENDIAMO');
+}
 export function trkSvg(g, c) {
-  const T = trkPend(g), G = trkGeom(g, T.o || 'r'), k = trkHold(g), q = k.d.q, Q = q ? trkThrows(c).filter(t => t.tr && t.kind === 'ps' && t.c) : [];
-  let s = '';
+  const T = trkPend(g), o = T.o || 'r', G = trkGeom(g, o), k = trkHold(g), q = k.d.q, Q = q ? trkThrows(c).filter(t => t.tr && t.kind === 'ps' && t.c) : [];
+  let s = trkZoneLabels(G, o);
   /* i passaggi del possesso in corso (solo quelli con posizioni) */
   if (q) Q.filter(t => t.ei >= q.a).forEach(t => { s += G.line(t.c[0], t.c[1], t.c[2], t.c[3], 'fp', 1); });
-  if (k.us && k.from && !T.x) s += G.dot(k.from, 'fd', 1.1);
+  if (k.us && k.from && !T.x) s += G.dot(k.from, 'fdr', 2.6) + G.dot(k.from, 'fd', 1.4);   /* il disco è qui (anello + punto: si vede anche su un telefono) */
   if (T.s) s += G.dot(T.s, 'fs', 1.1);
   if (T.x) s += G.dot(T.x, trkZona(g, T.x[0]) === 'att' ? 'fx fz' : 'fx', 1.5);   /* verde: il punto è nella end zone che attacchiamo (sarà una meta) */
-  return G.wrap(s, ' data-a="av_f"', 'Campo di gioco: tocca il punto in cui si trova il disco');
+  return G.wrap(s, ' data-a="av_f"', 'Campo di gioco: tocca il punto in cui si trova il disco. Segniamo nella end zone ' + ZLAB[o] + ', difendiamo quella opposta');
 }
 
 /* la scheda sotto la scheda «Meta»: stato del disco, campo, giocatori in campo, comandi del campo */
@@ -41,6 +49,7 @@ export function trkCard(g) {
     : ok && !T.ch && T.x && trkZona(g, T.x[0]) === 'att' ? '🎯 End zone avversaria: tocca chi ha segnato'
     : ok && T.ch ? '✎ Correzione: tocca chi ha il disco'
     : k.h ? 'Tocca il punto sul campo (facoltativo) e chi riceve il disco'
+    : ok && k.from && !T.x && !T.ch ? 'Il disco è nel punto giallo: tocca chi lo ha preso (il lancio parte da lì). Se è altrove, tocca prima il campo'
     : 'Chi ha il disco? Tocca il punto sul campo (facoltativo) e il giocatore';
   const hold = ok && k.h, wH = 'Ha già il disco';
   const yr = g.ty === 1 && ok ? `<div class="chips avy" role="group" aria-label="Tipo di lancio (facoltativo)">${TRK_TIPI.map(t => `<button class="chip ${T.y === t ? 'on' : 'alt'}" data-a="av_y" data-v="${t}" aria-pressed="${T.y === t}">${TRK_YL[t]}</button>`).join('')}</div>` : '';

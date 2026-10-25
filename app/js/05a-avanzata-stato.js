@@ -14,6 +14,7 @@ export const trkLive = g => !!g && !!g.cur && trkMode(g) === 'a' && g.cur.ra != 
 export function trkPend(g) {
   const T = UI.T, k = trkLive(g) ? keyOf(g) : null;
   if (T.k !== k) { T.x = null; T.s = null; T.h = null; T.y = null; T.ch = false; T.k = k; }
+  trkSideStart(g);
   return T;
 }
 /* il disco adesso: chi lo ha (dai passaggi o scelto a mano), dove, e se il possesso in corso è tracciato */
@@ -27,14 +28,21 @@ export function trkAssist(g, s) {
   const k = trkHold(g);
   return k.us && k.tr && realId(k.h) && k.h !== s ? k.h : null;
 }
-/* cambio campo: a ogni meta si cambia lato, e dopo l'half si riparte nella metà opposta a quella da cui è iniziata la partita (quindi al passaggio dell'half il lato cambia solo se l'half cade dopo un numero DISPARI di mete). Vale per il campo dal vivo; le analisi restano nel riferimento d'attacco. */
+/* cambio campo: a ogni meta si cambia lato, e dopo l'half si riparte nella metà opposta a quella da cui è iniziata la partita (quindi al passaggio dell'half il lato cambia solo se l'half cade dopo un numero DISPARI di mete).
+   Vale per il campo dal vivo; le analisi restano nel riferimento d'attacco. Il lato di ogni meta si ricava dal numero di mete giocate (così regge anche a un ricaricamento o a un annulla); fra una meta e la
+   successiva si parte dal lato in cui si sta guardando, così una correzione fatta a mano con «Cambia lato» non si perde. */
 const FLIPO = {r: 'l', l: 'r', u: 'd', d: 'u'};
-export function trkSideFlip(g) { const i = g.points.length; if (!i) return false; return g.half != null && i === g.half ? i % 2 === 1 : true; }
+const flipAt = (g, j) => j > 0 && (g.half != null && j === g.half ? j % 2 === 1 : true);   /* la meta numero j+1 (j mete già giocate) parte dal lato opposto a quella prima? */
+export const trkSideFlip = g => flipAt(g, g.points.length);
+function trkSideBase(g, n, o) { let f = 0; for (let j = 1; j <= n; j++) if (flipAt(g, j)) f++; const v = o === 'u' || o === 'd'; return v ? (f % 2 ? 'd' : 'u') : (f % 2 ? 'l' : 'r'); }
 export function trkSideStart(g) {
-  if (trkMode(g) !== 'a' || !trkSideFlip(g)) return;
-  const T = UI.T, k = g.id + ':' + g.points.length;
+  if (!g || !g.cur || trkMode(g) !== 'a') return;
+  const T = UI.T, n = g.points.length, k = g.id + ':' + n;
   if (T.sd === k) return;   /* una sola volta per meta (anche se l'inizio meta viene annullato e rifatto) */
-  T.sd = k; T.o = FLIPO[T.o || 'r'];
+  const i = typeof T.sd === 'string' ? T.sd.lastIndexOf(':') : -1, seq = i > 0 && T.sd.slice(0, i) === g.id && +T.sd.slice(i + 1) === n - 1;
+  T.sd = k;
+  if (seq) { if (flipAt(g, n)) T.o = FLIPO[T.o || 'r']; }
+  else T.o = trkSideBase(g, n, T.o);   /* prima volta (o dopo un ricaricamento o un annulla): dal numero di mete giocate */
 }
 /* nelle analisi il campo sta sempre nel riferimento d'attacco (attacco verso destra o verso l'alto), qualunque sia il lato del campo dal vivo */
 export const trkAnOri = o => (o === 'u' || o === 'd' ? 'u' : 'r');

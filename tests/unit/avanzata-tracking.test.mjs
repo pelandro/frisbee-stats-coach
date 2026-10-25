@@ -491,3 +491,35 @@ test('cambio campo: a ogni meta si cambia lato; dopo l\'half si riparte dalla me
   live({ rec: 's', ra: null }); R('G().points=[{players:[],field:[],events:[],type:"O"}];UI.T.o="r";UI.T.sd=null'); R('trkSideStart(G())'); assert.equal(ui().o, 'r');   // partita semplice: nulla
   assert.deepEqual(['r', 'l', 'u', 'd'].map(o => R(`trkAnOri(${JSON.stringify(o)})`)), ['r', 'r', 'u', 'u']);   // le analisi restano nel riferimento d'attacco
 });
+
+test('cambio campo robusto: il lato si ricava dal numero di mete (ricaricamento, annulla), le correzioni a mano restano meta dopo meta, e il campo dice dove si segna', APP_ONLY, () => {
+  const side = (n, o, half) => { live(); R(`G().points=Array.from({length:${n}},()=>({players:[],field:[],events:[],type:'O'}));G().half=${half == null ? 'null' : half};UI.T.o=${JSON.stringify(o)};UI.T.sd=null;UI.T.k=null`); R('trkPend(G())'); return ui().o; };
+  assert.equal(side(0, 'r'), 'r'); assert.equal(side(1, 'r'), 'l'); assert.equal(side(2, 'r'), 'r'); assert.equal(side(3, 'r'), 'l');   // dopo un ricaricamento (nessun ricordo): dal numero di mete
+  assert.equal(side(3, 'u'), 'd'); assert.equal(side(4, 'd'), 'u');                                                                      // anche in verticale
+  assert.equal(side(7, 'r', 8), 'l'); assert.equal(side(8, 'r', 8), 'l'); assert.equal(side(9, 'r', 8), 'r');                           // half dopo 8 mete: la 8ª è a «l» (opposta all'inizio), la 9ª (dopo l'half) resta «l», poi si alterna
+  // meta dopo meta: una correzione a mano con «Cambia lato» si porta avanti
+  live(); R('G().points=[];UI.T.o="r";UI.T.sd=null;UI.T.k=null'); R('trkPend(G())'); assert.equal(ui().o, 'r');
+  act('av_fl'); assert.equal(ui().o, 'l');                                                          // l'utente corregge: in realtà attaccavamo dall'altra parte
+  R('G().points=[{players:[],field:[],events:[],type:"O"}]'); R('trkPend(G())'); assert.equal(ui().o, 'r');   // la meta dopo cambia da quella che si vede ora
+  // annulla: si torna indietro di una meta (non in sequenza): il lato si ricalcola dal numero di mete
+  R('G().points=[]'); R('trkPend(G())'); assert.equal(ui().o, 'r');
+  // il campo scrive dove segniamo e dove difendiamo (una end zone per scritta, girate con il campo)
+  live(); R('UI.T.o="r";UI.T.sd=null;UI.T.k=null'); let svg = R('trkSvg(G(),G().cur)');
+  assert.match(svg, /class="fzt fzta"[^>]*transform="rotate\(-90[^"]*"[^>]*>SEGNIAMO</); assert.match(svg, /class="fzt fztd"[^>]*>DIFENDIAMO</);
+  assert.match(svg, /aria-label="[^"]*Segniamo nella end zone a destra/);
+  R('UI.T.o="l"'); assert.match(R('trkSvg(G(),G().cur)'), /Segniamo nella end zone a sinistra/);
+  R('UI.T.o="u"'); svg = R('trkSvg(G(),G().cur)'); assert.match(svg, /Segniamo nella end zone in alto/); assert.doesNotMatch(svg, /rotate\(-90/);   // in verticale il testo sta dritto
+  const xs = o => { R(`UI.T.o=${JSON.stringify(o)}`); const m = R('trkSvg(G(),G().cur)').match(/class="fzt fzta" x="([\d.]+)"/); return +m[1]; };
+  assert.ok(xs('r') > 50 && xs('l') < 50, 'SEGNIAMO sta dalla parte della end zone che attacchiamo');
+});
+
+test('difesa: il disco riparte dal punto della difesa (anello sul campo), il primo lancio parte da lì; un tocco sul campo prima di dire chi ha il disco lo sposta', APP_ONLY, () => {
+  live({ type: 'D' });
+  field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in');                    // pull
+  field(300, 700); R('UI.P={k:"d1"}'); pk(B); pk('n');                      // difesa nel punto (300,700)
+  assert.deepEqual(J('trkHold(G()).from'), [300, 700]);
+  const svg = R('trkSvg(G(),G().cur)'); assert.match(svg, /class="fdr"/); assert.match(svg, /class="fd"/);
+  assert.match(R('trkCard(G())'), /Il disco è nel punto giallo: tocca chi lo ha preso/);
+  who(C); field(500, 500); who(D);                                          // C prende il disco (senza toccare il campo), poi D riceve in (500,500)
+  assert.deepEqual(dec(thr()[0].c ? R('trkEnc(' + JSON.stringify(thr()[0].c) + ')') : ''), [300, 700, 500, 500]);   // il lancio parte dal punto della difesa
+});
