@@ -1,4 +1,4 @@
-/* ---- Registrazione avanzata: analisi (funzioni pure) — heatmap, play-by-play, confronto fra giocatori, classifiche ----
+/* ---- Registrazione avanzata: analisi (funzioni pure) — heatmap, play-by-play, confronto fra giocatori ----
    Stesse regole di 27b (docs/STATISTICHE-AVANZATE.md §1): si usano solo i lanci dei possessi tracciati, niente dati inventati, ogni conteggio ha il suo totale
    (eventi con posizione su eventi totali), nessun indice composto. Le posizioni sono nel riferimento relativo all'attacco della nostra squadra (x: 0 = fondo dell'end zone che
    difendiamo, 1000 = fondo di quella che attacchiamo); come le si vede sullo schermo lo decide il disegno, non questi calcoli. */
@@ -85,27 +85,4 @@ export function trkCmp(rows, P, ids) {
     if (k === 'ric') return mk(x.rc || 0, (x.rc || 0) + (x.rd || 0));
     return mk(x.gd || 0, x.gn || 0);
   })}));
-}
-
-/* ---- classifiche: i primi n giocatori per una metrica, con il campione; chi ha meno di `min` casi nel denominatore non entra (niente 100 % su 1 lancio) ---- */
-export const TRK_LD = [
-  ['g', 'Goal', 'pt', 1], ['a', 'Assist', 'pt', 1], ['ga', 'Goal + assist', 'pt', 1], ['df', 'Difese', 'pt', 1],
-  ['tc', 'Tocchi', 'mp', 1], ['cmp', 'Lanci completati', 'lt', 10], ['ric', 'Presa', 'rcd', 5], ['hk', 'Huck completati', 'hn', 3]
-];
-export function trkLeaders(rows, P, k, n) {
-  const d = TRK_LD.find(x => x[0] === k); if (!d) return [];
-  const min = d[3], out = [];
-  rows.forEach(r => {
-    const x = P[r.id] || {}; let num, den, sam, pct = false;
-    if (k === 'g' || k === 'a' || k === 'ga' || k === 'df') { num = r[k] || 0; sam = r.pt || 0; den = sam; }
-    else if (k === 'tc') { num = x.tc || 0; sam = x.mp || 0; den = sam; }
-    else if (k === 'cmp') { num = x.lc || 0; den = x.lt || 0; sam = den; pct = true; }
-    else if (k === 'ric') { num = x.rc || 0; den = (x.rc || 0) + (x.rd || 0); sam = den; pct = true; }
-    else { num = x.hc || 0; den = x.hn || 0; sam = den; pct = true; }
-    if (sam < min || (!pct && num <= 0)) return;
-    out.push({id: r.id, num, den, sam, pct, v: pct ? (den > 0 ? num / den : null) : num});
-  });
-  /* a pari valore: nei conteggi passa chi li ha fatti in meno mete (più per meta); nelle percentuali chi ha il campione più grande (più affidabile) */
-  const rate = x => x.sam > 0 ? x.num / x.sam : 0;
-  return out.filter(x => x.v != null).sort((a, b) => b.v - a.v || (a.pct ? b.sam - a.sam : rate(b) - rate(a)) || b.sam - a.sam).slice(0, n || 5);
 }

@@ -4,7 +4,8 @@
 import {UI} from './00a-stato.js';
 import {toast} from './21-avvisi.js';
 import {trkFldSet, trkHold, trkLive, trkPend, trkSwitch, trkTySet} from './05a-avanzata-stato.js';
-import {trkEnc, trkStamp, trkUnscr, TRK_TIPI} from './27a-avanzata-modello.js';
+import {pick} from './06-regole-partita.js';
+import {trkEnc, trkStamp, trkUnscr, trkZona, TRK_TIPI} from './27a-avanzata-modello.js';
 
 const FLIP = {r: 'l', l: 'r', u: 'd', d: 'u'}, TURN = {r: 'u', u: 'r', l: 'd', d: 'l'};
 /* chiamata dal gestore dei tocchi per le azioni av_*: `b` è l'elemento toccato, `ev` il tocco (serve la posizione sul campo) */
@@ -26,6 +27,9 @@ export function trkAct(a, v, b, ev, g) {
   else if (a === 'av_p') {
     const k = trkHold(g), c = g.cur;
     if (!k.us || !k.tr) return;
+    /* disco ricevuto nella end zone che attacchiamo = META: non esiste un passaggio completato lì senza goal. Il tocco sul giocatore avvia la meta
+       (chi ha segnato = il giocatore toccato, assist = chi aveva il disco, poi il tipo di assist) e la posizione scelta diventa l'arrivo del goal. Nella nostra end zone si passa normalmente. */
+    if (!T.ch && T.x && trkZona(g, T.x[0]) === 'att') { UI.P = {k: 'g1'}; pick(g, v); return; }
     if (T.ch || !k.h) {   /* si dice chi ha il disco (non è un evento) */
       if (v === 'unk') return;
       T.h = v === k.d.h ? null : v; T.s = T.h ? T.x : null; T.x = null; T.ch = false; return;
