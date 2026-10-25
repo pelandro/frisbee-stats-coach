@@ -1,6 +1,6 @@
 # Modalità avanzata — rapporto finale
 
-**Stato:** costruita e provata in un browser simulato (Chromium: telefono chiaro/scuro e schermo largo) sul ramo **`modalita-avanzata`**. **Non** è unita a `sviluppo` e **non** è pubblicata. **Non è stata provata su iPhone/Safari né su Android reali**: la lista delle prove da fare a mano è in [`CHECKLIST-IPHONE.md`](CHECKLIST-IPHONE.md) («Registrazione avanzata» e «Analisi e esportazioni»).
+**Stato:** **pubblicata** (versione `90aef83340a4`, dal commit `c5e9eba` di `sviluppo`, unito dal ramo `modalita-avanzata` con avanzamento semplice), costruita e provata in un browser simulato (Chromium: telefono chiaro/scuro e schermo largo). **Non è stata provata su iPhone/Safari né su Android reali**, e dall'ambiente di lavoro **non ho potuto controllare il sito online** (indirizzo non raggiungibile da lì): la lista delle prove da fare a mano è in [`CHECKLIST-IPHONE.md`](CHECKLIST-IPHONE.md) («Registrazione avanzata» e «Analisi e esportazioni»).
 
 Documenti collegati: piano e decisioni → [`MODALITA-AVANZATA-PIANO.md`](MODALITA-AVANZATA-PIANO.md) · formule e formati → [`STATISTICHE-AVANZATE.md`](STATISTICHE-AVANZATE.md) · dati → [`DATI.md`](DATI.md) · test → [`TEST.md`](TEST.md).
 
