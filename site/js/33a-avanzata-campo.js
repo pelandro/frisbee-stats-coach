@@ -13,22 +13,43 @@ export function trkGeom(g, o) {
   const f = trkFld(g), hz = o === 'r' || o === 'l', vw = hz ? f.L : f.W, vh = hz ? f.W : f.L, z = f.Z / f.L * TRK_MAX;
   const P = (x, y) => { const s = trkScr(o, x, y); return [s[0] * vw, s[1] * vh]; };
   const box = (x0, x1, cls) => { const a = P(x0, 0), b = P(x1, TRK_MAX); return `<rect class="${cls}" x="${n1(Math.min(a[0], b[0]))}" y="${n1(Math.min(a[1], b[1]))}" width="${n1(Math.abs(b[0] - a[0]))}" height="${n1(Math.abs(b[1] - a[1]))}"/>`; };
-  const line = (x0, y0, x1, y1, cls, mk) => { const a = P(x0, y0), b = P(x1, y1); return `<line class="${cls}" x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}"${mk ? ' marker-end="url(#fah)"' : ''}/>`; };
+  /* una freccia ha sotto un bordo scuro (si legge sia sull'erba chiara sia su quella scura) */
+  const line = (x0, y0, x1, y1, cls, mk) => { const a = P(x0, y0), b = P(x1, y1), d = `x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}"`; return (mk && /\bfp\b/.test(cls) ? `<line class="fpc" ${d}/>` : '') + `<line class="${cls}" ${d}${mk ? ' marker-end="url(#fah)"' : ''}/>`; };
   const dot = (p, cls, r) => { const a = P(p[0], p[1]); return `<circle class="${cls}" cx="${n1(a[0])}" cy="${n1(a[1])}" r="${r}"/>`; };
-  const base = box(0, z, 'fz fzd') + box(TRK_MAX - z, TRK_MAX, 'fz fza') + line(z, 0, z, TRK_MAX, 'fl') + line(TRK_MAX - z, 0, TRK_MAX - z, TRK_MAX, 'fl');
+  /* il disco: cerchio bianco con anello, e un'ombra */
+  const disc = (p, r) => { const a = P(p[0], p[1]), x = n1(a[0]), y = n1(a[1]); return `<circle class="fdsh" cx="${x}" cy="${n1(a[1] + r * 0.28)}" r="${r}"/><circle class="fdk" cx="${x}" cy="${y}" r="${r}"/><circle class="fdi" cx="${x}" cy="${y}" r="${n1(r * 0.55)}"/>`; };
+  /* mirino: il punto toccato sul campo */
+  const cross = (p, cls, r) => { const a = P(p[0], p[1]), x = a[0], y = a[1], k = r * 1.7; return `<g class="${cls}"><circle cx="${n1(x)}" cy="${n1(y)}" r="${r}"/><path d="M${n1(x - k)} ${n1(y)}H${n1(x + k)}M${n1(x)} ${n1(y - k)}V${n1(y + k)}"/></g>`; };
+  /* cartellino con un nome corto, accanto a un punto (offset in metri sullo schermo) */
+  const pill = (p, txt, cls, dx, dy) => { const a = P(p[0], p[1]), fs = 2.5, w = Math.max(5, txt.length * fs * 0.6 + 2.2), x = Math.max(w / 2 + .3, Math.min(vw - w / 2 - .3, a[0] + (dx || 0))), y = Math.max(2.2, Math.min(vh - 2.2, a[1] + (dy || 0))); return `<g class="fpl ${cls || ''}"><rect x="${n1(x - w / 2)}" y="${n1(y - 1.6)}" width="${n1(w)}" height="3.2" rx="1.6"/><text x="${n1(x)}" y="${n1(y)}" font-size="${fs}">${txt}</text></g>`; };
+  /* numero in un tondo, su un punto (i passi del play-by-play) */
+  const badge = (p, txt, cls) => { const a = P(p[0], p[1]); return `<g class="fbd ${cls || ''}"><circle cx="${n1(a[0])}" cy="${n1(a[1])}" r="1.5"/><text x="${n1(a[0])}" y="${n1(a[1])}" font-size="1.9">${txt}</text></g>`; };
+  /* erba a fasce, end zone, linee di meta, linea di metà campo tratteggiata, frecce lievi nel verso dell'attacco e bordo */
+  const nS = Math.max(2, Math.round((f.L - 2 * f.Z) / 10)), sw = (TRK_MAX - 2 * z) / nS;
+  let stripes = ''; for (let i = 1; i < nS; i += 2) stripes += box(z + i * sw, z + (i + 1) * sw, 'fgr');
+  const kx = 2 / f.L * TRK_MAX, ky = 2 / f.W * TRK_MAX, chev = [0.36, 0.5, 0.64].map(t => { const x = z + (TRK_MAX - 2 * z) * t, a = P(x - kx, 500 - ky), b = P(x, 500), c = P(x - kx, 500 + ky); return `<polyline class="fch" points="${n1(a[0])},${n1(a[1])} ${n1(b[0])},${n1(b[1])} ${n1(c[0])},${n1(c[1])}"/>`; }).join('');
+  const base = stripes + box(0, z, 'fz fzd') + box(TRK_MAX - z, TRK_MAX, 'fz fza') + line(z, 0, z, TRK_MAX, 'fl') + line(TRK_MAX - z, 0, TRK_MAX - z, TRK_MAX, 'fl') + line(500, 0, 500, TRK_MAX, 'fl fmid') + chev + `<rect class="fo" x=".3" y=".3" width="${n1(vw - .6)}" height="${n1(vh - .6)}" rx="1.2"/>`;
   const w = 'min(100%,' + n1(60 * vw / vh) + 'vh)';   /* mai più alto del 60% dello schermo */
-  const wrap = (inner, attrs, aria) => `<svg class="fld"${attrs} viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="${aria}"><defs><marker id="fah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${base}${inner}</svg>`;
-  return { f, hz, vw, vh, z, P, box, line, dot, base, wrap, n1 };
+  const wrap = (inner, attrs, aria) => `<svg class="fld"${attrs} viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="${aria}"><defs><marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${base}${inner}</svg>`;
+  return { f, hz, vw, vh, z, P, box, line, dot, disc, cross, pill, badge, base, wrap, n1 };
+}
+/* scritte nelle end zone: dove segniamo e dove difendiamo (il lato cambia a ogni meta). Niente scritte se la end zone è troppo stretta per leggerle */
+const ZLAB = {r: 'a destra', l: 'a sinistra', u: 'in alto', d: 'in basso'};
+export function trkZoneLabels(G) {
+  const f = G.f, size = Math.min(3.2, f.W * 0.9 / (10 * 0.62), f.Z / 1.3);
+  if (f.Z <= 0 || size < 1.8) return '';
+  const lab = (x, cls, txt) => { const a = G.P(x, 500), r = G.hz ? ` transform="rotate(-90 ${G.n1(a[0])} ${G.n1(a[1])})"` : ''; return `<text class="fzt ${cls}" x="${G.n1(a[0])}" y="${G.n1(a[1])}" font-size="${Math.round(size * 10) / 10}"${r}>${txt}</text>`; };
+  return lab(TRK_MAX - G.z / 2, 'fzta', 'SEGNIAMO') + lab(G.z / 2, 'fztd', 'DIFENDIAMO');
 }
 export function trkSvg(g, c) {
-  const T = trkPend(g), G = trkGeom(g, T.o || 'r'), k = trkHold(g), q = k.d.q, Q = q ? trkThrows(c).filter(t => t.tr && t.kind === 'ps' && t.c) : [];
-  let s = '';
+  const T = trkPend(g), o = T.o || 'r', G = trkGeom(g, o), k = trkHold(g), q = k.d.q, Q = q ? trkThrows(c).filter(t => t.tr && t.kind === 'ps' && t.c) : [];
+  let s = trkZoneLabels(G);
   /* i passaggi del possesso in corso (solo quelli con posizioni) */
   if (q) Q.filter(t => t.ei >= q.a).forEach(t => { s += G.line(t.c[0], t.c[1], t.c[2], t.c[3], 'fp', 1); });
-  if (k.us && k.from && !T.x) s += G.dot(k.from, 'fd', 1.1);
-  if (T.s) s += G.dot(T.s, 'fs', 1.1);
-  if (T.x) s += G.dot(T.x, trkZona(g, T.x[0]) === 'att' ? 'fx fz' : 'fx', 1.5);   /* verde: il punto è nella end zone che attacchiamo (sarà una meta) */
-  return G.wrap(s, ' data-a="av_f"', 'Campo di gioco: tocca il punto in cui si trova il disco');
+  if (k.us && k.from && !T.x) s += G.dot(k.from, 'fdr', 2.8) + G.disc(k.from, 1.5);   /* il disco è qui (anello pulsante + disco: si vede anche su un telefono) */
+  if (T.s) s += G.dot(T.s, 'fs', 1.3);
+  if (T.x) s += G.cross(T.x, trkZona(g, T.x[0]) === 'att' ? 'fx fz' : 'fx', 1.5);   /* verde: il punto è nella end zone che attacchiamo (sarà una meta) */
+  return G.wrap(s, ' data-a="av_f"', 'Campo di gioco: tocca il punto in cui si trova il disco. Segniamo nella end zone ' + ZLAB[o] + ', difendiamo quella opposta');
 }
 
 /* la scheda sotto la scheda «Meta»: stato del disco, campo, giocatori in campo, comandi del campo */
@@ -41,6 +62,7 @@ export function trkCard(g) {
     : ok && !T.ch && T.x && trkZona(g, T.x[0]) === 'att' ? '🎯 End zone avversaria: tocca chi ha segnato'
     : ok && T.ch ? '✎ Correzione: tocca chi ha il disco'
     : k.h ? 'Tocca il punto sul campo (facoltativo) e chi riceve il disco'
+    : ok && k.from && !T.x && !T.ch ? 'Il disco è nel punto giallo: tocca chi lo ha preso (il lancio parte da lì). Se è altrove, tocca prima il campo'
     : 'Chi ha il disco? Tocca il punto sul campo (facoltativo) e il giocatore';
   const hold = ok && k.h, wH = 'Ha già il disco';
   const yr = g.ty === 1 && ok ? `<div class="chips avy" role="group" aria-label="Tipo di lancio (facoltativo)">${TRK_TIPI.map(t => `<button class="chip ${T.y === t ? 'on' : 'alt'}" data-a="av_y" data-v="${t}" aria-pressed="${T.y === t}">${TRK_YL[t]}</button>`).join('')}</div>` : '';
@@ -54,5 +76,5 @@ export function trkCard(g) {
 export function trkFldHtml(g) {
   if (trkMode(g) !== 'a' && !g.points.concat(g.cur ? [g.cur] : []).some(p => p.ra != null)) return '';
   const f = trkFld(g), row = (l, k, v, u) => `<div class='row' style='align-items:center;margin-top:6px'><span class="fx2">${l}</span><button data-a='av_fld' data-v='${k}-' class="stb" aria-label="${l}: meno">−</button><b style='flex:none;min-width:64px;text-align:center'>${v} ${u}</b><button data-a='av_fld' data-v='${k}+' class="stb" aria-label="${l}: più">+</button></div>`;
-  return `<b class="lb">Campo (registrazione avanzata)</b>${row('Lunghezza', 'L', f.L, 'm')}${row('Larghezza', 'W', f.W, 'm')}${row('End zone', 'Z', f.Z, 'm')}${row('Soglia huck', 'H', trkHuckM(g), 'm')}<b class="lb">Tipo di lancio</b><div class='row segc'><button data-a='av_ty' data-v='0' class='${g.ty === 1 ? '' : 'on'}'>Non registrarlo</button><button data-a='av_ty' data-v='1' class='${g.ty === 1 ? 'on' : ''}'>Chiedilo a ogni lancio</button></div><div class='mu fs13 mt4'>${f.prov ? '<b>Misure del beach provvisorie</b>: non sono verificate sul regolamento, imposta quelle del tuo campo. ' : ''}Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div><button data-a='av_fld' data-v='R' class='mt8'>Misure standard</button>`;
+  return `<b class="lb">Campo (registrazione avanzata)</b>${row('Lunghezza', 'L', f.L, 'm')}${row('Larghezza', 'W', f.W, 'm')}${row('End zone', 'Z', f.Z, 'm')}${row('Soglia huck', 'H', trkHuckM(g), 'm')}<b class="lb">Prima meta: segniamo nella end zone</b><div class='row segc'><button data-a='av_sl' data-v='l' class='${g.sl === 'l' ? 'on' : ''}'>⬅ A sinistra</button><button data-a='av_sl' data-v='r' class='${g.sl === 'l' ? '' : 'on'}'>A destra ➡</button></div><b class="lb">Tipo di lancio</b><div class='row segc'><button data-a='av_ty' data-v='0' class='${g.ty === 1 ? '' : 'on'}'>Non registrarlo</button><button data-a='av_ty' data-v='1' class='${g.ty === 1 ? 'on' : ''}'>Chiedilo a ogni lancio</button></div><div class='mu fs13 mt4'>${f.prov ? '<b>Misure del beach provvisorie</b>: non sono verificate sul regolamento, imposta quelle del tuo campo. ' : ''}Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div><button data-a='av_fld' data-v='R' class='mt8'>Misure standard</button>`;
 }

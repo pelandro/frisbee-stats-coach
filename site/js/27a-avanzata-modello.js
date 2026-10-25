@@ -40,7 +40,6 @@ export const trkC=e=>e&&e.c!=null?trkDec(e.c):null;   /* le posizioni di un even
 
 /* ---- distanze (da coordinate e dimensioni del campo: mai misure fisse) ---- */
 export const trkFwd=(g,c)=>(c[2]-c[0])/TRK_MAX*trkFld(g).L;                                  /* metri guadagnati verso la meta che attacchiamo (negativo = indietro) */
-export const trkDist=(g,c)=>{const f=trkFld(g);return Math.hypot((c[2]-c[0])/TRK_MAX*f.L,(c[3]-c[1])/TRK_MAX*f.W)};   /* lunghezza del lancio, in metri */
 export const trkHuck=(g,c)=>trkCo(c,2)&&trkFwd(g,c)>=trkHuckM(g);                             /* huck = guadagno in avanti pari o oltre la soglia */
 export function trkZona(g,x){const f=trkFld(g),z=f.Z/f.L*TRK_MAX;return x>=TRK_MAX-z?'att':x<=z?'dif':'mid'}   /* end zone che attacchiamo / che difendiamo / zona centrale */
 
@@ -70,6 +69,7 @@ export function trkNormG(g){
  if(g.fld!=null&&!(typeof g.fld==='object'&&isN(g.fld.L)&&isN(g.fld.W)))delete g.fld;
  if(g.hk!=null&&!(isN(g.hk)&&g.hk>=5&&g.hk<=100))delete g.hk;
  if(g.ty!==undefined&&g.ty!==1)delete g.ty;
+ if(g.sl!==undefined&&g.sl!=='l')delete g.sl;
  let m=0;g.points.concat(g.cur?[g.cur]:[]).forEach(p=>p.events.forEach(e=>{if(Number.isInteger(e.q)&&e.q>m)m=e.q}));
  if(m||g.sq!=null)g.sq=Math.max(Number.isInteger(g.sq)?g.sq:0,m);   /* il contatore non scende mai sotto il massimo id presente */
  return g}

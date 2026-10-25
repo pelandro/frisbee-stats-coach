@@ -1,38 +1,50 @@
-/* ---- Registrazione avanzata: schede di analisi (heatmap, play-by-play, confronto, esportazione) dentro la vista «Avanzate» ----
+/* ---- Registrazione avanzata: schede di analisi (heat map, play-by-play, confronto, esportazione) dentro la vista «Avanzate» ----
    Solo disegno: i numeri vengono da 27b e 27d. Ogni scheda si apre con il tasto di sempre (OPEN) e compare solo se c'è almeno un possesso tracciato; le partite semplici non cambiano.
    Le tre cose che non si fanno apposta: nessun indice composto, nessun valore senza il suo campione, nessuna posizione inventata (un evento senza posizione non è sulla mappa e il totale lo dice). */
 import {S, UI} from './00a-stato.js';
 import {dec, esc} from './01-util.js';
 import {KL, nm} from './05-helper-partita.js';
+import {TRK_YL} from './27a-avanzata-modello.js';
 import {trkAnOri} from './05a-avanzata-stato.js';
 import {stats} from './07-statistiche.js';
 import {OPEN} from './26-filtri.js';
 import {CHD} from './30-icone-navigazione.js';
-import {trkGeom} from './33a-avanzata-campo.js';
+import {trkGeom, trkZoneLabels} from './33a-avanzata-campo.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
-import {TRK_HK, TRK_HKD, TRK_HKL, trkCmp, trkHeat, trkPlay} from './27d-avanzata-analisi.js';
+import {TRK_HKD, TRK_HKL, trkCmp, trkHeat, trkHkFix, trkHkFor, trkPlay} from './27d-avanzata-analisi.js';
 import {TRK_EXP, TRK_EXPL} from './27g-avanzata-esporta.js';
 
 const aHd = (k, t) => `<button class='hdb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}"><span>${t}</span>${CHD}</button>`;
 const aPc = v => v == null ? '–' : Math.round(v * 100) + '%';
 const ANCP_N = 4;
 
-/* ---- heatmap ---- */
+/* ---- heat map ---- */
+/* le celle sono sfumate (colore del tipo di evento, più scuro = più eventi); i numeri si scrivono solo dove ce ne sono almeno 2 */
 export function anHeatHtml(gl, P, rows) {
-  const A = UI.AN, o = trkAnOri(UI.T.o), who = A.hw && P[A.hw] ? A.hw : null, h = trkHeat(gl, {k: A.hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
-  let cs = '';
+  const A = UI.AN, o = trkAnOri(UI.T.o), who = A.hw && P[A.hw] ? A.hw : null, hk = trkHkFix(A.hk, who), h = trkHeat(gl, {k: hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
+  let cs = '', nums = '';
   h.cells.forEach((row, iy) => row.forEach((c, ix) => {
     if (!c) return;
     const a = G.P(ix / 16 * 1000, iy / 8 * 1000), b = G.P((ix + 1) / 16 * 1000, (iy + 1) / 8 * 1000), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), hh = Math.abs(b[1] - a[1]);
-    cs += `<rect class="hm" x="${G.n1(x)}" y="${G.n1(y)}" width="${G.n1(w)}" height="${G.n1(hh)}" fill-opacity="${(0.18 + 0.72 * c / h.max).toFixed(2)}"/><text class="ht" x="${G.n1(x + w / 2)}" y="${G.n1(y + hh / 2)}">${c}</text>`;
+    cs += `<rect class="hm" x="${G.n1(x)}" y="${G.n1(y)}" width="${G.n1(w)}" height="${G.n1(hh)}" rx="1.2" fill-opacity="${(0.28 + 0.67 * c / h.max).toFixed(2)}"/>`;
+    if (c >= 2) nums += `<text class="ht" x="${G.n1(x + w / 2)}" y="${G.n1(y + hh / 2)}">${c}</text>`;
   }));
-  const kinds = TRK_HK.map(k => `<button class="chip ${A.hk === k ? 'on' : 'alt'}" data-a="an_hk" data-v="${k}" aria-pressed="${A.hk === k}">${TRK_HKL[k]}</button>`).join('');
+  let ar = '';
+  h.arrows.forEach(r => { ar += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.ok ? 'fp fpa' : 'fp fpa fto', 1) + G.dot(r.s, 'fds', 0.7); });
+  const kinds = trkHkFor(who).map(k => `<button class="chip hk-${k} ${hk === k ? 'on' : 'alt'}" data-a="an_hk" data-v="${k}" aria-pressed="${hk === k}"><i class="hkd"></i>${TRK_HKL[k]}</button>`).join('');
   const ids = Object.keys(P).filter(id => P[id].mp > 0 || P[id].lt > 0), pl = [`<button class="chip ${who ? 'alt' : 'on'}" data-a="an_hw" data-v="" aria-pressed="${!who}">Squadra</button>`].concat(ids.map(id => `<button class="chip ${who === id ? 'on' : 'alt'}" data-a="an_hw" data-v="${esc(id)}" aria-pressed="${who === id}">${esc(nm(id))}</button>`)).join('');
-  const z = h.zones, zs = h.n ? `End zone che attacchiamo <b>${aPc(z.att / h.n)}</b> · zona centrale <b>${aPc(z.mid / h.n)}</b> · end zone che difendiamo <b>${aPc(z.dif / h.n)}</b>` : '';
-  const sum = `${TRK_HKL[A.hk]}${who ? ' di ' + nm(who) : ''}: ${h.n} eventi con posizione su ${h.tot}`;
-  return `<div class="mu mb6">${TRK_HKD[A.hk]}</div><div class="chips avy">${kinds}</div><div class="chips avy">${pl}</div>
-  ${G.wrap(cs, '', esc(sum) + (h.n ? '. ' + zs.replace(/<[^>]+>/g, '') : ''))}
-  <div class="mu fs13"><b>${h.n}</b> eventi con posizione su <b>${h.tot}</b>${h.n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}${h.max ? ' · più scuro = più eventi, al massimo ' + h.max + ' in un riquadro' : ''}.</div>${zs ? `<div class="mu fs13 mt4">${zs}</div>` : ''}`;
+  const arrow = hk === 'lanci', z = h.zones, n = h.n;
+  const what = arrow ? 'lanci con partenza e arrivo' : 'eventi con posizione', sum = `${TRK_HKL[hk]}${who ? ' di ' + nm(who) : ''}: ${n} ${what} su ${h.tot}`;
+  const pc = v => Math.round(v / n * 100);
+  const zs = !arrow && n ? `End zone che attacchiamo ${pc(z.att)}%, zona centrale ${pc(z.mid)}%, end zone che difendiamo ${pc(z.dif)}%` : '';
+  const zbar = zs ? `<div class="zb" role="img" aria-label="${esc(zs)}"><i class="zd" style="flex:${z.dif}"></i><i class="zm" style="flex:${z.mid}"></i><i class="za" style="flex:${z.att}"></i></div>
+    <div class="zbl"><span>Difendiamo <b>${aPc(z.dif / n)}</b></span><span>Centro <b>${aPc(z.mid / n)}</b></span><span>Attacchiamo <b>${aPc(z.att / n)}</b></span></div>` : '';
+  const legend = arrow || !h.max ? '' : h.max === 1 ? '<div class="hml"><i class="hmbar hmone"></i><span>ogni riquadro colorato = 1 evento</span></div>' : `<div class="hml"><span>1</span><i class="hmbar"></i><span>${h.max}</span><span>eventi per riquadro</span></div>`;
+  cs = cs ? `<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".7"/></filter><g filter="url(#hmb)">${cs}</g>` : '';
+  return `<div class="hmk hk-${hk}"><div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>
+  ${G.wrap(cs + nums + ar + trkZoneLabels(G), '', esc(sum) + (zs ? '. ' + esc(zs) : ''))}
+  ${legend}${zbar}
+  <div class="mu fs13 mt4"><b>${n}</b> ${what} su <b>${h.tot}</b>${n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}. Attacchiamo sempre verso ${o === 'u' ? 'l\'alto' : 'destra'}.</div></div>`;
 }
 
 /* ---- play-by-play ---- */
@@ -42,44 +54,62 @@ function stepText(s) {
   if (s.t === 'def') return 'Difesa di ' + n(s.p) + (s.k === 't' ? ' in tuffo' : s.k === 's' ? ' (stall out)' : '');
   if (s.t === 'opp') return 'Errore avversario';
   if (s.t === 'them') return 'Meta subita';
-  if (s.t === 'ps') return (s.f ? n(s.f) : 'Chi lancia?') + ' → ' + n(s.r) + (s.y ? ' · ' + esc(s.y) : '');
+  if (s.t === 'ps') return (s.f ? n(s.f) : 'Chi lancia?') + ' → ' + n(s.r) + (s.y ? ' · ' + esc(TRK_YL[s.y] || s.y).toLowerCase() : '');
   if (s.t === 'goal') return s.f ? '🎯 Goal di ' + n(s.p) + ' (assist ' + n(s.f) + ')' : '🎯 Goal di ' + n(s.p) + (s.at ? ' (Callahan)' : '');
   if (s.t === 'to') return '↻ ' + (s.k === 's' ? n(s.p) + ' – ' + KL.s : s.err === 'r' ? n(s.r) + ' – ' + KL.p + (s.f ? ' (lancio di ' + n(s.f) + ')' : '') : n(s.f || s.p) + ' – ' + (KL[s.k] || 'turnover')) + tr;
   return '';
 }
+/* nome corto per i cartellini sul campo: numero maglia o prima parola */
+const short = id => { const t = String(nm(id)), m = t.match(/^#?(\d+)\s*(.*)$/); return esc(m ? '#' + m[1] + (m[2] ? ' ' + m[2].split(' ')[0] : '') : t.split(' ')[0]); };
+const mmss = d => d == null ? '' : Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0');
 export function anPlayHtml(g) {
   const A = UI.AN, pts = g.points.concat(g.cur ? [g.cur] : []);
   if (!pts.length) return '';
   if (A.pi >= pts.length) A.pi = pts.length - 1;
-  const list = pts.map((p, i) => { const pl = trkPlay(g, i); return `<button class="chip ${A.pi === i ? 'on' : 'alt'}" data-a="an_pp" data-v="${i}" aria-pressed="${A.pi === i}">Meta ${i + 1}${pl.after ? ' · ' + pl.after[0] + '–' + pl.after[1] : ''}${pl.tr ? '' : ' ·'}</button>`; }).join('');
+  const list = pts.map((p, i) => { const pl = trkPlay(g, i), r = pl.end === 'goal' ? 'win' : pl.end === 'them' ? 'lose' : 'open'; return `<button class="chip pbm ${A.pi === i ? 'on' : 'alt'}" data-a="an_pp" data-v="${i}" aria-pressed="${A.pi === i}"><i class="pbd ${r}"></i>Meta ${i + 1}${pl.after ? ' · ' + pl.after[0] + '–' + pl.after[1] : ''}${pl.tr ? '' : ' ·'}</button>`; }).join('');
   const m = trkPlay(g, A.pi), N = m.steps.length, st = Math.max(0, Math.min(A.st, N)), G = trkGeom(g, trkAnOri(UI.T.o));
-  let s = '';
+  let s = trkZoneLabels(G), cur = null;
   m.steps.slice(0, st).forEach((x, i) => {
-    const cur = i === st - 1, c = cur ? ' fcur' : '';
+    const isCur = i === st - 1, c = isCur ? ' fcur' : ' fold', num = i + 1;
     if (x.t === 'ps' || (x.t === 'to' && x.k !== 's') || (x.t === 'goal' && x.f)) {
       if (x.s && x.e) s += G.line(x.s[0], x.s[1], x.e[0], x.e[1], (x.t === 'to' ? 'fp fto' : 'fp') + c, 1);
-      if (x.e) s += G.dot(x.e, x.t === 'goal' ? 'fg' : x.t === 'to' ? 'frx' : 'fd', cur ? 1.6 : 1.1);
-    } else if (x.at) s += G.dot(x.at, x.t === 'def' ? 'fdf' : x.t === 'goal' ? 'fg' : x.t === 'opp' ? 'fdf' : 'fs', cur ? 1.8 : 1.2);
+      if (x.e) { s += G.badge(x.e, num, (x.t === 'goal' ? 'bg' : x.t === 'to' ? 'bt' : '') + (isCur ? ' cur' : '')); if (isCur) cur = x; }
+    } else if (x.at) { s += G.badge(x.at, num, (x.t === 'def' || x.t === 'opp' ? 'bd' : x.t === 'goal' ? 'bg' : 'bs') + (isCur ? ' cur' : '')); if (isCur) cur = x; }
   });
-  const rows = m.steps.map((x, i) => `<div class="pt${i === st - 1 ? ' pbcur' : ''}${i >= st ? ' pbfut' : ''}">${i + 1}. ${stepText(x)}</div>`).join('');
+  /* cartellini col nome, solo sul passo corrente */
+  if (cur) {
+    if (cur.t === 'ps' || cur.t === 'to' || cur.t === 'goal') {
+      if (cur.s && cur.f && cur.f !== 'unk' && cur.f !== 'team') s += G.pill(cur.s, short(cur.f), 'fpf', 0, -3.4);
+      const who = cur.t === 'goal' ? cur.p : cur.r || cur.p;
+      if (cur.e && who && who !== 'unk' && who !== 'team') s += G.pill(cur.e, short(who), 'fpr', 0, 3.4);
+    } else if (cur.at && cur.p && cur.p !== 'unk') s += G.pill(cur.at, short(cur.p), 'fpr', 0, 3.4);
+  }
+  let rows = '', lastQ = null;
+  m.steps.forEach((x, i) => {
+    const key = x.poss < 0 ? 'in' : x.poss;
+    if (key !== lastQ) { lastQ = key; rows += `<div class="pbg">${key === 'in' ? 'Inizio meta' : (x.pdi === 'us' ? '🥏 Noi col disco' : '🛡 Disco avversario') + ' · possesso ' + (x.poss + 1)}</div>`; }
+    const k = x.t === 'ps' ? 'ps' : x.t === 'to' ? 'to' : x.t === 'goal' ? 'goal' : x.t === 'def' || x.t === 'opp' ? 'def' : x.t === 'them' ? 'them' : 'pull', tm = mmss(x.d);
+    rows += `<button class="pt pbr t-${k}${i === st - 1 ? ' pbcur' : ''}${i >= st ? ' pbfut' : ''}" data-a="an_pj" data-v="${i}"${i === st - 1 ? ' aria-current="step"' : ''}><span class="pbn">${i + 1}</span><span class="pbx">${stepText(x)}</span>${tm ? `<span class="pbt mu">${tm}</span>` : ''}</button>`;
+  });
   const score = `Prima della meta ${m.before[0]}–${m.before[1]}${m.after ? ' · dopo ' + m.after[0] + '–' + m.after[1] : ' · meta in corso'}`;
   const bt = (v, l, why, dis) => `<button data-a="an_ps" data-v="${v}" aria-label="${why}"${dis ? ' disabled' : ''}>${l}</button>`;
-  return `<div class="chips avy">${list}</div><div class="mu mt6">${m.type === 'O' ? '🏃 Attacco' : '🛡 Difesa'} · ${score}${m.tr ? '' : ' · meta registrata in modo semplice: niente posizioni'}</div>
+  return `<div class="chips avy avw">${list}</div><div class="pbh"><span class="pill ${m.type === 'O' ? 'us' : 'them'}">${m.type === 'O' ? '🏃 Attacco' : '🛡 Difesa'}</span><span class="mu">${score}${m.tr ? '' : ' · meta registrata in modo semplice: niente posizioni'}</span></div>
   ${G.wrap(s, '', 'Ricostruzione della meta ' + (A.pi + 1) + ': passo ' + st + ' di ' + N)}
-  <div class="row mt6">${bt('r', '⏮', 'Dall\'inizio', st === 0)}${bt('b', '◀', 'Passo indietro', st === 0)}${bt('n', '▶', 'Passo avanti', st >= N)}${bt('e', '⏭', 'Alla fine', st >= N)}<button data-a="an_pl" aria-pressed="${!!A.play}">${A.play ? '⏸ Pausa' : '⏵ Riproduci'}</button></div>
-  <div class="mu fs13 mt4">Passo ${st} di ${N}. Si muove solo il disco lungo le traiettorie registrate; dove la posizione manca il passo c'è ma non si disegna nulla.</div><div class="mt6">${rows}</div>`;
+  <div class="pbp" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${st}"><i style="width:${N ? Math.round(st / N * 100) : 0}%"></i></div>
+  <div class="row mt6 pbc">${bt('r', '⏮', 'Dall\'inizio', st === 0)}${bt('b', '◀', 'Passo indietro', st === 0)}${bt('n', '▶', 'Passo avanti', st >= N)}${bt('e', '⏭', 'Alla fine', st >= N)}<button data-a="an_pl" aria-pressed="${!!A.play}">${A.play ? '⏸ Pausa' : '⏵ Riproduci'}</button></div>
+  <div class="mu fs13 mt4">Passo ${st} di ${N}. Tocca un passo dell'elenco per andarci. Dove la posizione manca il passo c'è ma non si disegna nulla.</div><div class="mt6 pbl">${rows}</div>`;
 }
 
 /* ---- confronto fra giocatori ---- */
 export function anCompareHtml(rows, P) {
   const A = UI.AN, ids = Object.keys(P).filter(id => P[id].mp > 0), sel = A.cp.filter(id => ids.includes(id));
   const chips = ids.map(id => `<button class="chip ${sel.includes(id) ? 'on' : 'alt'}" data-a="an_cp" data-v="${esc(id)}" aria-pressed="${sel.includes(id)}">${esc(nm(id))}</button>`).join('');
-  const hd = `<div class="mu mb6">Scegli da 2 a ${ANCP_N} giocatori. Ogni valore mostra i casi su cui si basa; non c'è nessun punteggio complessivo.</div><div class="chips avy">${chips}</div>`;
+  const hd = `<div class="mu mb6">Scegli da 2 a ${ANCP_N} giocatori. Ogni valore mostra i casi su cui si basa; non c'è nessun punteggio complessivo.</div><div class="chips avy avw">${chips}</div>`;
   if (sel.length < 2) return hd + `<p class="mu mt8">Scegli almeno 2 giocatori.</p>`;
   const R = trkCmp(rows, P, sel), mode = A.cm === 'r' ? 'r' : 'b';
   const tog = `<div class="row segc mt8"><button data-a="an_cm" data-v="b" class="${mode === 'b' ? 'on' : ''}">Barre</button><button data-a="an_cm" data-v="r" class="${mode === 'r' ? 'on' : ''}">Radar</button></div>`;
   const fmtv = (r, x) => x.v == null ? '–' : r.kind === 'pct' ? aPc(x.v) : r.kind === 'avg' ? dec(x.v, 1) + ' m' : dec(x.v, 2);
-  const small = (r, x) => r.kind === 'per' ? x.den + (x.den === 1 ? ' meta' : ' mete') : x.den + (r.k === 'len' ? (x.den === 1 ? ' lancio con posizione' : ' lanci con posizione') : r.k === 'ric' ? (x.den === 1 ? ' lancio diretto a lui' : ' lanci diretti a lui') : (x.den === 1 ? ' lancio' : ' lanci')) + (x.den > 0 && x.den < 5 ? ' · pochi dati' : '');
+  const small = (r, x) => r.kind === 'per' ? x.den + (x.den === 1 ? ' meta' : ' mete') : x.den + (r.k === 'adv' ? (x.den === 1 ? ' lancio completato con posizione' : ' lanci completati con posizione') : r.k === 'ric' ? (x.den === 1 ? ' lancio diretto a lui' : ' lanci diretti a lui') : (x.den === 1 ? ' lancio' : ' lanci')) + (x.den > 0 && x.den < 5 ? ' · pochi dati' : '');
   if (mode === 'r') return hd + tog + anRadar(R, sel);
   const bars = R.map(r => { const mx = Math.max(0, ...r.vals.map(x => x.v || 0));
     return `<div class="card"><b>${r.label}</b>${r.vals.map((x, i) => `<div class="kpi"><div class="kl">${esc(nm(sel[i]))}<small>${small(r, x)}</small></div><div class="kv"><b>${fmtv(r, x)}</b><span>${x.den > 0 ? (r.kind === 'pct' ? x.num + ' su ' + x.den : '') : ''}</span></div><div class="bar"><i style="width:${mx > 0 && x.v != null ? Math.round(x.v / mx * 100) : 0}%"></i></div></div>`).join('')}</div>`; }).join('');
@@ -96,6 +126,34 @@ function anRadar(R, sel) {
   return `<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">${s}</svg><div class="mu fs13">${leg}</div><div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti (non è un punteggio). Valori e campione in «Barre».</div>`;
 }
 
+/* ---- radar del singolo giocatore, rispetto ai compagni (scheda del giocatore) ----
+   b = la partita (anche filtrata) oppure le statistiche generali (b.gm): i compagni sono i giocatori che hanno giocato almeno una meta lì dentro. Ogni asse va da 0 al valore più alto fra i compagni
+   (è una scala, non un voto); la linea tratteggiata è la media degli altri compagni. Si tengono solo le categorie su cui qualcuno ha un dato; con meno di 3 categorie o meno di 2 giocatori non si disegna. */
+const RAX = ['g', 'a', 'df', 'tc', 'cmp', 'ric', 'adv'], RSH = {g: 'Goal', a: 'Assist', df: 'Difese', tc: 'Tocchi', cmp: 'Compl.', ric: 'Presa', adv: 'Avanz.'};
+const RLB = {g: 'Goal per meta', a: 'Assist per meta', df: 'Difese per meta', tc: 'Tocchi per meta', cmp: 'Lanci completati', ric: 'Presa', adv: 'Avanzamento medio'};
+export function anPlayerRadar(id, b) {
+  const all = stats(b), rows = all.filter(r => r.pt > 0), ids = rows.map(r => r.id), me = ids.indexOf(id);
+  if (rows.length < 2 || me < 0) return '';
+  const P = trkStatAll((b.gm || [b]).filter(g => g.points.length || g.cur)).P;
+  const axes = trkCmp(all, P, ids).filter(r => RAX.includes(r.k)).map(r => {
+    const vs = r.vals.map(x => x.v), known = vs.filter(v => v != null), mx = Math.max(0, ...known), mine = vs[me], oth = vs.filter((v, i) => i !== me && v != null);
+    return {r, mine, mx, avg: oth.length ? oth.reduce((a, c) => a + c, 0) / oth.length : null, rank: mine == null ? null : 1 + known.filter(v => v > mine).length, n: known.length};
+  }).filter(a => a.mx > 0);
+  if (axes.length < 3) return '';
+  const n = axes.length, cx = 50, cy = 50, rad = 32, pt = (i, f) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * rad * f, cy + Math.sin(a) * rad * f]; };
+  const poly = (f, cls) => `<polygon class="${cls}" points="${axes.map((a, i) => pt(i, f(a)).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`;
+  let s = [0.5, 1].map(f => `<polygon class="rg" points="${axes.map((_, i) => pt(i, f).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`).join('');
+  s += axes.map((a, i) => { const p = pt(i, 1), q = pt(i, 1.24); return `<line class="rg" x1="50" y1="50" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/><text class="rl" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}">${RSH[a.r.k]}</text>`; }).join('');
+  s += poly(a => a.avg == null ? 0 : Math.max(0, a.avg) / a.mx, 'rpa') + poly(a => a.mine == null ? 0 : Math.max(0, a.mine) / a.mx, 'rp rp0');
+  const fmtv = (r, v) => v == null ? '–' : r.kind === 'pct' ? aPc(v) : r.kind === 'avg' ? dec(v, 1) + ' m' : dec(v, 2);
+  const tr = axes.map(a => `<tr><td>${RLB[a.r.k]}</td><td><b>${fmtv(a.r, a.mine)}</b></td><td class="mu">${fmtv(a.r, a.avg)}</td><td class="mu">${a.rank == null ? '–' : a.rank + '° su ' + a.n}</td></tr>`).join('');
+  const where = b.gm ? 'nelle partite incluse' : 'in questa partita';
+  return `<h2>Rispetto ai compagni</h2><div class="card"><div class="mu fs13 mb6">Il giocatore (pieno) e la media degli altri compagni (tratteggio) ${where}: ${rows.length} giocatori che hanno giocato almeno una meta. Ogni asse va da 0 al valore più alto fra i compagni: è una scala, non un voto.</div>
+  <svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar del giocatore rispetto ai compagni ${where}">${s}</svg>
+  <div class="mu fs13 tc"><span class="rk0">■</span> ${esc(nm(id))} · <span class="rka">┄</span> media dei compagni</div>
+  <div class="wrap mt6"><table class="cmp rdt"><tr><th></th><th>Valore</th><th>Compagni</th><th>Posto</th></tr>${tr}</table></div></div>`;
+}
+
 /* ---- esportazioni: un file per tocco (il foglio di condivisione di iPhone vuole il gesto dell'utente) ---- */
 export function anExpHtml() {
   const sp = UI.AN.sp === ',' ? ',' : ';';
@@ -103,14 +161,18 @@ export function anExpHtml() {
   <div class="mu">Formato dei numeri:</div><div class="row segc"><button data-a="an_sp" data-v=";" class="${sp === ';' ? 'on' : ''}">Excel italiano (;)</button><button data-a="an_sp" data-v="," class="${sp === ',' ? 'on' : ''}">Internazionale (,)</button></div>
   <div class="grid mt8">${TRK_EXP.map(k => `<button data-a="an_ex" data-v="${k}">⬇ ${TRK_EXPL[k]}</button>`).join('')}</div>`;
 }
+/* i file con i dati delle analisi stanno nella sezione «Esporta» (vedi expCard in 12-vista-statistiche.js); b come per anHtml; '' se non c'è nessun possesso tracciato */
+export function anExpSection(b) {
+  if (!b || !trkStatAll((b.gm || [b]).filter(g => g.points.length || g.cur)).T.cov.tr) return '';
+  return `<div class="mt12"><b>Dati per analisi (Excel, JSON)</b></div>${anExpHtml()}`;
+}
 /* b = una partita (anche filtrata) oppure le statistiche generali (b.gm); '' se non c'è nessun possesso tracciato */
 export function anHtml(b) {
   const gl = (b.gm || [b]).filter(g => g.points.length || g.cur), R = trkStatAll(gl);
   if (!R.T.cov.tr) return '';
   const rows = stats(b), single = !b.gm && S.gid && b.id === S.gid;
   return `<h2 class="advh">🗺 Avanzate · analisi sul campo</h2>
-  <div class="card swc">${aHd('anhm', '🔥 Mappa di calore')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, R.P, rows)}</div>` : ''}</div>
-  <div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${single ? anPlayHtml(b) : '<p class="mu">Il play-by-play si vede dalla singola partita.</p>'}</div>` : ''}</div>
-  <div class="card swc">${aHd('ancp', '⚖ Confronto giocatori')}${OPEN.ancp ? `<div class="mt8">${anCompareHtml(rows, R.P)}</div>` : ''}</div>
-  <div class="card swc">${aHd('anex', '📤 Esporta dati')}${OPEN.anex ? `<div class="mt8">${anExpHtml()}</div>` : ''}</div>`;
+  <div class="card swc">${aHd('anhm', '🔥 Heat map')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, R.P, rows)}</div>` : ''}</div>
+  ${single ? `<div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${anPlayHtml(b)}</div>` : ''}</div>` : ''}
+  <div class="card swc">${aHd('ancp', '⚖ Confronto giocatori')}${OPEN.ancp ? `<div class="mt8">${anCompareHtml(rows, R.P)}</div>` : ''}</div>`;
 }

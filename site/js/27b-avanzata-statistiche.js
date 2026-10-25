@@ -10,19 +10,33 @@
      mp mete giocate con almeno un possesso tracciato · tcT tocchi della squadra in quelle mete (denominatore dell'uso) · tc tocchi = rc + pk
      rc ricezioni completate · pk riprese (ha preso il disco e lanciato/tenuto senza averlo ricevuto: inizio attacco, recupero, Callahan) · rd drop (lanci a lui non presi) · ri lanci incompleti diretti a lui, non drop
      lt lanci tentati · lc completati · li incompleti non per drop · ld incompleti per drop del ricevitore
-     gn lanci con posizione · gd Σ lunghezza (m) · cn completati con posizione · cd Σ lunghezza (m) · cf Σ avanzamento (m, verso la meta che attacchiamo)
+     gn lanci con posizione · cn completati con posizione · cf Σ avanzamento (m, verso la meta che attacchiamo)
      hn huck tentati · hc huck completati · ha huck assist · rn ricezioni con posizione · rf Σ avanzamento ricevuto (m) */
-import {trkCover, trkDur, trkFwd, trkDist, trkHuck, trkPoss, trkThrows} from './27a-avanzata-modello.js';
+import {trkCover, trkDur, trkFwd, trkHuck, trkPoss, trkThrows, TRK_TIPI} from './27a-avanzata-modello.js';
 
 const sReal = x => !!x && x !== 'unk' && x !== 'team';
-const SNP = ['mp', 'tcT', 'tc', 'rc', 'pk', 'rd', 'ri', 'lt', 'lc', 'li', 'ld', 'gn', 'gd', 'cn', 'cd', 'cf', 'hn', 'hc', 'ha', 'rn', 'rf'];
-const SNT = ['tc', 'lt', 'lc', 'li', 'ld', 'gn', 'gd', 'cn', 'cd', 'cf', 'hn', 'hc', 'ha', 'unk'];   // unk = lanci con lanciatore non attribuibile ('non ricordo' o mancante)
+const SNP = ['mp', 'tcT', 'tc', 'rc', 'pk', 'rd', 'ri', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'rn', 'rf'];
+const SNT = ['tc', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'unk'];   // unk = lanci con lanciatore non attribuibile ('non ricordo' o mancante)
 export const TRK_FROM = ['start', 'def', 'opp', 'callahan'];   // come inizia un nostro possesso: inizio attacco, dopo difesa, dopo errore avversario, Callahan
-export const TRK_BK = [[0, 2], [3, 5], [6, 9], [10, 999]];     // fasce di passaggi completati per possesso: 0–2, 3–5, 6–9, 10+
+/* fasce ADATTIVE dei passaggi per possesso: si calcolano sui possessi registrati (quartili), così hanno senso sia per chi fa possessi da 3 passaggi sia da 15.
+   ps = elenco [passaggi, 1 se chiuso a goal] dei possessi tracciati chiusi; con meno di TRK_BKMIN possessi non si fanno fasce (il campione è troppo piccolo).
+   Ogni fascia {a, b, n, g}: da a a b passaggi (b = null: da a in su), n possessi, g chiusi a goal. Le fasce vuote o doppie (stessi valori ai bordi) si fondono. */
+export const TRK_BKMIN = 8;
+export function trkBands(ps) {
+  const n = ps.length; if (n < TRK_BKMIN) return [];
+  const v = ps.map(x => x[0]).sort((x, y) => x - y), top = v[n - 1], out = [];
+  let lo = v[0];
+  [1, 2, 3].map(i => v[Math.ceil(n * i / 4) - 1]).concat([top]).forEach(c => { if (c < lo) return; out.push({ a: lo, b: c, n: 0, g: 0 }); lo = c + 1; });
+  if (out.length < 2) return [];   /* tutti i possessi hanno lo stesso numero di passaggi: nessuna fascia da mostrare */
+  out[out.length - 1].b = null;    /* l'ultima fascia è aperta: «da a in su» */
+  ps.forEach(x => { const f = out.find(o => x[0] >= o.a && (o.b == null || x[0] <= o.b)); if (f) { f.n++; f.g += x[1]; } });
+  return out;
+}
 const sZero = names => { const o = {}; names.forEach(k => { o[k] = 0; }); return o; };
 const sNewT = () => Object.assign(sZero(SNT), {
   po: { start: { n: 0, g: 0, o: 0 }, def: { n: 0, g: 0, o: 0 }, opp: { n: 0, g: 0, o: 0 }, callahan: { n: 0, g: 0, o: 0 } },   // TUTTI i nostri possessi (anche delle mete non tracciate): n chiusi, g chiusi a goal, o ancora aperti
-  tp: { n: 0, g: 0, t: 0, pass: 0, dur: 0, durN: 0, bk: TRK_BK.map(() => ({ n: 0, g: 0 })) },                                   // possessi TRACCIATI chiusi: n, a goal, a turnover, Σ passaggi completati, durata (se nota)
+  tp: { n: 0, g: 0, t: 0, pass: 0, dur: 0, durN: 0, ps: [] },                                                                     // possessi TRACCIATI chiusi: n, a goal, a turnover, Σ passaggi completati, durata (se nota), ps = [passaggi, a goal] di ciascuno (per le fasce adattive)
+  ty: {},                                                                                                                         // lanci per tipo (se registrato): {bh: {n tentati, c completati}, …}
   op: { n: 0, dur: 0, durN: 0 },                                                                                                   // possessi AVVERSARI chiusi, durata dove si conoscono i tempi (mai stimata)
   cov: { pt: 0, pk: 0, poss: 0, tr: 0, gm: 0, gk: 0 }                                                                              // mete totali · mete con possessi tracciati · nostri possessi · tracciati · partite · partite con almeno un possesso tracciato
 });
@@ -40,9 +54,9 @@ export function trkStatG(g) {
     // possessi tracciati chiusi: passaggi, esito, durata
     Q.forEach(q => {
       if (q.di !== 'us' || !q.tr || q.b == null) return;
-      const k = T.tp, i = TRK_BK.findIndex(b => q.n >= b[0] && q.n <= b[1]);
+      const k = T.tp;
       k.n++; k.pass += q.n; if (q.end === 'goal') k.g++; else k.t++;
-      if (i >= 0) { k.bk[i].n++; if (q.end === 'goal') k.bk[i].g++; }
+      k.ps.push([q.n, q.end === 'goal' ? 1 : 0]);
       const d = trkDur(q); if (d != null) { k.dur += d; k.durN++; }
     });
     // tocchi: ogni ricezione completata e ogni ripresa (primo lancio o stallo di un possesso; il Callahan è una ripresa di chi segna)
@@ -61,10 +75,11 @@ export function trkStatG(g) {
       const f = sReal(t.f) ? pl(t.f) : null, r = sReal(t.r) ? pl(t.r) : null, sets = [T]; if (f) sets.push(f);
       sets.forEach(x => { x.lt++; if (t.ok) x.lc++; else if (t.err === 'r') x.ld++; else x.li++; });
       if (!f) T.unk++;
+      if (t.y && TRK_TIPI.includes(t.y)) { const y = T.ty[t.y] || (T.ty[t.y] = { n: 0, c: 0 }); y.n++; if (t.ok) y.c++; }
       if (!t.ok && r) { if (t.err === 'r') r.rd++; else r.ri++; }
       if (t.c) {
-        const d = trkDist(g, t.c), a = trkFwd(g, t.c), hk = trkHuck(g, t.c);
-        sets.forEach(x => { x.gn++; x.gd += d; if (hk) { x.hn++; if (t.ok) x.hc++; } if (t.ok) { x.cn++; x.cd += d; x.cf += a; if (hk && t.kind === 'goal') x.ha++; } });
+        const a = trkFwd(g, t.c), hk = trkHuck(g, t.c);
+        sets.forEach(x => { x.gn++; if (hk) { x.hn++; if (t.ok) x.hc++; } if (t.ok) { x.cn++; x.cf += a; if (hk && t.kind === 'goal') x.ha++; } });
         if (t.ok && r) { r.rn++; r.rf += a; }
       }
     });
@@ -80,7 +95,8 @@ export function trkStatMerge(list) {
   list.forEach(r => {
     add(out.T, r.T); add(out.T.cov, r.T.cov); add(out.T.tp, r.T.tp); add(out.T.op, r.T.op);
     TRK_FROM.forEach(f => add(out.T.po[f], r.T.po[f]));
-    r.T.tp.bk.forEach((b, i) => add(out.T.tp.bk[i], b));
+    out.T.tp.ps = out.T.tp.ps.concat(r.T.tp.ps);
+    Object.keys(r.T.ty).forEach(y => { const o = out.T.ty[y] || (out.T.ty[y] = { n: 0, c: 0 }); add(o, r.T.ty[y]); });
     Object.keys(r.P).forEach(id => { const x = out.P[id] || (out.P[id] = sZero(SNP)); add(x, r.P[id]); });
   });
   return out;

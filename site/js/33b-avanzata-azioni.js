@@ -3,7 +3,7 @@
    ha il disco — dice chi ce l'ha. Goal, turnover, difesa, errore avversario e pull restano le azioni di sempre: qui si aggiungono solo id, tempo e posizione (trkSnap/trkAfter). */
 import {UI} from './00a-stato.js';
 import {toast} from './21-avvisi.js';
-import {trkFldSet, trkHold, trkLive, trkPend, trkSwitch, trkTySet} from './05a-avanzata-stato.js';
+import {trkFldSet, trkHold, trkLive, trkPend, trkSideSet, trkSwitch, trkTySet} from './05a-avanzata-stato.js';
 import {pick} from './06-regole-partita.js';
 import {trkEnc, trkStamp, trkUnscr, trkZona, TRK_TIPI} from './27a-avanzata-modello.js';
 
@@ -13,6 +13,7 @@ export function trkAct(a, v, b, ev, g) {
   if (a === 'av_sw') { const m = trkSwitch(g, v === 'a' ? 'a' : 's'); if (m) toast(m); return; }
   if (a === 'av_fld') { trkFldSet(g, String(v)); return; }
   if (a === 'av_ty') { trkTySet(g, String(v)); return; }
+  if (a === 'av_sl') { trkSideSet(g, String(v)); return; }
   if (!trkLive(g)) return;
   const T = trkPend(g);
   if (a === 'av_f') {
@@ -34,6 +35,7 @@ export function trkAct(a, v, b, ev, g) {
       if (v === 'unk') return;
       T.h = v === k.d.h ? null : v; T.s = T.h ? T.x : null; T.x = null; T.ch = false; return;
     }
+    if (v === k.h) return;   /* chi ha il disco non lo passa a se stesso (il tasto è già spento nell'interfaccia) */
     const e = {t: 'ps', r: v};
     if (k.man) e.f = k.h;   /* chi lancia si salva solo se non è il ricevitore del passaggio precedente */
     if (T.x) e.c = trkEnc(k.man && T.s ? [T.s[0], T.s[1], T.x[0], T.x[1]] : T.x);   /* si salva l'ARRIVO; la partenza solo se non è l'arrivo del passaggio prima (portatore scelto a mano) */
