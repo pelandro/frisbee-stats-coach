@@ -15,7 +15,7 @@ App per registrare le partite di **Ultimate Frisbee** meta per meta e ottenere s
 | Dati al sicuro | ✅ archivio protetto dalla corruzione, copie automatiche, backup con controllo di integrità, importazione sicura |
 | Sincronizzazione online (Supabase) | ✅ email + password, più dispositivi, eliminazioni propagate |
 | Test | ✅ unitari, scenari nel browser, screenshot, PWA, sicurezza, schema SQL, «test dei test» |
-| Modalità avanzata (opzionale: passaggi, campo, statistiche, analisi, esportazioni, archivio compresso) | ✅ pubblicata (versione `90aef83340a4`, dal commit `c5e9eba`), provata in browser simulato; ⏳ da provare su iPhone/Android veri: [`docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md`](docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md) |
+| Modalità avanzata (opzionale: passaggi, campo, statistiche, analisi, esportazioni, archivio compresso) | ✅ pubblicata (con la revisione UX/UI: versione `31ebe701bb79`, dal commit `9ce9c91`), provata in browser simulato; ⏳ da provare su iPhone/Android veri: [`docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md`](docs/RAPPORTO-FINALE-MODALITA-AVANZATA.md) |
 | Moduli ES (Fase 7) | ✅ conversione meccanica, baseline identiche, pubblicata (da confermare su iPhone reale: sezione «Moduli ES» di [`docs/CHECKLIST-IPHONE.md`](docs/CHECKLIST-IPHONE.md)). Com'è fatta: [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md#2-moduli-es-come-si-avvia-lapp-e-perché-lordine-non-dipende-più-dai-file) |
 
 Cronologia completa e motivazioni: [`docs/REGISTRO-PASSI.md`](docs/REGISTRO-PASSI.md).
