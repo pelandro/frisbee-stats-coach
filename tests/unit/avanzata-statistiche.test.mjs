@@ -65,7 +65,7 @@ test('statistiche a mano: partecipazione, denominatore dell\'uso, possessi per o
   near(S.trkPct(P.a.tc, P.a.tcT), 3 / 10);
   assert.deepEqual(T.cov, { pt: 4, pk: 3, poss: 4, tr: 3, gm: 1, gk: 1 });
   // possessi (TUTTI, anche della meta 3): inizio attacco 3 (goal, goal, meta 4 → turnover per drop), dopo difesa 1 (turnover)
-  assert.deepEqual(T.po.start, { n: 3, g: 2, o: 0 }); assert.deepEqual(T.po.def, { n: 1, g: 0, o: 0 });
+
   // possessi tracciati chiusi: 4 (meta 1, meta 2, meta 4: il primo termina col goal, gli altri col turnover) → n 3
   assert.equal(T.tp.n, 3); assert.equal(T.tp.g, 1); assert.equal(T.tp.t, 2);
   assert.equal(T.tp.pass, 5 + 1 + 1);                                  // passaggi completati: 4 ps + assist; 1; 1
@@ -80,7 +80,7 @@ test('denominatori: nessun dato → null, mai 0 %; una partita tutta in semplice
   const { P, T } = S.trkStatG(semplice);
   assert.deepEqual(Object.keys(P), []); assert.equal(T.lt, 0); assert.equal(T.tc, 0);
   assert.deepEqual(T.cov, { pt: 2, pk: 0, poss: 2, tr: 0, gm: 1, gk: 0 });
-  assert.deepEqual(T.po.start, { n: 1, g: 1, o: 0 }); assert.deepEqual(T.po.def, { n: 1, g: 0, o: 0 });   // i possessi si ricavano dagli eventi di sempre
+   // i possessi si ricavano dagli eventi di sempre
   assert.equal(T.tp.n, 0);
 });
 
@@ -88,7 +88,7 @@ test('Callahan: è una ripresa (un tocco) di chi segna; non è un lancio; il pos
   const g = game([pt('D', [E.pull('f'), withC(E.callahan('b'), [900, 400])])]);
   const { P, T } = S.trkStatG(g);
   assert.deepEqual([P.b.pk, P.b.tc, T.tc, T.lt], [1, 1, 1, 0]);
-  assert.deepEqual(T.po.callahan, { n: 1, g: 1, o: 0 });
+
   assert.equal(T.tp.n, 1); assert.deepEqual(T.tp.ps, [[0, 1]]);          // 0 passaggi, a goal
 });
 
@@ -106,7 +106,7 @@ test('«non ricordo»: conta per la squadra ma non per nessun giocatore; lo stal
 test('somma fra partite: statistiche(partita A + partita B) = somma dei contatori; l\'ordine non conta', () => {
   const A = S.trkStatG(G1), B = S.trkStatG(Object.assign({}, G1, { id: 'g2' })), ab = S.trkStatMerge([A, B]), ba = S.trkStatMerge([B, A]);
   assert.deepEqual(ab, ba);
-  assert.equal(ab.T.lt, 18); assert.equal(ab.P.a.lt, 6); assert.equal(ab.T.cov.gm, 2); assert.equal(ab.T.tp.n, 6); assert.deepEqual(ab.T.po.start, { n: 6, g: 4, o: 0 });
+  assert.equal(ab.T.lt, 18); assert.equal(ab.P.a.lt, 6); assert.equal(ab.T.cov.gm, 2); assert.equal(ab.T.tp.n, 6);
   near(ab.T.cf, 2 * A.T.cf); assert.equal(ab.T.tp.ps.length, 6);
   assert.deepEqual(S.trkStatAll([G1, G1]), S.trkStatMerge([A, A]));
   assert.deepEqual(S.trkStatMerge([]).T.cov, { pt: 0, pk: 0, poss: 0, tr: 0, gm: 0, gk: 0 });
@@ -128,13 +128,13 @@ test('partita con cambio di modalità: i possessi prima di `ra` e quelli semplic
   assert.equal(T.lt, 3); assert.equal(T.lc, 3);                          // solo il secondo possesso: b→c, c→d, assist d→e
   assert.deepEqual([P.a.lt, P.a.tc, P.a.mp], [0, 0, 1]);                 // a ha perso il disco nel possesso semplice: nessun lancio contato; ma era in campo in una meta con possessi tracciati
   assert.deepEqual(T.cov, { pt: 2, pk: 1, poss: 3, tr: 1, gm: 1, gk: 1 });
-  assert.deepEqual(T.po.start, { n: 2, g: 1, o: 0 }); assert.deepEqual(T.po.def, { n: 1, g: 1, o: 0 });
+
 });
 
 test('mete in corso: il possesso aperto non entra nei rapporti (né nei passaggi per possesso) ma i suoi lanci già registrati sì', () => {
   const g = game([], { cur: pt('O', [ps('a', 'b'), ps(null, 'c')]) });
   const { P, T } = S.trkStatG(g);
-  assert.equal(T.lt, 2); assert.equal(T.tp.n, 0); assert.deepEqual(T.po.start, { n: 0, g: 0, o: 1 }); assert.equal(P.a.mp, 1);
+  assert.equal(T.lt, 2); assert.equal(T.tp.n, 0); assert.equal(P.a.mp, 1);
 });
 
 test('coerenza su 6 partite sintetiche (Open e Mixed, con e senza passaggio a metà): invarianti dei contatori', () => {
@@ -148,7 +148,7 @@ test('coerenza su 6 partite sintetiche (Open e Mixed, con e senza passaggio a me
     assert.ok(sum('tc') <= T.tc, 'i tocchi dei giocatori non superano quelli della squadra ' + seed);
     assert.equal(sum('rd'), T.ld, 'ogni drop ha un ricevitore e un lanciatore noti ' + seed);
     assert.equal(T.tp.n, T.tp.g + T.tp.t); assert.equal(T.tp.ps.length, T.tp.n);
-    assert.equal(Object.values(T.po).reduce((s, o) => s + o.n + o.o, 0), T.cov.poss, 'ogni nostro possesso ha un\'origine ' + seed);
+
     assert.ok(T.gn <= T.lt && T.cn <= T.lc && T.hn <= T.gn && T.hc <= T.cn && T.ha <= T.hc);
     Object.values(P).forEach(x => { assert.ok(x.tc <= x.tcT || x.tcT === 0, 'uso ≤ 100 %'); assert.ok(x.mp <= T.cov.pk); assert.equal(x.lt, x.lc + x.li + x.ld); });
     // i goal con assist nei possessi tracciati = lanci «goal» completati: stesso numero contato dai due livelli
@@ -179,16 +179,15 @@ test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo de
   const h = html('trkStatsHtml', g);
   assert.match(h, /Passaggi registrati in <b>3<\/b> mete su 4 · <b>3<\/b> possessi su 4/);
   assert.match(h, /Lanci completati<\/td><td><b>78%<\/b><\/td><td class="mu">7 su 9/);                  // 7/9
-  assert.doesNotMatch(h, /[Pp]recisione/);                                                                  // la «precisione» (esclusi i drop) non c'è più
+  assert.doesNotMatch(h, /[Pp]recisione/); assert.doesNotMatch(h, /Possessi chiusi a goal|per come iniziano|Dopo un recupero/);   // niente schede che ripetono hold, break e break chance                                                                  // la «precisione» (esclusi i drop) non c'è più
   assert.match(h, /Tocchi<\/td><td><b>10<\/b>/);
   assert.match(h, /Passaggi per possesso<\/td><td><b>2,3<\/b><\/td><td class="mu">7 passaggi in 3 possessi/);
-  assert.match(h, /Possessi chiusi a goal<\/td><td><b>33%<\/b><\/td><td class="mu">1 su 3 possessi/);
   assert.doesNotMatch(h, /Lunghezza/);                                                                     // niente lunghezza: interessa quanto il lancio si avvicina alla meta
   assert.match(h, /Avanzamento medio dei lanci completati <small>[^<]*<\/small><\/td><td><b>20,0 m<\/b><\/td><td class="mu">5 completati con posizione su 7/);
   assert.match(h, /Huck completati<\/td><td><b>100%<\/b><\/td><td class="mu">1 su 1 · huck assist 0/);
   assert.match(h, /Durata media dei nostri possessi<\/td><td><b>–<\/b><\/td><td class="mu">0 possessi con i tempi su 3/);   // nessun tempo noto: «–», non 0
-  assert.match(h, /Inizio attacco<\/td><td><b>67%<\/b><\/td><td class="mu">2 su 3/);                    // possessi da inizio attacco, anche quello della meta in semplice
-  assert.match(h, /Dopo una difesa<\/td><td><b>0%<\/b><\/td><td class="mu">0 su 1/);
+
+
   assert.match(h, /Servono almeno 8 possessi registrati e chiusi[^<]*\(ora: 3\)/);                           // con 3 possessi le fasce adattive non si fanno (campione troppo piccolo)
   assert.doesNotMatch(h, /NaN|Infinity|undefined/);
 });
@@ -221,7 +220,7 @@ test('statistiche generali: più partite si sommano (mete, lanci, possessi), anc
   const h = app.ev('trkStatsHtml(agg())');
   assert.match(h, /Passaggi registrati in <b>6<\/b> mete su 9 · <b>6<\/b> possessi su 9 · 2 partite su 3/);
   assert.match(h, /Lanci completati<\/td><td><b>78%<\/b><\/td><td class="mu">14 su 18/);
-  assert.match(h, /Inizio attacco<\/td><td><b>71%<\/b><\/td><td class="mu">5 su 7/);                    // 2+2+1 goal su 3+3+1 possessi
+
   assert.match(app.ev('advHtml(agg(),agg(true),false)'), /Avanzate · passaggi/);
 });
 
@@ -231,12 +230,6 @@ test('legenda: si apre e si chiude con il tasto di sempre', APP_ONLY, () => {
   app.ev('OPEN.legp=true'); assert.match(html('trkStatsHtml', g), /class='legend mu'>Mete reg. = mete con passaggi registrati/); app.ev('delete OPEN.legp');
 });
 
-test('conversione dopo un recupero: difesa ed errore avversario insieme', APP_ONLY, () => {
-  const g = mkG('g1', G1.points.concat([pt('D', [E.pull('f'), E.opp(), ps('b', 'c', [500, 500, 700, 500]), E.goal('d', 'c', 'n')])])); load([g]);
-  const h = html('trkStatsHtml', g);
-  assert.match(h, /Dopo un recupero <small>\(difesa o errore avversario\)<\/small><\/td><td><b>50%<\/b><\/td><td class="mu">1 su 2/);   // difesa di c (turnover) + errore avversario (goal)
-  assert.match(h, /Dopo un errore avversario<\/td><td><b>100%<\/b><\/td><td class="mu">1 su 1/);
-});
 
 test('fasce adattive dei passaggi per possesso: quartili dei possessi registrati; poche partite o tutti uguali = nessuna fascia', () => {
   const mk = list => list.map((n, i) => [n, i % 3 === 0 ? 1 : 0]);

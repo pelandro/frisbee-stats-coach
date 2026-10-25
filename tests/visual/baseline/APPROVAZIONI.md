@@ -164,3 +164,8 @@
 **Motivo:** Heat map a livelli di intensità (stessa resa, meno elementi); schermate intere con le schede sempre disegnate
 - immagini cambiate o nuove: 1/99
 - [light] 32_avanzata-analisi.png
+
+## 2026-10-25 · screenshot
+**Motivo:** Heat map a livelli netti e meno schede ripetute
+- immagini cambiate o nuove: 2/99
+- [light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png

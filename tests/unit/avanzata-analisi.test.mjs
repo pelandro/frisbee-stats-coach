@@ -52,6 +52,8 @@ test('heatmap: partenze, assist, turnover (drop al ricevitore), huck, difese, pu
   assert.equal(la.cells.flat().reduce((x, y) => x + y, 0), 0);   // niente griglia
   assert.equal(la.n, la.arrows.length); assert.ok(la.tot >= la.n && la.n >= 1);
   assert.ok(la.arrows.every(r => r.s.length === 2 && r.e.length === 2 && typeof r.bad === 'boolean'));
+  const pu = A.trkHeat([game([pt('D', [Object.assign(E.pull('f'), { c: C([800, 300]) }), E.pull('f', true)])])], { k: 'pull' });   // (stessa meta con due pull: uno con la posizione, uno senza)
+  assert.deepEqual([pu.n, pu.tot, pu.dots], [1, 2, [[800, 300]]]); assert.equal(pu.cells.flat().reduce((x, y) => x + y, 0), 0);   // pull: il punto preciso, nessuna zona
   const hkA = A.trkHeat([G1], { k: 'hk' }); assert.deepEqual([hkA.n, hkA.tot, hkA.arrows.length], [1, 1, 1]); assert.equal(hkA.cells.flat().reduce((x, y) => x + y, 0), 0);   // huck: freccia partenza → arrivo (b→c, 40 m), niente celle
   assert.deepEqual(hkA.arrows[0], { s: [300, 500], e: [700, 500], bad: false, drop: false });
   const lb = A.trkHeat([G1], { k: 'lanci', who: 'b' }); assert.equal(lb.arrows.length, 2); assert.ok(lb.arrows.every(r => r.bad === false)); assert.deepEqual(lb.arrows.map(r => r.drop), [false, true]); assert.deepEqual(lb.arrows[1].e, [300, 500]);   // il lancio di b non preso da c (drop) NON è un errore di lancio: freccia bianca, con il «drop» segnato dove è caduto
@@ -159,14 +161,14 @@ test('schede: compaiono solo con possessi tracciati; chiuse non mostrano nulla; 
 test('mappa di calore: una cella per ogni evento con posizione, i numeri, il totale, le zone; per giocatore e per tipo', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anhm=true');
   let h = hh();
-  assert.ok(rects(h) >= 2 && rects(h) <= 10, 'densità liscia a livelli'); assert.match(h, /<filter id="hmb"/); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
+  assert.ok(rects(h) >= 1 && rects(h) <= 5, 'densità a 5 livelli netti'); assert.match(h, /<filter id="hmb"/); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
   assert.match(h, /<b>6<\/b> eventi con posizione su <b>7<\/b> \(gli altri non hanno la posizione/);
   assert.match(h, /aria-label="End zone che attacchiamo 17%, zona centrale 67%, end zone che difendiamo 17%"/); assert.match(h, /Difendiamo <b>17%<\/b><\/span><span>Centro <b>67%<\/b><\/span><span>Attacchiamo <b>17%<\/b>/);   // barra delle zone
-  assert.match(h, /<span>meno<\/span><i class="hmbar"><\/i><span>più eventi<\/span>/); assert.doesNotMatch(h, /i numeri sono gli eventi del riquadro/);
+  assert.match(h, /<span>meno<\/span><span class="hms">(<i style="opacity:[\d.]+"><\/i>){5}<\/span><span>più eventi<\/span>/); assert.doesNotMatch(h, /i numeri sono gli eventi del riquadro/);
   assert.match(h, /data-a="an_hk" data-v="arr" aria-pressed="true"/); assert.match(h, /data-a="an_hw" data-v="" aria-pressed="true"/);
   act('an_hk', 'ass'); act('an_hw', 'a'); h = hh();
   assert.ok(rects(h) > 0); assert.match(h, /<b>1<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /gli altri non hanno/);
-  act('an_hk', 'pull'); act('an_hw', ''); h = hh(); assert.equal(rects(h), 0); assert.match(h, /<b>0<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /class="zb"/);   // nessuna mappa, nessuna percentuale
+  act('an_hk', 'pull'); act('an_hw', ''); h = hh(); assert.equal(rects(h), 0); assert.match(h, /<b>0<\/b> pull con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /class="zb"/);   // nessuna mappa, nessuna percentuale
   app.ev('UI.T.o="u"'); act('an_hk', 'arr'); h = hh(); assert.match(h, /viewBox="0 0 37 100"/);          // il campo si gira come nel resto dell'app
   app.ev('UI.T.o="r"'); act('an_hk', 'goal'); act('an_hw', ''); h = hh();                                   // mete: dove si segna
   assert.ok(rects(h) > 0); assert.match(h, /<b>1<\/b> eventi con posizione su <b>2<\/b>/);

@@ -313,6 +313,11 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Più veloce** (misurato con CPU 4 volte più lenta, come un telefono): le schede dei riepiloghi per meta e quelle delle analisi avanzate fuori schermo non si disegnano finché non servono (`content-visibility:auto`): statistiche di una partita da ~480 a ~220 ms, play-by-play da ~350 a ~140 ms. La heat map usa un tracciato per livello di intensità (10) invece di centinaia di riquadri (meno elementi, stessa resa). La variabile `--stk` si riscrive solo se cambia (evita di ricalcolare gli stili di tutta la pagina a ogni disegno).
 - **Test**: negli screenshot di pagina intera le schede si mostrano sempre (`tests/visual/run.mjs`); la prova PWA cerca «Dati per analisi» nella sezione Esporta.
 
+## Heat map più leggibile, meno schede ripetute (richiesta dell'utente; ramo `heat-leggibile`)
+- **Tolte** le schede «Possessi chiusi a goal», «per come iniziano» e la riga omonima nella scheda di squadra: ripetevano hold, break e break chance. Restano le fasce dei goal per passaggi (e i contatori `po` sono stati tolti dalle statistiche).
+- **Heat map**: 5 livelli netti (il più alto è il colore pieno, opacità 34–100 %), macchie meno sfumate e più larghe solo quando gli eventi sono tanti (così la squadra non diventa un mosaico), numeri più piccoli, legenda a 5 gradini; «Prese» e «Lanci (partenze)» in rosa, per non confonderli con gli altri colori dell'app.
+- **Pull**: un pallino nel punto preciso dove è finito il disco (nessuna zona colorata).
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

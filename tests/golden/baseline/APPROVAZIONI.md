@@ -663,3 +663,13 @@
 **Motivo:** Posizione di scorrimento diversa per le schede fuori schermo (content-visibility), heat map a livelli, azioni dell'esportazione nella sezione Esporta
 - istantanee cambiate o nuove: 8/62
 - 54_solo-evento, 55_filtro-per-gruppo, 56_filtro-squadra, 58_generali-mixed, 59_generali-mixed-donne, 60_report-generali, 61_report-copia, 62_pdf-generali
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Heat map a 5 livelli, pull a pallini, legenda a gradini; tolte le schede dei possessi chiusi a goal per origine
+- istantanee cambiate o nuove: 19/74
+- 56_statistiche-avanzate, 57_statistiche-avanzate-legenda, 58_analisi-mappa, 59_analisi-mappa-partenze-di-un-giocatore, 60_analisi-mappa-mete, 61_analisi-mappa-assist, 62_analisi-mappa-difese, 63_analisi-play-passo-2, 64_analisi-play-fine, 65_analisi-play-passo-da-elenco, 66_analisi-play-riproduzione, 67_analisi-play-meta-2, 68_analisi-confronto-vuoto, 69_analisi-confronto-barre, 70_analisi-confronto-radar, 71_analisi-esporta, 72_analisi-esporta-internazionale, 73_analisi-esporta-fatto, 74_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-25 · s13-cambio-modalita
+**Motivo:** Tolta la scheda dei possessi chiusi a goal
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate
