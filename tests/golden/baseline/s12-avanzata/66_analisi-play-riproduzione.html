@@ -943,7 +943,7 @@
 </svg>Attacco</span>
 <span class="mu">Prima della meta 0–0 · dopo 1–0</span>
 </div>
-  <svg class="fld" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Ricostruzione della meta 1: passo 7 di 7">
+  <svg class="fld" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Ricostruzione della meta 1: passo 2 di 7">
 <defs>
 <marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
 <path class="fm" d="M0 0L6 3L0 6z">
@@ -987,57 +987,23 @@
 </circle>
 <text x="29.8" y="12.8" font-size="1.9">1</text>
 </g>
-<g class="fbd ">
-<circle cx="54.9" cy="22.6" r="1.5">
-</circle>
-<text x="54.9" y="22.6" font-size="1.9">3</text>
-</g>
-<g class="fbd ">
-<circle cx="69.9" cy="16.5" r="1.5">
-</circle>
-<text x="69.9" y="16.5" font-size="1.9">5</text>
-</g>
-<line class="fpc" x1="69.9" y1="16.5" x2="49.9" y2="18.7">
-</line>
-<line class="fp fold" x1="69.9" y1="16.5" x2="49.9" y2="18.7" marker-end="url(#fah)">
-</line>
-<g class="fbd ">
-<circle cx="49.9" cy="18.7" r="1.5">
-</circle>
-<text x="49.9" y="18.7" font-size="1.9">6</text>
-</g>
-<line class="fpc" x1="49.9" y1="18.7" x2="79.8" y2="18.4">
-</line>
-<line class="fp fcur" x1="49.9" y1="18.7" x2="79.8" y2="18.4" marker-end="url(#fah)">
-</line>
-<g class="fbd bg cur">
-<circle cx="79.8" cy="18.4" r="1.5">
-</circle>
-<text x="79.8" y="18.4" font-size="1.9">7</text>
-</g>
-<g class="fpl fpf">
-<rect x="42.1" y="13.7" width="15.7" height="3.2" rx="1.6">
-</rect>
-<text x="49.9" y="15.3" font-size="2.5">#7 Giulia</text>
-</g>
-<g class="fpl fpr">
-<rect x="73.5" y="20.2" width="12.7" height="3.2" rx="1.6">
-</rect>
-<text x="79.8" y="21.8" font-size="2.5">#1 Anna</text>
-</g>
 </svg>
-  <div class="pbp" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="7">
-<i style="width:100%">
+  <div class="pbp" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="2">
+<i style="width:29%">
 </i>
 </div>
   <div class="row mt6 pbc">
 <button data-a="an_ps" data-v="r" aria-label="Dall'inizio">⏮</button>
 <button data-a="an_ps" data-v="b" aria-label="Passo indietro">◀</button>
-<button data-a="an_ps" data-v="n" aria-label="Passo avanti" disabled="">▶</button>
-<button data-a="an_ps" data-v="e" aria-label="Alla fine" disabled="">⏭</button>
-<button data-a="an_pl" aria-pressed="false">⏵ Riproduci</button>
+<button data-a="an_ps" data-v="n" aria-label="Passo avanti">▶</button>
+<button data-a="an_ps" data-v="e" aria-label="Alla fine">⏭</button>
+<button data-a="an_pl" aria-pressed="true">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M9 5.5v13M15 5.5v13" stroke-width="2.6">
+</path>
+</svg>Pausa</button>
 </div>
-  <div class="mu fs13 mt4">Passo 7 di 7. Tocca un passo dell'elenco per andarci. Dove la posizione manca il passo c'è ma non si disegna nulla.</div>
+  <div class="mu fs13 mt4">Passo 2 di 7. Tocca un passo dell'elenco per andarci. Dove la posizione manca il passo c'è ma non si disegna nulla.</div>
 <div class="mt6 pbl">
 <div class="pbg">🥏 Noi col disco · possesso 1</div>
 <button class="pt pbr t-ps" data-a="an_pj" data-v="0">
@@ -1045,32 +1011,32 @@
 <span class="pbx">#1 Anna → #2 Bruno</span>
 <span class="pbt mu">0:00</span>
 </button>
-<button class="pt pbr t-ps" data-a="an_pj" data-v="1">
+<button class="pt pbr t-ps pbcur" data-a="an_pj" data-v="1" aria-current="step">
 <span class="pbn">2</span>
 <span class="pbx">#2 Bruno → #3 Carla</span>
 <span class="pbt mu">0:00</span>
 </button>
-<button class="pt pbr t-ps" data-a="an_pj" data-v="2">
+<button class="pt pbr t-ps pbfut" data-a="an_pj" data-v="2">
 <span class="pbn">3</span>
 <span class="pbx">#3 Carla → #4 Dario</span>
 <span class="pbt mu">0:00</span>
 </button>
-<button class="pt pbr t-ps" data-a="an_pj" data-v="3">
+<button class="pt pbr t-ps pbfut" data-a="an_pj" data-v="3">
 <span class="pbn">4</span>
 <span class="pbx">#4 Dario → Non ricordo</span>
 <span class="pbt mu">0:00</span>
 </button>
-<button class="pt pbr t-ps" data-a="an_pj" data-v="4">
+<button class="pt pbr t-ps pbfut" data-a="an_pj" data-v="4">
 <span class="pbn">5</span>
 <span class="pbx">#5 Elena → #6 Fabio</span>
 <span class="pbt mu">0:00</span>
 </button>
-<button class="pt pbr t-ps" data-a="an_pj" data-v="5">
+<button class="pt pbr t-ps pbfut" data-a="an_pj" data-v="5">
 <span class="pbn">6</span>
 <span class="pbx">#6 Fabio → #7 Giulia</span>
 <span class="pbt mu">0:00</span>
 </button>
-<button class="pt pbr t-goal pbcur" data-a="an_pj" data-v="6" aria-current="step">
+<button class="pt pbr t-goal pbfut" data-a="an_pj" data-v="6">
 <span class="pbn">7</span>
 <span class="pbx">🎯 Goal di #1 Anna (assist #7 Giulia)</span>
 <span class="pbt mu">0:00</span>
@@ -1081,15 +1047,6 @@
   <div class="card swc">
 <button class="hdb" data-a="open" data-v="ancp" aria-expanded="false">
 <span>⚖ Confronto giocatori</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
-  <div class="card swc">
-<button class="hdb" data-a="open" data-v="anex" aria-expanded="false">
-<span>📤 Esporta dati</span>
 <svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M1.5 1.5l5.5 5 5.5-5">
 </path>
@@ -1181,6 +1138,42 @@
 <path d="M5.5 15.5h-.5A1.5 1.5 0 0 1 3.5 14V5A1.5 1.5 0 0 1 5 3.5h9A1.5 1.5 0 0 1 15.5 5v.5">
 </path>
 </svg>Copia come testo</button>
+</div>
+<div class="mt12">
+<b>Dati per analisi (Excel, JSON)</b>
+</div>
+<div class="mu mb6">Si esporta ciò che stai guardando (partite, periodo e contesto scelti). Per ripristinare i dati usa il backup in Impostazioni.</div>
+  <div class="mu">Formato dei numeri:</div>
+<div class="row segc">
+<button data-a="an_sp" data-v=";" class="on">Excel italiano (;)</button>
+<button data-a="an_sp" data-v="," class="">Internazionale (,)</button>
+</div>
+  <div class="grid mt8">
+<button data-a="an_ex" data-v="sta">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Statistiche per giocatore (CSV)</button>
+<button data-a="an_ex" data-v="eve">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Eventi (CSV)</button>
+<button data-a="an_ex" data-v="pas">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Passaggi con posizioni (CSV)</button>
+<button data-a="an_ex" data-v="pos">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Possessi (CSV)</button>
+<button data-a="an_ex" data-v="jso">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Dati strutturati (JSON)</button>
 </div>
 </div>
 <div class="card swc">
@@ -1276,6 +1269,11 @@
 <button data-a="av_fld" data-v="H-" class="stb" aria-label="Soglia huck: meno">−</button>
 <b style="flex:none;min-width:64px;text-align:center">35 m</b>
 <button data-a="av_fld" data-v="H+" class="stb" aria-label="Soglia huck: più">+</button>
+</div>
+<b class="lb">Prima meta: segniamo nella end zone</b>
+<div class="row segc">
+<button data-a="av_sl" data-v="l" class="">⬅ A sinistra</button>
+<button data-a="av_sl" data-v="r" class="on">A destra ➡</button>
 </div>
 <b class="lb">Tipo di lancio</b>
 <div class="row segc">

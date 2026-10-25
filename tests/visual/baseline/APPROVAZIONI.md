@@ -149,3 +149,8 @@
 **Motivo:** Grafica del campo, heat map e play-by-play rinnovate
 - immagini cambiate o nuove: 13/99
 - [light] 27_avanzata-inizio.png, [light] 28_avanzata-passaggi.png, [light] 29_avanzata-verticale.png, [light] 32_avanzata-analisi.png, [light] 33_avanzata-tipo-assist.png, [dark] 27_avanzata-inizio.png, [dark] 28_avanzata-passaggi.png, [dark] 29_avanzata-verticale.png, [dark] 33_avanzata-tipo-assist.png, [wide] 27_avanzata-inizio.png, [wide] 28_avanzata-passaggi.png, [wide] 29_avanzata-verticale.png, [wide] 33_avanzata-tipo-assist.png
+
+## 2026-10-25 · screenshot
+**Motivo:** Lato di partenza nel form, radar nella scheda giocatore, esporta dati in Esporta, colori coerenti
+- immagini cambiate o nuove: 9/99
+- [light] 13_scheda-giocatore.png, [light] 26_avanzata-nuova-partita.png, [light] 30_avanzata-dati-partita.png, [light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png, [dark] 13_scheda-giocatore.png, [dark] 26_avanzata-nuova-partita.png, [wide] 13_scheda-giocatore.png, [wide] 26_avanzata-nuova-partita.png

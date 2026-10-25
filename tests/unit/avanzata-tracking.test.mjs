@@ -523,3 +523,16 @@ test('difesa: il disco riparte dal punto della difesa (anello sul campo), il pri
   who(C); field(500, 500); who(D);                                          // C prende il disco (senza toccare il campo), poi D riceve in (500,500)
   assert.deepEqual(dec(thr()[0].c ? R('trkEnc(' + JSON.stringify(thr()[0].c) + ')') : ''), [300, 700, 500, 500]);   // il lancio parte dal punto della difesa
 });
+
+test('lato di partenza scelto a inizio partita (g.sl): la prima meta segna a sinistra, poi si alterna; vale anche in verticale; si cambia dai dati partita e ripulisce i valori strani', APP_ONLY, () => {
+  const side = (n, o, sl, half) => { live({ extra: sl ? { sl } : {} }); R(`G().points=Array.from({length:${n}},()=>({players:[],field:[],events:[],type:'O'}));G().half=${half == null ? 'null' : half};UI.T.o=${JSON.stringify(o)};UI.T.sd=null;UI.T.k=null`); R('trkPend(G())'); return ui().o; };
+  assert.equal(side(0, 'r', null), 'r'); assert.equal(side(0, 'r', 'l'), 'l');                         // prima meta: a destra di base, a sinistra se scelto
+  assert.equal(side(1, 'r', 'l'), 'r'); assert.equal(side(2, 'r', 'l'), 'l'); assert.equal(side(3, 'r', 'l'), 'r');   // poi si alterna
+  assert.equal(side(0, 'u', 'l'), 'd'); assert.equal(side(1, 'u', 'l'), 'u');                          // in verticale: «l» è in basso
+  assert.equal(side(7, 'r', 'l', 8), 'r'); assert.equal(side(8, 'r', 'l', 8), 'r');                   // half dopo 8 mete: la 8ª è a destra (opposta all'inizio, che era a sinistra) e la 9ª, dopo l'half, resta a destra
+  assert.equal(side(9, 'r', 'l', 8), 'l');
+  live(); R('G().points=[];UI.T.o="r";UI.T.sd=null;UI.T.k=null'); R('trkPend(G())'); assert.equal(ui().o, 'r');
+  act('av_sl', 'l'); assert.equal(R('G().sl'), 'l'); R('trkPend(G())'); assert.equal(ui().o, 'l');   // dai dati partita: il campo riparte da lì
+  act('av_sl', 'r'); assert.equal(R('G().sl'), undefined); R('trkPend(G())'); assert.equal(ui().o, 'r');
+  assert.equal(R('(()=>{const g={rec:"a",points:[],sl:"x"};trkNormG(g);return g.sl})()'), undefined); assert.equal(R('(()=>{const g={rec:"a",points:[],sl:"l"};trkNormG(g);return g.sl})()'), 'l');
+});

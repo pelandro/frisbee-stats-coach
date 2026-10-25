@@ -296,6 +296,13 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Play-by-play**: passi numerati sul campo (i vecchi più chiari, il corrente evidenziato con i cartellini del nome di chi lancia e chi riceve), mete con pallino di esito (verde goal, rosso subita), barra di avanzamento, comandi grandi, elenco raggruppato per possesso con tempo e **passi toccabili** (nuova azione `an_pj`: si va a quel passo).
 - **Verifica**: test mirati, golden e screenshot (chiaro e scuro) con baseline approvate.
 
+## Lato di partenza, radar del giocatore, esporta e colori (richiesta dell'utente; ramo `scelta-lato-radar-giocatore`)
+- **Lato di partenza**: nel form «Nuova partita» (registrazione avanzata) e in «Modifica dati partita» si sceglie in quale end zone si segna nella prima meta (sinistra o destra sul campo dello schermo, `g.sl`); da lì il lato si alterna a ogni meta e dopo l'half come prima.
+- **Play-by-play**: la voce c'è solo nelle statistiche della singola partita (tolta dalle generali).
+- **Radar nella scheda del giocatore** («Rispetto ai compagni»): categorie goal, assist, difese, tocchi, lanci completati, presa, avanzamento (quelle con dati, almeno 3), calcolate sulla partita singola oppure sulle partite incluse; ogni asse va da 0 al valore più alto fra i compagni, tratteggio = media degli altri, tabella con valore, media e posto in classifica.
+- **Esporta dati**: i file CSV/JSON dei passaggi stanno nella sezione «Esporta» (con PDF e testo), non più sotto le analisi.
+- **Colori coerenti con l'app**: turnover arancione, difesa blu, goal (e assist) verde, pull indaco; frecce dei lanci non riusciti arancioni; campo smorzato nella heat map per far risaltare i colori.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

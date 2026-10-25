@@ -795,17 +795,17 @@
 </path>
 </svg>
 </button>
-<div class="mt8 drop">
-<div class="hmk hk-arr">
-<div class="mu mb6">Prese: dove viene preso il disco (arrivo dei lanci completati). Per un giocatore, dove prende il disco lui.</div>
+<div class="mt8">
+<div class="hmk hk-lanci">
+<div class="mu mb6">Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Bianche = completati, arancioni = non riusciti (come i turnover).</div>
 <div class="mu fs12">Cosa mostrare</div>
 <div class="chips avy avw hmc">
-<button class="chip hk-arr on" data-a="an_hk" data-v="arr" aria-pressed="true">
+<button class="chip hk-arr alt" data-a="an_hk" data-v="arr" aria-pressed="false">
 <i class="hkd">
 </i>Prese</button>
-<button class="chip hk-dep alt" data-a="an_hk" data-v="dep" aria-pressed="false">
+<button class="chip hk-lanci on" data-a="an_hk" data-v="lanci" aria-pressed="true">
 <i class="hkd">
-</i>Lanci (partenze)</button>
+</i>Lanci</button>
 <button class="chip hk-goal alt" data-a="an_hk" data-v="goal" aria-pressed="false">
 <i class="hkd">
 </i>Mete</button>
@@ -827,8 +827,8 @@
 </div>
 <div class="mu fs12 mt6">Di chi</div>
 <div class="chips avy avw">
-<button class="chip on" data-a="an_hw" data-v="" aria-pressed="true">Squadra</button>
-<button class="chip alt" data-a="an_hw" data-v="p1" aria-pressed="false">#1 Anna</button>
+<button class="chip alt" data-a="an_hw" data-v="" aria-pressed="false">Squadra</button>
+<button class="chip on" data-a="an_hw" data-v="p1" aria-pressed="true">#1 Anna</button>
 <button class="chip alt" data-a="an_hw" data-v="p2" aria-pressed="false">#2 Bruno</button>
 <button class="chip alt" data-a="an_hw" data-v="p3" aria-pressed="false">#3 Carla</button>
 <button class="chip alt" data-a="an_hw" data-v="p4" aria-pressed="false">#4 Dario</button>
@@ -837,7 +837,7 @@
 <button class="chip alt" data-a="an_hw" data-v="p5" aria-pressed="false">#5 Elena</button>
 <button class="chip alt" data-a="an_hw" data-v="p8" aria-pressed="false">#8 Hugo</button>
 </div>
-  <svg class="fld" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Prese: 7 eventi con posizione su 13. End zone che attacchiamo 14%, zona centrale 86%, end zone che difendiamo 0%">
+  <svg class="fld" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Lanci di #1 Anna: 1 lanci con partenza e arrivo su 3">
 <defs>
 <marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
 <path class="fm" d="M0 0L6 3L0 6z">
@@ -870,53 +870,18 @@
 </polyline>
 <rect class="fo" x=".3" y=".3" width="99.4" height="36.4" rx="1.2">
 </rect>
-<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%">
-<feGaussianBlur stdDeviation=".7">
-</feGaussianBlur>
-</filter>
-<g filter="url(#hmb)">
-<rect class="hm" x="25" y="9.3" width="6.3" height="4.6" rx="1.2" fill-opacity="0.61">
-</rect>
-<rect class="hm" x="68.8" y="13.9" width="6.3" height="4.6" rx="1.2" fill-opacity="0.61">
-</rect>
-<rect class="hm" x="75" y="13.9" width="6.3" height="4.6" rx="1.2" fill-opacity="0.61">
-</rect>
-<rect class="hm" x="87.5" y="13.9" width="6.3" height="4.6" rx="1.2" fill-opacity="0.61">
-</rect>
-<rect class="hm" x="43.8" y="18.5" width="6.3" height="4.6" rx="1.2" fill-opacity="0.61">
-</rect>
-<rect class="hm" x="50" y="18.5" width="6.3" height="4.6" rx="1.2" fill-opacity="0.95">
-</rect>
-</g>
-<text class="ht" x="53.1" y="20.8">2</text>
+<line class="fpc" x1="12" y1="18.4" x2="29.8" y2="12.8">
+</line>
+<line class="fp fpa" x1="12" y1="18.4" x2="29.8" y2="12.8" marker-end="url(#fah)">
+</line>
+<circle class="fds" cx="12" cy="18.4" r="0.7">
+</circle>
 <text class="fzt fzta" x="91" y="18.5" font-size="3.2" transform="rotate(-90 91 18.5)">SEGNIAMO</text>
 <text class="fzt fztd" x="9" y="18.5" font-size="3.2" transform="rotate(-90 9 18.5)">DIFENDIAMO</text>
 </svg>
-  <div class="hml">
-<span>1</span>
-<i class="hmbar">
-</i>
-<span>2</span>
-<span>eventi per riquadro</span>
-</div>
-<div class="zb" role="img" aria-label="End zone che attacchiamo 14%, zona centrale 86%, end zone che difendiamo 0%">
-<i class="zd" style="flex:0">
-</i>
-<i class="zm" style="flex:6">
-</i>
-<i class="za" style="flex:1">
-</i>
-</div>
-    <div class="zbl">
-<span>Difendiamo <b>0%</b>
-</span>
-<span>Centro <b>86%</b>
-</span>
-<span>Attacchiamo <b>14%</b>
-</span>
-</div>
+  
   <div class="mu fs13 mt4">
-<b>7</b> eventi con posizione su <b>13</b> (gli altri non hanno la posizione e non sono sulla mappa). Attacchiamo sempre verso destra.</div>
+<b>1</b> lanci con partenza e arrivo su <b>3</b> (gli altri non hanno la posizione e non sono sulla mappa). Attacchiamo sempre verso destra.</div>
 </div>
 </div>
 </div>
@@ -932,15 +897,6 @@
   <div class="card swc">
 <button class="hdb" data-a="open" data-v="ancp" aria-expanded="false">
 <span>⚖ Confronto giocatori</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
-  <div class="card swc">
-<button class="hdb" data-a="open" data-v="anex" aria-expanded="false">
-<span>📤 Esporta dati</span>
 <svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M1.5 1.5l5.5 5 5.5-5">
 </path>
@@ -1032,6 +988,42 @@
 <path d="M5.5 15.5h-.5A1.5 1.5 0 0 1 3.5 14V5A1.5 1.5 0 0 1 5 3.5h9A1.5 1.5 0 0 1 15.5 5v.5">
 </path>
 </svg>Copia come testo</button>
+</div>
+<div class="mt12">
+<b>Dati per analisi (Excel, JSON)</b>
+</div>
+<div class="mu mb6">Si esporta ciò che stai guardando (partite, periodo e contesto scelti). Per ripristinare i dati usa il backup in Impostazioni.</div>
+  <div class="mu">Formato dei numeri:</div>
+<div class="row segc">
+<button data-a="an_sp" data-v=";" class="on">Excel italiano (;)</button>
+<button data-a="an_sp" data-v="," class="">Internazionale (,)</button>
+</div>
+  <div class="grid mt8">
+<button data-a="an_ex" data-v="sta">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Statistiche per giocatore (CSV)</button>
+<button data-a="an_ex" data-v="eve">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Eventi (CSV)</button>
+<button data-a="an_ex" data-v="pas">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Passaggi con posizioni (CSV)</button>
+<button data-a="an_ex" data-v="pos">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Possessi (CSV)</button>
+<button data-a="an_ex" data-v="jso">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Dati strutturati (JSON)</button>
 </div>
 </div>
 <div class="card swc">
@@ -1127,6 +1119,11 @@
 <button data-a="av_fld" data-v="H-" class="stb" aria-label="Soglia huck: meno">−</button>
 <b style="flex:none;min-width:64px;text-align:center">35 m</b>
 <button data-a="av_fld" data-v="H+" class="stb" aria-label="Soglia huck: più">+</button>
+</div>
+<b class="lb">Prima meta: segniamo nella end zone</b>
+<div class="row segc">
+<button data-a="av_sl" data-v="l" class="">⬅ A sinistra</button>
+<button data-a="av_sl" data-v="r" class="on">A destra ➡</button>
 </div>
 <b class="lb">Tipo di lancio</b>
 <div class="row segc">

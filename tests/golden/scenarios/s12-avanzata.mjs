@@ -13,7 +13,7 @@ export default {
     const sel = async list => { for (const i of list) await h.act('tog', i); };
     const pick = v => h.act('pick', v);
     await h.act('newg'); await h.set('#nn', 'vs Avanzata'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.snap('nuova-partita-semplice');
-    await h.act('nfr', 'a'); await h.snap('nuova-partita-avanzata');
+    await h.act('nfr', 'a'); await h.snap('nuova-partita-avanzata'); await h.act('nfsl', 'l'); await h.snap('nuova-partita-lato-sinistra'); await h.act('nfsl', 'r');
     await h.act('nfr', 's'); await h.snap('nuova-partita-di-nuovo-semplice');
     await h.act('nfr', 'a'); await h.act('nfc'); await h.tick(15000); await h.snap('partita-creata');
 
@@ -61,7 +61,7 @@ export default {
     await h.act('tab', 'stats'); await h.snap('dati-partita-semplice');
     await h.act('av_sw', 'a'); await h.snap('dati-partita-avanzata');
     await h.act('av_fld', 'L+'); await h.act('av_fld', 'Z+'); await h.act('av_fld', 'W-'); await h.act('av_fld', 'H+'); await h.snap('dati-partita-campo-modificato');
-    await h.act('av_fld', 'L-'); await h.act('av_fld', 'Z-'); await h.act('av_fld', 'W+'); await h.act('av_fld', 'H-'); await h.act('av_fld', 'R'); await h.snap('dati-partita-campo-standard');
+    await h.act('av_fld', 'L-'); await h.act('av_fld', 'Z-'); await h.act('av_fld', 'W+'); await h.act('av_fld', 'H-'); await h.act('av_fld', 'R'); await h.snap('dati-partita-campo-standard'); await h.act('av_sl', 'l'); await h.snap('dati-partita-lato-sinistra'); await h.act('av_sl', 'r');
     await h.act('av_ty', '1'); await h.snap('dati-partita-tipo-lancio');
     await h.act('tab', 'game');
     await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await pick('in'); await h.act('def'); await pick(I[4]); await pick('n'); await h.snap('meta5-tipo-lancio-riga');
@@ -83,7 +83,7 @@ export default {
     assert.ok(wr.length >= 2, 'righe che vanno a capo: ' + wr.length);
     for (const r of wr) { assert.equal(r.fw, 'wrap'); assert.equal(r.over, false); }
     // esportazione dei dati delle analisi: un file per tocco, separatore scelto (Excel italiano o internazionale)
-    await h.act('open', 'anex'); await h.snap('analisi-esporta');
+    await h.snap('analisi-esporta');
     await h.act('an_sp', ','); await h.snap('analisi-esporta-internazionale'); await h.act('an_sp', ';');
     for (const k of ['sta', 'eve', 'pas', 'pos', 'jso']) { await h.act('an_ex', k); await h.tick(300); }
     await h.snap('analisi-esporta-fatto');

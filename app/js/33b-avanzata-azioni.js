@@ -3,7 +3,7 @@
    ha il disco — dice chi ce l'ha. Goal, turnover, difesa, errore avversario e pull restano le azioni di sempre: qui si aggiungono solo id, tempo e posizione (trkSnap/trkAfter). */
 import {UI} from './00a-stato.js';
 import {toast} from './21-avvisi.js';
-import {trkFldSet, trkHold, trkLive, trkPend, trkSwitch, trkTySet} from './05a-avanzata-stato.js';
+import {trkFldSet, trkHold, trkLive, trkPend, trkSideSet, trkSwitch, trkTySet} from './05a-avanzata-stato.js';
 import {pick} from './06-regole-partita.js';
 import {trkEnc, trkStamp, trkUnscr, trkZona, TRK_TIPI} from './27a-avanzata-modello.js';
 
@@ -13,6 +13,7 @@ export function trkAct(a, v, b, ev, g) {
   if (a === 'av_sw') { const m = trkSwitch(g, v === 'a' ? 'a' : 's'); if (m) toast(m); return; }
   if (a === 'av_fld') { trkFldSet(g, String(v)); return; }
   if (a === 'av_ty') { trkTySet(g, String(v)); return; }
+  if (a === 'av_sl') { trkSideSet(g, String(v)); return; }
   if (!trkLive(g)) return;
   const T = trkPend(g);
   if (a === 'av_f') {

@@ -126,12 +126,45 @@ function anRadar(R, sel) {
   return `<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">${s}</svg><div class="mu fs13">${leg}</div><div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti (non è un punteggio). Valori e campione in «Barre».</div>`;
 }
 
+/* ---- radar del singolo giocatore, rispetto ai compagni (scheda del giocatore) ----
+   b = la partita (anche filtrata) oppure le statistiche generali (b.gm): i compagni sono i giocatori che hanno giocato almeno una meta lì dentro. Ogni asse va da 0 al valore più alto fra i compagni
+   (è una scala, non un voto); la linea tratteggiata è la media degli altri compagni. Si tengono solo le categorie su cui qualcuno ha un dato; con meno di 3 categorie o meno di 2 giocatori non si disegna. */
+const RAX = ['g', 'a', 'df', 'tc', 'cmp', 'ric', 'adv'], RSH = {g: 'Goal', a: 'Assist', df: 'Difese', tc: 'Tocchi', cmp: 'Compl.', ric: 'Presa', adv: 'Avanz.'};
+const RLB = {g: 'Goal per meta', a: 'Assist per meta', df: 'Difese per meta', tc: 'Tocchi per meta', cmp: 'Lanci completati', ric: 'Presa', adv: 'Avanzamento medio'};
+export function anPlayerRadar(id, b) {
+  const all = stats(b), rows = all.filter(r => r.pt > 0), ids = rows.map(r => r.id), me = ids.indexOf(id);
+  if (rows.length < 2 || me < 0) return '';
+  const P = trkStatAll((b.gm || [b]).filter(g => g.points.length || g.cur)).P;
+  const axes = trkCmp(all, P, ids).filter(r => RAX.includes(r.k)).map(r => {
+    const vs = r.vals.map(x => x.v), known = vs.filter(v => v != null), mx = Math.max(0, ...known), mine = vs[me], oth = vs.filter((v, i) => i !== me && v != null);
+    return {r, mine, mx, avg: oth.length ? oth.reduce((a, c) => a + c, 0) / oth.length : null, rank: mine == null ? null : 1 + known.filter(v => v > mine).length, n: known.length};
+  }).filter(a => a.mx > 0);
+  if (axes.length < 3) return '';
+  const n = axes.length, cx = 50, cy = 50, rad = 32, pt = (i, f) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * rad * f, cy + Math.sin(a) * rad * f]; };
+  const poly = (f, cls) => `<polygon class="${cls}" points="${axes.map((a, i) => pt(i, f(a)).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`;
+  let s = [0.5, 1].map(f => `<polygon class="rg" points="${axes.map((_, i) => pt(i, f).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`).join('');
+  s += axes.map((a, i) => { const p = pt(i, 1), q = pt(i, 1.24); return `<line class="rg" x1="50" y1="50" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/><text class="rl" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}">${RSH[a.r.k]}</text>`; }).join('');
+  s += poly(a => a.avg == null ? 0 : Math.max(0, a.avg) / a.mx, 'rpa') + poly(a => a.mine == null ? 0 : Math.max(0, a.mine) / a.mx, 'rp rp0');
+  const fmtv = (r, v) => v == null ? '–' : r.kind === 'pct' ? aPc(v) : r.kind === 'avg' ? dec(v, 1) + ' m' : dec(v, 2);
+  const tr = axes.map(a => `<tr><td>${RLB[a.r.k]}</td><td><b>${fmtv(a.r, a.mine)}</b></td><td class="mu">${fmtv(a.r, a.avg)}</td><td class="mu">${a.rank == null ? '–' : a.rank + '° su ' + a.n}</td></tr>`).join('');
+  const where = b.gm ? 'nelle partite incluse' : 'in questa partita';
+  return `<h2>Rispetto ai compagni</h2><div class="card"><div class="mu fs13 mb6">Il giocatore (pieno) e la media degli altri compagni (tratteggio) ${where}: ${rows.length} giocatori che hanno giocato almeno una meta. Ogni asse va da 0 al valore più alto fra i compagni: è una scala, non un voto.</div>
+  <svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar del giocatore rispetto ai compagni ${where}">${s}</svg>
+  <div class="mu fs13 tc"><span class="rk0">■</span> ${esc(nm(id))} · <span class="rka">┄</span> media dei compagni</div>
+  <div class="wrap mt6"><table class="cmp rdt"><tr><th></th><th>Valore</th><th>Compagni</th><th>Posto</th></tr>${tr}</table></div></div>`;
+}
+
 /* ---- esportazioni: un file per tocco (il foglio di condivisione di iPhone vuole il gesto dell'utente) ---- */
 export function anExpHtml() {
   const sp = UI.AN.sp === ',' ? ',' : ';';
   return `<div class="mu mb6">Si esporta ciò che stai guardando (partite, periodo e contesto scelti). Per ripristinare i dati usa il backup in Impostazioni.</div>
   <div class="mu">Formato dei numeri:</div><div class="row segc"><button data-a="an_sp" data-v=";" class="${sp === ';' ? 'on' : ''}">Excel italiano (;)</button><button data-a="an_sp" data-v="," class="${sp === ',' ? 'on' : ''}">Internazionale (,)</button></div>
   <div class="grid mt8">${TRK_EXP.map(k => `<button data-a="an_ex" data-v="${k}">⬇ ${TRK_EXPL[k]}</button>`).join('')}</div>`;
+}
+/* i file con i dati delle analisi stanno nella sezione «Esporta» (vedi expCard in 12-vista-statistiche.js); b come per anHtml; '' se non c'è nessun possesso tracciato */
+export function anExpSection(b) {
+  if (!b || !trkStatAll((b.gm || [b]).filter(g => g.points.length || g.cur)).T.cov.tr) return '';
+  return `<div class="mt12"><b>Dati per analisi (Excel, JSON)</b></div>${anExpHtml()}`;
 }
 /* b = una partita (anche filtrata) oppure le statistiche generali (b.gm); '' se non c'è nessun possesso tracciato */
 export function anHtml(b) {
@@ -140,7 +173,6 @@ export function anHtml(b) {
   const rows = stats(b), single = !b.gm && S.gid && b.id === S.gid;
   return `<h2 class="advh">🗺 Avanzate · analisi sul campo</h2>
   <div class="card swc">${aHd('anhm', '🔥 Heat map')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, R.P, rows)}</div>` : ''}</div>
-  <div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${single ? anPlayHtml(b) : '<p class="mu">Il play-by-play si vede dalla singola partita.</p>'}</div>` : ''}</div>
-  <div class="card swc">${aHd('ancp', '⚖ Confronto giocatori')}${OPEN.ancp ? `<div class="mt8">${anCompareHtml(rows, R.P)}</div>` : ''}</div>
-  <div class="card swc">${aHd('anex', '📤 Esporta dati')}${OPEN.anex ? `<div class="mt8">${anExpHtml()}</div>` : ''}</div>`;
+  ${single ? `<div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${anPlayHtml(b)}</div>` : ''}</div>` : ''}
+  <div class="card swc">${aHd('ancp', '⚖ Confronto giocatori')}${OPEN.ancp ? `<div class="mt8">${anCompareHtml(rows, R.P)}</div>` : ''}</div>`;
 }

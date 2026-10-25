@@ -14,7 +14,7 @@ import {trkHeat} from './27d-avanzata-analisi.js';
 import {cmpData, genData, genRows, locData, majData} from './27-statistiche-avanzate.js';
 import {srt} from './35-vista-tabella-giocatori.js';
 /* heat map (turnover o difese) di una partita avanzata: i dati stanno in data-d (il PDF la disegna con rettangoli), l'anteprima mostra lo stesso disegno in SVG. '' se la partita non ha eventi con posizione. */
-const HMC={to:[214,51,35],blk:[10,95,194]};
+const HMC={to:[230,126,0],blk:[10,95,194]};
 function hmSec(g,H,k,label){
  const h=trkHeat([g],{k,nx:16,ny:8});if(!h.n)return '';
  const f=trkFld(g),c=HMC[k],z=f.Z/f.L*100,d=JSON.stringify({c:h.cells,mx:h.max,n:h.n,t:h.tot,L:f.L,W:f.W,Z:f.Z,col:c}),fw=100,fh=100*f.W/f.L,cw=fw/16,ch=fh/8;

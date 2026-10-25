@@ -196,9 +196,26 @@ test('play-by-play: elenco delle mete, testo di ogni passo, passi futuri attenua
   act('an_pl', null); assert.match(hh(), /⏸ Pausa/);
 });
 
-test('play-by-play: dalle statistiche generali si rimanda alla singola partita', APP_ONLY, () => {
+test('play-by-play: nelle statistiche generali la voce non c\'è (solo dalla singola partita)', APP_ONLY, () => {
   load([mkG('g1', G1.points), mkG('g2', G1.points)]); reset(); app.ev('OPEN.anpb=true');
-  assert.match(app.ev('anHtml(agg())'), /Il play-by-play si vede dalla singola partita/);
+  const h = app.ev('anHtml(agg())'); assert.doesNotMatch(h, /Play-by-play/); assert.match(h, /Heat map/); assert.match(h, /Confronto giocatori/);
+  load([mkG('g1', G1.points)]); reset(); assert.match(app.ev('anHtml(G())'), /Play-by-play/);
+});
+
+test('radar del giocatore rispetto ai compagni: sulla partita singola o sulle partite incluse; scala dal migliore dei compagni, media degli altri, posto in classifica', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset();
+  const h = app.ev("anPlayerRadar('a',fv(G()))");
+  assert.match(h, /Rispetto ai compagni/); assert.match(h, /in questa partita/); assert.match(h, /<svg class="radar"/);
+  assert.match(h, /<polygon class="rpa"/); assert.match(h, /<polygon class="rp rp0"/);                       // media dei compagni tratteggiata e giocatore pieno
+  assert.match(h, /<text class="rl"[^>]*>Goal</); assert.match(h, /<text class="rl"[^>]*>Tocchi</); assert.match(h, /<text class="rl"[^>]*>Avanz\.</);
+  assert.match(h, /<td>Tocchi per meta<\/td><td><b>1,00<\/b><\/td>/); assert.match(h, /\d° su \d/);
+  assert.doesNotMatch(h, /NaN|Infinity|undefined/);
+  assert.equal(app.ev("anPlayerRadar('zzz',fv(G()))"), '');                                                // giocatore che non c'è: niente
+  load([mkG('g1', G1.points), mkG('g2', G1.points)]); reset();
+  const g2 = app.ev("anPlayerRadar('a',agg())"); assert.match(g2, /nelle partite incluse/);                // statistiche generali: tutte le partite incluse
+  load([mkG('g3', [pt('O', [E.goal('a', 'b', 'n')], null)])]); reset();
+  assert.equal(app.ev("anPlayerRadar('a',fv(G()))"), '');                                                  // partita semplice con un solo goal: meno di 3 categorie con dati → niente radar
+  load([mkG('g1', G1.points)]); reset(); app.ev("UI.PLY='a'"); assert.match(app.ev('playerHtml()'), /Rispetto ai compagni/); app.ev('UI.PLY=null');   // la scheda del giocatore ha il radar
 });
 
 test('confronto: scelta, barre con valori e campione, «pochi dati», radar con una forma per giocatore; mai un punteggio complessivo', APP_ONLY, () => {

@@ -164,10 +164,14 @@ test('esportazione dalle statistiche generali: più partite, una colonna con il 
   assert.equal(new Set(r.slice(1).map(x => x[0])).size, 2); assert.equal(r.length - 1, 2 * 7);
 });
 
-test('la scheda «Esporta dati» compare nella vista Avanzate, chiusa; aperta mostra formato e i cinque file', APP_ONLY, () => {
-  load([mkG('g1', 'Prova', G1.points)]); app.ev('delete OPEN.anex'); let h = app.ev('anHtml(G())'); assert.match(h, /data-v='anex' aria-expanded="false"/); assert.doesNotMatch(h, /an_ex/);
-  app.ev('OPEN.anex=true'); h = app.ev('anHtml(G())'); assert.equal((h.match(/data-a="an_ex"/g) || []).length, 5); assert.match(h, /Excel italiano \(;\)/); assert.match(h, /Per ripristinare i dati usa il backup/);
-  app.ev('delete OPEN.anex');
+test('i file dei dati stanno nella sezione «Esporta» (non più sotto le analisi): formato e i cinque file; solo se ci sono passaggi registrati', APP_ONLY, () => {
+  load([mkG('g1', 'Prova', G1.points)]);
+  let h = app.ev('anHtml(G())'); assert.doesNotMatch(h, /an_ex|Esporta dati/);                                      // le analisi non hanno più la scheda di esportazione
+  h = app.ev('expCard(G().id,true,fv(G()))'); assert.match(h, /<h2 id="exh">Esporta<\/h2>/); assert.match(h, /data-a="pdf"/);
+  assert.equal((h.match(/data-a="an_ex"/g) || []).length, 5); assert.match(h, /Excel italiano \(;\)/); assert.match(h, /Per ripristinare i dati usa il backup/);
+  assert.match(app.ev('statsHtml(G())'), /Dati per analisi \(Excel, JSON\)/);                                         // e compare davvero nella pagina delle statistiche
+  assert.doesNotMatch(app.ev('expCard(G().id,true)'), /an_ex/);                                                     // senza dati da esportare non c'è
+  load([mkG('g2', 'Semplice', [pt('O', [E.goal('a', 'b', 'n')], null)])]); assert.doesNotMatch(app.ev('expCard(G().id,true,fv(G()))'), /an_ex/);   // partita semplice: solo PDF e testo
 });
 
 test('azioni dell\'app: il formato accetta solo «;» o «,»; le statistiche generali escludono le partite senza mete; i nomi restano come scritti (anche con «#»)', APP_ONLY, async () => {

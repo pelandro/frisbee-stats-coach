@@ -613,3 +613,28 @@
 **Motivo:** Grafica del campo (erba a fasce, bordo, disco, mirino), heat map sfumata con legenda e barra zone, play-by-play con passi numerati, cartellini e elenco toccabile
 - istantanee cambiate o nuove: 48/72 · rimosse: 9
 - 05_meta1-iniziata, 06_meta1-punto-scelto, 07_meta1-portatore, 08_meta1-passaggio-1, 09_meta1-passaggio-senza-posizione, 10_meta1-passaggio-solo-arrivo, 11_meta1-punto-tolto, 12_meta1-non-ricordo, 13_meta1-chi-ha-il-disco, 14_meta1-lanciatore-a-mano, 15_campo-lato-opposto, 16_campo-verticale, 17_campo-verticale-punto, 18_campo-orizzontale, 19_meta1-cambia-portatore-attivo, 20_meta1-cambia-portatore-spento, 21_meta1-goal-scelta-marcatore, 22_meta1-goal-tipo-assist, 24_meta2-iniziata, 25_meta2-pull, 26_meta2-difesa, 27_meta2-passaggio, 28_meta2-turnover-tipo, 29_meta2-turnover-chi-ha-sbagliato, 30_meta2-turnover-presa, 31_meta2-errore-avversario, 34_meta4-turnover-avanzato, 47_meta5-tipo-lancio-riga, 48_meta5-tipo-scelto, 49_meta5-punto-in-end-zone-avversaria, 50_meta5-meta-con-un-tocco, 56_analisi-mappa, 57_analisi-mappa-partenze-di-un-giocatore, 58_analisi-mappa-mete, 59_analisi-mappa-assist, 60_analisi-mappa-difese, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, …
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Scelta del lato di partenza, play-by-play solo da partita singola, esporta dati nella sezione Esporta, radar del giocatore, colori coerenti (turnover arancione, goal verde, difese blu)
+- istantanee cambiate o nuove: 73/74 · rimosse: 70
+- 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 04_nuova-partita-di-nuovo-semplice, 05_partita-creata, 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 24_meta1-goal, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 38_modifica-meta4, 39_modifica-passaggio-ricevitore, 40_modifica-passaggio-lanciatore, 41_modifica-passaggio-fatto, …
+
+## 2026-10-25 · s13-cambio-modalita
+**Motivo:** Scelta del lato di partenza, play-by-play solo da partita singola, esporta dati nella sezione Esporta, radar del giocatore, colori coerenti (turnover arancione, goal verde, difese blu)
+- istantanee cambiate o nuove: 3/16
+- 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-25 · s15-archivio-compresso
+**Motivo:** Scelta del lato di partenza, play-by-play solo da partita singola, esporta dati nella sezione Esporta, radar del giocatore, colori coerenti (turnover arancione, goal verde, difese blu)
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-10-25 · s2-mixed-live
+**Motivo:** Scelta del lato di partenza, play-by-play solo da partita singola, esporta dati nella sezione Esporta, radar del giocatore, colori coerenti (turnover arancione, goal verde, difese blu)
+- istantanee cambiate o nuove: 1/81
+- 69_scheda-giocatore
+
+## 2026-10-25 · s3-eventi-squadre-generali
+**Motivo:** Scelta del lato di partenza, play-by-play solo da partita singola, esporta dati nella sezione Esporta, radar del giocatore, colori coerenti (turnover arancione, goal verde, difese blu)
+- istantanee cambiate o nuove: 1/62
+- 57_scheda-giocatore

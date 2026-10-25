@@ -468,24 +468,11 @@
 <th data-a="sort" data-v="p:uso" class="">Uso</th>
 <th data-a="sort" data-v="p:lt" class="">Lanci</th>
 <th data-a="sort" data-v="p:cmp" class="">Compl.</th>
-<th data-a="sort" data-v="p:rc" class="">Ric.</th>
+<th data-a="sort" data-v="p:rc" class="sorted">Ric. ▼</th>
 <th data-a="sort" data-v="p:rd" class="">Drop</th>
 <th data-a="sort" data-v="p:pre" class="">Presa</th>
 <th data-a="sort" data-v="p:hn" class="">Huck</th>
 <th data-a="sort" data-v="p:adv" class="">Avanz.</th>
-</tr>
-<tr>
-<td data-a="pl" data-v="p1" class="pname">#1 Anna</td>
-<td>4</td>
-<td>5</td>
-<td>28%</td>
-<td>3/3</td>
-<td>100%</td>
-<td>2</td>
-<td>1</td>
-<td>67%</td>
-<td>–</td>
-<td>17,8</td>
 </tr>
 <tr>
 <td data-a="pl" data-v="p6" class="pname">#6 Fabio</td>
@@ -494,11 +481,24 @@
 <td>17%</td>
 <td>2/3</td>
 <td>67%</td>
-<td>3</td>
+<td class="sorted">3</td>
 <td>0</td>
 <td>100%</td>
 <td>–</td>
 <td>-20,0</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p1" class="pname">#1 Anna</td>
+<td>4</td>
+<td>5</td>
+<td>28%</td>
+<td>3/3</td>
+<td>100%</td>
+<td class="sorted">2</td>
+<td>1</td>
+<td>67%</td>
+<td>–</td>
+<td>17,8</td>
 </tr>
 <tr>
 <td data-a="pl" data-v="p2" class="pname">#2 Bruno</td>
@@ -507,24 +507,11 @@
 <td>11%</td>
 <td>2/3</td>
 <td>67%</td>
-<td>2</td>
+<td class="sorted">2</td>
 <td>0</td>
 <td>100%</td>
 <td>–</td>
 <td>–</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p5" class="pname">#5 Elena</td>
-<td>4</td>
-<td>2</td>
-<td>11%</td>
-<td>3/3</td>
-<td>100%</td>
-<td>0</td>
-<td>0</td>
-<td>–</td>
-<td>–</td>
-<td>-10,1</td>
 </tr>
 <tr>
 <td data-a="pl" data-v="p3" class="pname">#3 Carla</td>
@@ -533,7 +520,7 @@
 <td>11%</td>
 <td>1/1</td>
 <td>100%</td>
-<td>2</td>
+<td class="sorted">2</td>
 <td>0</td>
 <td>100%</td>
 <td>–</td>
@@ -546,7 +533,7 @@
 <td>20%</td>
 <td>1/1</td>
 <td>100%</td>
-<td>2</td>
+<td class="sorted">2</td>
 <td>0</td>
 <td>100%</td>
 <td>–</td>
@@ -559,11 +546,24 @@
 <td>6%</td>
 <td>1/1</td>
 <td>100%</td>
-<td>1</td>
+<td class="sorted">1</td>
 <td>0</td>
 <td>100%</td>
 <td>–</td>
 <td>–</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p5" class="pname">#5 Elena</td>
+<td>4</td>
+<td>2</td>
+<td>11%</td>
+<td>3/3</td>
+<td>100%</td>
+<td class="sorted">0</td>
+<td>0</td>
+<td>–</td>
+<td>–</td>
+<td>-10,1</td>
 </tr>
 <tr>
 <td data-a="pl" data-v="p8" class="pname">#8 Hugo</td>
@@ -572,7 +572,7 @@
 <td>0%</td>
 <td>0/0</td>
 <td>–</td>
-<td>0</td>
+<td class="sorted">0</td>
 <td>0</td>
 <td>–</td>
 <td>–</td>
@@ -917,10 +917,10 @@
 </button>
 <div class="mt8">
 <div class="chips avy avw">
-<button class="chip pbm on" data-a="an_pp" data-v="0" aria-pressed="true">
+<button class="chip pbm alt" data-a="an_pp" data-v="0" aria-pressed="false">
 <i class="pbd win">
 </i>Meta 1 · 1–0</button>
-<button class="chip pbm alt" data-a="an_pp" data-v="1" aria-pressed="false">
+<button class="chip pbm on" data-a="an_pp" data-v="1" aria-pressed="true">
 <i class="pbd win">
 </i>Meta 2 · 2–0</button>
 <button class="chip pbm alt" data-a="an_pp" data-v="2" aria-pressed="false">
@@ -934,16 +934,14 @@
 </i>Meta 5 · 4–1</button>
 </div>
 <div class="pbh">
-<span class="pill us">
+<span class="pill them">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M4.5 12h14">
+<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
-<path d="M13 6l6 6-6 6">
-</path>
-</svg>Attacco</span>
-<span class="mu">Prima della meta 0–0 · dopo 1–0</span>
+</svg>Difesa</span>
+<span class="mu">Prima della meta 1–0 · dopo 2–0</span>
 </div>
-  <svg class="fld" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Ricostruzione della meta 1: passo 2 di 7">
+  <svg class="fld" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Ricostruzione della meta 2: passo 0 di 7">
 <defs>
 <marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
 <path class="fm" d="M0 0L6 3L0 6z">
@@ -978,85 +976,419 @@
 </rect>
 <text class="fzt fzta" x="91" y="18.5" font-size="3.2" transform="rotate(-90 91 18.5)">SEGNIAMO</text>
 <text class="fzt fztd" x="9" y="18.5" font-size="3.2" transform="rotate(-90 9 18.5)">DIFENDIAMO</text>
-<line class="fpc" x1="12" y1="18.4" x2="29.8" y2="12.8">
-</line>
-<line class="fp fold" x1="12" y1="18.4" x2="29.8" y2="12.8" marker-end="url(#fah)">
-</line>
-<g class="fbd ">
-<circle cx="29.8" cy="12.8" r="1.5">
-</circle>
-<text x="29.8" y="12.8" font-size="1.9">1</text>
-</g>
 </svg>
-  <div class="pbp" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="2">
-<i style="width:29%">
+  <div class="pbp" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+<i style="width:0%">
 </i>
 </div>
   <div class="row mt6 pbc">
-<button data-a="an_ps" data-v="r" aria-label="Dall'inizio">⏮</button>
-<button data-a="an_ps" data-v="b" aria-label="Passo indietro">◀</button>
+<button data-a="an_ps" data-v="r" aria-label="Dall'inizio" disabled="">⏮</button>
+<button data-a="an_ps" data-v="b" aria-label="Passo indietro" disabled="">◀</button>
 <button data-a="an_ps" data-v="n" aria-label="Passo avanti">▶</button>
 <button data-a="an_ps" data-v="e" aria-label="Alla fine">⏭</button>
 <button data-a="an_pl" aria-pressed="false">⏵ Riproduci</button>
 </div>
-  <div class="mu fs13 mt4">Passo 2 di 7. Tocca un passo dell'elenco per andarci. Dove la posizione manca il passo c'è ma non si disegna nulla.</div>
+  <div class="mu fs13 mt4">Passo 0 di 7. Tocca un passo dell'elenco per andarci. Dove la posizione manca il passo c'è ma non si disegna nulla.</div>
 <div class="mt6 pbl">
-<div class="pbg">🥏 Noi col disco · possesso 1</div>
-<button class="pt pbr t-ps" data-a="an_pj" data-v="0">
+<div class="pbg">Inizio meta</div>
+<button class="pt pbr t-pull pbfut" data-a="an_pj" data-v="0">
 <span class="pbn">1</span>
-<span class="pbx">#1 Anna → #2 Bruno</span>
+<span class="pbx">Pull di #8 Hugo</span>
 <span class="pbt mu">0:00</span>
 </button>
-<button class="pt pbr t-ps pbcur" data-a="an_pj" data-v="1" aria-current="step">
+<div class="pbg">🛡 Disco avversario · possesso 1</div>
+<button class="pt pbr t-def pbfut" data-a="an_pj" data-v="1">
 <span class="pbn">2</span>
-<span class="pbx">#2 Bruno → #3 Carla</span>
+<span class="pbx">Difesa di #5 Elena</span>
 <span class="pbt mu">0:00</span>
 </button>
+<div class="pbg">🥏 Noi col disco · possesso 2</div>
 <button class="pt pbr t-ps pbfut" data-a="an_pj" data-v="2">
 <span class="pbn">3</span>
-<span class="pbx">#3 Carla → #4 Dario</span>
-<span class="pbt mu">0:00</span>
-</button>
-<button class="pt pbr t-ps pbfut" data-a="an_pj" data-v="3">
-<span class="pbn">4</span>
-<span class="pbx">#4 Dario → Non ricordo</span>
-<span class="pbt mu">0:00</span>
-</button>
-<button class="pt pbr t-ps pbfut" data-a="an_pj" data-v="4">
-<span class="pbn">5</span>
 <span class="pbx">#5 Elena → #6 Fabio</span>
 <span class="pbt mu">0:00</span>
 </button>
+<button class="pt pbr t-to pbfut" data-a="an_pj" data-v="3">
+<span class="pbn">4</span>
+<span class="pbx">↻ #1 Anna – errore di presa (lancio di #6 Fabio)</span>
+<span class="pbt mu">0:00</span>
+</button>
+<div class="pbg">🛡 Disco avversario · possesso 3</div>
+<button class="pt pbr t-def pbfut" data-a="an_pj" data-v="4">
+<span class="pbn">5</span>
+<span class="pbx">Errore avversario</span>
+<span class="pbt mu">0:00</span>
+</button>
+<div class="pbg">🥏 Noi col disco · possesso 4</div>
 <button class="pt pbr t-ps pbfut" data-a="an_pj" data-v="5">
 <span class="pbn">6</span>
-<span class="pbx">#6 Fabio → #7 Giulia</span>
+<span class="pbx">#1 Anna → #2 Bruno</span>
 <span class="pbt mu">0:00</span>
 </button>
 <button class="pt pbr t-goal pbfut" data-a="an_pj" data-v="6">
 <span class="pbn">7</span>
-<span class="pbx">🎯 Goal di #1 Anna (assist #7 Giulia)</span>
+<span class="pbx">🎯 Goal di #3 Carla (assist #2 Bruno)</span>
 <span class="pbt mu">0:00</span>
 </button>
 </div>
 </div>
 </div>
   <div class="card swc">
-<button class="hdb" data-a="open" data-v="ancp" aria-expanded="false">
+<button class="hdb" data-a="open" data-v="ancp" aria-expanded="true">
 <span>⚖ Confronto giocatori</span>
 <svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M1.5 1.5l5.5 5 5.5-5">
 </path>
 </svg>
 </button>
+<div class="mt8">
+<div class="mu mb6">Scegli da 2 a 4 giocatori. Ogni valore mostra i casi su cui si basa; non c'è nessun punteggio complessivo.</div>
+<div class="chips avy avw">
+<button class="chip on" data-a="an_cp" data-v="p1" aria-pressed="true">#1 Anna</button>
+<button class="chip on" data-a="an_cp" data-v="p2" aria-pressed="true">#2 Bruno</button>
+<button class="chip on" data-a="an_cp" data-v="p3" aria-pressed="true">#3 Carla</button>
+<button class="chip alt" data-a="an_cp" data-v="p4" aria-pressed="false">#4 Dario</button>
+<button class="chip alt" data-a="an_cp" data-v="p6" aria-pressed="false">#6 Fabio</button>
+<button class="chip alt" data-a="an_cp" data-v="p7" aria-pressed="false">#7 Giulia</button>
+<button class="chip alt" data-a="an_cp" data-v="p5" aria-pressed="false">#5 Elena</button>
+<button class="chip alt" data-a="an_cp" data-v="p8" aria-pressed="false">#8 Hugo</button>
 </div>
-  <div class="card swc">
-<button class="hdb" data-a="open" data-v="anex" aria-expanded="false">
-<span>📤 Esporta dati</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
+<div class="row segc mt8">
+<button data-a="an_cm" data-v="b" class="on">Barre</button>
+<button data-a="an_cm" data-v="r" class="">Radar</button>
+</div>
+<div class="mu fs13 mt6">Le barre sono in proporzione al valore più alto fra i giocatori scelti, per ogni riga.</div>
+<div class="card">
+<b>Goal per meta</b>
+<div class="kpi">
+<div class="kl">#1 Anna<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,40</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#2 Bruno<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,00</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:0%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#3 Carla<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,20</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:50%">
+</i>
+</div>
+</div>
+</div>
+<div class="card">
+<b>Assist per meta</b>
+<div class="kpi">
+<div class="kl">#1 Anna<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,00</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:0%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#2 Bruno<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,20</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#3 Carla<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,00</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:0%">
+</i>
+</div>
+</div>
+</div>
+<div class="card">
+<b>Difese per meta</b>
+<div class="kpi">
+<div class="kl">#1 Anna<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,00</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:0%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#2 Bruno<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,00</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:0%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#3 Carla<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,00</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:0%">
+</i>
+</div>
+</div>
+</div>
+<div class="card">
+<b>Turnover per meta</b>
+<div class="kpi">
+<div class="kl">#1 Anna<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,20</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#2 Bruno<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,20</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#3 Carla<small>5 mete</small>
+</div>
+<div class="kv">
+<b>0,00</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:0%">
+</i>
+</div>
+</div>
+</div>
+<div class="card">
+<b>Tocchi per meta</b>
+<div class="kpi">
+<div class="kl">#1 Anna<small>4 mete</small>
+</div>
+<div class="kv">
+<b>1,25</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#2 Bruno<small>4 mete</small>
+</div>
+<div class="kv">
+<b>0,50</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:40%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#3 Carla<small>4 mete</small>
+</div>
+<div class="kv">
+<b>0,50</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:40%">
+</i>
+</div>
+</div>
+</div>
+<div class="card">
+<b>Lanci completati</b>
+<div class="kpi">
+<div class="kl">#1 Anna<small>3 lanci · pochi dati</small>
+</div>
+<div class="kv">
+<b>100%</b>
+<span>3 su 3</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#2 Bruno<small>3 lanci · pochi dati</small>
+</div>
+<div class="kv">
+<b>67%</b>
+<span>2 su 3</span>
+</div>
+<div class="bar">
+<i style="width:67%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#3 Carla<small>1 lancio · pochi dati</small>
+</div>
+<div class="kv">
+<b>100%</b>
+<span>1 su 1</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+</div>
+<div class="card">
+<b>Presa (ricezioni su ricezioni + drop)</b>
+<div class="kpi">
+<div class="kl">#1 Anna<small>3 lanci diretti a lui · pochi dati</small>
+</div>
+<div class="kv">
+<b>67%</b>
+<span>2 su 3</span>
+</div>
+<div class="bar">
+<i style="width:67%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#2 Bruno<small>2 lanci diretti a lui · pochi dati</small>
+</div>
+<div class="kv">
+<b>100%</b>
+<span>2 su 2</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#3 Carla<small>2 lanci diretti a lui · pochi dati</small>
+</div>
+<div class="kv">
+<b>100%</b>
+<span>2 su 2</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+</div>
+<div class="card">
+<b>Avanzamento medio dei lanci completati (m)</b>
+<div class="kpi">
+<div class="kl">#1 Anna<small>1 lancio completato con posizione · pochi dati</small>
+</div>
+<div class="kv">
+<b>17,8 m</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:100%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#2 Bruno<small>0 lanci completati con posizione</small>
+</div>
+<div class="kv">
+<b>–</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:0%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">#3 Carla<small>0 lanci completati con posizione</small>
+</div>
+<div class="kv">
+<b>–</b>
+<span>
+</span>
+</div>
+<div class="bar">
+<i style="width:0%">
+</i>
+</div>
+</div>
+</div>
+</div>
 </div>
 </div>
 <h2 id="lnh">Combinazioni di linea</h2>
@@ -1143,6 +1475,42 @@
 <path d="M5.5 15.5h-.5A1.5 1.5 0 0 1 3.5 14V5A1.5 1.5 0 0 1 5 3.5h9A1.5 1.5 0 0 1 15.5 5v.5">
 </path>
 </svg>Copia come testo</button>
+</div>
+<div class="mt12">
+<b>Dati per analisi (Excel, JSON)</b>
+</div>
+<div class="mu mb6">Si esporta ciò che stai guardando (partite, periodo e contesto scelti). Per ripristinare i dati usa il backup in Impostazioni.</div>
+  <div class="mu">Formato dei numeri:</div>
+<div class="row segc">
+<button data-a="an_sp" data-v=";" class="on">Excel italiano (;)</button>
+<button data-a="an_sp" data-v="," class="">Internazionale (,)</button>
+</div>
+  <div class="grid mt8">
+<button data-a="an_ex" data-v="sta">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Statistiche per giocatore (CSV)</button>
+<button data-a="an_ex" data-v="eve">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Eventi (CSV)</button>
+<button data-a="an_ex" data-v="pas">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Passaggi con posizioni (CSV)</button>
+<button data-a="an_ex" data-v="pos">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Possessi (CSV)</button>
+<button data-a="an_ex" data-v="jso">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Dati strutturati (JSON)</button>
 </div>
 </div>
 <div class="card swc">
@@ -1238,6 +1606,11 @@
 <button data-a="av_fld" data-v="H-" class="stb" aria-label="Soglia huck: meno">−</button>
 <b style="flex:none;min-width:64px;text-align:center">35 m</b>
 <button data-a="av_fld" data-v="H+" class="stb" aria-label="Soglia huck: più">+</button>
+</div>
+<b class="lb">Prima meta: segniamo nella end zone</b>
+<div class="row segc">
+<button data-a="av_sl" data-v="l" class="">⬅ A sinistra</button>
+<button data-a="av_sl" data-v="r" class="on">A destra ➡</button>
 </div>
 <b class="lb">Tipo di lancio</b>
 <div class="row segc">
@@ -1473,7 +1846,7 @@
 
 [rep]
 
-[toast] 
+[toast] File pronto ✓
 [menu] 
 [body] tbm
 [html] 

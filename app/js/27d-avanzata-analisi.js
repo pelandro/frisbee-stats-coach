@@ -13,7 +13,7 @@ export const TRK_HKL = {arr: 'Prese', dep: 'Lanci (partenze)', lanci: 'Lanci', g
 export const TRK_HKD = {
   arr: 'Prese: dove viene preso il disco (arrivo dei lanci completati). Per un giocatore, dove prende il disco lui.',
   dep: 'Lanci: da dove si lancia (la partenza di tutti i lanci, completati o no).',
-  lanci: 'Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Bianche = completati, rosse = non riusciti.',
+  lanci: 'Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Bianche = completati, arancioni = non riusciti (come i turnover).',
   goal: 'Mete: dove è stata fatta la meta, cioè il punto in cui chi segna prende il disco.',
   ass: 'Assist: da dove è partito il lancio dell\'assist (non dove ha segnato chi riceve: quello è in «Mete»).',
   to: 'Turnover: dove finisce il lancio sbagliato o cade il disco.',
