@@ -533,3 +533,43 @@
 **Motivo:** Tolti S.pf e l'accesso con codice (otp: scenario s11 senza il passo 7c); sparo automatico (soglia 35 m), «dove» del turnover automatico, intercetto avversario tra le cause di turnover; statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte le colonne TO centro/meta (anche nel PDF); s12: goal a 80% del campo e turnover di presa con «dove» automatico; stato finale senza il campo pf
 - istantanee cambiate o nuove: 2/15
 - 06_conferma-ripristino, 07_annulla-torna-all-elenco
+
+## 2026-10-25 · s10-memoria-piena
+**Motivo:** Comandi campo compatti (icone), ⏱ non va a capo, cambio campo automatico a ogni meta, aiuto 'Da computer', avviso spazio
+- istantanee cambiate o nuove: 6/10
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 06_dati-piu-recenti-trovati, 07_tocco-fuori-non-chiude, 08_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 09_di-nuovo-dati-piu-recenti, 10_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-10-25 · s12-avanzata
+**Motivo:** Comandi campo compatti (icone), ⏱ non va a capo, cambio campo automatico a ogni meta, aiuto 'Da computer', avviso spazio
+- istantanee cambiate o nuove: 46/68
+- 05_meta1-iniziata, 06_meta1-punto-scelto, 07_meta1-portatore, 08_meta1-passaggio-1, 09_meta1-passaggio-senza-posizione, 10_meta1-passaggio-solo-arrivo, 11_meta1-punto-tolto, 12_meta1-non-ricordo, 13_meta1-chi-ha-il-disco, 14_meta1-lanciatore-a-mano, 15_campo-lato-opposto, 16_campo-verticale, 17_campo-verticale-punto, 18_campo-orizzontale, 19_meta1-cambia-portatore-attivo, 20_meta1-cambia-portatore-spento, 21_meta1-goal-scelta-marcatore, 22_meta1-goal-tipo-assist, 24_meta2-iniziata, 25_meta2-pull, 26_meta2-difesa, 27_meta2-passaggio, 28_meta2-turnover-tipo, 29_meta2-turnover-chi-ha-sbagliato, 30_meta2-turnover-presa, 31_meta2-errore-avversario, 34_meta4-turnover-avanzato, 47_meta5-tipo-lancio-riga, 48_meta5-tipo-scelto, 49_meta5-punto-in-end-zone-avversaria, 50_meta5-meta-con-un-tocco, 54_statistiche-avanzate, 55_statistiche-avanzate-legenda, 56_analisi-mappa, 57_analisi-mappa-partenze-di-un-giocatore, 58_analisi-mappa-difese, 59_analisi-play-passo-2, 60_analisi-play-fine, 61_analisi-play-riproduzione, 62_analisi-play-meta-2, …
+
+## 2026-10-25 · s13-cambio-modalita
+**Motivo:** Comandi campo compatti (icone), ⏱ non va a capo, cambio campo automatico a ogni meta, aiuto 'Da computer', avviso spazio
+- istantanee cambiate o nuove: 5/16
+- 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 10_meta3-iniziata
+
+## 2026-10-25 · s15-archivio-compresso
+**Motivo:** Comandi campo compatti (icone), ⏱ non va a capo, cambio campo automatico a ogni meta, aiuto 'Da computer', avviso spazio
+- istantanee cambiate o nuove: 2/4
+- 02_partite-dopo-il-ricaricamento, 04_partita-nuova-con-meta-in-corso
+
+## 2026-10-25 · s2-mixed-live
+**Motivo:** Comandi campo compatti (icone), ⏱ non va a capo, cambio campo automatico a ogni meta, aiuto 'Da computer', avviso spazio
+- istantanee cambiate o nuove: 1/81
+- 07_aiuto
+
+## 2026-10-25 · s3-eventi-squadre-generali
+**Motivo:** Comandi campo compatti (icone), ⏱ non va a capo, cambio campo automatico a ogni meta, aiuto 'Da computer', avviso spazio
+- istantanee cambiate o nuove: 14/62
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 21_nuova-partita-annullata
+
+## 2026-10-25 · s4-esporta-importa
+**Motivo:** Comandi campo compatti (icone), ⏱ non va a capo, cambio campo automatico a ogni meta, aiuto 'Da computer', avviso spazio
+- istantanee cambiate o nuove: 8/29
+- 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 17_importa-piu-file
+
+## 2026-10-25 · s9-copie-automatiche
+**Motivo:** Comandi campo compatti (icone), ⏱ non va a capo, cambio campo automatico a ogni meta, aiuto 'Da computer', avviso spazio
+- istantanee cambiate o nuove: 4/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8

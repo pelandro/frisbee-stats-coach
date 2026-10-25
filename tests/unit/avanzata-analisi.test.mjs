@@ -192,3 +192,20 @@ test('confronto: scelta, barre con valori e campione, «pochi dati», radar con 
   assert.equal((h.match(/<text class="rl"/g) || []).length, 6);
   act('an_cp', 'a'); assert.match(hh(), /Scegli almeno 2 giocatori/);
 });
+
+test('PDF di fine partita: mappa di calore di turnover e difese solo per la singola partita avanzata con posizioni (non per «tutte» né senza posizioni)', async () => {
+  const { loadApp } = await import('./helpers/load-original.mjs');
+  const { makeRoster } = await import('../fixtures/builders.mjs');
+  const app = loadApp(), roster = makeRoster(8), g = JSON.parse(JSON.stringify(G1));
+  g.roster = roster; g.rec = 'a'; g.rv = 1;
+  app.setS({ roster, games: [g], events: [], teams: [], gid: null, tab: 'home' });
+  const html = app.ev(`repDoc('g1')`);
+  const dat = [...html.matchAll(/data-k='hm' data-d="([^"]*)"/g)].map(m => JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')));
+  assert.equal(dat.length, 2, 'una mappa per i turnover e una per le difese');
+  assert.deepEqual(dat.map(d => d.n), [2, 1]);                                         // 2 turnover con posizione, 1 difesa
+  assert.ok(html.includes('Turnover · mappa di calore') && html.includes('Difese · mappa di calore'));
+  assert.equal((app.ev(`repDoc('all')`).match(/data-k='hm'/g) || []).length, 0);       // il report di tutte le partite non le ha
+  g.points.forEach(p => p.events.forEach(e => delete e.c));
+  app.setS({ roster, games: [g], events: [], teams: [], gid: null, tab: 'home' });
+  assert.equal((app.ev(`repDoc('g1')`).match(/data-k='hm'/g) || []).length, 0);        // senza posizioni niente sezione vuota
+});

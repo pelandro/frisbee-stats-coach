@@ -124,3 +124,8 @@
 **Motivo:** Statistiche avanzate: passaggi per giocatore sotto «Avanzate · giocatori», tolte TO centro/meta, soglia di sparo 35 m, colonna «Mete reg.»; s12 con il goal spostato e l'intercetto nel selettore
 - immagini cambiate o nuove: 7/99
 - [light] 31_avanzata-statistiche.png, [light] 32_avanzata-analisi.png, [dark] 31_avanzata-statistiche.png, [dark] 32_avanzata-analisi.png, [wide] 11_statistiche-avanzate.png, [wide] 31_avanzata-statistiche.png, [wide] 32_avanzata-analisi.png
+
+## 2026-10-25 · screenshot
+**Motivo:** Comandi campo in una riga di icone, ⏱ unito al tempo, campo girato dopo la prima meta
+- immagini cambiate o nuove: 13/99
+- [light] 01_home.png, [light] 03_menu-partita.png, [light] 27_avanzata-inizio.png, [light] 28_avanzata-passaggi.png, [light] 33_avanzata-tipo-assist.png, [dark] 01_home.png, [dark] 03_menu-partita.png, [dark] 27_avanzata-inizio.png, [dark] 28_avanzata-passaggi.png, [dark] 33_avanzata-tipo-assist.png, [wide] 27_avanzata-inizio.png, [wide] 28_avanzata-passaggi.png, [wide] 33_avanzata-tipo-assist.png

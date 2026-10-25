@@ -275,6 +275,15 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Statistiche**: «Avanzate · passaggi per giocatore» subito sotto «Avanzate · giocatori»; tolte le colonne TO centro/TO meta (restano la scheda «Turnover per zona di campo» e la mappa di calore); «Mete» dei passaggi diventa «Mete reg.».
 - **Verifica**: unitari completi, golden (baseline approvate con motivo), screenshot, sicurezza e PWA; nessun «test dei test».
 
+## Usabilità da computer, campo più compatto, PDF con mappe di calore (richiesta dell'utente; ramo `usabilita-pc-pdf`, non ancora pubblicata)
+- **Scheda «Passaggi» compatta**: i comandi del campo (chi ha il disco, togli punto, cambia lato, verticale/orizzontale) sono una sola riga di icone (con `title`/`aria-label`), così Goal e Turnover restano sopra la piega.
+- **Cambio campo automatico** (solo avanzata): a ogni meta si cambia l'end zone in cui si segna; dopo la pausa (half) si riparte nell'end zone opposta a quella di inizio partita (cioè si gira solo se l'half cade dopo un numero dispari di mete). Vale solo per il campo dal vivo: heatmap, play-by-play e statistiche restano sempre con l'attacco verso destra/alto. «Cambia lato» resta come correzione manuale; dopo un ricaricamento l'orientamento riparte da «r».
+- **Da computer**: trascinamento delle righe con il mouse e tasto destro (mostra «Elimina»); scorciatoie in partita G goal · T turnover · D difesa · M meta subita · P pull · U annulla (descritte in Aiuto → «Da computer»).
+- **⏱** unito al tempo nelle schede partita della home (`white-space:nowrap`).
+- **Avviso di spazio**: oltre il 70 % del tetto stimato (2,5 MB) compare una card nella Home e in Salvataggio che invita a esportare il backup e archiviare le stagioni vecchie.
+- **PDF di fine partita (singola partita)**: aggiunte le mappe di calore dei turnover e delle difese (disegnate con i primitivi del MiniPDF; assenti nel PDF «generali» e nelle partite senza posizioni).
+- **Verifica**: test unitari mirati (cambio campo, avviso di spazio, PDF), golden e screenshot con baseline approvate, prova in Chromium di tastiera/mouse e generazione reale del PDF.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
