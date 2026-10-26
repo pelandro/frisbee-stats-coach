@@ -15,4 +15,8 @@
 .fs13{font-size:var(--fs-lbl)}
 .hint{margin:0 var(--sp-1) var(--sp-2)}
 .card.warnc{border-color:var(--rd)}
+/* statistiche su tre livelli (27h): avviso di campione piccolo, segnalazioni, sezioni dell'analisi */
+.crit{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:.5px solid var(--sep)}.crit:first-child{padding-top:2px}.crit>div{min-width:0}.crit b{display:block}
+.lvc{margin:2px 0 12px}
+#lvtop{display:block;height:0}
 @media (prefers-reduced-motion:reduce){.hdb .cv,.lgb .cv,#app .wrap th:first-child::after,#app .wrap td:first-child::after{transition:none}}

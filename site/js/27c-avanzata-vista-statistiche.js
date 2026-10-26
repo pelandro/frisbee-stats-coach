@@ -62,16 +62,17 @@ export function trkPlayersHtml(P) {
 
 const LEGP = 'Mete reg. = mete con passaggi registrati in cui era in campo · Tocchi = ricezioni + riprese del disco · Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è ~14 %) · Lanci = completati/tentati (il passaggio dell\'assist conta) · Compl. = completati / tentati · Ric. = ricezioni · Drop = lanci diretti a lui non presi · Presa = ricezioni / (ricezioni + drop) · Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta) · Avanz. = avanzamento medio dei soli lanci completati con posizione: i metri guadagnati verso la end zone che attacchiamo (un lancio laterale vale 0, uno indietro è negativo). Tocca il titolo di una colonna per riordinare. «–» = nessun dato. Formule complete: docs/STATISTICHE-AVANZATE.md';
 
-/* la tabella dei passaggi per giocatore: sta subito sotto «Avanzate · giocatori» (vedi advHtml in 27) */
+/* la tabella dei passaggi per giocatore: sta subito sotto «Avanzate · giocatori» (vedi advHtml in 27); la legenda, che spiega proprio le sue colonne, le sta subito dopo */
 export function trkPlayersSection(b) {
   const R = trkStatAll(b.gm || [b]);
-  return R.T.cov.tr ? `<h2 class="advh">🎯 Avanzate · passaggi per giocatore</h2>${trkPlayersHtml(R.P)}` : '';
+  if (!R.T.cov.tr) return '';
+  const k = 'legp', tab = trkPlayersHtml(R.P);
+  return `<h2 class="advh">🎯 Avanzate · passaggi per giocatore</h2>${tab}${tab ? `<div class='lgr'><button class='lgb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}">ⓘ Legenda${CHD}</button></div>${OPEN[k] ? `<div class='legend mu'>${LEGP}</div>` : ''}` : ''}`;
 }
 
 /* b = una partita (anche filtrata) oppure le statistiche generali (b.gm = elenco di partite filtrate); '' se non ci sono possessi tracciati */
 export function trkStatsHtml(b) {
   const R = trkStatAll(b.gm || [b]);
   if (!R.T.cov.tr) return '';
-  const k = 'legp';
-  return `<h2 class="advh">🎯 Avanzate · passaggi</h2>${trkTeamHtml(R.T)}<div class='lgr'><button class='lgb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}">ⓘ Legenda${CHD}</button></div>${OPEN[k] ? `<div class='legend mu'>${LEGP}</div>` : ''}${anHtml(b)}`;
+  return `<h2 class="advh">🎯 Avanzate · passaggi</h2>${trkTeamHtml(R.T)}${anHtml(b)}`;
 }

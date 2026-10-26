@@ -6,6 +6,7 @@
    Prova a mano: aggiungi all'indirizzo ?vetro=refract, ?vetro=css o ?vetro=solid.
    Il calcolo della mappa di spostamento (bordo a «squircle» convesso, legge di Snell, distanza con segno) è adattato da LiquidLens
    (https://github.com/DevBehindYou/liquidlens, licenza MIT, © 2026 Ashutosh Sharma): testo della licenza in docs/LICENZE-TERZE-PARTI.md. */
+import {S} from './00a-stato.js';
 const NS='http://www.w3.org/2000/svg',FID='lg-bar',TOPE=640;   /* TOPE: lato massimo (px) della bitmap della mappa: oltre, si calcola più piccola e la si stira (costo di calcolo) */
 let LV='css',MAP=null,KEY='',TMV=0;   /* LV: livello in uso · MAP: ultima mappa · KEY: dimensioni della mappa · TMV: attesa prima di ricalcolare */
 const mm=q=>{try{return matchMedia(q).matches}catch(e){return false}};
@@ -14,7 +15,7 @@ const isChromium=()=>((navigator.userAgentData&&navigator.userAgentData.brands)|
 const cv=(n,d)=>{const v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));return isNaN(v)?d:v};
 function livello(){
  let q='';try{q=new URLSearchParams(location.search).get('vetro')||''}catch(e){}
- if(mm('(prefers-reduced-transparency: reduce)')||!hasBF())return 'solid';
+ if(S.fxr||S.hic||mm('(prefers-reduced-transparency: reduce)')||!hasBF())return 'solid';   /* S.fxr / S.hic: modalità campo (vedi applyField) */
  if(q==='solid'||q==='css')return q;
  if(!isChromium())return 'css';
  if(q==='refract')return 'refract';
@@ -82,6 +83,12 @@ function applica(){
  else{if(st)st.remove();if(sh)sh.remove();clearTimeout(TMV)}}
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
+let FLK='';
+/* modalità campo, solo su questo dispositivo: «riduci trasparenze e animazioni» (S.fxr) e «alto contrasto» (S.hic). Gli attributi su <html> li leggono i CSS (css/18-modalita-campo.css); il vetro passa a «solid». */
+export function applyField(){const k=(S.fxr?'1':'0')+(S.hic?'1':'0');if(k===FLK)return;FLK=k;const r=document.documentElement;
+ if(S.fxr)r.setAttribute('data-fx','low');else r.removeAttribute('data-fx');
+ if(S.hic)r.setAttribute('data-hc','1');else r.removeAttribute('data-hc');
+ applica()}
 export function init31b(){
  applica();
  try{const te=document.getElementById('tabs');if(te&&window.ResizeObserver)new ResizeObserver(adatta).observe(te)}catch(e){}

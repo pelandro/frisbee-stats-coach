@@ -9,6 +9,7 @@ import {isMx} from './24-regole-mixed.js';
 import {recapCard} from './25-vista-recap.js';
 import {ctxOk, filtBar, fv, inPer, viewBar} from './26-filtri.js';
 import {advHtml, genCard} from './27-statistiche-avanzate.js';
+import {lvAnalysis, lvBar, lvFilterNote, lvSummary} from './27h-statistiche-livelli.js';
 import {anExpSection} from './27e-avanzata-vista-analisi.js';
 import {secx} from './30-icone-navigazione.js';
 import {ptable, srt} from './35-vista-tabella-giocatori.js';
@@ -23,9 +24,11 @@ export function teamStats(g){const fa=UI.CTX==='ao'||UI.CTX==='az',fd=UI.CTX==='
 export function expCard(id,txt,b){return `<h2 id="exh">Esporta</h2><div class="card"><button class="big pri" data-a="pdf" data-v="${id}">⬇ Scarica PDF</button><div class="row mt8"><button data-a="rep" data-v="${id}">👁 Anteprima e copia</button>${txt?'<button data-a="copy">📋 Copia come testo</button>':''}</div>${txt&&UI.cpy?`<textarea readonly style="width:100%;height:160px;margin-top:8px;border-radius:12px;padding:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd)">${esc(UI.cpy)}</textarea>`:''}${b?anExpSection(b):''}</div>`}
 export function statsHtml(g){const A=allPts(g),b=fv(g);
  if(!A.length)return `${empty('chart','Ancora nessuna meta','Le statistiche della partita compaiono appena registri la prima meta.',[['Torna alla partita','tab','game','pri']])}${notesCard(g)}${metaCard(g)}`;
+ const lv=UI.LV||'r';   /* Riepilogo e Analisi sono viste brevi; Dettagli è la pagina completa */
+ if(lv!=='d')return `${lvBar()}${lvFilterNote()}${lv==='r'?lvSummary(b,fv(g,true),false):lvAnalysis(b,fv(g,true))}`;
  const body=`${teamStats(b)}<h2 id="plh">Per giocatore</h2>${ptable(b,false,false,false)}${genCard(b)}${advHtml(b,fv(g,true),false)}${lineSection(b)}${notesCard(g)}${expCard(g.id,true,b)}${metaCard(g)}<h2 id="rch">Recap per meta</h2><p class="mu fs13 hint">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>
  <div class="recaps">${A.length?A.map((p,i)=>inPer(g,i)&&ctxOk(p)?recapCard(g,p,i):'').join(''):'<p class="mu">Nessuna meta ancora.</p>'}</div>`;
- return `${filtBar(g)}${viewBar()}${secx(body)}${body}`}
+ return `${lvBar()}${filtBar(g)}${viewBar()}${secx(body)}${body}`}
 export function textExport(g){const[u,t]=score(g),n=teamNums(g);
  let s='STATISTICHE – '+g.name+(isMx(g)?' (Mixed)':'')+'\nNoi '+u+' - '+t+' Loro'+(g.t0?' · durata '+dur(g):'')+'\n\n';
  s+='Break (su mete partite in difesa): '+n.brk+'/'+n.nd+' ('+pct(n.brk,n.nd)+')\nBreak chance: '+n.bc+' (convertite '+pct(n.brk,n.bc)+')\nHold (su mete partite in attacco): '+n.hold+'/'+n.no+' ('+pct(n.hold,n.no)+')\nClean hold (senza turnover, sugli hold): '+n.cl+'/'+n.hold+' ('+pct(n.cl,n.hold)+')\nPull dentro: '+n.pin+'/'+n.pl+'\nTurnover: '+n.tot+' (lancio '+n.l+(n.ix?', intercetto '+n.ix:'')+', presa '+n.pr+', stall out '+n.so+')\nDifese: '+n.df+' (tuffo '+n.tf+', stall out '+n.sd+', errori avversari '+n.oe+')\n'+(n.gu+n.au+n.tu+n.dun+n.pu?'Non ricordo (non assegnati): goal '+n.gu+', assist '+n.au+', turnover '+n.tu+', difese '+n.dun+', pull '+n.pu+'\n':'')+'Timeout: noi '+g.tos.filter(x=>x.team==='us').length+', loro '+g.tos.filter(x=>x.team==='them').length+'\n\n';

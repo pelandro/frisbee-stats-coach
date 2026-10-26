@@ -7,6 +7,7 @@ import {expCard, teamStats} from './12-vista-statistiche.js';
 import {agg, catBar, conSection, curCat, inc, lineSection} from './16-aggregati-linee.js';
 import {empty} from './17-stati-vuoti.js';
 import {seasonHtml} from './18-vista-andamento.js';
+import {lvAnalysis, lvBar, lvFilterNote, lvSummary} from './27h-statistiche-livelli.js';
 import {catOf} from './24-regole-mixed.js';
 import {filtBar, viewBar} from './26-filtri.js';
 import {advHtml, genCard} from './27-statistiche-avanzate.js';
@@ -35,5 +36,7 @@ export function allHtml(){const L=inc(),g=agg();let w=0,l=0,k=0,tm=0;L.forEach(x
  if(!S.games.length)return empty('chart','Qui vedrai le statistiche','Appena registri la prima partita compaiono i dati di squadra e giocatori, divisi per evento e per avversario.',[['Vai alle partite','tab','home','pri']]);
  if(!k)return `${catBar()}${selCard()}${empty('chart',L.length?'Nessuna meta registrata':'Nessuna partita selezionata',L.length?'Registra almeno una meta nelle partite incluse per vedere le statistiche.':'Hai escluso tutte le partite: usa \u201cScegli partite\u201d per includerne qualcuna.',L.length?null:[['Includi tutte le partite','selall',null,'pri']],1)}`;
  const n=teamNums(g);
- const body=`<div class='card'><b>${k} ${k===1?'partita':'partite'}</b> · ${w} ${w===1?'vinta':'vinte'} · ${l} ${l===1?'persa':'perse'}${k-w-l?' · '+(k-w-l)+' in corso':''}<div class='mu'>${g.points.length} mete (${n.no} in attacco · ${n.nd} in difesa)${tm?' · ⏱ '+fmt(tm):''}</div></div>${teamStats(g)}${seasonHtml()}<h2 id="plh">Per giocatore</h2>${ptable(g,true,false,true)}${genCard(g)}${advHtml(g,agg(true),true)}${lineSection(g)}${conSection()}${expCard('all',false,g)}`;
- return `${catBar()}${selCard()}${grpHtml()}${filtBar(null)}${viewBar()}${secx(body)}${body}`}
+ const hdr=`<div class='card'><b>${k} ${k===1?'partita':'partite'}</b> · ${w} ${w===1?'vinta':'vinte'} · ${l} ${l===1?'persa':'perse'}${k-w-l?' · '+(k-w-l)+' in corso':''}<div class='mu'>${g.points.length} mete (${n.no} in attacco · ${n.nd} in difesa)${tm?' · ⏱ '+fmt(tm):''}</div></div>`,lv=UI.LV||'r';
+ if(lv!=='d')return `${catBar()}${selCard()}${lvBar()}${lvFilterNote()}${hdr}${lv==='r'?lvSummary(g,agg(true),true):lvAnalysis(g,agg(true))}`;
+ const body=`${hdr}${teamStats(g)}${seasonHtml()}<h2 id="plh">Per giocatore</h2>${ptable(g,true,false,true)}${genCard(g)}${advHtml(g,agg(true),true)}${lineSection(g)}${conSection()}${expCard('all',false,g)}`;
+ return `${catBar()}${selCard()}${lvBar()}${grpHtml()}${filtBar(null)}${viewBar()}${secx(body)}${body}`}

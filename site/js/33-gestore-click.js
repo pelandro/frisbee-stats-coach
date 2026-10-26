@@ -23,7 +23,7 @@ import {backupDl, impApply} from './34a-backup-importa.js';
 import {SYUI} from './34b-sync-rete.js';
 import {skey} from './35-vista-tabella-giocatori.js';
 import {archRestore, archWhen, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
-import {syUiLink, syUiNoLink, syUiOut, syUiPw, syUiRetry} from './36b-sync-pannelli.js';
+import {syUiConf, syUiLink, syUiNew, syUiNoLink, syUiOut, syUiPw, syUiRes, syUiResAll, syUiRetry} from './36b-sync-pannelli.js';
 import {TRK_RV} from './27a-avanzata-modello.js';
 import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
 import {anAct} from './33c-analisi-azioni.js';
@@ -49,7 +49,7 @@ document.addEventListener('click',ev=>{
  UI.SWP=null;
  const k0=skey();
  const a=b.dataset.a,v=b.dataset.v,g=S.gid?G():null,st0=g?(g.cur?1:0)+'|'+g.points.length:null;
- const fx0=fxN(g);if(['goal','to','def','them','pull','inj','tmo'].includes(a))UI.FXO={a,r:b.getBoundingClientRect()};
+ const fx0=fxN(g);
  preTap(b);
  UI.NAV=['opg','evo','newg','pl','ed','nfc'].includes(a)?'push':['back','evx','nfx','plx','edx'].includes(a)?'pop':a==='tab'&&v!==S.tab?'fade':null;if(a==='tab'&&v===S.tab)UI.NAVSM=true;
  if(UI.P&&!['pick','close','mku','mkd'].includes(a))UI.P=null;
@@ -86,6 +86,11 @@ document.addEventListener('click',ev=>{
  else if(a==='selnone'){S.exc=S.games.map(g=>g.id)}
  else if(a==='exct'){const e=S.exc||[];S.exc=e.includes(v)?e.filter(x=>x!==v):e.concat([v])}
  else if(a==='exev'){S.exc=S.games.filter(g=>g.ev!==v).map(g=>g.id)}
+ else if(a==='fld'){const[fk,fv]=v.split(':');if(fk==='fx')S.fxr=fv==='1';else S.hic=fv==='1'}
+ else if(a==='lv'){if(UI.LV!==v){UI.LV=v;UI.MOREGO='lvtop'}}
+ else if(a==='lvs'){UI.LVS=v}
+ else if(a==='lvgo'){UI.LV='a';UI.LVS=v;UI.MOREGO='lvtop'}
+ else if(a==='fclr'){UI.PER='all';UI.CTX='all'}
  else if(a==='view'){const nv=v==='a';if(nv!==UI.SHOWX){if(!nv){const w=document.querySelector('#app .advwrap');if(w&&w.getBoundingClientRect().top<innerHeight*.5)UI.BASEGO=true}UI.SHOWX=nv;if(UI.SHOWX)UI.ADVGO=true}}
  else if(a==='grp'){const ids=GRP[+v]||[],c=curCat(),cg=S.games.filter(x=>catOf(x)===c).map(x=>x.id);S.exc=(S.exc||[]).filter(id=>!cg.includes(id)).concat(cg.filter(id=>!ids.includes(id)))}
  else if(a==='conall'){if(UI.CONALL)UI.MOREGO='conh';else UI.XPD='con';UI.CONALL=!UI.CONALL}
@@ -111,6 +116,10 @@ document.addEventListener('click',ev=>{
  else if(a==='syout'){syUiOut()}
  else if(a==='sylink'){syUiLink()}
  else if(a==='synolink'){syUiNoLink()}
+ else if(a==='synew'){syUiNew()}
+ else if(a==='syconf'){syUiConf()}
+ else if(a==='syres'){syUiRes(v)}
+ else if(a==='syresall'){syUiResAll()}
  else if(a==='sybk'){}
  else if(a==='bkdl'){backupDl().then(m=>{toast(m);if(m==='Backup pronto ✓')render()})}
  else if(a==='nfe'){S.nf.ev=v||null;S.nf.day=v?defDay(v):1;{const e1=S.events.find(e=>e.id===v);if(e1&&e1.team&&TM(e1.team)){S.nf.team=e1.team;applyTm(S.nf,TM(e1.team))}applyEv(S.nf,e1)}}
