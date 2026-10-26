@@ -40,7 +40,7 @@ document.addEventListener('click',ev=>{
  if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){f();save();render();toast('Ripristinato')}return}
  if(b.dataset.a==='swo'){swToggle(b.dataset.v);return}
  if(b.dataset.a==='go'){goSec(b.dataset.v);return}
- if(b.dataset.a==='edm'){UI.EDM=!UI.EDM;document.body.classList.toggle('edm',UI.EDM);document.querySelectorAll('#app [data-a=edm]').forEach(x=>{x.textContent=UI.EDM?'Fine':'Modifica'});if(!UI.EDM)swClose();return}
+ if(b.dataset.a==='edm'){UI.EDM=!UI.EDM;document.body.classList.toggle('edm',UI.EDM);document.querySelectorAll('#app [data-a=edm],#nb [data-a=edm]').forEach(x=>{x.textContent=UI.EDM?'Fine':'Modifica'});if(!UI.EDM)swClose();return}
  if(b.dataset.a==='menu'){UI.LASTB={a:'menu',v:b.dataset.v};menuToggle(b,b.dataset.v);return}
  if((UI.LPD||performance.now()<UI.LPX)&&(b.dataset.a==='mclose'||b.closest('.gc,#ctxm')))return;
  const mnuId=UI.MENU&&b.closest('#ctxm')?UI.MENU.id:null;
