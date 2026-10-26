@@ -55,7 +55,7 @@ export function anHeatHtml(gl, P, rows) {
     <div class="zbl"><span>Difendiamo <b>${aPc(z.dif / n)}</b></span><span>Centro <b>${aPc(z.mid / n)}</b></span><span>Attacchiamo <b>${aPc(z.att / n)}</b></span></div>` : '';
   const legend = arrow ? (n ? '<div class="hml"><i class="hla"></i><span class="hlt">lancio riuscito</span></div><div class="hml"><i class="hla hlb"></i><span class="hlt">errore di lancio o difesa avversaria</span></div><div class="hml"><i class="hla hld"></i><span class="hlt">lancio giusto ma non preso (drop): il pallino è dove è caduto</span></div>' : '')
     : point ? (n ? '<div class="hml"><i class="hpdl"></i><span class="hlt">ogni pallino è un pull: il punto preciso dove è finito il disco</span></div>' : '')
-    : h.max ? `<div class="hml"><span>meno</span><span class="hms">${HM_OP.map(q => `<i style="opacity:${q}"></i>`).join('')}</span><span>più eventi</span>${h.max >= 2 ? '<span class="mu">· i numeri sono gli eventi del riquadro</span>' : ''}</div>` : '';
+    : h.max ? `<div class="hml"><span>meno</span><span class="hms">${HM_OP.map(q => `<i style="opacity:${q}"></i>`).join('')}</span><span>più eventi</span>${h.max >= 2 ? '<span class="mu">Nei riquadri: numero di eventi</span>' : ''}</div>` : '';
   cs = cs ? `<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".3"/></filter><g filter="url(#hmb)">${cs}</g>` : '';
   return `<div class="hmk hk-${hk}"><div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>
   ${G.wrap(cs + nums + dots + ar + trkZoneLabels(G), '', esc(sum) + (zs ? '. ' + esc(zs) : ''))}
@@ -114,15 +114,15 @@ export function anPlayHtml(g) {
   ${G.wrap(s, '', 'Ricostruzione della meta ' + (A.pi + 1) + ': passo ' + st + ' di ' + N)}
   <div class="pbp" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${st}"><i style="width:${N ? Math.round(st / N * 100) : 0}%"></i></div>
   <div class="row mt6 pbc">${bt('r', '⏮', 'Dall\'inizio', st === 0)}${bt('b', '◀', 'Passo indietro', st === 0)}${bt('n', '▶', 'Passo avanti', st >= N)}${bt('e', '⏭', 'Alla fine', st >= N)}<button data-a="an_pl" aria-pressed="${!!A.play}">${A.play ? '⏸ Pausa' : '⏵ Riproduci'}</button></div>
-  <div class="mu fs13 mt4">Passo ${st} di ${N}. Tocca un passo dell'elenco per andarci. Dove la posizione manca il passo c'è ma non si disegna nulla.</div><div class="mt6 pbl">${rows}</div>`;
+  <div class="mu fs13 mt4">Passo ${st} di ${N}. Tocca un passo dell'elenco per vederlo. Se manca la posizione, il passo non è disegnato.</div><div class="mt6 pbl">${rows}</div>`;
 }
 
 /* ---- confronto fra giocatori ---- */
 export function anCompareHtml(rows, P) {
   const A = UI.AN, ids = Object.keys(P).filter(id => P[id].mp > 0), sel = A.cp.filter(id => ids.includes(id));
   const chips = ids.map(id => `<button class="chip ${sel.includes(id) ? 'on' : 'alt'}" data-a="an_cp" data-v="${esc(id)}" aria-pressed="${sel.includes(id)}">${esc(nm(id))}</button>`).join('');
-  const hd = `<div class="mu mb6">Scegli da 2 a ${ANCP_N} giocatori. Ogni valore mostra i casi su cui si basa; non c'è nessun punteggio complessivo.</div><div class="chips avy avw">${chips}</div>`;
-  if (sel.length < 2) return hd + `<p class="mu mt8">Scegli almeno 2 giocatori.</p>`;
+  const hd = `<div class="mu mb6">Scegli da 2 a ${ANCP_N} giocatori. Sotto ogni valore c'è il numero di casi su cui si basa.</div><div class="chips avy avw">${chips}</div>`;
+  if (sel.length < 2) return hd;
   const R = trkCmp(rows, P, sel), mode = A.cm === 'r' ? 'r' : 'b';
   const tog = `<div class="row segc mt8"><button data-a="an_cm" data-v="b" class="${mode === 'b' ? 'on' : ''}">Barre</button><button data-a="an_cm" data-v="r" class="${mode === 'r' ? 'on' : ''}">Radar</button></div>`;
   const fmtv = (r, x) => x.v == null ? '–' : r.kind === 'pct' ? aPc(x.v) : r.kind === 'avg' ? dec(x.v, 1) + ' m' : dec(x.v, 2);
@@ -130,7 +130,7 @@ export function anCompareHtml(rows, P) {
   if (mode === 'r') return hd + tog + anRadar(R, sel);
   const bars = R.map(r => { const mx = Math.max(0, ...r.vals.map(x => x.v || 0));
     return `<div class="card"><b>${r.label}</b>${r.vals.map((x, i) => `<div class="kpi"><div class="kl">${esc(nm(sel[i]))}<small>${small(r, x)}</small></div><div class="kv"><b>${fmtv(r, x)}</b><span>${x.den > 0 ? (r.kind === 'pct' ? x.num + ' su ' + x.den : '') : ''}</span></div><div class="bar"><i style="width:${mx > 0 && x.v != null ? Math.round(x.v / mx * 100) : 0}%"></i></div></div>`).join('')}</div>`; }).join('');
-  return hd + tog + `<div class="mu fs13 mt6">Le barre sono in proporzione al valore più alto fra i giocatori scelti, per ogni riga.</div>${bars}`;
+  return hd + tog + `<div class="mu fs13 mt6">Le barre sono in proporzione al valore più alto di ogni riga.</div>${bars}`;
 }
 function anRadar(R, sel) {
   const axes = R.filter(r => ['g', 'a', 'df', 'tc', 'cmp', 'ric'].includes(r.k)), n = axes.length, cx = 50, cy = 50, rad = 34;
@@ -140,7 +140,7 @@ function anRadar(R, sel) {
   s += axes.map((r, i) => { const p = pt(i, 1), q = pt(i, 1.2); return `<line class="rg" x1="50" y1="50" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/><text class="rl" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}">${esc(r.label.replace(' per meta', '/m').replace('Lanci completati', 'Compl.').replace(/ \(.*\)/, '').replace('Tocchi/m', 'Tocchi/m'))}</text>`; }).join('');
   sel.forEach((id, j) => { s += `<polygon class="rp rp${j}" points="${axes.map((r, i) => pt(i, mx[i] > 0 && r.vals[j].v != null ? r.vals[j].v / mx[i] : 0).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`; });
   const leg = sel.map((id, j) => `<span class="rk rk${j}">■</span> ${short(id)}`).join(' · ');
-  return `<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">${s}</svg><div class="mu fs13">${leg}</div><div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti (non è un punteggio). Valori e campione in «Barre».</div>`;
+  return `<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">${s}</svg><div class="mu fs13">${leg}</div><div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti. Valori e casi in «Barre».</div>`;
 }
 
 /* ---- radar del singolo giocatore, rispetto ai compagni (scheda del giocatore) ----
@@ -165,7 +165,7 @@ export function anPlayerRadar(id, b) {
   const fmtv = (r, v) => v == null ? '–' : r.kind === 'pct' ? aPc(v) : r.kind === 'avg' ? dec(v, 1) + ' m' : dec(v, 2);
   const tr = axes.map(a => `<tr><td>${RLB[a.r.k]}</td><td><b>${fmtv(a.r, a.mine)}</b></td><td class="mu">${fmtv(a.r, a.avg)}</td><td class="mu">${a.rank == null ? '–' : a.rank + '° su ' + a.n}</td></tr>`).join('');
   const where = b.gm ? 'nelle partite incluse' : 'in questa partita';
-  return `<h2>Rispetto ai compagni</h2><div class="card"><div class="mu fs13 mb6">Il giocatore (pieno) e la media degli altri compagni (tratteggio) ${where}: ${rows.length} giocatori che hanno giocato almeno una meta. Ogni asse va da 0 al valore più alto fra i compagni: è una scala, non un voto.</div>
+  return `<h2>Rispetto ai compagni</h2><div class="card"><div class="mu fs13 mb6">Il giocatore (pieno) e la media dei compagni (tratteggio) ${where}, su ${rows.length} giocatori con almeno una meta. Ogni asse va da 0 al valore più alto dei compagni.</div>
   <svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar del giocatore rispetto ai compagni ${where}">${s}</svg>
   <div class="mu fs13 tc"><span class="rk0">■</span> ${esc(nm(id))} · <span class="rka">┄</span> media dei compagni</div>
   <div class="wrap mt6"><table class="cmp rdt"><tr><th></th><th>Valore</th><th>Compagni</th><th>Posto</th></tr>${tr}</table></div></div>`;
@@ -174,7 +174,7 @@ export function anPlayerRadar(id, b) {
 /* ---- esportazioni: un file per tocco (il foglio di condivisione di iPhone vuole il gesto dell'utente) ---- */
 export function anExpHtml() {
   const sp = UI.AN.sp === ',' ? ',' : ';';
-  return `<div class="mu mb6">Si esporta ciò che stai guardando (partite, periodo e contesto scelti). Per ripristinare i dati usa il backup in Impostazioni.</div>
+  return `<div class="mu mb6">Si esporta ciò che stai guardando (partite, periodo e contesto scelti). Per il backup completo usa Impostazioni.</div>
   <div class="mu">Formato dei numeri:</div><div class="row segc"><button data-a="an_sp" data-v=";" class="${sp === ';' ? 'on' : ''}">Excel italiano (;)</button><button data-a="an_sp" data-v="," class="${sp === ',' ? 'on' : ''}">Internazionale (,)</button></div>
   <div class="grid mt8">${TRK_EXP.map(k => `<button data-a="an_ex" data-v="${k}">⬇ ${TRK_EXPL[k]}</button>`).join('')}</div>`;
 }

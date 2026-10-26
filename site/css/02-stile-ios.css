@@ -132,7 +132,7 @@ button.ready{animation:ready var(--mv-fx) cubic-bezier(.3,1.4,.5,1)}@keyframes r
 #nb{transition:opacity var(--mv-base) ease,transform var(--mv-base) cubic-bezier(.2,.8,.3,1)}
 .modal.in .sheet>*{animation:rise var(--mv-base) cubic-bezier(.2,.8,.3,1) both}
 .drop{animation:drop var(--mv-base) cubic-bezier(.2,.8,.3,1) both}
-.vbar{position:sticky;top:var(--stk,0px);z-index:12;margin:0 -14px 12px;padding:8px 14px 8px;background:var(--bg);background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}.vbar .segc{max-width:360px;margin:0 auto}.vbn{text-align:center;font-size:var(--fs-cap);margin-top:5px}
+.vbar{position:sticky;top:var(--stk,0px);z-index:12;margin:0 -14px 12px;padding:8px 14px 8px;background:var(--bg);background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}.vbar .segc{max-width:360px;margin:0 auto}
 
 .ic{width:1.18em;height:1.18em;vertical-align:-.22em;margin-right:.38em;flex:none;display:inline-block}
 .icon-only .ic{margin:0}

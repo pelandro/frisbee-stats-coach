@@ -57,7 +57,7 @@
 #app table.cmp td{font-variant-numeric:tabular-nums}
 table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(--mu)}
 /* ---- «Vai a» in Dettagli e Generali: resta sotto la barra dei livelli mentre si scorre la pagina lunga ---- */
-.secx:not(.lvc){position:sticky;top:calc(var(--stk,0px) + 56px);z-index:11;background:var(--bar);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
+.secx:not(.lvc){position:sticky;top:calc(var(--stk,0px) + 56px);z-index:11;background:none;pointer-events:none}
 /* ---- tabelle più larghe dello schermo: una sfumatura sul bordo dice che c'è altro da scorrere ---- */
 .card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.16),transparent),linear-gradient(to left,rgba(0,0,0,.16),transparent);background-position:left center,right center,left center,right center;background-size:28px 100%,28px 100%,14px 100%,14px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
 
@@ -67,6 +67,15 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 .card.swc>.hdb:first-child+*{padding:var(--sp-2) var(--sp-2) var(--sp-2)}
 .flb{padding:var(--sp-2)}
 
-/* ---- Squadra: «Modifica» / «Fine» resta nella barra in alto quando il titolo grande scorre via ---- */
-#nb .nbr{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 6px);min-height:40px;padding:6px 14px;border-radius:var(--r-full);background:var(--fill);color:var(--ac);font-size:var(--fs-sub);font-weight:700;white-space:nowrap}
+/* ---- Squadra: «Modifica» / «Fine» resta nella barra in alto quando il titolo grande scorre via: stesso aspetto del pulsante della pagina (vetro) e stessa colonna a destra ---- */
+#nb .nbb.nbr{left:auto;right:18px;min-height:38px;padding:4px 16px;font-size:var(--fs-sub)}
+@media (min-width:700px){#nb .nbb.nbr{right:calc(max(24px,(100vw - 1000px)/2) + 2px)}}
 #nb.hasr{padding-right:96px}
+
+/* ---- «Vai a» e sezioni dell'Analisi: tasti singoli (non un blocco unico), pieni e con un'ombra così si leggono sopra il contenuto, centrati ---- */
+.secx{justify-content:flex-start}
+.secx>.chip:first-child{margin-left:auto}.secx>.chip:last-child{margin-right:auto}
+.secx .chip,.secx .chip.alt{pointer-events:auto;background:var(--card);border:1px solid var(--bd);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.secx .chip.on{background:var(--acf);border-color:var(--acf);color:var(--acx)}
+/* «Come si leggono»: l'icona e la freccia non toccano più il bordo */
+.lgb{padding:var(--sp-1) var(--sp-3)}

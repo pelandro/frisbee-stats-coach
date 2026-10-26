@@ -23,7 +23,6 @@ export const AN_SECS = [['at', 'Attacco'], ['di', 'Difesa'], ['gi', 'Giocatori']
 /* Passaggi e confronto giocatori esistono solo con possessi registrati in modo avanzato: nelle partite semplici le due voci non compaiono (in Mixed «Giocatori» resta per il confronto uomini/donne) */
 const hasTrk = b => trkStatAll(b.gm || [b]).T.cov.tr > 0;
 export const anSecs = b => { const t = hasTrk(b); return AN_SECS.filter(([k]) => k === 'pa' ? t : k === 'gi' ? t || !!genCard(b) : true); };
-const NOTE = {r: 'I numeri chiave, l’andamento e cosa è cambiato', a: 'Una sezione alla volta: scorri le voci per vederle tutte', d: 'Tabelle complete, cronologia ed esportazioni'};
 const mete = n => n + (n === 1 ? ' meta' : ' mete');
 const cell = (a, b) => b ? a + '/' + b + ' (' + pct(a, b) + ')' : '–';
 const sign = d => (d > 0 ? '+' : d < 0 ? '−' : '') + dec(Math.abs(d), 2);
@@ -40,7 +39,7 @@ const sub = (nc, f) => teamNums(Object.assign({}, nc, {points: nc.points.filter(
 /* ---- barra dei livelli e filtro attivo ---- */
 export function lvBar() {
   const cur = UI.LV || 'r';
-  return `<div class="vbar"><div class="segc" role="tablist" aria-label="Livello di dettaglio">${LV_NAMES.map(([k, l]) => `<button data-a="lv" data-v="${k}" role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}">${l}</button>`).join('')}</div></div><div class="mu vbn">${NOTE[cur]}</div><span id="lvtop"></span>`;
+  return `<div class="vbar"><div class="segc" role="tablist" aria-label="Livello di dettaglio">${LV_NAMES.map(([k, l]) => `<button data-a="lv" data-v="${k}" role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}">${l}</button>`).join('')}</div></div><span id="lvtop"></span>`;
 }
 /* ---- andamento di una partita: differenza punti dopo ogni meta, parziali, serie più lunghe ---- */
 export function trendData(g) {
@@ -153,8 +152,8 @@ function secPlayers(b) {
 }
 function secZone(nc) {
   const Z = zoneSplit(nc);
-  if (!Z.any) return `<div class="card"><b>Nessuna meta segnata come “Zona”</b><div class="mu mt4">Per confrontare uomo e zona, scegli “Zona” nelle mete in cui viene usata: il confronto compare qui da solo.</div></div>`;
-  return `<div class="mu fs13 hint">Mete: attacco vs uomo ${Z.ao.no} · vs zona ${Z.az.no} · noi a uomo ${Z.dm.nd} · noi a zona ${Z.dz.nd}${[Z.ao.no, Z.az.no, Z.dm.nd, Z.dz.nd].some(v => v > 0 && v < LOW) ? `. <b>Meno di ${LOW} mete in un confronto</b>: con una meta in più i numeri possono cambiare molto.` : ''}</div>${cmpHtml(nc)}`;
+  if (!Z.any) return `<div class="card"><b>Nessuna meta segnata come “Zona”</b><div class="mu mt4">Segna “Zona” nelle mete in cui la usi: il confronto compare qui.</div></div>`;
+  return `${[Z.ao.no, Z.az.no, Z.dm.nd, Z.dz.nd].some(v => v > 0 && v < LOW) ? `<div class="mu fs13 hint"><b>Meno di ${LOW} mete in un confronto</b>: con una meta in più i numeri possono cambiare molto.</div>` : ''}${cmpHtml(nc)}`;
 }
 function secTurnover(b) {
   const n = teamNums(b), m = n.no + n.nd, lk = locData(b).k;

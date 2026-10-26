@@ -19,11 +19,18 @@ export function trkAct(a, v, b, ev, g) {
   if (a === 'av_f') {
     const r = b.getBoundingClientRect();
     if (!r.width || !r.height || !ev) return;
-    T.x = trkUnscr(T.o || 'r', (ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height);
-  } else if (a === 'av_cx') { T.x = null; }
+    const pt = trkUnscr(T.o || 'r', (ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height), k = trkHold(g);
+    if (T.mv && k.us && k.tr) {   /* «Sposta disco»: il tocco dice dove si trova ora il disco (di base resta dove è stato difeso) */
+      if (k.man) T.s = trkRecov(g, pt); else if (!k.h) T.x = pt;
+      T.mv = false; return;
+    }
+    if (k.us && k.tr && !k.h && k.from && !T.ch) { toast('Il disco è dove è stato difeso: tocca chi lo ha preso. Per spostarlo usa «Sposta disco»'); return; }   /* un tocco sul campo non deve spostare il disco senza volerlo */
+    T.x = pt;
+  } else if (a === 'av_cx') { T.x = null; T.mv = false; }
   else if (a === 'av_fl') { T.o = FLIP[T.o || 'r']; }
   else if (a === 'av_vh') { T.o = TURN[T.o || 'r']; }
   else if (a === 'av_ch') { T.ch = !T.ch; }
+  else if (a === 'av_mv') { T.mv = !T.mv; }
   else if (a === 'av_y') { T.y = T.y === v || !TRK_TIPI.includes(v) ? null : v; }
   else if (a === 'av_p') {
     const k = trkHold(g), c = g.cur;

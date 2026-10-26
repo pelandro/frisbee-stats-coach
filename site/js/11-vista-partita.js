@@ -33,7 +33,7 @@ export function gameHtml(g){
   const c=g.cur,i=g.points.length;
   const lock=locked(c),hp=poss(c);
   const A=`<div class="card"><div class="pch"><b>Meta ${i+1} · ${typ(c)}</b><span class="pill ${lock?'':hp?'us':'them'}">${lock?'🥏 Pull da fare':hp?'🥏 Disco nostro':'Disco avversario'}</span></div><div class="mu mt4">Turnover in questa meta: <b>${evs(c,'to').length}</b></div>${zoneBar(c)}</div>`;
-  const E=`<div class="card"><div class="mu">👥 In campo · tocca un nome per ⭐ o 💀</div><div class="chips">${chips(c,i)}</div></div>`;
+  const E=`<div class="card"><div class="mu">In campo · tocca un nome per ⭐ / 💀</div><div class="chips">${chips(c,i)}</div></div>`;
   let B='';if(lock)B+='<button class="big pri mb8" data-a="pull">🥏 Registra pull</button>';
   const wP='Prima registra il pull',wD='Avete il disco: prima serve un turnover',wDef=lock?wP:hp?wD:'';
   const gT=`<button data-a="goal"${offA(lock&&wP,'big pri')}>🎯 Goal</button><button data-a="to"${offA(lock&&wP,'big')}>↻ Turnover</button>`;
@@ -47,5 +47,5 @@ export function gameHtml(g){
  }
  if(!g.cur&&g.points.length)h+='<button class="big mt8" data-a="undo">↩ Annulla ultima azione</button>'+(g.cur?`<button class="big mt8" data-a="ed" data-i="${g.points.length}">✏ Modifica questa meta</button>`:'')+(g.points.length?`<button class="big mt8" data-a="ed" data-i="${g.points.length-1}">✏ Modifica ultima meta</button>`:'')+'';
  h+=recapSection(g);
- h+=`<button data-a="endg"${offA(score(g)[0]===score(g)[1]?'Il pareggio non esiste: serve una squadra in vantaggio':'','big')} class="mt16">Termina partita</button>`;
+ h+=`<button data-a="endg"${offA(score(g)[0]===score(g)[1]?'Il pareggio non esiste: serve una squadra in vantaggio':'','big mt16 endb')}>Termina partita</button>`   /* le classi vanno dentro offA: un secondo class="" sarebbe ignorato (il margine non c'era) */;
  return h}
