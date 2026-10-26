@@ -224,10 +224,15 @@ test('statistiche generali: più partite si sommano (mete, lanci, possessi), anc
   assert.match(app.ev('advHtml(agg(),agg(true),false)'), /Avanzate · passaggi/);
 });
 
-test('legenda: si apre e si chiude con il tasto di sempre', APP_ONLY, () => {
-  const g = mkG('g1', G1.points); load([g]);
-  app.ev('delete OPEN.legp'); assert.doesNotMatch(html('trkStatsHtml', g), /class='legend mu'/);
-  app.ev('OPEN.legp=true'); assert.match(html('trkStatsHtml', g), /class='legend mu'>Mete reg. = mete con passaggi registrati/); app.ev('delete OPEN.legp');
+test('legenda: si apre e si chiude con il tasto di sempre, e sta subito dopo la tabella dei passaggi per giocatore', APP_ONLY, () => {
+  const g = mkG('g1', G1.points); load([g]); app.ev('UI.SHOWX=true');
+  const adv = () => app.ev('advHtml(__g,__g,false)');
+  app.sb.__g = JSON.parse(JSON.stringify(g)); app.ev('delete OPEN.legp'); assert.doesNotMatch(adv(), /class='legend mu'/);
+  app.ev('OPEN.legp=true'); const h = adv(); assert.match(h, /class='legend mu'>Mete reg. = mete con passaggi registrati/); app.ev('delete OPEN.legp');
+  // il tasto segue la tabella dei passaggi per giocatore (non sta in fondo dopo le analisi) e compare una volta sola
+  const iT = h.indexOf('Avanzate · passaggi per giocatore'), iL = h.indexOf("data-v='legp'");
+  assert.ok(iT > 0 && iL > iT, 'legenda dopo la tabella'); assert.equal(h.split("data-v='legp'").length, 2);
+  assert.ok(h.indexOf('</table>', iT) < iL, 'subito dopo la tabella'); assert.ok(iL < h.indexOf('Avanzate · passaggi</h2>'), 'prima delle schede di squadra'); assert.doesNotMatch(html('trkStatsHtml', g), /data-v='legp'/);
 });
 
 

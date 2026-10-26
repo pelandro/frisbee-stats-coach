@@ -673,3 +673,13 @@
 **Motivo:** Tolta la scheda dei possessi chiusi a goal
 - istantanee cambiate o nuove: 1/16
 - 16_statistiche-avanzate
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** legenda delle avanzate spostata subito dopo la tabella dei passaggi per giocatore
+- istantanee cambiate o nuove: 19/74
+- 56_statistiche-avanzate, 57_statistiche-avanzate-legenda, 58_analisi-mappa, 59_analisi-mappa-partenze-di-un-giocatore, 60_analisi-mappa-mete, 61_analisi-mappa-assist, 62_analisi-mappa-difese, 63_analisi-play-passo-2, 64_analisi-play-fine, 65_analisi-play-passo-da-elenco, 66_analisi-play-riproduzione, 67_analisi-play-meta-2, 68_analisi-confronto-vuoto, 69_analisi-confronto-barre, 70_analisi-confronto-radar, 71_analisi-esporta, 72_analisi-esporta-internazionale, 73_analisi-esporta-fatto, 74_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** legenda delle avanzate spostata subito dopo la tabella dei passaggi per giocatore
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate
