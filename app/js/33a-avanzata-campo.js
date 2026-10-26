@@ -1,7 +1,7 @@
 /* ---- Registrazione avanzata: campo interattivo (SVG) e scheda «Passaggi» della meta in corso ----
    Solo disegno: le azioni (av_*) stanno in 33b-avanzata-azioni.js, lo stato in 05a-avanzata-stato.js, i dati in 27a-avanzata-modello.js.
    Il campo è disegnato in METRI (unità del viewBox = metri veri, dalle misure della partita), così un tocco si converte in coordinate senza deformazioni.
-   Colori e tratti sono classi CSS (css/16-avanzata.css): niente colori nel codice, tema chiaro e scuro dal CSS. */
+   Colori e tratti sono classi CSS (css/13-avanzata.css): niente colori nel codice, tema chiaro e scuro dal CSS. */
 import {esc, offA} from './01-util.js';
 import {nm} from './05-helper-partita.js';
 import {trkHold, trkPend} from './05a-avanzata-stato.js';

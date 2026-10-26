@@ -164,7 +164,7 @@ for (const lv of ['?vetro=refract', '?vetro=css']) {
   ok('«riduci trasparenza»: pannello, avviso e menu pieni, senza sfocatura', ['sheet', 'toast', 'ctxm'].every(k => r[k] && r[k].bf === 'none' && r[k].img === 'none' && OPACO(r[k].bg)), JSON.stringify(r)); }
 { const r = await conPopup('', { media: [{ name: 'prefers-contrast', value: 'more' }] });
   ok('«aumenta contrasto»: pannello, avviso e menu pieni, senza riflessi, con bordo netto', ['sheet', 'toast', 'ctxm'].every(k => r[k] && r[k].img === 'none' && OPACO(r[k].bg) && /inset/.test(r[k].sh)), JSON.stringify(r)); }
-{ const css = fs.readFileSync(path.join(ROOT, 'app/css/15-vetro-liquido.css'), 'utf8');
+{ const css = fs.readFileSync(path.join(ROOT, 'app/css/12-vetro-liquido.css'), 'utf8');
   ok('la lente (blur ridotto e tinta ridotta del livello refract) vale solo per la barra: i pannelli usano la sfocatura piena', !/\.sheet[^{]*\{[^}]*lg-blur-lens/.test(css) && !/#toast[^{]*\{[^}]*lg-blur-lens/.test(css) && !/\.ctxm[^{]*\{[^}]*lg-blur-lens/.test(css)); }
 
 // Intestazioni, controlli flottanti e pulsanti principali.
@@ -199,7 +199,7 @@ console.log('▸ file dell\'app');
 const css = fs.readdirSync(path.join(ROOT, 'app/css')).filter(f => f.endsWith('.css'));
 const urlInBF = css.filter(f => /backdrop-filter\s*:[^;}]*url\s*\(/i.test(fs.readFileSync(path.join(ROOT, 'app/css', f), 'utf8')));
 ok('nessun foglio di stile mette un url() dentro backdrop-filter (WebKit lo ignorerebbe e perderebbe anche la sfocatura)', urlInBF.length === 0, urlInBF.join(', '));
-const v = fs.readFileSync(path.join(ROOT, 'app/css/15-vetro-liquido.css'), 'utf8');
+const v = fs.readFileSync(path.join(ROOT, 'app/css/12-vetro-liquido.css'), 'utf8');
 ok('il foglio del vetro rispetta le tacche (safe area a sinistra e a destra) e ha le variabili di regolazione', /safe-area-inset-left/.test(v) && /safe-area-inset-right/.test(v) && ['--lg-blur-k', '--lg-sat', '--lg-bri', '--lg-tint-k', '--lg-spec', '--lg-refr', '--lg-bezel', '--lg-ca'].every(k => v.includes(k)));
 ok('il foglio del vetro gestisce prefers-reduced-transparency e prefers-contrast', /prefers-reduced-transparency/.test(v) && /prefers-contrast/.test(v));
 

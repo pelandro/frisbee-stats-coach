@@ -16,7 +16,7 @@
 :root[data-theme="dark"][data-hc="1"]{--bg:#000;--card:#000;--card2:#1c1c1e;--tx:#fff;--mu:#e8e8ed;--bd:#fff;--sep:rgba(255,255,255,.65);--fill:rgba(255,255,255,.18);--ac:#5cf0a8;--acf:#5cf0a8;--acx:#000;--rd:#ff6b61;--to:#ffc266;--df:#8ec5ff;--tabi:#e8e8ed;--bar:#000;--bar2:#000;--glass:#000;--glass2:#000;--sheet:#000;--sbtn:#1c1c1e;--thumb:#3a3a3c;--g-edge:#fff}
 
 /* ---- alto contrasto: forme e dimensioni ---- */
-:root[data-hc="1"] body{font-size:17px}
+:root[data-hc="1"] body{font-size:var(--fs-body)}
 :root[data-hc="1"] .card,:root[data-hc="1"] .sheet,:root[data-hc="1"] .tabs,:root[data-hc="1"] #toast{border:2px solid var(--bd)!important;box-shadow:none!important;background-image:none!important}
 :root[data-hc="1"] button{min-height:58px;border:2px solid var(--bd);font-weight:700;background-image:none!important;box-shadow:none!important}
 :root[data-hc="1"] .grid>button{min-height:64px}
@@ -25,7 +25,7 @@
 :root[data-hc="1"] .segc{background:transparent;gap:6px}
 :root[data-hc="1"] .mu,:root[data-hc="1"] h2{color:var(--mu)}
 :root[data-hc="1"] .tabs button{min-height:60px}
-:root[data-hc="1"] input,:root[data-hc="1"] textarea,:root[data-hc="1"] select{border:2px solid var(--bd);font-size:17px}
+:root[data-hc="1"] input,:root[data-hc="1"] textarea,:root[data-hc="1"] select{border:2px solid var(--bd);font-size:var(--fs-body)}
 :root[data-hc="1"] .kpi .bar{height:10px;background:var(--fill)}
 :root[data-hc="1"] .swi{min-height:0;width:56px;height:34px;border:2px solid var(--bd)}
 :root[data-hc="1"] .swi i{width:26px;height:26px;background:var(--bd)}

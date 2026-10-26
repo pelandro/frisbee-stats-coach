@@ -1073,3 +1073,63 @@
 **Motivo:** Cosa è cambiato: righe non più sovrapposte (classe .chv rinominata .cdv); nuovo controllo sugli stili
 - istantanee cambiate o nuove: 2/4
 - 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-10-26 · s1-base
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 21/41
+- 02_squadra-vuota, 03_squadra-8-giocatori, 04_nuova-partita, 07_meta1-iniziata, 08_meta1-turnover, 09_meta1-difesa, 11_meta2-pull, 15_meta5-errore-avversario, 17_annulla, 20_partita-finita, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate
+
+## 2026-10-26 · s10-memoria-piena
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 1/10
+- 02_avviso-nessun-salvataggio
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 54/70
+- 01_nuova-partita-semplice, 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 04_nuova-partita-di-nuovo-semplice, 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 49_meta5-tipo-lancio-riga, 50_meta5-tipo-scelto, …
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 12/16
+- 02_dati-partita-semplice, 03_meta2-semplice-in-corso, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 10_meta3-iniziata, 12_meta4-semplice, 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 1/4
+- 04_partita-nuova-con-meta-in-corso
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 41/86
+- 01_numeri-sistemati, 02_squadra-creata, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 35_annulla-goal, 57_partita-finita, 61_stat-base, 62_stat-avanzate, 63_stat-ctx-ao, 64_stat-ctx-az, 65_stat-ctx-do, 66_stat-ctx-dz, 67_stat-ctx-all, 68_stat-uomini, 69_stat-donne, 70_stat-h1, 71_stat-h2, 72_stat-linee-terzetti, 73_vai-ai-recap, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, …
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 50/67
+- 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 22_partita-conclusa, 24_squadra, 25_squadra-open-a, 26_squadra-nuova, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, …
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 9/29
+- 02_partita-conclusa-beach, 03_pdf-dalla-partita, 04_pdf-generali, 20_nome-mancante, 21_nfc-senza-tipo, 22_nfc-senza-inizio, 23_nfc-senza-giocatori, 28_turnover-con-disco-scelta-giocatore, 29_timeout-finiti
+
+## 2026-10-26 · s5-casi-limite
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 1/4
+- 02_squadra-migrata
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 4/20
+- 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato

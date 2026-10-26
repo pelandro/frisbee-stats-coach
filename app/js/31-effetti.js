@@ -1,5 +1,5 @@
 import {S, UI} from './00a-stato.js';
-import {SPR} from './02-molle-ios.js';
+import {MV, SPR} from './02-molle-ios.js';
 import {G, last} from './05-helper-partita.js';
 import {score} from './06-regole-partita.js';
 import {LSC} from './30-icone-navigazione.js';
@@ -19,10 +19,10 @@ export function fxAfter(f0){if(!f0)return;const g=S.gid&&G(),f1=fxN(g);if(!f1)re
  let el=null;try{el=document.querySelector('#app [data-a="'+k+'"]'+(k==='tmo'?'[data-v="'+v+'"]':''))}catch(e){}
  haptic(strong?2:1);
  /* niente onde a tutto schermo: un anello breve sul tasto toccato; il cambio di possesso si vede sulla targhetta «Disco nostro / avversario» */
- if(el&&!RM())el.animate([{boxShadow:`0 0 0 0 rgba(${rgb},.5)`},{boxShadow:`0 0 0 12px rgba(${rgb},0)`}],{duration:280,easing:'ease-out'});
- if(!RM()&&(k==='to'||k==='def'||k==='opp'||k==='goal'||k==='them')){const pl=document.querySelector('#app .pch .pill');if(pl)pl.animate([{transform:'scale(1.22)',boxShadow:`0 0 0 0 rgba(${rgb},.6)`},{transform:'none',boxShadow:`0 0 0 10px rgba(${rgb},0)`}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'})}
+ if(el&&!RM())el.animate([{boxShadow:`0 0 0 0 rgba(${rgb},.5)`},{boxShadow:`0 0 0 12px rgba(${rgb},0)`}],{duration:MV.fx,easing:'ease-out'});
+ if(!RM()&&(k==='to'||k==='def'||k==='opp'||k==='goal'||k==='them')){const pl=document.querySelector('#app .pch .pill');if(pl)pl.animate([{transform:'scale(1.22)',boxShadow:`0 0 0 0 rgba(${rgb},.6)`},{transform:'none',boxShadow:`0 0 0 10px rgba(${rgb},0)`}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}
  if(!RM()){const nw=k==='goal'||k==='them'?document.querySelector('#app .recaps .rc'):k==='tmo'?null:document.querySelector('#app .lvC .pt:last-child');
-  if(nw)nw.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:180,easing:'cubic-bezier(.2,.8,.3,1)'})}
+  if(nw)nw.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}
 }
 /* movimento ridotto: impostazione del sistema oppure «Riduci trasparenze e animazioni» (modalità campo) */
 export const RM=()=>!!S.fxr||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -30,8 +30,8 @@ export function gelMove(el,x0,w0,x1,w1,u){u=u||'px';const r=x1>x0,a0=x0,b0=x0+w0
  try{return el.animate([{left:a0+u,width:w0+u,transform:'scale(1,1)'},{left:am+u,width:Math.max(0,bm-am)+u,transform:'scale(1,.88)',offset:.38},{left:a1+u,width:w1+u,transform:'scale(1,1)'}],{duration:Math.max(460,SPR.gelD),easing:SPR.gel})}catch(e){return null}}
 export function numFx(el,from,to){if(!el)return;if(RM()){el.classList.add('bump');return}if(getComputedStyle(el).position==='static')el.style.position='relative';
  el.innerHTML=`<span class="nv">${to}</span><span class="ng" aria-hidden="true">${from}</span>`;const nv=el.firstChild,ng=el.lastChild,d=to>from?1:-1;
- nv.animate([{transform:`translateY(${45*d}%) scale(.88)`,opacity:0},{transform:'none',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.8,.3,1)'});
- const a=ng.animate([{transform:'none',opacity:1,filter:'blur(0px)'},{transform:`translateY(${-45*d}%) scale(.88)`,opacity:0}],{duration:150,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});a.onfinish=()=>ng.remove()}
+ nv.animate([{transform:`translateY(${45*d}%) scale(.88)`,opacity:0},{transform:'none',opacity:1}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'});
+ const a=ng.animate([{transform:'none',opacity:1,filter:'blur(0px)'},{transform:`translateY(${-45*d}%) scale(.88)`,opacity:0}],{duration:MV.fast,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});a.onfinish=()=>ng.remove()}
 const tapSel=b=>'[data-a="'+b.dataset.a+'"]'+(b.dataset.v!=null?'[data-v="'+CSS.escape(b.dataset.v)+'"]':'')+(b.dataset.r!=null?'[data-r="'+CSS.escape(b.dataset.r)+'"]':'');
 export function preTap(b){TAP=null;if(!b||!b.dataset||!b.closest('#app'))return;const t={sel:tapSel(b)},grp=b.parentElement;
  if(grp&&grp.matches('.segc,.seg,.seg2')){const on=grp.querySelector(':scope>.on'),gr=grp.getBoundingClientRect();if(on){const r=on.getBoundingClientRect();t.seg={x:r.left-gr.left,w:r.width}}}
@@ -43,7 +43,7 @@ function postTap(app){const t=TAP;TAP=null;if(!t||RM())return;let el;try{el=app.
    grp.classList.add('segfx');grp.appendChild(th);
    const an=gelMove(th,t.seg.x,t.seg.w,nx,r.width,'px')||{};
    const done=()=>{th.remove();grp.classList.remove('segfx')};an.onfinish=done;an.oncancel=done;setTimeout(done,Math.max(460,SPR.gelD)+120);return}}
- if(el.matches('.ptile,.chip,.grid>button,.seg2>button,.li,.pl button,[data-a=exct]'))el.animate([{transform:'scale(.95)'},{transform:'scale(1)'}],{duration:140,easing:'ease-out'})}
+ if(el.matches('.ptile,.chip,.grid>button,.seg2>button,.li,.pl button,[data-a=exct]'))el.animate([{transform:'scale(.95)'},{transform:'scale(1)'}],{duration:MV.fast,easing:'ease-out'})}
 function countUp(app){if(RM())return;app.querySelectorAll('.kv b').forEach(b=>{const m=/^(\d+)(%?)$/.exec(b.textContent.trim());if(!m)return;const to=+m[1],suf=m[2];if(to<2)return;const t0=performance.now(),D=350;
  const st=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e)+suf;if(k<1&&b.isConnected)requestAnimationFrame(st)};b.textContent='0'+suf;requestAnimationFrame(st)})}
 export function animUi(app,g){

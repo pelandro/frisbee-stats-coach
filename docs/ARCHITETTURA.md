@@ -50,7 +50,7 @@ Una nuova variabile condivisa e modificabile da più file va aggiunta a `UI` o `
 | **Sincronizzazione** | `34b-sync-rete` · `34c-sync-motore` · `36b-sync-pannelli` | Accesso e richieste a Supabase, motore di sincronizzazione, fogli di accesso |
 | **Avvio e PWA** | `40-avvio` · `41-pwa` | Primo disegno, avvio di copie e sincronizzazione; service worker |
 
-Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` (service worker), `manifest.webmanifest`, `_headers` (intestazioni HTTP per Cloudflare), `icons/`. I fogli di stile sono in `css/` e **si sovrappongono in ordine** (i successivi correggono i precedenti: quello che conta è la regola finale). L'ultimo, `css/17-rifinitura.css`, è lo strato finale del design system (revisione UX/UI): colori delle azioni di gioco in chiaro e scuro, molla al rilascio dei pulsanti, pulsante fisso disattivato, filtri su una riga, righe etichetta·valore delle Impostazioni.
+Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` (service worker), `manifest.webmanifest`, `_headers` (intestazioni HTTP per Cloudflare), `icons/`. I fogli di stile sono in `css/` e **si sovrappongono in ordine** (i successivi correggono i precedenti: quello che conta è la regola finale). L'ultimo, `css/14-rifinitura.css`, è lo strato finale del design system (revisione UX/UI): colori delle azioni di gioco in chiaro e scuro, molla al rilascio dei pulsanti, pulsante fisso disattivato, filtri su una riga, righe etichetta·valore delle Impostazioni.
 
 ## 4. Come funziona l'interfaccia
 
@@ -63,7 +63,7 @@ Altri file: `sync-config.js` (indirizzo e chiave pubblica di Supabase), `sw.js` 
 
 ## 4a. Vetro liquido (Liquid Glass di iOS 26) sulla barra delle schede
 
-Foglio `css/15-vetro-liquido.css` (materiale e variabili) + modulo `js/31b-vetro.js` (sceglie il livello e, dove serve, aggiunge la rifrazione). Si carica dopo gli altri fogli e ne **rifà il materiale** (colori, luci, bordi, sfocature) senza toccare misure, struttura HTML, logica o flussi.
+Foglio `css/12-vetro-liquido.css` (materiale e variabili) + modulo `js/31b-vetro.js` (sceglie il livello e, dove serve, aggiunge la rifrazione). Si carica dopo gli altri fogli e ne **rifà il materiale** (colori, luci, bordi, sfocature) senza toccare misure, struttura HTML, logica o flussi.
 
 **Tre livelli, scelti all'avvio e scritti su `<html data-lg="…">`** (si cambiano a caldo se cambia «riduci trasparenza» o «aumenta contrasto»):
 
@@ -101,12 +101,12 @@ I dispositivi molto lenti (≤ 2 GB di memoria o ≤ 2 core) o col risparmio dat
 
 **Accessibilità:** `prefers-reduced-transparency` → livello `solid` (tutti i componenti diventano superfici piene, senza sfocatura); `prefers-contrast: more` → superfici piene con bordo marcato, niente riflessi, niente filo luminoso sui pulsanti; i movimenti sono quelli già esistenti della barra (`prefers-reduced-motion` già rispettato da `31a-barra-schede.js` e dal CSS). **Tacche:** la larghezza della barra sottrae i margini di sicurezza laterali (`env(safe-area-inset-left/right)`).
 
-**Offline e aggiornamenti:** nessuna risorsa esterna. `css/15-vetro-liquido.css` e `js/31b-vetro.js` sono file normali di `app/`: finiscono da soli nell'elenco del service worker (la versione è l'impronta del contenuto), quindi la prima apertura dopo la pubblicazione li scarica e la barra funziona senza rete.
+**Offline e aggiornamenti:** nessuna risorsa esterna. `css/12-vetro-liquido.css` e `js/31b-vetro.js` sono file normali di `app/`: finiscono da soli nell'elenco del service worker (la versione è l'impronta del contenuto), quindi la prima apertura dopo la pubblicazione li scarica e la barra funziona senza rete.
 
 ### 4a-bis. Movimento e modalità campo
 - **Durate pensate per la registrazione rapida:** le molle (`02-molle-ios.js`) durano 270–350 ms (la pastiglia dei selettori 600), e i token `--mv-press` 90 ms, `--mv-fast` 150 ms, `--mv-base` 220 ms, `--mv-fx` 300 ms (stesso `<style id="sprs">`) sono usati dai fogli. Tasti: pressione in 90 ms, nessuna molla. Fogli e selettori: apertura 220 ms, chiusura 150 ms, il contenuto sale in 220 ms insieme al foglio (niente cascata). Cambio pagina 220 ms.
 - **Goal, turnover e altri eventi:** niente onda a tutto schermo. Un anello di 280 ms sul tasto toccato, la targhetta «Disco nostro / avversario» che pulsa per 240 ms (così il cambio di possesso si vede subito), la nuova riga del recap che entra in 180 ms, il punteggio che scorre in 200 ms.
-- **Modalità campo** (Impostazioni → Aspetto, solo su questo dispositivo, `S.fxr` e `S.hic`): «Trasparenze e animazioni: ridotte» porta il vetro a `solid` (superfici piene, niente sfocature), azzera animazioni e transizioni CSS e fa valere `RM()` per quelle scritte in JavaScript; «Contrasto: alto» usa nero su bianco (o bianco su nero), bordi di 2 px, pulsanti da 58–64 px e testo da 17 px. Le regole stanno tutte in `css/18-modalita-campo.css`, l'ultimo foglio, e sono attivate dagli attributi `data-fx` e `data-hc` su `<html>` (`applyField` in `31b-vetro.js`).
+- **Modalità campo** (Impostazioni → Aspetto, solo su questo dispositivo, `S.fxr` e `S.hic`): «Trasparenze e animazioni: ridotte» porta il vetro a `solid` (superfici piene, niente sfocature), azzera animazioni e transizioni CSS e fa valere `RM()` per quelle scritte in JavaScript; «Contrasto: alto» usa nero su bianco (o bianco su nero), bordi di 2 px, pulsanti da 58–64 px e testo da 17 px. Le regole stanno tutte in `css/15-modalita-campo.css`, l'ultimo foglio, e sono attivate dagli attributi `data-fx` e `data-hc` su `<html>` (`applyField` in `31b-vetro.js`).
 - **Fogli CSS:** l'ordine conta (il più basso vince a parità di forza). Per le durate si è modificato il punto dove la regola vince davvero (`02`, `05`) invece di aggiungere altri override; le due modalità del campo sono nell'unico foglio finale.
 
 ### 4b. Statistiche su tre livelli (partita singola e generali)

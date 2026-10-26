@@ -1,5 +1,5 @@
 /* ---- Vetro liquido (Liquid Glass di iOS 26): scelta del livello e rifrazione dei bordi ----
-   Il CSS (css/15-vetro-liquido.css) disegna il materiale; questo file decide COSA il dispositivo sa fare, e dove serve aggiunge la rifrazione:
+   Il CSS (css/12-vetro-liquido.css) disegna il materiale; questo file decide COSA il dispositivo sa fare, e dove serve aggiunge la rifrazione:
      refract  Chromium (Chrome, Android): un filtro SVG sposta il fondo ai bordi della barra, con aberrazione cromatica (3 passate sfalsate sui canali R, G, B)
      css      Safari/WebKit e il resto: solo CSS. WebKit non applica i filtri SVG al fondo (backdrop-filter): qui NON si prova nemmeno, per non perdere la sfocatura
      solid    «riduci trasparenza», nessun backdrop-filter, dispositivi molto lenti o con il risparmio dati: superficie opaca
@@ -64,7 +64,7 @@ function ricalcola(){if(LV!=='refract')return;const m=misure();if(!m)return;
  if(key!==KEY){KEY=key;MAP=mappaSpostamento(m.w,m.h,m.raggio,bz,dir)}
  filtro(m.w,m.h,MAP,sc,ca)}
 
-/* Ombra di profondità della barra nel livello refract: un div gemello dietro la barra (vedi css/15-vetro-liquido.css), allineato alla barra a ogni misura */
+/* Ombra di profondità della barra nel livello refract: un div gemello dietro la barra (vedi css/12-vetro-liquido.css), allineato alla barra a ogni misura */
 let NT=0;   /* transizioni in corso sulla barra: finché ce ne sono, l'ombra si riallinea a ogni fotogramma */
 function sombra(){const sh=document.getElementById('lg-sombra'),te=document.getElementById('tabs');if(!sh||!te)return;const r=te.getBoundingClientRect();
  if(LV!=='refract'||r.width<8||r.height<8){sh.style.display='none';return}
@@ -84,7 +84,7 @@ function applica(){
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 let FLK='';
-/* modalità campo, solo su questo dispositivo: «riduci trasparenze e animazioni» (S.fxr) e «alto contrasto» (S.hic). Gli attributi su <html> li leggono i CSS (css/18-modalita-campo.css); il vetro passa a «solid». */
+/* modalità campo, solo su questo dispositivo: «riduci trasparenze e animazioni» (S.fxr) e «alto contrasto» (S.hic). Gli attributi su <html> li leggono i CSS (css/15-modalita-campo.css); il vetro passa a «solid». */
 export function applyField(){const k=(S.fxr?'1':'0')+(S.hic?'1':'0');if(k===FLK)return;FLK=k;const r=document.documentElement;
  if(S.fxr)r.setAttribute('data-fx','low');else r.removeAttribute('data-fx');
  if(S.hic)r.setAttribute('data-hc','1');else r.removeAttribute('data-hc');

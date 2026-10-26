@@ -1,9 +1,5 @@
 /* ====== Progetto UX/UI · fase 5 · token e allineamento ====== */
-:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--mx:16px;
---r-xs:8px;--r-s:12px;--r-m:14px;--r-l:18px;--r-mini:16px;--r-card:22px;--r-banner:26px;--r-sheet:34px;--r-full:999px;
---fs-hero:48px;--fs-title:34px;--fs-score:30px;--fs-t2:24px;--fs-val:21px;--fs-row:17px;--fs-body:16px;--fs-call:15px;--fs-sec:14px;--fs-lbl:13px;--fs-cap:12px;--fs-th:11px;--fs-tab:10.5px;
---pl:#5856d6;--live:#34c759;--adv:#4f52e0;--ch-pos:#19855c;--ch-neg:#d63323;--ch-hold:#2b6cb0;--ch-break:#c96f10;--ch-neu:#7c7c84}
-@media (max-width:374px){:root{--mx:12px}}
+:root{--pl:#5856d6;--live:#34c759;--adv:#4f52e0;--ch-pos:#19855c;--ch-neg:#d63323;--ch-hold:#2b6cb0;--ch-break:#c96f10;--ch-neu:#7c7c84}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--adv:#8a8dff;--ch-pos:#2fb383;--ch-neg:#ef6b5b;--ch-hold:#64a8ff;--ch-break:#e8912d;--ch-neu:#8d8d93}}
 :root[data-theme="dark"]{--adv:#8a8dff;--ch-pos:#2fb383;--ch-neg:#ef6b5b;--ch-hold:#64a8ff;--ch-break:#e8912d;--ch-neu:#8d8d93}
 /* margini laterali: un solo token */
@@ -13,11 +9,11 @@ body{padding-left:max(var(--mx),calc(8px + env(safe-area-inset-left,0px)));paddi
 #appw{margin-left:calc(0px - var(--mx));margin-right:calc(0px - var(--mx));padding-left:var(--mx);padding-right:var(--mx)}
 @media (max-width:699px){#app::before{left:calc(0px - var(--mx));right:calc(0px - var(--mx))}}
 /* schede, sezioni, spazi */
-.card{padding:var(--sp-4);border-radius:var(--r-card);margin-bottom:var(--sp-3)}
+.card{padding:var(--sp-4);border-radius:var(--r-l);margin-bottom:var(--sp-3)}
 .card.list{padding:0 0 0 var(--sp-4)}.li{padding-right:var(--sp-4)}
 .card.swc,.card.swc.rost{--cp:var(--sp-4)}
 .card.swc.rost{padding:var(--sp-1) var(--sp-4)}
-.swp.gsw{border-radius:var(--r-card)}
+.swp.gsw{border-radius:var(--r-l)}
 h2{margin:var(--sp-6) var(--sp-1) var(--sp-2);font-size:var(--fs-lbl);font-weight:700}
 .h2e .edmb{right:calc(0px - var(--sp-1))}
 .grid,.row,.tiles{gap:var(--sp-2)}
@@ -33,10 +29,10 @@ button[data-a=pull]{background:var(--pl);border-color:var(--pl);color:#fff}
 svg.chart{width:100%;height:auto;color:var(--tx)}
 /* scheda giocatore: cerchio 44 */
 .hero{gap:var(--sp-3);margin:var(--sp-2) 0 var(--sp-4)}
-.hero .pn{width:44px;height:44px;font-size:18px;font-weight:800;box-shadow:0 4px 12px rgba(var(--acr),.28)}
-.rc{border-radius:var(--r-mini)}
+.hero .pn{width:44px;height:44px;font-size:var(--fs-body);font-weight:800;box-shadow:0 4px 12px rgba(var(--acr),.28)}
+.rc{border-radius:var(--r-m)}
 .hn{font-size:var(--fs-t2);font-weight:800;line-height:1.15}
-.pst>.pv{display:block;font-size:22px}
+.pst>.pv{display:block;font-size:var(--fs-t3)}
 .fs12{font-size:var(--fs-cap)}.fs14{font-size:var(--fs-sec)}
 /* riquadri giocatore: la riga sotto il nome può andare a capo (a 320 pt "Handler · 5 su 8" non entra) */
 .grid>button.ptile .pi span{white-space:normal;overflow:visible;text-overflow:clip}
@@ -50,6 +46,6 @@ svg.chart{width:100%;height:auto;color:var(--tx)}
 
 /* Mixed: il genere che ha già raggiunto la quota in campo resta leggibile ma in ombra, così si vede subito chi si può ancora scegliere */
 .grid>button.ptile.dim{opacity:.38;filter:saturate(.35)}
-.grid>button.ptile{transition:opacity var(--mv-base,.2s) ease,filter var(--mv-base,.2s) ease,background-color .2s,color .2s,box-shadow .2s,transform .12s}
+.grid>button.ptile{transition:opacity var(--mv-base,var(--mv-base)) ease,filter var(--mv-base,var(--mv-base)) ease,background-color var(--mv-base),color var(--mv-base),box-shadow var(--mv-base),transform var(--mv-fast)}
 :root[data-fx="low"] .grid>button.ptile.dim{filter:none}
 :root[data-hc="1"] .grid>button.ptile.dim{opacity:.5;border-style:dashed}

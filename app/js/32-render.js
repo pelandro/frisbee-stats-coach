@@ -1,6 +1,6 @@
 import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
-import {SPR} from './02-molle-ios.js';
+import {MV, SPR} from './02-molle-ios.js';
 import {applyAcc, applyGlass} from './04-tema.js';
 import {applyField} from './31b-vetro.js';
 import {G} from './05-helper-partita.js';
@@ -23,7 +23,7 @@ import {editHtml, playerHtml} from './37-vista-modifica.js';
 export const typing=()=>{const ae=document.activeElement;return !!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='file'&&ae.closest&&ae.closest('#app'))};
 export function renderKeep(){if(typing()){UI.PENDR=true;return}render()}
 let RZW=innerWidth,RZH=innerHeight,RZT=0;
-export function shakeEl(el){if(RM()||!el.animate)return;const x=4;try{el.animate([{transform:'translateX(0)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX(0)'}],{duration:300,easing:'ease-in-out'})}catch(e){}}
+export function shakeEl(el){if(RM()||!el.animate)return;const x=4;try{el.animate([{transform:'translateX(0)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX(0)'}],{duration:MV.fx,easing:'ease-in-out'})}catch(e){}}
 let RSK='';
 /* confronta il nodo attuale con quello nuovo: uguali = non si tocca; stessa forma (stesso tag, stessi attributi, stesso numero di figli) = si scende nei figli; altrimenti si sostituisce il solo nodo.
    Così, per esempio, aprendo una mappa si cambia solo la sua scheda: le altre restano com'erano (e con loro le dimensioni già calcolate da content-visibility, che altrimenti fanno «saltare» la pagina) */
@@ -60,15 +60,15 @@ export function render(){
  const md=app.querySelector('.modal'),pk=md&&UI.P?UI.P.k+'|'+(UI.P.ed?1:0):null;if(md&&!UI.MODAL)md.classList.add('in');
  else if(md&&oh&&pk!==UI.PKEY&&!RM()){const sh=md.querySelector('.sheet'),nh=sh.getBoundingClientRect().height;
   if(Math.abs(nh-oh)>2){sh.style.overflow='hidden';const an=sh.animate([{height:oh+'px'},{height:nh+'px'}],{duration:SPR.sheetD,easing:SPR.sheet}),done=()=>{sh.style.overflow=''};an.onfinish=done;an.oncancel=done}
-  sh.querySelectorAll(':scope>h3,:scope>.grid').forEach((el,j)=>el.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:180,delay:j*20,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}))}
+  sh.querySelectorAll(':scope>h3,:scope>.grid').forEach((el,j)=>el.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:MV.base,delay:j*20,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}))}
  if(md&&ob&&pk===UI.PKEY)md.querySelectorAll('.sheet .row>b').forEach((b,i)=>{if(ob[i]!=null&&ob[i]!==b.textContent)numFx(b,+ob[i],+b.textContent)});
  UI.MODAL=!!md;UI.PKEY=pk;focusSync(md,om);swRestore();
  if(UI.NAV){app.classList.remove('push','pop','fade','enter','rise');void app.offsetWidth;if(UI.NAV!=='vt')app.classList.add(UI.NAV);app.classList.add('enter');if(UI.NAV==='fade')app.classList.add('rise');UI.NAV=null;UI.ENTNEW=true;clearTimeout(UI.ENT);UI.ENT=setTimeout(()=>app.classList.remove('enter','rise'),500)}else app.classList.remove('enter','rise');
  iconize(app);
  animUi(app,g);
  if(UI.XPD)UI.XPD=null;
- if(UI.SELFX){UI.SELFX=false;if(!RM())app.querySelectorAll('.ptile.on').forEach((el,j)=>el.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:140,delay:j*20,easing:'ease-out',fill:'backwards'}))}
- if(UI.ENDFX){UI.ENDFX=false;const bn=app.querySelector('.banner');if(bn){haptic(2);if(!RM())bn.animate([{transform:'scale(.94) translateY(6px)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}}
+ if(UI.SELFX){UI.SELFX=false;if(!RM())app.querySelectorAll('.ptile.on').forEach((el,j)=>el.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:MV.fast,delay:j*20,easing:'ease-out',fill:'backwards'}))}
+ if(UI.ENDFX){UI.ENDFX=false;const bn=app.querySelector('.banner');if(bn){haptic(2);if(!RM())bn.animate([{transform:'scale(.94) translateY(6px)',opacity:0},{transform:'none',opacity:1}],{duration:MV.fx,easing:'cubic-bezier(.2,.8,.3,1)'})}}
  {const h=app.querySelector('.hdr'),v=h?'calc(env(safe-area-inset-top,0px) + '+h.offsetHeight+'px)':(document.getElementById('nb').offsetHeight||0)+'px';if(app.style.getPropertyValue('--stk')!==v)app.style.setProperty('--stk',v)}   /* solo se cambia: un nuovo valore ricalcola gli stili di tutta la pagina */
  if(UI.ADVGO){UI.ADVGO=false;const w=app.querySelector('.advwrap');if(w){if(!RM())w.classList.add('drop');const t=document.getElementById('advtop'),vb=app.querySelector('.vbar');if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt>innerHeight*.85||tt<off)window.scrollTo({top:tt+scrollY-off,behavior:RM()?'auto':'smooth'})}}}
  if(UI.MOREGO){const t=document.getElementById(UI.MOREGO),vb=app.querySelector('.vbar');UI.MOREGO=null;if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt<off)window.scrollTo({top:tt+scrollY-off,behavior:'auto'})}}
