@@ -145,6 +145,18 @@ test('Mixed: validità della linea', () => {
   assert.equal(app.call('mxOk', mkGame({ cat: 'M', roster: MROSTER.slice(0, 4), maxp: 7 })).ok, true); // rosa più piccola del campo: nessun vincolo
 });
 
+test('Mixed: quote raggiunte (nomi in ombra) e ABBA fissa dopo la prima meta', () => {
+  const g = (sel, mj, extra) => mkGame(Object.assign({ cat: 'M', roster: MROSTER, sel, mj, maxp: 7 }, extra));
+  assert.deepEqual(app.call('genFull', g(['m1', 'm2', 'm3', 'm4'], 'M')), { M: true, F: false, wm: 4, wf: 3 });
+  assert.deepEqual(app.call('genFull', g(['m1', 'f1', 'f2', 'f3'], 'M')), { M: false, F: true, wm: 4, wf: 3 });
+  assert.deepEqual(app.call('genFull', g(['m1'], null)), {});                                           // maggioranza non scelta: niente quote
+  assert.deepEqual(app.call('genFull', g(['m1'], 'M', { cat: 'O' })), {});                              // non Mixed
+  assert.equal(app.call('majLocked', g([], null, { A: 'M', points: [] })), false);                     // prima meta: libera
+  assert.equal(app.call('majLocked', g([], null, { A: 'M', points: [goalPt()] })), true);              // dopo la prima: fissa
+  assert.equal(app.call('majLocked', g([], null, { A: null, points: [goalPt()] })), false);            // mai fissata: si può ancora scegliere
+  assert.equal(app.call('majLocked', g([], null, { cat: 'O', A: 'M', points: [goalPt()] })), false);
+});
+
 // ---- controlli di coerenza (issues)
 test('issues: segnala le incoerenze di una meta', () => {
   const I = p => app.call('issues', p);

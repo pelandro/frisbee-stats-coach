@@ -1013,3 +1013,18 @@
 **Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
 - istantanee cambiate o nuove: 21/67
 - 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Mixed: nomi in ombra e blocco quando la quota di un genere è piena; ABBA modificabile solo nella prima meta
+- istantanee cambiate o nuove: 81/86 · rimosse: 74
+- 06_partita-mixed-creata, 07_aiuto, 08_inizia-meta-non-valido, 09_troppi-giocatori, 10_svuota-linea, 11_donne-al-completo, 12_donna-in-piu-bloccata, 13_linea-mixed-ok, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_evento-modificato, 43_eventi-aggiunti, 44_esito-meta-subita, 45_esito-goal, …
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Mixed: nomi in ombra e blocco quando la quota di un genere è piena; ABBA modificabile solo nella prima meta
+- istantanee cambiate o nuove: 2/67
+- 20_partita-creata, 23_partita-in-corso
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Mixed: nomi in ombra e blocco quando la quota di un genere è piena; ABBA modificabile solo nella prima meta
+- istantanee cambiate o nuove: 2/86
+- 12_donna-in-piu-bloccata, 13_linea-mixed-ok

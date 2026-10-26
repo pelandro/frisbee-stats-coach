@@ -57,22 +57,22 @@
 </div>
 <div class="card">
 <b>Prossima meta: si parte in</b>
-<div class="mu">Avete segnato: tirate voi il pull, si parte in difesa</div>
+<div class="mu">Half: possesso cambiato</div>
 <div class="row segc mt8">
-<button data-a="typ" data-v="O" class="off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
+<button data-a="typ" data-v="O" class="on off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4.5 12h14">
 </path>
 <path d="M13 6l6 6-6 6">
 </path>
 </svg>Attacco</button>
-<button data-a="typ" data-v="D" class="on off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
+<button data-a="typ" data-v="D" class="off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>Difesa</button>
 </div>
-<button data-a="half" class="mt8 w100">Segna half (cambio possesso)</button>
+<button data-a="half" class="mt8 w100">Annulla half</button>
 </div>
   <h2>Meta 2: chi gioca? (0/7)</h2>
 <div class="chips lnq">
@@ -91,52 +91,14 @@
 <div class="card">
 <div class="pch">
 <b>Mixed · rapporto 4-3</b>
-<span class="pill">ABBA · suggerita: donne</span>
+<span class="pill">ABBA · fissa: donne</span>
 </div>
-<div class="mu" style="margin:4px 0 8px">Maggioranza in campo in questa meta</div>
-<div class="row segc">
-<button data-a="maj" data-v="M" class="">Più uomini (4-3)</button>
-<button data-a="maj" data-v="F" class="on">Più donne (4-3)</button>
-</div>
+<div class="mu" style="margin:4px 0 8px">Maggioranza in campo in questa meta: <b>più donne</b> (4-3). L’ABBA si può cambiare solo durante la prima meta.</div>
 <div class="mu mt12">In campo: <b style="color:var(--rd)">Uomini 0/3</b> · <b style="color:var(--rd)">Donne 0/4</b>
 </div>
 <p class="red mt8 fs14">Servono 3 uomini e 4 donne</p>
 </div>
-<div class="mu lb">Difesa uomini · consigliata</div>
-<div class="grid">
-<button data-a="tog" data-v="p1792483200000669" class="ptile ">
-<span class="pn rH">4</span>
-<span class="pi">
-<b>Dario</b>
-<span>Handler · 1 su 1</span>
-</span>
-</button>
-<button data-a="tog" data-v="p1792483200000447" class="ptile ">
-<span class="pn rC">2</span>
-<span class="pi">
-<b>Bruno</b>
-<span>Cutter · 1 su 1</span>
-</span>
-</button>
-</div>
-<div class="mu lb">Difesa donne · consigliata</div>
-<div class="grid">
-<button data-a="tog" data-v="p1792483200000272" class="ptile ">
-<span class="pn rH">7</span>
-<span class="pi">
-<b>Giulia</b>
-<span>Handler · 1 su 1</span>
-</span>
-</button>
-<button data-a="tog" data-v="p1792483200000864" class="ptile ">
-<span class="pn rC">9</span>
-<span class="pi">
-<b>Irene</b>
-<span>Cutter · 0 su 1</span>
-</span>
-</button>
-</div>
-<div class="mu lb">Attacco uomini</div>
+<div class="mu lb">Attacco uomini · consigliata</div>
 <div class="grid">
 <button data-a="tog" data-v="p1792483200000526" class="ptile ">
 <span class="pn rC">6</span>
@@ -153,7 +115,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb">Attacco donne</div>
+<div class="mu lb">Attacco donne · consigliata</div>
 <div class="grid">
 <button data-a="tog" data-v="p1792483200000600" class="ptile ">
 <span class="pn rH">1</span>
@@ -167,6 +129,40 @@
 <span class="pi">
 <b>Carla</b>
 <span>Cutter · 1 su 1</span>
+</span>
+</button>
+</div>
+<div class="mu lb">Difesa uomini</div>
+<div class="grid">
+<button data-a="tog" data-v="p1792483200000669" class="ptile ">
+<span class="pn rH">4</span>
+<span class="pi">
+<b>Dario</b>
+<span>Handler · 1 su 1</span>
+</span>
+</button>
+<button data-a="tog" data-v="p1792483200000447" class="ptile ">
+<span class="pn rC">2</span>
+<span class="pi">
+<b>Bruno</b>
+<span>Cutter · 1 su 1</span>
+</span>
+</button>
+</div>
+<div class="mu lb">Difesa donne</div>
+<div class="grid">
+<button data-a="tog" data-v="p1792483200000272" class="ptile ">
+<span class="pn rH">7</span>
+<span class="pi">
+<b>Giulia</b>
+<span>Handler · 1 su 1</span>
+</span>
+</button>
+<button data-a="tog" data-v="p1792483200000864" class="ptile ">
+<span class="pn rC">9</span>
+<span class="pi">
+<b>Irene</b>
+<span>Cutter · 0 su 1</span>
 </span>
 </button>
 </div>

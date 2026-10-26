@@ -13,7 +13,7 @@ import {curCat, startLine} from './16-aggregati-linee.js';
 import {GRP} from './19-vista-generali.js';
 import {toast, toastHide} from './21-avvisi.js';
 import {copyRep, pdfDownload} from './22-esporta-pdf.js';
-import {catOf, effMaj, isMx, mxOk, needN} from './24-regole-mixed.js';
+import {catOf, effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mixed.js';
 import {DRAFT, OPEN} from './26-filtri.js';
 import {fixNums, tmoCan, tmoH, tmoOk} from './29-regole-varie.js';
 import {goSec} from './30-icone-navigazione.js';
@@ -155,14 +155,14 @@ document.addEventListener('click',ev=>{
  else if(a.charAt(0)==='a'&&a.charAt(1)==='n'&&a.charAt(2)==='_')anAct(a,v,g)
  else if(a==='cfmgo'){if(C0){if(performance.now()-C0.t<250)UI.CFM=C0;else{cfmRun(C0);scrt=C0.k}}}
  else if(g){
-  if(a==='tog'){if(g.sel.includes(v))g.sel=g.sel.filter(i=>i!==v);else if(g.sel.length>=(g.maxp||5))UI.msg='Massimo '+(g.maxp||5)+' giocatori in campo';else g.sel.push(v)}
+  if(a==='tog'){if(g.sel.includes(v))g.sel=g.sel.filter(i=>i!==v);else if(g.sel.length>=(g.maxp||5))UI.msg='Massimo '+(g.maxp||5)+' giocatori in campo';else{const gf=genFull(g),gn=gOf(v);if(gn&&gf[gn]){UI.msg=gn==='M'?'Hai già '+gf.wm+' uomini: toglierne uno per sceglierne un altro':'Hai già '+gf.wf+' donne: toglierne una per sceglierne un’altra';toast(UI.msg,{why:true})}else g.sel.push(v)}}
   else if(a==='zone'){if(g.cur)g.cur.z=(v==='z')}
   else if(a==='sellast'){const lp=g.points[g.points.length-1];if(lp&&!g.cur){UI.SELFX=true;g.sel=(lp.field&&lp.field.length?lp.field:startLine(lp)).filter(id=>g.roster.some(p=>p.id===id)).slice(0,g.maxp||5)}}
   else if(a==='selclr'){if(!g.cur)g.sel=[]}
-  else if(a==='maj'){g.mj=g.mj===v?null:v}
+  else if(a==='maj'){if(!majLocked(g))g.mj=g.mj===v?null:v}
   else if(a==='typ'){if(!g.points.length)g.ov=v}
   else if(a==='half'){g.half=g.half===g.points.length?null:g.points.length;g.ov=null}
-  else if(a==='start'){const ty=selType(g);if(g.sel.length===needN(g)&&ty&&mxOk(g).ok&&!score(g).some(x=>x>=(g.cap||15))){if(!g.points.length)g.first=ty;if(!g.t0){g.t0=Date.now();try{g.time=new Date(g.t0).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}catch(e){}}g.cur={players:g.sel.slice(),field:g.sel.slice(),events:[],type:ty,t0:Date.now()};if(g.rec==='a'){g.cur.ra=0;trkSideStart(g)}if(isMx(g)&&needN(g)>=(g.maxp||5)){const mj=effMaj(g);g.cur.maj=mj;if(!g.A)g.A=mj}g.mj=null;g.ov=null}}
+  else if(a==='start'){const ty=selType(g);if(g.sel.length===needN(g)&&ty&&mxOk(g).ok&&!score(g).some(x=>x>=(g.cap||15))){if(!g.points.length)g.first=ty;if(!g.t0){g.t0=Date.now();try{g.time=new Date(g.t0).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}catch(e){}}g.cur={players:g.sel.slice(),field:g.sel.slice(),events:[],type:ty,t0:Date.now()};if(g.rec==='a'){g.cur.ra=0;trkSideStart(g)}if(isMx(g)&&needN(g)>=(g.maxp||5)){const mj=effMaj(g);g.cur.maj=mj;if(!g.A||!g.points.length)g.A=mj}g.mj=null;g.ov=null}}
   else if(a==='to'){if(g.cur&&!locked(g.cur)){if(poss(g.cur))UI.P=trkToP(g);else{g.cur.events.push({t:'opp'});toast('Errore avversario registrato ✓')}}}
   else if(a==='goal'){if(g.cur&&!locked(g.cur))UI.P={k:'g1'}}
   else if(a==='pull')UI.P={k:'pl1'};

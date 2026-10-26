@@ -76,17 +76,6 @@
 </div>
   <h2>Meta 2: chi gioca? (7/7)</h2>
 <div class="chips lnq">
-<button class="chip" data-a="sellast">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M20 11.5A8 8 0 0 0 6 6.5L4 8.5">
-</path>
-<path d="M4 3.5v5h5">
-</path>
-<path d="M4 12.5A8 8 0 0 0 18 17.5l2-2">
-</path>
-<path d="M20 20.5v-5h-5">
-</path>
-</svg>Stessa linea della meta 1</button>
 <button class="chip alt" data-a="selclr">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M6 6l12 12M18 6L6 18">
@@ -96,15 +85,12 @@
 <div class="card">
 <div class="pch">
 <b>Mixed · rapporto 4-3</b>
-<span class="pill">ABBA · suggerita: donne</span>
+<span class="pill">ABBA · fissa: donne</span>
 </div>
-<div class="mu" style="margin:4px 0 8px">Maggioranza in campo in questa meta</div>
-<div class="row segc">
-<button data-a="maj" data-v="M" class="">Più uomini (4-3)</button>
-<button data-a="maj" data-v="F" class="on">Più donne (4-3)</button>
+<div class="mu" style="margin:4px 0 8px">Maggioranza in campo in questa meta: <b>più donne</b> (4-3). L’ABBA si può cambiare solo durante la prima meta.</div>
+<div class="mu mt12">In campo: <b style="color:var(--rd)">Uomini 4/3</b> · <b style="color:var(--rd)">Donne 3/4</b>
 </div>
-<div class="mu mt12">In campo: <b style="color:var(--ac)">Uomini 3/3</b> · <b style="color:var(--ac)">Donne 4/4</b>
-</div>
+<p class="red mt8 fs14">Servono 3 uomini e 4 donne</p>
 </div>
 <div class="mu lb">Attacco uomini · consigliata · 2 scelti</div>
 <div class="grid">
@@ -140,7 +126,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb">Difesa uomini · 1 scelto</div>
+<div class="mu lb">Difesa uomini · 2 scelti</div>
 <div class="grid">
 <button data-a="tog" data-v="p1792483200000669" class="ptile on">
 <span class="pn rH">4</span>
@@ -149,7 +135,7 @@
 <span>Handler · 1 su 1</span>
 </span>
 </button>
-<button data-a="tog" data-v="p1792483200000447" class="ptile ">
+<button data-a="tog" data-v="p1792483200000447" class="ptile on">
 <span class="pn rC">2</span>
 <span class="pi">
 <b>Bruno</b>
@@ -157,7 +143,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb">Difesa donne · 2 scelti</div>
+<div class="mu lb">Difesa donne · 1 scelto</div>
 <div class="grid">
 <button data-a="tog" data-v="p1792483200000272" class="ptile on">
 <span class="pn rH">7</span>
@@ -166,7 +152,7 @@
 <span>Handler · 1 su 1</span>
 </span>
 </button>
-<button data-a="tog" data-v="p1792483200000864" class="ptile on">
+<button data-a="tog" data-v="p1792483200000864" class="ptile ">
 <span class="pn rC">9</span>
 <span class="pi">
 <b>Irene</b>
@@ -186,7 +172,7 @@
 </div>
   <div style="height:10px">
 </div>
-<button data-a="start" class="big pri stick">Inizia meta</button>
+<button data-a="start" class="big pri stick off" aria-disabled="true" aria-description="Rapporto di genere non valido" data-why="Rapporto di genere non valido">Rapporto di genere non valido</button>
 <button class="big mt8" data-a="undo">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 14L4 9l5-5">

@@ -31,7 +31,7 @@ export default {
     await h.act('start'); await h.snap('inizia-meta-non-valido');           // tasto spento: motivo in toast
     await h.act('typ', 'O'); await h.act('typ', 'D'); await h.act('maj', 'M'); await h.act('maj', 'M'); await h.act('maj', 'M');
     await sel([P(2), P(4), P(6), P(8), P(1), P(3), P(5)]); await h.act('tog', P(7)); await h.snap('troppi-giocatori');
-    await h.act('selclr'); await h.snap('svuota-linea'); await sel([P(2), P(4), P(6), P(8), P(1), P(3), P(5)]); await h.snap('linea-mixed-ok');
+    await h.act('selclr'); await h.snap('svuota-linea'); await sel([P(1), P(3), P(5)]); await h.snap('donne-al-completo'); await h.act('tog', P(7)); await h.snap('donna-in-piu-bloccata'); await h.act('selclr'); await sel([P(2), P(4), P(6), P(8), P(1), P(3), P(5)]); await h.snap('linea-mixed-ok');
     await h.act('start'); await h.tick(20000); await h.snap('meta1-iniziata');
     await h.act('goal'); await h.snap('goal-bloccato-prima-del-pull');
     await h.act('pull'); await h.snap('pull-scelta-giocatore'); await pick(P(2)); await h.snap('pull-dove'); await pick('out'); await h.snap('pull-registrato');
