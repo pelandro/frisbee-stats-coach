@@ -11,7 +11,7 @@ import {isEnd, pct, sc} from './05-helper-partita.js';
 import {teamNums} from './07-statistiche.js';
 import {chW, tsg} from './08-vista-home.js';
 import {seasonHtml} from './18-vista-andamento.js';
-import {cmpHtml, genCard, locData, locHtml} from './27-statistiche-avanzate.js';
+import {cmpHtml, cvDen, genCard, locData, locHtml} from './27-statistiche-avanzate.js';
 import {anCmpHtml} from './27e-avanzata-vista-analisi.js';
 import {trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
@@ -69,8 +69,8 @@ function lvTrend(g) {
 export function zoneSplit(nc) {
   return {any: nc.points.some(p => p.z), ao: sub(nc, p => p.type === 'O' && !p.z), az: sub(nc, p => p.type === 'O' && p.z), dm: sub(nc, p => p.type === 'D' && !p.z), dz: sub(nc, p => p.type === 'D' && p.z)};
 }
-const tpm = (x, m) => m ? dec(x / m, 2) + ' <span class="mu">(' + x + ' in ' + mete(m) + ')</span>' : '–';
-const zrow = (l, a, b) => `<tr><td>${l}</td><td>${a}</td><td>${b}</td></tr>`;
+const tpm = (x, m) => m ? dec(x / m, 2) + ' (' + x + ' in ' + mete(m) + ')' : '–';   /* cvDen lo scrive «0,50» con «1 in 2 mete» sotto, in piccolo */
+const zrow = (l, a, b) => `<tr><td>${l}</td><td>${cvDen(a)}</td><td>${cvDen(b)}</td></tr>`;
 /* kind 'a' = il nostro attacco contro la difesa avversaria a uomo o a zona · 'd' = la nostra difesa a uomo o a zona. Ritorna la tabella e se uno dei due campioni è piccolo */
 function zoneTable(Z, kind) {
   const att = kind === 'a', x = att ? Z.ao : Z.dm, y = att ? Z.az : Z.dz, nx = att ? x.no : x.nd, ny = att ? y.no : y.nd;
@@ -115,7 +115,7 @@ function changesHtml(b, agg) {
   const v = (r, x) => r.unit === 'pp' ? Math.round(x * 100) + '%' : dec(x, 2), dd = r => r.unit === 'pp' ? (r.d > 0 ? '+' : r.d < 0 ? '−' : '') + Math.abs(Math.round(r.d * 100)) + ' punti' : sign(r.d);
   const arrow = r => r.d > 0 ? '▲' : r.d < 0 ? '▼' : '=';
   const col = (l, x, f) => `<span><small>${l}</small><b>${x}</b><em>${f}</em></span>`;
-  return `<h2>Cosa è cambiato</h2><div class="card">${R.map(r => `<div class="chg"><div class="chh"><b>${r.t}</b><b class="chd">${arrow(r)} ${dd(r)}</b></div><div class="chv">${col(la, v(r, r.ua), r.fa)}<i>→</i>${col(lb, v(r, r.ub), r.fb)}</div></div>`).join('')}<div class="mu fs12 mt8">${la}: ${mete(P.ma)} · ${lb}: ${mete(P.mb)}.</div></div>`;
+  return `<h2>Cosa è cambiato</h2><div class="card">${R.map(r => `<div class="chg"><div class="chh"><b>${r.t}</b><b class="chd">${arrow(r)} ${dd(r)}</b></div><div class="cdv">${col(la, v(r, r.ua), r.fa)}<i>→</i>${col(lb, v(r, r.ub), r.fb)}</div></div>`).join('')}<div class="mu fs12 mt8">${la}: ${mete(P.ma)} · ${lb}: ${mete(P.mb)}.</div></div>`;
 }
 
 /* ---- Riepilogo ---- */

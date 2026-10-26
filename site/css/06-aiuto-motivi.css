@@ -4,7 +4,7 @@ button.off{opacity:.38}
 #toast .ic{width:20px;height:20px;margin:0;color:var(--mu);flex:none}
 #toast .tt{min-width:0;overflow-wrap:anywhere}
 #toast .tsep{flex:none;width:.5px;height:20px;background:var(--sep);margin:0 4px}
-#toast .tund{flex:none;background:none;color:var(--ac);font-size:15px;font-weight:600;min-height:44px;padding:0 8px;margin:-14px -10px -14px 0;border-radius:12px;box-shadow:none}
+#toast .tund{flex:none;background:none;color:var(--ac);font-size:var(--fs-sub);font-weight:600;min-height:44px;padding:0 8px;margin:-14px -10px -14px 0;border-radius:var(--r-s);box-shadow:none}
 #toast.und{pointer-events:auto}
 .hinfo{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:18px}
 .hinfo .hit{min-width:0}
@@ -12,12 +12,12 @@ button.off{opacity:.38}
 .gbtn .ic{width:18px;height:18px;margin:0}
 .gbtn::after{content:"";position:absolute;inset:-7px}
 .hinfo .gbtn{width:30px;height:30px;min-height:30px;margin:-7px 0 -5px}
-.sheet .sbt{margin:-6px 0 12px;text-align:center;font-size:13px;line-height:1.35}
+.sheet .sbt{margin:-6px 0 12px;text-align:center;font-size:var(--fs-note);line-height:1.35}
 .sheet.hlp{display:flex;flex-direction:column;height:calc(100% - 56px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px);overflow:hidden}
 .hlph{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 6px}
-.sheet .hlph h3{margin:0;font-size:20px;font-weight:700;text-align:left}
+.sheet .hlph h3{margin:0;font-size:var(--fs-t3);font-weight:700;text-align:left}
 .hlpb{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -4px;padding:0 4px}
 .hs{display:flex;gap:12px;padding:12px 0;border-bottom:.5px solid var(--sep)}.hs:last-child{border:0}
 .hsi{flex:none;width:18px;margin-top:2px;color:var(--ac)}.hsi .ic{width:18px;height:18px;margin:0;display:block}
-.hs b{display:block;font-size:15px;font-weight:700;line-height:1.3}
-.hs p{margin:2px 0 0;font-size:15px;line-height:1.45}
+.hs b{display:block;font-size:var(--fs-sub);font-weight:700;line-height:1.3}
+.hs p{margin:2px 0 0;font-size:var(--fs-sub);line-height:1.45}

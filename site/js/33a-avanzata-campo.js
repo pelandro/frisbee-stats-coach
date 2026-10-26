@@ -1,7 +1,7 @@
 /* ---- Registrazione avanzata: campo interattivo (SVG) e scheda «Passaggi» della meta in corso ----
    Solo disegno: le azioni (av_*) stanno in 33b-avanzata-azioni.js, lo stato in 05a-avanzata-stato.js, i dati in 27a-avanzata-modello.js.
    Il campo è disegnato in METRI (unità del viewBox = metri veri, dalle misure della partita), così un tocco si converte in coordinate senza deformazioni.
-   Colori e tratti sono classi CSS (css/16-avanzata.css): niente colori nel codice, tema chiaro e scuro dal CSS. */
+   Colori e tratti sono classi CSS (css/13-avanzata.css): niente colori nel codice, tema chiaro e scuro dal CSS. */
 import {esc, offA} from './01-util.js';
 import {nm} from './05-helper-partita.js';
 import {trkHold, trkPend} from './05a-avanzata-stato.js';
@@ -68,8 +68,8 @@ export function trkCard(g) {
   const hold = ok && k.h, wH = 'Ha già il disco';
   const yr = g.ty === 1 && ok ? `<div class="chips avy" role="group" aria-label="Tipo di lancio (facoltativo)">${TRK_TIPI.map(t => `<button class="chip ${T.y === t ? 'on' : 'alt'}" data-a="av_y" data-v="${t}" aria-pressed="${T.y === t}">${TRK_YL[t]}</button>`).join('')}</div>` : '';
   const pl = ok ? `<div class="avp">${c.field.map(id => `<button data-a="av_p" data-v="${id}"${hold && id === k.h ? offA(wH, 'on') : ''}>${hold && id === k.h ? '🥏 ' : ''}${esc(nm(id))}</button>`).join('')}${hold ? '<button data-a="av_p" data-v="unk" class="alt">Non ricordo</button>' : ''}</div>` : '';
-  const vert = T.o === 'u' || T.o === 'd', ib = (a, ic, lb, on) => `<button class="ib${on ? ' on' : ''}" data-a="${a}" title="${lb}" aria-label="${lb}"${on ? ' aria-pressed="true"' : ''}>${ic}</button>`;
-  const ch = `<div class="avc2" role="group" aria-label="Comandi del campo">${ok && k.h ? ib('av_ch', '✎', T.ch ? 'Tocca chi ha il disco' : 'Chi ha il disco?', T.ch) : ''}${T.x ? ib('av_cx', '⌖', 'Togli punto') : ''}${ib('av_fl', '⇄', 'Cambia lato')}${ib('av_vh', '⟳', vert ? 'Orizzontale' : 'Verticale')}</div>`;
+  const vert = T.o === 'u' || T.o === 'd', ib = (a, ic, lb, on, sh) => `<button class="ib${on ? ' on' : ''}" data-a="${a}" title="${lb}" aria-label="${lb}"${on ? ' aria-pressed="true"' : ''}><span class="ibi">${ic}</span><span class="ibl">${sh}</span></button>`;
+  const ch = `<div class="avc2" role="group" aria-label="Comandi del campo">${ok && k.h ? ib('av_ch', '✎', T.ch ? 'Tocca chi ha il disco' : 'Chi ha il disco?', T.ch, 'Chi ha il disco') : ''}${T.x ? ib('av_cx', '⌖', 'Togli punto', false, 'Togli punto') : ''}${ib('av_fl', '⇄', 'Cambia lato', false, 'Cambia lato')}${ib('av_vh', '⟳', vert ? 'Orizzontale' : 'Verticale', false, vert ? 'Orizzontale' : 'Verticale')}</div>`;
   return `<div class="card avc"><div class="pch"><b>🎯 Passaggi</b><span class="pill ${k.us ? 'us' : 'them'}">${lock ? '🥏 Pull' : k.us ? (k.h ? '🥏 ' + esc(nm(k.h)) : '🥏 Disco nostro') : 'Disco avversario'}</span></div><div class="mu mt4 avs">${st}</div>${trkSvg(g, c)}${yr}${pl}${ch}</div>`;
 }
 

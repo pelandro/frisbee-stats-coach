@@ -74,7 +74,7 @@ document.addEventListener('click',ev=>{
  else if(a==='prole'||a==='pline'||a==='pgen'){const q=S.roster.find(x=>x.id===v);if(q){const f=a==='prole'?'role':a==='pline'?'line':'gen',r=b.dataset.r;q[f]=q[f]===r?null:r;S.games.forEach(g=>g.roster.forEach(z=>{if(z.id===q.id)z[f]=q[f]}))}}
  else if(a==='del'){if(S.roster.some(p=>p.id===v))UI.CFM=mkCfm('del',v)}
  else if(a==='open'){OPEN[v]=!OPEN[v];if(OPEN[v])UI.OPA=v;else if(v==='evnew'){UI.EVF={cat:null,mode:null,tmax:null,team:null};delete DRAFT.en}}
- else if(a==='newg'){S.nf={name:'',cat:'O',first:null,mode:null,tmax:2,team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
+ else if(a==='newg'){const lm=(S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{}).mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='beach'?1:2,team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
  else if(a==='per'){UI.PER=v}
  else if(a==='ctx'){UI.CTX=v}
  else if(a==='savenote'){const el=document.getElementById('gnote');if(g&&el){g.notes=el.value;toast('Note salvate ✓')}}
@@ -88,7 +88,7 @@ document.addEventListener('click',ev=>{
  else if(a==='exev'){S.exc=S.games.filter(g=>g.ev!==v).map(g=>g.id)}
  else if(a==='fld'){const[fk,fv]=v.split(':');if(fk==='fx')S.fxr=fv==='1';else S.hic=fv==='1'}
  else if(a==='lv'){if(UI.LV!==v){UI.LV=v;UI.MOREGO='lvtop'}}
- else if(a==='lvs'){UI.LVS=v}
+ else if(a==='lvs'){const ix=k=>['at','di','gi','zo','to','pa'].indexOf(k);UI.LVDIR=ix(v)>ix(UI.LVS)?1:-1;UI.LVS=v}
  else if(a==='fclr'){UI.PER='all';UI.CTX='all'}
  else if(a==='view'){const nv=v==='t'?!UI.SHOWX:v==='a';if(nv!==UI.SHOWX){if(!nv){const w=document.querySelector('#app .advwrap');if(w&&w.getBoundingClientRect().top<innerHeight*.5)UI.BASEGO=true}UI.SHOWX=nv;if(UI.SHOWX)UI.ADVGO=true}}
  else if(a==='grp'){const ids=GRP[+v]||[],c=curCat(),cg=S.games.filter(x=>catOf(x)===c).map(x=>x.id);S.exc=(S.exc||[]).filter(id=>!cg.includes(id)).concat(cg.filter(id=>!ids.includes(id)))}

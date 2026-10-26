@@ -36,13 +36,14 @@ export function gameHtml(g){
   const E=`<div class="card"><div class="mu">👥 In campo · tocca un nome per ⭐ o 💀</div><div class="chips">${chips(c,i)}</div></div>`;
   let B='';if(lock)B+='<button class="big pri mb8" data-a="pull">🥏 Registra pull</button>';
   const wP='Prima registra il pull',wD='Avete il disco: prima serve un turnover',wDef=lock?wP:hp?wD:'';
-  B+=`<div class="row mb8"><button data-a="goal"${offA(lock&&wP,'big pri')}>🎯 Goal</button><button data-a="to"${offA(lock&&wP,'big')}>↻ Turnover</button></div>
+  const gT=`<button data-a="goal"${offA(lock&&wP,'big pri')}>🎯 Goal</button><button data-a="to"${offA(lock&&wP,'big')}>↻ Turnover</button>`;
+  B+=`<div class="row mb8 lvG">${gT}</div>
   <div class="row mb8"><button data-a="def"${offA(wDef,'big')}>🛡 Difesa</button><button data-a="them"${offA(wDef,'big')}>✖ Meta subita</button></div>`;
   const ev=c.events.filter(e=>['pull','to','opp','def','inj'].includes(e.t));
   let C='';if(ev.length)C+=`<div class="card">${ev.map(e=>`<div class="pt">${evText(e)}</div>`).join('')}</div>`;
- const D=`<div class="row lvS"><button class="big" data-a="undo">↩ Annulla</button><button class="big" data-a="inj">🩹 Infortunio</button></div><div class="row mt8"><button data-a="ed" data-i="${i}">✏ Modifica meta</button>${i?`<button data-a="ed" data-i="${i-1}">✏ Meta precedente</button>`:''}</div>`;
+ const D=`<div class="row lvS"><button class="big" data-a="undo">↩ Annulla</button></div><div class="lvX" role="group" aria-label="Altre azioni"><button class="xs" data-a="inj">🩹 Infortunio</button><button class="xs" data-a="ed" data-i="${i}" aria-label="Modifica questa meta">✏ Modifica</button>${i?`<button class="xs" data-a="ed" data-i="${i-1}" aria-label="Modifica la meta precedente">✏ Precedente</button>`:''}</div>`;
   const F=trkLive(g)?trkCard(g):'';
-  h+=`<div class="live${F?' av':''}"><div class="lvA">${A}</div>${F?`<div class="lvF">${F}</div>`:''}<div class="lvR"><div class="lvB">${B}</div><div class="lvD">${D}</div></div><div class="lvT">${tm}</div><div class="lvE">${E}</div><div class="lvC">${C}</div></div>`;
+  h+=`<div class="live${F?' av':''}"><div class="lvA">${A}</div>${F?`<div class="lvF">${F}</div><div class="lvQ">${gT}</div>`:''}<div class="lvR"><div class="lvB">${B}</div><div class="lvD">${D}</div></div><div class="lvT">${tm}</div><div class="lvE">${E}</div><div class="lvC">${C}</div></div>`;
  }
  if(!g.cur&&g.points.length)h+='<button class="big mt8" data-a="undo">↩ Annulla ultima azione</button>'+(g.cur?`<button class="big mt8" data-a="ed" data-i="${g.points.length}">✏ Modifica questa meta</button>`:'')+(g.points.length?`<button class="big mt8" data-a="ed" data-i="${g.points.length-1}">✏ Modifica ultima meta</button>`:'')+'';
  h+=recapSection(g);

@@ -1,0 +1,27 @@
+/* ====== Partita in corso fissata in Home ====== */
+.pinw{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:6;margin:0 0 var(--sp-3)}
+.pinl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-l);background-color:var(--card);background-image:radial-gradient(130% 120% at 0% 0%,rgba(10,132,255,.17) 0%,transparent 62%);box-shadow:inset 0 0 0 .5px rgba(10,132,255,.3),0 6px 20px rgba(0,0,0,.14);cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform var(--mv-fast)}
+.pinl:active{transform:scale(.985)}
+.pinl:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pinl>*{grid-column:1}
+.pil{font-size:var(--fs-lbl,12px);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);display:flex;align-items:center}
+.pin{font-size:var(--fs-body);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.pis{font-size:var(--fs-note);font-variant-numeric:tabular-nums;margin-top:1px}
+.pinl .pisc{grid-column:2;grid-row:1/4;font-size:var(--fs-t2);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.pinl .chev{grid-column:3;grid-row:1/4;width:9px;height:14px;color:var(--mu);opacity:.7}
+@media (prefers-reduced-motion:reduce){.pinl{transition:none}}
+/* ---- intestazione partita: ⓘ non tocca più il punteggio ---- */
+.hdr .hinfo{margin-top:var(--sp-2)}
+.hdr .hinfo .gbtn{margin:0 0 -5px}
+/* ---- utilità: colonna unica e dimensioni del testo ---- */
+.grid.g1{grid-template-columns:minmax(0,1fr)}
+
+/* ---- barra di stato compatta: stato, durata della partita, durata della meta, tetto ---- */
+.hit{display:flex;align-items:center;gap:var(--sp-3);white-space:nowrap;overflow:hidden}
+.hst{display:inline-flex;align-items:center;gap:var(--sp-1);font-variant-numeric:tabular-nums}.hst.lv{color:var(--tx);font-weight:600}
+/* ---- azioni rare: una riga piccola sotto «Annulla» ---- */
+.lvX{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}
+.lvX .xs{position:relative;flex:1 1 0;min-width:0;min-height:38px;padding:0 var(--sp-2);font-size:var(--fs-note);font-weight:600;border-radius:var(--r-full);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvX .xs::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+/* timeout: il contatore resta leggibile anche quando il pulsante è spento (il motivo compare toccandolo) */
+button[data-a=tmo].off{opacity:.62}

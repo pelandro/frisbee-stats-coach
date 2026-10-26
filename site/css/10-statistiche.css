@@ -1,0 +1,62 @@
+/* ====== Progetto UX/UI · fase 6 · aiuti per le statistiche ====== */
+:root{--shc:rgba(0,0,0,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--shc:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--shc:rgba(0,0,0,.5)}
+.secx{display:flex;gap:var(--sp-2);overflow-x:auto;margin:2px calc(0px - var(--mx)) 6px;padding:6px var(--mx);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:none}
+.secx::-webkit-scrollbar{display:none}
+.secx .chip{flex:none;max-width:none;white-space:nowrap;min-height:32px;padding:0 12px;font-size:var(--fs-sec);text-align:center}
+.ptab td.best{color:var(--ac);font-weight:800}
+#app .wrap th:first-child::after,#app .wrap td:first-child::after{content:"";position:absolute;top:0;bottom:0;right:-6px;width:6px;background:linear-gradient(90deg,var(--shc),rgba(0,0,0,0));opacity:0;transition:opacity var(--mv-base);pointer-events:none}
+#app .wrap.scl th:first-child::after,#app .wrap.scl td:first-child::after{opacity:1}
+.hdb .cv,.lgb .cv{flex:none;width:14px;height:8px;margin:0 0 0 var(--sp-2);transition:transform var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease)}
+.lgb{display:inline-flex;align-items:center}
+.hdb[aria-expanded=true] .cv,.lgb[aria-expanded=true] .cv{transform:rotate(180deg)}
+.hdb .cv{color:var(--mu)}
+.fs13{font-size:var(--fs-lbl)}
+.hint{margin:0 var(--sp-1) var(--sp-2)}
+.card.warnc{border-color:var(--rd)}
+/* statistiche su tre livelli (27h): avviso di campione piccolo, segnalazioni, sezioni dell'analisi */
+.crit{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:.5px solid var(--sep)}.crit:first-child{padding-top:2px}.crit>div{min-width:0}.crit b{display:block}
+.lvc{margin:2px 0 12px}
+#lvtop{display:block;height:0}
+@media (prefers-reduced-motion:reduce){.hdb .cv,.lgb .cv,#app .wrap th:first-child::after,#app .wrap td:first-child::after{transition:none}}
+/* tessere dei numeri (27h): valore grande, «x su N» sotto; al posto delle righe con barra */
+.kts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+.kt{background:var(--card2);border-radius:var(--r-s);padding:10px 12px;min-width:0}
+.kt .kl{font-size:var(--fs-lbl);font-weight:600;color:var(--mu);line-height:1.2;min-height:2.4em}
+.kt .kv{text-align:left;margin-top:2px}.kt .kv b{font-size:var(--fs-t2);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kt.hl{box-shadow:inset 3px 0 0 var(--ac)}.kt.vuota{opacity:.6}.kts.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt .ks{font-size:var(--fs-cap);color:var(--mu);margin-top:2px;font-variant-numeric:tabular-nums}
+.mb12{margin-bottom:12px}.mini.nomt{margin-top:0}
+/* filtri in una riga che dice cosa è attivo */
+.card.flt{padding:var(--sp-1) var(--sp-3)}.flh{display:flex;align-items:center;gap:var(--sp-2)}.flh .hdb{flex:1;min-width:0}.flh .hdb small{font-weight:600;margin-left:6px}.flb{padding:var(--sp-2) 0 var(--sp-2)}.fon{color:var(--ac)}
+/* «cosa è cambiato»: titolo e differenza sulla stessa riga, sotto i due valori affiancati */
+.chg{padding:10px 0;border-bottom:.5px solid var(--sep)}.chg:first-child{padding-top:2px}.chg:last-of-type{border-bottom:0}
+.chh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2)}.chd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cdv{display:flex;align-items:center;gap:var(--sp-3);margin-top:4px}.cdv>span{flex:1;min-width:0}.cdv small{display:block;font-size:var(--fs-cap);color:var(--mu)}.cdv b{font-size:var(--fs-val);font-variant-numeric:tabular-nums}.cdv em{display:block;font-style:normal;font-size:var(--fs-cap);color:var(--mu)}.cdv i{font-style:normal;color:var(--mu)}
+.kt .kl small{display:block;font-weight:400;font-size:var(--fs-cap)}
+
+/* ---- interruttore (Dettagli → Statistiche avanzate) ---- */
+.swr{display:flex;align-items:center;gap:var(--sp-3);justify-content:space-between;padding:var(--sp-3) 0}.card>.swr{padding:2px 0}.swl{margin-top:var(--sp-2)}.swl>.swr+.swr{border-top:.5px solid var(--sep)}
+.swt{min-width:0}.swt .mu{margin-top:2px}
+.swi{flex:none;position:relative;width:51px;height:31px;min-height:0;padding:0;border:0;border-radius:999px;background:var(--fill);transition:background var(--mv-fast) ease}
+.swi i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.28);transition:transform var(--spr-bouncy-d,var(--mv-fx)) var(--spr-bouncy,ease)}
+.swi.on{background:var(--acf)}.swi.on i{transform:translateX(20px)}
+.swi:active i{width:31px}.swi.on:active i{transform:translateX(16px)}
+.swi::after{content:"";position:absolute;left:-6px;right:-6px;top:-8px;bottom:-8px}
+@media (prefers-reduced-motion:reduce){.swi,.swi i{transition:none}}
+/* ---- numeri di maglia ripetuti: avviso non bloccante ---- */
+.pnum.dup{border-color:var(--rd);box-shadow:0 0 0 1px var(--rd);color:var(--rd)}
+.card.dupn{margin:0 0 var(--sp-3)}
+.card.dupn b{color:var(--rd)}
+/* ---- Impostazioni → Salvataggio: righe a elenco dentro la card ---- */
+.lst{margin-top:var(--sp-3);border-top:.5px solid var(--sep)}.lst .li{padding-right:0}.lst .li:last-child{border-bottom:0}.lst .ico{background:var(--fill);color:var(--ac)}.lst .lic{min-width:0}.lst .lic .mu{display:block;font-size:var(--fs-cap)}.lst .lir{display:flex;align-items:center}.lst .lir .chev{width:8px;height:13px}
+
+/* ---- tabelle di confronto: etichetta a sinistra, valore e denominatore in piccolo sotto ---- */
+#app table.cmp td:first-child,#app table.cmp th:first-child{width:40%}
+#app table.cmp td{font-variant-numeric:tabular-nums}
+table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(--mu)}
+/* ---- «Vai a» in Dettagli e Generali: resta sotto la barra dei livelli mentre si scorre la pagina lunga ---- */
+.secx:not(.lvc){position:sticky;top:calc(var(--stk,0px) + 56px);z-index:11;background:var(--bar);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
+/* ---- tabelle più larghe dello schermo: una sfumatura sul bordo dice che c'è altro da scorrere ---- */
+.card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.16),transparent),linear-gradient(to left,rgba(0,0,0,.16),transparent);background-position:left center,right center,left center,right center;background-size:28px 100%,28px 100%,14px 100%,14px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
