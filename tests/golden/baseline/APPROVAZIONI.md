@@ -818,3 +818,18 @@
 **Motivo:** movimento per la registrazione rapida (molle più brevi, niente onda a schermo intero), modalità campo, «Cosa è cambiato» nel Riepilogo, tolta l'etichetta «pochi dati»
 - istantanee cambiate o nuove: 15/15
 - 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** ridisegno mirato: a schermata invariata si sostituiscono solo i blocchi cambiati, quindi la posizione di scorrimento resta quella vera (prima poteva spostarsi di qualche decina di pixel); modalità campo
+- istantanee cambiate o nuove: 19/84
+- 63_stat-ctx-do, 64_stat-ctx-dz, 65_stat-ctx-all, 66_stat-uomini, 67_stat-donne, 68_stat-h1, 69_stat-h2, 70_stat-linee-terzetti, 71_vai-ai-recap, 75_copia-testo, 76_report-copiato, 77_dati-partita, 78_dati-salvati, 79_dati-evento-squadra, 80_dati-aggiungi-half, 81_dati-inizio-attacco, 82_dati-beach, 83_dati-open, 84_partita-riaperta
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** ridisegno mirato: a schermata invariata si sostituiscono solo i blocchi cambiati, quindi la posizione di scorrimento resta quella vera (prima poteva spostarsi di qualche decina di pixel); modalità campo
+- istantanee cambiate o nuove: 28/67 · rimosse: 25
+- 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale, 43_generali-riepilogo, 44_generali-analisi, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 58_nessuna-partita, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 62_scheda-giocatore, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** modalità campo: selettori a larghezza piena
+- istantanee cambiate o nuove: 6/67
+- 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale

@@ -3,19 +3,79 @@
 <div class="card">
 <div class="mu mb6">Categoria (Open e Mixed non si mescolano mai)</div>
 <div class="row segc">
-<button data-a="cat" data-v="O" class="">Open</button>
-<button data-a="cat" data-v="M" class="on">Mixed</button>
+<button data-a="cat" data-v="O" class="on">Open</button>
+<button data-a="cat" data-v="M" class="">Mixed</button>
 </div>
 <div class="mu" style="margin:12px 0 6px">Squadra</div>
 <div class="chips">
 <button class="chip on" data-a="tf" data-v="">Tutte</button>
-<button class="chip" data-a="tf" data-v="t1792310400000">Mixed B</button>
+<button class="chip" data-a="tf" data-v="t1792396800000">Open A</button>
 </div>
 </div>
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-<b>Partite incluse: 2/2</b>
-<button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Scegli partite</button>
+<b>Partite incluse: 1/7</b>
+<button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Chiudi</button>
+</div>
+<div class="row mt12">
+<button data-a="selall">Tutte</button>
+<button data-a="selnone">Nessuna</button>
+</div>
+<div class="mu mt8">Solo un evento:</div>
+<div class="chips">
+<button class="chip" data-a="exev" data-v="e1792396800000">Torneo di Roma</button>
+<button class="chip" data-a="exev" data-v="e1792310400000">Beach Cup</button>
+</div>
+<div class="mt8">
+<div class="pl">
+<span>
+<b>vs Verona</b>
+<div class="mu">20/10/2026 · 3–1</div>
+</span>
+<button data-a="exct" data-v="g1792483200000" class="" style="min-width:92px">Esclusa</button>
+</div>
+<div class="pl">
+<span>
+<b>vs Torino</b>
+<div class="mu">19/10/2026 · 6–8</div>
+</span>
+<button data-a="exct" data-v="g1792396800000" class="" style="min-width:92px">Esclusa</button>
+</div>
+<div class="pl">
+<span>
+<b>vs Milano</b>
+<div class="mu">18/10/2026 · 11–5</div>
+</span>
+<button data-a="exct" data-v="g1792310400000" class="" style="min-width:92px">Esclusa</button>
+</div>
+<div class="pl">
+<span>
+<b>vs Roma</b>
+<div class="mu">17/10/2026 · 10–6</div>
+</span>
+<button data-a="exct" data-v="g1792224000000" class="" style="min-width:92px">Esclusa</button>
+</div>
+<div class="pl">
+<span>
+<b>vs Napoli</b>
+<div class="mu">16/10/2026 · 7–8</div>
+</span>
+<button data-a="exct" data-v="g1792137600000" class="" style="min-width:92px">Esclusa</button>
+</div>
+<div class="pl">
+<span>
+<b>vs Torino</b>
+<div class="mu">15/10/2026 · 12–3</div>
+</span>
+<button data-a="exct" data-v="g1792051200000" class="" style="min-width:92px">Esclusa</button>
+</div>
+<div class="pl">
+<span>
+<b>vs Genova</b>
+<div class="mu">14/10/2026 · 9–5</div>
+</span>
+<button data-a="exct" data-v="g1791964800000" class="on" style="min-width:92px">Inclusa</button>
+</div>
 </div>
 </div>
 <div class="vbar">
@@ -42,11 +102,29 @@
 <th>Clean</th>
 </tr>
 <tr>
-<td class="pname" data-a="grp" data-v="0" style="white-space:normal;min-width:84px">Senza evento<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">1 partita</div>
+<td class="pname" data-a="grp" data-v="0" style="white-space:normal;min-width:84px">Torneo di Roma<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">5 partite</div>
+</td>
+<td>3–2</td>
+<td>46–30</td>
+<td>73%</td>
+<td>51%</td>
+<td>50%</td>
+</tr>
+<tr>
+<td class="pname sorted" data-a="grp" data-v="1" style="white-space:normal;min-width:84px">Beach Cup<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">1 partita</div>
 </td>
 <td>1–0</td>
-<td>10–6</td>
-<td>83%</td>
+<td>9–5</td>
+<td>80%</td>
+<td>56%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td class="pname" data-a="grp" data-v="2" style="white-space:normal;min-width:84px">Senza evento<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">1 partita</div>
+</td>
+<td>0–0</td>
+<td>3–1</td>
+<td>100%</td>
 <td>50%</td>
 <td>100%</td>
 </tr>
@@ -68,11 +146,56 @@
 <th>Clean</th>
 </tr>
 <tr>
-<td class="pname" data-a="grp" data-v="1" style="white-space:normal;min-width:84px">Bologna<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">10-6</div>
+<td class="pname" data-a="grp" data-v="3" style="white-space:normal;min-width:84px">Torino<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">6-8 · 12-3</div>
+</td>
+<td>1–1</td>
+<td>18–11</td>
+<td>75%</td>
+<td>53%</td>
+<td>22%</td>
+</tr>
+<tr>
+<td class="pname sorted" data-a="grp" data-v="4" style="white-space:normal;min-width:84px">Genova<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">9-5</div>
+</td>
+<td>1–0</td>
+<td>9–5</td>
+<td>80%</td>
+<td>56%</td>
+<td>25%</td>
+</tr>
+<tr>
+<td class="pname" data-a="grp" data-v="5" style="white-space:normal;min-width:84px">Milano<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">11-5</div>
+</td>
+<td>1–0</td>
+<td>11–5</td>
+<td>83%</td>
+<td>60%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td class="pname" data-a="grp" data-v="6" style="white-space:normal;min-width:84px">Napoli<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">7-8</div>
+</td>
+<td>0–1</td>
+<td>7–8</td>
+<td>63%</td>
+<td>29%</td>
+<td>20%</td>
+</tr>
+<tr>
+<td class="pname" data-a="grp" data-v="7" style="white-space:normal;min-width:84px">Roma<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">10-6</div>
 </td>
 <td>1–0</td>
 <td>10–6</td>
-<td>83%</td>
+<td>71%</td>
+<td>56%</td>
+<td>80%</td>
+</tr>
+<tr>
+<td class="pname" data-a="grp" data-v="8" style="white-space:normal;min-width:84px">Verona<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">3-1</div>
+</td>
+<td>0–0</td>
+<td>3–1</td>
+<td>100%</td>
 <td>50%</td>
 <td>100%</td>
 </tr>
@@ -95,12 +218,6 @@
 <button class="chip " data-a="ctx" data-v="do">Noi a uomo</button>
 <button class="chip " data-a="ctx" data-v="dz">Noi a zona</button>
 </div>
-<div class="mu lbm">Giocatori nelle tabelle</div>
-<div class="chips">
-<button class="chip on" data-a="gen" data-v="all">Tutti</button>
-<button class="chip " data-a="gen" data-v="M">Uomini</button>
-<button class="chip " data-a="gen" data-v="F">Donne</button>
-</div>
 </div>
 <div class="mb6">
 <div class="segc" role="tablist" aria-label="Vista statistiche">
@@ -112,14 +229,13 @@
 <nav class="secx" aria-label="Vai a">
 <button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
 <button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
-<button class="chip alt sm" data-a="go" data-v="mxh">Mixed</button>
 <button class="chip alt sm" data-a="go" data-v="advtop">Avanzate</button>
 <button class="chip alt sm" data-a="go" data-v="lnh">Linee</button>
 <button class="chip alt sm" data-a="go" data-v="conh">Connection</button>
 <button class="chip alt sm" data-a="go" data-v="exh">Esporta</button>
 </nav>
 <div class="card">
-<b>1 partita</b> · 1 vinta · 0 perse<div class="mu">16 mete (6 in attacco · 10 in difesa) · ⏱ 52:53</div>
+<b>1 partita</b> · 1 vinta · 0 perse<div class="mu">14 mete (5 in attacco · 9 in difesa) · ⏱ 56:15</div>
 </div>
 <h2 id="sqh">Squadra</h2>
 <div class="card">
@@ -127,28 +243,16 @@
 <div class="kl">Break<small>mete segnate partendo in difesa</small>
 </div>
 <div class="kv">
-<b>50%</b>
-<span>5 su 10</span>
+<b>56%</b>
+<span>5 su 9</span>
 </div>
 <div class="bar">
-<i style="width:50%">
+<i style="width:56%">
 </i>
 </div>
 </div>
 <div class="kpi">
 <div class="kl">Break chance convertite<small>occasioni di break trasformate in goal</small>
-</div>
-<div class="kv">
-<b>31%</b>
-<span>5 su 16</span>
-</div>
-<div class="bar">
-<i style="width:31%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite per meta<small>mete segnate su mete con almeno una break chance (più occasioni in una meta contano una)</small>
 </div>
 <div class="kv">
 <b>71%</b>
@@ -160,7 +264,7 @@
 </div>
 </div>
 <div class="kpi">
-<div class="kl">Hold<small>mete segnate partendo in attacco</small>
+<div class="kl">Break chance convertite per meta<small>mete segnate su mete con almeno una break chance (più occasioni in una meta contano una)</small>
 </div>
 <div class="kv">
 <b>83%</b>
@@ -172,14 +276,26 @@
 </div>
 </div>
 <div class="kpi">
+<div class="kl">Hold<small>mete segnate partendo in attacco</small>
+</div>
+<div class="kv">
+<b>80%</b>
+<span>4 su 5</span>
+</div>
+<div class="bar">
+<i style="width:80%">
+</i>
+</div>
+</div>
+<div class="kpi">
 <div class="kl">Clean hold<small>senza turnover, sugli hold</small>
 </div>
 <div class="kv">
-<b>100%</b>
-<span>5 su 5</span>
+<b>25%</b>
+<span>1 su 4</span>
 </div>
 <div class="bar">
-<i style="width:100%">
+<i style="width:25%">
 </i>
 </div>
 </div>
@@ -187,47 +303,42 @@
 <div class="kl">Pull dentro<small>pull finiti in campo</small>
 </div>
 <div class="kv">
-<b>80%</b>
-<span>8 su 10</span>
+<b>89%</b>
+<span>8 su 9</span>
 </div>
 <div class="bar">
-<i style="width:80%">
+<i style="width:89%">
 </i>
 </div>
 </div>
 <div class="mini">
 <div>
 <span>Mete giocate</span>
-<b>16</b>
-<span>6 in attacco · 10 in difesa</span>
+<b>14</b>
+<span>5 in attacco · 9 in difesa</span>
 </div>
 <div>
 <span>Break chance</span>
-<b>16</b>
-<span>avute su 10 mete in difesa</span>
+<b>7</b>
+<span>avute su 9 mete in difesa</span>
 </div>
 <div>
 <span>Turnover</span>
-<b>12</b>
-<span>lancio 5 · presa 2 · stall 5</span>
+<b>10</b>
+<span>lancio 4 · presa 2 · stall 4</span>
 </div>
 <div>
 <span>Difese</span>
-<b>12</b>
-<span>tuffo 1 · stall 3 · err. avv. 4</span>
-</div>
-<div>
-<span>Non ricordo</span>
-<b>1</b>
-<span>non assegnati a un giocatore: goal 0 · assist 1 · turnover 0 · difese 0 · pull 0</span>
+<b>4</b>
+<span>tuffo 1 · stall 3 · err. avv. 10</span>
 </div>
 <div>
 <span>Durata media meta</span>
-<b>2:38</b>
+<b>3:21</b>
 </div>
 <div>
 <span>Timeout noi / loro</span>
-<b>1 / 1</b>
+<b>1 / 0</b>
 </div>
 </div>
 </div>
@@ -252,14 +363,14 @@
 </tr>
 <tr>
 <td data-a="pl" data-v="p1" class="pname sorted">#1 Anna</td>
-<td>14</td>
-<td>5</td>
-<td>9</td>
-<td>1</td>
-<td>1</td>
 <td>2</td>
 <td>0</td>
 <td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>+1</td>
+<td>0</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -267,21 +378,51 @@
 </tr>
 <tr>
 <td data-a="pl" data-v="p2" class="pname sorted">#2 Bruno</td>
-<td>16</td>
-<td>6</td>
-<td>10</td>
+<td>14</td>
+<td>5</td>
+<td>9</td>
+<td>2</td>
 <td class="best">3</td>
+<td class="best">5</td>
+<td class="best">+6</td>
+<td>0</td>
+<td class="best">1</td>
+<td>0</td>
+<td>0</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p3" class="pname sorted">#3 Carla</td>
+<td>13</td>
+<td>5</td>
+<td>8</td>
 <td>1</td>
-<td class="best">4</td>
-<td>+4</td>
-<td>2</td>
-<td>2</td>
+<td class="best">3</td>
+<td>4</td>
+<td>−1</td>
+<td>5</td>
+<td>0</td>
 <td>0</td>
 <td>0</td>
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p3" class="pname sorted">#3 Carla</td>
+<td data-a="pl" data-v="p4" class="pname sorted">#4 Dario R.</td>
+<td>13</td>
+<td>5</td>
+<td>8</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>+2</td>
+<td>2</td>
+<td class="best">1</td>
+<td>0</td>
+<td>0</td>
+<td>2/2</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p5" class="pname sorted">#5 Elena</td>
 <td>14</td>
 <td>5</td>
 <td>9</td>
@@ -290,100 +431,25 @@
 <td>1</td>
 <td>+1</td>
 <td>1</td>
-<td>1</td>
+<td class="best">1</td>
 <td>0</td>
 <td>0</td>
-<td>–</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p4" class="pname sorted">#4 Dario R.</td>
-<td>16</td>
-<td>6</td>
-<td>10</td>
-<td>2</td>
-<td>1</td>
-<td>3</td>
-<td class="best">+5</td>
-<td>0</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>1/2</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p5" class="pname sorted">#5 Elena</td>
-<td>16</td>
-<td>6</td>
-<td>10</td>
-<td>1</td>
-<td>0</td>
-<td>1</td>
-<td class="best">+5</td>
-<td>0</td>
-<td class="best">4</td>
-<td>0</td>
-<td>1</td>
 <td>1/1</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p7" class="pname sorted">#7 Giulia</td>
-<td>10</td>
-<td>4</td>
-<td>6</td>
-<td>1</td>
-<td>1</td>
-<td>2</td>
-<td>+2</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>3/4</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p8" class="pname sorted">#8 Hugo</td>
-<td>8</td>
-<td>3</td>
+<td data-a="pl" data-v="p6" class="pname sorted">#6 Fabio</td>
+<td>14</td>
 <td>5</td>
-<td>0</td>
+<td>9</td>
 <td class="best">3</td>
-<td>3</td>
-<td>+1</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>1/1</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p9" class="pname sorted">#9 Irene</td>
-<td>2</td>
 <td>1</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>–</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p10" class="pname sorted">#10 Luca</td>
-<td>16</td>
-<td>6</td>
-<td>10</td>
+<td>4</td>
+<td>+3</td>
 <td>2</td>
-<td>1</td>
-<td>3</td>
-<td>+1</td>
-<td>5</td>
-<td>3</td>
+<td class="best">1</td>
 <td>0</td>
 <td>0</td>
-<td>2/2</td>
+<td>2/3</td>
 </tr>
 </tbody>
 </table>
@@ -403,78 +469,6 @@
 </svg>
 </button>
 <span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
-</div>
-<h2 id="mxh">Mixed · per genere</h2>
-<div class="card">
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Uomini</th>
-<th>Donne</th>
-</tr>
-<tr>
-<td>Goal</td>
-<td>8</td>
-<td>2</td>
-</tr>
-<tr>
-<td>Assist (Callahan incluso)</td>
-<td>6</td>
-<td>3</td>
-</tr>
-<tr>
-<td>G+A</td>
-<td>14</td>
-<td>5</td>
-</tr>
-<tr>
-<td>Difese</td>
-<td>11</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Turnover</td>
-<td>9</td>
-<td>3</td>
-</tr>
-</tbody>
-</table>
-</div>
-<b style="display:block;margin:14px 0 4px">Chi serve chi</b>
-<div class="mu" style="font-size:13px;margin-bottom:6px">Assist dal primo al secondo giocatore (chi lancia → chi segna)</div>
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<td>Donna → Donna</td>
-<td>
-<b>1</b>
-</td>
-</tr>
-<tr>
-<td>Donna → Uomo</td>
-<td>
-<b>2</b>
-</td>
-</tr>
-<tr>
-<td>Uomo → Donna</td>
-<td>
-<b>1</b>
-</td>
-</tr>
-<tr>
-<td>Uomo → Uomo</td>
-<td>
-<b>5</b>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <div class="advwrap">
 <h2 class="advh" id="advtop">
@@ -501,11 +495,11 @@
 </tr>
 <tr>
 <td data-a="pl" data-v="p1" class="pname sorted">#1 Anna</td>
-<td>14</td>
 <td>2</td>
-<td>0</td>
-<td>14,0</td>
-<td>0,14</td>
+<td>1</td>
+<td>+1</td>
+<td>2,0</td>
+<td class="best">0,50</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -513,18 +507,42 @@
 </tr>
 <tr>
 <td data-a="pl" data-v="p2" class="pname sorted">#2 Bruno</td>
-<td>16</td>
-<td class="best">4</td>
-<td>+4</td>
-<td>16,0</td>
-<td>0,25</td>
+<td>14</td>
+<td class="best">5</td>
+<td class="best">+6</td>
+<td>14,0</td>
+<td>0,36</td>
+<td>1</td>
 <td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p3" class="pname sorted">#3 Carla</td>
+<td>13</td>
+<td>4</td>
+<td>−1</td>
+<td>13,0</td>
+<td>0,31</td>
+<td>1</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p3" class="pname sorted">#3 Carla</td>
+<td data-a="pl" data-v="p4" class="pname sorted">#4 Dario R.</td>
+<td>13</td>
+<td>3</td>
+<td>+2</td>
+<td>13,0</td>
+<td>0,23</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td data-a="pl" data-v="p5" class="pname sorted">#5 Elena</td>
 <td>14</td>
 <td>1</td>
 <td>+1</td>
@@ -532,79 +550,19 @@
 <td>0,07</td>
 <td>0</td>
 <td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p4" class="pname sorted">#4 Dario R.</td>
-<td>16</td>
-<td>3</td>
-<td class="best">+5</td>
-<td>16,0</td>
-<td>0,19</td>
-<td>0</td>
-<td>0</td>
 <td>1</td>
 <td>0</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p5" class="pname sorted">#5 Elena</td>
-<td>16</td>
-<td>1</td>
-<td class="best">+5</td>
-<td>16,0</td>
-<td>0,06</td>
+<td data-a="pl" data-v="p6" class="pname sorted">#6 Fabio</td>
+<td>14</td>
+<td>4</td>
+<td>+3</td>
+<td>14,0</td>
+<td>0,29</td>
 <td>0</td>
 <td class="best">1</td>
-<td>1</td>
 <td>0</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p7" class="pname sorted">#7 Giulia</td>
-<td>10</td>
-<td>2</td>
-<td>+2</td>
-<td>10,0</td>
-<td>0,20</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p8" class="pname sorted">#8 Hugo</td>
-<td>8</td>
-<td>3</td>
-<td>+1</td>
-<td>8,0</td>
-<td class="best">0,38</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p9" class="pname sorted">#9 Irene</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>2,0</td>
-<td>0,00</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p10" class="pname sorted">#10 Luca</td>
-<td>16</td>
-<td>3</td>
-<td>+1</td>
-<td>16,0</td>
-<td>0,19</td>
-<td>0</td>
-<td>0</td>
-<td>1</td>
 <td>0</td>
 </tr>
 </tbody>
@@ -645,49 +603,51 @@
 </tr>
 <tr>
 <td>Mete giocate</td>
-<td>4</td>
+<td>3</td>
 <td>2</td>
 </tr>
 <tr>
 <td>Hold</td>
-<td>3/4 (75%)</td>
 <td>
-<b>2/2 (100%)</b>
+<b>3/3 (100%)</b>
 </td>
+<td>1/2 (50%)</td>
 </tr>
 <tr>
 <td>Clean hold (sugli hold)</td>
-<td>3/3 (100%)</td>
-<td>2/2 (100%)</td>
+<td>
+<b>1/3 (33%)</b>
+</td>
+<td>0/1 (0%)</td>
 </tr>
 <tr>
 <td>Clean hold (sulle mete in attacco)</td>
-<td>3/4 (75%)</td>
 <td>
-<b>2/2 (100%)</b>
+<b>1/3 (33%)</b>
 </td>
+<td>0/2 (0%)</td>
 </tr>
 <tr>
 <td>Turnover totali</td>
-<td>1</td>
-<td>0</td>
+<td>4</td>
+<td>4</td>
 </tr>
 <tr>
 <td>Turnover per meta</td>
-<td>0,25</td>
 <td>
-<b>0,00</b>
+<b>1,33</b>
 </td>
+<td>2,00</td>
 </tr>
 <tr>
 <td>Lancio · presa · stall</td>
-<td>1 · 0 · 0</td>
-<td>0 · 0 · 0</td>
+<td>3 · 0 · 1</td>
+<td>1 · 2 · 1</td>
 </tr>
 <tr>
 <td>Durata media meta</td>
-<td>2:54</td>
-<td>1:38</td>
+<td>2:55</td>
+<td>2:59</td>
 </tr>
 </tbody>
 </table>
@@ -707,46 +667,46 @@
 </tr>
 <tr>
 <td>Mete giocate</td>
-<td>7</td>
+<td>6</td>
 <td>3</td>
 </tr>
 <tr>
 <td>Break</td>
+<td>3/6 (50%)</td>
 <td>
-<b>4/7 (57%)</b>
+<b>2/3 (67%)</b>
 </td>
-<td>1/3 (33%)</td>
 </tr>
 <tr>
 <td>Break chance per meta</td>
+<td>0,67</td>
 <td>
-<b>1,86</b>
+<b>1,00</b>
 </td>
-<td>1,00</td>
 </tr>
 <tr>
 <td>Difese per meta</td>
+<td>0,00</td>
 <td>
-<b>1,43</b>
+<b>0,33</b>
 </td>
-<td>0,67</td>
 </tr>
 <tr>
 <td>Nostri turnover totali</td>
-<td>9</td>
-<td>2</td>
+<td>1</td>
+<td>1</td>
 </tr>
 <tr>
 <td>Nostri turnover per meta</td>
-<td>1,29</td>
 <td>
-<b>0,67</b>
+<b>0,17</b>
 </td>
+<td>0,33</td>
 </tr>
 <tr>
 <td>Durata media meta</td>
-<td>2:31</td>
-<td>3:15</td>
+<td>3:23</td>
+<td>3:58</td>
 </tr>
 </tbody>
 </table>
@@ -754,81 +714,22 @@
 <div class="mu fs12 mt6">In verde il valore migliore. La durata media in difesa è quanto dura l’attacco avversario.</div>
 </div>
 <div class="card">
-<b>Rendimento per maggioranza di genere</b>
-<div class="wrap mt6">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Più uomini</th>
-<th>Più donne</th>
-</tr>
-<tr>
-<td>Mete giocate</td>
-<td>8</td>
-<td>8</td>
-</tr>
-<tr>
-<td>In attacco / in difesa</td>
-<td>3 / 5</td>
-<td>3 / 5</td>
-</tr>
-<tr>
-<td>Hold</td>
-<td>
-<b>3/3 (100%)</b>
-</td>
-<td>2/3 (67%)</td>
-</tr>
-<tr>
-<td>Break</td>
-<td>2/5 (40%)</td>
-<td>
-<b>3/5 (60%)</b>
-</td>
-</tr>
-<tr>
-<td>Turnover per meta</td>
-<td>0,88</td>
-<td>
-<b>0,63</b>
-</td>
-</tr>
-<tr>
-<td>Difese per meta</td>
-<td>
-<b>0,88</b>
-</td>
-<td>0,63</td>
-</tr>
-<tr>
-<td>Durata media meta</td>
-<td>2:34</td>
-<td>2:43</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu fs12 mt6">In verde il valore migliore. «Più uomini» / «Più donne» = mete giocate con quella maggioranza in campo.</div>
-</div>
-<div class="card">
 <b>Turnover per zona di campo</b>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">
 <div class="tile" style="text-align:center;padding:10px 6px">
 <div class="mu">Centro campo</div>
-<b>3</b>
-<div class="mu">25%</div>
+<b>2</b>
+<div class="mu">20%</div>
 </div>
 <div class="tile" style="text-align:center;padding:10px 6px">
 <div class="mu">In meta</div>
-<b>3</b>
-<div class="mu">25%</div>
+<b>4</b>
+<div class="mu">40%</div>
 </div>
 <div class="tile" style="text-align:center;padding:10px 6px">
 <div class="mu">Non indicato</div>
-<b>6</b>
-<div class="mu">50%</div>
+<b>4</b>
+<div class="mu">40%</div>
 </div>
 </div>
 </div>
@@ -837,7 +738,7 @@
 <div class="card">
 <div class="segc">
 <button data-a="lnv" data-v="l" class="on">Linee complete</button>
-<button data-a="lnv" data-v="t" class="">Quartetti</button>
+<button data-a="lnv" data-v="t" class="">Terzetti</button>
 </div>
  <div class="mu" style="font-size:12px;margin:8px 2px 0">Stessa formazione identica a inizio meta, almeno 2 mete. Le sostituzioni per infortunio non cambiano la linea. Attacco e difesa sono separati, in base a come è partita la meta.</div>
  <div class="lnh">
@@ -848,32 +749,17 @@
 </path>
 </svg>Linee di attacco</div>
 <div class="lnr">
-<div class="lnn">Anna · Luca · Bruno · Carla · Dario R. · Elena · Giulia</div>
+<div class="lnn">Bruno · Carla · Dario R. · Elena · Fabio</div>
 <div class="mini">
 <div>
 <span>Mete giocate</span>
-<b>3</b>
-<span>2 segnate · 1 subite</span>
+<b>5</b>
+<span>4 segnate · 1 subite</span>
 </div>
 <div>
 <span>Hold</span>
-<b>67%</b>
-<span>2 su 3</span>
-</div>
-</div>
-</div>
-<div class="lnr">
-<div class="lnn">Anna · Luca · Bruno · Carla · Dario R. · Elena · Hugo</div>
-<div class="mini">
-<div>
-<span>Mete giocate</span>
-<b>2</b>
-<span>2 segnate · 0 subite</span>
-</div>
-<div>
-<span>Hold</span>
-<b>100%</b>
-<span>2 su 2</span>
+<b>80%</b>
+<span>4 su 5</span>
 </div>
 </div>
 </div>
@@ -883,32 +769,17 @@
 </path>
 </svg>Linee di difesa</div>
 <div class="lnr">
-<div class="lnn">Anna · Luca · Bruno · Carla · Dario R. · Elena · Giulia</div>
+<div class="lnn">Bruno · Carla · Dario R. · Elena · Fabio</div>
 <div class="mini">
 <div>
 <span>Mete giocate</span>
-<b>5</b>
-<span>3 segnate · 2 subite</span>
+<b>7</b>
+<span>4 segnate · 3 subite</span>
 </div>
 <div>
 <span>Break</span>
-<b>60%</b>
-<span>3 su 5</span>
-</div>
-</div>
-</div>
-<div class="lnr">
-<div class="lnn">Anna · Luca · Bruno · Carla · Dario R. · Elena · Hugo</div>
-<div class="mini">
-<div>
-<span>Mete giocate</span>
-<b>4</b>
-<span>1 segnate · 3 subite</span>
-</div>
-<div>
-<span>Break</span>
-<b>25%</b>
-<span>1 su 4</span>
+<b>57%</b>
+<span>4 su 7</span>
 </div>
 </div>
 </div>
@@ -916,26 +787,26 @@
 <h2 id="conh">Migliori connection</h2>
 <div class="card">
 <div class="pl">
-<b>1. Bruno ⇄ Dario R.</b>
+<b>1. Bruno ⇄ Carla</b>
 <b style="font-size:20px">2</b>
 </div>
 <div class="pl">
-<b>2. Luca ⇄ Carla</b>
+<b>2. Dario R. ⇄ Fabio</b>
+<b style="font-size:20px">2</b>
+</div>
+<div class="pl">
+<b>3. Anna ⇄ Bruno</b>
 <b style="font-size:20px">1</b>
 </div>
 <div class="pl">
-<b>3. Bruno ⇄ Hugo</b>
+<b>4. Carla ⇄ Elena</b>
 <b style="font-size:20px">1</b>
 </div>
 <div class="pl">
-<b>4. Anna ⇄ Giulia</b>
+<b>5. Bruno ⇄ Fabio</b>
 <b style="font-size:20px">1</b>
 </div>
-<div class="pl">
-<b>5. Luca ⇄ Giulia</b>
-<b style="font-size:20px">1</b>
-</div>
-<button data-a="conall" class="moreb" style="width:100%;margin-top:8px">Mostra tutte (8)</button>
+<button data-a="conall" class="moreb" style="width:100%;margin-top:8px">Mostra tutte (7)</button>
 </div>
 <h2 id="exh">Esporta</h2>
 <div class="card">
@@ -1007,7 +878,7 @@
 
 [toast] 
 [menu] 
-[body] tbm
+[body] 
 [html] 
 [scrollY] 424
 [styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.830);--

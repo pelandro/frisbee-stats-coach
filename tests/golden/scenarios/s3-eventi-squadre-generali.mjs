@@ -87,6 +87,7 @@ export default {
     await h.act('tmsel', ''); await h.snap('squadra-tutti');
     await h.settings(true); await h.act('savenow'); await h.tick(500); await h.snap('salva-ora'); await h.act('retrydb'); await h.tick(500); await h.snap('riprova-online');
     await h.set('#glassr', '85'); await h.tick(400); await h.snap('effetto-vetro');
+    await h.act('fld', 'fx:1'); await h.snap('campo-ridotto'); await h.act('fld', 'hc:1'); await h.snap('campo-alto-contrasto'); await h.act('fld', 'fx:0'); await h.act('fld', 'hc:0'); await h.snap('campo-normale');
 
     // ---- generali
     await h.act('tab', 'all'); await h.snap('generali-riepilogo'); await h.act('lv', 'a'); await h.snap('generali-analisi'); await h.act('lv', 'd'); await h.snap('generali-open');

@@ -93,9 +93,7 @@ button[data-a=gday],button[data-a=gtmax],button[data-a=ghalf],button[data-a=mkd]
 @keyframes mfade{from{background:rgba(0,0,0,0)}}
 @keyframes shup{from{transform:translateY(100%)}}
 /* transizioni */
-#app.push{animation:npush .3s cubic-bezier(.2,.8,.3,1)}#app.pop{animation:npop .3s cubic-bezier(.2,.8,.3,1)}#app.fade{animation:nfade .2s ease-out}
-@keyframes npush{from{opacity:0;transform:translateX(30px)}}
-@keyframes npop{from{opacity:0;transform:translateX(-30px)}}
+#app.fade{animation:nfade var(--mv-fast,.15s) ease-out}
 @keyframes nfade{from{opacity:.35}}
 
 .lt.ltl{font-size:28px;line-height:1.15}
@@ -132,8 +130,8 @@ button.ready{animation:ready .4s cubic-bezier(.3,1.4,.5,1)}@keyframes ready{0%{t
 #app.push{animation:npush var(--mv-base,.22s) cubic-bezier(.22,.9,.3,1)}#app.pop{animation:npop var(--mv-base,.22s) cubic-bezier(.22,.9,.3,1)}
 @keyframes npush{from{opacity:0;transform:translateX(36px)}}@keyframes npop{from{opacity:0;transform:translateX(-36px)}}
 #nb{transition:opacity .2s ease,transform .25s cubic-bezier(.2,.8,.3,1)}
-.modal.in .sheet>*{animation:rise .36s cubic-bezier(.2,.8,.3,1) both}.modal.in .sheet>*:nth-child(2){animation-delay:.04s}.modal.in .sheet>*:nth-child(3){animation-delay:.07s}.modal.in .sheet>*:nth-child(n+4){animation-delay:.1s}
-.drop{animation:drop .32s cubic-bezier(.2,.8,.3,1) both}
+.modal.in .sheet>*{animation:rise var(--mv-base,.22s) cubic-bezier(.2,.8,.3,1) both}
+.drop{animation:drop var(--mv-base,.22s) cubic-bezier(.2,.8,.3,1) both}
 .vbar{position:sticky;top:var(--stk,0px);z-index:12;margin:0 -14px 12px;padding:8px 14px 8px;background:var(--bg);background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}.vbar .segc{max-width:360px;margin:0 auto}.vbn{text-align:center;font-size:12px;margin-top:5px}
 
 .ic{width:1.18em;height:1.18em;vertical-align:-.22em;margin-right:.38em;flex:none;display:inline-block}

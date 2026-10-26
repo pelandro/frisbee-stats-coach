@@ -24,6 +24,13 @@ export const typing=()=>{const ae=document.activeElement;return !!(ae&&/^(INPUT|
 export function renderKeep(){if(typing()){UI.PENDR=true;return}render()}
 let RZW=innerWidth,RZH=innerHeight,RZT=0;
 export function shakeEl(el){if(RM()||!el.animate)return;const x=4;try{el.animate([{transform:'translateX(0)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX(0)'}],{duration:300,easing:'ease-in-out'})}catch(e){}}
+let RSK='';
+/* ridisegno mirato: a schermata invariata (e senza transizione di pagina) si sostituiscono solo i blocchi cambiati; gli altri restano com'erano (campi di testo e focus, scorrimenti interni, animazioni in corso) e il browser non rifà impaginazione e disegno di tutto */
+function paint(app,h){
+ const k=[S.tab,S.gid,S.nf?1:0,S.evId,UI.ED,UI.PLY].join('|'),same=k===RSK&&!UI.NAV;RSK=k;
+ if(same){const t=document.createElement('template');t.innerHTML=h;const nn=t.content.childNodes,oo=app.childNodes;
+  if(nn.length===oo.length){for(let i=nn.length-1;i>=0;i--)if(!oo[i].isEqualNode(nn[i]))app.replaceChild(nn[i],oo[i]);return}}
+ app.innerHTML=h}
 export function render(){
  applyAcc();applyGlass();applyField();
  let g=S.gid?G():null;if(S.gid&&!g){S.gid=null;S.tab='home';g=null}
@@ -39,7 +46,7 @@ export function render(){
  const LT=UI.PLY?null:S.nf?'Nuova partita':g?null:S.tab==='team'?'Squadra':S.tab==='set'?'Impostazioni':S.tab==='all'?'Generali':(S.evId&&S.events.some(e=>e.id===S.evId))?null:'Partite';
  if(LT)h=(S.nf&&!UI.PLY?'<button class="back" data-a="nfx">Annulla</button>':'')+(LT==='Squadra'?`<div class="lt ltr" data-t="Squadra"><span>Squadra</span><button data-a="edm">${UI.EDM?'Fine':'Modifica'}</button></div>`:`<div class="lt">${LT}</div>`)+h;
  if(UI.P&&g)h+=pickerHtml(g);else if(UI.CFM)h+=cfmHtml();else if(UI.SHEET)h+=sheetHtml();
- const app=document.getElementById('app'),om=app.querySelector('.modal'),ob=om?[...om.querySelectorAll('.sheet .row>b')].map(x=>x.textContent):null,osh=om&&om.querySelector('.sheet'),oh=osh?osh.getBoundingClientRect().height:0;app.innerHTML=h;UI.PENDR=false;
+ const app=document.getElementById('app'),om=app.querySelector('.modal'),ob=om?[...om.querySelectorAll('.sheet .row>b')].map(x=>x.textContent):null,osh=om&&om.querySelector('.sheet'),oh=osh?osh.getBoundingClientRect().height:0;paint(app,h);UI.PENDR=false;
  if(UI.NAVY!=null){const y=UI.NAVY,sm=UI.NAVSM;UI.NAVY=null;UI.NAVSM=false;window.scrollTo({top:y,behavior:sm&&!RM()?'smooth':'auto'})}
  if(om&&!app.querySelector('.modal')){om.classList.remove('in');om.classList.add('closing');const sh=om.querySelector('.sheet');if(sh)sh.classList.add('out');om.style.pointerEvents='none';om.querySelectorAll('[data-a]').forEach(x=>x.removeAttribute('data-a'));document.body.appendChild(om);setTimeout(()=>om.remove(),200)}
  const lt=app.querySelector('.lt'),nb=document.getElementById('nb');{const ttl=lt?(lt.dataset.t!=null?lt.dataset.t:lt.textContent):'',pv=lt&&lt.previousElementSibling,bk=pv&&pv.classList.contains('back')?pv:null;nb.innerHTML=ttl?(bk?`<button class="nbb" data-a="${bk.dataset.a}"${bk.dataset.v!=null?` data-v="${esc(bk.dataset.v)}"`:''}>${bk.innerHTML}</button>`:'')+`<span>${esc(ttl)}</span>`:'';nb.classList.toggle('hasb',!!(ttl&&bk));iconize(nb)}navBar();

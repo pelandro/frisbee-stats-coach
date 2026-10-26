@@ -90,6 +90,7 @@ for (const cfg of CONFIGS) {
       await h.close();
       h = await createHarness({ target, seed: sc.seed, viewport: cfg.viewport, colorScheme: cfg.colorScheme });   // l'ultima: così la numerazione delle altre non cambia
       await h.act('tab', 'set'); await shot('impostazioni', true);
+      await h.act('fld', 'hc:1'); await shot('campo-alto-contrasto', true); await h.act('tab', 'home'); await shot('home-alto-contrasto'); await h.act('tab', 'set'); await h.act('fld', 'hc:0'); await h.act('fld', 'fx:1'); await shot('campo-ridotto', true); await h.act('fld', 'fx:0');
       // il vetro sollevato mentre si trascina il dito sulla barra (da Impostazioni verso Generali); la schermata 25
       const ctr = i => h.page.evaluate(i => { const r = document.querySelectorAll('#tabs .tb>button')[i].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, i);
       const [da, a] = [await ctr(3), await ctr(1)];

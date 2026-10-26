@@ -74,7 +74,7 @@ button.back.bkc,.hdr button.back.bkc,#nb .nbb.bkc{width:44px;height:44px;min-hei
 button{position:relative;transition:transform var(--mv-press,90ms) ease-out,background-color .15s ease,color .15s ease,box-shadow .2s ease,opacity .12s ease}
 button:active{transform:scale(.965);opacity:1}
 button:disabled:active,button.off:active{transform:none}
-button::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(150px circle at var(--px,50%) var(--py,50%),var(--glow),transparent 70%);transition:opacity .5s ease}
+button::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(150px circle at var(--px,50%) var(--py,50%),var(--glow),transparent 70%);transition:opacity .25s ease}
 button.prs::before{opacity:1;transition:opacity .05s}
 button.pri,button.on,button[data-a=goal],button[data-a=pull],.chip.on{--glow:rgba(255,255,255,.4)}
 .big,.card .big{border-radius:999px}
