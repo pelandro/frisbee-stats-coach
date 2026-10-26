@@ -25,11 +25,18 @@ export function renderKeep(){if(typing()){UI.PENDR=true;return}render()}
 let RZW=innerWidth,RZH=innerHeight,RZT=0;
 export function shakeEl(el){if(RM()||!el.animate)return;const x=4;try{el.animate([{transform:'translateX(0)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX(0)'}],{duration:300,easing:'ease-in-out'})}catch(e){}}
 let RSK='';
-/* ridisegno mirato: a schermata invariata (e senza transizione di pagina) si sostituiscono solo i blocchi cambiati; gli altri restano com'erano (campi di testo e focus, scorrimenti interni, animazioni in corso) e il browser non rifà impaginazione e disegno di tutto */
+/* confronta il nodo attuale con quello nuovo: uguali = non si tocca; stessa forma (stesso tag, stessi attributi, stesso numero di figli) = si scende nei figli; altrimenti si sostituisce il solo nodo.
+   Così, per esempio, aprendo una mappa si cambia solo la sua scheda: le altre restano com'erano (e con loro le dimensioni già calcolate da content-visibility, che altrimenti fanno «saltare» la pagina) */
+function morph(o,n){
+ if(o.isEqualNode(n))return;
+ if(o.nodeType===1&&n.nodeType===1&&o.nodeName===n.nodeName&&o.attributes.length===n.attributes.length&&o.childNodes.length===n.childNodes.length&&[...n.attributes].every(a=>o.getAttribute(a.name)===a.value)){
+  for(let i=o.childNodes.length-1;i>=0;i--)morph(o.childNodes[i],n.childNodes[i]);return}
+ o.parentNode.replaceChild(n,o)}
+/* ridisegno mirato: a schermata invariata (e senza transizione di pagina) si sostituiscono solo i pezzi cambiati e la posizione di scorrimento resta quella di prima (le altre istruzioni di scorrimento, se ci sono, vengono dopo) */
 function paint(app,h){
  const k=[S.tab,S.gid,S.nf?1:0,S.evId,UI.ED,UI.PLY].join('|'),same=k===RSK&&!UI.NAV;RSK=k;
- if(same){const t=document.createElement('template');t.innerHTML=h;const nn=t.content.childNodes,oo=app.childNodes;
-  if(nn.length===oo.length){for(let i=nn.length-1;i>=0;i--)if(!oo[i].isEqualNode(nn[i]))app.replaceChild(nn[i],oo[i]);return}}
+ if(same){const y=window.scrollY,t=document.createElement('template');t.innerHTML=h;const nn=t.content.childNodes,oo=app.childNodes;
+  if(nn.length===oo.length){for(let i=nn.length-1;i>=0;i--)morph(oo[i],nn[i]);if(Math.abs(window.scrollY-y)>1)window.scrollTo({top:y,left:0,behavior:'instant'});return}}
  app.innerHTML=h}
 export function render(){
  applyAcc();applyGlass();applyField();

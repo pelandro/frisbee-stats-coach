@@ -7,12 +7,13 @@ import {dec, esc} from './01-util.js';
 import {fmt, nm} from './05-helper-partita.js';
 import {CHD} from './30-icone-navigazione.js';
 import {trkAvg, trkBands, trkPct, trkStatAll, TRK_BKMIN} from './27b-avanzata-statistiche.js';
-import {anHtml} from './27e-avanzata-vista-analisi.js';
+import {anMapsHtml} from './27e-avanzata-vista-analisi.js';
 
 const vPc = (a, b) => { const v = trkPct(a, b); return v == null ? '–' : Math.round(v * 100) + '%'; };   // «–» se il denominatore è 0
 const vAv = (s, n, d) => { const v = trkAvg(s, n); return v == null ? '–' : dec(v, d); };
 const vM1 = (s, n) => n > 0 ? vAv(s, n, 1) + ' m' : '–';
 const vTr = (l, v, n) => `<tr><td>${l}</td><td><b>${v}</b></td><td class="mu">${n}</td></tr>`;
+const vTile = (l, v, n) => `<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div><div class="ks">${n}</div></div>`;   /* i numeri di squadra in tessere (come Riepilogo e Analisi) */
 /* tipi di lancio nelle statistiche: solo backhand e forehand, tutti gli altri insieme (la registrazione resta dettagliata) */
 const VTY = [['bh', 'Backhand', ['bh']], ['fh', 'Forehand', ['fh']], ['ot', 'Altri <small>(hammer, scoober, blade, altro)</small>', ['ha', 'sc', 'bl', 'ot']]];
 const vBk = b => b.b == null ? 'Da ' + b.a + ' in su' : b.a === b.b ? b.a : b.a === 0 ? 'Fino a ' + b.b : b.a + '–' + b.b;   /* nome di una fascia adattiva */
@@ -20,18 +21,18 @@ const vBk = b => b.b == null ? 'Da ' + b.a + ' in su' : b.a === b.b ? b.a : b.a 
 export function trkTeamHtml(T) {
   const c = T.cov, tp = T.tp, pc = (a, b) => b > 0 ? a + ' su ' + b : 'nessun dato';
   const t1 = [
-    vTr('Lanci completati', vPc(T.lc, T.lt), pc(T.lc, T.lt)),
-    vTr('Tocchi', T.tc, 'ricezioni + riprese'),
-    vTr('Passaggi per possesso', vAv(tp.pass, tp.n, 1), pc(tp.pass, tp.n).replace(' su ', ' passaggi in ') + (tp.n ? ' possessi' : '')),
-    vTr('Avanzamento medio dei lanci completati <small>(metri guadagnati verso la meta)</small>', vM1(T.cf, T.cn), T.cn + ' completati con posizione su ' + T.lc),
-    vTr('Huck completati', vPc(T.hc, T.hn), pc(T.hc, T.hn) + ' · huck assist ' + T.ha),
-    vTr('Durata media dei nostri possessi', tp.durN ? fmt(tp.dur / tp.durN * 1000) : '–', tp.durN + ' possessi con i tempi su ' + tp.n),
-    vTr('Durata media dei possessi avversari', T.op.durN ? fmt(T.op.dur / T.op.durN * 1000) : '–', T.op.durN + ' possessi con i tempi su ' + T.op.n)
+    vTile('Lanci completati', vPc(T.lc, T.lt), pc(T.lc, T.lt)),
+    vTile('Tocchi', T.tc, 'ricezioni + riprese'),
+    vTile('Passaggi per possesso', vAv(tp.pass, tp.n, 1), pc(tp.pass, tp.n).replace(' su ', ' passaggi in ') + (tp.n ? ' possessi' : '')),
+    vTile('Avanzamento medio dei lanci completati <small>(metri guadagnati verso la meta)</small>', vM1(T.cf, T.cn), T.cn + ' completati con posizione su ' + T.lc),
+    vTile('Huck completati', vPc(T.hc, T.hn), pc(T.hc, T.hn) + ' · huck assist ' + T.ha),
+    vTile('Durata media dei nostri possessi', tp.durN ? fmt(tp.dur / tp.durN * 1000) : '–', tp.durN + ' possessi con i tempi su ' + tp.n),
+    vTile('Durata media dei possessi avversari', T.op.durN ? fmt(T.op.dur / T.op.durN * 1000) : '–', T.op.durN + ' possessi con i tempi su ' + T.op.n)
   ].join('');
   const bk = trkBands(tp.ps), t3 = bk.map(b => vTr(vBk(b) + ' passaggi', vPc(b.g, b.n), pc(b.g, b.n))).join('');
   const yk = VTY.map(([, l, ks]) => ({l, n: ks.reduce((a, y) => a + (T.ty[y] ? T.ty[y].n : 0), 0), c: ks.reduce((a, y) => a + (T.ty[y] ? T.ty[y].c : 0), 0)})).filter(y => y.n), yn = yk.reduce((a, y) => a + y.n, 0), t4 = yk.map(y => vTr(y.l, vPc(y.c, y.n), pc(y.c, y.n) + ' lanci')).join('');
   const cov = `Passaggi registrati in <b>${c.pk}</b> mete su ${c.pt} · <b>${c.tr}</b> possessi su ${c.poss}${c.gm > 1 ? ' · ' + c.gk + ' partite su ' + c.gm : ''}`;
-  return `<div class="card avst"><div class="mu mb6">${cov}</div><div class="wrap"><table class="cmp"><tr><th></th><th>Valore</th><th>Su quanti</th></tr>${t1}</table></div></div>
+  return `<div class="card avst"><div class="mu mb6">${cov}</div><div class="kts">${t1}</div></div>
   <div class="card avst"><b>Goal in base ai passaggi del possesso</b>${bk.length ? `<div class="mu fs12 mb6">Le fasce si adattano ai tuoi possessi: ognuna ne contiene circa un quarto (calcolate su ${tp.ps.length} possessi registrati, da ${bk[0].a} a ${tp.ps.reduce((m, x) => Math.max(m, x[0]), 0)} passaggi). Frequenze osservate: non sono previsioni.</div><div class="wrap"><table class="cmp"><tr><th></th><th>A goal</th><th>Su quanti</th></tr>${t3}</table></div>` : `<div class="mu fs12">Servono almeno ${TRK_BKMIN} possessi registrati e chiusi, con un numero di passaggi diverso, per fare le fasce (ora: ${tp.ps.length}).</div>`}</div>${yk.length ? `
   <div class="card avst"><b>Tipo di lancio</b><div class="mu fs12 mb6">Solo i lanci a cui hai indicato il tipo (${yn} su ${T.lt}). Completati su tentati.</div><div class="wrap"><table class="cmp"><tr><th></th><th>Compl.</th><th>Su quanti</th></tr>${t4}</table></div></div>` : ''}`;
 }
@@ -74,5 +75,5 @@ export function trkPlayersSection(b) {
 export function trkStatsHtml(b) {
   const R = trkStatAll(b.gm || [b]);
   if (!R.T.cov.tr) return '';
-  return `<h2 class="advh">🎯 Avanzate · passaggi</h2>${trkTeamHtml(R.T)}${anHtml(b)}`;
+  return `<h2 class="advh">🎯 Passaggi di squadra</h2>${trkTeamHtml(R.T)}${anMapsHtml(b)}`;
 }

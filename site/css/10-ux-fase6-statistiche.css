@@ -20,3 +20,17 @@
 .lvc{margin:2px 0 12px}
 #lvtop{display:block;height:0}
 @media (prefers-reduced-motion:reduce){.hdb .cv,.lgb .cv,#app .wrap th:first-child::after,#app .wrap td:first-child::after{transition:none}}
+/* tessere dei numeri (27h): valore grande, «x su N» sotto; al posto delle righe con barra */
+.kts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+.kt{background:var(--card2);border-radius:var(--r-s);padding:10px 12px;min-width:0}
+.kt .kl{font-size:var(--fs-lbl);font-weight:600;color:var(--mu);line-height:1.2;min-height:2.4em}
+.kt .kv{text-align:left;margin-top:2px}.kt .kv b{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kt .ks{font-size:var(--fs-cap);color:var(--mu);margin-top:2px;font-variant-numeric:tabular-nums}
+.mb12{margin-bottom:12px}.mini.nomt{margin-top:0}
+/* filtri in una riga che dice cosa è attivo */
+.card.flt{padding:var(--sp-1) var(--sp-3)}.flh{display:flex;align-items:center;gap:var(--sp-2)}.flh .hdb{flex:1;min-width:0}.flh .hdb small{font-weight:600;margin-left:6px}.flb{padding:var(--sp-2) 0 var(--sp-2)}.fon{color:var(--ac)}
+/* «cosa è cambiato»: titolo e differenza sulla stessa riga, sotto i due valori affiancati */
+.chg{padding:10px 0;border-bottom:.5px solid var(--sep)}.chg:first-child{padding-top:2px}.chg:last-of-type{border-bottom:0}
+.chh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2)}.chd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chv{display:flex;align-items:center;gap:var(--sp-3);margin-top:4px}.chv>span{flex:1;min-width:0}.chv small{display:block;font-size:var(--fs-cap);color:var(--mu)}.chv b{font-size:var(--fs-val);font-variant-numeric:tabular-nums}.chv em{display:block;font-style:normal;font-size:var(--fs-cap);color:var(--mu)}.chv i{font-style:normal;color:var(--mu)}
+.kt .kl small{display:block;font-weight:400;font-size:var(--fs-cap)}
