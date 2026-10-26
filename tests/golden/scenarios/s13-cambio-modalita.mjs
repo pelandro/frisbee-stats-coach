@@ -14,7 +14,7 @@ export default {
     // meta 1 (attacco, semplice): turnover e meta subita
     await sel(line1); await h.act('start'); await h.tick(5000);
     await h.act('to'); await pick(I[2]); await pick('l'); await pick('n'); await h.act('them'); await h.tick(15000); await h.snap('meta1-semplice');
-    await h.act('tab', 'stats'); await h.act('open', 'meta'); await h.snap('dati-partita-semplice'); await h.act('tab', 'game');
+    await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('open', 'meta'); await h.snap('dati-partita-semplice'); await h.act('tab', 'game');
     // meta 2 (attacco): un cambio per infortunio, poi si passa ad avanzata: il possesso già iniziato non è tracciato, quello dopo la difesa sì
     await sel(line1); await h.act('start'); await h.act('inj'); await pick(I[6]); await pick(I[7]); await h.tick(5000); await h.snap('meta2-semplice-in-corso');
     await h.act('tab', 'stats'); await h.act('av_sw', 'a'); await h.snap('dati-partita-avanzata'); await h.act('tab', 'game'); await h.snap('meta2-possesso-non-tracciato');

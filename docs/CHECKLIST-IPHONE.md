@@ -68,7 +68,8 @@ Safari/WebKit e i telefoni veri **non si possono provare dall'ambiente di svilup
 - [ ] **Pannelli dal basso** (es. «Come funziona» dentro una partita, la scelta del giocatore dopo un Callahan, i fogli di conferma): vetro con bordo luminoso e un leggero riflesso in alto a sinistra; il **testo si legge bene** sia in chiaro sia in scuro; il pannello compare e scende fluido, senza scatti
 - [ ] **Avviso** («Partita salvata»…) e **menu contestuale** (tieni premuto su una partita, o tocca «···»): stesso vetro, leggibili sopra liste e carte colorate
 - [ ] **Intestazione in alto** e **pulsante indietro** (tondo): la lista che scorre sotto si vede sfocata; il pulsante ha un filo di luce; nessuno sfarfallio scorrendo
-- [ ] **Controllo «Base | Avanzate»** nelle statistiche e **pulsanti principali** («Crea partita», «Goal», «Pull»): riflesso in alto a sinistra e filo luminoso, stessi colori e stesse misure di prima; i pulsanti disattivati restano come prima
+- [ ] **Statistiche su tre livelli**: aprendo *Statistiche* compare il **Riepilogo** (sei numeri con «x su N», andamento, «Da guardare»); i valori su pochi dati portano «⚠ pochi dati»; «Analisi» mostra una sezione alla volta (Attacco, Difesa, Giocatori, Zona, Turnover, Passaggi); «Dettagli» è la pagina completa con filtri e esportazioni; in una partita con mete a zona il Riepilogo risponde a «Contro zona o contro uomo?» con i numeri
+- [ ] **Controllo «Base | Avanzate»** nelle statistiche (ora dentro Dettagli) e **pulsanti principali** («Crea partita», «Goal», «Pull»): riflesso in alto a sinistra e filo luminoso, stessi colori e stesse misure di prima; i pulsanti disattivati restano come prima
 - [ ] **Tabelle, statistiche, grafici e righe** NON sono cambiati e restano leggibili
 - [ ] **Aiuto per le prove:** aggiungendo all'indirizzo `?vetro=css`, `?vetro=refract` o `?vetro=solid` si forza un livello (in Safari `refract` viene ignorato); la versione dell'app è in Impostazioni → Salvataggio
 

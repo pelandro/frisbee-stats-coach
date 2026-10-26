@@ -59,6 +59,8 @@ export const UI = {
   ENDFX: false,
   MOREGO: null,
   SHOWX: false,
+  LV: 'r',
+  LVS: 'at',
   CONALL: false,
   SELOPEN: false,
   ADVGO: false,

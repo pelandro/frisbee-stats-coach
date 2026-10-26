@@ -89,7 +89,7 @@ export default {
     await h.set('#glassr', '85'); await h.tick(400); await h.snap('effetto-vetro');
 
     // ---- generali
-    await h.act('tab', 'all'); await h.snap('generali-open');
+    await h.act('tab', 'all'); await h.snap('generali-riepilogo'); await h.act('lv', 'a'); await h.snap('generali-analisi'); await h.act('lv', 'd'); await h.snap('generali-open');
     await h.act('view', 'a'); await h.snap('generali-avanzate');
     await h.act('go', 'plh'); await h.snap('vai-a-giocatori');
     await h.act('lnv', 't'); await h.act('lnall'); await h.snap('linee-terzetti-tutte'); await h.act('lnall'); await h.act('lnv', 'l');

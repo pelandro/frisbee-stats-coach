@@ -48,7 +48,7 @@ export default {
     // meta 4 (attacco): si passa a semplice a metà meta (il possesso già registrato resta), poi tutto come sempre
     await sel(line1); await h.act('start'); await h.act('av_p', I[0]); await h.act('av_p', I[1]); await h.tick(3000);
     await h.act('to'); await pick('l'); await pick('n'); await h.snap('meta4-turnover-avanzato');
-    await h.act('tab', 'stats'); await h.act('open', 'meta'); await h.act('av_sw', 's'); await h.act('tab', 'game'); await h.snap('meta4-passato-a-semplice');
+    await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('open', 'meta'); await h.act('av_sw', 's'); await h.act('tab', 'game'); await h.snap('meta4-passato-a-semplice');
     await h.act('def'); await pick(I[3]); await pick('n'); await h.act('goal'); await pick(I[4]); await pick(I[3]); await pick('n'); await h.tick(15000); await h.snap('meta4-goal-semplice');
 
     // modifica meta: passaggi nell'elenco, modifica di un passaggio, passaggio aggiunto a mano
@@ -67,7 +67,7 @@ export default {
     await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await pick('in'); await h.act('def'); await pick(I[4]); await pick('n'); await h.snap('meta5-tipo-lancio-riga');
     await h.act('av_p', I[4]); await h.act('av_y', 'fh'); await h.snap('meta5-tipo-scelto'); await h.act('av_p', I[5]); await h.act('av_y', 'ha'); await h.act('av_y', 'ha'); await h.act('av_y', 'bl'); await h.field(.9, .5); await h.snap('meta5-punto-in-end-zone-avversaria'); await h.act('av_p', I[0]); await h.snap('meta5-meta-con-un-tocco'); await pick('s'); await h.tick(15000); await h.snap('meta5-goal-con-tipo');   // disco ricevuto nella end zone avversaria: il tocco sul giocatore avvia la meta (stesso goal di prima: marcatore I[0], assist chi aveva il disco, sparo)
     await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.tick(15000); await h.snap('partita-finita');
-    await h.act('tab', 'stats'); await h.snap('statistiche');
+    await h.act('tab', 'stats'); await h.act('lv', 'r'); await h.snap('riepilogo'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.snap('analisi-passaggi'); await h.act('lv', 'd'); await h.snap('statistiche');
     await h.act('view', 'a'); await h.snap('statistiche-avanzate'); await h.act('open', 'legp'); await h.snap('statistiche-avanzate-legenda');
     // analisi sul campo: mappa di calore, play-by-play (passi e riproduzione), confronto (barre e radar), classifiche
     await h.act('open', 'anhm'); await h.snap('analisi-mappa'); await h.act('an_hk', 'dep'); await h.act('an_hw', I[0]); await h.snap('analisi-mappa-partenze-di-un-giocatore'); await h.act('an_hw', I[0]); await h.act('an_hk', 'goal'); await h.snap('analisi-mappa-mete'); await h.act('an_hk', 'ass'); await h.snap('analisi-mappa-assist'); await h.act('an_hk', 'blk'); await h.snap('analisi-mappa-difese');

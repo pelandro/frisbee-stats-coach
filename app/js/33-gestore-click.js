@@ -86,6 +86,10 @@ document.addEventListener('click',ev=>{
  else if(a==='selnone'){S.exc=S.games.map(g=>g.id)}
  else if(a==='exct'){const e=S.exc||[];S.exc=e.includes(v)?e.filter(x=>x!==v):e.concat([v])}
  else if(a==='exev'){S.exc=S.games.filter(g=>g.ev!==v).map(g=>g.id)}
+ else if(a==='lv'){if(UI.LV!==v){UI.LV=v;UI.MOREGO='lvtop'}}
+ else if(a==='lvs'){UI.LVS=v}
+ else if(a==='lvgo'){UI.LV='a';UI.LVS=v;UI.MOREGO='lvtop'}
+ else if(a==='fclr'){UI.PER='all';UI.CTX='all'}
  else if(a==='view'){const nv=v==='a';if(nv!==UI.SHOWX){if(!nv){const w=document.querySelector('#app .advwrap');if(w&&w.getBoundingClientRect().top<innerHeight*.5)UI.BASEGO=true}UI.SHOWX=nv;if(UI.SHOWX)UI.ADVGO=true}}
  else if(a==='grp'){const ids=GRP[+v]||[],c=curCat(),cg=S.games.filter(x=>catOf(x)===c).map(x=>x.id);S.exc=(S.exc||[]).filter(id=>!cg.includes(id)).concat(cg.filter(id=>!ids.includes(id)))}
  else if(a==='conall'){if(UI.CONALL)UI.MOREGO='conh';else UI.XPD='con';UI.CONALL=!UI.CONALL}

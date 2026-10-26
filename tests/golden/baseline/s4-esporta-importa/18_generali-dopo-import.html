@@ -13,112 +13,33 @@
 <button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Scegli partite</button>
 </div>
 </div>
-<h2>Per evento</h2>
-<div class="card wrap" style="padding:6px 0">
-<table class="cmp grp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>V–P</th>
-<th>Mete</th>
-<th>Hold</th>
-<th>Break</th>
-<th>Clean</th>
-</tr>
-<tr>
-<td class="pname" data-a="grp" data-v="0" style="white-space:normal;min-width:84px">Senza evento<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">1 partita</div>
-</td>
-<td>1–0</td>
-<td>7–4</td>
-<td>80%</td>
-<td>50%</td>
-<td>75%</td>
-</tr>
-<tr>
-<td class="pname" data-a="grp" data-v="1" style="white-space:normal;min-width:84px">Torneo Roma<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">1 partita</div>
-</td>
-<td>0–0</td>
-<td>6–6</td>
-<td>67%</td>
-<td>33%</td>
-<td>50%</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu" style="font-size:12px;margin:-4px 4px 12px">Tocca un nome per vedere le statistiche solo di quell’evento (con "Scegli partite" → Tutte torni a tutto). Mete = segnate–subite · Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean = hold senza turnover.</div>
-<h2>Per avversario</h2>
-<div class="card wrap" style="padding:6px 0">
-<table class="cmp grp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>V–P</th>
-<th>Mete</th>
-<th>Hold</th>
-<th>Break</th>
-<th>Clean</th>
-</tr>
-<tr>
-<td class="pname" data-a="grp" data-v="2" style="white-space:normal;min-width:84px">Genova<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">7-4</div>
-</td>
-<td>1–0</td>
-<td>7–4</td>
-<td>80%</td>
-<td>50%</td>
-<td>75%</td>
-</tr>
-<tr>
-<td class="pname" data-a="grp" data-v="3" style="white-space:normal;min-width:84px">Torino<div class="mu" style="font-size:11px;font-weight:500;color:var(--mu)">6-6</div>
-</td>
-<td>0–0</td>
-<td>6–6</td>
-<td>67%</td>
-<td>33%</td>
-<td>50%</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu" style="font-size:12px;margin:-4px 4px 12px">Tocca un avversario per vedere le statistiche solo contro di lui. Sotto il nome trovi i punteggi degli scontri diretti.</div>
-<div class="card">
-<div class="mu mb6">Periodo</div>
-<div class="row segc">
-<button data-a="per" data-v="all" class="on">Tutta</button>
-<button data-a="per" data-v="h1" class="">1° half</button>
-<button data-a="per" data-v="h2" class="">2° half</button>
-</div>
-<div class="mu lbm">Contesto (difesa a uomo o a zona)</div>
-<div class="chips">
-<button class="chip on" data-a="ctx" data-v="all">Tutto</button>
-<button class="chip " data-a="ctx" data-v="ao">Attacco vs uomo</button>
-<button class="chip " data-a="ctx" data-v="az">Attacco vs zona</button>
-<button class="chip " data-a="ctx" data-v="do">Noi a uomo</button>
-<button class="chip " data-a="ctx" data-v="dz">Noi a zona</button>
-</div>
-</div>
 <div class="vbar">
-<div class="segc" role="tablist" aria-label="Vista statistiche">
-<button data-a="view" data-v="b" role="tab" aria-selected="true" class="on">Base</button>
-<button data-a="view" data-v="a" role="tab" aria-selected="false" class="">Avanzate</button>
+<div class="segc" role="tablist" aria-label="Livello di dettaglio">
+<button data-a="lv" data-v="r" role="tab" aria-selected="true" class="on">Riepilogo</button>
+<button data-a="lv" data-v="a" role="tab" aria-selected="false" class="">Analisi</button>
+<button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
 </div>
 </div>
-<div class="mu vbn">Solo le statistiche principali</div>
-<nav class="secx" aria-label="Vai a">
-<button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
-<button class="chip alt sm" data-a="go" data-v="anh">Andamento</button>
-<button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
-<button class="chip alt sm" data-a="go" data-v="lnh">Linee</button>
-<button class="chip alt sm" data-a="go" data-v="conh">Connection</button>
-<button class="chip alt sm" data-a="go" data-v="exh">Esporta</button>
-</nav>
+<div class="mu vbn">Pochi numeri chiave, l’andamento e i punti da guardare</div>
+<span id="lvtop">
+</span>
 <div class="card">
 <b>2 partite</b> · 1 vinta · 0 perse · 1 in corso<div class="mu">23 mete (11 in attacco · 12 in difesa) · ⏱ 39:55</div>
 </div>
-<h2 id="sqh">Squadra</h2>
+<h2 id="rsh">Numeri chiave</h2>
 <div class="card">
+<div class="kpi">
+<div class="kl">Hold<small>mete segnate partendo in attacco</small>
+</div>
+<div class="kv">
+<b>73%</b>
+<span>8 su 11</span>
+</div>
+<div class="bar">
+<i style="width:73%">
+</i>
+</div>
+</div>
 <div class="kpi">
 <div class="kl">Break<small>mete segnate partendo in difesa</small>
 </div>
@@ -128,6 +49,18 @@
 </div>
 <div class="bar">
 <i style="width:42%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">Clean hold<small>hold senza turnover</small>
+</div>
+<div class="kv">
+<b>63%</b>
+<span>5 su 8</span>
+</div>
+<div class="bar">
+<i style="width:63%">
 </i>
 </div>
 </div>
@@ -144,83 +77,22 @@
 </div>
 </div>
 <div class="kpi">
-<div class="kl">Break chance convertite per meta<small>mete segnate su mete con almeno una break chance (più occasioni in una meta contano una)</small>
+<div class="kl">Turnover per meta<small>nostri, su tutte le mete</small>
 </div>
 <div class="kv">
-<b>63%</b>
-<span>5 su 8</span>
-</div>
-<div class="bar">
-<i style="width:63%">
-</i>
+<b>0,91</b>
+<span>21 in 23 mete</span>
 </div>
 </div>
 <div class="kpi">
-<div class="kl">Hold<small>mete segnate partendo in attacco</small>
+<div class="kl">Difese per meta<small>nostre, su tutte le mete</small>
 </div>
 <div class="kv">
-<b>73%</b>
-<span>8 su 11</span>
-</div>
-<div class="bar">
-<i style="width:73%">
-</i>
+<b>0,61</b>
+<span>14 in 23 mete</span>
 </div>
 </div>
-<div class="kpi">
-<div class="kl">Clean hold<small>senza turnover, sugli hold</small>
-</div>
-<div class="kv">
-<b>63%</b>
-<span>5 su 8</span>
-</div>
-<div class="bar">
-<i style="width:63%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Pull dentro<small>pull finiti in campo</small>
-</div>
-<div class="kv">
-<b>83%</b>
-<span>10 su 12</span>
-</div>
-<div class="bar">
-<i style="width:83%">
-</i>
-</div>
-</div>
-<div class="mini">
-<div>
-<span>Mete giocate</span>
-<b>23</b>
-<span>11 in attacco · 12 in difesa</span>
-</div>
-<div>
-<span>Break chance</span>
-<b>16</b>
-<span>avute su 12 mete in difesa</span>
-</div>
-<div>
-<span>Turnover</span>
-<b>21</b>
-<span>lancio 13 · presa 2 · stall 6</span>
-</div>
-<div>
-<span>Difese</span>
-<b>14</b>
-<span>tuffo 5 · stall 2 · err. avv. 8</span>
-</div>
-<div>
-<span>Durata media meta</span>
-<b>2:53</b>
-</div>
-<div>
-<span>Timeout noi / loro</span>
-<b>2 / 1</b>
-</div>
-</div>
+<div class="mu fs12 mt8">23 mete giocate (11 in attacco · 12 in difesa). ⚠ = meno di 5: il numero può cambiare molto con una meta in più.</div>
 </div>
 <h2 id="anh">Andamento partite</h2>
 <div class="card">
@@ -270,285 +142,109 @@
 </svg>
  <div class="mu fs12 mt6">Le partite in ordine cronologico. Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa.</div>
 </div>
-<h2 id="plh">Per giocatore</h2>
-<div class="card wrap pw" style="padding:6px 10px">
-<table class="ptab">
+<h2>Contro zona o contro uomo?</h2>
+<div class="card">
+<b>Il nostro attacco: contro uomo e contro zona</b>
+<div class="wrap mt6">
+<table class="cmp">
 <tbody>
 <tr>
-<th data-a="sort" data-v="name" class="">Giocatore</th>
-<th data-a="sort" data-v="pt" class="">Mete</th>
-<th data-a="sort" data-v="pa" class="">M.Att</th>
-<th data-a="sort" data-v="pd" class="">M.Dif</th>
-<th data-a="sort" data-v="g" class="">Goal</th>
-<th data-a="sort" data-v="a" class="">Ass</th>
-<th data-a="sort" data-v="ga" class="">G+A</th>
-<th data-a="sort" data-v="pm" class="">+/−</th>
-<th data-a="sort" data-v="to" class="">TO</th>
-<th data-a="sort" data-v="df" class="">Dif</th>
-<th data-a="sort" data-v="st" class="">⭐</th>
-<th data-a="sort" data-v="sk" class="">💀</th>
-<th data-a="sort" data-v="pl" class="">Pull</th>
+<th>
+</th>
+<th>Vs uomo</th>
+<th>Vs zona</th>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1" class="pname">#1 Anna</td>
-<td>22</td>
-<td>11</td>
-<td>11</td>
-<td>2</td>
-<td>1</td>
-<td>3</td>
-<td>+1</td>
-<td>4</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0/1</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p2" class="pname">#2 Bruno</td>
-<td>15</td>
-<td>7</td>
-<td>8</td>
-<td>0</td>
-<td class="best">3</td>
-<td>3</td>
-<td>+5</td>
-<td>0</td>
-<td>2</td>
-<td class="best">1</td>
-<td>0</td>
-<td>1/1</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p3" class="pname">#3 Carla</td>
-<td>20</td>
+<td>Mete in attacco</td>
 <td>9</td>
-<td>11</td>
-<td>2</td>
-<td class="best">3</td>
-<td>5</td>
-<td class="best">+8</td>
-<td>1</td>
-<td class="best">4</td>
-<td>0</td>
-<td>0</td>
-<td>1/1</td>
+<td>2 <span class="lowd">⚠ pochi dati</span>
+</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p4" class="pname">#4 Dario</td>
-<td>23</td>
-<td>11</td>
-<td>12</td>
-<td class="best">5</td>
-<td>1</td>
-<td class="best">6</td>
-<td>+3</td>
-<td>4</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>1/2</td>
+<td>Turnover nostri per meta</td>
+<td>0,67 <span class="mu">(6 in 9 mete)</span>
+</td>
+<td>2,00 <span class="mu">(4 in 2 mete)</span>
+</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p5" class="pname">#5 Elena</td>
-<td>21</td>
-<td>10</td>
-<td>11</td>
-<td>0</td>
-<td>2</td>
-<td>2</td>
-<td>−1</td>
-<td>4</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>1/1</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p6" class="pname">#6 Fabio</td>
-<td>23</td>
-<td>11</td>
-<td>12</td>
-<td>3</td>
-<td>2</td>
-<td>5</td>
-<td>+7</td>
-<td>1</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>4/4</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p7" class="pname">#7 Giulia</td>
-<td>7</td>
-<td>4</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>−4</td>
-<td>5</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>1/1</td>
-</tr>
-<tr>
-<td data-a="pl" data-v="p8" class="pname">#8 Hugo</td>
-<td>8</td>
-<td>4</td>
-<td>4</td>
-<td>1</td>
-<td>1</td>
-<td>2</td>
-<td>0</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>1/1</td>
+<td>Hold</td>
+<td>7/9 (78%)</td>
+<td>1/2 (50%)</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="lgr">
-<button class="lgb" data-a="open" data-v="leg" aria-expanded="false">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<path d="M12 11v5.5">
-</path>
-<circle cx="12" cy="7.8" r=".6" fill="currentColor">
-</circle>
-</svg>Legenda<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-<span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
+<div class="mt6">Turnover per meta: contro zona 2,00, contro uomo 0,67 (+1,33 contro zona).</div>
+<div class="mu fs12 mt4">
+<span class="lowd">⚠ Meno di 5 mete in una delle due colonne</span>: con una meta in più i numeri possono cambiare molto.</div>
 </div>
-<h2 id="lnh">Combinazioni di linea</h2>
 <div class="card">
-<div class="segc">
-<button data-a="lnv" data-v="l" class="on">Linee complete</button>
-<button data-a="lnv" data-v="t" class="">Terzetti e quartetti</button>
+<b>La nostra difesa: a uomo e a zona</b>
+<div class="wrap mt6">
+<table class="cmp">
+<tbody>
+<tr>
+<th>
+</th>
+<th>Noi a uomo</th>
+<th>Noi a zona</th>
+</tr>
+<tr>
+<td>Mete in difesa</td>
+<td>9</td>
+<td>3 <span class="lowd">⚠ pochi dati</span>
+</td>
+</tr>
+<tr>
+<td>Turnover nostri per meta</td>
+<td>1,22 <span class="mu">(11 in 9 mete)</span>
+</td>
+<td>0,00 <span class="mu">(0 in 3 mete)</span>
+</td>
+</tr>
+<tr>
+<td>Break</td>
+<td>4/9 (44%)</td>
+<td>1/3 (33%)</td>
+</tr>
+</tbody>
+</table>
 </div>
- <div class="mu" style="font-size:12px;margin:8px 2px 0">Stessa formazione identica a inizio meta, almeno 2 mete. Le sostituzioni per infortunio non cambiano la linea. Attacco e difesa sono separati, in base a come è partita la meta.</div>
- <div class="lnh">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M4.5 12h14">
-</path>
-<path d="M13 6l6 6-6 6">
-</path>
-</svg>Linee di attacco</div>
-<div class="lnr">
-<div class="lnn">Anna · Carla · Dario · Elena · Fabio</div>
-<div class="mini">
-<div>
-<span>Mete giocate</span>
-<b>4</b>
-<span>3 segnate · 1 subite</span>
+<div class="mt6">Turnover per meta: a zona 0,00, a uomo 1,22 (−1,22 a zona).</div>
+<div class="mu fs12 mt4">
+<span class="lowd">⚠ Meno di 5 mete in una delle due colonne</span>: con una meta in più i numeri possono cambiare molto.</div>
 </div>
-<div>
-<span>Hold</span>
-<b>75%</b>
-<span>3 su 4</span>
-</div>
-</div>
-</div>
-<div class="lnr">
-<div class="lnn">Anna · Bruno · Carla · Dario · Elena · Fabio · Hugo</div>
-<div class="mini">
-<div>
-<span>Mete giocate</span>
-<b>2</b>
-<span>2 segnate · 0 subite</span>
-</div>
-<div>
-<span>Hold</span>
-<b>100%</b>
-<span>2 su 2</span>
-</div>
-</div>
-</div>
-<div class="lnh">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
-</path>
-</svg>Linee di difesa</div>
-<div class="lnr">
-<div class="lnn">Anna · Carla · Dario · Elena · Fabio</div>
-<div class="mini">
-<div>
-<span>Mete giocate</span>
-<b>4</b>
-<span>1 segnate · 3 subite</span>
-</div>
-<div>
-<span>Break</span>
-<b>25%</b>
-<span>1 su 4</span>
-</div>
-</div>
-</div>
-<div class="lnr">
-<div class="lnn">Anna · Bruno · Carla · Dario · Elena · Fabio · Hugo</div>
-<div class="mini">
-<div>
-<span>Mete giocate</span>
-<b>3</b>
-<span>1 segnate · 2 subite</span>
-</div>
-<div>
-<span>Break</span>
-<b>33%</b>
-<span>1 su 3</span>
-</div>
-</div>
-</div>
- <button data-a="lnall" class="moreb" style="width:100%;margin-top:8px">Mostra tutte (7)</button>
-</div>
-<h2 id="conh">Migliori connection</h2>
+<h2>Da guardare</h2>
 <div class="card">
-<div class="pl">
-<b>1. Anna ⇄ Carla</b>
-<b style="font-size:20px">2</b>
+<div class="crit">
+<div>
+<b>Il valore più basso tra hold, break e clean hold</b>
+<div>Break 5 su 12 (42%)</div>
+<div class="mu fs13">Hold 8 su 11 (73%) · Clean hold 5 su 8 (63%)</div>
 </div>
-<div class="pl">
-<b>2. Bruno ⇄ Fabio</b>
-<b style="font-size:20px">2</b>
+<button class="chip alt sm" data-a="lvgo" data-v="di">Vedi</button>
 </div>
-<div class="pl">
-<b>3. Carla ⇄ Fabio</b>
-<b style="font-size:20px">1</b>
+<div class="crit">
+<div>
+<b>Il tipo di turnover più frequente</b>
+<div>Lancio 13 su 21 turnover (62%)</div>
+<div class="mu fs13">Presa 2 · Stall out 6</div>
 </div>
-<div class="pl">
-<b>4. Anna ⇄ Dario</b>
-<b style="font-size:20px">1</b>
+<button class="chip alt sm" data-a="lvgo" data-v="to">Vedi</button>
 </div>
-<div class="pl">
-<b>5. Carla ⇄ Elena</b>
-<b style="font-size:20px">1</b>
+<div class="crit">
+<div>
+<b>Dove si perde il disco</b>
+<div>In meta 5 · centro campo 7 su 12 turnover con posizione (42% in meta)</div>
+<div class="mu fs13">9 turnover senza posizione indicata</div>
 </div>
-<button data-a="conall" class="moreb" style="width:100%;margin-top:8px">Mostra tutte (10)</button>
+<button class="chip alt sm" data-a="lvgo" data-v="to">Vedi</button>
 </div>
-<h2 id="exh">Esporta</h2>
-<div class="card">
-<button class="big pri" data-a="pdf" data-v="all">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
-</path>
-</svg>Scarica PDF</button>
-<div class="row mt8">
-<button data-a="rep" data-v="all">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z">
-</path>
-<circle cx="12" cy="12" r="3">
-</circle>
-</svg>Anteprima e copia</button>
+<div class="mu fs12 mt8">Sono confronti fra i numeri di questa selezione, senza giudizi. ⚠ = meno di 5 mete o occasioni.</div>
 </div>
+<div class="grid g1 mt8">
+<button data-a="lv" data-v="a">Apri l’Analisi</button>
 </div>
 [tabs]
 <div class="tb">

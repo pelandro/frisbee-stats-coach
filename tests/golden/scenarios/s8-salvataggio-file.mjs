@@ -30,7 +30,7 @@ export default {
     assert.equal(await toast(), 'Backup pronto ✓'); assert.equal(await nFiles(), 3); assert.equal(await h.shares(), 1);
 
     // PDF della partita: condiviso e annullato
-    await h.setShare('ok'); await h.act('tab', 'home'); await h.act('opg', gid(1)); await h.act('tab', 'stats');
+    await h.setShare('ok'); await h.act('tab', 'home'); await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd');
     await h.act('pdf', gid(1)); await h.tick(400); await h.snap('pdf-condiviso');
     assert.equal(await toast(), 'PDF pronto ✓'); assert.equal(await nFiles(), 4); assert.equal(await h.shares(), 2);
     await h.setShare('cancel'); await h.act('pdf', gid(1)); await h.tick(400); await h.snap('pdf-annullato');

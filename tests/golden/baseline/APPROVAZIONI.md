@@ -693,3 +693,58 @@
 **Motivo:** versioni monotone: ogni modifica sale di 1 anche con l'orologio fermo (campo u); conflitti: elenco di chi c'è solo da una parte
 - istantanee cambiate o nuove: 1/27
 - 24_conflitto-scelta
+
+## 2026-10-26 · s1-base
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 21/41 · rimosse: 10
+- 21_statistiche-riepilogo, 22_da-segnalazione-a-turnover, 23_analisi-attacco, 24_analisi-difesa, 25_analisi-giocatori, 26_analisi-zona, 27_analisi-passaggi, 28_statistiche-base, 29_statistiche-avanzate, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate, 39_generali-riepilogo, 40_generali-analisi, 41_backup
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 29/84 · rimosse: 26
+- 56_stat-riepilogo, 57_stat-analisi-zona, 58_stat-analisi-turnover, 59_stat-base, 60_stat-avanzate, 61_stat-ctx-ao, 62_stat-ctx-az, 63_stat-ctx-do, 64_stat-ctx-dz, 65_stat-ctx-all, 66_stat-uomini, 67_stat-donne, 68_stat-h1, 69_stat-h2, 70_stat-linee-terzetti, 71_vai-ai-recap, 72_scheda-giocatore, 73_stella-da-recap, 74_note-salvate, 75_copia-testo, 76_report-copiato, 77_dati-partita, 78_dati-salvati, 79_dati-evento-squadra, 80_dati-aggiungi-half, 81_dati-inizio-attacco, 82_dati-beach, 83_dati-open, 84_partita-riaperta
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 25/64 · rimosse: 23
+- 40_generali-riepilogo, 41_generali-analisi, 42_generali-open, 43_generali-avanzate, 44_vai-a-giocatori, 45_linee-terzetti-tutte, 46_connection-tutte, 47_generali-1-half, 48_generali-2-half, 49_generali-ctx-ao, 50_generali-ctx-az, 51_generali-ctx-do, 52_generali-ctx-dz, 53_generali-ordinate, 54_seleziona-partite, 55_nessuna-partita, 56_solo-evento, 57_filtro-per-gruppo, 58_filtro-squadra, 59_scheda-giocatore, 60_generali-mixed, 61_generali-mixed-donne, 62_report-generali, 63_report-copia, 64_pdf-generali
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 13/29
+- 04_pdf-generali, 18_generali-dopo-import, 19_statistiche-dopo-import, 20_nome-mancante, 21_nfc-senza-tipo, 22_nfc-senza-inizio, 23_nfc-senza-giocatori, 24_start-senza-linea, 25_goal-1-0, 26_pari-1-1, 27_pareggio-non-termina, 28_turnover-con-disco-scelta-giocatore, 29_timeout-finiti
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 2/4
+- 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 2/20
+- 15_stat-1-half, 16_stat-2-half
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 28/76 · rimosse: 20
+- 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 55_riepilogo, 56_analisi-passaggi, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 60_analisi-mappa, 61_analisi-mappa-partenze-di-un-giocatore, 62_analisi-mappa-mete, 63_analisi-mappa-assist, 64_analisi-mappa-difese, 65_analisi-play-passo-2, 66_analisi-play-fine, 67_analisi-play-passo-da-elenco, 68_analisi-play-riproduzione, 69_analisi-play-meta-2, 70_analisi-confronto-vuoto, 71_analisi-confronto-barre, 72_analisi-confronto-radar, 73_analisi-esporta, 74_analisi-esporta-internazionale, 75_analisi-esporta-fatto, 76_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** statistiche su tre livelli (Riepilogo, Analisi, Dettagli): barra dei livelli, nuovi riepilogo e analisi; Dettagli è la pagina di prima
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Da guardare: a pari merito i tipi di turnover sono scritti con «ciascuno»
+- istantanee cambiate o nuove: 1/76
+- 55_riepilogo

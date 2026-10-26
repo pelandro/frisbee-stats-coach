@@ -169,7 +169,7 @@ test('i file dei dati stanno nella sezione «Esporta» (non più sotto le analis
   let h = app.ev('anHtml(G())'); assert.doesNotMatch(h, /an_ex|Esporta dati/);                                      // le analisi non hanno più la scheda di esportazione
   h = app.ev('expCard(G().id,true,fv(G()))'); assert.match(h, /<h2 id="exh">Esporta<\/h2>/); assert.match(h, /data-a="pdf"/);
   assert.equal((h.match(/data-a="an_ex"/g) || []).length, 5); assert.match(h, /Excel italiano \(;\)/); assert.match(h, /Per ripristinare i dati usa il backup/);
-  assert.match(app.ev('statsHtml(G())'), /Dati per analisi \(Excel, JSON\)/);                                         // e compare davvero nella pagina delle statistiche
+  app.ev("UI.LV='d'"); assert.match(app.ev('statsHtml(G())'), /Dati per analisi \(Excel, JSON\)/); app.ev("UI.LV='r'");                                         // e compare davvero nella pagina delle statistiche
   assert.doesNotMatch(app.ev('expCard(G().id,true)'), /an_ex/);                                                     // senza dati da esportare non c'è
   load([mkG('g2', 'Semplice', [pt('O', [E.goal('a', 'b', 'n')], null)])]); assert.doesNotMatch(app.ev('expCard(G().id,true,fv(G()))'), /an_ex/);   // partita semplice: solo PDF e testo
 });

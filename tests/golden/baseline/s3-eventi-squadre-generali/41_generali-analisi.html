@@ -1,0 +1,179 @@
+[app]
+<div class="lt">Generali</div>
+<div class="card">
+<div class="mu mb6">Categoria (Open e Mixed non si mescolano mai)</div>
+<div class="row segc">
+<button data-a="cat" data-v="O" class="on">Open</button>
+<button data-a="cat" data-v="M" class="">Mixed</button>
+</div>
+<div class="mu" style="margin:12px 0 6px">Squadra</div>
+<div class="chips">
+<button class="chip on" data-a="tf" data-v="">Tutte</button>
+<button class="chip" data-a="tf" data-v="t1792396800000">Open A</button>
+</div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<b>Partite incluse: 7/7</b>
+<button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Scegli partite</button>
+</div>
+</div>
+<div class="vbar">
+<div class="segc" role="tablist" aria-label="Livello di dettaglio">
+<button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
+<button data-a="lv" data-v="a" role="tab" aria-selected="true" class="on">Analisi</button>
+<button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
+</div>
+</div>
+<div class="mu vbn">Una sezione alla volta: attacco, difesa, giocatori, zona, turnover, passaggi</div>
+<span id="lvtop">
+</span>
+<div class="card">
+<b>7 partite</b> · 4 vinte · 2 perse · 1 in corso<div class="mu">94 mete (40 in attacco · 54 in difesa) · ⏱ 5:25:19</div>
+</div>
+<div class="chips lvc" role="tablist" aria-label="Sezione dell’analisi">
+<button class="chip on" role="tab" aria-selected="true" data-a="lvs" data-v="at">Attacco</button>
+<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="di">Difesa</button>
+<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="gi">Giocatori</button>
+<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="zo">Zona</button>
+<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="to">Turnover</button>
+<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="pa">Passaggi</button>
+</div>
+<div class="lvb">
+<div class="card">
+<div class="kpi">
+<div class="kl">Hold<small>mete segnate partendo in attacco</small>
+</div>
+<div class="kv">
+<b>75%</b>
+<span>30 su 40</span>
+</div>
+<div class="bar">
+<i style="width:75%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">Clean hold sugli hold<small>hold senza turnover</small>
+</div>
+<div class="kv">
+<b>50%</b>
+<span>15 su 30</span>
+</div>
+<div class="bar">
+<i style="width:50%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">Clean hold sulle mete in attacco<small>mete in attacco chiuse in goal senza turnover</small>
+</div>
+<div class="kv">
+<b>38%</b>
+<span>15 su 40</span>
+</div>
+<div class="bar">
+<i style="width:38%">
+</i>
+</div>
+</div>
+<div class="kpi">
+<div class="kl">Turnover per meta in attacco<small>solo nelle mete partite in attacco</small>
+</div>
+<div class="kv">
+<b>0,97</b>
+<span>39 in 40 mete</span>
+</div>
+</div>
+</div>
+<div class="card">
+<b>Il nostro attacco: contro uomo e contro zona</b>
+<div class="wrap mt6">
+<table class="cmp">
+<tbody>
+<tr>
+<th>
+</th>
+<th>Vs uomo</th>
+<th>Vs zona</th>
+</tr>
+<tr>
+<td>Mete in attacco</td>
+<td>29</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Turnover nostri per meta</td>
+<td>0,93 <span class="mu">(27 in 29 mete)</span>
+</td>
+<td>1,09 <span class="mu">(12 in 11 mete)</span>
+</td>
+</tr>
+<tr>
+<td>Hold</td>
+<td>22/29 (76%)</td>
+<td>8/11 (73%)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt6">Turnover per meta: contro zona 1,09, contro uomo 0,93 (+0,16 contro zona).</div>
+</div>
+</div>
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:25%;width:25%">
+</i>
+<button data-a="tab" data-v="home" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z">
+</path>
+<path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8">
+</path>
+</svg>
+<span>Partite</span>
+</button>
+<button data-a="tab" data-v="all" class="act" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 4v16h16">
+</path>
+<path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none">
+</path>
+<path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2">
+</path>
+</svg>
+<span>Generali</span>
+</button>
+<button data-a="tab" data-v="team" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="9" cy="8" r="3.4">
+</circle>
+<path class="f" d="M2.8 19.6c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z">
+</path>
+<circle cx="16.8" cy="8.6" r="2.6">
+</circle>
+<path d="M17.2 13.7c2.4.3 4.2 2.4 4.2 5.4">
+</path>
+</svg>
+<span>Squadra</span>
+</button>
+<button data-a="tab" data-v="set" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0z">
+</path>
+<circle cx="12" cy="12" r="3">
+</circle>
+</svg>
+<span>Impostazioni</span>
+</button>
+</div>
+[nb]
+<span>Generali</span>
+[rep]
+
+[toast] Sincronizzazione online non configurata
+[menu] 
+[body] 
+[html] 
+[scrollY] 0
+[styles] 1570::root{--spr-snappy:linear(0,0.035,0.1189 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.830);--
