@@ -76,7 +76,8 @@ function stepText(s) {
   return '';
 }
 /* nome corto per i cartellini sul campo: numero maglia o prima parola */
-const short = id => { const t = String(nm(id)), m = t.match(/^#?(\d+)\s*(.*)$/); return esc(m ? '#' + m[1] + (m[2] ? ' ' + m[2].split(' ')[0] : '') : t.split(' ')[0]); };
+/* nei grafici: solo il numero di maglia (i nomi lunghi non ci stanno); senza numero, il primo nome */
+const short = id => { const t = String(nm(id)), m = t.match(/^#?(\d+)\s*(.*)$/); return esc(m ? '#' + m[1] : t.split(' ')[0]); };
 const mmss = d => d == null ? '' : Math.floor(d / 60) + ':' + String(d % 60).padStart(2, '0');
 export function anPlayHtml(g) {
   const A = UI.AN, pts = g.points.concat(g.cur ? [g.cur] : []);
@@ -138,7 +139,7 @@ function anRadar(R, sel) {
   let s = [0.5, 1].map(f => `<polygon class="rg" points="${axes.map((_, i) => pt(i, f).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`).join('');
   s += axes.map((r, i) => { const p = pt(i, 1), q = pt(i, 1.2); return `<line class="rg" x1="50" y1="50" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/><text class="rl" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}">${esc(r.label.replace(' per meta', '/m').replace('Lanci completati', 'Compl.').replace(/ \(.*\)/, '').replace('Tocchi/m', 'Tocchi/m'))}</text>`; }).join('');
   sel.forEach((id, j) => { s += `<polygon class="rp rp${j}" points="${axes.map((r, i) => pt(i, mx[i] > 0 && r.vals[j].v != null ? r.vals[j].v / mx[i] : 0).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`; });
-  const leg = sel.map((id, j) => `<span class="rk rk${j}">■</span> ${esc(nm(id))}`).join(' · ');
+  const leg = sel.map((id, j) => `<span class="rk rk${j}">■</span> ${short(id)}`).join(' · ');
   return `<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">${s}</svg><div class="mu fs13">${leg}</div><div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti (non è un punteggio). Valori e campione in «Barre».</div>`;
 }
 

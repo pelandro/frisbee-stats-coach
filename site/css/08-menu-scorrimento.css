@@ -52,4 +52,5 @@ body.edm .swp.rw>.swpc{margin-left:34px}
 /* ---- Squadra: righe compatte; «Modifica» apre per tutti insieme ruolo, linea e genere ---- */
 .pr .prs{font-size:var(--fs-cap);margin:0;padding:0 0 var(--sp-1) calc(var(--sp-8) + var(--sp-8) + var(--sp-2))}
 .pr .prc{display:none}
-body.edm .pr .prc{display:flex}body.edm .pr .prs{display:none}
+body.edm .pr .prc{display:flex;gap:4px}body.edm .pr .prs{display:none}
+body.edm .pr .seg2 button,body.edm .card .pr .seg2 button{padding:2px 6px}body.edm .pr .seg2 button[data-r=M],body.edm .pr .seg2 button[data-r=F]{min-width:32px}

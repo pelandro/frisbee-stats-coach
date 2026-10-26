@@ -60,3 +60,9 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 .secx:not(.lvc){position:sticky;top:calc(var(--stk,0px) + 56px);z-index:11;background:var(--bar);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
 /* ---- tabelle più larghe dello schermo: una sfumatura sul bordo dice che c'è altro da scorrere ---- */
 .card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.16),transparent),linear-gradient(to left,rgba(0,0,0,.16),transparent);background-position:left center,right center,left center,right center;background-size:28px 100%,28px 100%,14px 100%,14px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
+
+/* ---- intestazioni richiudibili (Filtri, Heat map, Play-by-play…): la casella interna segue l'angolo della card (angolo − margine) e la freccia ha il suo respiro ---- */
+.card.flt,.card.swc:has(>.hdb:first-child){padding:var(--sp-2)}
+.flh .hdb,.card.swc>.hdb:first-child{border-radius:calc(var(--r-l) - var(--sp-2));padding:0 var(--sp-4);min-height:46px}
+.card.swc>.hdb:first-child+*{padding:var(--sp-2) var(--sp-2) var(--sp-2)}
+.flb{padding:var(--sp-2)}
