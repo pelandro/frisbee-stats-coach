@@ -54,3 +54,6 @@ body{padding-left:max(14px,calc(8px + env(safe-area-inset-left,0px)));padding-ri
 .xtra{animation:drop var(--mv-base) cubic-bezier(.2,.8,.3,1) both}
 .lvE .chips{margin-top:8px}.lvB p.mu{font-size:var(--fs-note);line-height:1.35}
 @media (max-width:359px){.lvB .big{font-size:var(--fs-body);padding-left:6px;padding-right:6px;white-space:nowrap}.lvD .row>button{font-size:var(--fs-sub);padding-left:4px;padding-right:4px}}.lvD .row>button{min-height:46px;font-size:var(--fs-sub)}
+
+/* ---- Home su schermo largo: a sinistra partita in corso, Crea partita ed eventi; a destra l'elenco delle partite ---- */
+@media (min-width:900px){.hm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 var(--sp-6);align-items:start}.hmR>h2:first-child{margin-top:var(--sp-2)}}

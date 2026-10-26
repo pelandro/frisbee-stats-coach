@@ -140,3 +140,9 @@ Anche qui: finora provate solo in Chromium simulato.
 - [ ] Statistiche → filtri di Contesto: una riga che scorre con il dito, senza andare a capo
 - [ ] Impostazioni: card Salvataggio leggibile; con «Riduci movimento» e «Riduci trasparenza» attivi l'app resta chiara e senza animazioni
 
+- [ ] **Ridisegno UI.** Partita in corso: barra di stato su una riga (stato · durata · meta · tetto), «Annulla» largo e sotto tre pulsanti piccoli (Infortunio · Modifica · Precedente), timeout leggibili anche da spenti; in scuro Turnover/Difesa/Meta subita ben visibili.
+- [ ] Registrazione avanzata (telefono): Goal e Turnover restano fissi sopra la barra delle schede mentre si scorre il campo; i quattro comandi sotto il campo hanno l'etichetta.
+- [ ] Home: «Crea partita» in alto, «Nuovo evento» piccolo accanto a «Eventi», «Importa PDF» in fondo; su iPad/desktop due colonne.
+- [ ] Squadra: righe compatte (numero, nome, ruolo · linea · genere in piccolo); «Modifica» mostra per tutti i selettori; Impostazioni → Modalità campo con due interruttori; Salvataggio a elenco.
+- [ ] Nuova partita: blocchi Partita / Gioco / Altre impostazioni (timeout chiuso) / Giocatori; il tipo di partita parte da quello dell'ultima partita.
+- [ ] Statistiche: valore e denominatore sotto (es. «0,50» / «1 in 2 mete»), fine partita con 4 numeri, «Combinazioni di linea» e «Migliori connection» si aprono con un tocco, «Vai a» resta sotto la barra dei livelli, sfumatura sul bordo delle tabelle larghe, mappa di calore gialla.

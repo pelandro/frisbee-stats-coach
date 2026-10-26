@@ -35,12 +35,15 @@ const steps = h => [
   ['home', async () => {}],
   ['evento', () => h.page.evaluate(() => { const e = S.events[0]; if (e) { S.evId = e.id; render(); } })],
   ['partita', () => h.page.evaluate(() => { const g = S.games.find(x => x.tend); if (g) { S.evId = null; S.gid = g.id; S.tab = 'stats'; render(); } })],
-  ['avanzate', () => h.act('view', 'a').catch(() => {})],
+  ['dettagli', async () => { await h.act('lv', 'd').catch(() => {}); }],
+  ['avanzate', () => h.act('view', 't').catch(() => {})],
   ['partita-avanzata', () => h.page.evaluate(() => { const g = S.games.find(x => x.rec === 'a' && x.tend); if (g) { S.evId = null; S.gid = g.id; S.tab = 'stats'; render(); } })],
-  ['avanzate-avanzata', () => h.act('view', 'a').catch(() => {})],
-  ['analisi-aperte', async () => { for (const k of ['anhm', 'anpb', 'ancp', 'anex', 'legp']) await h.act('open', k).catch(() => {}); }],
+  ['avanzate-avanzata', async () => { await h.act('lv', 'd').catch(() => {}); const on = await h.page.evaluate(() => UI.SHOWX); if (!on) await h.act('view', 't').catch(() => {}); }],
+  ['legenda', async () => { await h.act('open', 'legp').catch(() => {}); }],
+  ['analisi-passaggi', async () => { await h.act('lv', 'a').catch(() => {}); await h.act('lvs', 'pa').catch(() => {}); for (const k of ['anhm', 'anpb']) await h.act('open', k).catch(() => {}); }],
+  ['analisi-giocatori', async () => { await h.act('lvs', 'gi').catch(() => {}); await h.act('open', 'ancp').catch(() => {}); }],
   ['analisi-mappa-e-play', async () => { await h.act('an_hk', 'dep').catch(() => {}); await h.act('an_pp', '1').catch(() => {}); await h.act('an_ps', 'n').catch(() => {}); await h.act('an_cm', 'r').catch(() => {}); }],
-  ['analisi-esporta', async () => { for (const k of ['sta', 'eve', 'pas', 'pos', 'jso']) await h.act('an_ex', k).catch(() => {}); }],
+  ['analisi-esporta', async () => { await h.act('lv', 'd').catch(() => {}); for (const k of ['sta', 'eve', 'pas', 'pos', 'jso']) await h.act('an_ex', k).catch(() => {}); }],
   ['report', () => h.act('rep').catch(() => {})], ['report-chiuso', () => h.act('repx').catch(() => {})],
   ['scheda-giocatore', () => h.page.evaluate(() => { const p = S.roster[0]; if (p) { PL = p.id; render(); } }).catch(() => {})],
   ['scheda-chiusa', () => h.act('plx').catch(() => {})],
@@ -69,18 +72,18 @@ async function inspect(h, label, hits) {
   await h.importFile('malevolo.json', fileFields, 'application/json');
   const st = await h.state();
   ok(st.games.length === 4 && st.roster.length === 8 && st.events.length === 1 && st.teams.length === 1, `A1: i dati con id buoni vengono importati davvero (${st.games.length} partite, ${st.roster.length} giocatori, ${st.events.length} evento, ${st.teams.length} squadra)`);
-  const hits = []; let notesShown = false, namesShown = false, anShown = false, fieldShown = false;
+  const hits = []; let notesShown = false, namesShown = false, anMap = false, anEx = false, fieldShown = false;
   for (const [label, f] of steps(h)) {
     try { await f(); } catch (e) { /* schermata non raggiungibile con questi dati */ }
     await h.tick(80); await inspect(h, label, hits);
     const t = await h.page.evaluate(() => ({ n: [...document.querySelectorAll('textarea')].some(x => x.value.includes('pwn_notes')), g: document.body.innerHTML.includes('pwn_gname') }));
     notesShown = notesShown || t.n; namesShown = namesShown || t.g;
-    const av = await h.page.evaluate(() => ({ an: !!document.querySelector('[data-a=an_ex]') && !!document.querySelector('svg.fld'), live: !!document.querySelector('.card.avc svg.fld[data-a=av_f]') }));
-    anShown = anShown || av.an; fieldShown = fieldShown || av.live;
+    const av = await h.page.evaluate(() => ({ map: !!document.querySelector('svg.fld') && !!document.querySelector('[data-a=an_ps],[data-a=an_hk],.hml'), ex: !!document.querySelector('[data-a=an_ex]'), live: !!document.querySelector('.card.avc svg.fld[data-a=av_f]') }));
+    anMap = anMap || av.map; anEx = anEx || av.ex; fieldShown = fieldShown || av.live;
   }
   ok(hits.length === 0, 'A1: nessun elemento iniettato in nessuna schermata' + (hits.length ? ': ' + hits.slice(0, 4).join(' | ') : ''));
   ok(namesShown, 'A1: prova di controllo: i nomi pericolosi (ripuliti) vengono davvero mostrati, come semplice testo');
-  ok(anShown, 'A1: prova di controllo: le analisi della partita avanzata (mappa, esportazione) vengono davvero mostrate con i dati ripuliti');
+  ok(anMap && anEx, 'A1: prova di controllo: le analisi della partita avanzata (mappa, esportazione) vengono davvero mostrate con i dati ripuliti');
   ok(fieldShown, 'A1: prova di controllo: il campo della partita avanzata in corso viene davvero mostrato');
   ok(notesShown, 'A1: prova di controllo: le note pericolose vengono mostrate come semplice testo (campo di testo)');
   ok(h.errors.filter(e => !/404/.test(e)).length === 0, 'A1: nessun errore nella pagina, compresi gli avvisi della Content-Security-Policy' + (h.errors.length ? ': ' + h.errors.slice(0, 2).join(' | ') : ''));
@@ -108,7 +111,7 @@ async function inspect(h, label, hits) {
   const h = await createHarness({ target: 'app', seed: raw });
   await h.page.addInitScript?.(() => {});
   await h.page.evaluate(() => { window.__csp = 0; document.addEventListener('securitypolicyviolation', () => { window.__csp++; }); });
-  await h.page.evaluate(() => { S.tab = 'home'; render(); }); await h.tick(80);
+  await h.page.evaluate(() => { S.tab = 'home'; document.getElementById('app').innerHTML = ''; render(); }); await h.tick(80);   // da zero: il ridisegno a pezzi non rifarebbe l'immagine già caricata
   for (let i = 0; i < 80 && !(await h.page.evaluate(() => window.__csp > 0)); i++) await new Promise(r => setTimeout(r, 25));   // l'errore di caricamento dell'immagine arriva in tempo reale
   const r = await h.page.evaluate(() => ({ el: !!document.getElementById('pwn_csp'), x: window.__x === 1, csp: window.__csp }));
   ok(r.el, 'prova di controllo: il testo pericoloso (non filtrato) arriva davvero nella pagina');
@@ -129,7 +132,8 @@ async function inspect(h, label, hits) {
   ok(draft === 0, 'la password non entra nelle bozze dell\'app mentre si scrive');
   await h.act('sypw'); await h.until('!SYUI.busy');
   ok(await h.page.evaluate(() => document.getElementById('sypwd').value === ''), 'dopo una password errata il campo è vuoto');
-  await h.set('#sypwd', 'Segreta-Da-Non-Salvare-1'); await h.act('sypw'); await h.until("cloud==='ok'");
+  await h.set('#sypwd', 'Segreta-Da-Non-Salvare-1'); await h.act('sypw');
+  await h.until("cloud==='ok' || (SHEET && SHEET.k === 'sylink')"); if (await h.page.evaluate(() => cloud !== 'ok')) { await h.act('sylink'); await h.until("cloud==='ok'"); }   // il telefono ha dati e online è vuoto: prima si sceglie come collegarli
   await h.page.evaluate(async () => { await archFlush(); await archIdle(); });
   const where = await h.page.evaluate(async () => {
     const hits = [], has = s => /Segreta-Da-Non-Salvare|sbagliata-Da-Non-Salvare/.test(s);

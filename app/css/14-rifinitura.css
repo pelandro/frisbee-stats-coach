@@ -73,3 +73,7 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 /* le schede dei riepiloghi per meta fuori schermo non si disegnano finché non servono (le pagine con molte mete si aprono molto più in fretta) */
 .rc{content-visibility:auto;contain-intrinsic-size:auto 120px}
 .advwrap .card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+
+/* ---- pressione uniforme anche su righe e card toccabili (i pulsanti l'hanno già) ---- */
+.li,.gc,.pinl,.card[data-a]{transition:transform var(--mv-press) ease,opacity var(--mv-press) ease}
+.li:active,.gc:active,.pinl:active,.card[data-a]:active{transform:scale(.985);opacity:.85}

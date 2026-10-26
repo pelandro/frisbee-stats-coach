@@ -1343,3 +1343,53 @@
 **Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
 - istantanee cambiate o nuove: 2/7
 - 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-26 · s1-base
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 1/41
+- 01_home-vuota
+
+## 2026-10-26 · s10-memoria-piena
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 6/10
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 06_dati-piu-recenti-trovati, 07_tocco-fuori-non-chiude, 08_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 09_di-nuovo-dati-piu-recenti, 10_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-10-26 · s11-sincronizzazione
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 1/27
+- 21_archivio-separato-partite-0-giocatori-0-online-luca-0
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 1/4
+- 02_partite-dopo-il-ricaricamento
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 1/87
+- 03_home-con-giocatori
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 6/67
+- 01_home, 10_nuovo-evento-form, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 21_nuova-partita-annullata
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 13/29
+- 05_archivio-vuoto, 06_scegli-file, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 14_pdf-non-valido, 15_json-non-valido, 16_json-senza-partite, 17_importa-piu-file
+
+## 2026-10-26 · s5-casi-limite
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 6/8
+- 01_avvio-con-archivio-corrotto, 02_tocco-fuori-non-chiude, 03_dopo-copia-dati-illeggibili, 04_dopo-ricomincia-da-zero, 07_import-id-malevolo, 08_esito-a3-sicuro
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 1/4
+- 01_home-migrata
+
+## 2026-10-26 · s9-copie-automatiche
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- istantanee cambiate o nuove: 8/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8

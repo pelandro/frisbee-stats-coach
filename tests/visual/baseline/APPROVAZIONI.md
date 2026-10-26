@@ -254,3 +254,8 @@
 **Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
 - immagini cambiate o nuove: 18/123
 - [light] 09_partita-conclusa.png, [light] 10_statistiche-riepilogo.png, [light] 12_statistiche.png, [light] 13_statistiche-avanzate.png, [light] 16_generali.png, [light] 17_squadra-completa.png, [light] 36_avanzata-analisi-passaggi.png, [light] 37_avanzata-dati-partita.png, [light] 38_avanzata-statistiche.png, [light] 39_avanzata-analisi.png, [dark] 09_partita-conclusa.png, [dark] 13_statistiche-avanzate.png, [dark] 16_generali.png, [dark] 38_avanzata-statistiche.png, [wide] 09_partita-conclusa.png, [wide] 13_statistiche-avanzate.png, [wide] 16_generali.png, [wide] 38_avanzata-statistiche.png
+
+## 2026-10-26 · screenshot
+**Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
+- immagini cambiate o nuove: 4/123
+- [wide] 01_home.png, [wide] 03_menu-partita.png, [wide] 18_dati-non-leggibili.png, [wide] 29_home-alto-contrasto.png
