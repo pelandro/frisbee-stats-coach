@@ -59,8 +59,8 @@ test('Riepilogo: «contro zona o contro uomo?» risponde con numeri, denominator
   const t = txt(page('r', G()));
   assert.match(t, /Contro zona o contro uomo\?/);
   assert.match(t, /Il nostro attacco: contro uomo e contro zona Vs uomo Vs zona Mete in attacco 2 2 Turnover nostri per meta 0,50 \(1 in 2 mete\) 1,00 \(2 in 2 mete\) Hold 2\/2 \(100%\) 1\/2 \(50%\)/);
-  assert.match(t, /Turnover per meta: contro zona 1,00, contro uomo 0,50 \(\+0,50 contro zona\)\./);
-  assert.match(t, /La nostra difesa: a uomo e a zona Noi a uomo Noi a zona Mete in difesa 1 2 Turnover nostri per meta 0,00 \(0 in 1 meta\) 0,50 \(1 in 2 mete\) Break 1\/1 \(100%\) 0\/2 \(0%\)/);
+  assert.doesNotMatch(t, /Turnover per meta: contro zona/);                                    // niente frasi che ripetono la tabella
+  assert.match(t, /La nostra difesa: a uomo e a zona Noi a uomo Noi a zona Mete in difesa 1 2 Turnover avversari che causiamo per meta \(difese \+ errori avversari\) 1,00 \(1 in 1 meta\) 0,00 \(0 in 2 mete\) Break 1\/1 \(100%\) 0\/2 \(0%\)/);
   assert.match(t, /Meno di 5 mete in una delle due colonne/);
   // senza mete «a zona» il confronto non c'è, e il testo dice come averlo
   const noZ = G({}, G().points.map(p => { const q = JSON.parse(JSON.stringify(p)); delete q.z; return q; }));
@@ -78,19 +78,9 @@ test('Riepilogo: andamento (differenza punti, serie più lunghe, parziali dei du
   const one = txt(page('r', G({}, [pt('O', [E.goal('a', 'b', 'n')])]))); assert.doesNotMatch(one, /Andamento della partita/);   // con una sola meta non c'è un andamento
 });
 
-test('Riepilogo: «Da guardare» elenca confronti fra numeri, ognuno con denominatore, senza giudizi', APP_ONLY, () => {
-  const t = txt(page('r', G({ half: 4 })));
-  assert.match(t, /Il valore più basso tra hold, break e clean hold Break 1 su 3 \(33%\) Hold 3 su 4 \(75%\) · Clean hold 2 su 3 \(67%\)/);
-  assert.match(t, /Il tipo di turnover più frequente Lancio 3 su 4 turnover \(75%\) Presa 1/);
-  assert.match(t, /Dove si perde il disco In meta 1 · centro campo 3 su 4 turnover con posizione \(25% in meta\)/);
-  assert.match(t, /Sono confronti fra i numeri di questa selezione, senza giudizi/);
-  assert.equal((page('r').match(/data-a="lvgo"/g) || []).length, 3);                          // ognuna rimanda alla sua sezione dell'Analisi
-  assert.match(page('r'), /data-a="lvgo" data-v="di"/); assert.match(page('r'), /data-a="lvgo" data-v="to"/);
-  // a pari merito si dice «ciascuno», per non far credere che il numero sia la somma
-  const tie = G({}, [pt('O', [E.to('a', 'l', 'c'), E.to('b', 'p', 'c'), E.goal('a', 'b', 'n')]), pt('O', [E.goal('a', 'b', 'n')])]);
-  assert.match(txt(page('r', tie)), /Lancio e Presa, ciascuno 1 su 2 turnover \(50%\)/);
-  // senza abbastanza mete non bastano per confrontare
-  const t2 = txt(page('r', G({}, [pt('O', [E.goal('a', 'b', 'n')])]))); assert.match(t2, /Servono più mete per confrontare i numeri/);
+test('Riepilogo: niente «Da guardare» né frasi di confronto; i link all\'Analisi non ci sono più', APP_ONLY, () => {
+  const h = page('r', G({ half: 4 }));
+  assert.doesNotMatch(txt(h), /Da guardare|Sono confronti fra i numeri/); assert.doesNotMatch(h, /data-a="lvgo"/);
 });
 
 test('Riepilogo: «Cosa è cambiato» confronta i due half con i valori, i denominatori e la differenza, dalla variazione più grande', APP_ONLY, () => {

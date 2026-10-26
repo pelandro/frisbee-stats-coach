@@ -833,3 +833,58 @@
 **Motivo:** modalità campo: selettori a larghezza piena
 - istantanee cambiate o nuove: 6/67
 - 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale
+
+## 2026-10-26 · s1-base
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 20/40 · rimosse: 20
+- 21_statistiche-riepilogo, 22_analisi-attacco, 23_analisi-difesa, 24_analisi-giocatori, 25_analisi-zona, 26_analisi-passaggi, 27_statistiche-base, 28_statistiche-avanzate, 29_statistiche-1-half, 30_riepilogo-1-half, 31_riepilogo-filtro-tolto, 32_statistiche-ordinate, 33_anteprima-report, 34_copia-testo, 35_pdf-partita, 36_generali, 37_generali-avanzate, 38_generali-riepilogo, 39_generali-analisi, 40_backup
+
+## 2026-10-26 · s10-memoria-piena
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 3/10
+- 03_salva-ora-non-riesce, 04_backup-ancora-possibile, 05_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno
+
+## 2026-10-26 · s11-sincronizzazione
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 26/27
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-scelta-online-0, 22_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 23_conflitto-avviso-1-roster-in-attesa-1, 24_conflitto-scelta, 25_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 26_unione-arrivata-su-E-giocatori-13, 27_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 19/76
+- 55_riepilogo, 59_statistiche-avanzate-legenda, 60_analisi-mappa, 61_analisi-mappa-partenze-di-un-giocatore, 62_analisi-mappa-mete, 63_analisi-mappa-assist, 64_analisi-mappa-difese, 65_analisi-play-passo-2, 66_analisi-play-fine, 67_analisi-play-passo-da-elenco, 68_analisi-play-riproduzione, 69_analisi-play-meta-2, 70_analisi-confronto-vuoto, 71_analisi-confronto-barre, 72_analisi-confronto-radar, 73_analisi-esporta, 74_analisi-esporta-internazionale, 75_analisi-esporta-fatto, 76_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 2/4
+- 01_salvato-ora, 03_statistiche-di-una-partita
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 23/84
+- 56_stat-riepilogo, 57_stat-analisi-zona, 63_stat-ctx-do, 64_stat-ctx-dz, 65_stat-ctx-all, 66_stat-uomini, 67_stat-donne, 68_stat-h1, 69_stat-h2, 70_stat-linee-terzetti, 71_vai-ai-recap, 73_stella-da-recap, 74_note-salvate, 75_copia-testo, 76_report-copiato, 77_dati-partita, 78_dati-salvati, 79_dati-evento-squadra, 80_dati-aggiungi-half, 81_dati-inizio-attacco, 82_dati-beach, 83_dati-open, 84_partita-riaperta
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 17/67
+- 43_generali-riepilogo, 44_generali-analisi, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 3/29
+- 01_backup-json, 18_generali-dopo-import, 19_statistiche-dopo-import
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 2/4
+- 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 5/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download
+
+## 2026-10-26 · s9-copie-automatiche
+**Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
+- istantanee cambiate o nuove: 7/15
+- 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata

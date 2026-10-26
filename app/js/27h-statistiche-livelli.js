@@ -1,5 +1,5 @@
 /* ---- Statistiche su tre livelli: Riepilogo · Analisi · Dettagli ----
-   Riepilogo = 6 numeri chiave, l'andamento e le segnalazioni (+ il confronto uomo/zona quando c'è); Analisi = una sezione alla volta (attacco, difesa, giocatori, zona,
+   Riepilogo = 6 numeri chiave, l'andamento, cosa è cambiato (+ il confronto uomo/zona quando c'è); Analisi = una sezione alla volta (attacco, difesa, giocatori, zona,
    turnover, passaggi); Dettagli = la pagina completa di sempre (tabelle, filtri, cronologia, esportazioni: vedi statsHtml e allHtml).
    I numeri sono quelli del resto dell'app (teamNums, cmpData…): qui si sceglie solo cosa mostrare per primo.
    Regola: nessuna interpretazione. Ogni indicazione porta i numeri e il denominatore («x su N»); la numerosità del campione è sempre scritta («x su N», «in N mete»). */
@@ -74,36 +74,12 @@ function zoneBlock(Z, kind) {
   const att = kind === 'a', x = att ? Z.ao : Z.dm, y = att ? Z.az : Z.dz, nx = att ? x.no : x.nd, ny = att ? y.no : y.nd;
   if (!ny) return '';
   const rows = [zrow(att ? 'Mete in attacco' : 'Mete in difesa', nx, ny),
-    zrow('Turnover nostri per meta', tpm(x.tot, nx), tpm(y.tot, ny)),
+    att ? zrow('Turnover nostri per meta', tpm(x.tot, nx), tpm(y.tot, ny)) : zrow('Turnover avversari che causiamo per meta <small>(difese + errori avversari)</small>', tpm(x.df + x.oe, nx), tpm(y.df + y.oe, ny)),
     att ? zrow('Hold', cell(x.hold, x.no), cell(y.hold, y.no)) : zrow('Break', cell(x.brk, x.nd), cell(y.brk, y.nd))].join('');
-  const diff = nx && ny ? `Turnover per meta: ${att ? 'contro zona' : 'a zona'} ${dec(y.tot / ny, 2)}, ${att ? 'contro uomo' : 'a uomo'} ${dec(x.tot / nx, 2)} (${sign(y.tot / ny - x.tot / nx)} ${att ? 'contro zona' : 'a zona'}).` : '';
   const warn = nx < LOW || ny < LOW ? `<div class="mu fs12 mt4"><b>Meno di ${LOW} mete in una delle due colonne</b>: con una meta in più i numeri possono cambiare molto.</div>` : '';
-  return `<div class="card"><b>${att ? 'Il nostro attacco: contro uomo e contro zona' : 'La nostra difesa: a uomo e a zona'}</b><div class="wrap mt6"><table class="cmp"><tr><th></th><th>${att ? 'Vs uomo' : 'Noi a uomo'}</th><th>${att ? 'Vs zona' : 'Noi a zona'}</th></tr>${rows}</table></div>${diff ? `<div class="mt6">${diff}</div>` : ''}${warn}</div>`;
+  return `<div class="card"><b>${att ? 'Il nostro attacco: contro uomo e contro zona' : 'La nostra difesa: a uomo e a zona'}</b><div class="wrap mt6"><table class="cmp"><tr><th></th><th>${att ? 'Vs uomo' : 'Noi a uomo'}</th><th>${att ? 'Vs zona' : 'Noi a zona'}</th></tr>${rows}</table></div>${warn}</div>`;
 }
 const zoneHint = '<p class="mu fs13 hint">Per confrontare uomo e zona, scegli “Zona” nelle mete in cui viene usata.</p>';
-
-/* ---- segnalazioni: confronti fra numeri della stessa partita, con denominatori; nessun giudizio ---- */
-export function critList(b, n) {
-  const out = [], m = n.no + n.nd;
-  const R = [['Hold', n.hold, n.no, 'at'], ['Break', n.brk, n.nd, 'di'], ['Clean hold', n.cl, n.hold, 'at']].filter(r => r[2] > 0);
-  if (R.length > 1 && Math.min(...R.map(r => r[1] / r[2])) < Math.max(...R.map(r => r[1] / r[2]))) {   /* a pari valore non c'è un «più basso» */
-    const w = R.reduce((a, r) => r[1] / r[2] < a[1] / a[2] ? r : a);
-    out.push({k: 'rate', t: 'Il valore più basso tra hold, break e clean hold', v: w[0] + ' ' + w[1] + ' su ' + w[2] + ' (' + pct(w[1], w[2]) + ')', o: R.filter(r => r !== w).map(r => r[0] + ' ' + r[1] + ' su ' + r[2] + ' (' + pct(r[1], r[2]) + ')').join(' · '), n: w[2], go: w[3]});
-  }
-  const T = [['Lancio', n.l], ['Intercetto', n.ix], ['Presa', n.pr], ['Stall out', n.so]].filter(r => r[1] > 0);
-  if (n.tot > 0 && T.length) {
-    const mx = Math.max(...T.map(r => r[1])), top = T.filter(r => r[1] === mx);
-    out.push({k: 'to', t: top.length > 1 ? 'I tipi di turnover più frequenti' : 'Il tipo di turnover più frequente', v: top.map(r => r[0]).join(' e ') + (top.length > 1 ? ', ciascuno ' : ' ') + mx + ' su ' + n.tot + ' turnover (' + pct(mx, n.tot) + ')', o: T.filter(r => !top.includes(r)).map(r => r[0] + ' ' + r[1]).join(' · '), n: n.tot, go: 'to'});
-  }
-  const L = locData(b);
-  if (L.k > 0) out.push({k: 'loc', t: 'Dove si perde il disco', v: 'In meta ' + L.m + ' · centro campo ' + L.c + ' su ' + L.k + ' turnover con posizione (' + pct(L.m, L.k) + ' in meta)', o: L.n ? L.n + ' turnover senza posizione indicata' : '', n: L.k, go: 'to'});
-  return out.length && m ? out : [];
-}
-function critHtml(b, n) {
-  const L = critList(b, n);
-  if (!L.length) return `<h2>Da guardare</h2><div class="card"><div class="mu">Servono più mete per confrontare i numeri.</div></div>`;
-  return `<h2>Da guardare</h2><div class="card">${L.map(c => `<div class="crit"><div><b>${c.t}</b><div>${c.v}</div>${c.o ? `<div class="mu fs13">${c.o}</div>` : ''}</div><button class="chip alt sm" data-a="lvgo" data-v="${c.go}">Vedi</button></div>`).join('')}<div class="mu fs12 mt8">Sono confronti fra i numeri di questa selezione, senza giudizi.</div></div>`;
-}
 
 /* ---- cosa è cambiato: due periodi a confronto (1° e 2° half; oppure ultima partita e quelle prima) ----
    Per ogni misura: i due valori, ognuno con il suo «x su N», e la differenza. Ordine: dalla variazione relativa più grande. Niente soglie né giudizi. */
@@ -148,7 +124,7 @@ export function lvSummary(b, nc, agg) {
     + (agg ? seasonHtml() : lvTrend(b))
     + changesHtml(b, agg)
     + (Z.any && zb ? `<h2>Contro zona o contro uomo?</h2>${zb}` : '')
-    + critHtml(b, n) + (Z.any && zb ? '' : zoneHint)
+    + (Z.any && zb ? '' : zoneHint)
     + `<div class="grid g1 mt8"><button data-a="lv" data-v="a">Apri l’Analisi</button></div>`;
 }
 
