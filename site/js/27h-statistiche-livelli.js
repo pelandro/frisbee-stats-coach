@@ -14,12 +14,16 @@ import {seasonHtml} from './18-vista-andamento.js';
 import {cmpHtml, genCard, locData, locHtml} from './27-statistiche-avanzate.js';
 import {anCmpHtml} from './27e-avanzata-vista-analisi.js';
 import {trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
+import {trkStatAll} from './27b-avanzata-statistiche.js';
 import {CHD} from './30-icone-navigazione.js';
 
 export const LOW = 5;   /* sotto questo numero di mete il confronto uomo/zona porta un avviso */
 export const LV_NAMES = [['r', 'Riepilogo'], ['a', 'Analisi'], ['d', 'Dettagli']];
 export const AN_SECS = [['at', 'Attacco'], ['di', 'Difesa'], ['gi', 'Giocatori'], ['zo', 'Zona'], ['to', 'Turnover'], ['pa', 'Passaggi']];
-const NOTE = {r: 'I numeri chiave, l’andamento e cosa è cambiato', a: 'Una sezione alla volta: attacco, difesa, giocatori, zona, turnover, passaggi', d: 'Tabelle complete, cronologia ed esportazioni'};
+/* Passaggi e confronto giocatori esistono solo con possessi registrati in modo avanzato: nelle partite semplici le due voci non compaiono (in Mixed «Giocatori» resta per il confronto uomini/donne) */
+const hasTrk = b => trkStatAll(b.gm || [b]).T.cov.tr > 0;
+export const anSecs = b => { const t = hasTrk(b); return AN_SECS.filter(([k]) => k === 'pa' ? t : k === 'gi' ? t || !!genCard(b) : true); };
+const NOTE = {r: 'I numeri chiave, l’andamento e cosa è cambiato', a: 'Una sezione alla volta: scorri le voci per vederle tutte', d: 'Tabelle complete, cronologia ed esportazioni'};
 const mete = n => n + (n === 1 ? ' meta' : ' mete');
 const cell = (a, b) => b ? a + '/' + b + ' (' + pct(a, b) + ')' : '–';
 const sign = d => (d > 0 ? '+' : d < 0 ? '−' : '') + dec(Math.abs(d), 2);
@@ -143,8 +147,9 @@ function secDefence(b) {
   return `<div class="card">${tiles(kpi('Break', n.brk, n.nd) + kpi('Break chance convertite', n.brk, n.bc) + kpi('Break chance convertite per meta', n.brk, n.bcp) + per('Break chance per meta', n.bc, n.nd) + kpi('Pull dentro', n.pin, n.pl) + per('Difese per meta in difesa', D.df, D.nd))}<div class="mu fs13 mt8">Difese ${n.df} (tuffo ${n.tf} · stall out ${n.sd}) · errori avversari ${n.oe}</div>${legend('lgd', 'Break = mete segnate partendo in difesa · Break chance convertite = occasioni di break trasformate in goal · per meta = mete segnate su mete con almeno una break chance (più occasioni nella stessa meta contano una) · Break chance per meta = occasioni avute nelle mete partite in difesa · Pull dentro = pull finiti in campo · Difese per meta in difesa = solo le mete partite in difesa (nel Riepilogo: tutte le mete).')}</div>`;
 }
 function secPlayers(b) {
-  firstOpen('gi', 'ancp');
-  return `${anCmpHtml(b)}${genCard(b)}<div class="grid g1 mt8"><button data-a="lv" data-v="d">Tabella completa per giocatore: Dettagli</button></div>`;
+  const t = hasTrk(b);
+  if (t) firstOpen('gi', 'ancp');
+  return `${t ? anCmpHtml(b) : ''}${genCard(b)}<div class="grid g1 mt8"><button data-a="lv" data-v="d">Tabella completa per giocatore: Dettagli</button></div>`;
 }
 function secZone(nc) {
   const Z = zoneSplit(nc);
@@ -163,12 +168,11 @@ function secTurnover(b) {
 }
 function secPasses(b) {
   firstOpen('pa', 'anhm');
-  const h = trkStatsHtml(b);
-  return h || `<div class="card"><b>Nessun passaggio registrato</b><div class="mt4 mu">Scegli la registrazione Avanzata quando crei la partita: qui compariranno i lanci, le mappe e le sequenze.</div></div>`;
+  return trkStatsHtml(b);
 }
 export function lvAnalysis(b, nc) {
-  const cur = AN_SECS.some(s => s[0] === UI.LVS) ? UI.LVS : 'at';
-  const chips = `<nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">${AN_SECS.map(([k, l]) => `<button class="chip${cur === k ? ' on' : ' alt'} sm" role="tab" aria-selected="${cur === k}" data-a="lvs" data-v="${k}">${l}</button>`).join('')}</nav>`;
+  const secs = anSecs(b), cur = secs.some(s => s[0] === UI.LVS) ? UI.LVS : 'at';
+  const chips = `<nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">${secs.map(([k, l]) => `<button class="chip${cur === k ? ' on' : ' alt'} sm" role="tab" aria-selected="${cur === k}" data-a="lvs" data-v="${k}">${l}</button>`).join('')}</nav>`;
   const body = cur === 'at' ? secAttack(b) : cur === 'di' ? secDefence(b) : cur === 'gi' ? secPlayers(b) : cur === 'zo' ? secZone(nc) : cur === 'to' ? secTurnover(b) : secPasses(b);
   return `${chips}<div class="lvb">${body}</div>`;
 }
