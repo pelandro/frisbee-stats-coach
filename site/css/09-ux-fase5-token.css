@@ -47,3 +47,9 @@ svg.chart{width:100%;height:auto;color:var(--tx)}
 .stb{flex:none;min-width:48px}
 .sepb{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:.5px solid var(--sep)}
 .gfull{grid-column:1/-1;align-items:center}
+
+/* Mixed: il genere che ha già raggiunto la quota in campo resta leggibile ma in ombra, così si vede subito chi si può ancora scegliere */
+.grid>button.ptile.dim{opacity:.38;filter:saturate(.35)}
+.grid>button.ptile{transition:opacity var(--mv-base,.2s) ease,filter var(--mv-base,.2s) ease,background-color .2s,color .2s,box-shadow .2s,transform .12s}
+:root[data-fx="low"] .grid>button.ptile.dim{filter:none}
+:root[data-hc="1"] .grid>button.ptile.dim{opacity:.5;border-style:dashed}
