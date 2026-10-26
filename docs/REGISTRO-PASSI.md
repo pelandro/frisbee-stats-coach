@@ -375,3 +375,10 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **G/H.** Scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card, Home a due colonne da 900 px.
 - **Non fatto di proposito:** cancellazione di una riga con chiusura in altezza (richiede di tenere la riga nel DOM durante il ridisegno a pezzi: rischio sui gesti di scorrimento); il contatore del punteggio che scorre c'era già (`numFx`); le card erano già piatte, non c'era vetro da togliere; «Crea» in alto a destra in Nuova partita (il pulsante fisso in basso già c'è).
 - **Test:** la suite di sicurezza non era più allineata alle statistiche a tre livelli, al ridisegno a pezzi e al primo collegamento online (falliva già dalle versioni pubblicate): corretta, ora passa.
+
+## Rifiniture grafiche dopo il ridisegno
+- Squadra in «Modifica»: i selettori ruolo/linea/genere restano dentro la card (padding ridotto e spazio tra i gruppi).
+- Impostazioni → Salvataggio: le icone dentro il quadrato sono centrate (`.ico svg` senza il margine delle icone nel testo).
+- Caselle richiudibili (Filtri, Heat map, Play-by-play, Confronto…): angolo interno = angolo della card − margine; la freccia ha il suo respiro a destra.
+- Mappa di calore: palette e tratti come prima del ridisegno (rosa «prese», giallo «huck», nessun contorno).
+- Andamento della partita: tessere delle mete (9 px la sigla ATT/DIF, angolo 10) e legenda (14 px) come prima.

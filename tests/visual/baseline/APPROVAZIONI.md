@@ -259,3 +259,8 @@
 **Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
 - immagini cambiate o nuove: 4/123
 - [wide] 01_home.png, [wide] 03_menu-partita.png, [wide] 18_dati-non-leggibili.png, [wide] 29_home-alto-contrasto.png
+
+## 2026-10-26 · screenshot
+**Motivo:** Rifiniture grafiche: Squadra in Modifica entro la card, icone del Salvataggio centrate, caselle richiudibili concentriche con la freccia staccata dal bordo, mappa di calore e tessere/legenda dell'andamento come prima
+- immagini cambiate o nuove: 33/123
+- [light] 10_statistiche-riepilogo.png, [light] 11_statistiche-analisi.png, [light] 12_statistiche.png, [light] 13_statistiche-avanzate.png, [light] 16_generali.png, [light] 25_card-collegato.png, [light] 27_impostazioni.png, [light] 28_campo-alto-contrasto.png, [light] 30_campo-ridotto.png, [light] 32_avanzata-nuova-partita.png, [light] 36_avanzata-analisi-passaggi.png, [light] 37_avanzata-dati-partita.png, [light] 38_avanzata-statistiche.png, [light] 39_avanzata-analisi.png, [light] 40_avanzata-confronto.png, [dark] 10_statistiche-riepilogo.png, [dark] 11_statistiche-analisi.png, [dark] 12_statistiche.png, [dark] 13_statistiche-avanzate.png, [dark] 16_generali.png, [dark] 36_avanzata-analisi-passaggi.png, [dark] 37_avanzata-dati-partita.png, [dark] 39_avanzata-analisi.png, [dark] 40_avanzata-confronto.png, [wide] 10_statistiche-riepilogo.png, [wide] 11_statistiche-analisi.png, [wide] 12_statistiche.png, [wide] 13_statistiche-avanzate.png, [wide] 16_generali.png, [wide] 36_avanzata-analisi-passaggi.png, [wide] 37_avanzata-dati-partita.png, [wide] 39_avanzata-analisi.png, [wide] 40_avanzata-confronto.png

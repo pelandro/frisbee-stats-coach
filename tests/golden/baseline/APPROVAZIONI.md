@@ -1393,3 +1393,38 @@
 **Motivo:** Home a due colonne su schermi larghi, scorrimento direzionale tra le sezioni dell'Analisi, pressione uniforme su righe e card
 - istantanee cambiate o nuove: 8/15
 - 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8
+
+## 2026-10-26 · s1-base
+**Motivo:** Rifiniture grafiche: Squadra in Modifica entro la card, icone del Salvataggio centrate, caselle richiudibili concentriche con la freccia staccata dal bordo, mappa di calore e tessere/legenda dell'andamento come prima
+- istantanee cambiate o nuove: 5/41
+- 20_partita-finita, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Rifiniture grafiche: Squadra in Modifica entro la card, icone del Salvataggio centrate, caselle richiudibili concentriche con la freccia staccata dal bordo, mappa di calore e tessere/legenda dell'andamento come prima
+- istantanee cambiate o nuove: 3/70
+- 54_partita-finita, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** Rifiniture grafiche: Squadra in Modifica entro la card, icone del Salvataggio centrate, caselle richiudibili concentriche con la freccia staccata dal bordo, mappa di calore e tessere/legenda dell'andamento come prima
+- istantanee cambiate o nuove: 2/16
+- 14_partita-finita, 16_statistiche-avanzate
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Rifiniture grafiche: Squadra in Modifica entro la card, icone del Salvataggio centrate, caselle richiudibili concentriche con la freccia staccata dal bordo, mappa di calore e tessere/legenda dell'andamento come prima
+- istantanee cambiate o nuove: 26/87
+- 57_partita-finita, 62_stat-avanzate, 63_stat-ctx-ao, 64_stat-ctx-az, 65_stat-ctx-do, 66_stat-ctx-dz, 67_stat-ctx-all, 68_stat-uomini, 69_stat-donne, 70_stat-h1, 71_stat-h2, 72_stat-linee-aperte, 73_stat-linee-terzetti, 74_vai-ai-recap, 76_stella-da-recap, 77_note-salvate, 78_copia-testo, 79_report-copiato, 80_dati-partita, 81_dati-salvati, 82_dati-evento-squadra, 83_dati-aggiungi-half, 84_dati-inizio-attacco, 85_dati-beach, 86_dati-open, 87_partita-riaperta
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Rifiniture grafiche: Squadra in Modifica entro la card, icone del Salvataggio centrate, caselle richiudibili concentriche con la freccia staccata dal bordo, mappa di calore e tessere/legenda dell'andamento come prima
+- istantanee cambiate o nuove: 13/67
+- 22_partita-conclusa, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Rifiniture grafiche: Squadra in Modifica entro la card, icone del Salvataggio centrate, caselle richiudibili concentriche con la freccia staccata dal bordo, mappa di calore e tessere/legenda dell'andamento come prima
+- istantanee cambiate o nuove: 2/29
+- 02_partita-conclusa-beach, 03_pdf-dalla-partita
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** Rifiniture grafiche: Squadra in Modifica entro la card, icone del Salvataggio centrate, caselle richiudibili concentriche con la freccia staccata dal bordo, mappa di calore e tessere/legenda dell'andamento come prima
+- istantanee cambiate o nuove: 1/20
+- 14_partita-finita

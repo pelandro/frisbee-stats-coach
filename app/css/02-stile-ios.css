@@ -58,7 +58,7 @@ button[data-a=gday],button[data-a=gtmax],button[data-a=ghalf],button[data-a=mkd]
 .card.list{padding:0 0 0 14px}
 .li{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 0;min-height:58px;border-bottom:.5px solid var(--sep);cursor:pointer}.li:last-child{border:0}
 .li:active{opacity:.6}
-.ico{flex:none;width:30px;height:30px;border-radius:var(--r-xs);display:flex;align-items:center;justify-content:center;color:#fff}.ico svg{width:19px;height:19px}
+.ico{flex:none;width:30px;height:30px;border-radius:var(--r-xs);display:flex;align-items:center;justify-content:center;color:#fff}.ico svg{width:19px;height:19px;display:block;margin:0}
 .lic{flex:1;min-width:0}.lic b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lic .mu{font-size:var(--fs-note)}
 .lir{flex:none;display:flex;align-items:center;gap:4px;font-size:var(--fs-sub)}.chev{width:8px;height:13px;color:#c4c4c7}
 /* intestazione partita */
