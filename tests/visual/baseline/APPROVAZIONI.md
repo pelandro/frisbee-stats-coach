@@ -224,3 +224,8 @@
 **Motivo:** Analisi: Giocatori (confronto) e Passaggi compaiono solo con la registrazione avanzata; nota della barra più generica
 - immagini cambiate o nuove: 12/123
 - [light] 11_statistiche-analisi.png, [light] 36_avanzata-analisi-passaggi.png, [light] 39_avanzata-analisi.png, [light] 40_avanzata-confronto.png, [dark] 11_statistiche-analisi.png, [dark] 36_avanzata-analisi-passaggi.png, [dark] 39_avanzata-analisi.png, [dark] 40_avanzata-confronto.png, [wide] 11_statistiche-analisi.png, [wide] 36_avanzata-analisi-passaggi.png, [wide] 39_avanzata-analisi.png, [wide] 40_avanzata-confronto.png
+
+## 2026-10-26 · screenshot
+**Motivo:** Cosa è cambiato: righe non più sovrapposte (classe .chv rinominata .cdv); nuovo controllo sugli stili
+- immagini cambiate o nuove: 4/123
+- [light] 10_statistiche-riepilogo.png, [light] 16_generali.png, [light] 17_squadra-completa.png, [wide] 16_generali.png

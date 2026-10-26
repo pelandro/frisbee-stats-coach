@@ -8,6 +8,7 @@ Panoramica, strategia, baseline e approvazioni, errori tipici e cosa i test non 
 | `npm test` | Tutto: controllo statico e struttura dei moduli + unitari + golden master + schema SQL + sicurezza + PWA + visivi | ~2 min |
 | `npm run test:quick` | Come sopra, senza screenshot | ~40 s |
 | `node tools/lint-app.mjs` | Moduli: nomi non definiti o ridefiniti, importazioni verso nomi esportati, nessuna istruzione al primo livello, `initNN()` in `main.js` (`--warnings` mostra il codice non usato; `--app=<cartella>` prova una copia) | 3 s |
+| `node tools/lint-css.mjs` | Fogli di stile: una classe definita in due fogli con proprietà quasi del tutto diverse (stesso nome, due significati: è così che si sovrapposero i testi di «Cosa è cambiato»). Le eccezioni volute stanno in `tools/lint-css-eccezioni.json` | 1 s |
 | `npm run test:unit` | Logica e statistiche, numeri calcolati a mano | pochi secondi |
 | `npm run test:golden` | Scenari completi nel browser: confronta HTML, file generati e stato salvato con la baseline | ~50 s |
 | `npm run test:visual` | Screenshot (telefono chiaro/scuro e schermo largo) con tolleranza per la sfocatura | ~50 s |

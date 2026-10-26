@@ -115,7 +115,7 @@ function changesHtml(b, agg) {
   const v = (r, x) => r.unit === 'pp' ? Math.round(x * 100) + '%' : dec(x, 2), dd = r => r.unit === 'pp' ? (r.d > 0 ? '+' : r.d < 0 ? '−' : '') + Math.abs(Math.round(r.d * 100)) + ' punti' : sign(r.d);
   const arrow = r => r.d > 0 ? '▲' : r.d < 0 ? '▼' : '=';
   const col = (l, x, f) => `<span><small>${l}</small><b>${x}</b><em>${f}</em></span>`;
-  return `<h2>Cosa è cambiato</h2><div class="card">${R.map(r => `<div class="chg"><div class="chh"><b>${r.t}</b><b class="chd">${arrow(r)} ${dd(r)}</b></div><div class="chv">${col(la, v(r, r.ua), r.fa)}<i>→</i>${col(lb, v(r, r.ub), r.fb)}</div></div>`).join('')}<div class="mu fs12 mt8">${la}: ${mete(P.ma)} · ${lb}: ${mete(P.mb)}.</div></div>`;
+  return `<h2>Cosa è cambiato</h2><div class="card">${R.map(r => `<div class="chg"><div class="chh"><b>${r.t}</b><b class="chd">${arrow(r)} ${dd(r)}</b></div><div class="cdv">${col(la, v(r, r.ua), r.fa)}<i>→</i>${col(lb, v(r, r.ub), r.fb)}</div></div>`).join('')}<div class="mu fs12 mt8">${la}: ${mete(P.ma)} · ${lb}: ${mete(P.mb)}.</div></div>`;
 }
 
 /* ---- Riepilogo ---- */

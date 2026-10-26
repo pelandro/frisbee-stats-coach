@@ -32,7 +32,7 @@
 /* «cosa è cambiato»: titolo e differenza sulla stessa riga, sotto i due valori affiancati */
 .chg{padding:10px 0;border-bottom:.5px solid var(--sep)}.chg:first-child{padding-top:2px}.chg:last-of-type{border-bottom:0}
 .chh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2)}.chd{font-variant-numeric:tabular-nums;white-space:nowrap}
-.chv{display:flex;align-items:center;gap:var(--sp-3);margin-top:4px}.chv>span{flex:1;min-width:0}.chv small{display:block;font-size:var(--fs-cap);color:var(--mu)}.chv b{font-size:var(--fs-val);font-variant-numeric:tabular-nums}.chv em{display:block;font-style:normal;font-size:var(--fs-cap);color:var(--mu)}.chv i{font-style:normal;color:var(--mu)}
+.cdv{display:flex;align-items:center;gap:var(--sp-3);margin-top:4px}.cdv>span{flex:1;min-width:0}.cdv small{display:block;font-size:var(--fs-cap);color:var(--mu)}.cdv b{font-size:var(--fs-val);font-variant-numeric:tabular-nums}.cdv em{display:block;font-style:normal;font-size:var(--fs-cap);color:var(--mu)}.cdv i{font-style:normal;color:var(--mu)}
 .kt .kl small{display:block;font-weight:400;font-size:var(--fs-cap)}
 
 /* ---- interruttore (Dettagli → Statistiche avanzate) ---- */

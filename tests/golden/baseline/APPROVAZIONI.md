@@ -1048,3 +1048,28 @@
 **Motivo:** Analisi: Giocatori (confronto) e Passaggi compaiono solo con la registrazione avanzata; nota della barra più generica
 - istantanee cambiate o nuove: 1/67
 - 44_generali-analisi
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** Cosa è cambiato: righe non più sovrapposte (classe .chv rinominata .cdv); nuovo controllo sugli stili
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Cosa è cambiato: righe non più sovrapposte (classe .chv rinominata .cdv); nuovo controllo sugli stili
+- istantanee cambiate o nuove: 1/86
+- 58_stat-riepilogo
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Cosa è cambiato: righe non più sovrapposte (classe .chv rinominata .cdv); nuovo controllo sugli stili
+- istantanee cambiate o nuove: 1/67
+- 43_generali-riepilogo
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Cosa è cambiato: righe non più sovrapposte (classe .chv rinominata .cdv); nuovo controllo sugli stili
+- istantanee cambiate o nuove: 1/29
+- 18_generali-dopo-import
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** Cosa è cambiato: righe non più sovrapposte (classe .chv rinominata .cdv); nuovo controllo sugli stili
+- istantanee cambiate o nuove: 2/4
+- 03_generali-migrate, 04_statistiche-partita-migrata
