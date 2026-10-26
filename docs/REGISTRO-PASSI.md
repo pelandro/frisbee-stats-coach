@@ -381,4 +381,5 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - Impostazioni → Salvataggio: le icone dentro il quadrato sono centrate (`.ico svg` senza il margine delle icone nel testo).
 - Caselle richiudibili (Filtri, Heat map, Play-by-play, Confronto…): angolo interno = angolo della card − margine; la freccia ha il suo respiro a destra.
 - Mappa di calore: palette e tratti come prima del ridisegno (rosa «prese», giallo «huck», nessun contorno).
-- Andamento della partita: tessere delle mete (9 px la sigla ATT/DIF, angolo 10) e legenda (14 px) come prima.
+- Andamento della partita: resta la versione aggiornata del ridisegno (richiesta dell'utente).
+- Grafici: nel play-by-play e nella legenda del confronto giocatori solo il numero di maglia (`short` in `27e-avanzata-vista-analisi.js`); senza numero, il primo nome.

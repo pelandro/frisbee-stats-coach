@@ -1428,3 +1428,43 @@
 **Motivo:** Rifiniture grafiche: Squadra in Modifica entro la card, icone del Salvataggio centrate, caselle richiudibili concentriche con la freccia staccata dal bordo, mappa di calore e tessere/legenda dell'andamento come prima
 - istantanee cambiate o nuove: 1/20
 - 14_partita-finita
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Play-by-play e confronto giocatori: nei grafici solo il numero di maglia
+- istantanee cambiate o nuove: 2/70
+- 62_analisi-play-fine, 64_analisi-play-riproduzione
+
+## 2026-10-26 · s1-base
+**Motivo:** Andamento della partita: resta la versione aggiornata; grafici con solo il numero di maglia
+- istantanee cambiate o nuove: 1/41
+- 20_partita-finita
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Andamento della partita: resta la versione aggiornata; grafici con solo il numero di maglia
+- istantanee cambiate o nuove: 1/70
+- 54_partita-finita
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** Andamento della partita: resta la versione aggiornata; grafici con solo il numero di maglia
+- istantanee cambiate o nuove: 1/16
+- 14_partita-finita
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Andamento della partita: resta la versione aggiornata; grafici con solo il numero di maglia
+- istantanee cambiate o nuove: 1/87
+- 57_partita-finita
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Andamento della partita: resta la versione aggiornata; grafici con solo il numero di maglia
+- istantanee cambiate o nuove: 1/67
+- 22_partita-conclusa
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Andamento della partita: resta la versione aggiornata; grafici con solo il numero di maglia
+- istantanee cambiate o nuove: 2/29
+- 02_partita-conclusa-beach, 03_pdf-dalla-partita
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** Andamento della partita: resta la versione aggiornata; grafici con solo il numero di maglia
+- istantanee cambiate o nuove: 1/20
+- 14_partita-finita
