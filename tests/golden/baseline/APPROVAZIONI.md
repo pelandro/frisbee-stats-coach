@@ -1028,3 +1028,23 @@
 **Motivo:** Mixed: nomi in ombra e blocco quando la quota di un genere è piena; ABBA modificabile solo nella prima meta
 - istantanee cambiate o nuove: 2/86
 - 12_donna-in-piu-bloccata, 13_linea-mixed-ok
+
+## 2026-10-26 · s1-base
+**Motivo:** Analisi: Giocatori (confronto) e Passaggi compaiono solo con la registrazione avanzata; nota della barra più generica
+- istantanee cambiate o nuove: 20/41 · rimosse: 19
+- 22_analisi-attacco, 23_analisi-difesa, 24_analisi-zona, 25_analisi-turnover, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate, 39_generali-riepilogo, 40_generali-analisi, 41_backup
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Analisi: Giocatori (confronto) e Passaggi compaiono solo con la registrazione avanzata; nota della barra più generica
+- istantanee cambiate o nuove: 8/70
+- 56_analisi-passaggi, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2, 66_analisi-confronto-vuoto
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Analisi: Giocatori (confronto) e Passaggi compaiono solo con la registrazione avanzata; nota della barra più generica
+- istantanee cambiate o nuove: 2/86
+- 59_stat-analisi-zona, 60_stat-analisi-turnover
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Analisi: Giocatori (confronto) e Passaggi compaiono solo con la registrazione avanzata; nota della barra più generica
+- istantanee cambiate o nuove: 1/67
+- 44_generali-analisi

@@ -138,15 +138,21 @@ test('ogni numero ha una casa: le tessere e i confronti non si ripetono in Detta
   assert.doesNotMatch(page('a', null, 'gi'), /class='ptab'/);
 });
 
-test('Analisi: una sezione alla volta, sei sezioni in una barra scorrevole, la prima è Attacco; una sezione sconosciuta torna ad Attacco', APP_ONLY, () => {
+test('Analisi: una sezione alla volta, in una barra scorrevole, la prima è Attacco; una sezione sconosciuta torna ad Attacco; Giocatori e Passaggi solo con la registrazione avanzata', APP_ONLY, () => {
   const h = page('a', G());
-  for (const [k, l] of [['at', 'Attacco'], ['di', 'Difesa'], ['gi', 'Giocatori'], ['zo', 'Zona'], ['to', 'Turnover'], ['pa', 'Passaggi']]) assert.match(h, new RegExp(`data-a="lvs" data-v="${k}">${l}<`));
+  for (const [k, l] of [['at', 'Attacco'], ['di', 'Difesa'], ['zo', 'Zona'], ['to', 'Turnover']]) assert.match(h, new RegExp(`data-a="lvs" data-v="${k}">${l}<`));
+  assert.doesNotMatch(h, /data-v="gi"|data-v="pa"/);   // partita semplice: né Giocatori (confronto) né Passaggi
+  app.ev("UI.LVS='pa'"); assert.match(txt(app.ev('statsHtml(G())')), /Hold/);   // sezione non disponibile: si torna ad Attacco
   assert.match(h, /<nav class="secx lvc"/); assert.match(h, /class="chip on sm" role="tab" aria-selected="true" data-a="lvs" data-v="at">Attacco/);
   const t = txt(h);
   assert.match(t, /Hold 75% 3 su 4 Clean hold sugli hold 67% 2 su 3 Clean hold sulle mete in attacco 50% 2 su 4 Turnover per meta in attacco 0,75 3 in 4 mete/);   // c, d, a nelle 4 mete in attacco
   assert.doesNotMatch(t, /Break 33%/);                                                                        // le altre sezioni non sono qui
   app.ev('OPEN.lga=true'); assert.match(page('a'), /stessi goal, denominatore diverso/); app.ev('delete OPEN.lga');   // la legenda distingue le due «clean hold»
   assert.equal(txt(page('a', null, 'xx')), t);
+});
+
+test('Analisi: con la registrazione avanzata compaiono Giocatori e Passaggi', APP_ONLY, () => {
+  assert.match(page('a', G({}, [Object.assign(pt('O', [{ t: 'ps', r: 'b', f: 'a', c: app.call('trkEnc', [100, 500, 300, 500]) }, Object.assign(E.goal('c', 'b', 'n'), { c: app.call('trkEnc', [950, 400]) })]), { ra: 0 })])), /data-v="gi">Giocatori<[\s\S]*data-v="pa">Passaggi</);
 });
 
 test('Analisi · Difesa, Turnover, Zona, Giocatori: numeri, denominatori e nessun doppione', APP_ONLY, () => {
@@ -163,14 +169,14 @@ test('Analisi · Difesa, Turnover, Zona, Giocatori: numeri, denominatori e nessu
   assert.match(zo, /Mete: attacco vs uomo 2 · vs zona 2 · noi a uomo 1 · noi a zona 2\. Meno di 5 mete in un confronto/);
   assert.match(zo, /Turnover avversari causati per meta \(difese \+ errori avversari\) 1,00 0,00/);   // la riga dei turnover avversari è nel confronto completo
   assert.equal((zo.match(/Il nostro attacco: contro uomo e contro zona/g) || []).length, 1);          // un solo confronto per l'attacco e uno per la difesa
-  const gi = page('a', null, 'gi'); assert.match(txt(gi), /Confronto giocatori/); assert.match(txt(gi), /Tabella completa per giocatore: Dettagli/); assert.doesNotMatch(gi, /class='ptab'/);
+  const gi = page('a', G({}, [Object.assign(pt('O', [{ t: 'ps', r: 'b', f: 'a', c: app.call('trkEnc', [100, 500, 300, 500]) }, Object.assign(E.goal('c', 'b', 'n'), { c: app.call('trkEnc', [950, 400]) })]), { ra: 0 })]), 'gi'); assert.match(txt(gi), /Confronto giocatori/); assert.match(txt(gi), /Tabella completa per giocatore: Dettagli/); assert.doesNotMatch(gi, /class='ptab'/);
   assert.match(gi, /data-v='ancp' aria-expanded="true"/);                                      // la prima volta il confronto è già aperto
   const noZ = G({}, G().points.map(p => { const q = JSON.parse(JSON.stringify(p)); delete q.z; return q; }));
   assert.match(txt(page('a', noZ, 'zo')), /Nessuna meta segnata come “Zona”/);
 });
 
 test('Analisi · Passaggi: senza passaggi dice come averli; con passaggi schede di squadra e mappe (la heat map già aperta); la tabella per giocatore resta in Dettagli', APP_ONLY, () => {
-  assert.match(txt(page('a', G(), 'pa')), /Nessun passaggio registrato/);
+  assert.doesNotMatch(page('a', G(), 'pa'), /data-v="pa"|Passaggi di squadra|Nessun passaggio registrato/);   // partita semplice: la voce non c'è
   const c = a => app.call('trkEnc', a);
   const adv = G({}, [Object.assign(pt('O', [{ t: 'ps', r: 'b', f: 'a', c: c([100, 500, 300, 500]) }, Object.assign(E.goal('c', 'b', 'n'), { c: c([950, 400]) })]), { ra: 0 })]);
   const h = page('a', adv, 'pa'); assert.match(txt(h), /Passaggi di squadra/); assert.match(txt(h), /Lanci completati/); assert.doesNotMatch(txt(h), /Nessun passaggio registrato/);

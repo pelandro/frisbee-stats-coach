@@ -355,3 +355,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - Scegliendo la linea, quando un genere ha raggiunto la sua quota (es. 4 uomini su 4) i nomi non ancora scelti di quel genere vanno in ombra (`.ptile.dim`) e il tocco è rifiutato con un avviso («Hai già 4 uomini…»); chi è già scelto resta com'è e si può togliere. Le quote vengono da `genFull` (`24-regole-mixed.js`) e valgono solo con la maggioranza nota e senza giocatori senza genere.
 - ABBA: la maggioranza si sceglie liberamente fino alla fine della prima meta (`g.A` si aggiorna a ogni avvio finché non c'è una meta conclusa). Dopo, `majLocked` nasconde i pulsanti e il pulsante `maj` non fa nulla: la maggioranza segue la sequenza A‑B‑B‑A. Se `g.A` non era mai stata fissata, la scelta resta possibile.
 - Test: `game-rules.test.mjs` (genFull, majLocked), golden s2 (`donne-al-completo`, `donna-in-piu-bloccata`).
+
+## Analisi: voci solo con la registrazione avanzata
+- Le voci **Giocatori** (confronto giocatori) e **Passaggi** dell'Analisi compaiono solo se nelle partite scelte c'è almeno un possesso registrato in modo avanzato (`anSecs` in `27h-statistiche-livelli.js`). Nelle partite semplici non ci sono; una sezione non disponibile torna ad Attacco.
+- Eccezione: in una partita **Mixed** semplice «Giocatori» resta, perché contiene il confronto uomini/donne (`genCard`); il confronto giocatori però non c'è.
+- La nota sotto la barra dei livelli è generica («Una sezione alla volta: scorri le voci per vederle tutte»).

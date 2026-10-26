@@ -46,7 +46,7 @@ export default {
     await h.act('endg'); await h.tick(320); await h.snap('conferma-fine'); await h.act('cfmgo'); await h.tick(15000); await h.snap('partita-finita');
     // statistiche su tre livelli: si apre il Riepilogo; una segnalazione porta alla sezione dell'Analisi; Dettagli è la pagina completa
     await h.act('tab', 'stats'); await h.snap('statistiche-riepilogo');
-    await h.act('lv', 'a'); await h.act('lvs', 'at'); await h.snap('analisi-attacco'); await h.act('lvs', 'di'); await h.snap('analisi-difesa'); await h.act('lvs', 'gi'); await h.snap('analisi-giocatori'); await h.act('lvs', 'zo'); await h.snap('analisi-zona'); await h.act('lvs', 'pa'); await h.snap('analisi-passaggi');
+    await h.act('lv', 'a'); await h.act('lvs', 'at'); await h.snap('analisi-attacco'); await h.act('lvs', 'di'); await h.snap('analisi-difesa'); await h.act('lvs', 'zo'); await h.snap('analisi-zona'); await h.act('lvs', 'to'); await h.snap('analisi-turnover');
     await h.act('lv', 'd'); await h.snap('statistiche-base');
     await h.act('view', 't'); await h.snap('statistiche-avanzate');
     await h.snap('filtri-chiusi'); await h.act('open', 'filt'); await h.snap('filtri-aperti'); await h.act('per', 'h1'); await h.snap('statistiche-1-half');
