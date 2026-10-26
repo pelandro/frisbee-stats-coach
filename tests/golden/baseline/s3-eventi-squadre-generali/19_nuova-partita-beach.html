@@ -1,7 +1,8 @@
 [app]
 <button class="back" data-a="nfx">Annulla</button>
 <div class="lt">Nuova partita</div>
-<div class="card mt6">
+<h2>Partita</h2>
+<div class="card">
 <input id="nn" placeholder="Nome partita (es. vs Torino)" value="" autocomplete="off">
  <b class="lb">Squadra</b>
 <div class="grid">
@@ -29,7 +30,11 @@
 <div class="row segc">
 <button data-a="nfcat" data-v="O" class="">Open</button>
 <button data-a="nfcat" data-v="M" class="on">Mixed</button>
-</div> <b class="lb">Tipo di partita</b>
+</div>
+</div>
+ <h2>Gioco</h2>
+<div class="card">
+<b class="lb lb0">Tipo di partita</b>
 <div class="row segc tall">
 <button data-a="nfm" data-v="grass" class="">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -86,7 +91,20 @@
 </path>
 </svg>Difesa</button>
 </div>
- <div class="stpr mt12">
+ </div>
+ <div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="nfmore" aria-expanded="true">
+<span>Altre impostazioni <small class="mu">timeout 0 a squadra</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+<div class="flb">
+<div class="stpr">
 <b>Timeout per squadra · 0</b>
 <div class="stp">
 <button data-a="nft" data-v="-">−</button>
@@ -95,7 +113,10 @@
 <button data-a="nft" data-v="+">+</button>
 </div>
 </div>
- <b class="lb">Giocatori presenti (7)</b>
+</div>
+</div>
+ <h2>Giocatori presenti (7)</h2>
+<div class="card">
 <div class="grid">
 <button data-a="nfs" data-v="p1" class="">#11 Anna</button>
 <button data-a="nfs" data-v="p2" class="on">#2 Bruno</button>

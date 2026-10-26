@@ -16,7 +16,7 @@ body{padding-left:max(var(--mx),calc(8px + env(safe-area-inset-left,0px)));paddi
 .swp.gsw{border-radius:var(--r-l)}
 h2{margin:var(--sp-6) var(--sp-1) var(--sp-2);font-size:var(--fs-lbl);font-weight:700}
 .h2e .edmb{right:calc(0px - var(--sp-1))}
-.grid,.row,.tiles{gap:var(--sp-2)}
+.grid,.row{gap:var(--sp-2)}
 .recaps{gap:var(--sp-2)}.chips{gap:var(--sp-2) var(--sp-2);margin-top:var(--sp-2)}
 .lnr .mini{gap:var(--sp-2)}.grid>button.ptile{gap:var(--sp-2)}
 .pr .prc{gap:var(--sp-2)}
@@ -32,7 +32,6 @@ svg.chart{width:100%;height:auto;color:var(--tx)}
 .hero .pn{width:44px;height:44px;font-size:var(--fs-body);font-weight:800;box-shadow:0 4px 12px rgba(var(--acr),.28)}
 .rc{border-radius:var(--r-m)}
 .hn{font-size:var(--fs-t2);font-weight:800;line-height:1.15}
-.pst>.pv{display:block;font-size:var(--fs-t3)}
 .fs12{font-size:var(--fs-cap)}.fs14{font-size:var(--fs-sec)}
 /* riquadri giocatore: la riga sotto il nome può andare a capo (a 320 pt "Handler · 5 su 8" non entra) */
 .grid>button.ptile .pi span{white-space:normal;overflow:visible;text-overflow:clip}

@@ -10,7 +10,7 @@ h2{font-size:var(--fs-note);font-weight:600;letter-spacing:.03em;margin:26px 6px
 #nb.hasb{padding-left:96px;padding-right:96px}
 #nb .nbb{position:absolute;left:6px;top:calc(env(safe-area-inset-top,0px) + 4px);min-height:40px;padding:6px 10px;border-radius:var(--r-xs);background:none;color:var(--ac);font-size:var(--fs-body);font-weight:400;letter-spacing:0;white-space:nowrap}
 #nb.show .nbb{pointer-events:auto}
-.card,.tile,.rc{border:0;border-radius:var(--r-s);box-shadow:none}
+.card,.rc{border:0;border-radius:var(--r-s);box-shadow:none}
 .legend{border:0;background:var(--card2)}
 .mini>div,.rev,.pn{background:var(--card2)}
 .pl,.pr,.pt,.kpi{border-bottom:.5px solid var(--sep)}.pl:last-child,.pr:last-child,.pt:last-child{border:0}
@@ -138,7 +138,7 @@ button.ready{animation:ready var(--mv-fx) cubic-bezier(.3,1.4,.5,1)}@keyframes r
 .icon-only .ic{margin:0}
 h2 .ic{width:1.25em;height:1.25em;margin-right:.3em;color:var(--ac)}
 .pill .ic{width:1.1em;height:1.1em;margin-right:.25em}
-.advh{color:var(--mu)!important}.tile>.mu:first-child .ic{color:var(--ac);width:1.05em;height:1.05em;margin-right:.3em}
+.advh{color:var(--mu)!important}.kt .kl .ic{color:var(--ac);width:1.05em;height:1.05em;margin-right:.3em}
 .cst{font-size:var(--fs-note);color:var(--mu);margin:-6px 2px 12px}.cst .ic{width:1.1em;height:1.1em;margin-right:.3em}.cst.bad{color:var(--to)}
 button[data-a=tmo]{font-size:var(--fs-sub);white-space:nowrap;padding-left:6px;padding-right:6px}@media (max-width:359px){button[data-a=tmo]{font-size:var(--fs-note);white-space:normal}}
 .stick0{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
@@ -156,6 +156,5 @@ button:focus-visible,[data-a]:focus-visible{outline:2px solid var(--ac);outline-
 .slg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:var(--fs-cap);color:var(--mu)}.slg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}.slg b{color:var(--tx)}
 #app table.grp td:first-child,#app table.grp th:first-child{width:auto}#app table.grp th,#app table.grp td{padding-left:4px;padding-right:4px;font-size:var(--fs-cap)}#app table.grp td:first-child{padding-left:12px;font-size:var(--fs-sub)}
 /* numeri */
-.tile b,.kv b,.mini b,.hscore,.score,.banner .bs,.rsc{font-variant-numeric:tabular-nums}
-.tile b{font-size:var(--fs-t2);font-weight:700}
+.kv b,.mini b,.hscore,.score,.banner .bs,.rsc{font-variant-numeric:tabular-nums}
 .banner{border-radius:var(--r-m)}

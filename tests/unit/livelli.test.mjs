@@ -97,10 +97,11 @@ test('Riepilogo generale: «Cosa è cambiato» confronta l\'ultima partita con q
   app.ev("UI.LV='r'");
 });
 
-test('modalità campo: due scelte nella card Aspetto, solo su questo dispositivo; «ridotte» spegne anche le animazioni scritte in JavaScript', APP_ONLY, () => {
+test('modalità campo: due interruttori nella card Aspetto, solo su questo dispositivo; «ridotte» spegne anche le animazioni scritte in JavaScript', APP_ONLY, () => {
   app.ev('S.fxr=false;S.hic=false'); const h = app.ev('lookCard()');
-  assert.match(h, /Modalità campo/); assert.match(h, /data-a="fld" data-v="fx:1"/); assert.match(h, /data-a="fld" data-v="hc:1"/); assert.match(h, /data-v="fx:0" aria-pressed="true" class="on">Normale/);
-  app.ev('S.fxr=true;S.hic=true'); const h2 = app.ev('lookCard()'); assert.match(h2, /data-v="fx:1" aria-pressed="true" class="on">Ridotte/); assert.match(h2, /data-v="hc:1" aria-pressed="true" class="on">Alto/);
+  assert.match(h, /Modalità campo/); assert.match(h, /role="switch" aria-checked="false"[^>]*data-a="fld" data-v="fx:1"/); assert.match(h, /role="switch" aria-checked="false"[^>]*data-a="fld" data-v="hc:1"/);
+  app.ev('S.fxr=true;S.hic=true'); const h2 = app.ev('lookCard()');
+  assert.match(h2, /class="swi on" role="switch" aria-checked="true"[^>]*data-a="fld" data-v="fx:0"/); assert.match(h2, /class="swi on" role="switch" aria-checked="true"[^>]*data-a="fld" data-v="hc:0"/);   // acceso: il tocco lo spegne
   assert.equal(app.ev('RM()'), true); app.ev('S.fxr=false;S.hic=false'); assert.equal(app.ev('RM()'), false);
 });
 

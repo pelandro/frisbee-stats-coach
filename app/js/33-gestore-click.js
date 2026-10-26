@@ -74,7 +74,7 @@ document.addEventListener('click',ev=>{
  else if(a==='prole'||a==='pline'||a==='pgen'){const q=S.roster.find(x=>x.id===v);if(q){const f=a==='prole'?'role':a==='pline'?'line':'gen',r=b.dataset.r;q[f]=q[f]===r?null:r;S.games.forEach(g=>g.roster.forEach(z=>{if(z.id===q.id)z[f]=q[f]}))}}
  else if(a==='del'){if(S.roster.some(p=>p.id===v))UI.CFM=mkCfm('del',v)}
  else if(a==='open'){OPEN[v]=!OPEN[v];if(OPEN[v])UI.OPA=v;else if(v==='evnew'){UI.EVF={cat:null,mode:null,tmax:null,team:null};delete DRAFT.en}}
- else if(a==='newg'){S.nf={name:'',cat:'O',first:null,mode:null,tmax:2,team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
+ else if(a==='newg'){const lm=(S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{}).mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='beach'?1:2,team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
  else if(a==='per'){UI.PER=v}
  else if(a==='ctx'){UI.CTX=v}
  else if(a==='savenote'){const el=document.getElementById('gnote');if(g&&el){g.notes=el.value;toast('Note salvate ✓')}}

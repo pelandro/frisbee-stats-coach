@@ -1133,3 +1133,63 @@
 **Motivo:** Basi grafiche: token comuni (testo, angoli, durate, colori), fogli rinominati e uniti
 - istantanee cambiate o nuove: 2/7
 - 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-26 · s1-base
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 16/41
+- 04_nuova-partita, 20_partita-finita, 25_analisi-turnover, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate, 40_generali-analisi, 41_backup
+
+## 2026-10-26 · s10-memoria-piena
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 3/10
+- 03_salva-ora-non-riesce, 04_backup-ancora-possibile, 05_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno
+
+## 2026-10-26 · s11-sincronizzazione
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 26/27
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-scelta-online-0, 22_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 23_conflitto-avviso-1-roster-in-attesa-1, 24_conflitto-scelta, 25_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 26_unione-arrivata-su-E-giocatori-13, 27_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 56/70
+- 01_nuova-partita-semplice, 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 04_nuova-partita-di-nuovo-semplice, 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 35_meta4-turnover-avanzato, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 49_meta5-tipo-lancio-riga, 50_meta5-tipo-scelto, 51_meta5-punto-in-end-zone-avversaria, …
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 10/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 10_meta3-iniziata, 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 2/4
+- 01_salvato-ora, 04_partita-nuova-con-meta-in-corso
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 30/86
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 57_partita-finita, 60_stat-analisi-turnover, 61_stat-base, 62_stat-avanzate, 63_stat-ctx-ao, 64_stat-ctx-az, 65_stat-ctx-do, 66_stat-ctx-dz, 67_stat-ctx-all, 68_stat-uomini, 69_stat-donne, 70_stat-h1, 71_stat-h2, 72_stat-linee-terzetti, 73_vai-ai-recap, 74_scheda-giocatore, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 33/67
+- 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 19_nuova-partita-beach, 22_partita-conclusa, 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 62_scheda-giocatore, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 7/29
+- 01_backup-json, 02_partita-conclusa-beach, 03_pdf-dalla-partita, 04_pdf-generali, 21_nfc-senza-tipo, 22_nfc-senza-inizio, 23_nfc-senza-giocatori
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 3/20
+- 14_partita-finita, 15_stat-1-half, 16_stat-2-half
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 7/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download, 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-26 · s9-copie-automatiche
+**Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
+- istantanee cambiate o nuove: 7/15
+- 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata

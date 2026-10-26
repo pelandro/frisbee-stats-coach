@@ -185,7 +185,7 @@ test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo de
   assert.doesNotMatch(h, /Lunghezza/);                                                                     // niente lunghezza: interessa quanto il lancio si avvicina alla meta
   assert.match(h, /Avanzamento medio dei lanci completati <small>[^<]*<\/small><\/div><div class="kv"><b>20,0 m<\/b><\/div><div class="ks">5 completati con posizione su 7/);
   assert.match(h, /Huck completati<\/div><div class="kv"><b>100%<\/b><\/div><div class="ks">1 su 1 · huck assist 0/);
-  assert.match(h, /Durata media dei nostri possessi<\/div><div class="kv"><b>–<\/b><\/div><div class="ks">0 possessi con i tempi su 3/);   // nessun tempo noto: «–», non 0
+  assert.doesNotMatch(h, /Durata media dei nostri possessi<\/div>/); assert.match(h, /Senza dati per ora: [^<]*durata media dei nostri possessi/);   // nessun tempo noto: niente tessera con «–» (né 0), una riga dice cosa manca
 
 
   assert.match(h, /Servono almeno 8 possessi registrati e chiusi[^<]*\(ora: 3\)/);                           // con 3 possessi le fasce adattive non si fanno (campione troppo piccolo)

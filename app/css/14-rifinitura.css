@@ -49,7 +49,6 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 .kvr>span:last-child{color:var(--mu);text-align:right;font-variant-numeric:tabular-nums}
 
 /* scheda giocatore: riquadri senza la striscia colorata in alto, valori più grandi */
-.pst::before{display:none}.pst>.pv{font-size:var(--fs-t2);letter-spacing:-.02em;margin:2px 0}
 
 /* Nuova partita: scelta di squadra ed evento con lo stile di selezione di iOS (tinta chiara, bordo e testo accento), più bassa;
    il verde pieno resta al pulsante principale */

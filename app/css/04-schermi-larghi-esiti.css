@@ -6,7 +6,7 @@ body{padding-left:max(14px,calc(8px + env(safe-area-inset-left,0px)));padding-ri
  body{padding-left:max(24px,calc(12px + env(safe-area-inset-left,0px)),calc((100vw - 1000px)/2));padding-right:max(24px,calc(12px + env(safe-area-inset-right,0px)),calc((100vw - 1000px)/2))}
  .sheet .grid,.grid:has(>[data-a=nfs]),.grid:has(>[data-a=gadd]),.grid:has(>.ptile){grid-template-columns:repeat(3,minmax(0,1fr))}
  body{overflow-x:clip}#appw{overflow-x:visible}#app::before{left:calc(50% - 50vw);right:calc(50% - 50vw)}
- .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .kts{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
  .mini{grid-template-columns:repeat(3,minmax(0,1fr))}
  .recaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
  .modal{justify-content:center}

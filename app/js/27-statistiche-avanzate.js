@@ -31,8 +31,8 @@ export function majData(nc){const pts=nc.points.filter(p=>p.maj);if(!pts.length)
  return [{t:'Rendimento per maggioranza di genere',h:['Più uomini','Più donne'],n:'In verde il valore migliore. «Più uomini» / «Più donne» = mete giocate con quella maggioranza in campo.',r:[row('Mete giocate',na,nb),row('In attacco / in difesa',a.no+' / '+a.nd,b.no+' / '+b.nd),row('Hold',pc(a.hold,a.no),pc(b.hold,b.no),q(a.hold,a.no),q(b.hold,b.no),1),row('Break',pc(a.brk,a.nd),pc(b.brk,b.nd),q(a.brk,a.nd),q(b.brk,b.nd),1),row('Turnover per meta',r2(a.tot,na),r2(b.tot,nb),q(a.tot,na),q(b.tot,nb),-1),row('Difese per meta',r2(a.df,na),r2(b.df,nb),q(a.df,na),q(b.df,nb),1),row('Durata media meta',av(a),av(b))]}]}
 export function locData(b){let c=0,m=0,n=0;allPts(b).forEach(p=>p.events.forEach(e=>{if(e.t==='to'){if(e.loc==='c')c++;else if(e.loc==='m')m++;else n++}}));return{c,m,n,t:c+m+n,k:c+m}}
 export function locHtml(b){const d=locData(b);if(!d.k)return '';
- const tl=(l,v)=>`<div class="tile" style="text-align:center;padding:10px 6px"><div class="mu">${l}</div><b>${v}</b><div class="mu">${pct(v,d.t)}</div></div>`;
- return `<div class="card"><b>Turnover per zona di campo</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">${tl('Centro campo',d.c)}${tl('In meta',d.m)}${tl('Non indicato',d.n)}</div></div>`}
+ const tl=(l,v)=>`<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div><div class="ks">${pct(v,d.t)}</div></div>`;
+ return `<div class="card"><b>Turnover per zona di campo</b><div class="kts k3 mt8">${tl('Centro campo',d.c)}${tl('In meta',d.m)}${tl('Non indicato',d.n)}</div></div>`}
 /* Dettagli → «Avanzate»: le colonne avanzate per giocatore e la tabella dei passaggi per giocatore. Il resto (confronto uomo/zona, turnover per zona di campo, schede dei passaggi, mappe) sta in Analisi. */
 export function advHtml(b,gen){if(!UI.SHOWX)return '';
  return `<div class="advwrap"><h2 class="advh" id="advtop">📈 Avanzate · giocatori</h2>${ptable(b,true,true,gen)}${trkPlayersSection(b)}</div>`}

@@ -9,12 +9,8 @@ button.big.pri:disabled,button.big.pri.off{box-shadow:none}
 
 .bar{background:var(--fill)}
 /* riquadri con accento colorato */
-.tiles .tile{position:relative;overflow:hidden;padding-left:16px}
-.tiles .tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
 
 .mini>div{border-left:3px solid var(--ac)}
-.pst{position:relative;overflow:hidden;background:var(--card2);border-radius:var(--r-s);padding:12px 8px 10px;text-align:center;border:.5px solid var(--sep)}
-.pst::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac)}
 
 /* schede partita con tinta del risultato */
 .gc{background-image:radial-gradient(130% 120% at 0% 0%,var(--gt) 0%,transparent 62%);box-shadow:inset 0 0 0 .5px var(--gb)}

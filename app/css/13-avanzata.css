@@ -30,7 +30,8 @@ svg.fld .fto{stroke:#ff9500}svg.fld .fcur{stroke-width:1}
 .rk0{color:var(--dv-1)}.rk1{color:var(--dv-2)}.rk2{color:var(--dv-3)}.rk3{color:var(--dv-4)}
 svg.fld .fx.fz{fill:rgba(52,199,89,.45);stroke:#34c759}
 /* comandi del campo: una sola riga di icone (Goal e Turnover restano più in alto) */
-.avc2{display:flex;gap:10px;margin-top:16px;padding-top:12px;border-top:.5px solid var(--sep)}.avc2 .ib{flex:0 0 52px;min-height:44px;padding:0;font-size:var(--fs-t3);line-height:1;border-radius:var(--r-s,14px);background:transparent;border:1px solid var(--sep)}.avc2 .ib.on{background:var(--acf);color:var(--acx);border-color:transparent}
+.avc2{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:.5px solid var(--sep)}.avc2 .ib{flex:1 1 0;min-width:68px;min-height:52px;padding:var(--sp-1) var(--sp-1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:var(--fs-t3);line-height:1;border-radius:var(--r-s,14px);background:transparent;border:1px solid var(--sep)}.avc2 .ib.on{background:var(--acf);color:var(--acx);border-color:transparent}
+.ib .ibi{font-size:var(--fs-t3);line-height:1}.ib .ibl{font-size:var(--fs-th);font-weight:600;line-height:1.1;text-align:center}
 .nw{white-space:nowrap}
 
 /* ---- grafica del campo (dal vivo, heat map, play-by-play) ---- */
