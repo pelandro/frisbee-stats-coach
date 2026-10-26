@@ -269,3 +269,8 @@
 **Motivo:** Play-by-play e confronto giocatori: nei grafici solo il numero di maglia
 - immagini cambiate o nuove: 1/123
 - [light] 39_avanzata-analisi.png
+
+## 2026-10-26 · screenshot
+**Motivo:** Registrazione avanzata: il disco resta dove è stato difeso (Sposta disco su richiesta) con anteprima del passaggio; Termina partita rosso e staccato dai recap
+- immagini cambiate o nuove: 9/123
+- [light] 34_avanzata-passaggi.png, [light] 35_avanzata-verticale.png, [light] 41_avanzata-tipo-assist.png, [dark] 34_avanzata-passaggi.png, [dark] 35_avanzata-verticale.png, [dark] 41_avanzata-tipo-assist.png, [wide] 34_avanzata-passaggi.png, [wide] 35_avanzata-verticale.png, [wide] 41_avanzata-tipo-assist.png

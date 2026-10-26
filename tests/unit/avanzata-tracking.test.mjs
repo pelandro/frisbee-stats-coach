@@ -507,15 +507,32 @@ test('cambio campo robusto: il lato si ricava dal numero di mete (ricaricamento,
   assert.ok(xs('r') > 50 && xs('l') < 50, 'SEGNIAMO sta dalla parte della end zone che attacchiamo');
 });
 
-test('difesa: il disco riparte dal punto della difesa (anello sul campo), il primo lancio parte da lì; un tocco sul campo prima di dire chi ha il disco lo sposta', APP_ONLY, () => {
+test('difesa: il disco riparte dal punto della difesa (anello sul campo) e il primo lancio parte da lì', APP_ONLY, () => {
   live({ type: 'D' });
   field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in');                    // pull
   field(300, 700); R('UI.P={k:"d1"}'); pk(B); pk('n');                      // difesa nel punto (300,700)
   assert.deepEqual(J('trkHold(G()).from'), [300, 700]);
   const svg = R('trkSvg(G(),G().cur)'); assert.match(svg, /class="fdr"/); assert.match(svg, /class="fdk"/);   // anello e disco
-  assert.match(R('trkCard(G())'), /Il disco è nel punto giallo: tocca chi lo ha preso/);
+  assert.match(R('trkCard(G())'), /Il disco è nel punto giallo \(dove è stato difeso\): tocca chi lo ha preso/);
   who(C); field(500, 500); who(D);                                          // C prende il disco (senza toccare il campo), poi D riceve in (500,500)
   assert.deepEqual(dec(thr()[0].c ? R('trkEnc(' + JSON.stringify(thr()[0].c) + ')') : ''), [300, 700, 500, 500]);   // il lancio parte dal punto della difesa
+});
+
+test('difesa: un tocco sul campo non sposta il disco; «Sposta disco» lo sposta solo se chiesto (senza portatore e con il portatore scelto a mano)', APP_ONLY, () => {
+  live({ type: 'D' });
+  field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in');
+  field(300, 700); R('UI.P={k:"d1"}'); pk(B); pk('n');                      // difesa in (300,700)
+  field(100, 100);                                                          // un tocco qualunque: non deve spostare il disco
+  assert.equal(ui().x, null); assert.deepEqual(J('trkHold(G()).from'), [300, 700]);
+  assert.match(R('trkCard(G())'), /data-a="av_mv"/);                        // il comando c'è, ma non è il comportamento di base
+  act('av_mv'); assert.equal(ui().mv, true); field(100, 100);               // adesso sì: il disco è altrove
+  assert.deepEqual(ui().x, [100, 100]); assert.equal(ui().mv, false);
+  who(C); assert.deepEqual(ui().s, [100, 100]); assert.deepEqual(J('trkHold(G()).from'), [100, 100]);   // C lo ha preso da lì
+  act('av_mv'); field(400, 400);                                            // portatore scelto a mano: si può spostare anche così
+  assert.deepEqual(ui().s, [400, 400]); assert.equal(ui().x, null);
+  field(600, 600);                                                          // il mirino è l'arrivo del prossimo passaggio, il disco resta dov'è
+  const svg = R('trkSvg(G(),G().cur)'); assert.match(svg, /class="fpv"/); assert.match(svg, /class="fdk"/);
+  who(D); assert.deepEqual(dec(thr()[0].c ? R('trkEnc(' + JSON.stringify(thr()[0].c) + ')') : ''), [400, 400, 600, 600]);
 });
 
 test('lato di partenza scelto a inizio partita (g.sl): la prima meta segna a sinistra, poi si alterna; vale anche in verticale; si cambia dai dati partita e ripulisce i valori strani', APP_ONLY, () => {

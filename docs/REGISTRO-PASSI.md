@@ -387,3 +387,9 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 ## Correzione: testi negli SVG e Modifica/Fine di Squadra
 - Nel ridisegno la sostituzione dei corpi di testo aveva portato a 11 px anche i testi dentro gli SVG, che usano le unità del disegno: numeri della heat map, numero del disco nel play-by-play e etichette del radar diventavano giganti. Ripristinati 1,7 / 2,4 / 3,6 e aggiunto `tests/unit/svg-testi.test.mjs`.
 - Squadra: «Modifica» / «Fine» compare anche nella barra in alto quando il titolo grande scorre via (`.nbr` in `10-statistiche.css`, costruito in `32-render.js`).
+
+## Registrazione avanzata: il disco dopo una difesa; Termina partita
+- Dopo una difesa il disco resta nel punto della difesa e il primo passaggio parte da lì (già era così nei dati). Prima, però, appena si toccava un punto sul campo il disco spariva e restava solo il mirino: sembrava che il disco si fosse spostato. Ora il disco resta dov'è e, con un portatore noto, si vede il passaggio in arrivo (linea tratteggiata `.fpv` dal disco al mirino).
+- Un tocco sul campo, quando non si sa chi ha il disco ma si sa dove è caduto, non lo sposta più (avviso). Per spostarlo c'è il comando «Sposta disco» (`av_mv`, `T.mv` in `UI.T`): senza portatore sposta il punto di presa, con il portatore scelto a mano sposta il punto di partenza del passaggio.
+- «Termina partita»: l'attributo `class` era scritto due volte (il secondo veniva ignorato), quindi mancava il margine e il pulsante stava incollato ai recap. Ora le classi passano da `offA`; il pulsante è rosso pieno (`.endb`), staccato di 32 px. Tolto anche `content-visibility:auto` dai recap (altezze provvisorie sbagliate che facevano comparire riquadri vuoti).
+- Test: `avanzata-tracking.test.mjs` (nuovo caso sul «Sposta disco»).

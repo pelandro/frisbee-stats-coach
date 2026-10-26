@@ -13,7 +13,7 @@ export const trkLive = g => !!g && !!g.cur && trkMode(g) === 'a' && g.cur.ra != 
 /* UI.T pulito se lo stato è cambiato; si chiama prima di leggerlo o di scriverlo */
 export function trkPend(g) {
   const T = UI.T, k = trkLive(g) ? keyOf(g) : null;
-  if (T.k !== k) { T.x = null; T.s = null; T.h = null; T.y = null; T.ch = false; T.k = k; }
+  if (T.k !== k) { T.x = null; T.s = null; T.h = null; T.y = null; T.ch = false; T.mv = false; T.k = k; }
   trkSideStart(g);
   return T;
 }

@@ -92,3 +92,6 @@ svg.fld .hpd{fill:var(--hc);stroke:#fff;stroke-width:.3}
  .live.av .lvQ>button{flex:1 1 0;min-width:0}
  .live.av .lvB .lvG{display:none}
 }
+
+/* passaggio in arrivo: dal disco al mirino, tratteggiato finché non si tocca chi riceve */
+svg.fld .fpv{stroke:#ffe14d;stroke-width:.5;stroke-dasharray:1.6 1.2;stroke-linecap:round;pointer-events:none;opacity:.95}

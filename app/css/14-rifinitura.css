@@ -71,9 +71,13 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 .vbar{pointer-events:none}.vbar>*{pointer-events:auto}
 
 /* le schede dei riepiloghi per meta fuori schermo non si disegnano finché non servono (le pagine con molte mete si aprono molto più in fretta) */
-.rc{content-visibility:auto;contain-intrinsic-size:auto 120px}
 .advwrap .card{content-visibility:auto;contain-intrinsic-size:auto 220px}
 
 /* ---- pressione uniforme anche su righe e card toccabili (i pulsanti l'hanno già) ---- */
 .li,.gc,.pinl,.card[data-a]{transition:transform var(--mv-press) ease,opacity var(--mv-press) ease}
 .li:active,.gc:active,.pinl:active,.card[data-a]:active{transform:scale(.985);opacity:.85}
+
+/* ---- Termina partita: un'azione definitiva, staccata dai recap e di un colore che non c'è tra i tasti di gioco ---- */
+.recaps+button.endb{margin-top:var(--sp-8)}
+button.endb,.card button.endb{background:var(--rdF);color:#fff;border:0;box-shadow:none;min-height:54px;font-weight:700}
+button.endb:disabled,button.endb.off{background:var(--fill);color:var(--mu);opacity:1}

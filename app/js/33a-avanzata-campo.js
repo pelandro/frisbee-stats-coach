@@ -46,7 +46,8 @@ export function trkSvg(g, c) {
   let s = trkZoneLabels(G);
   /* i passaggi del possesso in corso (solo quelli con posizioni) */
   if (q) Q.filter(t => t.ei >= q.a).forEach(t => { s += G.line(t.c[0], t.c[1], t.c[2], t.c[3], 'fp', 1); });
-  if (k.us && k.from && !T.x) s += G.dot(k.from, 'fdr', 2.8) + G.disc(k.from, 1.5);   /* il disco è qui (anello pulsante + disco: si vede anche su un telefono) */
+  if (k.us && k.from && k.h && T.x) s += G.line(k.from[0], k.from[1], T.x[0], T.x[1], 'fpv', 0);   /* il passaggio che si sta per registrare: dal disco al mirino */
+  if (k.us && k.from && (!T.x || k.h)) s += G.dot(k.from, 'fdr', 2.8) + G.disc(k.from, 1.5);   /* il disco è qui (anello pulsante + disco: si vede anche su un telefono) */
   if (T.s) s += G.dot(T.s, 'fs', 1.3);
   if (T.x) s += G.cross(T.x, trkZona(g, T.x[0]) === 'att' ? 'fx fz' : 'fx', 1.5);   /* verde: il punto è nella end zone che attacchiamo (sarà una meta) */
   return G.wrap(s, ' data-a="av_f"', 'Campo di gioco: tocca il punto in cui si trova il disco. Segniamo nella end zone ' + ZLAB[o] + ', difendiamo quella opposta');
@@ -61,15 +62,16 @@ export function trkCard(g) {
     : !k.tr ? 'Possesso già iniziato prima di passare alla registrazione avanzata: i passaggi di questo possesso non si registrano. Dal prossimo sì.'
     : ok && !T.ch && T.x && trkZona(g, T.x[0]) === 'att' ? '🎯 End zone avversaria: tocca chi ha segnato'
     : ok && T.ch ? '✎ Correzione: tocca chi ha il disco'
-    : k.h ? 'Tocca il punto sul campo (facoltativo) e chi riceve il disco'
+    : ok && T.mv ? '✥ Tocca sul campo dove si trova ora il disco'
+    : k.h ? (T.x ? 'Il passaggio parte dal disco e arriva al mirino: tocca chi riceve' : 'Tocca il punto sul campo (facoltativo) e chi riceve il disco')
     : ok && k.d.ez && !k.h && !T.x && !T.ch ? 'Disco recuperato dentro la end zone che attacchiamo: si riparte dalla linea di meta (non si passa da dentro). Tocca chi lo ha preso'
-    : ok && k.from && !T.x && !T.ch ? 'Il disco è nel punto giallo: tocca chi lo ha preso (il lancio parte da lì). Se è altrove, tocca prima il campo'
+    : ok && k.from && !T.x && !T.ch ? 'Il disco è nel punto giallo (dove è stato difeso): tocca chi lo ha preso, il primo passaggio parte da lì. Se è altrove usa «Sposta disco»'
     : 'Chi ha il disco? Tocca il punto sul campo (facoltativo) e il giocatore';
   const hold = ok && k.h, wH = 'Ha già il disco';
   const yr = g.ty === 1 && ok ? `<div class="chips avy" role="group" aria-label="Tipo di lancio (facoltativo)">${TRK_TIPI.map(t => `<button class="chip ${T.y === t ? 'on' : 'alt'}" data-a="av_y" data-v="${t}" aria-pressed="${T.y === t}">${TRK_YL[t]}</button>`).join('')}</div>` : '';
   const pl = ok ? `<div class="avp">${c.field.map(id => `<button data-a="av_p" data-v="${id}"${hold && id === k.h ? offA(wH, 'on') : ''}>${hold && id === k.h ? '🥏 ' : ''}${esc(nm(id))}</button>`).join('')}${hold ? '<button data-a="av_p" data-v="unk" class="alt">Non ricordo</button>' : ''}</div>` : '';
   const vert = T.o === 'u' || T.o === 'd', ib = (a, ic, lb, on, sh) => `<button class="ib${on ? ' on' : ''}" data-a="${a}" title="${lb}" aria-label="${lb}"${on ? ' aria-pressed="true"' : ''}><span class="ibi">${ic}</span><span class="ibl">${sh}</span></button>`;
-  const ch = `<div class="avc2" role="group" aria-label="Comandi del campo">${ok && k.h ? ib('av_ch', '✎', T.ch ? 'Tocca chi ha il disco' : 'Chi ha il disco?', T.ch, 'Chi ha il disco') : ''}${T.x ? ib('av_cx', '⌖', 'Togli punto', false, 'Togli punto') : ''}${ib('av_fl', '⇄', 'Cambia lato', false, 'Cambia lato')}${ib('av_vh', '⟳', vert ? 'Orizzontale' : 'Verticale', false, vert ? 'Orizzontale' : 'Verticale')}</div>`;
+  const ch = `<div class="avc2" role="group" aria-label="Comandi del campo">${ok && ((!k.h && k.from) || k.man) ? ib('av_mv', '✥', 'Sposta il disco', T.mv, 'Sposta disco') : ''}${ok && k.h ? ib('av_ch', '✎', T.ch ? 'Tocca chi ha il disco' : 'Chi ha il disco?', T.ch, 'Chi ha il disco') : ''}${T.x ? ib('av_cx', '⌖', 'Togli punto', false, 'Togli punto') : ''}${ib('av_fl', '⇄', 'Cambia lato', false, 'Cambia lato')}${ib('av_vh', '⟳', vert ? 'Orizzontale' : 'Verticale', false, vert ? 'Orizzontale' : 'Verticale')}</div>`;
   return `<div class="card avc"><div class="pch"><b>🎯 Passaggi</b><span class="pill ${k.us ? 'us' : 'them'}">${lock ? '🥏 Pull' : k.us ? (k.h ? '🥏 ' + esc(nm(k.h)) : '🥏 Disco nostro') : 'Disco avversario'}</span></div><div class="mu mt4 avs">${st}</div>${trkSvg(g, c)}${yr}${pl}${ch}</div>`;
 }
 

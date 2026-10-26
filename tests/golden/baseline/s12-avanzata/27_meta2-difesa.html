@@ -78,7 +78,7 @@
 </path>
 </svg>Disco nostro</span>
 </div>
-<div class="mu mt4 avs">Il disco è nel punto giallo: tocca chi lo ha preso (il lancio parte da lì). Se è altrove, tocca prima il campo</div>
+<div class="mu mt4 avs">Il disco è nel punto giallo (dove è stato difeso): tocca chi lo ha preso, il primo passaggio parte da lì. Se è altrove usa «Sposta disco»</div>
 <svg class="fld" data-a="av_f" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Campo di gioco: tocca il punto in cui si trova il disco. Segniamo nella end zone a sinistra, difendiamo quella opposta">
 <defs>
 <marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
@@ -133,6 +133,10 @@
 <button data-a="av_p" data-v="p6">#6 Fabio</button>
 </div>
 <div class="avc2" role="group" aria-label="Comandi del campo">
+<button class="ib" data-a="av_mv" title="Sposta il disco" aria-label="Sposta il disco">
+<span class="ibi">✥</span>
+<span class="ibl">Sposta disco</span>
+</button>
 <button class="ib" data-a="av_fl" title="Cambia lato" aria-label="Cambia lato">
 <span class="ibi">⇄</span>
 <span class="ibl">Cambia lato</span>
@@ -302,7 +306,7 @@
 </svg>Modifica meta</button>
 </div>
 </div>
-<button data-a="endg" class="big">Termina partita</button>
+<button data-a="endg" class="big mt16 endb">Termina partita</button>
 [tabs]
 <div class="tb">
 <i id="tpill" style="left:0%;width:50%">

@@ -47,5 +47,5 @@ export function gameHtml(g){
  }
  if(!g.cur&&g.points.length)h+='<button class="big mt8" data-a="undo">↩ Annulla ultima azione</button>'+(g.cur?`<button class="big mt8" data-a="ed" data-i="${g.points.length}">✏ Modifica questa meta</button>`:'')+(g.points.length?`<button class="big mt8" data-a="ed" data-i="${g.points.length-1}">✏ Modifica ultima meta</button>`:'')+'';
  h+=recapSection(g);
- h+=`<button data-a="endg"${offA(score(g)[0]===score(g)[1]?'Il pareggio non esiste: serve una squadra in vantaggio':'','big')} class="mt16">Termina partita</button>`;
+ h+=`<button data-a="endg"${offA(score(g)[0]===score(g)[1]?'Il pareggio non esiste: serve una squadra in vantaggio':'','big mt16 endb')}>Termina partita</button>`   /* le classi vanno dentro offA: un secondo class="" sarebbe ignorato (il margine non c'era) */;
  return h}
