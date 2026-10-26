@@ -30,6 +30,6 @@ export default {
     await sel(line1); await h.act('start'); await h.act('pull'); await pick(I[0]); await pick('in'); await h.act('def'); await pick(I[1]); await pick('n'); await h.act('goal'); await pick(I[2]); await pick(I[1]); await pick('n'); await h.tick(15000); await h.snap('meta5-break-semplice');
     await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.tick(15000); await h.snap('partita-finita');
     await h.act('tab', 'stats'); await h.snap('statistiche');
-    await h.act('view', 'a'); await h.snap('statistiche-avanzate');
+    await h.act('view', 't'); await h.snap('statistiche-avanzate');
   }
 };

@@ -345,3 +345,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.
 - **Fase 8** (documentazione) ✅. **Fase 7** (moduli ES) ✅ su richiesta dell'utente, pubblicata; da confermare su iPhone reale.
+
+## Statistiche: interruttore avanzate e legende (ritocco)
+- «Statistiche avanzate» in Dettagli è ora un interruttore (`role="switch"`, `data-a="view" data-v="t"` alterna; `a`/`b` restano per accendere/spegnere), al posto della scelta Base | Avanzate. Stile in `10-ux-fase6-statistiche.css` (`.swr`, `.swi`), versione ad alto contrasto in `18-modalita-campo.css`.
+- «ⓘ Come si leggono» non ha più il margine superiore negativo (`.lgr` in `01-base.css`): non si appiccica alla riga sopra (es. «Difese 12 (tuffo …)»).
+- Test: nuovo test unitario in `livelli.test.mjs`; scenari golden, PWA e visual usano `view t`; baseline golden/visual rigenerate.

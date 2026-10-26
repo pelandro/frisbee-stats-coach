@@ -938,3 +938,78 @@
 **Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
 - istantanee cambiate o nuove: 2/7
 - 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 13/70
+- 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 25/84
+- 59_stat-base, 60_stat-avanzate, 61_stat-ctx-ao, 62_stat-ctx-az, 63_stat-ctx-do, 64_stat-ctx-dz, 65_stat-ctx-all, 66_stat-uomini, 67_stat-donne, 68_stat-h1, 69_stat-h2, 70_stat-linee-terzetti, 71_vai-ai-recap, 73_stella-da-recap, 74_note-salvate, 75_copia-testo, 76_report-copiato, 77_dati-partita, 78_dati-salvati, 79_dati-evento-squadra, 80_dati-aggiungi-half, 81_dati-inizio-attacco, 82_dati-beach, 83_dati-open, 84_partita-riaperta
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 21/67
+- 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 1/29
+- 04_pdf-generali
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 2/20
+- 15_stat-1-half, 16_stat-2-half
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 1/29
+- 04_pdf-generali
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 2/20
+- 15_stat-1-half, 16_stat-2-half
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-26 · s1-base
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 11/42
+- 27_statistiche-base, 28_statistiche-avanzate, 29_filtri-chiusi, 30_filtri-aperti, 31_statistiche-1-half, 34_statistiche-ordinate, 35_anteprima-report, 36_copia-testo, 37_pdf-partita, 38_generali, 39_generali-avanzate
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 13/70
+- 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 25/84
+- 59_stat-base, 60_stat-avanzate, 61_stat-ctx-ao, 62_stat-ctx-az, 63_stat-ctx-do, 64_stat-ctx-dz, 65_stat-ctx-all, 66_stat-uomini, 67_stat-donne, 68_stat-h1, 69_stat-h2, 70_stat-linee-terzetti, 71_vai-ai-recap, 73_stella-da-recap, 74_note-salvate, 75_copia-testo, 76_report-copiato, 77_dati-partita, 78_dati-salvati, 79_dati-evento-squadra, 80_dati-aggiungi-half, 81_dati-inizio-attacco, 82_dati-beach, 83_dati-open, 84_partita-riaperta
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Stats: interruttore «Statistiche avanzate» al posto di Base/Avanzate; più aria sopra «Come si leggono»
+- istantanee cambiate o nuove: 21/67
+- 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali

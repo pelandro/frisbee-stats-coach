@@ -101,7 +101,7 @@ table.ptab th{cursor:pointer}
 .pnm{flex:1;min-width:0;min-height:38px;padding:4px 8px;font-weight:700;border:1px solid transparent;background:transparent;border-radius:10px}.pnm:focus{border-color:var(--bd);background:var(--card)}
 th.sorted,td.sorted{background:var(--sortbg)!important}
 td.pname{cursor:pointer;color:var(--ac);font-weight:700}
-.lgr{display:flex;align-items:center;gap:8px;margin:-4px 2px 10px;flex-wrap:wrap}
+.lgr{display:flex;align-items:center;gap:8px;margin:8px 2px 10px;flex-wrap:wrap}
 .lgb{border:0;background:none;color:var(--mu);font-size:13px;min-height:30px;padding:2px 0;font-weight:700}
 .legend{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:-4px 0 12px;font-size:13px;line-height:1.6}
 .advh{color:#6366f1!important}

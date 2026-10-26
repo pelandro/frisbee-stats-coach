@@ -120,6 +120,14 @@ test('Dettagli: tabelle complete, cronologia, esportazioni; Riepilogo e Analisi 
   assert.ok(page('r').length < d.length / 2, 'il Riepilogo è molto più corto del Dettagli');
 });
 
+test('Dettagli: «Statistiche avanzate» è un interruttore (role switch), non una scelta Base/Avanzate', APP_ONLY, () => {
+  app.ev('UI.SHOWX=false'); const off = page('d', G());
+  assert.match(off, /class="swi" role="switch" aria-checked="false"[^>]*data-a="view" data-v="t"/); assert.doesNotMatch(off, /aria-label="Vista statistiche"|>Base<\/button>/);
+  assert.doesNotMatch(off, /Avanzate · giocatori/);
+  app.ev('UI.SHOWX=true'); const on = page('d'); assert.match(on, /class="swi on" role="switch" aria-checked="true"/); assert.match(on, /Avanzate · giocatori/);
+  app.ev('UI.SHOWX=false');
+});
+
 test('ogni numero ha una casa: le tessere e i confronti non si ripetono in Dettagli, e Dettagli non ripete ciò che sta in Analisi', APP_ONLY, () => {
   const d = page('d', G()); app.ev('UI.SHOWX=true'); const da = page('d');
   for (const x of [d, da]) { assert.doesNotMatch(x, /class="kt"|class="kpi"/); assert.doesNotMatch(x, /Contro zona|Confronto completo|Turnover per zona di campo|Heat map|Passaggi di squadra|Confronto giocatori|Cosa è cambiato|Andamento della partita/); }

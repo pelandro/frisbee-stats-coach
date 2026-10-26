@@ -27,3 +27,6 @@
 :root[data-hc="1"] .tabs button{min-height:60px}
 :root[data-hc="1"] input,:root[data-hc="1"] textarea,:root[data-hc="1"] select{border:2px solid var(--bd);font-size:17px}
 :root[data-hc="1"] .kpi .bar{height:10px;background:var(--fill)}
+:root[data-hc="1"] .swi{min-height:0;width:56px;height:34px;border:2px solid var(--bd)}
+:root[data-hc="1"] .swi i{width:26px;height:26px;background:var(--bd)}
+:root[data-hc="1"] .swi.on{background:var(--acf)}:root[data-hc="1"] .swi.on i{transform:translateX(22px);background:var(--acx)}

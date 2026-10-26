@@ -34,7 +34,7 @@ async function screens(h, shot) {
   await h.act('goal').catch(() => {}); await shot('azione-live'); await h.key('Escape');
   await h.act('back');
   await h.act('opg', gid(7)); await shot('partita-conclusa'); await h.act('tab', 'stats'); await shot('statistiche-riepilogo', true); await h.act('lv', 'a'); await shot('statistiche-analisi', true); await h.act('lv', 'd'); await shot('statistiche', true);
-  await h.act('view', 'a'); await shot('statistiche-avanzate', true); await h.act('rep'); await shot('report'); await h.act('repx');
+  await h.act('view', 't'); await shot('statistiche-avanzate', true); await h.act('rep'); await shot('report'); await h.act('repx');
   await h.act('pl', 'p2'); await shot('scheda-giocatore'); await h.act('plx');
   await h.act('back'); await h.act('tab', 'all'); await shot('generali', true);
   await h.act('tab', 'team'); await shot('squadra-completa', true);   // nell'originale include le card «Aspetto» e «Salvataggio»; nell'app stanno in Impostazioni (schermata 24)
@@ -107,8 +107,8 @@ for (const cfg of CONFIGS) {
       await shot('avanzata-passaggi');
       await h.act('av_vh'); await shot('avanzata-verticale'); await h.act('av_vh');
       await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); await shot('avanzata-analisi-passaggi', true); await h.act('lv', 'd'); await h.act('open', 'meta'); await shot('avanzata-dati-partita', true);
-      await h.act('view', 'a'); await shot('avanzata-statistiche', true);
-      await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.act('open', 'anpb'); await h.act('an_ps', 'e'); await shot('avanzata-analisi', true); await h.act('lvs', 'gi'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await shot('avanzata-confronto', true); await h.act('lv', 'd'); await h.act('view', 'b'); await h.act('tab', 'game');
+      await h.act('view', 't'); await shot('avanzata-statistiche', true);
+      await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.act('open', 'anpb'); await h.act('an_ps', 'e'); await shot('avanzata-analisi', true); await h.act('lvs', 'gi'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await shot('avanzata-confronto', true); await h.act('lv', 'd'); await h.act('view', 't'); await h.act('tab', 'game');
       await h.act('goal'); await h.act('pick', I[4]); await shot('avanzata-tipo-assist');
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }
