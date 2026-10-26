@@ -12,7 +12,7 @@ import {lsRebuild} from './34-persistenza-cloud.js';
 import {sySheetHtml} from './36b-sync-pannelli.js';
 
 export const archWhen=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())};
-const archKind=k=>k==='current'?'Ultimo salvataggio':k==='avvio'?'Inizio sessione':k==='giorno'?'Copia del giorno':k==='prima-ripristino'?'Prima di un ripristino':k==='prima-import'?'Prima di un’importazione':k==='prima-ripartenza'?'Prima di ricominciare da zero':k==='prima-scelta'?'Dati più recenti non usati':k==='prima-sync'?'Prima di sincronizzare':'Copia di sicurezza';
+const archKind=k=>k==='current'?'Ultimo salvataggio':k==='avvio'?'Inizio sessione':k==='giorno'?'Copia del giorno':k==='prima-ripristino'?'Prima di un ripristino':k==='prima-import'?'Prima di un’importazione':k==='prima-ripartenza'?'Prima di ricominciare da zero':k==='prima-scelta'?'Dati più recenti non usati':k==='prima-sync'?'Prima di sincronizzare':k==='prima-account'?'Prima di cambiare archivio':'Copia di sicurezza';
 export const archCount=m=>(m.games||0)+(m.games===1?' partita':' partite')+' · '+(m.roster||0)+(m.roster===1?' giocatore':' giocatori');
 export const cfmSheet=(title,msg,btns)=>`<div class="modal" data-a="${btns.back}"><div class="sheet cfm" data-stop="1" role="alertdialog" aria-modal="true" aria-labelledby="sht" aria-describedby="cfmm"><h3 id="sht">${title}</h3><p class="cm" id="cfmm">${msg}</p>${btns.html}</div></div>`;
 export function sheetHtml(){const sh=UI.SHEET;if(!sh)return '';

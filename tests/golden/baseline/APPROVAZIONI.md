@@ -683,3 +683,13 @@
 **Motivo:** legenda delle avanzate spostata subito dopo la tabella dei passaggi per giocatore
 - istantanee cambiate o nuove: 1/16
 - 16_statistiche-avanzate
+
+## 2026-10-26 · s11-sincronizzazione
+**Motivo:** sincronizzazione: scelta esplicita al primo collegamento (collega / archivio separato / solo dati online), conflitti con scelta guidata e versioni monotone
+- istantanee cambiate o nuove: 22/27 · rimosse: 15
+- 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-scelta-online-0, 21_archivio-separato-partite-0-giocatori-0-online-luca-0, 22_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 23_conflitto-avviso-1-roster-in-attesa-1, 24_conflitto-scelta, 25_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 26_unione-arrivata-su-E-giocatori-13, 27_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-10-26 · s11-sincronizzazione
+**Motivo:** versioni monotone: ogni modifica sale di 1 anche con l'orologio fermo (campo u); conflitti: elenco di chi c'è solo da una parte
+- istantanee cambiate o nuove: 1/27
+- 24_conflitto-scelta

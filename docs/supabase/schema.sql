@@ -7,11 +7,14 @@
 --   * la tabella `docs`: una riga per documento di ciascun utente
 --       id = 'roster'      → rosa, eventi, squadre
 --       id = 'g_<id>'      → una partita
---     `u` = data/ora (ms) dell'ultima modifica fatta sul telefono; `deleted` = partita eliminata (si tiene
---     una "lapide" perché l'eliminazione arrivi anche agli altri dispositivi)
+--     `u` = versione del documento (sale a ogni modifica; di solito è la data/ora in ms); `deleted` = partita eliminata
+--     (si tiene una "lapide" perché l'eliminazione arrivi anche agli altri dispositivi)
 --   * le regole di sicurezza (RLS): ognuno legge e scrive SOLO le proprie righe; l'accesso senza login è chiuso
---   * la funzione `put_docs`: scrive più documenti in una volta, e una versione più vecchia non sovrascrive mai
---     una più recente (vince la modifica con `u` più alto)
+--   * la funzione `put_docs`: scrive più documenti in una volta. Una versione più vecchia non sovrascrive mai una più
+--     recente. Se il documento porta anche `base` (la versione online che il dispositivo conosceva) la scrittura passa
+--     SOLO se online c'è ancora quella versione: se nel frattempo l'ha cambiata un altro dispositivo, non si sovrascrive
+--     niente e l'app mostra la scelta guidata. Senza `base` vale la regola semplice (vince `u` più alto).
+--     Se avevi già eseguito questo script: rieseguilo, così la funzione si aggiorna (i dati non si toccano).
 -- =====================================================================================
 
 create table if not exists public.docs (
@@ -44,8 +47,9 @@ revoke all on table public.docs from public;
 grant select, insert, update, delete on table public.docs to authenticated;
 
 -- Scrive più documenti. Input: [{ "id": "g_123", "data": {...}, "u": 1790000000000, "deleted": false }, ...]
+-- Con "base" (numero): [{ "id": "g_123", "data": {...}, "u": 1790000000500, "base": 1790000000000 }, ...]
 -- Output: per ogni documento { "id", "u", "ok" }: ok=true se è stato scritto; ok=false se online c'era già una versione
--- uguale o più recente (u = quella versione).
+-- uguale o più recente, oppure (con "base") diversa da quella attesa (u = la versione online).
 create or replace function public.put_docs(p_docs jsonb)
 returns jsonb
 language plpgsql
@@ -57,6 +61,7 @@ declare
   d     jsonb;
   r     record;
   del   boolean;
+  base_v bigint;
   out   jsonb := '[]'::jsonb;
   now_ms bigint := (extract(epoch from clock_timestamp()) * 1000)::bigint;
 begin
@@ -68,6 +73,7 @@ begin
   end if;
   for d in select value from jsonb_array_elements(p_docs) loop
     del := coalesce((d->>'deleted')::boolean, false);
+    base_v := case when jsonb_typeof(d->'base') = 'number' then (d->>'base')::bigint else null end;
     if (d->>'u')::bigint > now_ms + 172800000 then
       raise exception 'orologio del dispositivo troppo avanti' using errcode = '22023';
     end if;
@@ -75,7 +81,7 @@ begin
     values (uid, d->>'id', case when del then null else d->'data' end, (d->>'u')::bigint, del, now())
     on conflict (user_id, id) do update
       set data = excluded.data, u = excluded.u, deleted = excluded.deleted, updated_at = now()
-      where t.u < excluded.u
+      where t.u < excluded.u and (base_v is null or t.u = base_v)
     returning t.id, t.u into r;
     if found then
       out := out || jsonb_build_array(jsonb_build_object('id', r.id, 'u', r.u, 'ok', true));

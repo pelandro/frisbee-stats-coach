@@ -56,6 +56,25 @@ r = await put(A, [{ id: 'g_1', data: { name: 'risorta' }, u: now + 20 }]);
 g1 = (await rows(A)).find(x => x.id === 'g_1');
 ok(r[0].ok && g1.deleted === false && g1.data.name === 'risorta', 'una modifica più recente dell\'eliminazione la annulla');
 
+// ---- controllo della versione attesa (`base`): non si sovrascrive ciò che un altro dispositivo ha cambiato (documento a parte, tolto alla fine)
+await put(A, [{ id: 'g_cas', data: { name: 'v1' }, u: now }]);
+const cas = async () => (await rows(A)).find(x => x.id === 'g_cas');
+r = await put(A, [{ id: 'g_cas', data: { name: 'base giusta' }, u: now + 5, base: now }]);
+ok(r[0].ok === true && (await cas()).data.name === 'base giusta', 'con `base` uguale alla versione online la scrittura passa');
+r = await put(A, [{ id: 'g_cas', data: { name: 'base vecchia' }, u: now + 100, base: now }]);
+ok(r[0].ok === false && r[0].u === now + 5 && (await cas()).data.name === 'base giusta', 'con `base` diversa dalla versione online NON si scrive, anche se la nuova ha una data più alta (e si riceve la versione online)');
+r = await put(A, [{ id: 'g_cas', data: { name: 'base zero' }, u: now + 100, base: 0 }]);
+ok(r[0].ok === false && (await cas()).data.name === 'base giusta', 'base 0 («online non c\'è») non sovrascrive un documento che online esiste già');
+r = await put(A, [{ id: 'g_cas2', data: { name: 'nuova' }, u: now, base: 0 }]);
+ok(r[0].ok === true, 'base 0 su un documento che online non esiste: si scrive');
+r = await put(A, [{ id: 'g_cas', data: { name: 'più vecchia' }, u: now + 5, base: now + 5 }]);
+ok(r[0].ok === false, 'anche con `base` giusta, una versione non più alta di quella online non passa');
+r = await put(A, [{ id: 'g_cas', data: { name: 'base null' }, u: now + 6, base: null }, { id: 'g_cas2', data: { name: 'senza base' }, u: now + 1 }, { id: 'g_cas', data: { name: 'base testo' }, u: now + 7, base: 'x' }]);
+ok(r.every(x => x.ok) && (await cas()).data.name === 'base testo', 'senza `base` (o con `base` non numerica) vale la regola semplice, come prima');
+r = await put(A, [{ id: 'g_cas', deleted: true, u: now + 9, base: now + 7 }, { id: 'g_cas2', deleted: true, u: now + 9, base: now + 2 }]);
+ok(r[0].ok === true && r[1].ok === false && (await cas()).deleted === true, 'anche la lapide rispetta `base`: passa solo se online c\'è la versione che si conosceva');
+await db.exec(`delete from public.docs where user_id = '${A}' and id in ('g_cas', 'g_cas2')`);
+
 // ---- sicurezza per utente
 ok((await rows(B)).length === 0, 'un altro utente non vede le righe di A');
 const hacked = await as(B, async () => (await db.query(`update public.docs set data = '{"x":1}' where id = 'roster' returning id`)).rows.length);

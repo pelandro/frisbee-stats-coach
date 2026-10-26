@@ -2,10 +2,13 @@
    Parla con Supabase usando solo fetch (nessuna libreria): accesso (/auth/v1) e archivio (/rest/v1). Il resto dell'app non sa nulla di questi dettagli:
    tutto passa da SYNET(), che nei test viene sostituita da un servizio finto. */
 
-const KEY_AUTH='ult-auth',KEY_SYNC='ult-sync';
-export const SY={expired:false,cfg:null,sess:null,busy:false,again:'',tm:0,retry:0,tries:0,last:0,err:'',linked:false,known:{},del:{},uid:'',email:'',ask:null};
+const KEY_AUTH='ult-auth',KEY_SYNC='ult-sync',KEY_OWNER='ult-owner';
+export const SY={expired:false,cfg:null,sess:null,busy:false,again:'',tm:0,retry:0,tries:0,last:0,err:'',linked:false,known:{},del:{},uid:'',email:'',ask:null,owner:null,conf:[]};
+/* owner = a quale account è collegato l'archivio di QUESTO telefono ({uid,email}, resta anche dopo l'uscita); conf = documenti modificati su due dispositivi, in attesa di una scelta */
 export const SYUI={email:'',pw:'',err:'',busy:false};   /* testi del foglio di accesso (restano se la pagina si ridisegna) */
 const syCfg=()=>{const c=window.FSC_SYNC||{};return c.url&&c.key&&/^https:\/\/[a-z0-9.-]+$/i.test(String(c.url).replace(/\/+$/,''))?{url:String(c.url).replace(/\/+$/,''),key:String(c.key)}:null};
+/* versione di un documento: sempre maggiore della precedente e di quella online già nota, anche se l'orologio del telefono è indietro (altrimenti la sua modifica sembrerebbe «vecchia» e perderebbe) */
+export const syNextU=(prev,id)=>Math.max(Date.now(),(prev||0)+1,(SY.known[id]||0)+1);
 export const syOn=()=>!!SY.cfg;                 /* il servizio è configurato */
 export const syIn=()=>!!(SY.cfg&&SY.sess&&SY.sess.refresh_token);   /* c'è un accesso su questo dispositivo */
 /* errore di rete/servizio: e.net = senza rete · e.status · e.msg (testo semplice per l'utente) */
@@ -28,14 +31,21 @@ async function syReq(method,path,o){const r=await SYNET(method,path,o);if(r.stat
 /* ---- sessione e dati di sincronizzazione sul dispositivo (fuori dai dati dell'app) ---- */
 function syLoad(){SY.cfg=syCfg();
  try{const a=JSON.parse(localStorage.getItem(KEY_AUTH)||'null');if(a&&typeof a==='object'&&typeof a.refresh_token==='string'&&a.user&&typeof a.user.id==='string')SY.sess=a}catch(e){}
- try{const m=JSON.parse(localStorage.getItem(KEY_SYNC)||'null');
-  if(m&&typeof m==='object'&&SY.sess&&m.uid===SY.sess.user.id){SY.linked=!!m.linked;SY.last=+m.last||0;SY.known=m.known&&typeof m.known==='object'?m.known:{};SY.del=m.del&&typeof m.del==='object'?m.del:{}}}catch(e){}
- SY.uid=SY.sess?SY.sess.user.id:'';SY.email=SY.sess&&SY.sess.user.email||''}
+ let m=null;try{m=JSON.parse(localStorage.getItem(KEY_SYNC)||'null')}catch(e){}
+ /* i dati di allineamento restano anche se la sessione è scaduta: al prossimo accesso con lo stesso account si sa ancora cosa era già allineato */
+ if(m&&typeof m==='object'&&typeof m.uid==='string'&&m.uid&&(!SY.sess||m.uid===SY.sess.user.id)){SY.uid=m.uid;SY.linked=!!m.linked;SY.last=+m.last||0;SY.known=m.known&&typeof m.known==='object'?m.known:{};SY.del=m.del&&typeof m.del==='object'?m.del:{}}
+ if(SY.sess)SY.uid=SY.sess.user.id;
+ SY.email=SY.sess&&SY.sess.user.email||'';
+ try{const o=JSON.parse(localStorage.getItem(KEY_OWNER)||'null');if(o&&typeof o==='object'&&typeof o.uid==='string'&&o.uid)SY.owner={uid:o.uid,email:String(o.email||'').slice(0,254)}}catch(e){}
+ if(!SY.owner&&SY.linked&&SY.uid){SY.owner={uid:SY.uid,email:SY.email};syOwnerSave()}}   /* chi era già collegato prima di questa versione: l'archivio è di quell'account */
+function syOwnerSave(){try{if(SY.owner)localStorage.setItem(KEY_OWNER,JSON.stringify(SY.owner));else localStorage.removeItem(KEY_OWNER)}catch(e){}}
+/* l'archivio di questo telefono appartiene all'account con cui si è fatto l'accesso (si chiama solo quando il collegamento è deciso) */
+export function syOwnerSet(){if(!SY.uid)return;SY.owner={uid:SY.uid,email:SY.email};syOwnerSave()}
 export function sySave(){try{if(SY.sess)localStorage.setItem(KEY_AUTH,JSON.stringify(SY.sess));else localStorage.removeItem(KEY_AUTH)}catch(e){}
- try{if(SY.sess)localStorage.setItem(KEY_SYNC,JSON.stringify({uid:SY.uid,linked:SY.linked,last:SY.last,known:SY.known,del:SY.del}));else localStorage.removeItem(KEY_SYNC)}catch(e){}}
+ try{if(SY.uid)localStorage.setItem(KEY_SYNC,JSON.stringify({uid:SY.uid,linked:SY.linked,last:SY.last,known:SY.known,del:SY.del}));else localStorage.removeItem(KEY_SYNC)}catch(e){}}
 function sySet(j){const s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(+j.expires_in||3600),user:{id:j.user&&j.user.id,email:j.user&&j.user.email||SY.email}};
  if(!s.access_token||!s.refresh_token||!s.user.id)throw syErr(0,{msg:'risposta inattesa'});
- if(s.user.id!==SY.uid){SY.linked=false;SY.known={};SY.del={};SY.last=0}   /* un altro utente: si riparte da zero */
+ if(s.user.id!==SY.uid){SY.linked=false;SY.known={};SY.del={};SY.last=0;SY.conf=[];SY.ask=null}   /* un altro account: si riparte da zero (i dati di questo telefono NON passano all'altro account da soli: lo decide la scelta del primo collegamento) */
  SY.sess=s;SY.uid=s.user.id;SY.email=s.user.email;sySave()}
 
 /* ---- accesso: email e password → sessione ---- */
@@ -54,7 +64,7 @@ export async function syAuthed(method,path,body){
  if(SY.sess.expires_at-Math.floor(Date.now()/1000)<90)await syRefresh();
  try{return await syReq(method,path,{token:SY.sess.access_token,body})}
  catch(e){if(e.status!==401||e.retried)throw e;await syRefresh();try{return await syReq(method,path,{token:SY.sess.access_token,body})}catch(e2){e2.retried=true;throw e2}}}
-export async function syLogout(){const t=SY.sess&&SY.sess.access_token;SY.sess=null;SY.linked=false;SY.known={};SY.del={};SY.last=0;SY.uid='';SY.email='';sySave();
+export async function syLogout(){const t=SY.sess&&SY.sess.access_token;SY.sess=null;SY.linked=false;SY.known={};SY.del={};SY.last=0;SY.uid='';SY.email='';SY.conf=[];SY.ask=null;sySave();
  try{if(t&&SY.cfg)await SYNET('POST','/auth/v1/logout',{token:t,body:{}})}catch(e){}}
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */

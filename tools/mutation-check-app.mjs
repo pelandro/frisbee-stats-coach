@@ -1,5 +1,5 @@
 // "Test dei test" per il codice NUOVO dell'app (Fase 3): introduce un difetto alla volta in una copia di app/ e verifica che i test unitari lo RILEVINO.
-// Uso: node tools/mutation-check-app.mjs
+// Uso: node tools/mutation-check-app.mjs [--only=sync]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -44,15 +44,25 @@ const M = [
   ['sync: una modifica rifiutata perché online c\'è di meglio risulta inviata', 'js/34c-sync-motore.js', 'if(mine&&(x.ok===true||+x.u===mine.u))SY.known[x.id]=mine.u;', 'if(mine)SY.known[x.id]=mine.u;'],
   ['sync: il piano scarica anche ciò che qui è più recente', 'js/34c-sync-motore.js', 'if(r.u>l.u)pull.push(id);else if(l.u>r.u)push.push(id);else same.push(id)', 'if(r.u>=l.u)pull.push(id);else if(l.u>r.u)push.push(id);else same.push(id)'],
   ['sync: le eliminazioni non si propagano', 'js/34c-sync-motore.js', "if(r.deleted){if(i>=0){S.games.splice(i,1);", "if(false){if(i>=0){S.games.splice(i,1);"],
-  ['sync: nessuna copia prima di sostituire modifiche non inviate', 'js/34c-sync-motore.js', 'if(rows.some(r=>pend.has(r.id)))await syBackupFirst', 'if(false)await syBackupFirst'],
+  ['sync: nessuna copia prima di sostituire modifiche non inviate', 'js/34c-sync-motore.js', 'if(force||rows.some(r=>pend.has(r.id)))await syBackupFirst', 'if(false)await syBackupFirst'],
   ['sync: i dati dal servizio non vengono puliti', 'js/34c-sync-motore.js', "function syCleanGame(d,id){const g=impClean(d,'',0,{fields:0});", "function syCleanGame(d,id){const g=d;"],
   ['sync: il token non si rinnova prima della scadenza', 'js/34b-sync-rete.js', 'SY.sess.expires_at-Math.floor(Date.now()/1000)<90', 'false'],
   ['sync: un 401 non riprova dopo il rinnovo', 'js/34b-sync-rete.js', 'if(e.status!==401||e.retried)throw e;', 'throw e;'],
-  ['sync: il primo collegamento non chiede nulla', 'js/34c-sync-motore.js', 'if(syHas()&&remoteHas){', 'if(false){'],
+  ['sync: il primo collegamento non chiede nulla', 'js/34c-sync-motore.js', 'if(syHas()&&(!own||rIds.length)){', 'if(false){'],
+  ['sync: un altro account sullo stesso telefono riceve i dati del precedente senza chiedere', 'js/34c-sync-motore.js', 'if(syHas()&&(!own||rIds.length)){', 'if(syHas()&&rIds.length){'],
   ['sync: i tentativi non si allungano', 'js/34c-sync-motore.js', 'Math.min(300000,5000*Math.pow(3,SY.tries++))', '5000'],
-  ['sync: una modifica fatta durante lo scarico viene sovrascritta', 'js/34c-sync-motore.js', 'if(lu>r.u)return;', ''],
+  ['sync: una modifica fatta durante lo scarico viene sovrascritta', 'js/34c-sync-motore.js', 'if(!force&&lu>r.u)return;', ''],
   ['sync: la lapide per una partita mai inviata resta in attesa', 'js/34c-sync-motore.js', 'if(L[id].del&&!R[id])SY.known[id]=L[id].u', 'void 0'],
   ['sync: l\'uscita lascia la sessione', 'js/34b-sync-rete.js', "async function syLogout(){const t=SY.sess&&SY.sess.access_token;SY.sess=null;", "async function syLogout(){const t=SY.sess&&SY.sess.access_token;"],
+  ['sync: la versione non sale se l\'orologio torna indietro', 'js/34b-sync-rete.js', 'Math.max(Date.now(),(prev||0)+1,(SY.known[id]||0)+1)', 'Date.now()'],
+  ['sync: una modifica fatta da entrambi i dispositivi viene inviata sopra l\'altra', 'js/34c-sync-motore.js', 'else if(l.del&&r.del)same.push(id);else conf.push(id)', 'else if(l.del&&r.del)same.push(id);else push.push(id)'],
+  ['sync: due copie uguali risultano in conflitto', 'js/34c-sync-motore.js', 'syCanon(id,d.data)===syCanon(id,r.data)', 'false'],
+  ['sync: l\'invio non porta la versione online attesa (base)', 'js/34c-sync-motore.js', 'Object.assign(d,{base:SY.known[d.id]||0})', 'd'],
+  ['sync: prima di scrivere non si guarda se online è cambiato', 'js/34c-sync-motore.js', 'if(!checked&&ids.length){', 'if(false){'],
+  ['sync: i documenti in conflitto partono lo stesso', 'js/34c-sync-motore.js', 'return syPending().filter(id=>!c.has(id))};', 'return syPending()};'],
+  ['sync: la scelta su un conflitto si applica anche se online è cambiato ancora', 'js/34c-sync-motore.js', "if(!r||+r.u!==c.r.u){SY.conf=SY.conf.filter(x=>x.id!==id);return 'changed'}", "if(!r){SY.conf=SY.conf.filter(x=>x.id!==id);return 'changed'}"],
+  ['sync: l\'archivio separato parte senza aver salvato una copia', 'js/34c-sync-motore.js', "if(!(await syShelve('Prima di cambiare archivio')))return false;", ''],
+  ['sync: scaduta la sessione si perdono i dati di allineamento', 'js/34b-sync-rete.js', 'if(SY.uid)localStorage.setItem(KEY_SYNC', 'if(SY.sess)localStorage.setItem(KEY_SYNC'],
   ['sync: un codice sbagliato viene scambiato per sessione scaduta', 'js/34b-sync-rete.js', "'account non confermato':/otp_expired", "'account non confermato':status===403?'accesso scaduto':/otp_expired"],
   ['sync: la password errata non ha il suo messaggio', 'js/34b-sync-rete.js', "/invalid_credentials|invalid login credentials/i.test(raw+code)?'email o password errate'", "false?'email o password errate'"],
   ["avanzata: la soglia dell'huck è esclusiva (30 m esatti non basta)", "js/27a-avanzata-modello.js", "trkCo(c,2)&&trkFwd(g,c)>=trkHuckM(g)", "trkCo(c,2)&&trkFwd(g,c)>trkHuckM(g)"],
@@ -273,13 +283,15 @@ const M = [
 // Prova di controllo: l'app non modificata deve passare, altrimenti i risultati non valgono.
 const ALL = fs.readdirSync(path.join(ROOT, 'tests/unit')).filter(f => f.endsWith('.test.mjs')).map(f => 'tests/unit/' + f);
 const HEAVY = ['tests/unit/archivio-compresso.test.mjs'];   // lungo (~35 s): la prova di controllo lo esegue; i difetti sull'archivio compresso girano solo contro di lui, gli altri non lo includono
-const TESTS = ALL.filter(f => !HEAVY.includes(f)), ONLY = { 'archivio-compresso': HEAVY };
+const ONLYARG = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);   // --only=sync: solo i difetti «sync:», contro i soli test di sincronizzazione (più veloce)
+const SUB = ONLYARG === 'sync' ? ['tests/unit/sync.test.mjs', 'tests/unit/avanzata-affidabilita.test.mjs'] : null;
+const TESTS = SUB || ALL.filter(f => !HEAVY.includes(f)), ONLY = { 'archivio-compresso': HEAVY };
 const run = (dir, files = TESTS) => spawnSync('node', ['--test', ...files], { cwd: ROOT, encoding: 'utf8', env: Object.assign({}, process.env, { APP_TARGET: 'app', APP_DIR: dir }) });
-const c = run(path.join(ROOT, 'app'), ALL);
+const c = run(path.join(ROOT, 'app'), SUB || ALL);
 if (c.status !== 0) { console.log('✗ Prova di controllo FALLITA sull\'app non modificata: il test dei test non è affidabile.\n' + c.stdout.slice(-600)); process.exit(2); }
 console.log('✓ Prova di controllo: l\'app non modificata passa i test unitari\n');
 let missed = 0; const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mut-app-'));
-for (const [name, file, from, to] of M) {
+for (const [name, file, from, to] of M.filter(m => !ONLYARG || m[0].startsWith(ONLYARG + ':'))) {
   fs.rmSync(tmp, { recursive: true, force: true }); fs.cpSync(path.join(ROOT, 'app'), tmp, { recursive: true });
   const f = path.join(tmp, file), src = fs.readFileSync(f, 'utf8'), n = src.split(from).length - 1;
   if (n !== 1) { console.log(`? ${name}: il testo da modificare compare ${n} volte (deve essere 1)`); missed++; continue; }
@@ -289,5 +301,5 @@ for (const [name, file, from, to] of M) {
   else { console.log(`✗ NON RILEVATO — ${name}`); missed++; }
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-console.log(missed ? `\n${missed} difetti non rilevati: i test hanno dei buchi.` : `\nTutti i ${M.length} difetti introdotti sono stati rilevati.`);
+console.log(missed ? `\n${missed} difetti non rilevati: i test hanno dei buchi.` : `\nTutti i difetti introdotti sono stati rilevati.`);
 process.exit(missed ? 1 : 0);

@@ -1,5 +1,6 @@
 // Servizio online FINTO (stessi indirizzi, stesse regole di Supabase + schema.sql) per provare la sincronizzazione senza toccare nulla di vero.
-// Accesso (/auth/v1): token (rinnovo), logout. Archivio (/rest/v1): GET docs e rpc/put_docs, con la regola "vince u più alto".
+// Accesso (/auth/v1): token (rinnovo), logout. Archivio (/rest/v1): GET docs e rpc/put_docs: una scrittura passa solo se online c'è la versione `base`
+// che il dispositivo conosceva (o niente) e la nuova è più alta; senza `base` (o con legacy = true) vale la vecchia regola "vince u più alto".
 // Si può simulare: assenza di rete, errori (500, 401, 429), scadenza e revoca delle sessioni, orologio.
 export class FakeSupabase {
   constructor({ ttl = 3600 } = {}) {
@@ -67,8 +68,8 @@ export class FakeSupabase {
     for (const d of docs) {
       if (!/^(roster|g_[A-Za-z0-9_-]{1,64})$/.test(d.id)) return { status: 400, json: { code: '23514', message: 'violates check constraint' } };
       if (d.u > this.t + 172800000) return { status: 400, json: { code: '22023', message: 'orologio del dispositivo troppo avanti' } };
-      const cur = m.get(d.id);
-      if (!cur || cur.u < d.u) { m.set(d.id, { data: d.deleted ? null : d.data, u: d.u, deleted: !!d.deleted }); out.push({ id: d.id, u: d.u, ok: true }); } else out.push({ id: d.id, u: cur.u, ok: false });
+      const cur = m.get(d.id), cas = !this.legacy && typeof d.base === 'number';   // base = la versione online che il dispositivo conosceva (come schema.sql); legacy = funzione vecchia, senza controllo
+      if (!cur || (cur.u < d.u && (!cas || cur.u === d.base))) { m.set(d.id, { data: d.deleted ? null : d.data, u: d.u, deleted: !!d.deleted }); out.push({ id: d.id, u: d.u, ok: true }); } else out.push({ id: d.id, u: cur.u, ok: false });
     }
     return { status: 200, json: out };
   }

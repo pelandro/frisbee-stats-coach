@@ -4,7 +4,7 @@ import {esc} from './01-util.js';
 import {toast} from './21-avvisi.js';
 import {render} from './32-render.js';
 import {SY, syEmailOk, syIn, syLoginPw, syLogout, syOn, SYUI} from './34b-sync-rete.js';
-import {syLinkMerge, syncNow, syPending} from './34c-sync-motore.js';
+import {syConfName, syLinkMerge, syLinkNew, syResolve, syncNow, syPending} from './34c-sync-motore.js';
 import {archCount, archWhen, cfmSheet} from './36a-archivio-pannelli.js';
 
 const syInp=(id,attrs,val)=>`<input id="${id}" ${attrs} value="${esc(val)}" class="mb8">`;
@@ -13,10 +13,40 @@ function syWait(m){return(SYUI.busy?'<br>'+m:'')}
 export function sySheetHtml(sh){
  if(sh.k==='syin')return cfmSheet('Accedi per sincronizzare','Scrivi email e password dell\u2019account che hai creato su Supabase. Serve una volta sola per ogni dispositivo.'+syNote()+syWait('Accesso in corso…'),
   {back:'shx',html:syInp('syem','type="email" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="nome@esempio.it"',SYUI.email)+syInp('sypwd','type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Password"',SYUI.pw)+`<button class="big cfa ok" data-a="sypw">Accedi</button>`+`<button class="big cfc" data-a="shx">Annulla</button>`});
- if(sh.k==='sylink'){const a=SY.ask||{local:{},remote:{}};
-  return cfmSheet('Collegare i dati online?',`Su questo telefono ci sono <b>${archCount(a.local)}</b>. Online ci sono già <b>${a.remote.games+(a.remote.games===1?' partita':' partite')}</b>${a.remote.roster?' e '+a.remote.roster+(a.remote.roster===1?' giocatore':' giocatori'):''}.<br><br><b>Unisci</b> tiene tutto: di ogni partita vince la versione più recente e rosa, eventi e squadre vengono uniti. Prima salvo una copia dei dati di questo telefono.`,
-   {back:'sybk',html:`<button class="big cfa ok" data-a="sylink">Unisci</button><button class="big cfc" data-a="synolink">Non collegare</button>`})}
+ if(sh.k==='sylink'){const a=SY.ask||{local:{},remote:{}},rem=a.remote.games>0||a.remote.roster>0,sub=t=>`<br><span class="mu fs13">${t}</span>`;
+  const mine='Su questo telefono ci sono <b>'+archCount(a.local)+'</b>'+(a.own?', già collegati a questo account.':a.owner?', collegati all’account <b>'+esc(a.owner)+'</b>.':', non ancora collegati a nessun account.');
+  const online=rem?`Online ci sono già <b>${a.remote.games+(a.remote.games===1?' partita':' partite')}</b>${a.remote.roster?' e '+a.remote.roster+(a.remote.roster===1?' giocatore':' giocatori'):''}.`:'Online questo account è ancora vuoto.';
+  return cfmSheet(rem?'Collegare i dati online?':'Collegare i dati a questo account?',`${a.email?'Hai fatto l’accesso come <b>'+esc(a.email)+'</b>. ':''}${mine}<br>${online}<br><br><b>Non carico né scarico niente</b> finché non scegli.`,
+   {back:'sybk',html:rem?`<button class="big cfa ok" data-a="sylink"><b>Unisci</b>${sub('tengo tutto: di ogni partita vince la più recente; rosa, eventi e squadre si uniscono (prima salvo una copia)')}</button><button class="big cfc" data-a="synew"><b>Usa solo i dati online</b>${sub('scarico quelli di questo account; i dati di questo telefono restano in una copia di sicurezza')}</button><button class="big cfc" data-a="synolink">Non collegare</button>`
+    :`<button class="big cfa ok" data-a="sylink"><b>Collega i dati di questo telefono</b>${sub('li carico su questo account')}</button><button class="big cfc" data-a="synew"><b>Archivio separato</b>${sub('riparto da un archivio vuoto per questo account; i dati di questo telefono restano in una copia di sicurezza')}</button><button class="big cfc" data-a="synolink">Non collegare</button>`})}
+ if(sh.k==='syconf')return syConfSheet();
  return ''}
+/* ---- conflitti: la stessa partita (o la rosa) cambiata su due dispositivi ---- */
+const syWhen=u=>u>1e12?' · modificata '+archWhen(u):'';
+const syGl=i=>i?`${i.points} ${i.points===1?'meta':'mete'} · ${i.us}–${i.them}`:'';
+const syRl=i=>i?`${i.players} ${i.players===1?'giocatore':'giocatori'} · ${i.events} ${i.events===1?'evento':'eventi'} · ${i.teams} ${i.teams===1?'squadra':'squadre'}`:'';
+function syConfSheet(){const c=SY.conf[0];if(!c)return '';const n=SY.conf.length,nm=esc(syConfName(c)),dt=(c.l.info&&c.l.info.date)||(c.r.info&&c.r.info.date)||'';
+ const sub=t=>`<br><span class="mu fs13">${t}</span>`,btn=(v,l,t,pri)=>`<button class="big ${pri?'cfa ok':'cfc'}" data-a="syres" data-v="${v}"><b>${l}</b>${sub(t)}</button>`;
+ const L=c.kind==='roster'?syRl:syGl,side=(who,x)=>`<b>${who}</b>${syWhen(x.u)}<br>${L(x.info)}`;
+ /* rosa: chi c'è solo da una parte (per id), con i nomi */
+ const only=(x,y)=>{const ids=new Set(((y.info&&y.info.pl)||[]).map(q=>q[0])),n=((x.info&&x.info.pl)||[]).filter(q=>!ids.has(q[0])).map(q=>esc(q[1]||'senza nome'));return n.length?n.slice(0,4).join(', ')+(n.length>4?' e altri '+(n.length-4):''):''};
+ let title,msg,btns;
+ if(c.kind==='roster'){title='Rosa ed eventi in conflitto';
+  msg='Rosa, eventi e squadre sono stati modificati sia su questo telefono sia da un altro dispositivo, dopo l’ultima sincronizzazione.<br><br>'+side('Questo telefono',c.l)+(only(c.l,c.r)?'<br>solo qui: '+only(c.l,c.r):'')+'<br>'+side('Online',c.r)+(only(c.r,c.l)?'<br>solo online: '+only(c.r,c.l):'');
+  btns=btn('merge','Unisci','tengo i giocatori, gli eventi e le squadre di entrambi (nessuno si perde)',1)+btn('mine','Tieni quelli di questo telefono','quelli online vengono sostituiti')+btn('theirs','Usa quelli online','quelli di questo telefono vengono sostituiti (prima salvo una copia)')}
+ else if(c.l.del){title='Partita eliminata e modificata';
+  msg=`Hai eliminato <b>${nm}</b> su questo telefono, ma da un altro dispositivo è stata modificata dopo.<br><br>`+side('Online',c.r);
+  btns=btn('theirs','Ripristina la partita','torna anche su questo telefono',1)+btn('mine','Elimina anche online','la versione online viene cancellata')}
+ else if(c.r.del){title='Partita eliminata e modificata';
+  msg=`<b>${nm}</b> è stata eliminata da un altro dispositivo, ma su questo telefono l’hai modificata dopo.<br><br>`+side('Questo telefono',c.l);
+  btns=btn('mine','Tieni la mia','la ripristino anche online',1)+btn('theirs','Elimina anche qui','prima salvo una copia')}
+ else{title='Partita modificata su due dispositivi';
+  msg=`<b>${nm}</b>${dt?' · '+esc(dt):''} è stata modificata sia su questo telefono sia da un altro dispositivo, dopo l’ultima sincronizzazione. Finché non scegli, non sovrascrivo niente.<br><br>`+side('Questo telefono',c.l)+'<br>'+side('Online',c.r);
+  btns=btn('both','Tieni entrambe','la mia resta com’è e quella online diventa una partita a parte',1)+btn('mine','Tieni quella di questo telefono','quella online viene sostituita')+btn('theirs','Usa quella online','quella di questo telefono viene sostituita (prima salvo una copia)')}
+ return cfmSheet(title+(n>1?' <span class="mu fs13">(1 di '+n+')</span>':''),msg,{back:'shx',html:btns+(n>1?`<button class="big cfc" data-a="syresall">Per tutte le ${n}: tieni la più recente</button>`:'')+`<button class="big cfc" data-a="shx">Decido dopo</button>`})}
+/* avvisi: scheda nella Home, riga nella card Salvataggio */
+const syConfTxt=()=>{const n=SY.conf.length;return n+(n===1?' elemento modificato':' elementi modificati')+' su due dispositivi'};
+export const syConfNote=()=>SY.conf.length?`<div class="card warnc" role="status"><b>⚠ ${syConfTxt()}</b><div class="mu mt4">Scegli quale versione tenere. Finché non decidi non sovrascrivo niente e queste modifiche non vengono inviate.</div><button class="big mt8" data-a="syconf">Scegli cosa tenere</button></div>`:'';
 export const syRender=()=>{try{render()}catch(e){}};
 function syInputs(){const a=document.getElementById('syem'),c=document.getElementById('sypwd');if(a)SYUI.email=a.value.trim();if(c)SYUI.pw=c.value}
 export function syUiPw(){if(SYUI.busy){UI.SHEET={k:'syin'};return}syInputs();const em=SYUI.email.trim(),pw=SYUI.pw;SYUI.err='';
@@ -27,13 +57,24 @@ export function syUiPw(){if(SYUI.busy){UI.SHEET={k:'syin'};return}syInputs();con
   e=>{SYUI.busy=false;SYUI.pw='';SYUI.err=e.net?'Senza rete: riprova quando sei online.':e.msg==='email o password errate'?'Email o password errate.':e.msg==='account non confermato'?'Account non confermato: su Supabase (Authentication → Users) conferma l\u2019utente.':'Non riesco ad accedere ('+e.msg+').';UI.SHEET={k:'syin'}}).then(syRender)}
 export function syUiOut(){syLogout();SY.expired=false;SY.ask=null;SYS.cloud='off';SYS.cloudErr='accedi per attivarlo';toast('Sei uscito: i dati restano sul telefono')}
 export function syUiLink(){toast('Collego i dati…');syLinkMerge().then(()=>syncNow('full'),e=>{SYS.cloud='err';SYS.cloudErr=e.msg||'errore'}).then(()=>{toast(SYS.cloud==='ok'?'Dati collegati ✓':'Collegamento non riuscito: '+SYS.cloudErr);syRender()})}
+export function syUiNew(){toast('Preparo l’archivio…');
+ syLinkNew().then(ok=>{if(!ok){UI.SHEET={k:'sylink',lock:1};toast('Non riesco a mettere da parte i dati: non cambio niente');return}
+  return syncNow('full').then(()=>{toast(SYS.cloud==='ok'?'Archivio pronto ✓':'Collegamento non riuscito: '+(SYS.cloudErr||'errore'))})},e=>{SYS.cloud='err';SYS.cloudErr=e.msg||'errore'}).then(syRender)}
+export function syUiConf(){UI.SHEET=SY.conf.length?{k:'syconf'}:null}
+/* una scelta su un conflitto; poi un giro completo (invia o scarica) e, se ce ne sono altri, si ripropone il foglio */
+function syAfterRes(r){return(r==='busy'?Promise.resolve():syncNow('full')).then(()=>{toast(r==='busy'?'Sto sincronizzando: riprova tra un attimo':r==='changed'?'Online è cambiato di nuovo: ricontrollo':'Fatto ✓')})}
+export function syUiRes(v){const c=SY.conf[0];if(!c)return;
+ syResolve(c.id,v).then(syAfterRes,e=>{toast('Non riuscito: '+(e.msg||'errore'))}).then(()=>{UI.SHEET=SY.conf.length?{k:'syconf'}:null;syRender()})}
+export async function syUiResAll(){let last='ok';
+ try{for(const c of SY.conf.slice()){last=await syResolve(c.id,c.kind==='roster'?'merge':c.l.u>=c.r.u?'mine':'theirs');if(last==='busy')break}await syAfterRes(last)}catch(e){toast('Non riuscito: '+(e.msg||'errore'))}
+ UI.SHEET=SY.conf.length?{k:'syconf'}:null;syRender()}
 export function syUiNoLink(){SY.ask=null;syLogout();SY.expired=false;SYS.cloud='off';SYS.cloudErr='accedi per attivarlo';toast('Non collegato: i dati restano sul telefono')}
 export function syUiRetry(){if(!syOn()){toast('Sincronizzazione online non configurata');return}
  if(!syIn()){SYUI.err='';UI.SHEET={k:'syin'};return}
  syncNow('full').then(()=>{toast(SYS.cloud==='ok'?'Sincronizzato ✓':'Sincronizzazione non riuscita: '+(SYS.cloudErr||'errore'));syRender()})}
 /* righe e bottone della card Salvataggio */
 export const syLines=()=>{if(!syOn())return '';const p=syIn()?syPending().length:0;
- return `<div class="mu mt4">${syIn()?'Account: '+esc(SY.email)+(SY.last?' · ultima sincronizzazione '+archWhen(SY.last):'')+(p?' · '+p+(p===1?' modifica in attesa':' modifiche in attesa'):''):'Online: non hai ancora fatto l’accesso'}</div>`};
+ return (SY.conf.length?`<div class="mt4"><b>⚠ ${syConfTxt()}</b></div><div class="grid g1 mt8"><button data-a="syconf">Scegli cosa tenere</button></div>`:'')+`<div class="mu mt4">${syIn()?'Account: '+esc(SY.email)+(SY.last?' · ultima sincronizzazione '+archWhen(SY.last):'')+(p?' · '+p+(p===1?' modifica in attesa':' modifiche in attesa'):''):'Online: non hai ancora fatto l’accesso'}</div>`};
 export const syBtn=()=>syOn()?`<div class="grid g1 mt8"><button data-a="${syIn()?'syout':'syin'}">${syIn()?'Esci dall’account':'☁ Accedi per sincronizzare'}</button></div>`:'';
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */

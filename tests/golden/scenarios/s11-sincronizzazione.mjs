@@ -1,5 +1,6 @@
 // S11 — Sincronizzazione online con il servizio FINTO (richieste vere dal browser, intercettate): accesso con email e password,
-// invio, secondo dispositivo, primo collegamento con dati da entrambe le parti, assenza di rete, uscita. Solo app.
+// scelta al primo collegamento (archivio online vuoto o già con dati), invio, secondo dispositivo, secondo account sullo stesso telefono (archivio separato),
+// conflitto fra due dispositivi con scelta guidata, assenza di rete, uscita. Solo app.
 import { makeRoster, makeState, genGame, gid, BASE_TS } from '../../fixtures/builders.mjs';
 import { createHarness, T0 } from '../lib/harness.mjs';
 
@@ -35,7 +36,8 @@ export default {
     await h.set('#syem', 'non-una-email'); await h.set('#sypwd', 'x'); await h.act('sypw'); await h.snap('email-non-valida');
     await h.set('#syem', email); await h.set('#sypwd', ''); await h.act('sypw'); await h.snap('password-mancante');
     await h.set('#sypwd', 'sbagliata'); await h.act('sypw'); await idle(h); await h.snap('password-errata');
-    await h.set('#sypwd', PW); await h.act('sypw'); await h.until("cloud==='ok'"); await h.snap('collegato-' + await label(h));
+    await h.set('#sypwd', PW); await h.act('sypw'); await h.until("SHEET && SHEET.k === 'sylink'"); await h.snap('primo-collegamento-online-vuoto');   // niente parte prima della scelta
+    await h.act('sylink'); await h.until("cloud==='ok'"); await h.snap('collegato-' + await label(h));
     await h.snap('dati-online-' + [...fake.userDocs(email).keys()].sort().join('+'));
 
     // 3) una modifica parte da sola dopo un attimo
@@ -66,6 +68,11 @@ export default {
     await c.act('sybk'); await sc('tocco-fuori-non-chiude');
     await c.act('sylink'); await c.until("cloud==='ok'"); await sc('uniti-' + await c.page.evaluate(() => `partite-${S.games.length}-giocatori-${S.roster.length}`));
     await c.act('syout'); await sc('uscito-' + await label(c));
+    // 7a) sullo stesso telefono accede un altro account (archivio online vuoto): i dati di quel telefono non partono da soli; si sceglie l'archivio separato
+    fake.addUser('luca@esempio.it', PW); await c.act('syin'); await c.set('#syem', 'luca@esempio.it'); await c.set('#sypwd', PW); await c.act('sypw');
+    await c.until("SHEET && SHEET.k === 'sylink'"); const docsLuca = fake.userDocs('luca@esempio.it').size; await sc('secondo-account-scelta-online-' + docsLuca);
+    await c.act('synew'); await c.until("cloud==='ok'"); await sc('archivio-separato-' + await c.page.evaluate(() => `partite-${S.games.length}-giocatori-${S.roster.length}`) + '-online-luca-' + fake.userDocs('luca@esempio.it').size);
+    await c.act('tab', 'set'); await c.act('syout');
     await merge(h, c); await c.close(); devices.pop();
 
     // 7b) un quarto dispositivo con dati propri sceglie «Non collegare»
@@ -75,7 +82,20 @@ export default {
     const docsPrima = fake.userDocs(email).size; await d.act('synolink'); await sd('non-collegato-' + await label(d) + '-partite-' + await d.page.evaluate(() => S.games.length) + '-online-invariato-' + (fake.userDocs(email).size === docsPrima));
     await merge(h, d); await d.close(); devices.pop();
 
-    // 8) uscita da A e di nuovo «non collegare» non serve: A esce e i dati restano
+    // 8) conflitto: la rosa cambiata su due dispositivi dello stesso account senza che A sappia dell'altro; scelta guidata «Unisci»
+    const e = await createHarness({ target: 'app', syncFake: fake }); devices.push(e); await adv();
+    const se = snapOf(h, e);
+    await e.act('tab', 'set'); await login(e); await e.until("cloud==='ok'");
+    await adv(); await e.act('tab', 'team'); await e.set('#np', 'Da E'); await e.act('add'); await e.act('tab', 'set'); await e.tick(1000); await idle(e);   // E aggiunge un giocatore e lo invia
+    await adv(); await h.act('tab', 'team'); await h.set('#np', 'Da A'); await h.act('add'); await h.act('tab', 'set'); await h.tick(1000); await idle(h); await h.tick(200); await idle(h);   // A aggiunge il suo: online è già cambiato → conflitto
+    await h.snap('conflitto-avviso-' + await h.page.evaluate(() => `${SY.conf.length}-${SY.conf[0] && SY.conf[0].kind}-in-attesa-${syPending().length}`));
+    await h.act('syconf'); await h.snap('conflitto-scelta');
+    await adv(); await h.act('syres', 'merge'); await idle(h); await h.tick(200); await idle(h);
+    await h.snap('conflitto-risolto-giocatori-' + await h.page.evaluate(() => `${S.roster.length}-in-conflitto-${SY.conf.length}-in-attesa-${syPending().length}`));
+    await adv(); await e.act('retrydb'); await idle(e); await se('unione-arrivata-su-E-giocatori-' + await e.page.evaluate(() => S.roster.length));
+    await merge(h, e); await e.close(); devices.pop();
+
+    // 9) uscita da A e di nuovo «non collegare» non serve: A esce e i dati restano
     await h.act('syout'); await h.snap('uscito-dati-restano-' + await label(h) + '-partite-' + await h.page.evaluate(() => S.games.length));
   }
 };

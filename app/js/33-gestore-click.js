@@ -23,7 +23,7 @@ import {backupDl, impApply} from './34a-backup-importa.js';
 import {SYUI} from './34b-sync-rete.js';
 import {skey} from './35-vista-tabella-giocatori.js';
 import {archRestore, archWhen, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
-import {syUiLink, syUiNoLink, syUiOut, syUiPw, syUiRetry} from './36b-sync-pannelli.js';
+import {syUiConf, syUiLink, syUiNew, syUiNoLink, syUiOut, syUiPw, syUiRes, syUiResAll, syUiRetry} from './36b-sync-pannelli.js';
 import {TRK_RV} from './27a-avanzata-modello.js';
 import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
 import {anAct} from './33c-analisi-azioni.js';
@@ -111,6 +111,10 @@ document.addEventListener('click',ev=>{
  else if(a==='syout'){syUiOut()}
  else if(a==='sylink'){syUiLink()}
  else if(a==='synolink'){syUiNoLink()}
+ else if(a==='synew'){syUiNew()}
+ else if(a==='syconf'){syUiConf()}
+ else if(a==='syres'){syUiRes(v)}
+ else if(a==='syresall'){syUiResAll()}
  else if(a==='sybk'){}
  else if(a==='bkdl'){backupDl().then(m=>{toast(m);if(m==='Backup pronto ✓')render()})}
  else if(a==='nfe'){S.nf.ev=v||null;S.nf.day=v?defDay(v):1;{const e1=S.events.find(e=>e.id===v);if(e1&&e1.team&&TM(e1.team)){S.nf.team=e1.team;applyTm(S.nf,TM(e1.team))}applyEv(S.nf,e1)}}

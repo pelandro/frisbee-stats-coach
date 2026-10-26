@@ -98,6 +98,7 @@ function device(fake, { state = null, email = 'anna@esempio.it' } = {}) {
   const d = {
     app,
     async login() { app.ev('SHEET=null'); fake.pw.has(email) || fake.addUser(email, 'password-di-prova-lunga'); await app.ev(`syLoginPw(${JSON.stringify(email)}, 'password-di-prova-lunga')`); },
+    async join() { await d.login(); await d.sync(); if (app.ev('SY.ask')) { await app.ev('syLinkMerge()'); await d.sync(); } },   // il primo collegamento chiede come collegare i dati di questo telefono
     async sync(mode = 'full') { await app.ev(`syncNow(${JSON.stringify(mode)})`); await d.flush(); },
     async flush() { for (let i = 0; i < 6; i++) { const q = app.sb.__q.filter(x => x[1] <= 100); app.sb.__q = app.sb.__q.filter(x => x[1] > 100); if (!q.length) break; for (const [f] of q) await f(); } },
     S: () => app.S(), ev: c => app.ev(c),
@@ -107,13 +108,17 @@ function device(fake, { state = null, email = 'anna@esempio.it' } = {}) {
   return d;
 }
 
-test('conflitto su una partita avanzata: vince la modifica più recente (passaggi compresi), l\'altra resta in una copia di sicurezza, nessun passaggio duplicato o perso', APP_ONLY, async () => {
-  const g = adv(1), fake = new FakeSupabase(), a = device(fake, { state: STATE([g, adv(2)]) }); await a.login(); await a.sync();
-  const b = device(fake); await b.login(); await b.sync();
-  const set = (v, r) => `(()=>{const g=S.games.find(x=>x.id===${JSON.stringify(g.id)});const e=g.points[0].events.filter(x=>x.t==='ps')[${v}];e.r=${JSON.stringify(r)};g.u=Date.now()})()`;
+test('conflitto su una partita avanzata: niente viene sovrascritto, si sceglie; con «Usa quella online» vincono i passaggi dell\'altro, la locale resta in una copia di sicurezza, nessun passaggio duplicato o perso', APP_ONLY, async () => {
+  const g = adv(1), fake = new FakeSupabase(), a = device(fake, { state: STATE([g, adv(2)]) }); await a.join();
+  const b = device(fake); await b.join();
+  const set = (v, r) => `(()=>{const g=S.games.find(x=>x.id===${JSON.stringify(g.id)});const e=g.points[0].events.filter(x=>x.t==='ps')[${v}];e.r=${JSON.stringify(r)}})()`;
   b.edit(set(0, 'p9')); a.edit(set(0, 'p8')); await a.sync('push'); await b.sync('push');
+  assert.equal(b.ev('SY.conf.length'), 1);                                                                       // due versioni diverse: nessuna è stata sovrascritta
+  assert.equal(b.S().games.find(x => x.id === g.id).points[0].events.filter(x => x.t === 'ps')[0].r, 'p9');
+  assert.equal(JSON.parse(JSON.stringify(fake.userDocs('anna@esempio.it').get('g_' + g.id).data)).points[0].events.filter(x => x.t === 'ps')[0].r, 'p8');
+  assert.equal(await b.ev(`syResolve('g_${g.id}','theirs')`), 'ok'); await b.sync();
   const fin = b.S().games.find(x => x.id === g.id), p0 = fin.points[0].events.filter(x => x.t === 'ps')[0];
-  assert.equal(p0.r, 'p8');                                                                                      // vince A (più recente)
+  assert.equal(p0.r, 'p8');                                                                                      // scelta la versione online (di A)
   assert.equal(advCount(fin), advCount(g)); assert.equal(b.S().games.length, 2);
   const safe = b.app.store.get('ult-stats2.presync'); assert.ok(safe);
   assert.equal(JSON.parse(safe).games.find(x => x.id === g.id).points[0].events.filter(x => x.t === 'ps')[0].r, 'p9');   // la versione di B è salva
