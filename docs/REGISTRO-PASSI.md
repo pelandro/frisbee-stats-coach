@@ -393,3 +393,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - Un tocco sul campo, quando non si sa chi ha il disco ma si sa dove è caduto, non lo sposta più (avviso). Per spostarlo c'è il comando «Sposta disco» (`av_mv`, `T.mv` in `UI.T`): senza portatore sposta il punto di presa, con il portatore scelto a mano sposta il punto di partenza del passaggio.
 - «Termina partita»: l'attributo `class` era scritto due volte (il secondo veniva ignorato), quindi mancava il margine e il pulsante stava incollato ai recap. Ora le classi passano da `offA`; il pulsante è rosso pieno (`.endb`), staccato di 32 px. Tolto anche `content-visibility:auto` dai recap (altezze provvisorie sbagliate che facevano comparire riquadri vuoti).
 - Test: `avanzata-tracking.test.mjs` (nuovo caso sul «Sposta disco»).
+
+## Rifiniture: Come si leggono, Vai a, card partita
+- «Come si leggono»: padding orizzontale, così ⓘ e freccia non toccano il bordo.
+- «Vai a» (Dettagli/Generali) e sezioni dell'Analisi: niente blocco unico con sfondo; tasti singoli pieni con ombra (si leggono sopra il contenuto), centrati quando ci stanno, scorrevoli altrimenti.
+- Card partita: tolta la freccia a destra (la card si tocca tutta).

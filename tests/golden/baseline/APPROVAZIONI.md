@@ -1543,3 +1543,33 @@
 **Motivo:** Registrazione avanzata: il disco resta dove è stato difeso (Sposta disco su richiesta) con anteprima del passaggio; Termina partita rosso e staccato dai recap
 - istantanee cambiate o nuove: 17/20
 - 01_inizio, 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-10-26 · s10-memoria-piena
+**Motivo:** Come si leggono con margini; Vai a e sezioni Analisi a tasti singoli e centrati; tolta la freccia dalle card partita
+- istantanee cambiate o nuove: 6/10
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 06_dati-piu-recenti-trovati, 07_tocco-fuori-non-chiude, 08_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 09_di-nuovo-dati-piu-recenti, 10_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** Come si leggono con margini; Vai a e sezioni Analisi a tasti singoli e centrati; tolta la freccia dalle card partita
+- istantanee cambiate o nuove: 1/4
+- 02_partite-dopo-il-ricaricamento
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Come si leggono con margini; Vai a e sezioni Analisi a tasti singoli e centrati; tolta la freccia dalle card partita
+- istantanee cambiate o nuove: 14/67
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 21_nuova-partita-annullata
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Come si leggono con margini; Vai a e sezioni Analisi a tasti singoli e centrati; tolta la freccia dalle card partita
+- istantanee cambiate o nuove: 8/29
+- 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 17_importa-piu-file
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** Come si leggono con margini; Vai a e sezioni Analisi a tasti singoli e centrati; tolta la freccia dalle card partita
+- istantanee cambiate o nuove: 1/4
+- 01_home-migrata
+
+## 2026-10-26 · s9-copie-automatiche
+**Motivo:** Come si leggono con margini; Vai a e sezioni Analisi a tasti singoli e centrati; tolta la freccia dalle card partita
+- istantanee cambiate o nuove: 4/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8
