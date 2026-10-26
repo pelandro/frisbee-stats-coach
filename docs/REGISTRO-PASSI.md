@@ -383,3 +383,7 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - Mappa di calore: palette e tratti come prima del ridisegno (rosa «prese», giallo «huck», nessun contorno).
 - Andamento della partita: resta la versione aggiornata del ridisegno (richiesta dell'utente).
 - Grafici: nel play-by-play e nella legenda del confronto giocatori solo il numero di maglia (`short` in `27e-avanzata-vista-analisi.js`); senza numero, il primo nome.
+
+## Correzione: testi negli SVG e Modifica/Fine di Squadra
+- Nel ridisegno la sostituzione dei corpi di testo aveva portato a 11 px anche i testi dentro gli SVG, che usano le unità del disegno: numeri della heat map, numero del disco nel play-by-play e etichette del radar diventavano giganti. Ripristinati 1,7 / 2,4 / 3,6 e aggiunto `tests/unit/svg-testi.test.mjs`.
+- Squadra: «Modifica» / «Fine» compare anche nella barra in alto quando il titolo grande scorre via (`.nbr` in `10-statistiche.css`, costruito in `32-render.js`).
