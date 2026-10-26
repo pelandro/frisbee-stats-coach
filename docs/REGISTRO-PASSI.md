@@ -336,6 +336,11 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Riepilogo**: «Cosa è cambiato» (1° e 2° half; nelle generali, ultima partita contro le precedenti): hold, break, turnover per meta con valori, denominatori e differenza, in ordine di variazione.
 - **Ridisegno mirato** (`paint` in `32-render.js`): a schermata invariata si sostituiscono solo i blocchi cambiati (il resto di `#app` resta com'era: focus, scorrimenti, animazioni in corso). Gli scenari golden restano identici tranne la posizione di scorrimento (ora quella vera). CSS: tolti i duplicati delle transizioni di pagina e accorciate le ultime animazioni lunghe; il consolidamento generale dei fogli (oltre 100 KB in 17 file) non è stato fatto, per non rischiare l'aspetto.
 
+## Statistiche riorganizzate (richiesta dell'utente; ramo `statistiche-riorganizzate`)
+- **Ogni numero ha una casa**: tolti i doppioni fra Riepilogo, Analisi e Dettagli. Dettagli non ripete più le righe hold/break (ora tessere in Riepilogo e Analisi), il confronto uomo/zona, i turnover per zona di campo, le schede dei passaggi di squadra, le mappe e il confronto giocatori (ora in Analisi: Zona, Turnover, Passaggi, Giocatori); l'andamento delle partite è solo nel Riepilogo. Il confronto fra giocatori ora si vede con ogni partita, non solo con i passaggi registrati.
+- **Grafica**: tessere (valore grande, «x su N») al posto delle righe con barra; i numeri di squadra dei passaggi pure; un solo confronto uomo/zona per il Riepilogo con un solo avviso; «Cosa è cambiato» con i due valori affiancati; filtri in una riga che dice cosa è attivo; barra delle sezioni di Analisi che scorre di lato; heat map e confronto già aperti alla prima visita; definizioni in una legenda per gruppo.
+- **Nessun calcolo cambiato**; aggiunta nel confronto uomo/zona la riga «Turnover avversari causati per meta». Tolti `anHtml`, la scheda «Da guardare» e la nota del filtro.
+
 ## Traguardi raggiunti
 - **M1** (app installabile e offline con dati sul dispositivo): ✅ Fasi 2, 4, 3 e 5, con i dati veri migrati dall'utente.
 - **M2** (sincronizzazione online): ✅ Fase 6, provata dall'utente con il servizio vero.

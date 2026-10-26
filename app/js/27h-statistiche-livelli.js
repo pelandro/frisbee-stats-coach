@@ -1,8 +1,10 @@
 /* ---- Statistiche su tre livelli: Riepilogo · Analisi · Dettagli ----
-   Riepilogo = 6 numeri chiave, l'andamento, cosa è cambiato (+ il confronto uomo/zona quando c'è); Analisi = una sezione alla volta (attacco, difesa, giocatori, zona,
-   turnover, passaggi); Dettagli = la pagina completa di sempre (tabelle, filtri, cronologia, esportazioni: vedi statsHtml e allHtml).
-   I numeri sono quelli del resto dell'app (teamNums, cmpData…): qui si sceglie solo cosa mostrare per primo.
-   Regola: nessuna interpretazione. Ogni indicazione porta i numeri e il denominatore («x su N»); la numerosità del campione è sempre scritta («x su N», «in N mete»). */
+   Ogni numero ha UNA casa. Riepilogo = sei numeri chiave, l'andamento, cosa è cambiato e il confronto uomo/zona in breve. Analisi = una sezione alla volta:
+   Attacco e Difesa (le percentuali complete e le loro definizioni), Giocatori (confronto, Mixed per genere), Zona (confronto completo), Turnover (tipi, dove, half),
+   Passaggi (schede dei passaggi, mappe di calore, play-by-play). Dettagli = tabelle complete (squadra, giocatori, avanzate), linee, cronologia, esportazioni (vedi statsHtml e allHtml).
+   I numeri sono quelli del resto dell'app (teamNums, cmpData…): qui si sceglie solo dove mostrarli.
+   Regola: nessuna interpretazione. Ogni valore porta il denominatore («x su N», «in N mete»). */
+import {OPEN} from './26-filtri.js';
 import {UI} from './00a-stato.js';
 import {dec} from './01-util.js';
 import {isEnd, pct, sc} from './05-helper-partita.js';
@@ -10,22 +12,25 @@ import {teamNums} from './07-statistiche.js';
 import {chW, tsg} from './08-vista-home.js';
 import {seasonHtml} from './18-vista-andamento.js';
 import {cmpHtml, genCard, locData, locHtml} from './27-statistiche-avanzate.js';
+import {anCmpHtml} from './27e-avanzata-vista-analisi.js';
 import {trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
-import {ptable} from './35-vista-tabella-giocatori.js';
+import {CHD} from './30-icone-navigazione.js';
 
 export const LOW = 5;   /* sotto questo numero di mete il confronto uomo/zona porta un avviso */
 export const LV_NAMES = [['r', 'Riepilogo'], ['a', 'Analisi'], ['d', 'Dettagli']];
 export const AN_SECS = [['at', 'Attacco'], ['di', 'Difesa'], ['gi', 'Giocatori'], ['zo', 'Zona'], ['to', 'Turnover'], ['pa', 'Passaggi']];
-const LV_CTX = {ao: 'attacco vs uomo', az: 'attacco vs zona', do: 'noi a uomo', dz: 'noi a zona'};
-const NOTE = {r: 'Pochi numeri chiave, l’andamento e i punti da guardare', a: 'Una sezione alla volta: attacco, difesa, giocatori, zona, turnover, passaggi', d: 'Tabelle complete, filtri, cronologia ed esportazioni'};
+const NOTE = {r: 'I numeri chiave, l’andamento e cosa è cambiato', a: 'Una sezione alla volta: attacco, difesa, giocatori, zona, turnover, passaggi', d: 'Tabelle complete, cronologia ed esportazioni'};
 const mete = n => n + (n === 1 ? ' meta' : ' mete');
 const cell = (a, b) => b ? a + '/' + b + ' (' + pct(a, b) + ')' : '–';
 const sign = d => (d > 0 ? '+' : d < 0 ? '−' : '') + dec(Math.abs(d), 2);
-/* riga con barra: x su N */
-const kpi = (l, s, a, b) => { const p = b ? Math.round(a / b * 100) : null;
-  return `<div class="kpi"><div class="kl">${l}<small>${s}</small></div><div class="kv"><b>${p == null ? '–' : p + '%'}</b><span>${b ? a + ' su ' + b : 'nessun dato'}</span></div><div class="bar"><i style="width:${p || 0}%"></i></div></div>`; };
-/* riga senza barra: x per meta */
-const per = (l, s, a, b) => `<div class="kpi"><div class="kl">${l}<small>${s}</small></div><div class="kv"><b>${b ? dec(a / b, 2) : '–'}</b><span>${b ? a + ' in ' + mete(b) : 'nessun dato'}</span></div></div>`;
+/* tessere dei numeri: valore grande e, sotto, «x su N» (o «x in N mete»); niente barre. Le definizioni stanno in una legenda sotto il gruppo */
+const tile = (l, v, s) => `<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div><div class="ks">${s}</div></div>`;
+const kpi = (l, a, b) => tile(l, b ? Math.round(a / b * 100) + '%' : '–', b ? a + ' su ' + b : 'nessun dato');
+const per = (l, a, b) => tile(l, b ? dec(a / b, 2) : '–', b ? a + ' in ' + mete(b) : 'nessun dato');
+const tiles = h => `<div class="kts">${h}</div>`;
+const legend = (k, t) => `<div class="lgr"><button class="lgb" data-a="open" data-v="${k}" aria-expanded="${!!OPEN[k]}">ⓘ Come si leggono${CHD}</button></div>${OPEN[k] ? `<div class="legend mu">${t}</div>` : ''}`;
+/* la prima volta che si entra in una sezione la scheda principale è già aperta (poi la scelta resta quella dell'utente) */
+const firstOpen = (k, key) => { if (!UI.LVI[k]) { UI.LVI[k] = 1; OPEN[key] = true; } };
 const sub = (nc, f) => teamNums(Object.assign({}, nc, {points: nc.points.filter(f), cur: null}));
 
 /* ---- barra dei livelli e filtro attivo ---- */
@@ -33,13 +38,6 @@ export function lvBar() {
   const cur = UI.LV || 'r';
   return `<div class="vbar"><div class="segc" role="tablist" aria-label="Livello di dettaglio">${LV_NAMES.map(([k, l]) => `<button data-a="lv" data-v="${k}" role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}">${l}</button>`).join('')}</div></div><div class="mu vbn">${NOTE[cur]}</div><span id="lvtop"></span>`;
 }
-/* i filtri (periodo, contesto) restano attivi anche fuori da Dettagli: lo si dice, con il modo di toglierli */
-export function lvFilterNote() {
-  if (UI.PER === 'all' && UI.CTX === 'all') return '';
-  const lab = [UI.PER === 'h1' ? '1° half' : UI.PER === 'h2' ? '2° half' : '', LV_CTX[UI.CTX] || ''].filter(Boolean).join(' · ');
-  return `<div class="card warnc" role="status"><b>Filtro attivo: ${lab}</b><div class="mu mt4">I numeri qui sotto contano solo queste mete.</div><button class="big mt8" data-a="fclr">Togli il filtro</button></div>`;
-}
-
 /* ---- andamento di una partita: differenza punti dopo ogni meta, parziali, serie più lunghe ---- */
 export function trendData(g) {
   const P = g.points.filter(isEnd); if (P.length < 2) return null;
@@ -60,7 +58,7 @@ function lvTrend(g) {
   const hl = hx == null ? '' : `<line x1="${hx}" x2="${hx}" y1="8" y2="${H - 20}" stroke="currentColor" stroke-dasharray="3 4" opacity=".35"/>`;
   const ser = [T.win && T.win.len >= 2 ? `${T.win.len} mete segnate di fila (dalla ${T.win.a}ª alla ${T.win.b}ª)` : '', T.lose && T.lose.len >= 2 ? `${T.lose.len} subite di fila (dalla ${T.lose.a}ª alla ${T.lose.b}ª)` : ''].filter(Boolean);
   return `<h2>Andamento della partita</h2><div class="card"><b>Differenza punti dopo ogni meta</b><svg class="chart mt4" viewBox="0 0 ${W} ${H}"><line x1="${L0}" x2="${W - R0}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".3"/>${hl}<polyline points="${pts}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xl}${yl}</svg>
-  <div class="mu fs13 mt6">Noi ${T.u} · Loro ${T.t} dopo ${mete(N)}${T.half ? ` · 1° half ${T.half.u1}–${T.half.t1} · 2° half ${T.half.u2}–${T.half.t2}` : ''}${ser.length ? '<br>Serie più lunghe: ' + ser.join(' · ') : ''}</div><div class="mu fs12 mt4">Sopra lo zero stiamo vincendo. Verde = meta segnata, rosso = subita${T.half ? '; la linea tratteggiata è l’half' : ''}.</div></div>`;
+  <div class="mu fs13 mt6">Noi ${T.u} · Loro ${T.t} dopo ${mete(N)}${T.half ? ` · 1° half ${T.half.u1}–${T.half.t1} · 2° half ${T.half.u2}–${T.half.t2}` : ''}${ser.length ? '<br>Serie più lunghe: ' + ser.join(' · ') : ''}</div><div class="mu fs12 mt4">Sopra lo zero siamo in vantaggio · verde = meta segnata, rosso = subita${T.half ? ' · tratteggio = half' : ''}.</div></div>`;
 }
 
 /* ---- uomo / zona ---- */
@@ -69,17 +67,20 @@ export function zoneSplit(nc) {
 }
 const tpm = (x, m) => m ? dec(x / m, 2) + ' <span class="mu">(' + x + ' in ' + mete(m) + ')</span>' : '–';
 const zrow = (l, a, b) => `<tr><td>${l}</td><td>${a}</td><td>${b}</td></tr>`;
-/* kind 'a' = il nostro attacco contro la difesa avversaria a uomo o a zona · 'd' = la nostra difesa a uomo o a zona */
-function zoneBlock(Z, kind) {
+/* kind 'a' = il nostro attacco contro la difesa avversaria a uomo o a zona · 'd' = la nostra difesa a uomo o a zona. Ritorna la tabella e se uno dei due campioni è piccolo */
+function zoneTable(Z, kind) {
   const att = kind === 'a', x = att ? Z.ao : Z.dm, y = att ? Z.az : Z.dz, nx = att ? x.no : x.nd, ny = att ? y.no : y.nd;
-  if (!ny) return '';
+  if (!ny) return null;
   const rows = [zrow(att ? 'Mete in attacco' : 'Mete in difesa', nx, ny),
-    att ? zrow('Turnover nostri per meta', tpm(x.tot, nx), tpm(y.tot, ny)) : zrow('Turnover avversari che causiamo per meta <small>(difese + errori avversari)</small>', tpm(x.df + x.oe, nx), tpm(y.df + y.oe, ny)),
+    att ? zrow('Turnover nostri per meta', tpm(x.tot, nx), tpm(y.tot, ny)) : zrow('Turnover avversari causati per meta', tpm(x.df + x.oe, nx), tpm(y.df + y.oe, ny)),
     att ? zrow('Hold', cell(x.hold, x.no), cell(y.hold, y.no)) : zrow('Break', cell(x.brk, x.nd), cell(y.brk, y.nd))].join('');
-  const warn = nx < LOW || ny < LOW ? `<div class="mu fs12 mt4"><b>Meno di ${LOW} mete in una delle due colonne</b>: con una meta in più i numeri possono cambiare molto.</div>` : '';
-  return `<div class="card"><b>${att ? 'Il nostro attacco: contro uomo e contro zona' : 'La nostra difesa: a uomo e a zona'}</b><div class="wrap mt6"><table class="cmp"><tr><th></th><th>${att ? 'Vs uomo' : 'Noi a uomo'}</th><th>${att ? 'Vs zona' : 'Noi a zona'}</th></tr>${rows}</table></div>${warn}</div>`;
+  return {low: nx < LOW || ny < LOW, h: `<b>${att ? 'Il nostro attacco' : 'La nostra difesa'}</b><div class="wrap mt6 mb12"><table class="cmp"><tr><th></th><th>${att ? 'Vs uomo' : 'A uomo'}</th><th>${att ? 'Vs zona' : 'A zona'}</th></tr>${rows}</table></div>`};
 }
-const zoneHint = '<p class="mu fs13 hint">Per confrontare uomo e zona, scegli “Zona” nelle mete in cui viene usata.</p>';
+/* il confronto in breve (Riepilogo): attacco e difesa in un'unica scheda, con un solo avviso sul campione */
+function zoneCard(Z) {
+  const T = [zoneTable(Z, 'a'), zoneTable(Z, 'd')].filter(Boolean);
+  return T.length ? `<div class="card">${T.map(t => t.h).join('')}${T.some(t => t.low) ? `<div class="mu fs12"><b>Meno di ${LOW} mete in una delle due colonne</b>: con una meta in più i numeri possono cambiare molto.</div>` : ''}</div>` : '';
+}
 
 /* ---- cosa è cambiato: due periodi a confronto (1° e 2° half; oppure ultima partita e quelle prima) ----
    Per ogni misura: i due valori, ognuno con il suo «x su N», e la differenza. Ordine: dalla variazione relativa più grande. Niente soglie né giudizi. */
@@ -109,22 +110,21 @@ function changesHtml(b, agg) {
   const R = changeRows(P); if (!R.length) return '';
   const v = (r, x) => r.unit === 'pp' ? Math.round(x * 100) + '%' : dec(x, 2), dd = r => r.unit === 'pp' ? (r.d > 0 ? '+' : r.d < 0 ? '−' : '') + Math.abs(Math.round(r.d * 100)) + ' punti' : sign(r.d);
   const arrow = r => r.d > 0 ? '▲' : r.d < 0 ? '▼' : '=';
-  return `<h2>Cosa è cambiato</h2><div class="card">${R.map(r => `<div class="crit"><div><b>${r.t}</b><div>${la} ${v(r, r.ua)} <span class="mu">(${r.fa})</span> → ${lb} ${v(r, r.ub)} <span class="mu">(${r.fb})</span></div></div><div><b>${arrow(r)} ${dd(r)}</b></div></div>`).join('')}<div class="mu fs12 mt8">${la}: ${mete(P.ma)} · ${lb}: ${mete(P.mb)}. In ordine di variazione; le differenze con poche mete cambiano molto con una meta in più.</div></div>`;
+  const col = (l, x, f) => `<span><small>${l}</small><b>${x}</b><em>${f}</em></span>`;
+  return `<h2>Cosa è cambiato</h2><div class="card">${R.map(r => `<div class="chg"><div class="chh"><b>${r.t}</b><b class="chd">${arrow(r)} ${dd(r)}</b></div><div class="chv">${col(la, v(r, r.ua), r.fa)}<i>→</i>${col(lb, v(r, r.ub), r.fb)}</div></div>`).join('')}<div class="mu fs12 mt8">${la}: ${mete(P.ma)} · ${lb}: ${mete(P.mb)}.</div></div>`;
 }
 
 /* ---- Riepilogo ---- */
 /* b = partita (o somma di più partite) già filtrata · nc = come b ma senza il filtro uomo/zona (per il confronto) · agg = true per le statistiche generali */
 export function lvSummary(b, nc, agg) {
   const n = teamNums(b), m = n.no + n.nd;
-  if (!m) return `<div class="card"><div class="mu">Nessuna meta in questa selezione: tocca “Togli il filtro” o registra una meta.</div></div>`;
-  const kpis = kpi('Hold', 'mete segnate partendo in attacco', n.hold, n.no) + kpi('Break', 'mete segnate partendo in difesa', n.brk, n.nd) + kpi('Clean hold', 'hold senza turnover', n.cl, n.hold)
-    + kpi('Break chance convertite', 'occasioni di break trasformate in goal', n.brk, n.bc) + per('Turnover per meta', 'nostri, su tutte le mete', n.tot, m) + per('Difese per meta', 'nostre, su tutte le mete', n.df, m);
-  const Z = zoneSplit(nc), zb = zoneBlock(Z, 'a') + zoneBlock(Z, 'd');
-  return `<h2 id="rsh">Numeri chiave</h2><div class="card">${kpis}<div class="mu fs12 mt8">${mete(m)} ${m === 1 ? 'giocata' : 'giocate'} (${n.no} in attacco · ${n.nd} in difesa).</div></div>`
+  if (!m) return `<div class="card"><div class="mu">Nessuna meta in questa selezione: togli il filtro o registra una meta.</div></div>`;
+  const kp = kpi('Hold', n.hold, n.no) + kpi('Break', n.brk, n.nd) + kpi('Clean hold', n.cl, n.hold) + kpi('Break chance convertite', n.brk, n.bc) + per('Turnover per meta', n.tot, m) + per('Difese per meta', n.df, m);
+  const Z = zoneSplit(nc), zb = zoneCard(Z);
+  return `<h2 id="rsh">Numeri chiave</h2><div class="card">${tiles(kp)}<div class="mu fs12 mt8">${mete(m)} ${m === 1 ? 'giocata' : 'giocate'} (${n.no} in attacco · ${n.nd} in difesa).</div>${legend('lgk', 'Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean hold = hold senza turnover · Break chance convertite = occasioni di break trasformate in goal · Turnover per meta = i nostri turnover su tutte le mete · Difese per meta = le nostre difese su tutte le mete.')}</div>`
     + (agg ? seasonHtml() : lvTrend(b))
     + changesHtml(b, agg)
-    + (Z.any && zb ? `<h2>Contro zona o contro uomo?</h2>${zb}` : '')
-    + (Z.any && zb ? '' : zoneHint)
+    + (zb ? `<h2>Contro zona o contro uomo?</h2>${zb}` : '')
     + `<div class="grid g1 mt8"><button data-a="lv" data-v="a">Apri l’Analisi</button></div>`;
 }
 
@@ -134,39 +134,41 @@ const turnRows = (n) => {
   if (rest > 0) R.push(['Altro / non indicato', rest]);
   return R.map(r => `<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${pct(r[1], n.tot)}</td></tr>`).join('');
 };
-function secAttack(b, nc) {
-  const n = teamNums(b), O = sub(b, p => p.type === 'O'), Z = zoneSplit(nc);
-  return `<div class="card">${kpi('Hold', 'mete segnate partendo in attacco', n.hold, n.no)}${kpi('Clean hold sugli hold', 'hold senza turnover', n.cl, n.hold)}${kpi('Clean hold sulle mete in attacco', 'mete in attacco chiuse in goal senza turnover', n.cl, n.no)}${per('Turnover per meta in attacco', 'solo nelle mete partite in attacco', O.tot, O.no)}</div>${zoneBlock(Z, 'a') || (Z.any ? '' : zoneHint)}`;
+function secAttack(b) {
+  const n = teamNums(b), O = sub(b, p => p.type === 'O');
+  return `<div class="card">${tiles(kpi('Hold', n.hold, n.no) + kpi('Clean hold sugli hold', n.cl, n.hold) + kpi('Clean hold sulle mete in attacco', n.cl, n.no) + per('Turnover per meta in attacco', O.tot, O.no))}${legend('lga', 'Hold = mete segnate partendo in attacco · Clean hold sugli hold = hold chiusi senza turnover · Clean hold sulle mete in attacco = mete in attacco chiuse in goal senza turnover (stessi goal, denominatore diverso) · Turnover per meta in attacco = solo le mete partite in attacco (nel Riepilogo: tutte le mete). Il confronto con la difesa a zona è nella sezione Zona.')}</div>`;
 }
-function secDefence(b, nc) {
-  const n = teamNums(b), D = sub(b, p => p.type === 'D'), Z = zoneSplit(nc);
-  return `<div class="card">${kpi('Break', 'mete segnate partendo in difesa', n.brk, n.nd)}${kpi('Break chance convertite', 'occasioni di break trasformate in goal', n.brk, n.bc)}${per('Break chance per meta', 'occasioni avute nelle mete partite in difesa', n.bc, n.nd)}${kpi('Pull dentro', 'pull finiti in campo', n.pin, n.pl)}${per('Difese per meta in difesa', 'solo nelle mete partite in difesa', D.df, D.nd)}<div class="mu fs13 mt8">Difese: ${n.df} (tuffo ${n.tf} · stall out ${n.sd}) · errori avversari ${n.oe}</div></div>${zoneBlock(Z, 'd') || (Z.any ? '' : zoneHint)}`;
+function secDefence(b) {
+  const n = teamNums(b), D = sub(b, p => p.type === 'D');
+  return `<div class="card">${tiles(kpi('Break', n.brk, n.nd) + kpi('Break chance convertite', n.brk, n.bc) + kpi('Break chance convertite per meta', n.brk, n.bcp) + per('Break chance per meta', n.bc, n.nd) + kpi('Pull dentro', n.pin, n.pl) + per('Difese per meta in difesa', D.df, D.nd))}<div class="mu fs13 mt8">Difese ${n.df} (tuffo ${n.tf} · stall out ${n.sd}) · errori avversari ${n.oe}</div>${legend('lgd', 'Break = mete segnate partendo in difesa · Break chance convertite = occasioni di break trasformate in goal · per meta = mete segnate su mete con almeno una break chance (più occasioni nella stessa meta contano una) · Break chance per meta = occasioni avute nelle mete partite in difesa · Pull dentro = pull finiti in campo · Difese per meta in difesa = solo le mete partite in difesa (nel Riepilogo: tutte le mete).')}</div>`;
 }
 function secPlayers(b) {
-  return `${ptable(b, false, false, false)}${genCard(b)}<p class="mu fs13 hint">Le colonne avanzate e la tabella dei passaggi per giocatore sono in Dettagli.</p>`;
+  firstOpen('gi', 'ancp');
+  return `${anCmpHtml(b)}${genCard(b)}<div class="grid g1 mt8"><button data-a="lv" data-v="d">Tabella completa per giocatore: Dettagli</button></div>`;
 }
 function secZone(nc) {
   const Z = zoneSplit(nc);
   if (!Z.any) return `<div class="card"><b>Nessuna meta segnata come “Zona”</b><div class="mu mt4">Per confrontare uomo e zona, scegli “Zona” nelle mete in cui viene usata: il confronto compare qui da solo.</div></div>`;
-  return `<div class="mu fs13 hint">Mete: attacco vs uomo ${Z.ao.no} · vs zona ${Z.az.no} · noi a uomo ${Z.dm.nd} · noi a zona ${Z.dz.nd}</div>${zoneBlock(Z, 'a')}${zoneBlock(Z, 'd')}<h2>Confronto completo</h2>${cmpHtml(nc)}`;
+  return `<div class="mu fs13 hint">Mete: attacco vs uomo ${Z.ao.no} · vs zona ${Z.az.no} · noi a uomo ${Z.dm.nd} · noi a zona ${Z.dz.nd}${[Z.ao.no, Z.az.no, Z.dm.nd, Z.dz.nd].some(v => v > 0 && v < LOW) ? `. <b>Meno di ${LOW} mete in un confronto</b>: con una meta in più i numeri possono cambiare molto.` : ''}</div>${cmpHtml(nc)}`;
 }
 function secTurnover(b) {
-  const n = teamNums(b), m = n.no + n.nd, lh = locData(b).k ? locHtml(b) : '';
+  const n = teamNums(b), m = n.no + n.nd, lk = locData(b).k;
   if (!n.tot) return `<div class="card"><b>Nessun turnover registrato</b><div class="mu mt4">${mete(m)} giocate in questa selezione.</div></div>`;
   let half = '';
   if (UI.PER === 'all' && b.half != null && b.half > 0 && b.half < b.points.length) {
     const h1 = teamNums(Object.assign({}, b, {points: b.points.slice(0, b.half), cur: null})), h2 = teamNums(Object.assign({}, b, {points: b.points.slice(b.half), cur: null})), m1 = h1.no + h1.nd, m2 = h2.no + h2.nd;
     half = `<div class="card"><b>Nei due half</b><div class="wrap mt6"><table class="cmp"><tr><th></th><th>1° half</th><th>2° half</th></tr>${zrow('Turnover per meta', tpm(h1.tot, m1), tpm(h2.tot, m2))}</table></div>${m1 < LOW || m2 < LOW ? `<div class="mu fs12 mt4"><b>Meno di ${LOW} mete in un half</b></div>` : ''}</div>`;
   }
-  return `<div class="card">${per('Turnover per meta', 'nostri, su tutte le mete', n.tot, m)}<b style="display:block;margin:10px 0 4px">Per tipo</b><div class="wrap"><table class="cmp"><tr><th></th><th>Turnover</th><th>Sul totale (${n.tot})</th></tr>${turnRows(n)}</table></div></div>${lh}${half}${zoneSplit(b).any ? `<p class="mu fs13 hint">Il confronto fra uomo e zona è nella sezione Zona.</p>` : ''}`;
+  return `<div class="card">${tiles(per('Turnover per meta', n.tot, m))}<b style="display:block;margin:12px 0 4px">Per tipo</b><div class="wrap"><table class="cmp"><tr><th></th><th>Turnover</th><th>Sul totale (${n.tot})</th></tr>${turnRows(n)}</table></div></div>${lk ? locHtml(b) : '<p class="mu fs13 hint">Per vedere dove perdete il disco, indica centro campo o meta quando registri un turnover.</p>'}${half}`;
 }
 function secPasses(b) {
+  firstOpen('pa', 'anhm');
   const h = trkStatsHtml(b);
-  return h || `<div class="card"><b>Nessun passaggio registrato</b><div class="mu mt4">Scegli la registrazione Avanzata quando crei la partita: qui compariranno i lanci, le mappe e le sequenze.</div></div>`;
+  return h || `<div class="card"><b>Nessun passaggio registrato</b><div class="mt4 mu">Scegli la registrazione Avanzata quando crei la partita: qui compariranno i lanci, le mappe e le sequenze.</div></div>`;
 }
 export function lvAnalysis(b, nc) {
   const cur = AN_SECS.some(s => s[0] === UI.LVS) ? UI.LVS : 'at';
-  const chips = `<div class="chips lvc" role="tablist" aria-label="Sezione dell’analisi">${AN_SECS.map(([k, l]) => `<button class="chip${cur === k ? ' on' : ''}" role="tab" aria-selected="${cur === k}" data-a="lvs" data-v="${k}">${l}</button>`).join('')}</div>`;
-  const body = cur === 'at' ? secAttack(b, nc) : cur === 'di' ? secDefence(b, nc) : cur === 'gi' ? secPlayers(b) : cur === 'zo' ? secZone(nc) : cur === 'to' ? secTurnover(b) : secPasses(b);
+  const chips = `<nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">${AN_SECS.map(([k, l]) => `<button class="chip${cur === k ? ' on' : ' alt'} sm" role="tab" aria-selected="${cur === k}" data-a="lvs" data-v="${k}">${l}</button>`).join('')}</nav>`;
+  const body = cur === 'at' ? secAttack(b) : cur === 'di' ? secDefence(b) : cur === 'gi' ? secPlayers(b) : cur === 'zo' ? secZone(nc) : cur === 'to' ? secTurnover(b) : secPasses(b);
   return `${chips}<div class="lvb">${body}</div>`;
 }

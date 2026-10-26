@@ -60,6 +60,7 @@ export const UI = {
   SHOWX: false,
   LV: 'r',
   LVS: 'at',
+  LVI: {},
   CONALL: false,
   SELOPEN: false,
   ADVGO: false,

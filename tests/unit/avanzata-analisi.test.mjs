@@ -123,7 +123,7 @@ const load = games => app.setS({ roster: ros, games, events: [], teams: [], gid:
 const J = code => JSON.parse(app.ev('JSON.stringify(' + code + ')'));
 const reset = () => { app.ev('UI.AN.hk="arr";UI.AN.hw=null;UI.AN.pi=0;UI.AN.st=0;UI.AN.play=false;UI.AN.cp=[];UI.AN.cm="b";UI.T.o="r";["anhm","anpb","ancp"].forEach(k=>{delete OPEN[k]})'); };
 const act = (a, v, withGame = true) => app.ev(`anAct(${JSON.stringify(a)},${JSON.stringify(v)},${withGame ? 'G()' : 'null'})`);
-const hh = () => app.ev('anHtml(G())');
+const hh = () => app.ev('(anMapsHtml(G())+anCmpHtml(G()))');
 
 test('azioni: tipo di mappa, giocatore (si toglie toccandolo di nuovo), meta, passi, confronto (al massimo 4, il più vecchio esce)', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset();
@@ -151,7 +151,7 @@ test('riproduzione: un passo per scatto fino alla fine; si ferma da sola; ripart
 });
 
 test('schede: compaiono solo con possessi tracciati; chiuse non mostrano nulla; le partite semplici non cambiano', APP_ONLY, () => {
-  load([mkG('g2', [pt('O', [E.goal('a', 'b', 'n')], null)])]); reset(); assert.equal(hh(), '');
+  load([mkG('g2', [pt('O', [E.goal('a', 'b', 'n')], null)])]); reset(); assert.equal(app.ev('anMapsHtml(G())'), ''); assert.match(app.ev('anCmpHtml(G())'), /Confronto giocatori/);   // senza passaggi: niente mappe, ma il confronto fra giocatori c'è
   load([mkG('g1', G1.points)]); reset();
   const h = hh();
   ['anhm', 'anpb', 'ancp'].forEach(k => assert.match(h, new RegExp(`data-a='open' data-v='${k}' aria-expanded="false"`)));
@@ -207,8 +207,8 @@ test('play-by-play: elenco delle mete, testo di ogni passo, passi futuri attenua
 
 test('play-by-play: nelle statistiche generali la voce non c\'è (solo dalla singola partita)', APP_ONLY, () => {
   load([mkG('g1', G1.points), mkG('g2', G1.points)]); reset(); app.ev('OPEN.anpb=true');
-  const h = app.ev('anHtml(agg())'); assert.doesNotMatch(h, /Play-by-play/); assert.match(h, /Heat map/); assert.match(h, /Confronto giocatori/);
-  load([mkG('g1', G1.points)]); reset(); assert.match(app.ev('anHtml(G())'), /Play-by-play/);
+  const h = app.ev('(anMapsHtml(agg())+anCmpHtml(agg()))'); assert.doesNotMatch(h, /Play-by-play/); assert.match(h, /Heat map/); assert.match(h, /Confronto giocatori/);
+  load([mkG('g1', G1.points)]); reset(); assert.match(app.ev('(anMapsHtml(G())+anCmpHtml(G()))'), /Play-by-play/);
 });
 
 test('radar del giocatore rispetto ai compagni: sulla partita singola o sulle partite incluse; scala dal migliore dei compagni, media degli altri, posto in classifica', APP_ONLY, () => {

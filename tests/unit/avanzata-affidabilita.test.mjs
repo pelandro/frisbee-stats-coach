@@ -59,7 +59,7 @@ test('file ostile: campi avanzati con testi pericolosi o valori assurdi si ripul
   const e = gg.points[0].events.filter(x => x.t === 'ps'); assert.equal(e[0].c, undefined); assert.equal(e[1].y, undefined); assert.equal(e[4].c, undefined); assert.equal(e[4].y, undefined);   // coordinate e tipo non validi si tolgono, il passaggio resta
   app.ev(`S.gid=S.games[0].id;S.tab='stats';UI.AN.hk='dep'`);
   for (const k of ['anhm', 'anpb', 'ancp', 'anld', 'anrt', 'anex']) app.ev(`OPEN[${JSON.stringify(k)}]=true`);
-  const h = app.ev('anHtml(G())') + app.ev('trkStatsHtml(G())') + app.ev('advHtml(G())'); assert.doesNotMatch(h, /<(img|script|svg\s+onload)\b/i); assert.doesNotMatch(h, /\sonerror=/);
+  const h = app.ev('(anMapsHtml(G())+anCmpHtml(G()))') + app.ev('trkStatsHtml(G())') + app.ev('advHtml(G())'); assert.doesNotMatch(h, /<(img|script|svg\s+onload)\b/i); assert.doesNotMatch(h, /\sonerror=/);
   for (const k of ['sta', 'eve', 'pas', 'pos', 'jso']) { app.ev('globalThis.__sv=null;saveFile=function(n,b){globalThis.__sv={n,b};return Promise.resolve({status:"downloaded"})}'); app.ev(`anAct("an_ex",${JSON.stringify(k)},G())`); assert.ok(app.sb.__sv, 'esportazione ' + k); }
 });
 
@@ -139,7 +139,7 @@ test('100 partite avanzate (28 mete, id reali): lettura, statistiche, analisi ed
   const R = lap('statistiche dei passaggi (100 partite)', () => J(app.ev('trkStatAll(S.games)')));
   assert.ok(R.T.tc > 1000);
   lap('statistiche generali di sempre', () => app.ev('stats(agg())'));
-  const h1 = lap('analisi: tutte le sezioni aperte', () => { for (const k of ['anhm', 'anpb', 'ancp', 'anld', 'anrt', 'anex']) app.ev(`OPEN[${JSON.stringify(k)}]=true`); app.ev(`UI.PER='all';UI.CTX='all';S.gid=null;S.tab='all'`); return app.ev('anHtml(agg())'); });
+  const h1 = lap('analisi: tutte le sezioni aperte', () => { for (const k of ['anhm', 'anpb', 'ancp', 'anld', 'anrt', 'anex']) app.ev(`OPEN[${JSON.stringify(k)}]=true`); app.ev(`UI.PER='all';UI.CTX='all';S.gid=null;S.tab='all'`); return app.ev('(anMapsHtml(agg())+anCmpHtml(agg()))'); });
   assert.ok(h1.length > 1000);
   const exp = k => { app.ev('globalThis.__sv=null;saveFile=function(n,b){globalThis.__sv={n,b};return Promise.resolve({status:"downloaded"})}'); const t0 = performance.now(); app.ev(`anAct("an_ex",${JSON.stringify(k)},null)`); t['esporta ' + k] = Math.round(performance.now() - t0); return app.sb.__sv; };
   const pas = exp('pas'), jso = exp('jso'); exp('sta'); exp('eve'); exp('pos');

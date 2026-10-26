@@ -40,24 +40,21 @@
 <button data-a="lv" data-v="d" role="tab" aria-selected="true" class="on">Dettagli</button>
 </div>
 </div>
-<div class="mu vbn">Tabelle complete, filtri, cronologia ed esportazioni</div>
+<div class="mu vbn">Tabelle complete, cronologia ed esportazioni</div>
 <span id="lvtop">
 </span>
-<div class="card">
-<div class="mu mb6">Periodo</div>
-<div class="row segc">
-<button data-a="per" data-v="all" class="on">Tutta</button>
-<button data-a="per" data-v="h1" class="">1° half</button>
-<button data-a="per" data-v="h2" class="">2° half</button>
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="false">
+<span>Filtri <small class="mu">nessuno</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
 </div>
 </div>
-<div class="mb6">
-<div class="segc" role="tablist" aria-label="Vista statistiche">
-<button data-a="view" data-v="b" role="tab" aria-selected="false" class="">Base</button>
-<button data-a="view" data-v="a" role="tab" aria-selected="true" class="on">Avanzate</button>
-</div>
-</div>
-<div class="mu vbn">Base + statistiche avanzate in fondo alla pagina</div>
 <nav class="secx" aria-label="Vai a">
 <button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
 <button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
@@ -69,79 +66,7 @@
 </nav>
 <h2 id="sqh">Squadra</h2>
 <div class="card">
-<div class="kpi">
-<div class="kl">Break<small>mete segnate partendo in difesa</small>
-</div>
-<div class="kv">
-<b>67%</b>
-<span>2 su 3</span>
-</div>
-<div class="bar">
-<i style="width:67%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite<small>occasioni di break trasformate in goal</small>
-</div>
-<div class="kv">
-<b>67%</b>
-<span>2 su 3</span>
-</div>
-<div class="bar">
-<i style="width:67%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite per meta<small>mete segnate su mete con almeno una break chance (più occasioni in una meta contano una)</small>
-</div>
-<div class="kv">
-<b>100%</b>
-<span>2 su 2</span>
-</div>
-<div class="bar">
-<i style="width:100%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Hold<small>mete segnate partendo in attacco</small>
-</div>
-<div class="kv">
-<b>100%</b>
-<span>2 su 2</span>
-</div>
-<div class="bar">
-<i style="width:100%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Clean hold<small>senza turnover, sugli hold</small>
-</div>
-<div class="kv">
-<b>50%</b>
-<span>1 su 2</span>
-</div>
-<div class="bar">
-<i style="width:50%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Pull dentro<small>pull finiti in campo</small>
-</div>
-<div class="kv">
-<b>100%</b>
-<span>3 su 3</span>
-</div>
-<div class="bar">
-<i style="width:100%">
-</i>
-</div>
-</div>
-<div class="mini">
+<div class="mini nomt">
 <div>
 <span>Mete giocate</span>
 <b>5</b>
@@ -331,6 +256,13 @@
 </button>
 <span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
 </div>
+<div class="mb6">
+<div class="segc" role="tablist" aria-label="Vista statistiche">
+<button data-a="view" data-v="b" role="tab" aria-selected="false" class="">Base</button>
+<button data-a="view" data-v="a" role="tab" aria-selected="true" class="on">Avanzate</button>
+</div>
+</div>
+<div class="mu vbn">Aggiunge le colonne avanzate e la tabella dei passaggi per giocatore</div>
 <div class="advwrap">
 <h2 class="advh" id="advtop">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -607,274 +539,6 @@
 </button>
 </div>
 <div class="legend mu">Mete reg. = mete con passaggi registrati in cui era in campo · Tocchi = ricezioni + riprese del disco · Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è ~14 %) · Lanci = completati/tentati (il passaggio dell'assist conta) · Compl. = completati / tentati · Ric. = ricezioni · Drop = lanci diretti a lui non presi · Presa = ricezioni / (ricezioni + drop) · Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta) · Avanz. = avanzamento medio dei soli lanci completati con posizione: i metri guadagnati verso la end zone che attacchiamo (un lancio laterale vale 0, uno indietro è negativo). Tocca il titolo di una colonna per riordinare. «–» = nessun dato. Formule complete: docs/STATISTICHE-AVANZATE.md</div>
-<h2 class="advh">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M3.5 17l6-6 4 4 7-7">
-</path>
-<path d="M15 8h5.5v5.5">
-</path>
-</svg>Avanzate · squadra</h2>
-<div class="card">
-<b>Turnover per zona di campo</b>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">
-<div class="tile" style="text-align:center;padding:10px 6px">
-<div class="mu">Centro campo</div>
-<b>1</b>
-<div class="mu">50%</div>
-</div>
-<div class="tile" style="text-align:center;padding:10px 6px">
-<div class="mu">In meta</div>
-<b>0</b>
-<div class="mu">0%</div>
-</div>
-<div class="tile" style="text-align:center;padding:10px 6px">
-<div class="mu">Non indicato</div>
-<b>1</b>
-<div class="mu">50%</div>
-</div>
-</div>
-</div>
-<p class="mu" style="margin:0 4px 12px;font-size:13px">Per confrontare uomo e zona, scegli “Zona” nelle mete in cui viene usata.</p>
-<h2 class="advh">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<circle cx="12" cy="12" r="5">
-</circle>
-<circle cx="12" cy="12" r="1.3" fill="currentColor">
-</circle>
-</svg>Avanzate · passaggi</h2>
-<div class="card avst">
-<div class="mu mb6">Passaggi registrati in <b>4</b> mete su 5 · <b>5</b> possessi su 6</div>
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Valore</th>
-<th>Su quanti</th>
-</tr>
-<tr>
-<td>Lanci completati</td>
-<td>
-<b>87%</b>
-</td>
-<td class="mu">13 su 15</td>
-</tr>
-<tr>
-<td>Tocchi</td>
-<td>
-<b>18</b>
-</td>
-<td class="mu">ricezioni + riprese</td>
-</tr>
-<tr>
-<td>Passaggi per possesso</td>
-<td>
-<b>2,6</b>
-</td>
-<td class="mu">13 passaggi in 5 possessi</td>
-</tr>
-<tr>
-<td>Avanzamento medio dei lanci completati <small>(metri guadagnati verso la meta)</small>
-</td>
-<td>
-<b>4,4 m</b>
-</td>
-<td class="mu">4 completati con posizione su 13</td>
-</tr>
-<tr>
-<td>Huck completati</td>
-<td>
-<b>–</b>
-</td>
-<td class="mu">nessun dato · huck assist 0</td>
-</tr>
-<tr>
-<td>Durata media dei nostri possessi</td>
-<td>
-<b>0:00</b>
-</td>
-<td class="mu">3 possessi con i tempi su 5</td>
-</tr>
-<tr>
-<td>Durata media dei possessi avversari</td>
-<td>
-<b>0:00</b>
-</td>
-<td class="mu">4 possessi con i tempi su 5</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-  <div class="card avst">
-<b>Goal in base ai passaggi del possesso</b>
-<div class="mu fs12">Servono almeno 8 possessi registrati e chiusi, con un numero di passaggi diverso, per fare le fasce (ora: 5).</div>
-</div>
-  <div class="card avst">
-<b>Tipo di lancio</b>
-<div class="mu fs12 mb6">Solo i lanci a cui hai indicato il tipo (2 su 15). Completati su tentati.</div>
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Compl.</th>
-<th>Su quanti</th>
-</tr>
-<tr>
-<td>Forehand</td>
-<td>
-<b>100%</b>
-</td>
-<td class="mu">1 su 1 lanci</td>
-</tr>
-<tr>
-<td>Altri <small>(hammer, scoober, blade, altro)</small>
-</td>
-<td>
-<b>100%</b>
-</td>
-<td class="mu">1 su 1 lanci</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<h2 class="advh">🗺 Avanzate · analisi sul campo</h2>
-  <div class="card swc">
-<button class="hdb" data-a="open" data-v="anhm" aria-expanded="true">
-<span>🔥 Heat map</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-<div class="mt8">
-<div class="hmk hk-lanci">
-<div class="mu mb6">Lanci del giocatore: una freccia dal punto di partenza (pallino) al punto di arrivo. Arancione = errore di lancio o difesa avversaria (come i turnover); bianca = tutti gli altri; bianca con un pallino arancione = lancio giusto ma non preso (drop), il pallino è dove è caduto.</div>
-<div class="mu fs12">Cosa mostrare</div>
-<div class="chips avy avw hmc">
-<button class="chip hk-arr alt" data-a="an_hk" data-v="arr" aria-pressed="false">
-<i class="hkd">
-</i>Prese</button>
-<button class="chip hk-lanci on" data-a="an_hk" data-v="lanci" aria-pressed="true">
-<i class="hkd">
-</i>Lanci</button>
-<button class="chip hk-goal alt" data-a="an_hk" data-v="goal" aria-pressed="false">
-<i class="hkd">
-</i>Mete</button>
-<button class="chip hk-ass alt" data-a="an_hk" data-v="ass" aria-pressed="false">
-<i class="hkd">
-</i>Assist</button>
-<button class="chip hk-to alt" data-a="an_hk" data-v="to" aria-pressed="false">
-<i class="hkd">
-</i>Turnover</button>
-<button class="chip hk-blk alt" data-a="an_hk" data-v="blk" aria-pressed="false">
-<i class="hkd">
-</i>Difese</button>
-<button class="chip hk-hk alt" data-a="an_hk" data-v="hk" aria-pressed="false">
-<i class="hkd">
-</i>Huck</button>
-<button class="chip hk-pull alt" data-a="an_hk" data-v="pull" aria-pressed="false">
-<i class="hkd">
-</i>Pull</button>
-</div>
-<div class="mu fs12 mt6">Di chi</div>
-<div class="chips avy avw">
-<button class="chip alt" data-a="an_hw" data-v="" aria-pressed="false">Squadra</button>
-<button class="chip on" data-a="an_hw" data-v="p1" aria-pressed="true">#1 Anna</button>
-<button class="chip alt" data-a="an_hw" data-v="p2" aria-pressed="false">#2 Bruno</button>
-<button class="chip alt" data-a="an_hw" data-v="p3" aria-pressed="false">#3 Carla</button>
-<button class="chip alt" data-a="an_hw" data-v="p4" aria-pressed="false">#4 Dario</button>
-<button class="chip alt" data-a="an_hw" data-v="p6" aria-pressed="false">#6 Fabio</button>
-<button class="chip alt" data-a="an_hw" data-v="p7" aria-pressed="false">#7 Giulia</button>
-<button class="chip alt" data-a="an_hw" data-v="p5" aria-pressed="false">#5 Elena</button>
-<button class="chip alt" data-a="an_hw" data-v="p8" aria-pressed="false">#8 Hugo</button>
-</div>
-  <svg class="fld" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Lanci di #1 Anna: 1 lanci con partenza e arrivo su 3">
-<defs>
-<marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
-<path class="fm" d="M0 0L6 3L0 6z">
-</path>
-</marker>
-</defs>
-<rect class="fa" x="0" y="0" width="100" height="37">
-</rect>
-<rect class="fgr" x="28.7" y="0" width="10.7" height="37">
-</rect>
-<rect class="fgr" x="50" y="0" width="10.7" height="37">
-</rect>
-<rect class="fgr" x="71.3" y="0" width="10.7" height="37">
-</rect>
-<rect class="fz fzd" x="0" y="0" width="18" height="37">
-</rect>
-<rect class="fz fza" x="82" y="0" width="18" height="37">
-</rect>
-<line class="fl" x1="18" y1="0" x2="18" y2="37">
-</line>
-<line class="fl" x1="82" y1="0" x2="82" y2="37">
-</line>
-<line class="fl fmid" x1="50" y1="0" x2="50" y2="37">
-</line>
-<polyline class="fch" points="39,16.5 41,18.5 39,20.5">
-</polyline>
-<polyline class="fch" points="48,16.5 50,18.5 48,20.5">
-</polyline>
-<polyline class="fch" points="57,16.5 59,18.5 57,20.5">
-</polyline>
-<rect class="fo" x=".3" y=".3" width="99.4" height="36.4" rx="1.2">
-</rect>
-<line class="fpc" x1="12" y1="18.4" x2="29.8" y2="12.8">
-</line>
-<line class="fp fpa" x1="12" y1="18.4" x2="29.8" y2="12.8" marker-end="url(#fah)">
-</line>
-<circle class="fds" cx="12" cy="18.4" r="0.7">
-</circle>
-<text class="fzt fzta" x="91" y="18.5" font-size="3.2" transform="rotate(-90 91 18.5)">SEGNIAMO</text>
-<text class="fzt fztd" x="9" y="18.5" font-size="3.2" transform="rotate(-90 9 18.5)">DIFENDIAMO</text>
-</svg>
-  <div class="hml">
-<i class="hla">
-</i>
-<span class="hlt">lancio riuscito</span>
-</div>
-<div class="hml">
-<i class="hla hlb">
-</i>
-<span class="hlt">errore di lancio o difesa avversaria</span>
-</div>
-<div class="hml">
-<i class="hla hld">
-</i>
-<span class="hlt">lancio giusto ma non preso (drop): il pallino è dove è caduto</span>
-</div>
-  <div class="mu fs13 mt4">
-<b>1</b> lanci con partenza e arrivo su <b>3</b> (gli altri non hanno la posizione e non sono sulla mappa). Attacchiamo sempre verso destra.</div>
-</div>
-</div>
-</div>
-  <div class="card swc">
-<button class="hdb" data-a="open" data-v="anpb" aria-expanded="false">
-<span>▶ Play-by-play</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
-  <div class="card swc">
-<button class="hdb" data-a="open" data-v="ancp" aria-expanded="false">
-<span>⚖ Confronto giocatori</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
 </div>
 <h2 id="lnh">Combinazioni di linea</h2>
 <div class="card">
@@ -1335,5 +999,5 @@
 [menu] 
 [body] 
 [html] 
-[scrollY] 1561
+[scrollY] 0
 [styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

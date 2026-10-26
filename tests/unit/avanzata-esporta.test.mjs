@@ -166,7 +166,7 @@ test('esportazione dalle statistiche generali: più partite, una colonna con il 
 
 test('i file dei dati stanno nella sezione «Esporta» (non più sotto le analisi): formato e i cinque file; solo se ci sono passaggi registrati', APP_ONLY, () => {
   load([mkG('g1', 'Prova', G1.points)]);
-  let h = app.ev('anHtml(G())'); assert.doesNotMatch(h, /an_ex|Esporta dati/);                                      // le analisi non hanno più la scheda di esportazione
+  let h = app.ev('(anMapsHtml(G())+anCmpHtml(G()))'); assert.doesNotMatch(h, /an_ex|Esporta dati/);                                      // le analisi non hanno più la scheda di esportazione
   h = app.ev('expCard(G().id,true,fv(G()))'); assert.match(h, /<h2 id="exh">Esporta<\/h2>/); assert.match(h, /data-a="pdf"/);
   assert.equal((h.match(/data-a="an_ex"/g) || []).length, 5); assert.match(h, /Excel italiano \(;\)/); assert.match(h, /Per ripristinare i dati usa il backup/);
   app.ev("UI.LV='d'"); assert.match(app.ev('statsHtml(G())'), /Dati per analisi \(Excel, JSON\)/); app.ev("UI.LV='r'");                                         // e compare davvero nella pagina delle statistiche

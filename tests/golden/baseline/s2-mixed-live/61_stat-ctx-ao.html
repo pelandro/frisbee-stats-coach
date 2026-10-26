@@ -40,10 +40,22 @@
 <button data-a="lv" data-v="d" role="tab" aria-selected="true" class="on">Dettagli</button>
 </div>
 </div>
-<div class="mu vbn">Tabelle complete, filtri, cronologia ed esportazioni</div>
+<div class="mu vbn">Tabelle complete, cronologia ed esportazioni</div>
 <span id="lvtop">
 </span>
-<div class="card">
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="true">
+<span>Filtri <small class="fon">attacco vs uomo</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<button class="chip alt sm" data-a="fclr">Togli</button>
+</div>
+<div class="flb">
 <div class="mu mb6">Periodo</div>
 <div class="row segc">
 <button data-a="per" data-v="all" class="on">Tutta</button>
@@ -64,19 +76,12 @@
 <button class="chip " data-a="gen" data-v="M">Uomini</button>
 <button class="chip " data-a="gen" data-v="F">Donne</button>
 </div>
-<div class="mu fs13 mt8">I filtri valgono per tutta la pagina. PDF e testo restano completi.</div>
-</div>
-<div class="mb6">
-<div class="segc" role="tablist" aria-label="Vista statistiche">
-<button data-a="view" data-v="b" role="tab" aria-selected="false" class="">Base</button>
-<button data-a="view" data-v="a" role="tab" aria-selected="true" class="on">Avanzate</button>
+<div class="mu fs13 mt8">I filtri valgono per tutta la statistica. PDF e testo restano completi.</div>
 </div>
 </div>
-<div class="mu vbn">Base + statistiche avanzate in fondo alla pagina</div>
 <nav class="secx" aria-label="Vai a">
 <button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
 <button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
-<button class="chip alt sm" data-a="go" data-v="mxh">Mixed</button>
 <button class="chip alt sm" data-a="go" data-v="advtop">Avanzate</button>
 <button class="chip alt sm" data-a="go" data-v="noh">Note</button>
 <button class="chip alt sm" data-a="go" data-v="exh">Esporta</button>
@@ -84,31 +89,7 @@
 </nav>
 <h2 id="sqh">Squadra · attacco vs uomo</h2>
 <div class="card">
-<div class="kpi">
-<div class="kl">Hold<small>mete segnate partendo in attacco</small>
-</div>
-<div class="kv">
-<b>100%</b>
-<span>1 su 1</span>
-</div>
-<div class="bar">
-<i style="width:100%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Clean hold<small>senza turnover, sugli hold</small>
-</div>
-<div class="kv">
-<b>100%</b>
-<span>1 su 1</span>
-</div>
-<div class="bar">
-<i style="width:100%">
-</i>
-</div>
-</div>
-<div class="mini">
+<div class="mini nomt">
 <div>
 <span>Mete giocate</span>
 <b>1</b>
@@ -307,78 +288,13 @@
 </button>
 <span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
 </div>
-<h2 id="mxh">Mixed · per genere</h2>
-<div class="card">
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Uomini</th>
-<th>Donne</th>
-</tr>
-<tr>
-<td>Goal</td>
-<td>0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Assist (Callahan incluso)</td>
-<td>0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>G+A</td>
-<td>0</td>
-<td>2</td>
-</tr>
-<tr>
-<td>Difese</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td>Turnover</td>
-<td>0</td>
-<td>0</td>
-</tr>
-</tbody>
-</table>
-</div>
-<b style="display:block;margin:14px 0 4px">Chi serve chi</b>
-<div class="mu" style="font-size:13px;margin-bottom:6px">Assist dal primo al secondo giocatore (chi lancia → chi segna)</div>
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<td>Donna → Donna</td>
-<td>
-<b>1</b>
-</td>
-</tr>
-<tr>
-<td>Donna → Uomo</td>
-<td>
-<b>0</b>
-</td>
-</tr>
-<tr>
-<td>Uomo → Donna</td>
-<td>
-<b>0</b>
-</td>
-</tr>
-<tr>
-<td>Uomo → Uomo</td>
-<td>
-<b>0</b>
-</td>
-</tr>
-</tbody>
-</table>
+<div class="mb6">
+<div class="segc" role="tablist" aria-label="Vista statistiche">
+<button data-a="view" data-v="b" role="tab" aria-selected="false" class="">Base</button>
+<button data-a="view" data-v="a" role="tab" aria-selected="true" class="on">Avanzate</button>
 </div>
 </div>
+<div class="mu vbn">Aggiunge le colonne avanzate e la tabella dei passaggi per giocatore</div>
 <div class="advwrap">
 <h2 class="advh" id="advtop">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -496,130 +412,6 @@
 </svg>
 </button>
 </div>
-<h2 class="advh">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M3.5 17l6-6 4 4 7-7">
-</path>
-<path d="M15 8h5.5v5.5">
-</path>
-</svg>Avanzate · squadra</h2>
-<div class="card">
-<b>La nostra difesa: a uomo e a zona</b>
-<div class="wrap mt6">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Noi a uomo</th>
-<th>Noi a zona</th>
-</tr>
-<tr>
-<td>Mete giocate</td>
-<td>1</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Break</td>
-<td>0/1 (0%)</td>
-<td>
-<b>1/1 (100%)</b>
-</td>
-</tr>
-<tr>
-<td>Break chance per meta</td>
-<td>0,00</td>
-<td>
-<b>2,00</b>
-</td>
-</tr>
-<tr>
-<td>Difese per meta</td>
-<td>0,00</td>
-<td>
-<b>2,00</b>
-</td>
-</tr>
-<tr>
-<td>Nostri turnover totali</td>
-<td>0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Nostri turnover per meta</td>
-<td>
-<b>0,00</b>
-</td>
-<td>1,00</td>
-</tr>
-<tr>
-<td>Durata media meta</td>
-<td>–</td>
-<td>–</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu fs12 mt6">In verde il valore migliore. La durata media in difesa è quanto dura l’attacco avversario.</div>
-</div>
-<div class="card">
-<b>Rendimento per maggioranza di genere</b>
-<div class="wrap mt6">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Più uomini</th>
-<th>Più donne</th>
-</tr>
-<tr>
-<td>Mete giocate</td>
-<td>1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>In attacco / in difesa</td>
-<td>0 / 1</td>
-<td>1 / 1</td>
-</tr>
-<tr>
-<td>Hold</td>
-<td>0/0 (–)</td>
-<td>1/1 (100%)</td>
-</tr>
-<tr>
-<td>Break</td>
-<td>
-<b>1/1 (100%)</b>
-</td>
-<td>0/1 (0%)</td>
-</tr>
-<tr>
-<td>Turnover per meta</td>
-<td>1,00</td>
-<td>
-<b>0,00</b>
-</td>
-</tr>
-<tr>
-<td>Difese per meta</td>
-<td>
-<b>2,00</b>
-</td>
-<td>0,00</td>
-</tr>
-<tr>
-<td>Durata media meta</td>
-<td>–</td>
-<td>–</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu fs12 mt6">In verde il valore migliore. «Più uomini» / «Più donne» = mete giocate con quella maggioranza in campo.</div>
-</div>
-<p class="mu" style="margin:0 4px 12px;font-size:13px">Per vedere dove perdete il disco, indica centro campo o meta quando registri un turnover.</p>
 </div>
 <h2 id="noh">Note sulla partita</h2>
 <div class="card">
@@ -743,5 +535,5 @@
 [menu] 
 [body] tbm
 [html] 
-[scrollY] 2358
+[scrollY] 1134
 [styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

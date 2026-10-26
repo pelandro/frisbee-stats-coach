@@ -888,3 +888,53 @@
 **Motivo:** tolta la sezione «Da guardare» e le frasi di confronto; difesa uomo/zona con i turnover avversari causati; ridisegno ricorsivo (niente salti di scorrimento); selettori modalità campo a larghezza piena (baseline non ancora allineate)
 - istantanee cambiate o nuove: 7/15
 - 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata
+
+## 2026-10-26 · s1-base
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 22/42 · rimosse: 12
+- 21_statistiche-riepilogo, 22_analisi-attacco, 23_analisi-difesa, 24_analisi-giocatori, 25_analisi-zona, 26_analisi-passaggi, 27_statistiche-base, 28_statistiche-avanzate, 29_filtri-chiusi, 30_filtri-aperti, 31_statistiche-1-half, 32_riepilogo-1-half, 33_riepilogo-filtro-tolto, 34_statistiche-ordinate, 35_anteprima-report, 36_copia-testo, 37_pdf-partita, 38_generali, 39_generali-avanzate, 40_generali-riepilogo, 41_generali-analisi, 42_backup
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 22/70 · rimosse: 16
+- 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 55_riepilogo, 56_analisi-passaggi, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2, 66_analisi-confronto-vuoto, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 28/84
+- 56_stat-riepilogo, 57_stat-analisi-zona, 58_stat-analisi-turnover, 59_stat-base, 60_stat-avanzate, 61_stat-ctx-ao, 62_stat-ctx-az, 63_stat-ctx-do, 64_stat-ctx-dz, 65_stat-ctx-all, 66_stat-uomini, 67_stat-donne, 68_stat-h1, 69_stat-h2, 70_stat-linee-terzetti, 71_vai-ai-recap, 73_stella-da-recap, 74_note-salvate, 75_copia-testo, 76_report-copiato, 77_dati-partita, 78_dati-salvati, 79_dati-evento-squadra, 80_dati-aggiungi-half, 81_dati-inizio-attacco, 82_dati-beach, 83_dati-open, 84_partita-riaperta
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 23/67
+- 43_generali-riepilogo, 44_generali-analisi, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 3/29
+- 04_pdf-generali, 18_generali-dopo-import, 19_statistiche-dopo-import
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 2/4
+- 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 2/20
+- 15_stat-1-half, 16_stat-2-half
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** statistiche riorganizzate: tessere, filtri in una riga, sezioni senza doppioni, numeri di squadra dei passaggi in tessere
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato

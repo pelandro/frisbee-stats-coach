@@ -95,7 +95,7 @@ export default {
     await h.act('go', 'plh'); await h.snap('vai-a-giocatori');
     await h.act('lnv', 't'); await h.act('lnall'); await h.snap('linee-terzetti-tutte'); await h.act('lnall'); await h.act('lnv', 'l');
     await h.act('conall'); await h.snap('connection-tutte'); await h.act('conall');
-    await h.act('per', 'h1'); await h.snap('generali-1-half'); await h.act('per', 'h2'); await h.snap('generali-2-half'); await h.act('per', 'all');
+    await h.act('open', 'filt'); await h.act('per', 'h1'); await h.snap('generali-1-half'); await h.act('per', 'h2'); await h.snap('generali-2-half'); await h.act('per', 'all');
     for (const c of ['ao', 'az', 'do', 'dz']) { await h.act('ctx', c); await h.snap('generali-ctx-' + c); } await h.act('ctx', 'all');
     await h.act('sort', 'ga'); await h.act('sort', 'ga'); await h.act('sort', 'name'); await h.snap('generali-ordinate');
     await h.act('selopen'); await h.act('exct', gid(1)); await h.snap('seleziona-partite'); await h.act('selnone'); await h.snap('nessuna-partita'); await h.act('selall');

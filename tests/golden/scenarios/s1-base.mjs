@@ -49,7 +49,7 @@ export default {
     await h.act('lv', 'a'); await h.act('lvs', 'at'); await h.snap('analisi-attacco'); await h.act('lvs', 'di'); await h.snap('analisi-difesa'); await h.act('lvs', 'gi'); await h.snap('analisi-giocatori'); await h.act('lvs', 'zo'); await h.snap('analisi-zona'); await h.act('lvs', 'pa'); await h.snap('analisi-passaggi');
     await h.act('lv', 'd'); await h.snap('statistiche-base');
     await h.act('view', 'a'); await h.snap('statistiche-avanzate');
-    await h.act('per', 'h1'); await h.snap('statistiche-1-half');
+    await h.snap('filtri-chiusi'); await h.act('open', 'filt'); await h.snap('filtri-aperti'); await h.act('per', 'h1'); await h.snap('statistiche-1-half');
     await h.act('lv', 'r'); await h.snap('riepilogo-1-half'); await h.act('fclr'); await h.snap('riepilogo-filtro-tolto'); await h.act('lv', 'd');
     await h.act('sort', 'g'); await h.snap('statistiche-ordinate');
     await h.act('rep'); await h.snap('anteprima-report'); await h.act('repx');

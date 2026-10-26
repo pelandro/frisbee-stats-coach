@@ -110,12 +110,18 @@ I dispositivi molto lenti (≤ 2 GB di memoria o ≤ 2 core) o col risparmio dat
 - **Fogli CSS:** l'ordine conta (il più basso vince a parità di forza). Per le durate si è modificato il punto dove la regola vince davvero (`02`, `05`) invece di aggiungere altri override; le due modalità del campo sono nell'unico foglio finale.
 
 ### 4b. Statistiche su tre livelli (partita singola e generali)
-La scheda delle statistiche ha una barra fissa **Riepilogo · Analisi · Dettagli** (`UI.LV`, di base Riepilogo; `27h-statistiche-livelli.js`, usata da `statsHtml` in `12` e da `allHtml` in `19`):
-- **Riepilogo:** sei numeri chiave (hold, break, clean hold, break chance convertite, turnover per meta, difese per meta), l'**andamento** (per una partita: differenza punti dopo ogni meta, parziali dei due half, serie più lunghe; per le generali: `seasonHtml`), «Cosa è cambiato» (1° e 2° half; nelle generali ultima partita contro le precedenti) e il confronto **«Contro zona o contro uomo?»** se ci sono mete segnate a zona (in difesa: turnover avversari che causiamo per meta, cioè difese + errori avversari). Nessuna frase che ripete i numeri della tabella.
-- **Analisi:** una sezione alla volta (`UI.LVS`): Attacco · Difesa · Giocatori · Zona · Turnover · Passaggi. Riusa le schede esistenti (`ptable`, `cmpHtml`, `locHtml`, `trkStatsHtml`).
-- **Dettagli:** la pagina completa di prima, invariata: filtri (periodo e contesto), Base/Avanzate, tabelle complete, linee, recap per meta, esportazioni, note e dati della partita.
-- **Regole:** nessuna interpretazione; ogni indicazione ha i numeri e il denominatore («x su N»); il campione è sempre scritto («x su N», «in N mete»); nel confronto uomo/zona sotto `LOW` = 5 mete compare un avviso; niente giudizi. I filtri di Dettagli restano validi anche negli altri livelli: se sono attivi, una scheda in cima lo dice e li toglie (`fclr`).
-- **Test:** `tests/unit/livelli.test.mjs` (numeri a mano su una partita piccola), scenari golden s1, s2, s3, s12 e screenshot `statistiche-riepilogo` / `statistiche-analisi`.
+La scheda delle statistiche ha una barra fissa **Riepilogo · Analisi · Dettagli** (`UI.LV`, di base Riepilogo; `27h-statistiche-livelli.js`, usata da `statsHtml` in `12` e da `allHtml` in `19`) e, subito sotto, **una riga «Filtri»** (`filtBar` in `26-filtri.js`) che dice cosa è attivo (periodo, contesto uomo/zona), con «Togli», e si apre per cambiarlo. I filtri valgono per tutti e tre i livelli. **Ogni numero ha una sola casa**:
+
+| Livello | Contenuto |
+|---|---|
+| **Riepilogo** | sei tessere (hold, break, clean hold, break chance convertite, turnover per meta, difese per meta; definizioni nella legenda «Come si leggono»), l'**andamento** (partita: differenza punti, parziali, serie; generali: `seasonHtml`), **«Cosa è cambiato»** (1° e 2° half; nelle generali l'ultima partita contro le precedenti) e **«Contro zona o contro uomo?»** in breve (se ci sono mete a zona) |
+| **Analisi** (una sezione alla volta, barra scorrevole) | **Attacco** (hold, clean hold sugli hold e sulle mete, turnover per meta in attacco) · **Difesa** (break, break chance convertite e per meta, break chance per meta, pull dentro, difese per meta in difesa, tuffi/stall/errori) · **Giocatori** (confronto fra giocatori, Mixed per genere) · **Zona** (confronto completo uomo/zona, attacco e difesa, anche per maggioranza di genere) · **Turnover** (per tipo, per zona di campo, nei due half) · **Passaggi** (schede dei passaggi di squadra, heat map, play-by-play) |
+| **Dettagli** | quadro dei conteggi di squadra (mete, break chance, turnover e difese per tipo, non ricordo, durata, timeout), tabella per giocatore (con «Base · Avanzate»: colonne avanzate e passaggi per giocatore), linee, connection (generali), per evento e per avversario (generali), note, **esportazioni**, dati della partita, **recap per meta** (cronologia) |
+
+- Metriche simili ma diverse restano separate e dichiarate nelle legende: clean hold sugli hold / sulle mete in attacco; break chance convertite (su occasioni) / per meta (su mete con almeno una); turnover per meta su tutte le mete / solo in attacco; difese per meta su tutte le mete / solo in difesa; turnover nostri (attacco) / turnover avversari causati (difesa = difese + errori avversari).
+- Nessuna interpretazione; ogni valore con il denominatore («x su N», «in N mete»). Nel confronto uomo/zona sotto `LOW` = 5 mete compare un avviso.
+- La prima volta che si entra in «Giocatori» e «Passaggi» il confronto e la heat map sono già aperti (`firstOpen`).
+- **Test:** `tests/unit/livelli.test.mjs` (numeri a mano, assenza di doppioni), scenari golden s1, s2, s3, s7, s12 e screenshot `statistiche-riepilogo` / `statistiche-analisi`.
 
 ## 5. Salvataggio a strati
 

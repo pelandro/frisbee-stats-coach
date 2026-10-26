@@ -43,52 +43,28 @@
 <div class="mu vbn">Una sezione alla volta: attacco, difesa, giocatori, zona, turnover, passaggi</div>
 <span id="lvtop">
 </span>
-<div class="chips lvc" role="tablist" aria-label="Sezione dell’analisi">
-<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="at">Attacco</button>
-<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="di">Difesa</button>
-<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="gi">Giocatori</button>
-<button class="chip on" role="tab" aria-selected="true" data-a="lvs" data-v="zo">Zona</button>
-<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="to">Turnover</button>
-<button class="chip" role="tab" aria-selected="false" data-a="lvs" data-v="pa">Passaggi</button>
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="false">
+<span>Filtri <small class="mu">nessuno</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
 </div>
+</div>
+<nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="at">Attacco</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="di">Difesa</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="gi">Giocatori</button>
+<button class="chip on sm" role="tab" aria-selected="true" data-a="lvs" data-v="zo">Zona</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="to">Turnover</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="pa">Passaggi</button>
+</nav>
 <div class="lvb">
-<div class="mu fs13 hint">Mete: attacco vs uomo 1 · vs zona 0 · noi a uomo 1 · noi a zona 1</div>
-<div class="card">
-<b>La nostra difesa: a uomo e a zona</b>
-<div class="wrap mt6">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Noi a uomo</th>
-<th>Noi a zona</th>
-</tr>
-<tr>
-<td>Mete in difesa</td>
-<td>1</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Turnover avversari che causiamo per meta <small>(difese + errori avversari)</small>
-</td>
-<td>0,00 <span class="mu">(0 in 1 meta)</span>
-</td>
-<td>2,00 <span class="mu">(2 in 1 meta)</span>
-</td>
-</tr>
-<tr>
-<td>Break</td>
-<td>0/1 (0%)</td>
-<td>1/1 (100%)</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu fs12 mt4">
-<b>Meno di 5 mete in una delle due colonne</b>: con una meta in più i numeri possono cambiare molto.</div>
-</div>
-<h2>Confronto completo</h2>
+<div class="mu fs13 hint">Mete: attacco vs uomo 1 · vs zona 0 · noi a uomo 1 · noi a zona 1. <b>Meno di 5 mete in un confronto</b>: con una meta in più i numeri possono cambiare molto.</div>
 <div class="card">
 <b>La nostra difesa: a uomo e a zona</b>
 <div class="wrap mt6">
@@ -121,6 +97,13 @@
 </tr>
 <tr>
 <td>Difese per meta</td>
+<td>0,00</td>
+<td>
+<b>2,00</b>
+</td>
+</tr>
+<tr>
+<td>Turnover avversari causati per meta (difese + errori avversari)</td>
 <td>0,00</td>
 <td>
 <b>2,00</b>

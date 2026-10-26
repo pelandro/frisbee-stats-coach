@@ -40,25 +40,31 @@
 <button data-a="lv" data-v="d" role="tab" aria-selected="true" class="on">Dettagli</button>
 </div>
 </div>
-<div class="mu vbn">Tabelle complete, filtri, cronologia ed esportazioni</div>
+<div class="mu vbn">Tabelle complete, cronologia ed esportazioni</div>
 <span id="lvtop">
 </span>
-<div class="card">
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="true">
+<span>Filtri <small class="fon">2° half</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<button class="chip alt sm" data-a="fclr">Togli</button>
+</div>
+<div class="flb">
 <div class="mu mb6">Periodo</div>
 <div class="row segc">
 <button data-a="per" data-v="all" class="">Tutta</button>
 <button data-a="per" data-v="h1" class="">1° half</button>
 <button data-a="per" data-v="h2" class="on">2° half</button>
 </div>
-<div class="mu fs13 mt8">I filtri valgono per tutta la pagina. PDF e testo restano completi.</div>
-</div>
-<div class="mb6">
-<div class="segc" role="tablist" aria-label="Vista statistiche">
-<button data-a="view" data-v="b" role="tab" aria-selected="true" class="on">Base</button>
-<button data-a="view" data-v="a" role="tab" aria-selected="false" class="">Avanzate</button>
+<div class="mu fs13 mt8">I filtri valgono per tutta la statistica. PDF e testo restano completi.</div>
 </div>
 </div>
-<div class="mu vbn">Solo le statistiche principali</div>
 <nav class="secx" aria-label="Vai a">
 <button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
 <button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
@@ -69,79 +75,7 @@
 </nav>
 <h2 id="sqh">Squadra · 2° half</h2>
 <div class="card">
-<div class="kpi">
-<div class="kl">Break<small>mete segnate partendo in difesa</small>
-</div>
-<div class="kv">
-<b>100%</b>
-<span>3 su 3</span>
-</div>
-<div class="bar">
-<i style="width:100%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite<small>occasioni di break trasformate in goal</small>
-</div>
-<div class="kv">
-<b>100%</b>
-<span>3 su 3</span>
-</div>
-<div class="bar">
-<i style="width:100%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite per meta<small>mete segnate su mete con almeno una break chance (più occasioni in una meta contano una)</small>
-</div>
-<div class="kv">
-<b>100%</b>
-<span>3 su 3</span>
-</div>
-<div class="bar">
-<i style="width:100%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Hold<small>mete segnate partendo in attacco</small>
-</div>
-<div class="kv">
-<b>–</b>
-<span>0 su 0</span>
-</div>
-<div class="bar">
-<i style="width:0%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Clean hold<small>senza turnover, sugli hold</small>
-</div>
-<div class="kv">
-<b>–</b>
-<span>0 su 0</span>
-</div>
-<div class="bar">
-<i style="width:0%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Pull dentro<small>pull finiti in campo</small>
-</div>
-<div class="kv">
-<b>100%</b>
-<span>3 su 3</span>
-</div>
-<div class="bar">
-<i style="width:100%">
-</i>
-</div>
-</div>
-<div class="mini">
+<div class="mini nomt">
 <div>
 <span>Mete giocate</span>
 <b>3</b>
@@ -241,6 +175,13 @@
 </button>
 <span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
 </div>
+<div class="mb6">
+<div class="segc" role="tablist" aria-label="Vista statistiche">
+<button data-a="view" data-v="b" role="tab" aria-selected="true" class="on">Base</button>
+<button data-a="view" data-v="a" role="tab" aria-selected="false" class="">Avanzate</button>
+</div>
+</div>
+<div class="mu vbn">Tabelle principali</div>
 <h2 id="lnh">Combinazioni di linea</h2>
 <div class="card">
 <div class="segc">

@@ -177,18 +177,22 @@ export function anExpHtml() {
   <div class="mu">Formato dei numeri:</div><div class="row segc"><button data-a="an_sp" data-v=";" class="${sp === ';' ? 'on' : ''}">Excel italiano (;)</button><button data-a="an_sp" data-v="," class="${sp === ',' ? 'on' : ''}">Internazionale (,)</button></div>
   <div class="grid mt8">${TRK_EXP.map(k => `<button data-a="an_ex" data-v="${k}">⬇ ${TRK_EXPL[k]}</button>`).join('')}</div>`;
 }
-/* i file con i dati delle analisi stanno nella sezione «Esporta» (vedi expCard in 12-vista-statistiche.js); b come per anHtml; '' se non c'è nessun possesso tracciato */
+/* i file con i dati delle analisi stanno nella sezione «Esporta» (vedi expCard in 12-vista-statistiche.js); b come per anMapsHtml; '' se non c'è nessun possesso tracciato */
 export function anExpSection(b) {
   if (!b || !trkStatAll((b.gm || [b]).filter(g => g.points.length || g.cur)).T.cov.tr) return '';
   return `<div class="mt12"><b>Dati per analisi (Excel, JSON)</b></div>${anExpHtml()}`;
 }
-/* b = una partita (anche filtrata) oppure le statistiche generali (b.gm); '' se non c'è nessun possesso tracciato */
-export function anHtml(b) {
+/* mappe e sequenze: servono i passaggi registrati */
+export function anMapsHtml(b) {
   const gl = (b.gm || [b]).filter(g => g.points.length || g.cur), R = trkStatAll(gl);
   if (!R.T.cov.tr) return '';
   const rows = stats(b), single = !b.gm && S.gid && b.id === S.gid;
-  return `<h2 class="advh">🗺 Avanzate · analisi sul campo</h2>
+  return `<h2 class="advh">🗺 Analisi sul campo</h2>
   <div class="card swc">${aHd('anhm', '🔥 Heat map')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, R.P, rows)}</div>` : ''}</div>
-  ${single ? `<div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${anPlayHtml(b)}</div>` : ''}</div>` : ''}
-  <div class="card swc">${aHd('ancp', '⚖ Confronto giocatori')}${OPEN.ancp ? `<div class="mt8">${anCompareHtml(rows, R.P)}</div>` : ''}</div>`;
+  ${single ? `<div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${anPlayHtml(b)}</div>` : ''}</div>` : ''}`;
+}
+/* confronto fra giocatori: funziona con ogni partita (i tocchi compaiono solo dove ci sono passaggi registrati) */
+export function anCmpHtml(b) {
+  const gl = (b.gm || [b]).filter(g => g.points.length || g.cur), R = trkStatAll(gl);
+  return `<div class="card swc">${aHd('ancp', '⚖ Confronto giocatori')}${OPEN.ancp ? `<div class="mt8">${anCompareHtml(stats(b), R.P)}</div>` : ''}</div>`;
 }

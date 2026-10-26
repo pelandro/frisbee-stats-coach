@@ -76,6 +76,7 @@ export default {
     await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.tick(10000); await h.snap('partita-finita');
     await h.act('tab', 'stats'); await h.snap('stat-riepilogo'); await h.act('lv', 'a'); await h.act('lvs', 'zo'); await h.snap('stat-analisi-zona'); await h.act('lvs', 'to'); await h.snap('stat-analisi-turnover'); await h.act('lv', 'd'); await h.snap('stat-base');
     await h.act('view', 'a'); await h.snap('stat-avanzate');
+    await h.act('open', 'filt');
     for (const c of ['ao', 'az', 'do', 'dz', 'all']) { await h.act('ctx', c); await h.snap('stat-ctx-' + c); }
     await h.act('gen', 'M'); await h.snap('stat-uomini'); await h.act('gen', 'F'); await h.snap('stat-donne'); await h.act('gen', 'all');
     await h.act('per', 'h1'); await h.snap('stat-h1'); await h.act('per', 'h2'); await h.snap('stat-h2'); await h.act('per', 'all');

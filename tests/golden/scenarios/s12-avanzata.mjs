@@ -70,20 +70,22 @@ export default {
     await h.act('tab', 'stats'); await h.act('lv', 'r'); await h.snap('riepilogo'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.snap('analisi-passaggi'); await h.act('lv', 'd'); await h.snap('statistiche');
     await h.act('view', 'a'); await h.snap('statistiche-avanzate'); await h.act('open', 'legp'); await h.snap('statistiche-avanzate-legenda');
     // analisi sul campo: mappa di calore, play-by-play (passi e riproduzione), confronto (barre e radar), classifiche
-    await h.act('open', 'anhm'); await h.snap('analisi-mappa'); await h.act('an_hk', 'dep'); await h.act('an_hw', I[0]); await h.snap('analisi-mappa-partenze-di-un-giocatore'); await h.act('an_hw', I[0]); await h.act('an_hk', 'goal'); await h.snap('analisi-mappa-mete'); await h.act('an_hk', 'ass'); await h.snap('analisi-mappa-assist'); await h.act('an_hk', 'blk'); await h.snap('analisi-mappa-difese');
+    await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.snap('analisi-mappa');   // nella sezione Passaggi la heat map è già aperta await h.act('an_hk', 'dep'); await h.act('an_hw', I[0]); await h.snap('analisi-mappa-partenze-di-un-giocatore'); await h.act('an_hw', I[0]); await h.act('an_hk', 'goal'); await h.snap('analisi-mappa-mete'); await h.act('an_hk', 'ass'); await h.snap('analisi-mappa-assist'); await h.act('an_hk', 'blk'); await h.snap('analisi-mappa-difese');
     await h.act('open', 'anpb'); await h.act('an_pp', '0'); await h.act('an_ps', 'n'); await h.act('an_ps', 'n'); await h.snap('analisi-play-passo-2'); await h.act('an_ps', 'e'); await h.snap('analisi-play-fine'); await h.act('an_pj', '1'); await h.snap('analisi-play-passo-da-elenco'); await h.act('an_ps', 'b'); await h.act('an_ps', 'r');
     await h.act('an_pl'); await h.tick(2000); await h.snap('analisi-play-riproduzione'); await h.act('an_pl'); await h.act('an_pp', '1'); await h.snap('analisi-play-meta-2');
-    await h.act('open', 'ancp'); await h.snap('analisi-confronto-vuoto'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await h.act('an_cp', I[2]); await h.snap('analisi-confronto-barre'); await h.act('an_cm', 'r'); await h.snap('analisi-confronto-radar'); await h.act('an_cm', 'b');
+    const wr0 = await h.page.evaluate(() => [...document.querySelectorAll('.avy.avw')].map(e => ({ fw: getComputedStyle(e).flexWrap, over: e.scrollWidth > e.clientWidth + 1 })));
+    assert.ok(wr0.length >= 1, 'righe che vanno a capo (mappa): ' + wr0.length); for (const r of wr0) { assert.equal(r.fw, 'wrap'); assert.equal(r.over, false); }
+    await h.act('lvs', 'gi'); await h.snap('analisi-confronto-vuoto');   // nella sezione Giocatori il confronto è già aperto await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await h.act('an_cp', I[2]); await h.snap('analisi-confronto-barre'); await h.act('an_cm', 'r'); await h.snap('analisi-confronto-radar'); await h.act('an_cm', 'b');
     // le righe che scorrono di lato (mete, giocatori, tipi, filtri) scorrono SOLO in orizzontale: il dito non può spostarle in verticale (prima i nomi «rimbalzavano»)
     const rows = await h.page.evaluate(() => [...document.querySelectorAll('.avy:not(.avw),.lbm+.chips,.secx')].map(e => ({ c: e.className, ox: getComputedStyle(e).overflowX, oy: getComputedStyle(e).overflowY })));
     assert.ok(rows.length >= 1, 'righe trovate: ' + rows.length);
     for (const r of rows) { assert.equal(r.oy, 'hidden', r.c); assert.equal(r.ox, 'auto', r.c); }
     // le scelte della heat map e dei giocatori da confrontare vanno a capo: nessuna voce resta tagliata fuori dallo schermo
     const wr = await h.page.evaluate(() => [...document.querySelectorAll('.avy.avw')].map(e => ({ fw: getComputedStyle(e).flexWrap, over: e.scrollWidth > e.clientWidth + 1 })));
-    assert.ok(wr.length >= 2, 'righe che vanno a capo: ' + wr.length);
+    assert.ok(wr.length >= 1, 'righe che vanno a capo: ' + wr.length);
     for (const r of wr) { assert.equal(r.fw, 'wrap'); assert.equal(r.over, false); }
     // esportazione dei dati delle analisi: un file per tocco, separatore scelto (Excel italiano o internazionale)
-    await h.snap('analisi-esporta');
+    await h.act('lv', 'd'); await h.snap('analisi-esporta');
     await h.act('an_sp', ','); await h.snap('analisi-esporta-internazionale'); await h.act('an_sp', ';');
     for (const k of ['sta', 'eve', 'pas', 'pos', 'jso']) { await h.act('an_ex', k); await h.tick(300); }
     await h.snap('analisi-esporta-fatto');

@@ -20,9 +20,21 @@
 <button data-a="lv" data-v="d" role="tab" aria-selected="true" class="on">Dettagli</button>
 </div>
 </div>
-<div class="mu vbn">Tabelle complete, filtri, cronologia ed esportazioni</div>
+<div class="mu vbn">Tabelle complete, cronologia ed esportazioni</div>
 <span id="lvtop">
 </span>
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="false">
+<span>Filtri <small class="mu">nessuno</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+</div>
 <h2>Per evento</h2>
 <div class="card wrap" style="padding:6px 0">
 <table class="cmp grp">
@@ -93,32 +105,8 @@
 </table>
 </div>
 <div class="mu" style="font-size:12px;margin:-4px 4px 12px">Tocca un avversario per vedere le statistiche solo contro di lui. Sotto il nome trovi i punteggi degli scontri diretti.</div>
-<div class="card">
-<div class="mu mb6">Periodo</div>
-<div class="row segc">
-<button data-a="per" data-v="all" class="on">Tutta</button>
-<button data-a="per" data-v="h1" class="">1° half</button>
-<button data-a="per" data-v="h2" class="">2° half</button>
-</div>
-<div class="mu lbm">Contesto (difesa a uomo o a zona)</div>
-<div class="chips">
-<button class="chip on" data-a="ctx" data-v="all">Tutto</button>
-<button class="chip " data-a="ctx" data-v="ao">Attacco vs uomo</button>
-<button class="chip " data-a="ctx" data-v="az">Attacco vs zona</button>
-<button class="chip " data-a="ctx" data-v="do">Noi a uomo</button>
-<button class="chip " data-a="ctx" data-v="dz">Noi a zona</button>
-</div>
-</div>
-<div class="mb6">
-<div class="segc" role="tablist" aria-label="Vista statistiche">
-<button data-a="view" data-v="b" role="tab" aria-selected="true" class="on">Base</button>
-<button data-a="view" data-v="a" role="tab" aria-selected="false" class="">Avanzate</button>
-</div>
-</div>
-<div class="mu vbn">Solo le statistiche principali</div>
 <nav class="secx" aria-label="Vai a">
 <button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
-<button class="chip alt sm" data-a="go" data-v="anh">Andamento</button>
 <button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
 <button class="chip alt sm" data-a="go" data-v="lnh">Linee</button>
 <button class="chip alt sm" data-a="go" data-v="conh">Connection</button>
@@ -129,79 +117,7 @@
 </div>
 <h2 id="sqh">Squadra</h2>
 <div class="card">
-<div class="kpi">
-<div class="kl">Break<small>mete segnate partendo in difesa</small>
-</div>
-<div class="kv">
-<b>42%</b>
-<span>5 su 12</span>
-</div>
-<div class="bar">
-<i style="width:42%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite<small>occasioni di break trasformate in goal</small>
-</div>
-<div class="kv">
-<b>31%</b>
-<span>5 su 16</span>
-</div>
-<div class="bar">
-<i style="width:31%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite per meta<small>mete segnate su mete con almeno una break chance (più occasioni in una meta contano una)</small>
-</div>
-<div class="kv">
-<b>63%</b>
-<span>5 su 8</span>
-</div>
-<div class="bar">
-<i style="width:63%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Hold<small>mete segnate partendo in attacco</small>
-</div>
-<div class="kv">
-<b>73%</b>
-<span>8 su 11</span>
-</div>
-<div class="bar">
-<i style="width:73%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Clean hold<small>senza turnover, sugli hold</small>
-</div>
-<div class="kv">
-<b>63%</b>
-<span>5 su 8</span>
-</div>
-<div class="bar">
-<i style="width:63%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Pull dentro<small>pull finiti in campo</small>
-</div>
-<div class="kv">
-<b>83%</b>
-<span>10 su 12</span>
-</div>
-<div class="bar">
-<i style="width:83%">
-</i>
-</div>
-</div>
-<div class="mini">
+<div class="mini nomt">
 <div>
 <span>Mete giocate</span>
 <b>23</b>
@@ -231,54 +147,6 @@
 <b>2 / 1</b>
 </div>
 </div>
-</div>
-<h2 id="anh">Andamento partite</h2>
-<div class="card">
-<b>Differenza punti</b>
-<svg class="chart mt4" viewBox="0 0 328 120">
-<line x1="36" x2="316" y1="106" y2="106" stroke="currentColor" opacity=".3">
-</line>
-<rect x="92" y="18" width="28" height="88" rx="4" fill="var(--ch-pos)">
-</rect>
-<text x="106" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+3</text>
-<rect x="232" y="106" width="28" height="2" rx="4" fill="var(--ch-neu)">
-</rect>
-<text x="246" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">0</text>
-<text x="106" y="116" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
-<text x="246" y="116" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
-</svg>
- <div class="mt16">
-<b>Hold e Break</b> <span class="slg" style="display:inline-flex;margin:0 0 0 6px">
-<span style="--c:var(--ch-hold)">Hold</span>
-<span style="--c:var(--ch-break)">Break</span>
-</span>
-</div>
-<svg class="chart mt4" viewBox="0 0 328 140">
-<line x1="36" x2="316" y1="118" y2="118" stroke="currentColor" opacity=".13">
-</line>
-<text x="30" y="122" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">0%</text>
-<line x1="36" x2="316" y1="68" y2="68" stroke="currentColor" opacity=".13">
-</line>
-<text x="30" y="72" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">50%</text>
-<line x1="36" x2="316" y1="18" y2="18" stroke="currentColor" opacity=".13">
-</line>
-<text x="30" y="22" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">100%</text>
-<polyline points="106,38 246,51" fill="none" stroke="var(--ch-hold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-</polyline>
-<circle cx="106" cy="38" r="4" fill="var(--ch-hold)" stroke="var(--card)" stroke-width="2">
-</circle>
-<circle cx="246" cy="51" r="4" fill="var(--ch-hold)" stroke="var(--card)" stroke-width="2">
-</circle>
-<polyline points="106,68 246,85" fill="none" stroke="var(--ch-break)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-</polyline>
-<circle cx="106" cy="68" r="4" fill="var(--ch-break)" stroke="var(--card)" stroke-width="2">
-</circle>
-<circle cx="246" cy="85" r="4" fill="var(--ch-break)" stroke="var(--card)" stroke-width="2">
-</circle>
-<text x="106" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
-<text x="246" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
-</svg>
- <div class="mu fs12 mt6">Le partite in ordine cronologico. Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa.</div>
 </div>
 <h2 id="plh">Per giocatore</h2>
 <div class="card wrap pw" style="padding:6px 10px">
@@ -438,6 +306,13 @@
 </button>
 <span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
 </div>
+<div class="mb6">
+<div class="segc" role="tablist" aria-label="Vista statistiche">
+<button data-a="view" data-v="b" role="tab" aria-selected="true" class="on">Base</button>
+<button data-a="view" data-v="a" role="tab" aria-selected="false" class="">Avanzate</button>
+</div>
+</div>
+<div class="mu vbn">Tabelle principali</div>
 <h2 id="lnh">Combinazioni di linea</h2>
 <div class="card">
 <div class="segc">

@@ -108,7 +108,7 @@ for (const cfg of CONFIGS) {
       await h.act('av_vh'); await shot('avanzata-verticale'); await h.act('av_vh');
       await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); await shot('avanzata-analisi-passaggi', true); await h.act('lv', 'd'); await h.act('open', 'meta'); await shot('avanzata-dati-partita', true);
       await h.act('view', 'a'); await shot('avanzata-statistiche', true);
-      await h.act('open', 'anhm'); await h.act('open', 'anpb'); await h.act('an_ps', 'e'); await h.act('open', 'ancp'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await shot('avanzata-analisi', true); await h.act('view', 'b'); await h.act('tab', 'game');
+      await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.act('open', 'anpb'); await h.act('an_ps', 'e'); await shot('avanzata-analisi', true); await h.act('lvs', 'gi'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await shot('avanzata-confronto', true); await h.act('lv', 'd'); await h.act('view', 'b'); await h.act('tab', 'game');
       await h.act('goal'); await h.act('pick', I[4]); await shot('avanzata-tipo-assist');
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }

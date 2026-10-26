@@ -40,76 +40,83 @@
 <button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
 </div>
 </div>
-<div class="mu vbn">Pochi numeri chiave, l’andamento e i punti da guardare</div>
+<div class="mu vbn">I numeri chiave, l’andamento e cosa è cambiato</div>
 <span id="lvtop">
 </span>
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="false">
+<span>Filtri <small class="mu">nessuno</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+</div>
 <h2 id="rsh">Numeri chiave</h2>
 <div class="card">
-<div class="kpi">
-<div class="kl">Hold<small>mete segnate partendo in attacco</small>
-</div>
+<div class="kts">
+<div class="kt">
+<div class="kl">Hold</div>
 <div class="kv">
 <b>100%</b>
-<span>1 su 1</span>
 </div>
-<div class="bar">
-<i style="width:100%">
-</i>
+<div class="ks">1 su 1</div>
 </div>
-</div>
-<div class="kpi">
-<div class="kl">Break<small>mete segnate partendo in difesa</small>
-</div>
+<div class="kt">
+<div class="kl">Break</div>
 <div class="kv">
 <b>50%</b>
-<span>1 su 2</span>
 </div>
-<div class="bar">
-<i style="width:50%">
-</i>
+<div class="ks">1 su 2</div>
 </div>
-</div>
-<div class="kpi">
-<div class="kl">Clean hold<small>hold senza turnover</small>
-</div>
+<div class="kt">
+<div class="kl">Clean hold</div>
 <div class="kv">
 <b>100%</b>
-<span>1 su 1</span>
 </div>
-<div class="bar">
-<i style="width:100%">
-</i>
+<div class="ks">1 su 1</div>
 </div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite<small>occasioni di break trasformate in goal</small>
-</div>
+<div class="kt">
+<div class="kl">Break chance convertite</div>
 <div class="kv">
 <b>50%</b>
-<span>1 su 2</span>
 </div>
-<div class="bar">
-<i style="width:50%">
-</i>
+<div class="ks">1 su 2</div>
 </div>
-</div>
-<div class="kpi">
-<div class="kl">Turnover per meta<small>nostri, su tutte le mete</small>
-</div>
+<div class="kt">
+<div class="kl">Turnover per meta</div>
 <div class="kv">
 <b>0,33</b>
-<span>1 in 3 mete</span>
 </div>
+<div class="ks">1 in 3 mete</div>
 </div>
-<div class="kpi">
-<div class="kl">Difese per meta<small>nostre, su tutte le mete</small>
-</div>
+<div class="kt">
+<div class="kl">Difese per meta</div>
 <div class="kv">
 <b>0,67</b>
-<span>2 in 3 mete</span>
+</div>
+<div class="ks">2 in 3 mete</div>
 </div>
 </div>
 <div class="mu fs12 mt8">3 mete giocate (1 in attacco · 2 in difesa).</div>
+<div class="lgr">
+<button class="lgb" data-a="open" data-v="lgk" aria-expanded="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M12 11v5.5">
+</path>
+<circle cx="12" cy="7.8" r=".6" fill="currentColor">
+</circle>
+</svg>Come si leggono<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
 </div>
 <h2>Andamento della partita</h2>
 <div class="card">
@@ -135,43 +142,61 @@
 <text x="24" y="112" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">−1</text>
 </svg>
   <div class="mu fs13 mt6">Noi 2 · Loro 1 dopo 3 mete · 1° half 1–0 · 2° half 1–1<br>Serie più lunghe: 2 mete segnate di fila (dalla 1ª alla 2ª)</div>
-<div class="mu fs12 mt4">Sopra lo zero stiamo vincendo. Verde = meta segnata, rosso = subita; la linea tratteggiata è l’half.</div>
+<div class="mu fs12 mt4">Sopra lo zero siamo in vantaggio · verde = meta segnata, rosso = subita · tratteggio = half.</div>
 </div>
 <h2>Cosa è cambiato</h2>
 <div class="card">
-<div class="crit">
-<div>
+<div class="chg">
+<div class="chh">
 <b>Break</b>
-<div>1° half 100% <span class="mu">(1 su 1)</span> → 2° half 0% <span class="mu">(0 su 1)</span>
+<b class="chd">▼ −100 punti</b>
+</div>
+<div class="chv">
+<span>
+<small>1° half</small>
+<b>100%</b>
+<em>1 su 1</em>
+</span>
+<i>→</i>
+<span>
+<small>2° half</small>
+<b>0%</b>
+<em>0 su 1</em>
+</span>
 </div>
 </div>
-<div>
-<b>▼ −100 punti</b>
-</div>
-</div>
-<div class="crit">
-<div>
+<div class="chg">
+<div class="chh">
 <b>Turnover per meta</b>
-<div>1° half 1,00 <span class="mu">(1 in 1 meta)</span> → 2° half 0,00 <span class="mu">(0 in 2 mete)</span>
+<b class="chd">▼ −1,00</b>
+</div>
+<div class="chv">
+<span>
+<small>1° half</small>
+<b>1,00</b>
+<em>1 in 1 meta</em>
+</span>
+<i>→</i>
+<span>
+<small>2° half</small>
+<b>0,00</b>
+<em>0 in 2 mete</em>
+</span>
 </div>
 </div>
-<div>
-<b>▼ −1,00</b>
-</div>
-</div>
-<div class="mu fs12 mt8">1° half: 1 meta · 2° half: 2 mete. In ordine di variazione; le differenze con poche mete cambiano molto con una meta in più.</div>
+<div class="mu fs12 mt8">1° half: 1 meta · 2° half: 2 mete.</div>
 </div>
 <h2>Contro zona o contro uomo?</h2>
 <div class="card">
-<b>La nostra difesa: a uomo e a zona</b>
-<div class="wrap mt6">
+<b>La nostra difesa</b>
+<div class="wrap mt6 mb12">
 <table class="cmp">
 <tbody>
 <tr>
 <th>
 </th>
-<th>Noi a uomo</th>
-<th>Noi a zona</th>
+<th>A uomo</th>
+<th>A zona</th>
 </tr>
 <tr>
 <td>Mete in difesa</td>
@@ -179,8 +204,7 @@
 <td>1</td>
 </tr>
 <tr>
-<td>Turnover avversari che causiamo per meta <small>(difese + errori avversari)</small>
-</td>
+<td>Turnover avversari causati per meta</td>
 <td>0,00 <span class="mu">(0 in 1 meta)</span>
 </td>
 <td>2,00 <span class="mu">(2 in 1 meta)</span>
@@ -194,7 +218,7 @@
 </tbody>
 </table>
 </div>
-<div class="mu fs12 mt4">
+<div class="mu fs12">
 <b>Meno di 5 mete in una delle due colonne</b>: con una meta in più i numeri possono cambiare molto.</div>
 </div>
 <div class="grid g1 mt8">

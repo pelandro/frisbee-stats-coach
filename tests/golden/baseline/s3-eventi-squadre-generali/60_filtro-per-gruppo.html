@@ -25,9 +25,37 @@
 <button data-a="lv" data-v="d" role="tab" aria-selected="true" class="on">Dettagli</button>
 </div>
 </div>
-<div class="mu vbn">Tabelle complete, filtri, cronologia ed esportazioni</div>
+<div class="mu vbn">Tabelle complete, cronologia ed esportazioni</div>
 <span id="lvtop">
 </span>
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="true">
+<span>Filtri <small class="mu">nessuno</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+<div class="flb">
+<div class="mu mb6">Periodo</div>
+<div class="row segc">
+<button data-a="per" data-v="all" class="on">Tutta</button>
+<button data-a="per" data-v="h1" class="">1° half</button>
+<button data-a="per" data-v="h2" class="">2° half</button>
+</div>
+<div class="mu lbm">Contesto (difesa a uomo o a zona)</div>
+<div class="chips">
+<button class="chip on" data-a="ctx" data-v="all">Tutto</button>
+<button class="chip " data-a="ctx" data-v="ao">Attacco vs uomo</button>
+<button class="chip " data-a="ctx" data-v="az">Attacco vs zona</button>
+<button class="chip " data-a="ctx" data-v="do">Noi a uomo</button>
+<button class="chip " data-a="ctx" data-v="dz">Noi a zona</button>
+</div>
+</div>
+</div>
 <h2>Per evento</h2>
 <div class="card wrap" style="padding:6px 0">
 <table class="cmp grp">
@@ -143,29 +171,6 @@
 </table>
 </div>
 <div class="mu" style="font-size:12px;margin:-4px 4px 12px">Tocca un avversario per vedere le statistiche solo contro di lui. Sotto il nome trovi i punteggi degli scontri diretti.</div>
-<div class="card">
-<div class="mu mb6">Periodo</div>
-<div class="row segc">
-<button data-a="per" data-v="all" class="on">Tutta</button>
-<button data-a="per" data-v="h1" class="">1° half</button>
-<button data-a="per" data-v="h2" class="">2° half</button>
-</div>
-<div class="mu lbm">Contesto (difesa a uomo o a zona)</div>
-<div class="chips">
-<button class="chip on" data-a="ctx" data-v="all">Tutto</button>
-<button class="chip " data-a="ctx" data-v="ao">Attacco vs uomo</button>
-<button class="chip " data-a="ctx" data-v="az">Attacco vs zona</button>
-<button class="chip " data-a="ctx" data-v="do">Noi a uomo</button>
-<button class="chip " data-a="ctx" data-v="dz">Noi a zona</button>
-</div>
-</div>
-<div class="mb6">
-<div class="segc" role="tablist" aria-label="Vista statistiche">
-<button data-a="view" data-v="b" role="tab" aria-selected="false" class="">Base</button>
-<button data-a="view" data-v="a" role="tab" aria-selected="true" class="on">Avanzate</button>
-</div>
-</div>
-<div class="mu vbn">Base + statistiche avanzate in fondo alla pagina</div>
 <nav class="secx" aria-label="Vai a">
 <button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
 <button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
@@ -179,79 +184,7 @@
 </div>
 <h2 id="sqh">Squadra</h2>
 <div class="card">
-<div class="kpi">
-<div class="kl">Break<small>mete segnate partendo in difesa</small>
-</div>
-<div class="kv">
-<b>56%</b>
-<span>5 su 9</span>
-</div>
-<div class="bar">
-<i style="width:56%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite<small>occasioni di break trasformate in goal</small>
-</div>
-<div class="kv">
-<b>71%</b>
-<span>5 su 7</span>
-</div>
-<div class="bar">
-<i style="width:71%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Break chance convertite per meta<small>mete segnate su mete con almeno una break chance (più occasioni in una meta contano una)</small>
-</div>
-<div class="kv">
-<b>83%</b>
-<span>5 su 6</span>
-</div>
-<div class="bar">
-<i style="width:83%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Hold<small>mete segnate partendo in attacco</small>
-</div>
-<div class="kv">
-<b>80%</b>
-<span>4 su 5</span>
-</div>
-<div class="bar">
-<i style="width:80%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Clean hold<small>senza turnover, sugli hold</small>
-</div>
-<div class="kv">
-<b>25%</b>
-<span>1 su 4</span>
-</div>
-<div class="bar">
-<i style="width:25%">
-</i>
-</div>
-</div>
-<div class="kpi">
-<div class="kl">Pull dentro<small>pull finiti in campo</small>
-</div>
-<div class="kv">
-<b>89%</b>
-<span>8 su 9</span>
-</div>
-<div class="bar">
-<i style="width:89%">
-</i>
-</div>
-</div>
-<div class="mini">
+<div class="mini nomt">
 <div>
 <span>Mete giocate</span>
 <b>14</b>
@@ -410,6 +343,13 @@
 </button>
 <span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
 </div>
+<div class="mb6">
+<div class="segc" role="tablist" aria-label="Vista statistiche">
+<button data-a="view" data-v="b" role="tab" aria-selected="false" class="">Base</button>
+<button data-a="view" data-v="a" role="tab" aria-selected="true" class="on">Avanzate</button>
+</div>
+</div>
+<div class="mu vbn">Aggiunge le colonne avanzate e la tabella dei passaggi per giocatore</div>
 <div class="advwrap">
 <h2 class="advh" id="advtop">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -522,156 +462,6 @@
 </path>
 </svg>
 </button>
-</div>
-<h2 class="advh">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M3.5 17l6-6 4 4 7-7">
-</path>
-<path d="M15 8h5.5v5.5">
-</path>
-</svg>Avanzate · squadra</h2>
-<div class="card">
-<b>Il nostro attacco: contro uomo e contro zona</b>
-<div class="wrap mt6">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Vs uomo</th>
-<th>Vs zona</th>
-</tr>
-<tr>
-<td>Mete giocate</td>
-<td>3</td>
-<td>2</td>
-</tr>
-<tr>
-<td>Hold</td>
-<td>
-<b>3/3 (100%)</b>
-</td>
-<td>1/2 (50%)</td>
-</tr>
-<tr>
-<td>Clean hold (sugli hold)</td>
-<td>
-<b>1/3 (33%)</b>
-</td>
-<td>0/1 (0%)</td>
-</tr>
-<tr>
-<td>Clean hold (sulle mete in attacco)</td>
-<td>
-<b>1/3 (33%)</b>
-</td>
-<td>0/2 (0%)</td>
-</tr>
-<tr>
-<td>Turnover totali</td>
-<td>4</td>
-<td>4</td>
-</tr>
-<tr>
-<td>Turnover per meta</td>
-<td>
-<b>1,33</b>
-</td>
-<td>2,00</td>
-</tr>
-<tr>
-<td>Lancio · presa · stall</td>
-<td>3 · 0 · 1</td>
-<td>1 · 2 · 1</td>
-</tr>
-<tr>
-<td>Durata media meta</td>
-<td>2:55</td>
-<td>2:59</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu fs12 mt6">In verde il valore migliore. La durata media in difesa è quanto dura l’attacco avversario.</div>
-</div>
-<div class="card">
-<b>La nostra difesa: a uomo e a zona</b>
-<div class="wrap mt6">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Noi a uomo</th>
-<th>Noi a zona</th>
-</tr>
-<tr>
-<td>Mete giocate</td>
-<td>6</td>
-<td>3</td>
-</tr>
-<tr>
-<td>Break</td>
-<td>3/6 (50%)</td>
-<td>
-<b>2/3 (67%)</b>
-</td>
-</tr>
-<tr>
-<td>Break chance per meta</td>
-<td>0,67</td>
-<td>
-<b>1,00</b>
-</td>
-</tr>
-<tr>
-<td>Difese per meta</td>
-<td>0,00</td>
-<td>
-<b>0,33</b>
-</td>
-</tr>
-<tr>
-<td>Nostri turnover totali</td>
-<td>1</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Nostri turnover per meta</td>
-<td>
-<b>0,17</b>
-</td>
-<td>0,33</td>
-</tr>
-<tr>
-<td>Durata media meta</td>
-<td>3:23</td>
-<td>3:58</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu fs12 mt6">In verde il valore migliore. La durata media in difesa è quanto dura l’attacco avversario.</div>
-</div>
-<div class="card">
-<b>Turnover per zona di campo</b>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">
-<div class="tile" style="text-align:center;padding:10px 6px">
-<div class="mu">Centro campo</div>
-<b>2</b>
-<div class="mu">20%</div>
-</div>
-<div class="tile" style="text-align:center;padding:10px 6px">
-<div class="mu">In meta</div>
-<b>4</b>
-<div class="mu">40%</div>
-</div>
-<div class="tile" style="text-align:center;padding:10px 6px">
-<div class="mu">Non indicato</div>
-<b>4</b>
-<div class="mu">40%</div>
-</div>
-</div>
 </div>
 </div>
 <h2 id="lnh">Combinazioni di linea</h2>

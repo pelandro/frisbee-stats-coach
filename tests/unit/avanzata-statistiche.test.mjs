@@ -178,14 +178,14 @@ test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo de
   const g = mkG('g1', G1.points); load([g]);
   const h = html('trkStatsHtml', g);
   assert.match(h, /Passaggi registrati in <b>3<\/b> mete su 4 · <b>3<\/b> possessi su 4/);
-  assert.match(h, /Lanci completati<\/td><td><b>78%<\/b><\/td><td class="mu">7 su 9/);                  // 7/9
+  assert.match(h, /Lanci completati<\/div><div class="kv"><b>78%<\/b><\/div><div class="ks">7 su 9</);                  // 7/9
   assert.doesNotMatch(h, /[Pp]recisione/); assert.doesNotMatch(h, /Possessi chiusi a goal|per come iniziano|Dopo un recupero/);   // niente schede che ripetono hold, break e break chance                                                                  // la «precisione» (esclusi i drop) non c'è più
-  assert.match(h, /Tocchi<\/td><td><b>10<\/b>/);
-  assert.match(h, /Passaggi per possesso<\/td><td><b>2,3<\/b><\/td><td class="mu">7 passaggi in 3 possessi/);
+  assert.match(h, /Tocchi<\/div><div class="kv"><b>10<\/b>/);
+  assert.match(h, /Passaggi per possesso<\/div><div class="kv"><b>2,3<\/b><\/div><div class="ks">7 passaggi in 3 possessi/);
   assert.doesNotMatch(h, /Lunghezza/);                                                                     // niente lunghezza: interessa quanto il lancio si avvicina alla meta
-  assert.match(h, /Avanzamento medio dei lanci completati <small>[^<]*<\/small><\/td><td><b>20,0 m<\/b><\/td><td class="mu">5 completati con posizione su 7/);
-  assert.match(h, /Huck completati<\/td><td><b>100%<\/b><\/td><td class="mu">1 su 1 · huck assist 0/);
-  assert.match(h, /Durata media dei nostri possessi<\/td><td><b>–<\/b><\/td><td class="mu">0 possessi con i tempi su 3/);   // nessun tempo noto: «–», non 0
+  assert.match(h, /Avanzamento medio dei lanci completati <small>[^<]*<\/small><\/div><div class="kv"><b>20,0 m<\/b><\/div><div class="ks">5 completati con posizione su 7/);
+  assert.match(h, /Huck completati<\/div><div class="kv"><b>100%<\/b><\/div><div class="ks">1 su 1 · huck assist 0/);
+  assert.match(h, /Durata media dei nostri possessi<\/div><div class="kv"><b>–<\/b><\/div><div class="ks">0 possessi con i tempi su 3/);   // nessun tempo noto: «–», non 0
 
 
   assert.match(h, /Servono almeno 8 possessi registrati e chiusi[^<]*\(ora: 3\)/);                           // con 3 possessi le fasce adattive non si fanno (campione troppo piccolo)
@@ -211,7 +211,7 @@ test('la scheda non compare per partite registrate in modo semplice, né senza p
   assert.equal(html('trkStatsHtml', sem), '');
   const g = mkG('g1', G1.points); load([g]);
   app.ev('UI.SHOWX=false'); assert.doesNotMatch(html('advHtml', g), /passaggi/);                      // vista «Base»: nulla di nuovo
-  app.ev('UI.SHOWX=true'); assert.match(app.ev('advHtml(__g,__g,false)'), /Avanzate · passaggi per giocatore/);
+  app.ev('UI.SHOWX=true'); assert.match(app.ev('advHtml(__g,false)'), /Avanzate · passaggi per giocatore/);
 });
 
 test('statistiche generali: più partite si sommano (mete, lanci, possessi), anche con partite semplici in mezzo', APP_ONLY, () => {
@@ -219,20 +219,20 @@ test('statistiche generali: più partite si sommano (mete, lanci, possessi), anc
   load([a, b, s]); app.ev('UI.SHOWX=true');
   const h = app.ev('trkStatsHtml(agg())');
   assert.match(h, /Passaggi registrati in <b>6<\/b> mete su 9 · <b>6<\/b> possessi su 9 · 2 partite su 3/);
-  assert.match(h, /Lanci completati<\/td><td><b>78%<\/b><\/td><td class="mu">14 su 18/);
+  assert.match(h, /Lanci completati<\/div><div class="kv"><b>78%<\/b><\/div><div class="ks">14 su 18</);
 
-  assert.match(app.ev('advHtml(agg(),agg(true),false)'), /Avanzate · passaggi/);
+  assert.match(app.ev('advHtml(agg(),false)'), /Avanzate · passaggi/);
 });
 
 test('legenda: si apre e si chiude con il tasto di sempre, e sta subito dopo la tabella dei passaggi per giocatore', APP_ONLY, () => {
   const g = mkG('g1', G1.points); load([g]); app.ev('UI.SHOWX=true');
-  const adv = () => app.ev('advHtml(__g,__g,false)');
+  const adv = () => app.ev('advHtml(__g,false)');
   app.sb.__g = JSON.parse(JSON.stringify(g)); app.ev('delete OPEN.legp'); assert.doesNotMatch(adv(), /class='legend mu'/);
   app.ev('OPEN.legp=true'); const h = adv(); assert.match(h, /class='legend mu'>Mete reg. = mete con passaggi registrati/); app.ev('delete OPEN.legp');
   // il tasto segue la tabella dei passaggi per giocatore (non sta in fondo dopo le analisi) e compare una volta sola
   const iT = h.indexOf('Avanzate · passaggi per giocatore'), iL = h.indexOf("data-v='legp'");
   assert.ok(iT > 0 && iL > iT, 'legenda dopo la tabella'); assert.equal(h.split("data-v='legp'").length, 2);
-  assert.ok(h.indexOf('</table>', iT) < iL, 'subito dopo la tabella'); assert.ok(iL < h.indexOf('Avanzate · passaggi</h2>'), 'prima delle schede di squadra'); assert.doesNotMatch(html('trkStatsHtml', g), /data-v='legp'/);
+  assert.ok(h.indexOf('</table>', iT) < iL, 'subito dopo la tabella'); assert.doesNotMatch(html('trkStatsHtml', g), /data-v='legp'/);
 });
 
 
