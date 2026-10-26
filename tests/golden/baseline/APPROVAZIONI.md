@@ -1298,3 +1298,48 @@
 **Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
 - istantanee cambiate o nuove: 11/15
 - 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
+
+## 2026-10-26 · s1-base
+**Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
+- istantanee cambiate o nuove: 12/41
+- 20_partita-finita, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
+- istantanee cambiate o nuove: 14/70
+- 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 54_partita-finita, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
+- istantanee cambiate o nuove: 3/16
+- 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
+- istantanee cambiate o nuove: 26/87 · rimosse: 15
+- 57_partita-finita, 58_stat-riepilogo, 59_stat-analisi-zona, 60_stat-analisi-turnover, 61_stat-base, 62_stat-avanzate, 67_stat-ctx-all, 68_stat-uomini, 69_stat-donne, 71_stat-h2, 72_stat-linee-aperte, 73_stat-linee-terzetti, 74_vai-ai-recap, 75_scheda-giocatore, 76_stella-da-recap, 77_note-salvate, 78_copia-testo, 79_report-copiato, 80_dati-partita, 81_dati-salvati, 82_dati-evento-squadra, 83_dati-aggiungi-half, 84_dati-inizio-attacco, 85_dati-beach, 86_dati-open, 87_partita-riaperta
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
+- istantanee cambiate o nuove: 23/67
+- 22_partita-conclusa, 43_generali-riepilogo, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
+- istantanee cambiate o nuove: 5/29
+- 02_partita-conclusa-beach, 03_pdf-dalla-partita, 04_pdf-generali, 18_generali-dopo-import, 19_statistiche-dopo-import
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
+- istantanee cambiate o nuove: 3/20
+- 14_partita-finita, 15_stat-1-half, 16_stat-2-half
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** Statistiche: valori con denominatore sotto nelle tabelle, fine partita con 4 numeri, sezioni linee/connection richiudibili, Vai a fisso, sfumatura tabelle larghe, mappa di calore più leggibile
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato

@@ -80,7 +80,7 @@ export default {
     for (const c of ['ao', 'az', 'do', 'dz', 'all']) { await h.act('ctx', c); await h.snap('stat-ctx-' + c); }
     await h.act('gen', 'M'); await h.snap('stat-uomini'); await h.act('gen', 'F'); await h.snap('stat-donne'); await h.act('gen', 'all');
     await h.act('per', 'h1'); await h.snap('stat-h1'); await h.act('per', 'h2'); await h.snap('stat-h2'); await h.act('per', 'all');
-    await h.act('lnv', 't'); await h.snap('stat-linee-terzetti'); await h.act('lnv', 'l');
+    await h.act('open', 'lnsec'); await h.snap('stat-linee-aperte'); await h.act('lnv', 't'); await h.snap('stat-linee-terzetti'); await h.act('lnv', 'l');
     await h.act('go', 'rch'); await h.snap('vai-ai-recap');
     await h.act('pl', P(4)); await h.snap('scheda-giocatore'); await h.act('plx');
     await h.act('mk', P(1), { i: 0 }); await h.act('mku', 'star'); await h.act('close'); await h.snap('stella-da-recap');

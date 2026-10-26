@@ -53,8 +53,8 @@ test('Riepilogo: il campione è sempre scritto («x su N», «in N mete»), ness
 test('Riepilogo: «contro zona o contro uomo?» in una sola scheda, con numeri, denominatori e un solo avviso sul campione', APP_ONLY, () => {
   const t = txt(page('r', G()));
   assert.match(t, /Contro zona o contro uomo\?/);
-  assert.match(t, /Il nostro attacco Vs uomo Vs zona Mete in attacco 2 2 Turnover nostri per meta 0,50 \(1 in 2 mete\) 1,00 \(2 in 2 mete\) Hold 2\/2 \(100%\) 1\/2 \(50%\)/);
-  assert.match(t, /La nostra difesa A uomo A zona Mete in difesa 1 2 Turnover avversari causati per meta 1,00 \(1 in 1 meta\) 0,00 \(0 in 2 mete\) Break 1\/1 \(100%\) 0\/2 \(0%\)/);
+  assert.match(t, /Il nostro attacco Vs uomo Vs zona Mete in attacco 2 2 Turnover nostri per meta 0,50 1 in 2 mete 1,00 2 in 2 mete Hold 2\/2 100% 1\/2 50%/);
+  assert.match(t, /La nostra difesa A uomo A zona Mete in difesa 1 2 Turnover avversari causati per meta 1,00 1 in 1 meta 0,00 0 in 2 mete Break 1\/1 100% 0\/2 0%/);
   assert.equal((t.match(/Meno di 5 mete in una delle due colonne/g) || []).length, 1);
   assert.doesNotMatch(t, /Turnover per meta: contro zona/);                                    // niente frasi che ripetono la tabella
   // senza mete «a zona» il confronto non c'è (e il perché si legge nella sezione Zona)
@@ -165,7 +165,7 @@ test('Analisi · Difesa, Turnover, Zona, Giocatori: numeri, denominatori e nessu
   const to = txt(page('a', null, 'to'));
   assert.match(to, /Turnover per meta 0,57 4 in 7 mete Per tipo Turnover Sul totale \(4\) Lancio 3 75% Intercetto 0 0% Presa 1 25% Stall out 0 0%/);
   assert.match(to, /Turnover per zona di campo Centro campo 3 75% In meta 1 25% Non indicato 0 0%/);
-  assert.match(to, /Nei due half 1° half 2° half Turnover per meta 0,75 \(3 in 4 mete\) 0,33 \(1 in 3 mete\)/); assert.match(to, /Meno di 5 mete in un half/);
+  assert.match(to, /Nei due half 1° half 2° half Turnover per meta 0,75 3 in 4 mete 0,33 1 in 3 mete/); assert.match(to, /Meno di 5 mete in un half/);
   const zo = txt(page('a', null, 'zo'));
   assert.match(zo, /Mete: attacco vs uomo 2 · vs zona 2 · noi a uomo 1 · noi a zona 2\. Meno di 5 mete in un confronto/);
   assert.match(zo, /Turnover avversari causati per meta \(difese \+ errori avversari\) 1,00 0,00/);   // la riga dei turnover avversari è nel confronto completo

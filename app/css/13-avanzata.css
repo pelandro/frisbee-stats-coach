@@ -56,9 +56,9 @@ svg.fld .fbd.bt circle{fill:#ffb340}svg.fld .fbd.bg circle{fill:#34d17a}svg.fld 
 svg.fld .fbd.cur circle{r:2;stroke:#fff;stroke-width:.5}svg.fld .fbd.cur text{font-size:var(--fs-th)}
 /* heat map: colore per tipo di evento, celle sfumate, legenda e barra delle zone */
 /* colori come nel resto dell'app: turnover arancione, difesa blu, goal (e assist) verde, pull indaco; prese, lanci e huck in neutro/oro */
-.hmk{--hc:#f5f5f7}.hk-arr,.hk-dep{--hc:#ff7ab8}.hk-lanci{--hc:#f5f5f7}.hk-goal{--hc:#34d17a}.hk-ass{--hc:#9be8bd}.hk-to{--hc:#ff9500}.hk-blk{--hc:#4da3ff}.hk-hk{--hc:#ffd60a}.hk-pull{--hc:#8f8cff}
+.hmk{--hc:#f5f5f7}.hk-arr,.hk-dep{--hc:#ffe14d}.hk-lanci{--hc:#f5f5f7}.hk-goal{--hc:#34d17a}.hk-ass{--hc:#9be8bd}.hk-to{--hc:#ff9500}.hk-blk{--hc:#4da3ff}.hk-hk{--hc:#ff7ab8}.hk-pull{--hc:#8f8cff}
 .hmk svg.fld .fa{fill:#365c3d}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hmk svg.fld .fa{fill:#223a27}}:root[data-theme=dark] .hmk svg.fld .fa{fill:#223a27}
-svg.fld .hm{fill:var(--hc)}
+svg.fld .hm{fill:var(--hc);stroke:rgba(255,255,255,.55);stroke-width:.25}
 svg.fld .ht{fill:#fff;stroke:rgba(0,0,0,.65);stroke-width:.28;paint-order:stroke;font-size:var(--fs-th);font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .hkd{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--hc);margin-right:6px;vertical-align:baseline;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .hml{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:var(--fs-cap);color:var(--mu);margin-top:6px}.hml>span{white-space:nowrap}.hml>span.mu{white-space:normal;flex-basis:100%}.hml>span.hlt{white-space:normal;flex:1 1 0;min-width:0}

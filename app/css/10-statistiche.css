@@ -51,3 +51,12 @@
 .card.dupn b{color:var(--rd)}
 /* ---- Impostazioni → Salvataggio: righe a elenco dentro la card ---- */
 .lst{margin-top:var(--sp-3);border-top:.5px solid var(--sep)}.lst .li{padding-right:0}.lst .li:last-child{border-bottom:0}.lst .ico{background:var(--fill);color:var(--ac)}.lst .lic{min-width:0}.lst .lic .mu{display:block;font-size:var(--fs-cap)}.lst .lir{display:flex;align-items:center}.lst .lir .chev{width:8px;height:13px}
+
+/* ---- tabelle di confronto: etichetta a sinistra, valore e denominatore in piccolo sotto ---- */
+#app table.cmp td:first-child,#app table.cmp th:first-child{width:40%}
+#app table.cmp td{font-variant-numeric:tabular-nums}
+table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(--mu)}
+/* ---- «Vai a» in Dettagli e Generali: resta sotto la barra dei livelli mentre si scorre la pagina lunga ---- */
+.secx:not(.lvc){position:sticky;top:calc(var(--stk,0px) + 56px);z-index:11;background:var(--bar);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
+/* ---- tabelle più larghe dello schermo: una sfumatura sul bordo dice che c'è altro da scorrere ---- */
+.card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.16),transparent),linear-gradient(to left,rgba(0,0,0,.16),transparent);background-position:left center,right center,left center,right center;background-size:28px 100%,28px 100%,14px 100%,14px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}

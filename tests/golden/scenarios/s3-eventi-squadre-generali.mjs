@@ -93,7 +93,7 @@ export default {
     await h.act('tab', 'all'); await h.snap('generali-riepilogo'); await h.act('lv', 'a'); await h.snap('generali-analisi'); await h.act('lv', 'd'); await h.snap('generali-open');
     await h.act('view', 't'); await h.snap('generali-avanzate');
     await h.act('go', 'plh'); await h.snap('vai-a-giocatori');
-    await h.act('lnv', 't'); await h.act('lnall'); await h.snap('linee-terzetti-tutte'); await h.act('lnall'); await h.act('lnv', 'l');
+    await h.act('open', 'lnsec'); await h.act('open', 'consec'); await h.act('lnv', 't'); await h.act('lnall'); await h.snap('linee-terzetti-tutte'); await h.act('lnall'); await h.act('lnv', 'l');
     await h.act('conall'); await h.snap('connection-tutte'); await h.act('conall');
     await h.act('open', 'filt'); await h.act('per', 'h1'); await h.snap('generali-1-half'); await h.act('per', 'h2'); await h.snap('generali-2-half'); await h.act('per', 'all');
     for (const c of ['ao', 'az', 'do', 'dz']) { await h.act('ctx', c); await h.snap('generali-ctx-' + c); } await h.act('ctx', 'all');
