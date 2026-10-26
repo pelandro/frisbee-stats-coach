@@ -1193,3 +1193,53 @@
 **Motivo:** Componenti unificati: tessera numerica unica, interruttori in Impostazioni, Nuova partita a blocchi con tipo preimpostato, comandi campo con etichetta, tessere vuote raccolte
 - istantanee cambiate o nuove: 7/15
 - 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata
+
+## 2026-10-26 · s1-base
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 32/41
+- 05_partita-creata, 06_linea-scelta, 07_meta1-iniziata, 08_meta1-turnover, 09_meta1-difesa, 10_meta1-goal-assist-sparo, 11_meta2-pull, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 20_partita-finita, 21_statistiche-riepilogo, 22_analisi-attacco, 23_analisi-difesa, 24_analisi-zona, 25_analisi-turnover, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 66/70
+- 05_partita-creata, 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 24_meta1-goal, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 38_modifica-meta4, 39_modifica-passaggio-ricevitore, 40_modifica-passaggio-lanciatore, 41_modifica-passaggio-fatto, 42_modifica-passaggio-aggiunto, 43_dati-partita-semplice, 44_dati-partita-avanzata, …
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 16/16
+- 01_meta1-semplice, 02_dati-partita-semplice, 03_meta2-semplice-in-corso, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 09_meta2-goal, 10_meta3-iniziata, 11_meta4-pronta-semplice, 12_meta4-semplice, 13_meta5-break-semplice, 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 2/4
+- 03_statistiche-di-una-partita, 04_partita-nuova-con-meta-in-corso
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 80/86
+- 06_partita-mixed-creata, 07_aiuto, 08_inizia-meta-non-valido, 09_troppi-giocatori, 10_svuota-linea, 11_donne-al-completo, 12_donna-in-piu-bloccata, 13_linea-mixed-ok, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_evento-modificato, 43_eventi-aggiunti, 44_esito-meta-subita, 45_esito-goal, …
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 3/67
+- 20_partita-creata, 22_partita-conclusa, 23_partita-in-corso
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 9/29
+- 02_partita-conclusa-beach, 03_pdf-dalla-partita, 19_statistiche-dopo-import, 24_start-senza-linea, 25_goal-1-0, 26_pari-1-1, 27_pareggio-non-termina, 28_turnover-con-disco-scelta-giocatore, 29_timeout-finiti
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 1/4
+- 04_statistiche-partita-migrata
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 20/20
+- 01_inizio, 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato

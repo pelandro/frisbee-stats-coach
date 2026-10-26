@@ -27,7 +27,7 @@ for (const f of fs.readdirSync(DIR).filter(x => x.endsWith('.css')).sort()) {
     }
   }
 }
-// Una classe definita in due fogli con proprietà che si sovrappongono al massimo per un quarto è con ogni probabilità
+// Una classe definita in due fogli con proprietà che si sovrappongono al massimo per un terzo è con ogni probabilità
 // un nome riusato per due cose diverse (es. «.chv»: freccina larga 11px e riga flessibile): il secondo eredita l'altro.
 const found = [];
 for (const [cls, byFile] of Object.entries(defs)) {
@@ -35,7 +35,7 @@ for (const [cls, byFile] of Object.entries(defs)) {
   const files = Object.keys(byFile);
   for (let a = 0; a < files.length; a++) for (let b = a + 1; b < files.length; b++) {
     const A = byFile[files[a]], B = byFile[files[b]], common = [...A].filter(x => B.has(x)).length;
-    if (common / Math.min(A.size, B.size) <= 0.25 && (A.has('width') || A.has('height') || B.has('width') || B.has('height') || A.has('display') || B.has('display'))) found.push(`.${cls}: ${files[a]} [${[...A].join(' ')}] ≠ ${files[b]} [${[...B].join(' ')}]`);
+    if (common / Math.min(A.size, B.size) <= 0.34 && (A.has('width') || A.has('height') || B.has('width') || B.has('height') || A.has('display') || B.has('display'))) found.push(`.${cls}: ${files[a]} [${[...A].join(' ')}] ≠ ${files[b]} [${[...B].join(' ')}]`);
   }
 }
 if (found.length) { console.log('✗ classi con lo stesso nome e proprietà quasi del tutto diverse (' + found.length + '):'); found.forEach(l => console.log('  ' + l)); process.exit(1); }

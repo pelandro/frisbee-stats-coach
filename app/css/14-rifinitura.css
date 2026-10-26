@@ -7,13 +7,13 @@
  --a-df-b:rgba(0,122,255,.11);--a-df-t:#0a5bbd;--a-df-r:rgba(0,122,255,.34);
  --a-rd-b:rgba(255,59,48,.10);--a-rd-t:#c4291d;--a-rd-r:rgba(255,59,48,.34);--a-base:transparent;--stick-off:#e5e5ea}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
- --a-to-b:rgba(255,159,10,.22);--a-to-t:#ffb547;--a-to-r:rgba(255,159,10,.40);
- --a-df-b:rgba(10,132,255,.24);--a-df-t:#7cbcff;--a-df-r:rgba(10,132,255,.42);
- --a-rd-b:rgba(255,69,58,.21);--a-rd-t:#ff7b71;--a-rd-r:rgba(255,69,58,.40);--a-base:#1c1c1e;--stick-off:#2c2c2e}}
+ --a-to-b:rgba(255,159,10,.30);--a-to-t:#ffc266;--a-to-r:rgba(255,159,10,.55);
+ --a-df-b:rgba(10,132,255,.32);--a-df-t:#9dcbff;--a-df-r:rgba(10,132,255,.56);
+ --a-rd-b:rgba(255,69,58,.30);--a-rd-t:#ff958c;--a-rd-r:rgba(255,69,58,.55);--a-base:#1c1c1e;--stick-off:#2c2c2e}}
 :root[data-theme="dark"]{
- --a-to-b:rgba(255,159,10,.22);--a-to-t:#ffb547;--a-to-r:rgba(255,159,10,.40);
- --a-df-b:rgba(10,132,255,.24);--a-df-t:#7cbcff;--a-df-r:rgba(10,132,255,.42);
- --a-rd-b:rgba(255,69,58,.21);--a-rd-t:#ff7b71;--a-rd-r:rgba(255,69,58,.40);--a-base:#1c1c1e;--stick-off:#2c2c2e}
+ --a-to-b:rgba(255,159,10,.30);--a-to-t:#ffc266;--a-to-r:rgba(255,159,10,.55);
+ --a-df-b:rgba(10,132,255,.32);--a-df-t:#9dcbff;--a-df-r:rgba(10,132,255,.56);
+ --a-rd-b:rgba(255,69,58,.30);--a-rd-t:#ff958c;--a-rd-r:rgba(255,69,58,.55);--a-base:#1c1c1e;--stick-off:#2c2c2e}
 
 /* pressione: affonda subito, torna con una piccola molla (come i controlli di iOS) */
 button{transition:transform var(--mv-fx) var(--ease-spring),opacity var(--mv-base),background-color var(--mv-base),color var(--mv-base),box-shadow var(--mv-base)}
