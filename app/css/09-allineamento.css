@@ -45,6 +45,12 @@ svg.chart{width:100%;height:auto;color:var(--tx)}
 
 /* Mixed: il genere che ha già raggiunto la quota in campo resta leggibile ma in ombra, così si vede subito chi si può ancora scegliere */
 .grid>button.ptile.dim{opacity:.38;filter:saturate(.35)}
-.grid>button.ptile{transition:opacity var(--mv-base,var(--mv-base)) ease,filter var(--mv-base,var(--mv-base)) ease,background-color var(--mv-base),color var(--mv-base),box-shadow var(--mv-base),transform var(--mv-fast)}
+.grid>button.ptile{transition:opacity var(--mv-base) ease,filter var(--mv-base) ease,background-color var(--mv-base),color var(--mv-base),box-shadow var(--mv-base),transform var(--mv-fast)}
 :root[data-fx="low"] .grid>button.ptile.dim{filter:none}
 :root[data-hc="1"] .grid>button.ptile.dim{opacity:.5;border-style:dashed}
+/* ---- pulsante piccolo (azioni secondarie) e riga titolo con azione ---- */
+.xs{position:relative;min-height:36px;padding:0 var(--sp-3);font-size:var(--fs-note);font-weight:600;border-radius:var(--r-full)}
+.xs::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+.h2r{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-2)}.h2r h2{margin-bottom:var(--sp-2)}.h2r .xs{margin-bottom:var(--sp-1);flex:none}
+.ctr{text-align:center}
+.evsum{margin:var(--sp-2) var(--sp-2) var(--sp-3);font-size:var(--fs-sub)}.evsum b{font-size:var(--fs-body)}

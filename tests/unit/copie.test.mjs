@@ -283,7 +283,7 @@ test('archiviazione protetta e spazio usato: richiesti con prudenza, mostrati ne
 
 test('card Salvataggio: copie automatiche (numero) o non disponibili', APP_ONLY, async () => {
   const app = loadApp({ state: STATE() }), db = fakeDb(); attach(app, db);
-  assert.match(app.ev('saveCard()'), /Copie automatiche<\/span><span>non disponibili</);
-  await boot(app); assert.match(app.ev('saveCard()'), /Copie automatiche<\/span><span>1\b/);                      // ultimo salvataggio, inizio sessione e del giorno hanno gli stessi dati: una sola voce
+  assert.match(app.ev('saveCard()'), /Copie automatiche<\/b><span class="mu">non disponibili</);
+  await boot(app); assert.match(app.ev('saveCard()'), /Copie automatiche<\/b><span class="mu">1\b/);                      // ultimo salvataggio, inizio sessione e del giorno hanno gli stessi dati: una sola voce
   assert.match(app.ev('saveCard()'), /data-a="snaplist"/);
 });

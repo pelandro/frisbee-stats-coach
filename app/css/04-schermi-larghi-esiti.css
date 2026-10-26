@@ -51,6 +51,6 @@ body{padding-left:max(14px,calc(8px + env(safe-area-inset-left,0px)));padding-ri
 .lnq{margin:2px 0 6px}
 .evq button::after{top:-7px;bottom:-7px}.lgb{min-height:32px}[data-a=tmundo]::after{top:-7px;bottom:-7px}
 .gc{cursor:pointer;transition:transform var(--mv-fast)}.gc:active{transform:scale(.985)}
-.xtra{animation:drop var(--mv-base,var(--mv-base)) cubic-bezier(.2,.8,.3,1) both}
+.xtra{animation:drop var(--mv-base) cubic-bezier(.2,.8,.3,1) both}
 .lvE .chips{margin-top:8px}.lvB p.mu{font-size:var(--fs-note);line-height:1.35}
 @media (max-width:359px){.lvB .big{font-size:var(--fs-body);padding-left:6px;padding-right:6px;white-space:nowrap}.lvD .row>button{font-size:var(--fs-sub);padding-left:4px;padding-right:4px}}.lvD .row>button{min-height:46px;font-size:var(--fs-sub)}

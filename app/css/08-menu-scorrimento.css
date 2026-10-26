@@ -48,3 +48,8 @@ body.edm .swp.rw>.swpc{margin-left:34px}
 @media (prefers-reduced-motion:reduce){.swp>.swpc,.swp>.swpa,.ctxm{transition:none}}
 @media (prefers-reduced-transparency:reduce){.ctxm{background-color:var(--card);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (hover:hover) and (pointer:fine){.swp .swpc{cursor:grab}.swp.swd .swpc{cursor:grabbing;-webkit-user-select:none;user-select:none}}
+
+/* ---- Squadra: righe compatte; «Modifica» apre per tutti insieme ruolo, linea e genere ---- */
+.pr .prs{font-size:var(--fs-cap);margin:0;padding:0 0 var(--sp-1) calc(var(--sp-8) + var(--sp-8) + var(--sp-2))}
+.pr .prc{display:none}
+body.edm .pr .prc{display:flex}body.edm .pr .prs{display:none}

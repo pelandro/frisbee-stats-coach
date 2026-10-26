@@ -39,7 +39,7 @@
 /* ---- interruttore (Dettagli → Statistiche avanzate) ---- */
 .swr{display:flex;align-items:center;gap:var(--sp-3);justify-content:space-between;padding:var(--sp-3) 0}.card>.swr{padding:2px 0}.swl{margin-top:var(--sp-2)}.swl>.swr+.swr{border-top:.5px solid var(--sep)}
 .swt{min-width:0}.swt .mu{margin-top:2px}
-.swi{flex:none;position:relative;width:51px;height:31px;min-height:0;padding:0;border:0;border-radius:999px;background:var(--fill);transition:background var(--mv-fast,var(--mv-base)) ease}
+.swi{flex:none;position:relative;width:51px;height:31px;min-height:0;padding:0;border:0;border-radius:999px;background:var(--fill);transition:background var(--mv-fast) ease}
 .swi i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.28);transition:transform var(--spr-bouncy-d,var(--mv-fx)) var(--spr-bouncy,ease)}
 .swi.on{background:var(--acf)}.swi.on i{transform:translateX(20px)}
 .swi:active i{width:31px}.swi.on:active i{transform:translateX(16px)}
@@ -49,3 +49,5 @@
 .pnum.dup{border-color:var(--rd);box-shadow:0 0 0 1px var(--rd);color:var(--rd)}
 .card.dupn{margin:0 0 var(--sp-3)}
 .card.dupn b{color:var(--rd)}
+/* ---- Impostazioni → Salvataggio: righe a elenco dentro la card ---- */
+.lst{margin-top:var(--sp-3);border-top:.5px solid var(--sep)}.lst .li{padding-right:0}.lst .li:last-child{border-bottom:0}.lst .ico{background:var(--fill);color:var(--ac)}.lst .lic{min-width:0}.lst .lic .mu{display:block;font-size:var(--fs-cap)}.lst .lir{display:flex;align-items:center}.lst .lir .chev{width:8px;height:13px}

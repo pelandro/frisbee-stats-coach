@@ -1243,3 +1243,58 @@
 **Motivo:** Partita in corso: barra di stato compatta, azioni rare in riga piccola, timeout leggibili, tinte scure più vive, Goal/Turnover fissi in registrazione avanzata
 - istantanee cambiate o nuove: 2/7
 - 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-26 · s1-base
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 2/41
+- 03_squadra-8-giocatori, 41_backup
+
+## 2026-10-26 · s10-memoria-piena
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 10/10
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 02_avviso-nessun-salvataggio, 03_salva-ora-non-riesce, 04_backup-ancora-possibile, 05_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 06_dati-piu-recenti-trovati, 07_tocco-fuori-non-chiude, 08_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 09_di-nuovo-dati-piu-recenti, 10_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-10-26 · s11-sincronizzazione
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 26/27
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-scelta-online-0, 22_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 23_conflitto-avviso-1-roster-in-attesa-1, 24_conflitto-scelta, 25_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 26_unione-arrivata-su-E-giocatori-13, 27_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 2/4
+- 01_salvato-ora, 02_partite-dopo-il-ricaricamento
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 2/86
+- 01_numeri-sistemati, 02_squadra-creata
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 34/67
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 21_nuova-partita-annullata, 24_squadra, 25_squadra-open-a, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti, 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 10/29
+- 01_backup-json, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 17_importa-piu-file, 20_nome-mancante
+
+## 2026-10-26 · s5-casi-limite
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 2/4
+- 01_home-migrata, 02_squadra-migrata
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 5/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download
+
+## 2026-10-26 · s9-copie-automatiche
+**Motivo:** Home con Crea partita in alto, Evento con riga riassuntiva, Squadra a righe compatte (Modifica per tutti), Salvataggio a elenco, tinte delle card più tenui
+- istantanee cambiate o nuove: 11/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
