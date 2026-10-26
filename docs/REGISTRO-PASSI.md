@@ -398,3 +398,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - «Come si leggono»: padding orizzontale, così ⓘ e freccia non toccano il bordo.
 - «Vai a» (Dettagli/Generali) e sezioni dell'Analisi: niente blocco unico con sfondo; tasti singoli pieni con ombra (si leggono sopra il contenuto), centrati quando ci stanno, scorrevoli altrimenti.
 - Card partita: tolta la freccia a destra (la card si tocca tutta).
+
+## Testi piccoli e Modifica di Squadra
+- **Tolti:** la nota sotto la barra dei livelli (Riepilogo/Analisi/Dettagli), la frase «In linea · tocca un giocatore per ⭐/💀» ripetuta in ogni recap, la riga «Mete: attacco vs uomo…» della sezione Zona (i numeri sono già nelle tabelle; resta solo l'avviso sul campione), la riga «Ruolo, linea e genere non impostati» sotto ogni giocatore senza dati, il secondo «Scegli almeno 2 giocatori», il suffisso «Solo su questo dispositivo» ripetuto sull'effetto vetro.
+- **Riscritti:** timeout in Nuova partita (era contraddittorio: «Massimo 2 a partita…» con 2 a squadra), lato di partenza, descrizione dell'interruttore delle statistiche avanzate (una sola, non due varianti), spiegazioni di combinazioni di linea, fasce di passaggi, tipo di lancio, heat map, play-by-play, confronto e radar, esportazione, impostazioni dell'evento, squadre e filtri.
+- **Modifica/Fine in Squadra:** il pulsante nella barra in alto ha lo stesso aspetto (vetro) e la stessa posizione orizzontale di quello della pagina, anche a 700–1600 px; prima era verde e attaccato al bordo dello schermo.

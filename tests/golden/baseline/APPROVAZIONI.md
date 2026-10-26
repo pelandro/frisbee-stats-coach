@@ -1573,3 +1573,73 @@
 **Motivo:** Come si leggono con margini; Vai a e sezioni Analisi a tasti singoli e centrati; tolta la freccia dalle card partita
 - istantanee cambiate o nuove: 4/15
 - 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8
+
+## 2026-10-26 · s1-base
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 36/41
+- 02_squadra-vuota, 03_squadra-8-giocatori, 07_meta1-iniziata, 08_meta1-turnover, 09_meta1-difesa, 10_meta1-goal-assist-sparo, 11_meta2-pull, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 21_statistiche-riepilogo, 22_analisi-attacco, 23_analisi-difesa, 24_analisi-zona, 25_analisi-turnover, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate, 39_generali-riepilogo, 40_generali-analisi, 41_backup
+
+## 2026-10-26 · s10-memoria-piena
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 4/10
+- 02_avviso-nessun-salvataggio, 03_salva-ora-non-riesce, 04_backup-ancora-possibile, 05_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno
+
+## 2026-10-26 · s11-sincronizzazione
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 26/27
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-scelta-online-0, 22_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 23_conflitto-avviso-1-roster-in-attesa-1, 24_conflitto-scelta, 25_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 26_unione-arrivata-su-E-giocatori-13, 27_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-10-26 · s12-avanzata
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 61/70
+- 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 24_meta1-goal, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, …
+
+## 2026-10-26 · s13-cambio-modalita
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 15/16
+- 01_meta1-semplice, 02_dati-partita-semplice, 03_meta2-semplice-in-corso, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 09_meta2-goal, 10_meta3-iniziata, 11_meta4-pronta-semplice, 12_meta4-semplice, 13_meta5-break-semplice, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-26 · s15-archivio-compresso
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 3/4
+- 01_salvato-ora, 03_statistiche-di-una-partita, 04_partita-nuova-con-meta-in-corso
+
+## 2026-10-26 · s2-mixed-live
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 57/87
+- 01_numeri-sistemati, 02_squadra-creata, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 54_modifica-chiusa, 56_meta4-eliminata, 58_stat-riepilogo, 59_stat-analisi-zona, 60_stat-analisi-turnover, 61_stat-base, 62_stat-avanzate, 63_stat-ctx-ao, 64_stat-ctx-az, 65_stat-ctx-do, 66_stat-ctx-dz, 67_stat-ctx-all, 68_stat-uomini, 69_stat-donne, 70_stat-h1, …
+
+## 2026-10-26 · s3-eventi-squadre-generali
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 47/67
+- 03_evento-impostazioni, 04_evento-modificato, 10_nuovo-evento-form, 12_elimina-evento-annullato, 24_squadra, 25_squadra-open-a, 26_squadra-nuova, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti, 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale, 43_generali-riepilogo, 44_generali-analisi, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, …
+
+## 2026-10-26 · s4-esporta-importa
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 10/29
+- 01_backup-json, 04_pdf-generali, 18_generali-dopo-import, 19_statistiche-dopo-import, 20_nome-mancante, 25_goal-1-0, 26_pari-1-1, 27_pareggio-non-termina, 28_turnover-con-disco-scelta-giocatore, 29_timeout-finiti
+
+## 2026-10-26 · s5-casi-limite
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-10-26 · s6-formato-vecchio
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 3/4
+- 02_squadra-migrata, 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-10-26 · s7-half-e-tetto
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 18/20
+- 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-10-26 · s8-salvataggio-file
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 7/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download, 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-26 · s9-copie-automatiche
+**Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
+- istantanee cambiate o nuove: 7/15
+- 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata

@@ -67,8 +67,9 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 .card.swc>.hdb:first-child+*{padding:var(--sp-2) var(--sp-2) var(--sp-2)}
 .flb{padding:var(--sp-2)}
 
-/* ---- Squadra: «Modifica» / «Fine» resta nella barra in alto quando il titolo grande scorre via ---- */
-#nb .nbr{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 6px);min-height:40px;padding:6px 14px;border-radius:var(--r-full);background:var(--fill);color:var(--ac);font-size:var(--fs-sub);font-weight:700;white-space:nowrap}
+/* ---- Squadra: «Modifica» / «Fine» resta nella barra in alto quando il titolo grande scorre via: stesso aspetto del pulsante della pagina (vetro) e stessa colonna a destra ---- */
+#nb .nbb.nbr{left:auto;right:18px;min-height:38px;padding:4px 16px;font-size:var(--fs-sub)}
+@media (min-width:700px){#nb .nbb.nbr{right:calc(max(24px,(100vw - 1000px)/2) + 2px)}}
 #nb.hasr{padding-right:96px}
 
 /* ---- «Vai a» e sezioni dell'Analisi: tasti singoli (non un blocco unico), pieni e con un'ombra così si leggono sopra il contenuto, centrati ---- */

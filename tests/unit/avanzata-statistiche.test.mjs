@@ -188,7 +188,7 @@ test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo de
   assert.doesNotMatch(h, /Durata media dei nostri possessi<\/div>/); assert.match(h, /Senza dati per ora: [^<]*durata media dei nostri possessi/);   // nessun tempo noto: niente tessera con «–» (né 0), una riga dice cosa manca
 
 
-  assert.match(h, /Servono almeno 8 possessi registrati e chiusi[^<]*\(ora: 3\)/);                           // con 3 possessi le fasce adattive non si fanno (campione troppo piccolo)
+  assert.match(h, /Per le fasce servono almeno 8 possessi chiusi[^<]*\(ora: 3\)/);                           // con 3 possessi le fasce adattive non si fanno (campione troppo piccolo)
   assert.doesNotMatch(h, /NaN|Infinity|undefined/);
 });
 
@@ -272,7 +272,7 @@ test('tipo di lancio nelle statistiche: solo Backhand, Forehand e «Altri» (ham
   assert.match(h, /Backhand<\/td><td><b>100%<\/b><\/td><td class="mu">2 su 2 lanci/); assert.match(h, /Forehand<\/td><td><b>100%<\/b><\/td><td class="mu">1 su 1 lanci/);
   assert.match(h, /Altri <small>\(hammer, scoober, blade, altro\)<\/small><\/td><td><b>100%<\/b><\/td><td class="mu">4 su 4 lanci/);   // ha + sc + bl + ot
   assert.doesNotMatch(h, /Hammer<|Scoober<|Blade</);
-  assert.match(h, /Solo i lanci a cui hai indicato il tipo \(7 su \d+\)/);                                                               // 7 con tipo sul totale dei lanci
+  assert.match(h, /Solo i lanci con il tipo indicato \(7 su \d+\)/);                                                               // 7 con tipo sul totale dei lanci
   const none = mkG('g2', [pt('O', [ps('a', 'b', [100, 500, 300, 500]), E.goal('c', 'b', 'n')])]); load([none]);
   assert.doesNotMatch(html('trkStatsHtml', none), /Tipo di lancio/);                                                                      // nessun tipo registrato: la scheda non compare
 });

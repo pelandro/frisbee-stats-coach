@@ -229,7 +229,7 @@ test('radar del giocatore rispetto ai compagni: sulla partita singola o sulle pa
 
 test('confronto: scelta, barre con valori e campione, radar con una forma per giocatore; mai un punteggio complessivo', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.ancp=true');
-  let h = hh(); assert.match(h, /Scegli almeno 2 giocatori/);
+  let h = hh(); assert.match(h, /Scegli da 2 a \d+ giocatori/);
   act('an_cp', 'a'); act('an_cp', 'c'); h = hh();
   assert.match(h, /Assist per meta<\/b>.*?Giocatore A<small>4 mete<\/small><\/div><div class="kv"><b>0,25<\/b>/);              // a: 1 assist su 4 mete giocate
   assert.match(h, /Turnover per meta<\/b>.*?Giocatore C<small>4 mete<\/small><\/div><div class="kv"><b>0,25<\/b>/);
@@ -241,7 +241,7 @@ test('confronto: scelta, barre con valori e campione, radar con una forma per gi
   assert.equal((h.match(/<polygon class="rp rp\d"/g) || []).length, 2);
   assert.match(h, /class="rp rp0" points="[^"]*79\.4,33\.0[^"]*"/); assert.match(h, /class="rp rp1" points="[^"]*79\.4,33\.0[^"]*"/);   // asse «assist»: entrambi pari al massimo (0,25) → sul bordo esterno (raggio 34) assert.match(h, /Ogni asse va da 0 al valore più alto fra i giocatori scelti/); assert.match(h, /class="radar"/);
   assert.equal((h.match(/<text class="rl"/g) || []).length, 6);
-  act('an_cp', 'a'); assert.match(hh(), /Scegli almeno 2 giocatori/);
+  act('an_cp', 'a'); assert.match(hh(), /Scegli da 2 a \d+ giocatori/);
 });
 
 test('PDF di fine partita: mappa di calore di turnover e difese solo per la singola partita avanzata con posizioni (non per «tutte» né senza posizioni)', async () => {

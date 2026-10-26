@@ -167,7 +167,7 @@ test('Analisi · Difesa, Turnover, Zona, Giocatori: numeri, denominatori e nessu
   assert.match(to, /Turnover per zona di campo Centro campo 3 75% In meta 1 25% Non indicato 0 0%/);
   assert.match(to, /Nei due half 1° half 2° half Turnover per meta 0,75 3 in 4 mete 0,33 1 in 3 mete/); assert.match(to, /Meno di 5 mete in un half/);
   const zo = txt(page('a', null, 'zo'));
-  assert.match(zo, /Mete: attacco vs uomo 2 · vs zona 2 · noi a uomo 1 · noi a zona 2\. Meno di 5 mete in un confronto/);
+  assert.match(zo, /Meno di 5 mete in un confronto/);
   assert.match(zo, /Turnover avversari causati per meta \(difese \+ errori avversari\) 1,00 0,00/);   // la riga dei turnover avversari è nel confronto completo
   assert.equal((zo.match(/Il nostro attacco: contro uomo e contro zona/g) || []).length, 1);          // un solo confronto per l'attacco e uno per la difesa
   const gi = page('a', G({}, [Object.assign(pt('O', [{ t: 'ps', r: 'b', f: 'a', c: app.call('trkEnc', [100, 500, 300, 500]) }, Object.assign(E.goal('c', 'b', 'n'), { c: app.call('trkEnc', [950, 400]) })]), { ra: 0 })]), 'gi'); assert.match(txt(gi), /Confronto giocatori/); assert.match(txt(gi), /Tabella completa per giocatore: Dettagli/); assert.doesNotMatch(gi, /class='ptab'/);
@@ -192,7 +192,7 @@ test('filtri: una riga con ciò che è attivo e «Togli»; si apre per cambiarli
   assert.match(txt(h), /4 mete giocate/);                                                    // il Riepilogo rispetta il filtro: solo le prime 4 mete
   app.ev("UI.CTX='az'"); h = page('a'); assert.match(txt(h), /Filtri 1° half · attacco vs zona/);
   assert.match(page('d'), /Filtri/); assert.match(txt(page('d')), /Filtri 1° half · attacco vs zona/);
-  app.ev('OPEN.filt=true'); h = page('d'); assert.match(h, /data-a="per"/); assert.match(h, /data-a="ctx" data-v="az"/); assert.match(txt(h), /I filtri valgono per tutta la statistica/); app.ev('delete OPEN.filt');
+  app.ev('OPEN.filt=true'); h = page('d'); assert.match(h, /data-a="per"/); assert.match(h, /data-a="ctx" data-v="az"/); assert.match(txt(h), /I filtri valgono per tutte le statistiche/); app.ev('delete OPEN.filt');
   app.ev("UI.PER='all';UI.CTX='all'");
 });
 
