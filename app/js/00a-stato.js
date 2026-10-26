@@ -42,7 +42,6 @@ export const UI = {
   ENT: 0,
   OPA: null,
   ENTNEW: false,
-  FXO: null,
   PILL: null,
   NAVY: null,
   NAVSM: false,

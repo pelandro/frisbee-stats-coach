@@ -45,12 +45,11 @@ test('Riepilogo: sei numeri chiave con il loro denominatore, calcolati a mano', 
   assert.equal((page('r').match(/class="kpi"/g) || []).length, 6);                           // 4-6 numeri chiave: sei
 });
 
-test('Riepilogo: sotto 5 mete compare «pochi dati», da 5 in su no; senza dati «–» e «nessun dato», mai 0 %', APP_ONLY, () => {
+test('Riepilogo: il campione è sempre scritto («x su N», «in N mete»), nessuna etichetta; senza dati «–» e «nessun dato», mai 0 %', APP_ONLY, () => {
   const h = page('r', G());
-  assert.match(h, /3 su 4 <span class="lowd">⚠ pochi dati<\/span>/);
-  assert.match(h, /4 in 7 mete/); assert.doesNotMatch(h, /4 in 7 mete <span class="lowd">/);   // 7 mete: campione abbastanza grande
+  assert.match(h, /3 su 4/); assert.match(h, /4 in 7 mete/); assert.doesNotMatch(h, /pochi dati|lowd/);
   const big = G({}, Array.from({ length: 6 }, () => pt('O', [E.goal('a', 'b', 'n')])));
-  const t = page('r', big); assert.match(t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /Hold .* 100% 6 su 6 /); assert.doesNotMatch(t, /6 su 6 <span class="lowd">/);
+  const t = page('r', big); assert.match(t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /Hold .* 100% 6 su 6 /);
   const tt = txt(page('r', big));
   assert.match(tt, /Break mete segnate partendo in difesa – nessun dato/);                   // nessuna meta in difesa
   assert.doesNotMatch(tt, /Break mete segnate partendo in difesa 0%/);
@@ -59,9 +58,9 @@ test('Riepilogo: sotto 5 mete compare «pochi dati», da 5 in su no; senza dati 
 test('Riepilogo: «contro zona o contro uomo?» risponde con numeri, denominatori e avviso di campione piccolo', APP_ONLY, () => {
   const t = txt(page('r', G()));
   assert.match(t, /Contro zona o contro uomo\?/);
-  assert.match(t, /Il nostro attacco: contro uomo e contro zona Vs uomo Vs zona Mete in attacco 2 ⚠ pochi dati 2 ⚠ pochi dati Turnover nostri per meta 0,50 \(1 in 2 mete\) 1,00 \(2 in 2 mete\) Hold 2\/2 \(100%\) 1\/2 \(50%\)/);
+  assert.match(t, /Il nostro attacco: contro uomo e contro zona Vs uomo Vs zona Mete in attacco 2 2 Turnover nostri per meta 0,50 \(1 in 2 mete\) 1,00 \(2 in 2 mete\) Hold 2\/2 \(100%\) 1\/2 \(50%\)/);
   assert.match(t, /Turnover per meta: contro zona 1,00, contro uomo 0,50 \(\+0,50 contro zona\)\./);
-  assert.match(t, /La nostra difesa: a uomo e a zona Noi a uomo Noi a zona Mete in difesa 1 ⚠ pochi dati 2 ⚠ pochi dati Turnover nostri per meta 0,00 \(0 in 1 meta\) 0,50 \(1 in 2 mete\) Break 1\/1 \(100%\) 0\/2 \(0%\)/);
+  assert.match(t, /La nostra difesa: a uomo e a zona Noi a uomo Noi a zona Mete in difesa 1 2 Turnover nostri per meta 0,00 \(0 in 1 meta\) 0,50 \(1 in 2 mete\) Break 1\/1 \(100%\) 0\/2 \(0%\)/);
   assert.match(t, /Meno di 5 mete in una delle due colonne/);
   // senza mete «a zona» il confronto non c'è, e il testo dice come averlo
   const noZ = G({}, G().points.map(p => { const q = JSON.parse(JSON.stringify(p)); delete q.z; return q; }));
@@ -81,18 +80,43 @@ test('Riepilogo: andamento (differenza punti, serie più lunghe, parziali dei du
 
 test('Riepilogo: «Da guardare» elenca confronti fra numeri, ognuno con denominatore, senza giudizi', APP_ONLY, () => {
   const t = txt(page('r', G({ half: 4 })));
-  assert.match(t, /Il valore più basso tra hold, break e clean hold Break 1 su 3 \(33%\) ⚠ pochi dati Hold 3 su 4 \(75%\) · Clean hold 2 su 3 \(67%\)/);
-  assert.match(t, /Il tipo di turnover più frequente Lancio 3 su 4 turnover \(75%\) ⚠ pochi dati Presa 1/);
+  assert.match(t, /Il valore più basso tra hold, break e clean hold Break 1 su 3 \(33%\) Hold 3 su 4 \(75%\) · Clean hold 2 su 3 \(67%\)/);
+  assert.match(t, /Il tipo di turnover più frequente Lancio 3 su 4 turnover \(75%\) Presa 1/);
   assert.match(t, /Dove si perde il disco In meta 1 · centro campo 3 su 4 turnover con posizione \(25% in meta\)/);
-  assert.match(t, /Turnover per meta nei due half 1° half 0,75 \(3 in 4 mete\) · 2° half 0,33 \(1 in 3 mete\)/);
   assert.match(t, /Sono confronti fra i numeri di questa selezione, senza giudizi/);
-  assert.equal((page('r').match(/data-a="lvgo"/g) || []).length, 4);                          // ognuna rimanda alla sua sezione dell'Analisi
+  assert.equal((page('r').match(/data-a="lvgo"/g) || []).length, 3);                          // ognuna rimanda alla sua sezione dell'Analisi
   assert.match(page('r'), /data-a="lvgo" data-v="di"/); assert.match(page('r'), /data-a="lvgo" data-v="to"/);
   // a pari merito si dice «ciascuno», per non far credere che il numero sia la somma
   const tie = G({}, [pt('O', [E.to('a', 'l', 'c'), E.to('b', 'p', 'c'), E.goal('a', 'b', 'n')]), pt('O', [E.goal('a', 'b', 'n')])]);
   assert.match(txt(page('r', tie)), /Lancio e Presa, ciascuno 1 su 2 turnover \(50%\)/);
-  // pochi dati: due mete non bastano per confrontare
+  // senza abbastanza mete non bastano per confrontare
   const t2 = txt(page('r', G({}, [pt('O', [E.goal('a', 'b', 'n')])]))); assert.match(t2, /Servono più mete per confrontare i numeri/);
+});
+
+test('Riepilogo: «Cosa è cambiato» confronta i due half con i valori, i denominatori e la differenza, dalla variazione più grande', APP_ONLY, () => {
+  const P = [pt('O', [E.goal('a', 'b', 'n')]), pt('O', [E.goal('a', 'b', 'n')]), pt('D', [E.pull('a'), E.goal('b', 'a', 'n')]), pt('D', [E.pull('a'), E.them()]),
+    pt('O', [E.to('a', 'l', 'c'), E.them()]), pt('O', [E.goal('a', 'b', 'n')]), pt('D', [E.pull('a'), E.them()]), pt('D', [E.pull('a'), E.them()])];
+  const t = txt(page('r', G({ half: 4 }, P)));
+  assert.match(t, /Cosa è cambiato Break 1° half 50% \(1 su 2\) → 2° half 0% \(0 su 2\) ▼ −50 punti Turnover per meta 1° half 0,00 \(0 in 4 mete\) → 2° half 0,25 \(1 in 4 mete\) ▲ \+0,25 Hold 1° half 100% \(2 su 2\) → 2° half 50% \(1 su 2\) ▼ −50 punti/);
+  assert.match(t, /1° half: 4 mete · 2° half: 4 mete/);
+  // senza half, o con un periodo vuoto, la scheda non c'è; col filtro di periodo nemmeno
+  assert.doesNotMatch(txt(page('r', G())), /Cosa è cambiato/);
+  load(G({ half: 4 }, P)); app.ev("UI.PER='h1'"); assert.doesNotMatch(txt(page('r')), /Cosa è cambiato/); app.ev("UI.PER='all'");
+});
+
+test('Riepilogo generale: «Cosa è cambiato» confronta l\'ultima partita con quelle prima', APP_ONLY, () => {
+  const g1 = G(), g2 = Object.assign(G({}, Array.from({ length: 6 }, () => pt('O', [E.goal('a', 'b', 'n')]))), { id: 'g2', name: 'vs Milano' });
+  app.setS({ roster: ros, games: [g1, g2], events: [], teams: [], gid: null, tab: 'all' }); app.ev("UI.PER='all';UI.CTX='all';UI.LV='r';S.exc=[]");
+  const t = txt(app.ev('allHtml()'));
+  assert.match(t, /Cosa è cambiato Turnover per meta Partita prima 0,57 \(4 in 7 mete\) → Ultima partita 0,00 \(0 in 6 mete\) ▼ −0,57 Hold Partita prima 75% \(3 su 4\) → Ultima partita 100% \(6 su 6\) ▲ \+25 punti/); assert.match(t, /Partita prima: 7 mete · Ultima partita: 6 mete/);
+  app.ev("UI.LV='r'");
+});
+
+test('modalità campo: due scelte nella card Aspetto, solo su questo dispositivo; «ridotte» spegne anche le animazioni scritte in JavaScript', APP_ONLY, () => {
+  app.ev('S.fxr=false;S.hic=false'); const h = app.ev('lookCard()');
+  assert.match(h, /Modalità campo/); assert.match(h, /data-a="fld" data-v="fx:1"/); assert.match(h, /data-a="fld" data-v="hc:1"/); assert.match(h, /data-v="fx:0" aria-pressed="true" class="on">Normale/);
+  app.ev('S.fxr=true;S.hic=true'); const h2 = app.ev('lookCard()'); assert.match(h2, /data-v="fx:1" aria-pressed="true" class="on">Ridotte/); assert.match(h2, /data-v="hc:1" aria-pressed="true" class="on">Alto/);
+  assert.equal(app.ev('RM()'), true); app.ev('S.fxr=false;S.hic=false'); assert.equal(app.ev('RM()'), false);
 });
 
 test('barra dei livelli: tre voci, quella scelta è «on»; Riepilogo di base; Dettagli non ha la barra Base/Avanzate appiccicosa', APP_ONLY, () => {
@@ -132,7 +156,7 @@ test('Analisi · Difesa, Turnover, Zona, Giocatori: numeri e denominatori', APP_
   assert.match(to, /Turnover per zona di campo Centro campo 3 75% In meta 1 25% Non indicato 0 0%/);
   assert.match(to, /Nei due half 1° half 2° half Turnover per meta 0,75 \(3 in 4 mete\) 0,33 \(1 in 3 mete\)/); assert.match(to, /Meno di 5 mete in un half/);
   const zo = txt(page('a', null, 'zo'));
-  assert.match(zo, /Mete: attacco vs uomo 2 ⚠ pochi dati · vs zona 2 ⚠ pochi dati · noi a uomo 1 ⚠ pochi dati · noi a zona 2 ⚠ pochi dati/); assert.match(zo, /Confronto completo/);
+  assert.match(zo, /Mete: attacco vs uomo 2 · vs zona 2 · noi a uomo 1 · noi a zona 2/); assert.match(zo, /Confronto completo/);
   const gi = page('a', null, 'gi'); assert.match(gi, /class='ptab'/); assert.match(gi, /Giocatore A/); assert.match(txt(gi), /sono in Dettagli/);
   // nessuna meta a zona: la sezione lo dice
   const noZ = G({}, G().points.map(p => { const q = JSON.parse(JSON.stringify(p)); delete q.z; return q; }));

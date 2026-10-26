@@ -182,7 +182,6 @@ const M = [
   ["analisi: la mappa non dice quanti eventi non hanno la posizione", "js/27e-avanzata-vista-analisi.js", "${h.n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}", ""],
   ["analisi: le barre del confronto sono in proporzione al valore più basso", "js/27e-avanzata-vista-analisi.js", "const mx = Math.max(0, ...r.vals.map(x => x.v || 0));", "const mx = Math.min(...r.vals.map(x => x.v || 0));"],
   ["analisi: il radar non è in scala sul valore più alto dell'asse", "js/27e-avanzata-vista-analisi.js", "r.vals[j].v / mx[i] : 0)", "r.vals[j].v : 0)"],
-  ["analisi: non si avvisa dei pochi dati", "js/27e-avanzata-vista-analisi.js", "(x.den > 0 && x.den < 5 ? ' · pochi dati' : '')", "''"],
   ["analisi: i passi futuri del play-by-play non sono attenuati", "js/27e-avanzata-vista-analisi.js", "${i >= st ? ' pbfut' : ''}", ""],
   ["analisi: il confronto accetta più di 4 giocatori", "js/33c-analisi-azioni.js", "if (A.cp.length >= ANCP_MAX) A.cp.shift(); ", ""],
   ["analisi: la riproduzione non si ferma alla fine", "js/33c-analisi-azioni.js", "A.st++; if (A.st >= m.steps.length) A.play = false;\n  return true;", "A.st++;\n  return true;"],

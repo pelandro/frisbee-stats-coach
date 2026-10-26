@@ -112,24 +112,24 @@ button[data-a=gday],button[data-a=gtmax],button[data-a=ghalf],button[data-a=mkd]
 html,body{overscroll-behavior-x:none;max-width:100%}body{touch-action:pan-y pinch-zoom}
 .segc{min-width:0}.segc>button{min-width:0}@media (max-width:359px){.segc>button,.card .segc>button{padding:4px 6px;font-size:13px}}
 /* animazioni */
-#app.rise .card,#app.rise .grid,#app.rise h2,#app.rise .lt,#app.rise .big,#app.rise .hero,#app.rise .vbar{animation:rise .42s cubic-bezier(.2,.8,.3,1) both}
-#app.rise>*:nth-child(2){animation-delay:.03s}#app.rise>*:nth-child(3){animation-delay:.06s}#app.rise>*:nth-child(4){animation-delay:.09s}#app.rise>*:nth-child(5){animation-delay:.12s}#app.rise>*:nth-child(n+6){animation-delay:.15s}
+#app.rise .card,#app.rise .grid,#app.rise h2,#app.rise .lt,#app.rise .big,#app.rise .hero,#app.rise .vbar{animation:rise var(--mv-base,.22s) cubic-bezier(.2,.8,.3,1) both}
+#app.rise>*:nth-child(2){animation-delay:.02s}#app.rise>*:nth-child(3){animation-delay:.04s}#app.rise>*:nth-child(n+4){animation-delay:.06s}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
-#app.enter .bar i,#app.enter .lbt i{animation:grow .7s .1s cubic-bezier(.2,.8,.3,1) both;transform-origin:left}
+#app.enter .bar i,#app.enter .lbt i{animation:grow .4s cubic-bezier(.2,.8,.3,1) both;transform-origin:left}
 @keyframes grow{from{transform:scaleX(0)}}
-#app.enter svg.chart polyline,#app.enter svg.chart polygon,#app.enter svg.chart circle{animation:fadein .6s .15s ease-out both}#app.enter svg.chart rect{animation:barup .55s .1s cubic-bezier(.2,.8,.3,1) both;transform-box:fill-box;transform-origin:bottom}#app.enter svg.chart rect.neg{transform-origin:top}
+#app.enter svg.chart polyline,#app.enter svg.chart polygon,#app.enter svg.chart circle{animation:fadein .35s ease-out both}#app.enter svg.chart rect{animation:barup .32s cubic-bezier(.2,.8,.3,1) both;transform-box:fill-box;transform-origin:bottom}#app.enter svg.chart rect.neg{transform-origin:top}
 @keyframes barup{from{transform:scaleY(0)}}@keyframes fadein{from{opacity:0}}
-.drop{animation:drop .28s cubic-bezier(.2,.8,.3,1) both}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
-.hscore span.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{transform:scale(1.22)}}
-.sheet.out{animation:shdown .22s ease-in both}.modal.closing{animation:mfadeout .22s ease-in both}@keyframes shdown{to{transform:translateY(100%)}}@keyframes mfadeout{to{background:rgba(0,0,0,0)}}
+.drop{animation:drop var(--mv-base,.22s) cubic-bezier(.2,.8,.3,1) both}@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.hscore span.bump{animation:bump var(--mv-fast,.15s) ease-out}@keyframes bump{50%{transform:scale(1.14)}}
+.sheet.out{animation:shdown var(--mv-fast,.15s) ease-in both}.modal.closing{animation:mfadeout var(--mv-fast,.15s) ease-in both}@keyframes shdown{to{transform:translateY(100%)}}@keyframes mfadeout{to{background:rgba(0,0,0,0)}}
 #toast{transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.3,1);opacity:0;transform:translateY(-12px);pointer-events:none}#toast.in{opacity:1;transform:none}
 .ptile,.chip,.segc>button,.seg2 button{transition:background-color .2s,color .2s,box-shadow .2s,transform .12s}
 
 .segfx{position:relative}.segfx>button{position:relative;z-index:1}.segfx>button.on,.card .segfx>button.on{background:transparent!important;box-shadow:none!important}
 .segth{position:absolute;left:0;z-index:0;background:var(--acf);box-shadow:0 1px 3px rgba(0,0,0,.16);pointer-events:none;display:block}
-.tabs button.tpop svg{animation:tpop .42s cubic-bezier(.3,1.5,.5,1)}@keyframes tpop{0%{transform:scale(.82)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
-button.ready{animation:ready .6s cubic-bezier(.3,1.4,.5,1)}@keyframes ready{0%{transform:scale(.97);box-shadow:0 0 0 0 rgba(47,179,131,.45)}50%{transform:scale(1.02)}100%{transform:scale(1);box-shadow:0 0 0 14px rgba(47,179,131,0)}}
-#app.push{animation:npush .34s cubic-bezier(.22,.9,.3,1)}#app.pop{animation:npop .34s cubic-bezier(.22,.9,.3,1)}
+.tabs button.tpop svg{animation:tpop .28s cubic-bezier(.3,1.5,.5,1)}@keyframes tpop{0%{transform:scale(.82)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+button.ready{animation:ready .4s cubic-bezier(.3,1.4,.5,1)}@keyframes ready{0%{transform:scale(.97);box-shadow:0 0 0 0 rgba(47,179,131,.45)}50%{transform:scale(1.02)}100%{transform:scale(1);box-shadow:0 0 0 14px rgba(47,179,131,0)}}
+#app.push{animation:npush var(--mv-base,.22s) cubic-bezier(.22,.9,.3,1)}#app.pop{animation:npop var(--mv-base,.22s) cubic-bezier(.22,.9,.3,1)}
 @keyframes npush{from{opacity:0;transform:translateX(36px)}}@keyframes npop{from{opacity:0;transform:translateX(-36px)}}
 #nb{transition:opacity .2s ease,transform .25s cubic-bezier(.2,.8,.3,1)}
 .modal.in .sheet>*{animation:rise .36s cubic-bezier(.2,.8,.3,1) both}.modal.in .sheet>*:nth-child(2){animation-delay:.04s}.modal.in .sheet>*:nth-child(3){animation-delay:.07s}.modal.in .sheet>*:nth-child(n+4){animation-delay:.1s}

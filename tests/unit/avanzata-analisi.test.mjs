@@ -227,7 +227,7 @@ test('radar del giocatore rispetto ai compagni: sulla partita singola o sulle pa
   load([mkG('g1', G1.points)]); reset(); app.ev("UI.PLY='a'"); assert.match(app.ev('playerHtml()'), /Rispetto ai compagni/); app.ev('UI.PLY=null');   // la scheda del giocatore ha il radar
 });
 
-test('confronto: scelta, barre con valori e campione, «pochi dati», radar con una forma per giocatore; mai un punteggio complessivo', APP_ONLY, () => {
+test('confronto: scelta, barre con valori e campione, radar con una forma per giocatore; mai un punteggio complessivo', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.ancp=true');
   let h = hh(); assert.match(h, /Scegli almeno 2 giocatori/);
   act('an_cp', 'a'); act('an_cp', 'c'); h = hh();
@@ -235,7 +235,7 @@ test('confronto: scelta, barre con valori e campione, «pochi dati», radar con 
   assert.match(h, /Turnover per meta<\/b>.*?Giocatore C<small>4 mete<\/small><\/div><div class="kv"><b>0,25<\/b>/);
   assert.match(h, /Tocchi per meta<\/b>.*?Giocatore A<small>3 mete<\/small><\/div><div class="kv"><b>1,00<\/b>.*?Giocatore C<small>3 mete<\/small><\/div><div class="kv"><b>0,67<\/b>/);
   assert.match(h, /<b>1,00<\/b><span><\/span><\/div><div class="bar"><i style="width:100%"><\/i><\/div><\/div><div class="kpi"><div class="kl">#3 Giocatore C<small>3 mete<\/small><\/div><div class="kv"><b>0,67<\/b><span><\/span><\/div><div class="bar"><i style="width:67%">/);   // barre: il più alto 100 %, l'altro in proporzione   // tocchi su mete CON passaggi registrati assert.match(h, /Lanci completati<\/b>.*?<b>100%<\/b><span>3 su 3<\/span>/);
-  assert.match(h, /Presa \(ricezioni su ricezioni \+ drop\)<\/b>.*?<b>50%<\/b><span>1 su 2<\/span>/); assert.match(h, /3 lanci · pochi dati/); assert.match(h, /1 lancio diretto a lui · pochi dati/);
+  assert.match(h, /Presa \(ricezioni su ricezioni \+ drop\)<\/b>.*?<b>50%<\/b><span>1 su 2<\/span>/); assert.match(h, /3 lanci</); assert.match(h, /1 lancio diretto a lui</); assert.doesNotMatch(h, /pochi dati/);
   assert.match(h, /in proporzione al valore più alto/); assert.doesNotMatch(h, /NaN|Infinity|undefined|punteggio complessivo:|indice/i);
   act('an_cm', 'r'); h = hh();
   assert.equal((h.match(/<polygon class="rp rp\d"/g) || []).length, 2);

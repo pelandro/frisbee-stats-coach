@@ -125,7 +125,7 @@ export function anCompareHtml(rows, P) {
   const R = trkCmp(rows, P, sel), mode = A.cm === 'r' ? 'r' : 'b';
   const tog = `<div class="row segc mt8"><button data-a="an_cm" data-v="b" class="${mode === 'b' ? 'on' : ''}">Barre</button><button data-a="an_cm" data-v="r" class="${mode === 'r' ? 'on' : ''}">Radar</button></div>`;
   const fmtv = (r, x) => x.v == null ? '–' : r.kind === 'pct' ? aPc(x.v) : r.kind === 'avg' ? dec(x.v, 1) + ' m' : dec(x.v, 2);
-  const small = (r, x) => r.kind === 'per' ? x.den + (x.den === 1 ? ' meta' : ' mete') : x.den + (r.k === 'adv' ? (x.den === 1 ? ' lancio completato con posizione' : ' lanci completati con posizione') : r.k === 'ric' ? (x.den === 1 ? ' lancio diretto a lui' : ' lanci diretti a lui') : (x.den === 1 ? ' lancio' : ' lanci')) + (x.den > 0 && x.den < 5 ? ' · pochi dati' : '');
+  const small = (r, x) => r.kind === 'per' ? x.den + (x.den === 1 ? ' meta' : ' mete') : x.den + (r.k === 'adv' ? (x.den === 1 ? ' lancio completato con posizione' : ' lanci completati con posizione') : r.k === 'ric' ? (x.den === 1 ? ' lancio diretto a lui' : ' lanci diretti a lui') : (x.den === 1 ? ' lancio' : ' lanci'));
   if (mode === 'r') return hd + tog + anRadar(R, sel);
   const bars = R.map(r => { const mx = Math.max(0, ...r.vals.map(x => x.v || 0));
     return `<div class="card"><b>${r.label}</b>${r.vals.map((x, i) => `<div class="kpi"><div class="kl">${esc(nm(sel[i]))}<small>${small(r, x)}</small></div><div class="kv"><b>${fmtv(r, x)}</b><span>${x.den > 0 ? (r.kind === 'pct' ? x.num + ' su ' + x.den : '') : ''}</span></div><div class="bar"><i style="width:${mx > 0 && x.v != null ? Math.round(x.v / mx * 100) : 0}%"></i></div></div>`).join('')}</div>`; }).join('');

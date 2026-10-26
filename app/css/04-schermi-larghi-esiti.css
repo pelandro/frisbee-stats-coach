@@ -42,7 +42,6 @@ body{padding-left:max(14px,calc(8px + env(safe-area-inset-left,0px)));padding-ri
  .tabs button{min-height:36px}
  .sheet{max-height:94%}
 }
-.fxw{position:fixed;border-radius:50%;pointer-events:none;z-index:21;will-change:transform,opacity}
 /* esiti con colori leggibili */
 .rc{border-left:5px solid var(--rcF)}.rc.win{--rcF:var(--winF);--rcT:var(--winT)}.rc.loss{--rcF:var(--losF);--rcT:var(--losT)}.rc.live{--rcF:var(--livF);--rcT:var(--livT)}
 .rcb{background:var(--rcF)}.rtag{color:var(--rcT)}

@@ -49,7 +49,7 @@ document.addEventListener('click',ev=>{
  UI.SWP=null;
  const k0=skey();
  const a=b.dataset.a,v=b.dataset.v,g=S.gid?G():null,st0=g?(g.cur?1:0)+'|'+g.points.length:null;
- const fx0=fxN(g);if(['goal','to','def','them','pull','inj','tmo'].includes(a))UI.FXO={a,r:b.getBoundingClientRect()};
+ const fx0=fxN(g);
  preTap(b);
  UI.NAV=['opg','evo','newg','pl','ed','nfc'].includes(a)?'push':['back','evx','nfx','plx','edx'].includes(a)?'pop':a==='tab'&&v!==S.tab?'fade':null;if(a==='tab'&&v===S.tab)UI.NAVSM=true;
  if(UI.P&&!['pick','close','mku','mkd'].includes(a))UI.P=null;
@@ -86,6 +86,7 @@ document.addEventListener('click',ev=>{
  else if(a==='selnone'){S.exc=S.games.map(g=>g.id)}
  else if(a==='exct'){const e=S.exc||[];S.exc=e.includes(v)?e.filter(x=>x!==v):e.concat([v])}
  else if(a==='exev'){S.exc=S.games.filter(g=>g.ev!==v).map(g=>g.id)}
+ else if(a==='fld'){const[fk,fv]=v.split(':');if(fk==='fx')S.fxr=fv==='1';else S.hic=fv==='1'}
  else if(a==='lv'){if(UI.LV!==v){UI.LV=v;UI.MOREGO='lvtop'}}
  else if(a==='lvs'){UI.LVS=v}
  else if(a==='lvgo'){UI.LV='a';UI.LVS=v;UI.MOREGO='lvtop'}
