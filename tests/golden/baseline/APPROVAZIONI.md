@@ -1865,3 +1865,13 @@
 **Motivo:** Squadra: il riepilogo sotto il nome usa la classe prsum (il tasto premuto non sparisce più)
 - istantanee cambiate o nuove: 1/4
 - 02_squadra-migrata
+
+## 2026-10-27 · s17-ruolo-per-squadra
+**Motivo:** Ruolo e linea per squadra: eccezioni t.ov, nota in Squadra, scenario s17
+- istantanee cambiate o nuove: 6/6
+- 01_tutti-modifica, 02_squadra-a-modifica, 03_squadra-a-eccezioni, 04_squadra-b-predefiniti, 05_tutti-cambiato, 06_fine
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Ruolo e linea per squadra: eccezioni t.ov, nota in Squadra, scenario s17
+- istantanee cambiate o nuove: 11/67
+- 25_squadra-open-a, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti

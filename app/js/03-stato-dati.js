@@ -14,7 +14,7 @@ export const IMG_OK=/^data:image\/jpeg;base64,[A-Za-z0-9+\/]{16,60000}={0,2}$/;
 export const pimg=p=>p&&typeof p.img==='string'&&IMG_OK.test(p.img)?p.img:null;
 export function normS(){['roster','games','events','teams'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
  S.roster=S.roster.filter(p=>p&&p.id);S.roster.forEach(p=>{if(p.img!=null&&!pimg(p))delete p.img});S.games=S.games.map(normG).filter(Boolean);S.events=S.events.filter(e=>e&&e.id);
- S.teams=S.teams.filter(t=>t&&t.id).map(t=>{t.mem=Array.isArray(t.mem)?t.mem:[];t.nums=t.nums&&typeof t.nums==='object'?t.nums:{};return t});
+ S.teams=S.teams.filter(t=>t&&t.id).map(t=>{t.mem=Array.isArray(t.mem)?t.mem:[];t.nums=t.nums&&typeof t.nums==='object'?t.nums:{};t.ov=t.ov&&typeof t.ov==='object'&&!Array.isArray(t.ov)?t.ov:{};return t});
  if(!Array.isArray(S.exc))S.exc=[];if(!Array.isArray(S.dels))S.dels=[];if(!['home','all','team','set','game','stats'].includes(S.tab))S.tab='home'}
 export const TM=id=>id?S.teams.find(t=>t.id===id)||null:null;
 export const dupNums=(L,f)=>{const m={};L.forEach(p=>{const v=f(p);if(v==null||v==='')return;(m[+v]=m[+v]||[]).push(p)});return Object.keys(m).filter(k=>m[k].length>1).map(k=>[k,m[k]])};
@@ -24,8 +24,11 @@ export const dupBox=D=>D.length?`<div class="card warnc dupn" role="status"><b>�
 export const dupMsg=D=>D.length?'Numero '+D.map(([k,a])=>k+' già usato da '+a.map(p=>p.name).join(' e ')).join(' · ')+' · puoi sistemarlo dopo':'';
 export const rosDup=()=>{const T=S.tm?TM(S.tm):null;if(!T&&S.teams.length)return [];return dupNums(T?S.roster.filter(p=>T.mem.includes(p.id)):S.roster,p=>T?tnum(T,p):p.num)};
 export const tnum=(t,p)=>t&&t.nums&&t.nums[p.id]!=null&&t.nums[p.id]!==''?t.nums[p.id]:p.num;
-export const tv=(p,t)=>Object.assign({},p,{num:tnum(t,p)});
+/* ruolo (role) e linea (line) di un giocatore PER SQUADRA: il valore predefinito è quello del giocatore; t.ov[id] = {role?, line?} lo cambia solo per quella squadra ('' = nessuno in quella squadra, chiave assente = come il predefinito) */
+export const tattr=(t,p,f)=>{const o=t&&t.ov&&t.ov[p.id];if(o&&Object.prototype.hasOwnProperty.call(o,f))return o[f]===''?null:o[f]||null;return p[f]||null};
+export const tv=(p,t)=>Object.assign({},p,{num:tnum(t,p),role:tattr(t,p,'role'),line:tattr(t,p,'line')});
 export const gnum=(g,p)=>tnum(TM(g.team),p);
+export const gattr=(g,p,f)=>tattr(TM(g.team),p,f);
 export const tmName=g=>{const t=TM(g.team);return t?t.name:''};
 export const applyTm=(f,t)=>{if(!t)return;if(t.cat)f.cat=t.cat;if(t.mode){f.mode=t.mode;f.tmax=fmtTmax(t.mode)}f.sel=t.mem.slice()};
 

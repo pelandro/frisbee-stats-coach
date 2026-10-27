@@ -36,7 +36,7 @@ test('normS/normG/normP: scartano elementi rotti senza andare in errore', () => 
   assert.deepEqual(g.points[0].events, [{ t: 'goal' }]); assert.deepEqual(g.points[0].players, []); assert.equal(g.points[0].type, 'O');
   assert.deepEqual(g.tos, [{ team: 'us', pt: 1 }]); assert.equal(g.tmax, 2); assert.equal(g.half, null); assert.equal(g.name, 'Partita'); assert.deepEqual(g.sel, []);
   assert.deepEqual(S.events.map(e => e.id), ['e1']);
-  assert.deepEqual(S.teams, [{ id: 't1', mem: [], nums: {} }]);
+  assert.deepEqual(S.teams, [{ id: 't1', mem: [], nums: {}, ov: {} }]);
   assert.equal(S.tab, 'home');
 });
 

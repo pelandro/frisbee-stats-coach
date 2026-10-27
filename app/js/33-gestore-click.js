@@ -1,7 +1,7 @@
 import {S, SYS, UI} from './00a-stato.js';
 import {persistLocal, SHEETKEEP} from './02a-archivio-base.js';
 import {ARCH, archFlush, archResume, storPersist, storRefresh} from './02b-archivio-copie.js';
-import {applyTm, dupMsg, rosDup, TM, tnum} from './03-stato-dati.js';
+import {applyTm, dupMsg, rosDup, tattr, TM, tnum} from './03-stato-dati.js';
 import {fmt, G, locked, poss, save} from './05-helper-partita.js';
 import {trkSideStart, trkToP} from './05a-avanzata-stato.js';
 import {endCheck, pick, score, selType, undo, undoLabel} from './06-regole-partita.js';
@@ -65,14 +65,19 @@ document.addEventListener('click',ev=>{
  else if(a==='add'){const n=((document.getElementById('np')||{}).value||'').trim(),nu=((document.getElementById('npn')||{}).value||'').trim();if(n){{const q={id:'p'+Date.now()+Math.floor(Math.random()*999),name:n,num:nu===''?null:+nu,role:UI.NR,line:UI.NL,gen:UI.NG};S.roster.push(q);const T=TM(S.tm);if(T){T.mem.push(q.id);if(nu!=='')T.nums[q.id]=+nu}const dm=nu===''?'':dupMsg(rosDup().filter(([k])=>+k===+nu));if(dm)setTimeout(()=>toast(dm),0)}UI.NR=null;UI.NL=null;UI.NG=null;delete DRAFT.np;delete DRAFT.npn}else toast('Scrivi prima il nome del giocatore')}
  else if(a==='tsort'){UI.TSORT=v}
  else if(a==='tmsel'){S.tm=v||null}
- else if(a==='tmnew'){const t={id:'t'+Date.now(),name:'Squadra '+(S.teams.length+1),cat:'O',mode:null,mem:[],nums:{}};S.teams.push(t);S.tm=t.id}
+ else if(a==='tmnew'){const t={id:'t'+Date.now(),name:'Squadra '+(S.teams.length+1),cat:'O',mode:null,mem:[],nums:{},ov:{}};S.teams.push(t);S.tm=t.id}
  else if(a==='tmcat'){const t=TM(S.tm);if(t)t.cat=v}
  else if(a==='tmmode'){const t=TM(S.tm);if(t)t.mode=t.mode===v?null:v}
  else if(a==='tmdel'){const t=TM(S.tm);if(t)UI.CFM=mkCfm('tmdel',t.id)}
  else if(a==='tmadd'){const t=TM(S.tm);if(t){(v==='*'?S.roster.map(p=>p.id):[v]).forEach(i=>{if(!t.mem.includes(i))t.mem.push(i)})}}
- else if(a==='tmrm'){const t=TM(S.tm);if(t&&t.mem.includes(v)){const ix=t.mem.indexOf(v),hn=Object.prototype.hasOwnProperty.call(t.nums,v),nn=t.nums[v],q=S.roster.find(x=>x.id===v);t.mem=t.mem.filter(i=>i!==v);delete t.nums[v];toast(String(q?q.name:'Giocatore').replace(/^#\S+\s/,'')+' tolto da '+t.name,{undo:()=>{if(!t.mem.includes(v)){t.mem.splice(Math.min(ix,t.mem.length),0,v);if(hn)t.nums[v]=nn}}})}}
+ else if(a==='tmrm'){const t=TM(S.tm);if(t&&t.mem.includes(v)){const ix=t.mem.indexOf(v),hn=Object.prototype.hasOwnProperty.call(t.nums,v),nn=t.nums[v],ho=t.ov&&t.ov[v],q=S.roster.find(x=>x.id===v);t.mem=t.mem.filter(i=>i!==v);delete t.nums[v];if(t.ov)delete t.ov[v];toast(String(q?q.name:'Giocatore').replace(/^#\S+\s/,'')+' tolto da '+t.name,{undo:()=>{if(!t.mem.includes(v)){t.mem.splice(Math.min(ix,t.mem.length),0,v);if(hn)t.nums[v]=nn;if(ho){t.ov=t.ov||{};t.ov[v]=ho}}}})}}
  else if(a==='nrole'||a==='nline'||a==='ngen'){if(a==='nrole')UI.NR=UI.NR===v?null:v;else if(a==='nline')UI.NL=UI.NL===v?null:v;else UI.NG=UI.NG===v?null:v}
- else if(a==='prole'||a==='pline'||a==='pgen'){const q=S.roster.find(x=>x.id===v);if(q){const f=a==='prole'?'role':a==='pline'?'line':'gen',r=b.dataset.r;q[f]=q[f]===r?null:r;S.games.forEach(g=>g.roster.forEach(z=>{if(z.id===q.id)z[f]=q[f]}))}}
+ else if(a==='prole'||a==='pline'||a==='pgen'){const q=S.roster.find(x=>x.id===v);if(q){const f=a==='prole'?'role':a==='pline'?'line':'gen',r=b.dataset.r,T=TM(S.tm);
+  if(T&&f!=='gen'){   /* dentro una squadra ruolo e linea cambiano solo per quella squadra (il genere resta uguale per tutti) */
+   const nv=tattr(T,q,f)===r?null:r,def=q[f]||null;T.ov=T.ov||{};const o=T.ov[q.id]=T.ov[q.id]||{};
+   if(nv===def)delete o[f];else o[f]=nv===null?'':nv;if(!Object.keys(o).length)delete T.ov[q.id];
+   S.games.forEach(g=>{if(g.team===T.id)g.roster.forEach(z=>{if(z.id===q.id)z[f]=nv})})}
+  else{q[f]=q[f]===r?null:r;S.games.forEach(g=>g.roster.forEach(z=>{if(z.id===q.id)z[f]=f==='gen'?q.gen||null:tattr(TM(g.team),q,f)}))}}}
  else if(a==='del'){if(S.roster.some(p=>p.id===v))UI.CFM=mkCfm('del',v)}
  else if(a==='open'){OPEN[v]=!OPEN[v];if(OPEN[v])UI.OPA=v;else if(v==='evnew'){UI.EVF={cat:null,mode:null,tmax:null,team:null};delete DRAFT.en}}
  else if(a==='newg'){const lg=S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{},lm=lg.mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='custom'&&lg.tmax!=null?lg.tmax:fmtTmax(lm),team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};if(lm==='custom'){S.nf.n=lg.maxp||5;S.nf.cap=lg.cap||13;S.nf.fld=Object.assign({},fmtSpec(lg).fld)}{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
@@ -145,7 +150,7 @@ document.addEventListener('click',ev=>{
  else if(a==='nfs')S.nf.sel=S.nf.sel.includes(v)?S.nf.sel.filter(i=>i!==v):S.nf.sel.concat([v]);
  else if(a==='nfx')S.nf=null;
  else if(a==='nfc'){const f=S.nf;let dt='';try{dt=new Date().toLocaleDateString('it-IT')}catch(e){}
-  const ng={id:'g'+Date.now(),name:(f.name||'').trim()||'Partita '+(S.games.length+1),date:dt,team:TM(f.team)?f.team:null,roster:S.roster.filter(p=>f.sel.includes(p.id)).map(p=>({id:p.id,name:p.name,num:tnum(TM(f.team),p),role:p.role||null,line:p.line||null,gen:p.gen||null})),cat:f.cat==='M'?'M':'O',first:f.first,ev:f.ev||null,day:f.ev?(f.day||1):null,time:null,mode:f.mode,maxp:fmtSpec(f).n,cap:fmtSpec(f).cap,half:null,ov:null,sel:[],points:[],cur:null,tmax:f.tmax,tos:[],t0:null,tend:null};
+  const ng={id:'g'+Date.now(),name:(f.name||'').trim()||'Partita '+(S.games.length+1),date:dt,team:TM(f.team)?f.team:null,roster:S.roster.filter(p=>f.sel.includes(p.id)).map(p=>({id:p.id,name:p.name,num:tnum(TM(f.team),p),role:tattr(TM(f.team),p,'role'),line:tattr(TM(f.team),p,'line'),gen:p.gen||null})),cat:f.cat==='M'?'M':'O',first:f.first,ev:f.ev||null,day:f.ev?(f.day||1):null,time:null,mode:f.mode,maxp:fmtSpec(f).n,cap:fmtSpec(f).cap,half:null,ov:null,sel:[],points:[],cur:null,tmax:f.tmax,tos:[],t0:null,tend:null};
   if(f.mode==='custom'||(f.fld&&!fmtFldStd(f)))ng.fld=Object.assign({},fmtSpec(f).fld);   /* il campo scelto (e quello della personalizzata) si salva nella partita; le misure standard no */
   if(f.rec==='a'){ng.rec='a';ng.rv=TRK_RV;ng.sq=0;if(f.sl==='l')ng.sl='l'}
   S.games.unshift(ng);S.gid=ng.id;S.nf=null;S.tab='game'}
