@@ -1653,3 +1653,13 @@
 **Motivo:** Assist secondari: tessera di squadra, colonna Ass.2, scheda giocatore, confronto
 - istantanee cambiate o nuove: 1/16
 - 16_statistiche-avanzate
+
+## 2026-10-27 · s2-mixed-live
+**Motivo:** Scheda giocatore: conteggio del plus/minus, radar accanto, foto del giocatore
+- istantanee cambiate o nuove: 1/87
+- 75_scheda-giocatore
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Scheda giocatore: conteggio del plus/minus, radar accanto, foto del giocatore
+- istantanee cambiate o nuove: 1/67
+- 62_scheda-giocatore

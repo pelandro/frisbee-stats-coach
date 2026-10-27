@@ -82,3 +82,25 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 
 /* ---- «Vai a» e sezioni dell'Analisi: sugli schermi stretti scorrono con il dito (i bordi sfumati dicono che c'è altro); dove le voci ci stanno tutte restano centrate ---- */
 .secx{overflow-x:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);overscroll-behavior-x:contain}
+
+/* scheda giocatore: il conteggio del plus/minus (peso + voce + valore) e, dove c'è posto, il radar accanto */
+.pcols{display:block}
+@media (min-width:760px){.pcols.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--sp-4);align-items:start}}
+.pcc{padding:var(--sp-2) var(--sp-4)}
+.pcr{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0;font-size:var(--fs-sub)}
+.pcw{flex:none;width:28px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mu)}
+.pcw.up{color:var(--ok)}.pcw.dn{color:var(--err)}
+.pcl{flex:1;min-width:0}.pcl small{display:block;font-size:var(--fs-cap);font-weight:400}
+.pcr>b{flex:none;font-variant-numeric:tabular-nums}
+.pci .pcl{color:var(--mu)}.pci{padding:var(--sp-1) 0;font-size:var(--fs-note)}.pci>b{color:var(--tx)}
+.pcs{height:0;border-top:.5px solid var(--sep);margin:var(--sp-2) 0}
+.pct{border-top:.5px solid var(--sep);margin-top:var(--sp-1);padding-top:var(--sp-3);font-weight:800}.pct>b{font-size:var(--fs-t3)}
+.pcx .pcl{color:var(--mu)}.pcx>b{color:var(--tx)}
+/* foto del giocatore: tondo toccabile (scegli o cambia la foto); senza foto resta il numero, con la foto il numero sta in un cartellino */
+.hero .pav{position:relative;flex:none;width:72px;height:72px;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;overflow:visible}
+.hero .pav img{display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--bd),0 6px 18px rgba(0,0,0,.18)}
+.hero .pav .pn{width:72px;height:72px;font-size:var(--fs-t2);box-shadow:0 6px 18px rgba(15,138,95,.3)}
+.hero .pav .pcam{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--card);color:var(--tx);box-shadow:0 0 0 1px var(--bd),0 2px 6px rgba(0,0,0,.2)}
+.hero .pav .pcam .ic{width:14px;height:14px;margin:0}
+.hero .pav .pnb{position:absolute;left:-4px;bottom:-4px;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;display:grid;place-items:center;border-radius:13px;background:var(--acf);color:var(--acx);font-size:var(--fs-note);font-weight:800;box-shadow:0 0 0 2px var(--card)}
+.hero>.fx1{flex:1;min-width:0}.hero .pimx{display:block;margin-top:var(--sp-1);padding:0;min-height:0;font-size:var(--fs-note);color:var(--err)}

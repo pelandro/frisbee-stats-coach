@@ -146,6 +146,8 @@ document.addEventListener('click',ev=>{
   if(f.rec==='a'){ng.rec='a';ng.rv=TRK_RV;ng.sq=0;if(f.sl==='l')ng.sl='l'}
   S.games.unshift(ng);S.gid=ng.id;S.nf=null;S.tab='game'}
  else if(a==='impick'){document.getElementById('pdfin').click()}
+ else if(a==='pimg'){document.getElementById('pimgin').click();return}
+ else if(a==='pimgx'){const p=S.roster.find(x=>x.id===UI.PLY);if(p){delete p.img;save();toast('Foto rimossa ✓')}}
  else if(a==='rep'){UI.REP=v;UI.repMsg=''}
  else if(a==='repx'){UI.REP=null;UI.repMsg=''}
  else if(a==='copyrep'){copyRep().then(r=>{UI.repMsg=r==='ok'?'Copiato ✓ Ora incolla dove vuoi.':'Copia non riuscita: tieni premuto sul testo per selezionarlo.';render()})}

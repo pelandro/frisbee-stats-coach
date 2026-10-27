@@ -51,7 +51,8 @@ const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/
  dots:'<circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
  trash:'<path d="M4.5 7h15"/><path d="M9.5 7V4.8h5V7"/><path d="M6.5 7l.8 12.2h9.4L17.5 7"/><path d="M10.2 10.5v5.5M13.8 10.5v5.5"/>',
  open:'<path d="M14 4.5h5.5V10"/><path d="M19.5 4.5L11 13"/><path d="M17.5 14v4.2a1.3 1.3 0 0 1-1.3 1.3H5.8a1.3 1.3 0 0 1-1.3-1.3V7.8a1.3 1.3 0 0 1 1.3-1.3H10"/>',
- unlink:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>'};
+ unlink:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>',
+ camera:'<path d="M4 8.5h3l1.5-2.5h7L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.3" r="3.3"/>'};
 const EMI2={'🎯':'target','↻':'turn','🛡':'shield','🏃':'run','🩹':'med','✖':'xc','🥏':'disc','↩':'undo','✏':'pen','✎':'pen','💾':'save','⬇':'down','⬆':'up','👁':'eye','📋':'copy','📊':'chart','📈':'trend','🌱':'leaf','🏖':'sun','⏸':'pause','🔄':'sync','🔢':'hash','✕':'x','✓':'check','ⓘ':'info','👥':'people','☁':'cloud','⚠':'warn','⚡':'bolt','✨':'spark','⏱':'timer','🔷':'zone','🕘':'hist'};
 export const svgI=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[k]+'</svg>';
 const EMRX=/^\s*(🎯|↻|🛡|🏃|🩹|✖|🥏|↩|✏|✎|💾|⬇|⬆|👁|📋|📊|📈|🌱|🏖|⏸|🔄|🔢|✕|✓|ⓘ|👥|☁|⚠|⚡|✨|⏱|🔷|🕘)️?\s*/u;

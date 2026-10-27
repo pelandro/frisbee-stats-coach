@@ -6,7 +6,7 @@ import {S, SYS, UI} from './00a-stato.js';
 import {saveFile} from './00-piattaforma-file.js';
 import {h53, META, metaWrite, SCHEMA, storedSafetyCopy} from './02a-archivio-base.js';
 import {ARCH, archEmpty, archSnapshot, storPersist, storRefresh} from './02b-archivio-copie.js';
-import {normS} from './03-stato-dati.js';
+import {IMG_OK, normS} from './03-stato-dati.js';
 import {applyGlass} from './04-tema.js';
 import {save} from './05-helper-partita.js';
 import {toast} from './21-avvisi.js';
@@ -36,7 +36,7 @@ export function impClean(v,key,d,st){
  if(d>IMP_CAP.depth){st.fields++;return undefined}
  if(v===null||typeof v==='boolean')return v;
  if(typeof v==='number')return isFinite(v)?v:(st.fields++,undefined);
- if(typeof v==='string'){if(Object.prototype.hasOwnProperty.call(IMP_FREE,key)){const m=IMP_FREE[key];if(key==='name'&&/[<>]/.test(v)){st.fields++;v=v.replace(/[<>]/g,'')}if(v.length>m){st.fields++;return v.slice(0,m)}return v}return IMP_SAFE.test(v)?v:(st.fields++,undefined)}
+ if(typeof v==='string'){if(key==='img')return IMG_OK.test(v)?v:(st.fields++,undefined);if(Object.prototype.hasOwnProperty.call(IMP_FREE,key)){const m=IMP_FREE[key];if(key==='name'&&/[<>]/.test(v)){st.fields++;v=v.replace(/[<>]/g,'')}if(v.length>m){st.fields++;return v.slice(0,m)}return v}return IMP_SAFE.test(v)?v:(st.fields++,undefined)}
  if(Array.isArray(v)){const out=[];v.slice(0,IMP_CAP.arr).forEach(x=>{const c=impClean(x,key,d+1,st);if(c!==undefined)out.push(c)});if(v.length>IMP_CAP.arr)st.fields++;return out}
  if(typeof v==='object'){const o={};Object.keys(v).forEach(k=>{
    if(k==='__proto__'||k==='constructor'||k==='prototype'||!IMP_SAFE.test(k)){st.fields++;return}   /* anche i nomi dei campi finiscono nell'HTML (es. gli id nelle note dei giocatori) */

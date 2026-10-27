@@ -294,3 +294,8 @@
 **Motivo:** Assist secondari (colonna Ass.2, tessere) e registrazione avanzata su iPad/schermi grandi (campo a sinistra, una colonna in verticale)
 - immagini cambiate o nuove: 13/123
 - [dark] 36_avanzata-analisi-passaggi.png, [dark] 39_avanzata-analisi.png, [dark] 40_avanzata-confronto.png, [light] 36_avanzata-analisi-passaggi.png, [light] 39_avanzata-analisi.png, [light] 40_avanzata-confronto.png, [wide] 33_avanzata-inizio.png, [wide] 34_avanzata-passaggi.png, [wide] 35_avanzata-verticale.png, [wide] 36_avanzata-analisi-passaggi.png, [wide] 38_avanzata-statistiche.png, [wide] 39_avanzata-analisi.png, [wide] 41_avanzata-tipo-assist.png
+
+## 2026-10-27 · screenshot
+**Motivo:** Scheda giocatore: conteggio del plus/minus con pesi, radar accanto, foto del giocatore
+- immagini cambiate o nuove: 3/123
+- [dark] 15_scheda-giocatore.png, [light] 15_scheda-giocatore.png, [wide] 15_scheda-giocatore.png
