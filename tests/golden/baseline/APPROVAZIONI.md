@@ -1663,3 +1663,8 @@
 **Motivo:** Scheda giocatore: conteggio del plus/minus, radar accanto, foto del giocatore
 - istantanee cambiate o nuove: 1/67
 - 62_scheda-giocatore
+
+## 2026-10-27 · s12-avanzata
+**Motivo:** Heat map più precisa: macchie strette, griglia fine, scelta Zone / Punti esatti
+- istantanee cambiate o nuove: 7/70
+- 56_analisi-passaggi, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2

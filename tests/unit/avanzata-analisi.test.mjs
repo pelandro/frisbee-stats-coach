@@ -270,3 +270,16 @@ test('sfumatura della heat map: la massa si conserva, il picco sta sul punto, i 
   assert.ok(wide >= 3 && tall >= 3);
   assert.deepEqual(A.trkSoft([], 100, 37, 3).cells, []);                                              // griglia vuota: nessun errore
 });
+
+test('mappa di calore più precisa: macchie strette; «Punti esatti» = un pallino per evento nel suo punto, senza sfumatura né numeri', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anhm=true');
+  let h = hh();
+  assert.match(h, /data-a="an_hv" data-v="z" aria-pressed="true"/); assert.match(h, /data-a="an_hv" data-v="p" aria-pressed="false"/);
+  assert.ok(rects(h) >= 1);
+  act('an_hv', 'p'); h = hh();
+  assert.equal(rects(h), 0); assert.equal((h.match(/class="ht"/g) || []).length, 0);
+  assert.equal((h.match(/<circle class="hpt"/g) || []).length, 6);                                 // 6 eventi con posizione su 7: uno ciascuno
+  assert.match(h, /data-a="an_hv" data-v="p" aria-pressed="true"/); assert.match(h, /ogni pallino è un evento nel suo punto esatto/);
+  act('an_hw', 'a'); act('an_hk', 'lanci'); h = hh(); assert.doesNotMatch(h, /an_hv/);                                 // frecce e pull non hanno la scelta: si vedono già punto per punto
+  act('an_hw', ''); act('an_hk', 'arr'); act('an_hv', 'z'); h = hh(); assert.ok(rects(h) >= 1); assert.doesNotMatch(h, /class="hpt"/);
+});

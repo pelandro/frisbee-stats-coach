@@ -25,7 +25,8 @@ export const HM_TH = [0.12, 0.3, 0.5, 0.72, 0.9], HM_OP = [0.34, 0.5, 0.68, 0.85
 export function anHeatHtml(gl, P, rows) {
   const A = UI.AN, o = trkAnOri(UI.T.o), who = A.hw && P[A.hw] ? A.hw : null, hk = trkHkFix(A.hk, who), h = trkHeat(gl, {k: hk, who, nx: 16, ny: 8}), G = trkGeom(gl[0], o);
   const arrow = TRK_HKA.includes(hk), point = TRK_HKP.includes(hk);
-  const FN = 48, FM = 24, hs = arrow || point || !h.n ? null : trkSoft(trkHeat(gl, {k: hk, who, nx: FN, ny: FM}).cells, trkFld(gl[0]).L, trkFld(gl[0]).W, Math.min(6, 2 + 0.55 * Math.log(Math.max(h.n, 1))));   /* più eventi = macchie più larghe (con pochi eventi restano piccole e nette; con molti non diventano un mosaico) */
+  const exact = A.hv === 'p' && !arrow && !point;   /* «Punti»: ogni evento è un pallino nel suo punto esatto, niente sfumatura */
+  const FN = 96, FM = 48, hs = arrow || point || exact || !h.n ? null : trkSoft(trkHeat(gl, {k: hk, who, nx: FN, ny: FM}).cells, trkFld(gl[0]).L, trkFld(gl[0]).W, Math.min(2.6, 1.2 + 0.3 * Math.log(Math.max(h.n, 1))));   /* griglia fine (circa 1 m) e macchie strette: 1,9 m con 10 eventi, 2,6 m al massimo (prima 3–6 m); più eventi = macchie un po' più larghe, senza diventare un mosaico */
   let cs = '', nums = '', dots = '';
   /* un solo <path> per livello invece di centinaia di <rect> (la pagina resta leggera e fra riquadri vicini non si vedono righe) */
   if (hs) {
@@ -38,7 +39,8 @@ export function anHeatHtml(gl, P, rows) {
     lv.forEach((d, i) => { if (d) cs += `<path class="hm" fill-opacity="${HM_OP[i]}" d="${d}"/>`; });
   }
   h.dots.forEach(c => { dots += G.dot(c, 'hpd', 1.1); });
-  h.cells.forEach((row, iy) => row.forEach((c, ix) => {
+  if (exact) h.pts.forEach(c => { dots += G.dot(c, 'hpt', 0.9); });
+  if (!exact) h.cells.forEach((row, iy) => row.forEach((c, ix) => {
     if (c < 2) return;
     const a = G.P(ix / 16 * 1000, iy / 8 * 1000), b = G.P((ix + 1) / 16 * 1000, (iy + 1) / 8 * 1000);
     nums += `<text class="ht" x="${G.n1((a[0] + b[0]) / 2)}" y="${G.n1((a[1] + b[1]) / 2)}">${c}</text>`;
@@ -55,9 +57,11 @@ export function anHeatHtml(gl, P, rows) {
     <div class="zbl"><span>Difendiamo <b>${aPc(z.dif / n)}</b></span><span>Centro <b>${aPc(z.mid / n)}</b></span><span>Attacchiamo <b>${aPc(z.att / n)}</b></span></div>` : '';
   const legend = arrow ? (n ? '<div class="hml"><i class="hla"></i><span class="hlt">lancio riuscito</span></div><div class="hml"><i class="hla hlb"></i><span class="hlt">errore di lancio o difesa avversaria</span></div><div class="hml"><i class="hla hld"></i><span class="hlt">lancio giusto ma non preso (drop): il pallino è dove è caduto</span></div>' : '')
     : point ? (n ? '<div class="hml"><i class="hpdl"></i><span class="hlt">ogni pallino è un pull: il punto preciso dove è finito il disco</span></div>' : '')
+    : exact ? (n ? '<div class="hml"><i class="hpt hptl"></i><span class="hlt">ogni pallino è un evento nel suo punto esatto: dove si sovrappongono più pallini il colore è più intenso</span></div>' : '')
     : h.max ? `<div class="hml"><span>meno</span><span class="hms">${HM_OP.map(q => `<i style="opacity:${q}"></i>`).join('')}</span><span>più eventi</span>${h.max >= 2 ? '<span class="mu">Nei riquadri: numero di eventi</span>' : ''}</div>` : '';
   cs = cs ? `<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".3"/></filter><g filter="url(#hmb)">${cs}</g>` : '';
   return `<div class="hmk hk-${hk}"><div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>
+  ${arrow || point ? '' : `<div class="mu fs12 mt6">Come mostrarli</div><div class="chips avy avw"><button class="chip ${exact ? 'alt' : 'on'}" data-a="an_hv" data-v="z" aria-pressed="${!exact}">Zone</button><button class="chip ${exact ? 'on' : 'alt'}" data-a="an_hv" data-v="p" aria-pressed="${exact}">Punti esatti</button></div>`}
   ${G.wrap(cs + nums + dots + ar + trkZoneLabels(G), '', esc(sum) + (zs ? '. ' + esc(zs) : ''))}
   ${legend}${zbar}
   <div class="mu fs13 mt4"><b>${n}</b> ${what} su <b>${h.tot}</b>${n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}. Attacchiamo sempre verso ${o === 'u' ? 'l\'alto' : 'destra'}.</div></div>`;
