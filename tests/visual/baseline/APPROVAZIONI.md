@@ -299,3 +299,8 @@
 **Motivo:** Scheda giocatore: conteggio del plus/minus con pesi, radar accanto, foto del giocatore
 - immagini cambiate o nuove: 3/123
 - [dark] 15_scheda-giocatore.png, [light] 15_scheda-giocatore.png, [wide] 15_scheda-giocatore.png
+
+## 2026-10-27 · screenshot
+**Motivo:** Squadra: foto del giocatore nella rosa, rosa su due colonne dall'iPad in verticale
+- immagini cambiate o nuove: 6/123
+- [dark] 04_squadra.png, [dark] 17_squadra-completa.png, [light] 04_squadra.png, [light] 17_squadra-completa.png, [wide] 04_squadra.png, [wide] 17_squadra-completa.png
