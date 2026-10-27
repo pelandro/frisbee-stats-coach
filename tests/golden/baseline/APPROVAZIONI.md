@@ -1663,3 +1663,38 @@
 **Motivo:** Scheda giocatore: conteggio del plus/minus, radar accanto, foto del giocatore
 - istantanee cambiate o nuove: 1/67
 - 62_scheda-giocatore
+
+## 2026-10-27 · s1-base
+**Motivo:** Squadra: tondo con la foto o l'iniziale in ogni riga della rosa
+- istantanee cambiate o nuove: 1/41
+- 03_squadra-8-giocatori
+
+## 2026-10-27 · s10-memoria-piena
+**Motivo:** Squadra: tondo con la foto o l'iniziale in ogni riga della rosa
+- istantanee cambiate o nuove: 1/10
+- 02_avviso-nessun-salvataggio
+
+## 2026-10-27 · s2-mixed-live
+**Motivo:** Squadra: tondo con la foto o l'iniziale in ogni riga della rosa
+- istantanee cambiate o nuove: 2/87
+- 01_numeri-sistemati, 02_squadra-creata
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Squadra: tondo con la foto o l'iniziale in ogni riga della rosa
+- istantanee cambiate o nuove: 12/67
+- 24_squadra, 25_squadra-open-a, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti
+
+## 2026-10-27 · s4-esporta-importa
+**Motivo:** Squadra: tondo con la foto o l'iniziale in ogni riga della rosa
+- istantanee cambiate o nuove: 1/29
+- 20_nome-mancante
+
+## 2026-10-27 · s5-casi-limite
+**Motivo:** Squadra: tondo con la foto o l'iniziale in ogni riga della rosa
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-10-27 · s6-formato-vecchio
+**Motivo:** Squadra: tondo con la foto o l'iniziale in ogni riga della rosa
+- istantanee cambiate o nuove: 1/4
+- 02_squadra-migrata

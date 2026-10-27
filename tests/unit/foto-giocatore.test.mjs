@@ -26,3 +26,12 @@ test('scheda giocatore: con la foto compare il tondo con la foto e «Rimuovi fot
   const senza = h(false); assert.match(senza, /class='pn'/); assert.doesNotMatch(senza, /Rimuovi foto|<img src="data/);
   const con = h(true); assert.match(con, /<img src="data:image\/jpeg;base64,/); assert.match(con, /data-a='pimgx'/);
 });
+
+test('rosa in Squadra: tondo con la foto (o l\'iniziale) per ogni giocatore, toccabile per aggiungerla o cambiarla', APP_ONLY, () => {
+  const ros = makeRoster(3).map((p, i) => Object.assign({}, p, i === 0 ? { img: JPG } : {}));
+  app.setS({ roster: ros, games: [], events: [], teams: [], gid: null, tab: 'team' });
+  const h = app.ev('teamHtml()');
+  assert.equal((h.match(/class="pav2/g) || []).length, 3);
+  assert.match(h, new RegExp(`data-a="pimgt" data-v="${ros[0].id}"[^>]*><img src="data:image/jpeg;base64,`));
+  assert.match(h, new RegExp(`data-a="pimgt" data-v="${ros[1].id}"[^>]*>${ros[1].name.charAt(0)}</button>`));
+});
