@@ -307,3 +307,6 @@
 **Motivo:** Heat map più precisa: macchie strette, griglia fine, scelta Zone / Punti esatti
 - immagini cambiate o nuove: 3/123
 - [dark] 36_avanzata-analisi-passaggi.png, [light] 36_avanzata-analisi-passaggi.png, [light] 39_avanzata-analisi.png
+**Motivo:** Rispetto ai compagni: turnover al posto della presa
+- immagini cambiate o nuove: 3/123
+- [dark] 15_scheda-giocatore.png, [light] 15_scheda-giocatore.png, [wide] 15_scheda-giocatore.png

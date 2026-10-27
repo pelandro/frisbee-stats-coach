@@ -283,3 +283,20 @@ test('mappa di calore più precisa: macchie strette; «Punti esatti» = un palli
   act('an_hw', 'a'); act('an_hk', 'lanci'); h = hh(); assert.doesNotMatch(h, /an_hv/);                                 // frecce e pull non hanno la scelta: si vedono già punto per punto
   act('an_hw', ''); act('an_hk', 'arr'); act('an_hv', 'z'); h = hh(); assert.ok(rects(h) >= 1); assert.doesNotMatch(h, /class="hpt"/);
 });
+
+test('rispetto ai compagni: «Turnover» (quelli fatti dal giocatore) al posto della presa, anche senza statistiche avanzate; il 1° posto è chi ne fa meno', APP_ONLY, () => {
+  const simple = mkG('g4', [pt('O', [E.to('a', 'l'), E.def('b', 'n'), E.goal('a', 'b', 'n')], null), pt('O', [E.goal('b', 'a', 'n')], null), pt('D', [E.pull('c'), E.def('a', 'n'), E.goal('c', 'a', 'n')], null), pt('O', [E.to('d', 'p'), E.def('a', 'n'), E.to('a', 'l'), E.them()], null)]);
+  load([simple]); reset();
+  const h = app.ev("anPlayerRadar('a',fv(G()))");
+  assert.match(h, /<text class="rl"[^>]*>Turnover</); assert.doesNotMatch(h, /<text class="rl"[^>]*>Presa</);
+  assert.match(h, /<td>Turnover per meta \(meno è meglio\)<\/td>/); assert.match(h, /Sul turnover \(quelli fatti dal giocatore\) meno è meglio/);
+  assert.doesNotMatch(h, /NaN|Infinity|undefined/);
+  // 'a' ha 2 turnover in 4 mete (0,50), 'd' 1 in 4 (0,25), gli altri nessuno: 'a' è ultimo, 'b' primo a pari merito
+  const rank = id => app.ev(`anPlayerRadar('${id}',fv(G()))`).match(/Turnover per meta \(meno è meglio\)<\/td><td><b>[^<]*<\/b><\/td><td class="mu">[^<]*<\/td><td class="mu">(\d)° su (\d)/);
+  const nb = rank('b')[2]; assert.equal(rank('b')[1], '1'); assert.equal(rank('a')[1], nb);   // b: primo (nessun turnover); a: ultimo di nb
+  // il confronto fra giocatori c'è anche in semplice: nomi da scegliere e, scelti due, le righe con dati (turnover per meta sì, passaggi no)
+  const c = app.ev('anCmpHtml(fv(G()))'); app.ev('OPEN.ancp=true');
+  app.ev("UI.AN.cp=['a','d']"); const c2 = app.ev('anCmpHtml(fv(G()))');
+  assert.match(c2, /data-a="an_cp" data-v="a"/); assert.match(c2, /Turnover per meta/); assert.doesNotMatch(c2, /Tocchi per meta|Lanci completati/);
+  assert.ok(c.length > 0);
+});

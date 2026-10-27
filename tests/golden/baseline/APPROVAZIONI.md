@@ -1702,3 +1702,16 @@
 **Motivo:** Heat map più precisa: macchie strette, griglia fine, scelta Zone / Punti esatti
 - istantanee cambiate o nuove: 7/70
 - 56_analisi-passaggi, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2
+**Motivo:** Rispetto ai compagni: turnover al posto della presa; Giocatori e confronto anche per le partite in semplice
+- istantanee cambiate o nuove: 5/41
+- 22_analisi-attacco, 23_analisi-difesa, 24_analisi-zona, 25_analisi-turnover, 40_generali-analisi
+
+## 2026-10-27 · s2-mixed-live
+**Motivo:** Rispetto ai compagni: turnover al posto della presa; Giocatori e confronto anche per le partite in semplice
+- istantanee cambiate o nuove: 1/87
+- 75_scheda-giocatore
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Rispetto ai compagni: turnover al posto della presa; Giocatori e confronto anche per le partite in semplice
+- istantanee cambiate o nuove: 2/67
+- 44_generali-analisi, 62_scheda-giocatore

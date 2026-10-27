@@ -139,10 +139,10 @@ test('ogni numero ha una casa: le tessere e i confronti non si ripetono in Detta
   assert.doesNotMatch(page('a', null, 'gi'), /class='ptab'/);
 });
 
-test('Analisi: una sezione alla volta, in una barra scorrevole, la prima è Attacco; una sezione sconosciuta torna ad Attacco; Giocatori e Passaggi solo con la registrazione avanzata', APP_ONLY, () => {
+test('Analisi: una sezione alla volta, in una barra scorrevole, la prima è Attacco; una sezione sconosciuta torna ad Attacco; Passaggi solo con la registrazione avanzata (Giocatori c\'è sempre)', APP_ONLY, () => {
   const h = page('a', G());
   for (const [k, l] of [['at', 'Attacco'], ['di', 'Difesa'], ['zo', 'Zona'], ['to', 'Turnover']]) assert.match(h, new RegExp(`data-a="lvs" data-v="${k}">${l}<`));
-  assert.doesNotMatch(h, /data-v="gi"|data-v="pa"/);   // partita semplice: né Giocatori (confronto) né Passaggi
+  assert.match(h, /data-v="gi"/); assert.doesNotMatch(h, /data-v="pa"/);   // partita semplice: il confronto fra giocatori c'è (goal, assist, difese, turnover), i Passaggi no
   app.ev("UI.LVS='pa'"); assert.match(txt(app.ev('statsHtml(G())')), /Hold/);   // sezione non disponibile: si torna ad Attacco
   assert.match(h, /<nav class="secx lvc"/); assert.match(h, /class="chip on sm" role="tab" aria-selected="true" data-a="lvs" data-v="at">Attacco/);
   const t = txt(h);
