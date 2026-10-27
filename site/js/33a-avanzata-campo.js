@@ -3,7 +3,7 @@
    Il campo è disegnato in METRI (unità del viewBox = metri veri, dalle misure della partita), così un tocco si converte in coordinate senza deformazioni.
    Colori e tratti sono classi CSS (css/13-avanzata.css): niente colori nel codice, tema chiaro e scuro dal CSS. */
 import {esc, offA} from './01-util.js';
-import {nm} from './05-helper-partita.js';
+import {locked, nm} from './05-helper-partita.js';
 import {trkHold, trkPend} from './05a-avanzata-stato.js';
 import {TRK_MAX, TRK_TIPI, TRK_YL, trkFld, trkHuckM, trkMode, trkScr, trkThrows, trkZona} from './27a-avanzata-modello.js';
 
@@ -55,7 +55,7 @@ export function trkSvg(g, c) {
 
 /* la scheda sotto la scheda «Meta»: stato del disco, campo, giocatori in campo, comandi del campo */
 export function trkCard(g) {
-  const c = g.cur, T = trkPend(g), k = trkHold(g), lock = c.type === 'D' && !c.events.some(e => e.t === 'pull');
+  const c = g.cur, T = trkPend(g), k = trkHold(g), lock = locked(c);
   const ok = k.us && k.tr;
   const st = lock ? 'Pull da fare: tocca il campo dove arriva (facoltativo), poi «Registra pull»'
     : !k.us ? 'Disco avversario: se lo recuperate, tocca il campo dove succede (facoltativo), poi «Difesa» o «Turnover»'

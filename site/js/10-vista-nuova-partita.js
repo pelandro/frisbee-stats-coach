@@ -1,5 +1,5 @@
 import {S} from './00a-stato.js';
-import {FMT_ORD, FORMATI, fmtFldStd, fmtInfo, fmtSpec} from './01a-formati.js';
+import {FMT_ORD, FORMATI, fmtContHtml, fmtFldStd, fmtInfo, fmtSpec} from './01a-formati.js';
 import {esc, offA} from './01-util.js';
 import {TM, tv} from './03-stato-dati.js';
 import {dn} from './24-regole-mixed.js';
@@ -8,7 +8,7 @@ let nfEvOn=false;
 /* tipo di partita: Grass, Beach, Indoor oppure Personalizzata (giocatori, punti e campo scelti qui) */
 const fmtPicker=f=>{const sp=fmtSpec(f),stp=(a,vp,lab,val)=>`<div class="stpr"><b>${lab} · ${val}</b><div class="stp"><button data-a="${a}" data-v="${vp}-" aria-label="${lab}: meno">−</button><i></i><button data-a="${a}" data-v="${vp}+" aria-label="${lab}: più">+</button></div></div>`;
  return `<div class="fmts" role="group" aria-label="Tipo di partita">${FMT_ORD.map(k=>{const q=FORMATI[k];return `<button data-a="nfm" data-v="${k}" class="${f.mode===k?'on':''}" aria-pressed="${f.mode===k}">${q.ico} ${q.nome}<br><span class="fs12">${k==='custom'?'scegli tu':q.n+'v'+q.n+' · fino a '+q.cap}</span></button>`}).join('')}</div>${
-  !f.mode?'':`<div class="fmtc">${f.mode==='custom'?stp('nfn','','Giocatori per squadra',sp.n)+stp('nfk','','Punti per vincere',sp.cap):`<div class="mu fs12">${fmtInfo(f,true)}${f.mode==='indoor'?' · regole del beach':''}</div>`}<div class="mu fs12 mt8">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>${stp('nfl','L','Lunghezza',sp.fld.L+' m')}${stp('nfl','W','Larghezza',sp.fld.W+' m')}${stp('nfl','Z','Profondità mete',sp.fld.Z+' m')}${f.mode!=='custom'&&!fmtFldStd(f)?'<button class="lnk mt4" data-a="nfl" data-v="R">Misure standard</button>':''}${f.mode==='custom'?'<div class="mu fs12 mt4">I timeout sono più sotto, in questa stessa scheda.</div>':''}</div>`}`};
+  !f.mode?'':`<div class="fmtc">${f.mode==='custom'?stp('nfn','','Giocatori per squadra',sp.n)+stp('nfk','','Punti per vincere',sp.cap)+fmtContHtml('nfcp',sp.cont):`<div class="mu fs12">${fmtInfo(f,true)}${f.mode==='indoor'?' · regole del beach':''}</div>`}<div class="mu fs12 mt8">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>${stp('nfl','L','Lunghezza',sp.fld.L+' m')}${stp('nfl','W','Larghezza',sp.fld.W+' m')}${stp('nfl','Z','Profondità mete',sp.fld.Z+' m')}${f.mode!=='custom'&&!fmtFldStd(f)?'<button class="lnk mt4" data-a="nfl" data-v="R">Misure standard</button>':''}${f.mode==='custom'?'<div class="mu fs12 mt4">I timeout sono più sotto, in questa stessa scheda.</div>':''}</div>`}`};
 export function newHtml(){const f=S.nf;
  const nfL=!f.mode?'Scegli il tipo di partita':!f.first?'Scegli se si inizia in attacco o in difesa':!f.sel.length?'Scegli almeno un giocatore':'Crea partita';
  const T0=TM(f.team),evL=T0?S.events.filter(e=>e.team===T0.id):[],evX=f.ev&&!evL.some(e=>e.id===f.ev)?S.events.filter(e=>e.id===f.ev):[],EV=evL.concat(evX),evShow=EV.length>0,evIn=evShow&&!nfEvOn;nfEvOn=evShow;   /* eventi: solo quelli della squadra scelta (più quello da cui si è partiti, se è senza squadra) */

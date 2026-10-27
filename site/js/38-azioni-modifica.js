@@ -3,7 +3,7 @@ import {trkFld} from './27a-avanzata-modello.js';
 import {S, UI} from './00a-stato.js';
 import {gattr, gnum, TM, tnum} from './03-stato-dati.js';
 import {curCat} from './16-aggregati-linee.js';
-import {allPts, G, isEnd, sc} from './05-helper-partita.js';
+import {allPts, G, isEnd, npSet, sc} from './05-helper-partita.js';
 import {trkShift} from './05a-avanzata-stato.js';
 import {defDay} from './08-vista-home.js';
 import {EVN} from './14-scorrimento-menu.js';
@@ -48,7 +48,8 @@ export function act2(b){
   else if(a==='gtdel'){const x=g.tos[i];if(x){g.tos.splice(i,1);toast('Timeout rimosso',{undo:()=>{g.tos.splice(Math.min(i,g.tos.length),0,x)}})}}
   else if(a==='gtm'){g.team=v||null;const T=TM(g.team);g.roster.forEach(r=>{const p=S.roster.find(x=>x.id===r.id);if(p)r.num=tnum(T,p)})}
   else if(a==='gcat'){g.cat=v==='M'?'M':'O';g.mj=null}
-  else if(a==='gmode'){if(FORMATI[v]){const cur=trkFld(g);if(v==='custom'){if(g.mode!=='custom'){g.fld={L:cur.L,W:cur.W,Z:cur.Z};g.maxp=g.maxp||FORMATI.custom.n;g.cap=g.cap||FORMATI.custom.cap}}else{g.maxp=FORMATI[v].n;g.cap=FORMATI[v].cap;delete g.fld}g.mode=v}}   /* personalizzata: porta con sé il campo di prima; gli altri formati usano il proprio */
+  else if(a==='gmode'){if(FORMATI[v]){const cur=trkFld(g);if(v==='custom'){if(g.mode!=='custom'){g.fld={L:cur.L,W:cur.W,Z:cur.Z};g.maxp=g.maxp||FORMATI.custom.n;g.cap=g.cap||FORMATI.custom.cap}}else{g.maxp=FORMATI[v].n;g.cap=FORMATI[v].cap;delete g.fld;delete g.cont}g.mode=v;npSet(g)}}   /* personalizzata: porta con sé il campo di prima; gli altri formati usano il proprio */
+  else if(a==='gcp'&&g.mode==='custom'){if(v==='1')g.cont=1;else delete g.cont;npSet(g)}
   else if(a==='gmaxp'&&g.mode==='custom')g.maxp=fmtStep('n',g.maxp||5,v==='+'?1:-1);
   else if(a==='gcap'&&g.mode==='custom')g.cap=fmtStep('cap',g.cap||13,v==='+'?1:-1);
   else if(a==='gfirst'){g.first=v;if(g.points[0])g.points[0].type=v;else if(g.cur)g.cur.type=v;retype(g)}

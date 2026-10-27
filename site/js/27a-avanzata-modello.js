@@ -91,7 +91,7 @@ export function trkNormP(p){
 
 /* ---- possessi (derivati dagli eventi, mai salvati) ----
    Ogni possesso: {di:'us'|'them', from, a, b, n, end, tr, t0, t1}
-   from = come inizia ('start' inizio meta in attacco · 'pull' dopo il nostro pull · 'to' dopo un nostro turnover · 'def'/'opp' dopo un recupero · 'callahan'),
+   from = come inizia ('start' inizio meta in attacco · 'cont' inizio meta in difesa senza pull (continuous play: lo raccoglie l'avversario) · 'pull' dopo il nostro pull · 'to' dopo un nostro turnover · 'def'/'opp' dopo un recupero · 'callahan'),
    a/b = primo e ultimo evento (b = null se in corso), n = passaggi COMPLETATI (i `ps` più l'ultimo lancio di un goal con assist), end = 'goal'|'to'|'def'|'opp'|'them'|'callahan'|null,
    tr = tracciato (solo nostri): inizia a partire da `ra` e finisce prima di `rz` (se si è tornati al semplice), quindi ogni passaggio dovrebbe essere registrato · t0/t1 = tempi (secondi dall'inizio della meta) se noti. */
 export function trkPoss(p){
@@ -100,6 +100,7 @@ export function trkPoss(p){
  const open=(di,from,a,t)=>{cur={di,from,a,b:null,n:0,end:null,tr:di==='us'&&a>=ra,t0:t,t1:null};out.push(cur)};
  const shut=(end,b,t)=>{cur.end=end;cur.b=b;cur.t1=t;cur=null};
  if(p.type==='O')open('us','start',0,null);
+ else if(p.np&&!E.some(e=>e.t==='pull'))open('them','cont',0,null);   /* continuous play: niente pull, il disco è a terra e lo raccoglie l'avversario */
  E.forEach((e,i)=>{
   if(e.t==='pull'){if(!cur)open('them','pull',i+1,tm(e))}
   else if(e.t==='ps'){if(cur&&cur.di==='us')cur.n++}
