@@ -5,6 +5,7 @@ import {toast} from './21-avvisi.js';
 import {render} from './32-render.js';
 import {SY, syEmailOk, syIn, syLoginPw, syLogout, syOn, SYUI} from './34b-sync-rete.js';
 import {syConfName, syLinkMerge, syLinkNew, syResolve, syncNow, syPending} from './34c-sync-motore.js';
+import {acctOthers, acctOnLogout, acctRemove, acctSave, acctSwitch} from './34d-account-multipli.js';
 import {archCount, archWhen, cfmSheet} from './36a-archivio-pannelli.js';
 
 const syInp=(id,attrs,val)=>`<input id="${id}" ${attrs} value="${esc(val)}" class="mb8">`;
@@ -20,6 +21,8 @@ export function sySheetHtml(sh){
    {back:'sybk',html:rem?`<button class="big cfa ok" data-a="sylink"><b>Unisci</b>${sub('tengo tutto: di ogni partita vince la più recente; rosa, eventi e squadre si uniscono (prima salvo una copia)')}</button><button class="big cfc" data-a="synew"><b>Usa solo i dati online</b>${sub('scarico quelli di questo account; i dati di questo telefono restano in una copia di sicurezza')}</button><button class="big cfc" data-a="synolink">Non collegare</button>`
     :`<button class="big cfa ok" data-a="sylink"><b>Collega i dati di questo telefono</b>${sub('li carico su questo account')}</button><button class="big cfc" data-a="synew"><b>Archivio separato</b>${sub('riparto da un archivio vuoto per questo account; i dati di questo telefono restano in una copia di sicurezza')}</button><button class="big cfc" data-a="synolink">Non collegare</button>`})}
  if(sh.k==='syconf')return syConfSheet();
+ if(sh.k==='syrm'){const a=acctOthers().find(x=>x.uid===sh.uid);if(!a)return '';
+  return cfmSheet('Togliere questi dati dal telefono?','<b>'+acName(a)+'</b>: '+acN(a)+'.<br>Vengono cancellati da questo telefono. <b>Online non cambia niente</b>: se l’account esiste, li ritrovi accedendo di nuovo.'+(a.uid==='local'?'<br><b>Questi dati non sono online: si perdono.</b>':''),{back:'shx',html:`<button class="big cfa dng" data-a="acrmgo" data-v="${esc(a.uid)}">Togli dal telefono</button><button class="big cfc" data-a="shx">Annulla</button>`})}
  return ''}
 /* ---- conflitti: la stessa partita (o la rosa) cambiata su due dispositivi ---- */
 const syWhen=u=>u>1e12?' · modificata '+archWhen(u):'';
@@ -55,11 +58,19 @@ export function syUiPw(){if(SYUI.busy){UI.SHEET={k:'syin'};return}syInputs();con
  SYUI.email=em;SYUI.busy=true;UI.SHEET={k:'syin'};
  syLoginPw(em,pw).then(()=>{SYUI.busy=false;SYUI.pw='';SY.expired=false;UI.SHEET=null;SYS.cloud='sync';SYS.cloudErr='';toast('Accesso eseguito ✓');syRender();return syncNow('full')},
   e=>{SYUI.busy=false;SYUI.pw='';SYUI.err=e.net?'Senza rete: riprova quando sei online.':e.msg==='email o password errate'?'Email o password errate.':e.msg==='account non confermato'?'Account non confermato: su Supabase (Authentication → Users) conferma l\u2019utente.':'Non riesco ad accedere ('+e.msg+').';UI.SHEET={k:'syin'}}).then(syRender)}
-export function syUiOut(){syLogout();SY.expired=false;SY.ask=null;SYS.cloud='off';SYS.cloudErr='accedi per attivarlo';toast('Sei uscito: i dati restano sul telefono')}
+export function syUiOut(){acctOnLogout();syLogout();SY.expired=false;SY.ask=null;SYS.cloud='off';SYS.cloudErr='accedi per attivarlo';toast('Sei uscito: i dati restano sul telefono')}
 export function syUiLink(){toast('Collego i dati…');syLinkMerge().then(()=>syncNow('full'),e=>{SYS.cloud='err';SYS.cloudErr=e.msg||'errore'}).then(()=>{toast(SYS.cloud==='ok'?'Dati collegati ✓':'Collegamento non riuscito: '+SYS.cloudErr);syRender()})}
 export function syUiNew(){toast('Preparo l’archivio…');
+ if(!SY.owner)acctSave(false,true);   /* i dati senza account restano nell'elenco degli account del telefono, oltre alla copia di sicurezza */
  syLinkNew().then(ok=>{if(!ok){UI.SHEET={k:'sylink',lock:1};toast('Non riesco a mettere da parte i dati: non cambio niente');return}
   return syncNow('full').then(()=>{toast(SYS.cloud==='ok'?'Archivio pronto ✓':'Collegamento non riuscito: '+(SYS.cloudErr||'errore'))})},e=>{SYS.cloud='err';SYS.cloudErr=e.msg||'errore'}).then(syRender)}
+/* cambio account con un tocco (l'account ha già i suoi dati e, se non si è usciti, la sua sessione) */
+export function syUiSwitch(uid){const r=acctSwitch(uid);
+ if(r==='ok'){toast(SY.sess?'Account cambiato ✓':'Account cambiato: accedi per sincronizzare');if(SY.sess)syncNow('full').then(syRender)}
+ else toast(r==='space'?'Non riesco a mettere da parte i dati di questo account: non cambio niente':r==='busy'?'Sto sincronizzando: riprova tra un attimo':r==='same'?'È già l’account attivo':'Non riesco ad aprire i dati di quell’account');
+ syRender()}
+export function syUiRemoveAsk(uid){const a=acctOthers().find(x=>x.uid===uid);if(a)UI.SHEET={k:'syrm',uid}}
+export function syUiRemove(uid){UI.SHEET=null;toast(acctRemove(uid)?'Dati tolti da questo telefono':'Non riesco a toglierli');syRender()}
 export function syUiConf(){UI.SHEET=SY.conf.length?{k:'syconf'}:null}
 /* una scelta su un conflitto; poi un giro completo (invia o scarica) e, se ce ne sono altri, si ripropone il foglio */
 function syAfterRes(r){return(r==='busy'?Promise.resolve():syncNow('full')).then(()=>{toast(r==='busy'?'Sto sincronizzando: riprova tra un attimo':r==='changed'?'Online è cambiato di nuovo: ricontrollo':'Fatto ✓')})}
@@ -73,9 +84,16 @@ export function syUiRetry(){if(!syOn()){toast('Sincronizzazione online non confi
  if(!syIn()){SYUI.err='';UI.SHEET={k:'syin'};return}
  syncNow('full').then(()=>{toast(SYS.cloud==='ok'?'Sincronizzato ✓':'Sincronizzazione non riuscita: '+(SYS.cloudErr||'errore'));syRender()})}
 /* righe e bottone della card Salvataggio */
+/* più account sullo stesso telefono: ognuno ha i suoi dati; «Passa a» cambia archivio senza mescolare niente */
+const acN=a=>a.games+(a.games===1?' partita':' partite')+(a.roster?' · '+a.roster+(a.roster===1?' giocatore':' giocatori'):'');
+const acName=a=>a.uid==='local'?'Dati senza account':esc(a.email||'Account');
+const acRows=()=>{const L=acctOthers(),o=SY.owner;if(!L.length&&!o)return '';
+ const mine=o?`<div class="kvr"><span><b>${esc(o.email||'Account')}</b></span><span class="mu">${syIn()?'attivo':'non connesso'}</span></div>`:(L.length?`<div class="kvr"><span><b>Dati senza account</b></span><span class="mu">attivi</span></div>`:'');
+ const rest=L.map(a=>`<div class="kvr"><span>${acName(a)}<br><span class="mu fs13">${acN(a)}${a.sess||a.uid==='local'?'':' · da accedere'}</span></span><span class="acb"><button class="chip" data-a="acsw" data-v="${esc(a.uid)}">Passa a</button><button class="chip alt" data-a="acrm" data-v="${esc(a.uid)}" aria-label="Rimuovi dal telefono: ${esc(a.email||'dati senza account')}">Rimuovi</button></span></div>`).join('');
+ return `<div class="mt8"><b>Account su questo telefono</b><div class="mu fs13 mt4">Ogni account ha i suoi dati: passando dall’uno all’altro non si mescolano.</div><div class="kvl mt4">${mine}${rest}</div></div>`};
 export const syLines=()=>{if(!syOn())return '';const p=syIn()?syPending().length:0;
  return (SY.conf.length?`<div class="mt4"><b>⚠ ${syConfTxt()}</b></div><div class="grid g1 mt8"><button data-a="syconf">Scegli cosa tenere</button></div>`:'')+`<div class="mu mt4">${syIn()?'Account: '+esc(SY.email)+(SY.last?' · ultima sincronizzazione '+archWhen(SY.last):'')+(p?' · '+p+(p===1?' modifica in attesa':' modifiche in attesa'):''):'Online: non hai ancora fatto l’accesso'}</div>`};
-export const syBtn=()=>syOn()?`<div class="grid g1 mt8"><button data-a="${syIn()?'syout':'syin'}">${syIn()?'Esci dall’account':'☁ Accedi per sincronizzare'}</button></div>`:'';
+export const syBtn=()=>syOn()?acRows()+`<div class="grid g1 mt8">${syIn()?'<button data-a="syin">＋ Aggiungi o cambia account</button><button data-a="syout">Esci dall’account</button>':'<button data-a="syin">☁ Accedi per sincronizzare</button>'}</div>`:'';
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init36b(){

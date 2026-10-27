@@ -38,7 +38,7 @@ function syLoad(){SY.cfg=syCfg();
  SY.email=SY.sess&&SY.sess.user.email||'';
  try{const o=JSON.parse(localStorage.getItem(KEY_OWNER)||'null');if(o&&typeof o==='object'&&typeof o.uid==='string'&&o.uid)SY.owner={uid:o.uid,email:String(o.email||'').slice(0,254)}}catch(e){}
  if(!SY.owner&&SY.linked&&SY.uid){SY.owner={uid:SY.uid,email:SY.email};syOwnerSave()}}   /* chi era già collegato prima di questa versione: l'archivio è di quell'account */
-function syOwnerSave(){try{if(SY.owner)localStorage.setItem(KEY_OWNER,JSON.stringify(SY.owner));else localStorage.removeItem(KEY_OWNER)}catch(e){}}
+export function syOwnerSave(){try{if(SY.owner)localStorage.setItem(KEY_OWNER,JSON.stringify(SY.owner));else localStorage.removeItem(KEY_OWNER)}catch(e){}}
 /* l'archivio di questo telefono appartiene all'account con cui si è fatto l'accesso (si chiama solo quando il collegamento è deciso) */
 export function syOwnerSet(){if(!SY.uid)return;SY.owner={uid:SY.uid,email:SY.email};syOwnerSave()}
 export function sySave(){try{if(SY.sess)localStorage.setItem(KEY_AUTH,JSON.stringify(SY.sess));else localStorage.removeItem(KEY_AUTH)}catch(e){}
@@ -51,7 +51,13 @@ function sySet(j){const s={access_token:j.access_token,refresh_token:j.refresh_t
 /* ---- accesso: email e password → sessione ---- */
 export const syEmailOk=e=>/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(e)&&e.length<=254;
 /* accesso con email e password (l'account si crea una volta nel pannello di Supabase: Authentication → Users). La password non si salva: resta solo la sessione. */
-export async function syLoginPw(email,pw){const j=await syReq('POST','/auth/v1/token?grant_type=password',{body:{email,password:pw}});SY.email=email;sySet(j)}
+/* ganci per i più account sullo stesso telefono (li imposta 34d-account-multipli.js): before(uid,email) gira PRIMA di applicare l'accesso (se lancia, l'accesso non avviene e niente cambia),
+   after(uid,email) subito dopo (qui si cambia l'archivio del telefono con quello dell'account che entra) */
+export const syHooks={before:null,after:null};
+export async function syLoginPw(email,pw){const j=await syReq('POST','/auth/v1/token?grant_type=password',{body:{email,password:pw}}),uid=j&&j.user&&j.user.id;
+ if(uid&&syHooks.before)await syHooks.before(uid,email);
+ SY.email=email;sySet(j);
+ if(uid&&syHooks.after)syHooks.after(uid,email)}
 let syRefreshing=null;
 async function syRefresh(){   /* una sola richiesta alla volta */
  if(syRefreshing)return syRefreshing;
