@@ -29,9 +29,9 @@ export async function shutdown() {
 const css = v => String(v).replace(/["\\]/g, '\\$&');
 export const pretty = html => html.replace(/></g, '>\n<');
 
-export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, idb = false, syncFake = null, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light' } = {}) {
+export async function createHarness({ target = 'original', seed = null, seedRaw = null, seedLegacy = null, storageFails = false, idb = false, syncFake = null, shareMode = 'none', viewport = { width: 390, height: 844 }, colorScheme = 'light', scale = 1 } = {}) {
   const { srv, browser } = await boot();
-  const context = await browser.newContext({ serviceWorkers: 'block', viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome', colorScheme, reducedMotion: 'reduce' });
+  const context = await browser.newContext({ serviceWorkers: 'block', viewport, deviceScaleFactor: scale, isMobile: true, hasTouch: true, locale: 'it-IT', timezoneId: 'Europe/Rome', colorScheme, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
