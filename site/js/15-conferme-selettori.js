@@ -31,7 +31,7 @@ export function cfmRun(c){const g=S.gid?G():null,v=c.id;
  else if(c.k==='reopen'){if(g&&g.tend){g.tend=null;haptic(1);toast('Partita riaperta')}}
  else if(c.k==='delg'){S.games=S.games.filter(x=>x.id!==v);S.exc=(S.exc||[]).filter(x=>x!==v);(S.dels=S.dels||[]).push(v);haptic(2);toast('Partita eliminata')}
  else if(c.k==='evdel'){S.events=S.events.filter(e=>e.id!==v);S.games.forEach(x=>{if(x.ev===v){x.ev=null;x.day=null}});S.evId=null;haptic(2);toast('Evento eliminato')}
- else if(c.k==='del'){S.roster=S.roster.filter(p=>p.id!==v);S.teams.forEach(t=>{t.mem=t.mem.filter(i=>i!==v);delete t.nums[v]});haptic(2);toast('Giocatore eliminato')}
+ else if(c.k==='del'){S.roster=S.roster.filter(p=>p.id!==v);S.teams.forEach(t=>{t.mem=t.mem.filter(i=>i!==v);delete t.nums[v];if(t.ov)delete t.ov[v]});haptic(2);toast('Giocatore eliminato')}
  else if(c.k==='tmdel'){const t=TM(v);if(t){S.teams=S.teams.filter(x=>x.id!==t.id);S.games.forEach(g=>{if(g.team===t.id)g.team=null});S.events.forEach(e=>{if(e.team===t.id)delete e.team});if(S.tf===t.id)S.tf=null;S.tm=null;haptic(2);toast('Squadra eliminata')}}
  else if(c.k==='epdel'){if(g){const n=v;if(g.cur&&n===g.points.length)g.cur=null;else if(n<g.points.length){g.points.splice(n,1);g.tos.forEach(x=>{if(x.pt>n)x.pt--});if(g.half!=null&&g.half>n)g.half--;if(g.half!=null&&(g.half<1||g.half>g.points.length))g.half=null;retype(g)}UI.ED=null;haptic(2);toast('Meta eliminata')}}}
 /* fuoco: entra nel pannello (in una conferma su Annulla), resta dentro, torna al tasto di partenza */

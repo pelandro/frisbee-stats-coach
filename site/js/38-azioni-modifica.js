@@ -1,7 +1,7 @@
 import {FORMATI, fmtStep} from './01a-formati.js';
 import {trkFld} from './27a-avanzata-modello.js';
 import {S, UI} from './00a-stato.js';
-import {gnum, TM, tnum} from './03-stato-dati.js';
+import {gattr, gnum, TM, tnum} from './03-stato-dati.js';
 import {allPts, G, isEnd, sc} from './05-helper-partita.js';
 import {trkShift} from './05a-avanzata-stato.js';
 import {defDay} from './08-vista-home.js';
@@ -37,7 +37,7 @@ export function act2(b){
   else if(p&&a==='eres'){if(v==='them'&&sc(p)){p.events[p.events.length-1]={t:'them'};retype(g)}else if(v==='goal'&&!sc(p))UI.P={k:'g1',ed:{pi:UI.ED,ei:p.events.length-1}}}
   else if(p&&a==='epdel')UI.CFM=mkCfm('epdel',UI.ED);
   else if(a==='etmo'){if(UI.ED!==null&&tmoCan(g,v,UI.ED))g.tos.push({team:v,pt:UI.ED,h:tmoH(g,UI.ED)})}
-  else if(a==='gadd'){const r=S.roster.find(x=>x.id===v);if(r&&!g.roster.some(x=>x.id===r.id))g.roster.push({id:r.id,name:r.name,num:gnum(g,r),role:r.role||null,line:r.line||null,gen:r.gen||null})}
+  else if(a==='gadd'){const r=S.roster.find(x=>x.id===v);if(r&&!g.roster.some(x=>x.id===r.id))g.roster.push({id:r.id,name:r.name,num:gnum(g,r),role:gattr(g,r,'role'),line:gattr(g,r,'line'),gen:r.gen||null})}
   else if(a==='gname'){const n=((document.getElementById('gn2')||{}).value||'').trim();if(n)g.name=n;g.date=fromISO(((document.getElementById('gd2')||{}).value||'').trim());g.time=((document.getElementById('gt2')||{}).value||'').trim()||null;['gn2','gd2','gt2'].forEach(k=>delete DRAFT[k]);toast('Dati partita salvati ✓')}
   else if(a==='gev'){g.ev=v||null;g.day=v?(g.day||defDay(v)):null}
   else if(a==='gday'){g.day=Math.max(1,Math.min(30,(g.day||1)+(v==='+'?1:-1)))}
