@@ -1,7 +1,7 @@
 import {S, UI} from './00a-stato.js';
 import {SPR} from './02-molle-ios.js';
 import {sheetClosable} from './02a-archivio-base.js';
-import {dupMsg, dupSig, gnum, rosDup, TM} from './03-stato-dati.js';
+import {dupMsg, dupSig, gnum, IMG_OK, rosDup, TM} from './03-stato-dati.js';
 import {applyGlass, glassLbl} from './04-tema.js';
 import {G, save} from './05-helper-partita.js';
 import {menuClose} from './14-scorrimento-menu.js';
@@ -55,6 +55,12 @@ document.addEventListener('touchstart',e=>{const sh=e.target&&e.target.closest&&
  SDR={sh,sc:e.target.closest('.hlpb'),md:sh.parentElement,y0:t.clientY,x0:t.clientX,ly:t.clientY,lt:performance.now(),on:false,dy:0,v:0};document.addEventListener('touchmove',sdMove,{passive:false})},{passive:true});
 document.addEventListener('touchend',sdEnd,{passive:true});
 document.addEventListener('touchcancel',sdEnd,{passive:true});
+/* foto del giocatore: si ritaglia al centro in un quadrato e si riduce a 128 px (JPEG): pesa pochi KB, quindi sta nel salvataggio, nelle copie e nel backup */
+const PIMG=128;
+async function pimgFrom(f){const u=URL.createObjectURL(f);try{const im=new Image();await new Promise((ok,ko)=>{im.onload=ok;im.onerror=ko;im.src=u});const s=Math.min(im.naturalWidth,im.naturalHeight);if(!s)throw new Error('vuota');
+ const c=document.createElement('canvas');c.width=c.height=PIMG;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PIMG,PIMG);x.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,PIMG,PIMG);return c.toDataURL('image/jpeg',.72)}finally{URL.revokeObjectURL(u)}}
+document.getElementById('pimgin').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0],id=UI.PLY;e.target.value='';if(!f||!id)return;
+ try{const d=await pimgFrom(f),p=S.roster.find(x=>x.id===id);if(!p||!IMG_OK.test(d))throw new Error('foto');p.img=d;save();toast('Foto salvata ✓');renderKeep()}catch(err){toast('Non riesco a leggere questa foto: prova con un\'altra')}});
 document.addEventListener('change',ev=>{const t=ev.target;if(!t||!t.id)return;
  if(t.id==='gnote'){const g=S.gid&&G();if(g){g.notes=t.value;save()}}
  else if(t.id==='gd2'||t.id==='gt2'){const g=S.gid&&G();if(g){const v=String(t.value||'').trim();if(t.id==='gd2')g.date=fromISO(v);else g.time=v||null;delete DRAFT[t.id];save();toast('Dati partita salvati ✓');renderKeep()}}

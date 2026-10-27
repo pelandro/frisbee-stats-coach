@@ -30,13 +30,13 @@ const eName = {pull: 'pull', ps: 'passaggio', goal: 'goal', to: 'turnover', def:
 export function trkRowsSta(ctx) {
   const R = trkStatMerge(ctx.games.map(trkStatG)), by = {}; (ctx.rows || []).forEach(r => { by[r.id] = r; });
   const ids = Object.keys(R.P).concat((ctx.rows || []).filter(r => r.pt && !R.P[r.id]).map(r => r.id));
-  const head = ['id_giocatore', 'giocatore', 'numero', 'mete_giocate', 'goal', 'assist', 'difese', 'turnover', 'mete_con_passaggi', 'tocchi', 'riprese', 'ricezioni', 'drop', 'lanci', 'lanci_completati', 'lanci_incompleti', 'lanci_incompleti_per_drop', 'perc_completati', 'perc_presa', 'uso_perc', 'lanci_con_posizione', 'avanzamento_medio_m', 'huck_tentati', 'huck_completati', 'huck_assist'];
+  const head = ['id_giocatore', 'giocatore', 'numero', 'mete_giocate', 'goal', 'assist', 'difese', 'turnover', 'mete_con_passaggi', 'tocchi', 'riprese', 'ricezioni', 'drop', 'lanci', 'lanci_completati', 'lanci_incompleti', 'lanci_incompleti_per_drop', 'perc_completati', 'perc_presa', 'uso_perc', 'lanci_con_posizione', 'avanzamento_medio_m', 'huck_tentati', 'huck_completati', 'huck_assist', 'assist_secondari'];
   const out = [head];
   ids.forEach(id => {
     const x = R.P[id] || {}, r = by[id] || {}, n = k => x[k] || 0;
     out.push([id, ctx.name(id), ctx.num(id), r.pt == null ? null : r.pt, r.g == null ? null : r.g, r.a == null ? null : r.a, r.df == null ? null : r.df, r.to == null ? null : r.to,
       n('mp'), n('tc'), n('pk'), n('rc'), n('rd'), n('lt'), n('lc'), n('li'), n('ld'), pc(n('lc'), n('lt')), pc(n('rc'), n('rc') + n('rd')), pc(n('tc'), n('tcT')),
-      n('gn'), av(n('cf'), n('cn')), n('hn'), n('hc'), n('ha')]);
+      n('gn'), av(n('cf'), n('cn')), n('hn'), n('hc'), n('ha'), n('sa')]);
   });
   return out;
 }

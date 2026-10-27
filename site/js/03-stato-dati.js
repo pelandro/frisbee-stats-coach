@@ -8,8 +8,11 @@ function normG(g){if(!g||typeof g!=='object'||!g.id)return null;
  g.cur=g.cur&&typeof g.cur==='object'?normP(g.cur):null;g.tos=Array.isArray(g.tos)?g.tos.filter(x=>x&&(x.team==='us'||x.team==='them')&&typeof x.pt==='number'):[];
  g.sel=Array.isArray(g.sel)?g.sel.filter(id=>g.roster.some(p=>p.id===id)):[];if(g.tmax==null||isNaN(+g.tmax))g.tmax=2;if(!g.name)g.name='Partita';
  if(g.half!=null&&(typeof g.half!=='number'||g.half<1))g.half=null;return trkNormG(g)}
+/* foto del giocatore: solo un JPEG piccolo (data URL) fatto dall'app stessa; qualunque altro testo in `img` non è una foto e si toglie (finisce dentro un attributo HTML) */
+export const IMG_OK=/^data:image\/jpeg;base64,[A-Za-z0-9+\/]{16,60000}={0,2}$/;
+export const pimg=p=>p&&typeof p.img==='string'&&IMG_OK.test(p.img)?p.img:null;
 export function normS(){['roster','games','events','teams'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
- S.roster=S.roster.filter(p=>p&&p.id);S.games=S.games.map(normG).filter(Boolean);S.events=S.events.filter(e=>e&&e.id);
+ S.roster=S.roster.filter(p=>p&&p.id);S.roster.forEach(p=>{if(p.img!=null&&!pimg(p))delete p.img});S.games=S.games.map(normG).filter(Boolean);S.events=S.events.filter(e=>e&&e.id);
  S.teams=S.teams.filter(t=>t&&t.id).map(t=>{t.mem=Array.isArray(t.mem)?t.mem:[];t.nums=t.nums&&typeof t.nums==='object'?t.nums:{};return t});
  if(!Array.isArray(S.exc))S.exc=[];if(!Array.isArray(S.dels))S.dels=[];if(!['home','all','team','set','game','stats'].includes(S.tab))S.tab='home'}
 export const TM=id=>id?S.teams.find(t=>t.id===id)||null:null;
