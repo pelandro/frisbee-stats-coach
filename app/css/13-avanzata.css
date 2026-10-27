@@ -115,3 +115,7 @@ svg.fld .hpd{fill:var(--hc);stroke:#fff;stroke-width:.3}
 
 /* passaggio in arrivo: dal disco al mirino, tratteggiato finché non si tocca chi riceve */
 svg.fld .fpv{stroke:#ffe14d;stroke-width:.5;stroke-dasharray:1.6 1.2;stroke-linecap:round;pointer-events:none;opacity:.95}
+
+/* heat map «Punti esatti»: un pallino per evento, semitrasparente (più pallini sovrapposti = colore più intenso) */
+svg.fld .hpt{fill:var(--hc);fill-opacity:.55;stroke:#fff;stroke-opacity:.75;stroke-width:.2;pointer-events:none}
+.hml .hptl{flex:none;width:12px;height:12px;border-radius:50%;background:var(--hc);opacity:.7;border:1px solid #fff;box-sizing:border-box}

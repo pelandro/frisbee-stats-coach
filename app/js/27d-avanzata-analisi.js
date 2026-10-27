@@ -30,9 +30,9 @@ export const TRK_HKD = {
 export function trkHeat(games, o) {
   const nx = o.nx || 16, ny = o.ny || 8, k = o.k, who = o.who || null, cells = Array.from({length: ny}, () => new Array(nx).fill(0)), zones = {att: 0, mid: 0, dif: 0};
   let n = 0, tot = 0, max = 0;
-  const arrows = [], dots = [], ok = id => !who || id === who;
+  const arrows = [], dots = [], pts = [], ok = id => !who || id === who;
   const put = (pt, g) => {
-    n++; const ix = Math.min(nx - 1, Math.floor(pt[0] / 1000 * nx)), iy = Math.min(ny - 1, Math.floor(pt[1] / 1000 * ny));
+    n++; pts.push(pt); const ix = Math.min(nx - 1, Math.floor(pt[0] / 1000 * nx)), iy = Math.min(ny - 1, Math.floor(pt[1] / 1000 * ny));
     if (++cells[iy][ix] > max) max = cells[iy][ix]; zones[trkZona(g, pt[0])]++;
   };
   games.forEach(g => g.points.concat(g.cur ? [g.cur] : []).forEach(p => {
@@ -61,7 +61,7 @@ export function trkHeat(games, o) {
       tot++; if (k === 'lanci' || k === 'hk') { if (t.s && t.e) { n++; arrows.push({s: t.s, e: t.e, bad: t.kind === 'to' && t.err === 't', drop: t.kind === 'to' && t.err === 'r'}); } } else if (pt) put(pt, g);
     });
   }));
-  return {cells, n, tot, max, zones, arrows, dots};
+  return {cells, n, tot, max, zones, arrows, dots, pts};
 }
 
 /* ---- sfumatura: da una griglia fine di conteggi (nx × ny) a una densità liscia (gaussiana di `sig` metri, separabile: prima per righe poi per colonne) ----

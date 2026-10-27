@@ -304,3 +304,6 @@
 **Motivo:** Squadra: foto del giocatore nella rosa, rosa su due colonne dall'iPad in verticale
 - immagini cambiate o nuove: 6/123
 - [dark] 04_squadra.png, [dark] 17_squadra-completa.png, [light] 04_squadra.png, [light] 17_squadra-completa.png, [wide] 04_squadra.png, [wide] 17_squadra-completa.png
+**Motivo:** Heat map più precisa: macchie strette, griglia fine, scelta Zone / Punti esatti
+- immagini cambiate o nuove: 3/123
+- [dark] 36_avanzata-analisi-passaggi.png, [light] 36_avanzata-analisi-passaggi.png, [light] 39_avanzata-analisi.png
