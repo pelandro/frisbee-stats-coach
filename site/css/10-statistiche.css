@@ -104,3 +104,7 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 .hero .pav .pcam .ic{width:14px;height:14px;margin:0}
 .hero .pav .pnb{position:absolute;left:-4px;bottom:-4px;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;display:grid;place-items:center;border-radius:13px;background:var(--acf);color:var(--acx);font-size:var(--fs-note);font-weight:800;box-shadow:0 0 0 2px var(--card)}
 .hero>.fx1{flex:1;min-width:0}.hero .pimx{display:block;margin-top:var(--sp-1);padding:0;min-height:0;font-size:var(--fs-note);color:var(--err)}
+
+/* foto del giocatore nella rosa: tondo toccabile (aggiungi o cambia), senza foto l'iniziale */
+.pav2{flex:none;width:38px;height:38px;min-height:0;padding:0;border:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--card2);color:var(--mu);font-size:var(--fs-sub);font-weight:800;box-shadow:inset 0 0 0 1px var(--bd)}
+.pav2 img{display:block;width:100%;height:100%;object-fit:cover}

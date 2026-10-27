@@ -47,6 +47,7 @@ export const UI = {
   NAVSM: false,
   ED: null,
   PLY: null,
+  PIMG: null,
   SORT: {k:null,d:1},
   SORTP: {k:null,d:-1},
   BACKY: null,

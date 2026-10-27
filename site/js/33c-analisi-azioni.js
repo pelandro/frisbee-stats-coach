@@ -17,6 +17,7 @@ export function anAct(a, v, g) {
   const A = UI.AN;
   if (a === 'an_hk') { if (TRK_HK.includes(v)) A.hk = v; }
   else if (a === 'an_hw') A.hw = !v || v === A.hw ? null : v;
+  else if (a === 'an_hv') A.hv = v === 'p' ? 'p' : 'z';
   else if (a === 'an_pp') { const i = +v; if (Number.isInteger(i) && i >= 0) { A.pi = i; A.st = 0; A.play = false; } }
   else if (a === 'an_ps') {
     const N = g ? (trkPlay(g, A.pi) || {steps: []}).steps.length : 0; A.play = false;
