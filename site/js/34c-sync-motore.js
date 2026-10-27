@@ -10,7 +10,7 @@
 import {S, setS, SYS, UI} from './00a-stato.js';
 import {KEY_STATE, persistLocal, storedSafetyCopy} from './02a-archivio-base.js';
 import {ARCH, archSched, archSnapshot} from './02b-archivio-copie.js';
-import {normS, TM} from './03-stato-dati.js';
+import {normS, pimg, TM} from './03-stato-dati.js';
 import {score} from './06-regole-partita.js';
 import {renderKeep} from './32-render.js';
 import {lsRebuild} from './34-persistenza-cloud.js';
@@ -63,6 +63,10 @@ async function syFetch(ids){const out=[];
  for(let i=0;i<ids.length;i+=15){const rows=await syAuthed('GET','/rest/v1/docs?select=id,u,deleted,data&id=in.('+ids.slice(i,i+15).join(',')+')');
   if(!Array.isArray(rows))throw syErr(0,{msg:'risposta inattesa'});rows.forEach(r=>{if(r&&typeof r.id==='string'&&syIdOk(r.id))out.push(r)})}
  return out}
+/* FOTO. Una rosa scaricata senza il campo `img` di un giocatore (la manda una versione dell'app che non conosce le foto, o è stata salvata prima) NON cancella la foto che c'è qui:
+   la foto si toglie solo se arriva `img: null` (è quello che scrive «Rimuovi foto»). Ritorna quante foto sono state tenute. */
+function syKeepPhotos(list,old){let k=0;const by={};(old||[]).forEach(p=>{if(p&&p.id&&pimg(p))by[p.id]=p.img});
+ list.forEach(p=>{if(p&&!Object.prototype.hasOwnProperty.call(p,'img')&&by[p.id]){p.img=by[p.id];k++}});return k}
 /* i dati arrivati dal servizio passano dalla stessa pulizia dei file importati */
 function syCleanRoster(d){const st={fields:0},cl=a=>(Array.isArray(a)?a:[]).map(v=>impClean(v,'',0,st));
  return{list:cl(d&&d.list).filter(impOkId),ev:cl(d&&d.ev).filter(impOkId),tm:cl(d&&d.tm).filter(t=>impOkId(t)&&Array.isArray(t.mem))}}
@@ -74,11 +78,11 @@ async function syBackupFirst(why){if(!syHas())return;
 async function syApply(rows,force){if(!rows.length)return 0;
  const pend=new Set(syPending());
  if(force||rows.some(r=>pend.has(r.id)))await syBackupFirst(force?'Prima di usare la versione online':'Prima di sincronizzare');
- let n=0,gamesTouched=false;
+ let n=0,gamesTouched=false,photosKept=false;
  rows.forEach(r=>{
   const lu=r.id==='roster'?S.ru||0:(S.games.find(x=>syGid(x.id)===r.id)||{u:SY.del[r.id]||0}).u||0;
   if(!force&&lu>r.u)return;   /* è stato modificato qui mentre si scaricava: resta com'è e verrà inviato */
-  if(r.id==='roster'){if(r.deleted||!r.data)return;const d=syCleanRoster(r.data);S.roster=d.list;S.events=d.ev;S.teams=d.tm;S.ru=r.u;SY.known.roster=r.u;n++;return}
+  if(r.id==='roster'){if(r.deleted||!r.data)return;const d=syCleanRoster(r.data);if(syKeepPhotos(d.list,S.roster))photosKept=true;S.roster=d.list;S.events=d.ev;S.teams=d.tm;S.ru=r.u;SY.known.roster=r.u;n++;return}
   const gid=r.id.slice(2),i=S.games.findIndex(g=>g.id===gid);
   if(r.deleted){if(i>=0){S.games.splice(i,1);if(S.gid===gid){S.gid=null;S.tab='home'}}
    if(!(S.dels||[]).includes(gid))(S.dels=S.dels||[]).push(gid);SY.del[r.id]=r.u;SY.known[r.id]=r.u;gamesTouched=true;n++;return}
@@ -86,7 +90,8 @@ async function syApply(rows,force){if(!rows.length)return 0;
   if(i>=0)S.games[i]=g;else S.games.push(g);S.dels=(S.dels||[]).filter(x=>x!==gid);delete SY.del[r.id];SY.known[r.id]=r.u;gamesTouched=true;n++});
  if(gamesTouched)S.games.sort((a,b)=>syTs(b)-syTs(a));
  normS();if(S.tm&&!TM(S.tm))S.tm=null;if(S.tf&&!TM(S.tf))S.tf=null;if(S.evId&&!S.events.some(e=>e.id===S.evId))S.evId=null;
- lsRebuild();persistLocal();archSched();return n}
+ lsRebuild();if(photosKept)S.ru=syNextU(S.ru,'roster');   /* le foto tenute qui mancavano online: la rosa torna in invio, così le ritrovano tutti */
+ persistLocal();archSched();return n}
 
 /* ---- inviare ---- */
 /* checked = l'elenco online è appena stato letto (giro completo): niente controllo in più.
