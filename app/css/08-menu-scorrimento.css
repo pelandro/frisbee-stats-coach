@@ -14,7 +14,7 @@
 .swp.shw,.swp.opn,.swp.swd{overflow:hidden}
 .swp.gsw{margin-bottom:12px;border-radius:var(--r-l,16px)}
 .swp.gsw .card{margin-bottom:0}
-.swp>.swpc{position:relative;background:var(--card);transition:transform var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease),margin-left var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease)}
+.swp>.swpc{position:relative;background:var(--card);transition:transform var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease),margin-right var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease)}
 .swp.gsw>.swpc{background:none}
 .swp.swd>.swpc,.swp.swd>.swpa{transition:none}
 .swp>.swpa{position:absolute;top:0;right:0;bottom:0;left:auto;width:var(--w,0px);min-width:0;min-height:0;height:auto;margin:0;padding:0;border:0;border-radius:0;background:var(--rdF);color:#fff;font-size:var(--fs-note);font-weight:650;box-shadow:none;overflow:hidden;opacity:0;pointer-events:none;transition:width var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease),opacity var(--mv-fast)}
@@ -27,11 +27,11 @@
 .swp.rw>.swpc{padding:0 var(--cp,14px)}
 .swp.rw>.swpc>.pr:last-child,.swp.rw>.swpc>.pt:last-child{border-bottom:1px solid var(--bd)}
 .swp.rw:last-child>.swpc>.pr:last-child,.swp.rw:last-child>.swpc>.pt:last-child{border-bottom:0}
-.swp>.swpc>.swpm{display:none;position:absolute;left:calc(var(--cp,14px) - 34px);top:50%;width:22px;height:22px;min-width:0;min-height:0;margin:-11px 0 0;padding:0;border:0;border-radius:50%;background:var(--rdF);box-shadow:none}
+.swp>.swpc>.swpm{display:none;position:absolute;right:calc(var(--cp,14px) - 34px);top:50%;width:22px;height:22px;min-width:0;min-height:0;margin:-11px 0 0;padding:0;border:0;border-radius:50%;background:var(--rdF);box-shadow:none}
 .swpm::after{content:"";position:absolute;inset:-11px}
 .swpm i{position:absolute;left:5px;right:5px;top:10px;height:2px;border-radius:1px;background:#fff}
 body.edm .swp>.swpc>.swpm{display:block}
-body.edm .swp.rw>.swpc{margin-left:34px}
+body.edm .swp.rw>.swpc{margin-right:34px}
 .h2e{position:relative}
 .h2e .edmb{position:absolute;right:-6px;top:50%;transform:translateY(-50%);margin:0;text-transform:none;letter-spacing:0;font-size:var(--fs-sub)}
 #ctxb{position:fixed;inset:0;z-index:29;background:transparent}

@@ -57,7 +57,7 @@
 #app table.cmp td{font-variant-numeric:tabular-nums}
 table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(--mu)}
 /* ---- «Vai a» in Dettagli e Generali: resta sotto la barra dei livelli mentre si scorre la pagina lunga ---- */
-.secx:not(.lvc){position:sticky;top:calc(var(--stk,0px) + 56px);z-index:11;background:none;pointer-events:none}
+.secx:not(.lvc){position:sticky;top:calc(var(--stk,0px) + 56px);z-index:11;background:none}
 /* ---- tabelle più larghe dello schermo: una sfumatura sul bordo dice che c'è altro da scorrere ---- */
 .card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.16),transparent),linear-gradient(to left,rgba(0,0,0,.16),transparent);background-position:left center,right center,left center,right center;background-size:28px 100%,28px 100%,14px 100%,14px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
 
@@ -75,7 +75,10 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 /* ---- «Vai a» e sezioni dell'Analisi: tasti singoli (non un blocco unico), pieni e con un'ombra così si leggono sopra il contenuto, centrati ---- */
 .secx{justify-content:flex-start}
 .secx>.chip:first-child{margin-left:auto}.secx>.chip:last-child{margin-right:auto}
-.secx .chip,.secx .chip.alt{pointer-events:auto;background:var(--card);border:1px solid var(--bd);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.secx .chip,.secx .chip.alt{background:var(--card);border:1px solid var(--bd);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.14)}
 .secx .chip.on{background:var(--acf);border-color:var(--acf);color:var(--acx)}
 /* «Come si leggono»: l'icona e la freccia non toccano più il bordo */
 .lgb{padding:var(--sp-1) var(--sp-3)}
+
+/* ---- «Vai a» e sezioni dell'Analisi: sugli schermi stretti scorrono con il dito (i bordi sfumati dicono che c'è altro); dove le voci ci stanno tutte restano centrate ---- */
+.secx{overflow-x:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);overscroll-behavior-x:contain}
