@@ -470,3 +470,7 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - Le **partite** di una squadra hanno il ruolo e la linea della squadra (creazione, «aggiungi giocatore alla partita») e seguono quando l'eccezione cambia; cambiando il predefinito dal «Tutti» le partite delle altre squadre seguono, quelle della squadra con l'eccezione la tengono. Togliere un giocatore da una squadra (o eliminarlo) toglie la sua eccezione, e «Annulla» la ripristina.
 - Interfaccia: i tasti diversi dal predefinito hanno il contorno verde; una nota in Modifica lo spiega.
 - Test: `ruolo-per-squadra.test.mjs` (funzioni pure) e lo scenario golden `s17-ruolo-per-squadra` (tocchi su tasti, partite, Annulla).
+
+## La foto del giocatore si sincronizza
+- Verificato (scenario golden `s18-foto-sincronizzazione`, servizio finto): la foto (`img` del giocatore) fa parte del documento «roster» che la sincronizzazione invia e scarica, passa dalla stessa pulizia dei dati importati (solo un piccolo JPEG valido; ogni altro valore viene scartato) e compare sul secondo dispositivo, anche nella rosa. Cambiare una foto aggiorna la versione della rosa come ogni altra modifica.
+- Misure: una foto pesa circa 4–10 KB; il documento della rosa è inviato intero a ogni modifica della rosa (30 giocatori con foto ≈ 0,3 MB), con limite del servizio di 4 MB per documento e invii a pezzi da 1,5 MB.

@@ -1875,3 +1875,8 @@
 **Motivo:** Ruolo e linea per squadra: eccezioni t.ov, nota in Squadra, scenario s17
 - istantanee cambiate o nuove: 11/67
 - 25_squadra-open-a, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti
+
+## 2026-10-27 · s18-foto-sincronizzazione
+**Motivo:** Scenario s18: la foto del giocatore si sincronizza (servizio finto)
+- istantanee cambiate o nuove: 1/1
+- 01_foto-inviata
