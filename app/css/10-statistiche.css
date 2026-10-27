@@ -118,3 +118,7 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 /* Squadra: ruolo e linea cambiati solo per la squadra scelta (contorno) e la nota che lo spiega (solo in Modifica) */
 .seg2.ovr{box-shadow:inset 0 0 0 1.5px var(--ac)}
 .tmnote{display:none}body.edm .tmnote{display:block;padding:var(--sp-2) 0 var(--sp-3)}
+/* Squadra, fuori da «Modifica»: la riga di un giocatore si tocca e apre la sua scheda (nome, numero e foto non si scrivono: si modificano in «Modifica») */
+body:not(.edm) .rost .pr{cursor:pointer}
+body:not(.edm) .rost .pr input,body:not(.edm) .rost .pr .pav2{pointer-events:none}
+body:not(.edm) .rost .prt::after{content:"";flex:none;width:8px;height:8px;margin:0 var(--sp-2) 0 var(--sp-1);border-right:2px solid var(--mu);border-top:2px solid var(--mu);transform:rotate(45deg);opacity:.55}

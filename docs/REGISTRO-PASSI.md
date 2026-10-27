@@ -480,3 +480,9 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Correzione** (`syKeepPhotos` in `34c-sync-motore.js`): quando la rosa scaricata non ha il campo `img` di un giocatore e qui c'è una foto valida, la foto **resta**, e la rosa torna in invio così online le foto si ripristinano. La foto si toglie solo se arriva `img: null`, che è ciò che scrive «Rimuovi foto» (prima cancellava il campo): la rimozione quindi arriva anche agli altri dispositivi.
 - Limite: finché un dispositivo con la versione vecchia continua a mandare rose senza foto, le foto online possono sparire e tornare a ogni passaggio; il dispositivo aggiornato le rimette. Conviene aggiornare tutti i dispositivi.
 - Test: scenario golden `s18-foto-sincronizzazione` (rosa online senza `img` → la foto resta e torna online; «Rimuovi foto» arriva su un secondo dispositivo).
+
+## Squadra: la riga di un giocatore apre la sua scheda
+- In **Squadra**, fuori da «Modifica», un tocco su un giocatore (nome, numero, foto, riepilogo o freccina) apre la sua **scheda statistiche** (`pl`, come dalla tabella dei Generali); «‹ Indietro» riporta alla lista nello stesso punto. Nome, numero e foto non si scrivono più con un tocco: si cambiano in «Modifica», dove la riga non apre niente e i campi e i tasti funzionano come prima (la foto si cambia anche dalla scheda). Una freccina a destra segnala che la riga si tocca.
+- Tecnica: la riga ha `data-a="pl"` e `data-ne="1"` («non in Modifica»): il gestore dei click la ignora quando `UI.EDM` è attivo; in CSS i campi e il tondo hanno `pointer-events:none` solo fuori da `body.edm`.
+- La scheda mostra le statistiche totali con i filtri dei Generali (periodo, contesto, partite incluse), non quelle della sola squadra scelta in Squadra.
+- Test: scenario golden `s17-ruolo-per-squadra` (apre la scheda fuori da Modifica, non in Modifica).

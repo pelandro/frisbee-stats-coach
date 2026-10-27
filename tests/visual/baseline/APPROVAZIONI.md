@@ -325,3 +325,8 @@
 **Motivo:** Nuova partita: misure del campo cambiabili in ogni formato
 - immagini cambiate o nuove: 6/123
 - [dark] 05_nuova-partita.png, [dark] 32_avanzata-nuova-partita.png, [light] 05_nuova-partita.png, [light] 32_avanzata-nuova-partita.png, [wide] 05_nuova-partita.png, [wide] 32_avanzata-nuova-partita.png
+
+## 2026-10-27 · screenshot
+**Motivo:** Squadra: freccina sulla riga del giocatore (si tocca per aprire la scheda)
+- immagini cambiate o nuove: 6/123
+- [dark] 04_squadra.png, [dark] 17_squadra-completa.png, [light] 04_squadra.png, [light] 17_squadra-completa.png, [wide] 04_squadra.png, [wide] 17_squadra-completa.png

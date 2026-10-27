@@ -1,0 +1,364 @@
+[app]
+<div class="lt ltr" data-t="Squadra">
+<span>Squadra</span>
+<button data-a="edm">Fine</button>
+</div>
+<h2>Squadre</h2>
+<div class="card">
+<div class="chips">
+<button class="chip on" data-a="tmsel" data-v="">Tutti · 6</button>
+<button class="chip" data-a="tmsel" data-v="t1792396800000">Open A · 6</button>
+<button class="chip" data-a="tmsel" data-v="t1792310400000">Open B · 6</button>
+<button class="chip" data-a="tmnew">＋ Nuova squadra</button>
+</div>
+</div>
+<h2>Rosa · 6 giocatori</h2>
+<div class="card" style="padding:10px">
+<div class="row" style="gap:8px">
+<input id="np" placeholder="Nuovo giocatore" autocomplete="off" style="flex:1;min-height:44px;padding:8px 12px">
+<input id="npn" type="number" inputmode="numeric" placeholder="N°" style="flex:none;width:64px;min-height:44px;padding:8px;text-align:center">
+<button class="pri" data-a="add" style="flex:none;min-height:44px;padding:0 16px;font-size:var(--fs-t3)">＋</button>
+</div>
+  <div class="prc mt8">
+<div class="seg2">
+<button data-a="nrole" data-v="H" class="">Handler</button>
+<button data-a="nrole" data-v="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="nline" data-v="O" class="">Att.</button>
+<button data-a="nline" data-v="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="ngen" data-v="M" class="">M</button>
+<button data-a="ngen" data-v="F" class="">F</button>
+</div>
+</div>
+  <div class="mu fs12 mt6">Ruolo, linea e genere sono facoltativi; il genere serve nel Mixed.</div>
+</div>
+ <div style="display:flex;gap:10px;align-items:center;margin:0 0 10px">
+<span class="mu" style="flex:none;font-size:var(--fs-note);padding-left:4px">Ordina</span>
+<div class="segc" style="flex:1">
+<button data-a="tsort" data-v="ins" class="on">Inserimento</button>
+<button data-a="tsort" data-v="num" class="">Numero</button>
+<button data-a="tsort" data-v="name" class="">Nome</button>
+</div>
+</div>
+ <div class="card swc rost">
+<div class="swp rw" data-sid="p:p1">
+<button class="swpa" data-a="del" data-v="p1" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p1" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr" data-a="pl" data-v="p1" data-ne="1">
+<div class="prt">
+<button class="pav2" data-a="pimgt" data-v="p1" aria-label="Aggiungi una foto a Anna">A</button>
+<input id="rn_p1" type="number" inputmode="numeric" placeholder="N°" value="1" class="pnum">
+<input id="rnm_p1" value="Anna" class="pnm" autocomplete="off">
+</div>
+<div class="prsum mu">Handler · Attacco · Donna</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p1" data-r="H" class="on">Handler</button>
+<button data-a="prole" data-v="p1" data-r="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p1" data-r="O" class="on">Att.</button>
+<button data-a="pline" data-v="p1" data-r="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p1" data-r="M" class="">M</button>
+<button data-a="pgen" data-v="p1" data-r="F" class="on">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p2">
+<button class="swpa" data-a="del" data-v="p2" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p2" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr" data-a="pl" data-v="p2" data-ne="1">
+<div class="prt">
+<button class="pav2" data-a="pimgt" data-v="p2" aria-label="Aggiungi una foto a Bruno">B</button>
+<input id="rn_p2" type="number" inputmode="numeric" placeholder="N°" value="2" class="pnum">
+<input id="rnm_p2" value="Bruno" class="pnm" autocomplete="off">
+</div>
+<div class="prsum mu">Cutter · Attacco · Uomo</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p2" data-r="H" class="">Handler</button>
+<button data-a="prole" data-v="p2" data-r="C" class="on">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p2" data-r="O" class="on">Att.</button>
+<button data-a="pline" data-v="p2" data-r="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p2" data-r="M" class="on">M</button>
+<button data-a="pgen" data-v="p2" data-r="F" class="">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p3">
+<button class="swpa" data-a="del" data-v="p3" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p3" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr" data-a="pl" data-v="p3" data-ne="1">
+<div class="prt">
+<button class="pav2" data-a="pimgt" data-v="p3" aria-label="Aggiungi una foto a Carla">C</button>
+<input id="rn_p3" type="number" inputmode="numeric" placeholder="N°" value="3" class="pnum">
+<input id="rnm_p3" value="Carla" class="pnm" autocomplete="off">
+</div>
+<div class="prsum mu">Difesa · Donna</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p3" data-r="H" class="">Handler</button>
+<button data-a="prole" data-v="p3" data-r="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p3" data-r="O" class="">Att.</button>
+<button data-a="pline" data-v="p3" data-r="D" class="on">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p3" data-r="M" class="">M</button>
+<button data-a="pgen" data-v="p3" data-r="F" class="on">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p4">
+<button class="swpa" data-a="del" data-v="p4" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p4" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr" data-a="pl" data-v="p4" data-ne="1">
+<div class="prt">
+<button class="pav2" data-a="pimgt" data-v="p4" aria-label="Aggiungi una foto a Dario">D</button>
+<input id="rn_p4" type="number" inputmode="numeric" placeholder="N°" value="4" class="pnum">
+<input id="rnm_p4" value="Dario" class="pnm" autocomplete="off">
+</div>
+<div class="prsum mu">Cutter · Difesa · Uomo</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p4" data-r="H" class="">Handler</button>
+<button data-a="prole" data-v="p4" data-r="C" class="on">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p4" data-r="O" class="">Att.</button>
+<button data-a="pline" data-v="p4" data-r="D" class="on">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p4" data-r="M" class="on">M</button>
+<button data-a="pgen" data-v="p4" data-r="F" class="">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p5">
+<button class="swpa" data-a="del" data-v="p5" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p5" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr" data-a="pl" data-v="p5" data-ne="1">
+<div class="prt">
+<button class="pav2" data-a="pimgt" data-v="p5" aria-label="Aggiungi una foto a Elena">E</button>
+<input id="rn_p5" type="number" inputmode="numeric" placeholder="N°" value="5" class="pnum">
+<input id="rnm_p5" value="Elena" class="pnm" autocomplete="off">
+</div>
+<div class="prsum mu">Handler · Attacco · Donna</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p5" data-r="H" class="on">Handler</button>
+<button data-a="prole" data-v="p5" data-r="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p5" data-r="O" class="on">Att.</button>
+<button data-a="pline" data-v="p5" data-r="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p5" data-r="M" class="">M</button>
+<button data-a="pgen" data-v="p5" data-r="F" class="on">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swp rw" data-sid="p:p6">
+<button class="swpa" data-a="del" data-v="p6" aria-label="Elimina giocatore">
+<span>
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 7h15">
+</path>
+<path d="M9.5 7V4.8h5V7">
+</path>
+<path d="M6.5 7l.8 12.2h9.4L17.5 7">
+</path>
+<path d="M10.2 10.5v5.5M13.8 10.5v5.5">
+</path>
+</svg>Elimina</span>
+</button>
+<div class="swpc">
+<button class="swpm" data-a="swo" data-v="p:p6" aria-label="Mostra Elimina">
+<i>
+</i>
+</button>
+<div class="pr" data-a="pl" data-v="p6" data-ne="1">
+<div class="prt">
+<button class="pav2" data-a="pimgt" data-v="p6" aria-label="Aggiungi una foto a Fabio">F</button>
+<input id="rn_p6" type="number" inputmode="numeric" placeholder="N°" value="6" class="pnum">
+<input id="rnm_p6" value="Fabio" class="pnm" autocomplete="off">
+</div>
+<div class="prsum mu">Attacco · Uomo</div>
+<div class="prc">
+<div class="seg2">
+<button data-a="prole" data-v="p6" data-r="H" class="">Handler</button>
+<button data-a="prole" data-v="p6" data-r="C" class="">Cutter</button>
+</div>
+<div class="seg2">
+<button data-a="pline" data-v="p6" data-r="O" class="on">Att.</button>
+<button data-a="pline" data-v="p6" data-r="D" class="">Dif.</button>
+</div>
+<div class="seg2">
+<button data-a="pgen" data-v="p6" data-r="M" class="on">M</button>
+<button data-a="pgen" data-v="p6" data-r="F" class="">F</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:50%;width:25%">
+</i>
+<button data-a="tab" data-v="home" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z">
+</path>
+<path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8">
+</path>
+</svg>
+<span>Partite</span>
+</button>
+<button data-a="tab" data-v="all" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 4v16h16">
+</path>
+<path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none">
+</path>
+<path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2">
+</path>
+</svg>
+<span>Generali</span>
+</button>
+<button data-a="tab" data-v="team" class="act" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="9" cy="8" r="3.4">
+</circle>
+<path class="f" d="M2.8 19.6c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z">
+</path>
+<circle cx="16.8" cy="8.6" r="2.6">
+</circle>
+<path d="M17.2 13.7c2.4.3 4.2 2.4 4.2 5.4">
+</path>
+</svg>
+<span>Squadra</span>
+</button>
+<button data-a="tab" data-v="set" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0z">
+</path>
+<circle cx="12" cy="12" r="3">
+</circle>
+</svg>
+<span>Impostazioni</span>
+</button>
+</div>
+[nb]
+<span>Squadra</span>
+<button class="nbb nbr" data-a="edm">Fine</button>
+[rep]
+
+[toast] 
+[menu] 
+[body] edm
+[html] 
+[scrollY] 0
+[styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

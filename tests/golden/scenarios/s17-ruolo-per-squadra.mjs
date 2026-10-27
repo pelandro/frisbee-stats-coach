@@ -15,7 +15,11 @@ export default {
     const p1 = async () => (await st()).roster.find(x => x.id === a);
     const ov = async n => (await st()).teams[n].ov;
 
-    await h.act('tab', 'team'); await h.act('edm'); await h.snap('tutti-modifica');
+    // fuori da «Modifica» la riga di un giocatore apre la sua scheda; in «Modifica» no (lì si scrive e si scelgono i tasti)
+    await h.act('tab', 'team'); await h.snap('tutti-elenco');
+    await h.act('pl', a); assert.equal(await h.page.evaluate(() => UI.PLY), a); await h.snap('scheda-da-squadra');
+    await h.act('plx'); assert.equal(await h.page.evaluate(() => UI.PLY), null);
+    await h.act('edm'); await h.act('pl', a); assert.equal(await h.page.evaluate(() => UI.PLY), null); await h.snap('tutti-modifica');
     assert.deepEqual([(await p1()).role, (await p1()).line], ['H', 'O']);
 
     // dentro Open A: Anna passa a Cutter e Difesa solo per quella squadra

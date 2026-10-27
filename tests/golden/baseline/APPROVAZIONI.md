@@ -1880,3 +1880,43 @@
 **Motivo:** Scenario s18: la foto del giocatore si sincronizza (servizio finto)
 - istantanee cambiate o nuove: 1/1
 - 01_foto-inviata
+
+## 2026-10-27 · s1-base
+**Motivo:** Squadra: fuori da Modifica la riga di un giocatore apre la sua scheda
+- istantanee cambiate o nuove: 1/41
+- 03_squadra-8-giocatori
+
+## 2026-10-27 · s10-memoria-piena
+**Motivo:** Squadra: fuori da Modifica la riga di un giocatore apre la sua scheda
+- istantanee cambiate o nuove: 1/10
+- 02_avviso-nessun-salvataggio
+
+## 2026-10-27 · s17-ruolo-per-squadra
+**Motivo:** Squadra: fuori da Modifica la riga di un giocatore apre la sua scheda
+- istantanee cambiate o nuove: 8/8 · rimosse: 6
+- 01_tutti-elenco, 02_scheda-da-squadra, 03_tutti-modifica, 04_squadra-a-modifica, 05_squadra-a-eccezioni, 06_squadra-b-predefiniti, 07_tutti-cambiato, 08_fine
+
+## 2026-10-27 · s2-mixed-live
+**Motivo:** Squadra: fuori da Modifica la riga di un giocatore apre la sua scheda
+- istantanee cambiate o nuove: 2/87
+- 01_numeri-sistemati, 02_squadra-creata
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Squadra: fuori da Modifica la riga di un giocatore apre la sua scheda
+- istantanee cambiate o nuove: 12/67
+- 24_squadra, 25_squadra-open-a, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti
+
+## 2026-10-27 · s4-esporta-importa
+**Motivo:** Squadra: fuori da Modifica la riga di un giocatore apre la sua scheda
+- istantanee cambiate o nuove: 1/29
+- 20_nome-mancante
+
+## 2026-10-27 · s5-casi-limite
+**Motivo:** Squadra: fuori da Modifica la riga di un giocatore apre la sua scheda
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-10-27 · s6-formato-vecchio
+**Motivo:** Squadra: fuori da Modifica la riga di un giocatore apre la sua scheda
+- istantanee cambiate o nuove: 1/4
+- 02_squadra-migrata
