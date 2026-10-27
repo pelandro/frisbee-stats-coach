@@ -13,7 +13,7 @@ Dove guardare:
 - Colori, testi, angoli, durate: token in `app/css/00-token.css` (nessun valore a caso; vedi `tools/lint-css.mjs`).
 - Documenti: `docs/ARCHITETTURA.md`, `docs/STATISTICHE-AVANZATE.md` (formule), `docs/PUBBLICAZIONE.md`, `docs/TEST.md`.
 
-Stato al momento di questa nota: ultima versione pubblicata **e9fe2b88e502** (sull'app compare in Impostazioni → Salvataggio). Non ci sono numeri di versione: l'id è un codice che cambia a ogni pubblicazione.
+Versioni: ogni pubblicazione ha un **codice** (hash del contenuto, 12 caratteri) e un **numero progressivo**. Il numero parte da 86 (l'ultima versione dell'artefatto da cui è nata l'app, dato fornito dall'utente: `buildBase` in `tools/hosting.json`) e sale di uno a ogni contenuto nuovo: la 36ª pubblicazione dal repository, e9fe2b88e502, è la **122**. Si vede in Impostazioni → Salvataggio come «Versione dell’app: 123 · codice» (la prima con il numero è la 123); lo scrive `tools/publish-pages.mjs` in `build.json`.
 
 ## Regole di lavoro concordate con l'utente
 - Risposte e rapporti **in italiano**, semplici ma completi e precisi. Rapporto finale: cosa cambia / test passati / cosa resta.
