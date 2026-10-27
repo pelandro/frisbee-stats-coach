@@ -9,5 +9,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
    /* ogni volta che l'app torna in primo piano si controlla se c'è una versione nuova: così è già scaricata alla riapertura successiva */
    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{})});
-  try{caches.keys().then(k=>{const v=k.find(x=>x.indexOf('fsc-')===0);if(v)SYS.APPVER=v.slice(4,12)}).catch(()=>{})}catch(e){}}
+  try{caches.keys().then(k=>{const v=k.find(x=>x.indexOf('fsc-')===0);if(v)SYS.APPVER=v.slice(4,12)}).catch(()=>{})}catch(e){}
+  /* numero progressivo della versione (scritto dalla pubblicazione in build.json, precaricato: c'è anche senza rete) */
+  try{fetch('build.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&Number.isInteger(j.n)&&j.n>0&&j.n<1e6)SYS.BUILD=String(j.n)}).catch(()=>{})}catch(e){}}
 }
