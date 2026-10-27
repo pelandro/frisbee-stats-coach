@@ -486,3 +486,10 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - Tecnica: la riga ha `data-a="pl"` e `data-ne="1"` («non in Modifica»): il gestore dei click la ignora quando `UI.EDM` è attivo; in CSS i campi e il tondo hanno `pointer-events:none` solo fuori da `body.edm`.
 - La scheda mostra le statistiche totali con i filtri dei Generali (periodo, contesto, partite incluse), non quelle della sola squadra scelta in Squadra.
 - Test: scenario golden `s17-ruolo-per-squadra` (apre la scheda fuori da Modifica, non in Modifica).
+
+## Scheda giocatore: filtri per categoria e squadra
+- Nella scheda statistiche di un giocatore compare un riquadro con due righe di tasti: **Categoria** (Tutte / Open / Mixed) e **Squadra** (Tutte / ogni squadra / Senza squadra), ciascuno col numero di partite. Le righe compaiono solo se c'è una scelta vera (almeno due categorie, almeno due opzioni di squadra, o un filtro già attivo). Open e Mixed insieme danno il totale.
+- **Valori di partenza.** Aperta da **Squadra**: con una squadra scelta parte sulle statistiche del giocatore **in quella squadra**; con «Tutti» parte su tutte le partite. Aperta dai **Generali**: parte con i filtri categoria e squadra dei Generali. In ogni caso si cambiano con i tasti, senza toccare i filtri degli altri schermi.
+- Il sottotitolo sotto il nome descrive il filtro attivo (prima era sempre «Statistiche totali…»). Se nessuna partita corrisponde: «Nessun dato… nelle partite scelte». Dentro una singola partita (scheda dal riepilogo) il riquadro non c'è.
+- Tecnica: `UI.PF = {cat, tf}` (impostato su `pl`; cambiato da `pfc` / `pft` in `38-azioni-modifica.js`), `incP()` e `aggP()` in `16-aggregati-linee.js` (partite incluse + categoria + squadra, rispettando le partite escluse), `pfBar` e `pfLabel` in `37-vista-modifica.js`.
+- Test: scenario golden `s19-filtri-scheda-giocatore` (valori di partenza da Squadra «Tutti» / squadra / Generali, filtri, Open + Mixed = totale); baseline `s17` e `s3` aggiornate per il nuovo riquadro e sottotitolo.

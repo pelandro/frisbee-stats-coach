@@ -2,6 +2,7 @@ import {FORMATI, fmtStep} from './01a-formati.js';
 import {trkFld} from './27a-avanzata-modello.js';
 import {S, UI} from './00a-stato.js';
 import {gattr, gnum, TM, tnum} from './03-stato-dati.js';
+import {curCat} from './16-aggregati-linee.js';
 import {allPts, G, isEnd, sc} from './05-helper-partita.js';
 import {trkShift} from './05a-avanzata-stato.js';
 import {defDay} from './08-vista-home.js';
@@ -19,7 +20,9 @@ export function act2(b){
  if(['tab','opg','back','evo','evx','ed','pl','nfc','newg'].includes(a))UI.NAVY=0;
  else if(a==='plx'||a==='edx'){UI.NAVY=UI.BACKY||0;UI.BACKY=null}
  if(a==='tab'||a==='back'||a==='opg'){UI.ED=null;UI.PLY=null}
- if(a==='pl'){UI.PLY=v}
+ if(a==='pl'){UI.PLY=v;UI.PF=S.tab==='team'?{cat:'all',tf:S.tm&&TM(S.tm)?S.tm:'all'}:{cat:curCat(),tf:S.tf||'all'}}   /* da Squadra: tutte le partite, o quelle della squadra scelta; dai Generali: gli stessi filtri dei Generali */
+ else if(a==='pfc'){UI.PF=Object.assign({cat:'all',tf:'all'},UI.PF,{cat:v==='O'||v==='M'?v:'all'})}
+ else if(a==='pft'){UI.PF=Object.assign({cat:'all',tf:'all'},UI.PF,{tf:v})}
  else if(a==='plx'){UI.PLY=null}
  else if(a==='sort'){if(v.startsWith('p:')){const k=v.slice(2),o=UI.SORTP||{k:null,d:-1};UI.SORTP=o.k===k?{k,d:-o.d}:{k,d:k==='name'?1:-1}}else UI.SORT=UI.SORT.k===v?{k:v,d:-UI.SORT.d}:{k:v,d:v==='name'?1:-1}}
  else if(g){

@@ -1920,3 +1920,18 @@
 **Motivo:** Squadra: fuori da Modifica la riga di un giocatore apre la sua scheda
 - istantanee cambiate o nuove: 1/4
 - 02_squadra-migrata
+
+## 2026-10-27 · s17-ruolo-per-squadra
+**Motivo:** scheda giocatore: filtri Categoria/Squadra, sottotitolo con filtro attivo (s17, s3, nuovo s19)
+- istantanee cambiate o nuove: 1/8
+- 02_scheda-da-squadra
+
+## 2026-10-27 · s19-filtri-scheda-giocatore
+**Motivo:** scheda giocatore: filtri Categoria/Squadra, sottotitolo con filtro attivo (s17, s3, nuovo s19)
+- istantanee cambiate o nuove: 5/5
+- 01_da-squadra-tutte, 02_mixed, 03_senza-squadra, 04_da-squadra-mixed-b, 05_dai-generali
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** scheda giocatore: filtri Categoria/Squadra, sottotitolo con filtro attivo (s17, s3, nuovo s19)
+- istantanee cambiate o nuove: 1/67
+- 62_scheda-giocatore
