@@ -22,8 +22,8 @@ export function fmtSpec(o) {
 /* nome da mostrare: «🌱 Grass 7v7», «🏟 Indoor 5v5», «⚙️ Personalizzata 4v4»; senza formato scelto, vuoto. `corto`: senza icona né giocatori («Beach») */
 export function fmtLabel(g, corto) {
   const q = FORMATI[g && g.mode]; if (!q) return '';
-  if (corto) return q.nome;
   const n = (g.maxp || (g.mode === 'custom' ? g.n : 0)) || q.n;
+  if (corto) return q.nome + (g.mode === 'custom' ? ' ' + n + 'v' + n : '');
   return q.ico + ' ' + q.nome + ' ' + n + 'v' + n;
 }
 export const fmtInfo = o => { const s = fmtSpec(o); return s.n + 'v' + s.n + ' · fino a ' + s.cap + ' · campo ' + s.fld.L + ' × ' + s.fld.W + ' m, mete ' + s.fld.Z + ' m'; };
@@ -31,4 +31,19 @@ export const fmtInfo = o => { const s = fmtSpec(o); return s.n + 'v' + s.n + ' �
 export function fmtStep(k, cur, dir, L) {
   const [lo, hi, st] = FMT_LIM[k], max = k === 'Z' ? Math.min(hi, Math.floor((L || 100) / 3)) : hi;
   return Math.max(lo, Math.min(max, cur + dir * (st || 1)));
+}
+/* un passo (dir = +1 / −1) di un valore personalizzato (k: n, cap, L, W, Z) su un oggetto con mode 'custom': la partita, il modulo «nuova partita» o un evento */
+export function fmtTweak(o, k, dir) {
+  if (!o || o.mode !== 'custom') return;
+  const b = fmtSpec(o);
+  if (k === 'n') o.n = fmtStep('n', b.n, dir);
+  else if (k === 'cap') o.cap = fmtStep('cap', b.cap, dir);
+  else if (k === 'L' || k === 'W' || k === 'Z') { const x = Object.assign({}, b.fld); x[k] = fmtStep(k, x[k], dir, x.L); x.Z = Math.min(x.Z, Math.floor(x.L / 3)); o.fld = x; }
+}
+/* passa a un altro formato mantenendo i valori sensati: la personalizzata parte da quelli del formato di prima (o dell'indoor); gli altri formati cancellano i valori personalizzati */
+export function fmtSwitch(o, to) {
+  const b = o.mode ? fmtSpec(o) : FORMATI.custom;
+  o.mode = to;
+  if (to === 'custom') { o.n = b.n; o.cap = b.cap; o.fld = Object.assign({}, b.fld); }
+  else { delete o.n; delete o.cap; delete o.fld; }
 }

@@ -1755,3 +1755,13 @@
 **Motivo:** Formati di partita: Indoor 5v5 e Personalizzata (nuova partita, dati partita, etichette)
 - istantanee cambiate o nuove: 20/20
 - 01_inizio, 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-10-27 · s16-formati-partita
+**Motivo:** Eventi con regole personalizzate (formato Personalizzata anche per l'evento)
+- istantanee cambiate o nuove: 5/15
+- 11_evento-regole-personalizzate-form, 12_evento-creato, 13_evento-nuova-partita, 14_evento-partita-creata, 15_evento-grass
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Eventi con regole personalizzate (formato Personalizzata anche per l'evento)
+- istantanee cambiate o nuove: 4/67
+- 03_evento-impostazioni, 04_evento-modificato, 10_nuovo-evento-form, 12_elimina-evento-annullato

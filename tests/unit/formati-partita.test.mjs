@@ -44,3 +44,17 @@ test('campo e soglia huck: grass e beach come prima (nessun dato cambia), indoor
   // le zone seguono la profondità delle mete: 4 m su 36 sono l'11 % ai due lati
   assert.equal(M.trkZona({ mode: 'indoor' }, 100), 'dif'); assert.equal(M.trkZona({ mode: 'indoor' }, 500), 'mid'); assert.equal(M.trkZona({ mode: 'indoor' }, 900), 'att');
 });
+
+test('regole personalizzate di un evento: fmtSwitch e fmtTweak sul suo oggetto, etichetta corta con i giocatori', () => {
+  const ev = { id: 'e1', name: 'Torneo for fun', tmax: null };
+  F.fmtSwitch(ev, 'custom');                                               // parte dai valori dell'indoor (nessun formato prima)
+  assert.deepEqual([ev.mode, ev.n, ev.cap, ev.fld], ['custom', 5, 13, { L: 36, W: 18, Z: 4 }]);
+  F.fmtTweak(ev, 'n', -1); F.fmtTweak(ev, 'cap', -2); F.fmtTweak(ev, 'L', +1); F.fmtTweak(ev, 'Z', +1);
+  assert.deepEqual([ev.n, ev.cap, ev.fld], [4, 11, { L: 41, W: 18, Z: 5 }]);
+  assert.equal(F.fmtLabel(ev, true), 'Personalizzata 4v4'); assert.equal(F.fmtLabel({ mode: 'beach' }, true), 'Beach');
+  F.fmtSwitch(ev, 'beach'); assert.deepEqual([ev.mode, ev.n, ev.cap, ev.fld], ['beach', undefined, undefined, undefined]);   // i valori personalizzati spariscono
+  F.fmtTweak(ev, 'n', +1); assert.equal(ev.n, undefined);                  // fuori dalla personalizzata non si cambia nulla
+  const g = { mode: 'beach' }; F.fmtSwitch(g, 'custom'); assert.deepEqual([g.n, g.cap, g.fld], [5, 13, { L: 75, W: 25, Z: 15 }]);   // dal beach: i valori del beach
+  g.fld = { L: 36, W: 18, Z: 12 }; F.fmtTweak(g, 'Z', +1); assert.equal(g.fld.Z, 12);                   // le mete non superano un terzo della lunghezza
+  F.fmtTweak(g, 'L', -1); assert.equal(g.fld.L, 31); assert.equal(g.fld.Z, 10);                          // accorciando il campo le mete si adeguano
+});

@@ -51,5 +51,24 @@ export default {
     await step('gmaxp', '-', 1); await step('gcap', '+', 2); g = (await games())[0];
     assert.equal(g.maxp, 4); assert.equal(g.cap, 15);
     await h.snap('dati-personalizzata-cambiata');
+    await h.act('back'); await h.tick(300);
+
+    // EVENTO con regole personalizzate (un torneo for fun): le partite nuove dell'evento partono con quelle regole, senza ripeterle ogni volta
+    await h.act('tab', 'home'); await h.act('open', 'evnew'); await h.set('#en', 'Torneo for fun');
+    await h.act('evmode', 'custom'); await step('evn', '-', 1); await step('evk', '-', 2); await step('evl', 'L+', 1); await step('evl', 'Z+', 1);
+    await h.act('evtmo', '-'); await h.snap('evento-regole-personalizzate-form');
+    await h.act('evadd'); await h.tick(300); await h.snap('evento-creato');
+    const ev = (await h.state()).events[0];
+    assert.equal(ev.mode, 'custom'); assert.equal(ev.n, 4); assert.equal(ev.cap, 11); assert.deepEqual(ev.fld, { L: 41, W: 18, Z: 5 }); assert.equal(ev.tmax, 0);
+    await h.act('newg'); await h.snap('evento-nuova-partita'); await h.set('#nn', 'Girone 1'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
+    g = (await games())[0];
+    assert.equal(g.ev, ev.id); assert.equal(g.mode, 'custom'); assert.equal(g.maxp, 4); assert.equal(g.cap, 11); assert.deepEqual(g.fld, { L: 41, W: 18, Z: 5 }); assert.equal(g.tmax, 0);
+    await h.snap('evento-partita-creata');
+    // cambiando formato all'evento (grass) i valori personalizzati spariscono; le partite già create non cambiano
+    await h.act('back'); await h.tick(300);
+    await h.act('open', 'evset'); await h.act('evmode', 'grass');
+    const ev2 = (await h.state()).events[0];
+    assert.equal(ev2.mode, 'grass'); assert.equal(ev2.n, undefined); assert.equal(ev2.fld, undefined); assert.equal((await games())[0].maxp, 4);
+    await h.snap('evento-grass');
   }
 };

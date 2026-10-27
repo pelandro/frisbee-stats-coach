@@ -68,6 +68,101 @@
  "games": [
   {
    "id": "g1792483200000",
+   "name": "Girone 1",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": "e1792483200000",
+   "day": 1,
+   "time": null,
+   "mode": "custom",
+   "maxp": 4,
+   "cap": 11,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [],
+   "cur": null,
+   "tmax": 0,
+   "tos": [],
+   "t0": null,
+   "tend": null,
+   "fld": {
+    "L": 41,
+    "W": 18,
+    "Z": 5
+   },
+   "u": 1792483200003
+  },
+  {
+   "id": "g1792483200000",
    "name": "Personalizzata 4v4",
    "date": "20/10/2026",
    "team": null,
@@ -180,7 +275,7 @@
    "tos": [],
    "t0": 1792483200000,
    "tend": null,
-   "u": 1792483200019,
+   "u": 1792483200036,
    "mj": null,
    "fld": {
     "L": 75,
@@ -304,7 +399,7 @@
    "rec": "a",
    "rv": 1,
    "sq": 0,
-   "u": 1792483200037,
+   "u": 1792483200054,
    "mj": null
   },
   {
@@ -423,18 +518,26 @@
    "tos": [],
    "t0": 1792483200000,
    "tend": null,
-   "u": 1792483200045,
+   "u": 1792483200062,
    "mj": null
   }
  ],
- "events": [],
- "evId": null,
- "gid": "g1792483200000",
- "tab": "stats",
+ "events": [
+  {
+   "id": "e1792483200000",
+   "name": "Torneo for fun",
+   "mode": "grass",
+   "tmax": 2
+  }
+ ],
+ "evId": "e1792483200000",
+ "gid": null,
+ "tab": "home",
  "nf": null,
  "teams": [],
  "tmv": 1,
  "exc": [],
  "dels": [],
- "schema": 3
+ "schema": 3,
+ "ru": 1792483200001
 }
