@@ -58,3 +58,20 @@ test('regole personalizzate di un evento: fmtSwitch e fmtTweak sul suo oggetto, 
   g.fld = { L: 36, W: 18, Z: 12 }; F.fmtTweak(g, 'Z', +1); assert.equal(g.fld.Z, 12);                   // le mete non superano un terzo della lunghezza
   F.fmtTweak(g, 'L', -1); assert.equal(g.fld.L, 31); assert.equal(g.fld.Z, 10);                          // accorciando il campo le mete si adeguano
 });
+
+test('misure del campo cambiabili in ogni formato: valgono per la partita o l\'evento, «Misure standard» le toglie', () => {
+  const g = { mode: 'grass' };
+  assert.equal(F.fmtFldStd(g), true);
+  F.fmtTweak(g, 'L', +1); F.fmtTweak(g, 'W', -1);
+  assert.deepEqual(g.fld, { L: 105, W: 36, Z: 18 }); assert.deepEqual(F.fmtSpec(g).fld, { L: 105, W: 36, Z: 18 }); assert.equal(F.fmtSpec(g).n, 7);   // giocatori e punti restano quelli del formato
+  assert.equal(F.fmtFldStd(g), false); assert.equal(F.fmtInfo(g), '7v7 · fino a 15 · campo 105 × 36 m, mete 18 m'); assert.equal(F.fmtInfo(g, true), '7v7 · fino a 15');
+  F.fmtTweak(g, 'n', +1); F.fmtTweak(g, 'cap', +1); assert.equal(F.fmtSpec(g).n, 7); assert.equal(g.n, undefined);   // n e punti solo nella personalizzata
+  F.fmtTweak(g, 'R'); assert.equal(g.fld, undefined); assert.equal(F.fmtFldStd(g), true);
+  const i = { mode: 'indoor' }; F.fmtTweak(i, 'L', -1); F.fmtTweak(i, 'W', +1); F.fmtTweak(i, 'Z', +1);
+  assert.deepEqual(i.fld, { L: 31, W: 19, Z: 5 });                                                                // un campo da 31 × 19 con mete da 5 m
+  F.fmtTweak(i, 'L', +1); F.fmtTweak(i, 'W', -1); F.fmtTweak(i, 'Z', -1);   // L 36, W 18, Z 4: di nuovo come lo standard
+  assert.deepEqual(i.fld, { L: 36, W: 18, Z: 4 }); assert.equal(F.fmtFldStd(i), true);
+  const beach = { mode: 'beach', fld: { L: 70, W: 22, Z: 12 } }; assert.deepEqual(M.trkFld(beach), { L: 70, W: 22, Z: 12, prov: 0 });   // il modello usa le misure scelte
+  F.fmtSwitch(beach, 'grass'); assert.equal(beach.fld, undefined);                                                // cambiando formato si torna alle misure del nuovo formato
+  F.fmtTweak({}, 'L', +1);                                                                                         // senza formato scelto non succede nulla (nessun errore)
+});

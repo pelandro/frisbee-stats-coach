@@ -1795,3 +1795,38 @@
 **Motivo:** Nuova partita: timeout sempre visibili, tolto il menù «Altre impostazioni»
 - istantanee cambiate o nuove: 3/29
 - 21_nfc-senza-tipo, 22_nfc-senza-inizio, 23_nfc-senza-giocatori
+
+## 2026-10-27 · s1-base
+**Motivo:** Misure del campo cambiabili in ogni formato (modulo, dati partita, evento)
+- istantanee cambiate o nuove: 1/41
+- 04_nuova-partita
+
+## 2026-10-27 · s12-avanzata
+**Motivo:** Misure del campo cambiabili in ogni formato (modulo, dati partita, evento)
+- istantanee cambiate o nuove: 4/70
+- 01_nuova-partita-semplice, 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 04_nuova-partita-di-nuovo-semplice
+
+## 2026-10-27 · s13-cambio-modalita
+**Motivo:** Misure del campo cambiabili in ogni formato (modulo, dati partita, evento)
+- istantanee cambiate o nuove: 1/16
+- 02_dati-partita-semplice
+
+## 2026-10-27 · s16-formati-partita
+**Motivo:** Misure del campo cambiabili in ogni formato (modulo, dati partita, evento)
+- istantanee cambiate o nuove: 16/19 · rimosse: 11
+- 01_form-indoor, 05_form-grass-campo-cambiato, 06_grass-campo-cambiato-creata, 07_form-personalizzata, 08_personalizzata-creata, 09_personalizzata-in-campo-4, 10_personalizzata-goal, 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 15_evento-creato, 16_evento-nuova-partita, 17_evento-partita-creata, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-10-27 · s2-mixed-live
+**Motivo:** Misure del campo cambiabili in ogni formato (modulo, dati partita, evento)
+- istantanee cambiate o nuove: 10/87
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 80_dati-partita, 81_dati-salvati, 82_dati-evento-squadra, 83_dati-aggiungi-half, 84_dati-inizio-attacco, 85_dati-beach, 86_dati-open, 87_partita-riaperta
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Misure del campo cambiabili in ogni formato (modulo, dati partita, evento)
+- istantanee cambiate o nuove: 8/67
+- 03_evento-impostazioni, 04_evento-modificato, 10_nuovo-evento-form, 12_elimina-evento-annullato, 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 19_nuova-partita-beach
+
+## 2026-10-27 · s4-esporta-importa
+**Motivo:** Misure del campo cambiabili in ogni formato (modulo, dati partita, evento)
+- istantanee cambiate o nuove: 2/29
+- 22_nfc-senza-inizio, 23_nfc-senza-giocatori

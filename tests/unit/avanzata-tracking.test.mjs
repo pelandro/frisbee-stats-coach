@@ -384,8 +384,10 @@ test('misure del campo e soglia huck: passi e limiti, ripristino delle misure st
   assert.match(R('trkFldHtml(G())'), /provvisorie/); set('W+'); assert.doesNotMatch(R('trkFldHtml(G())'), /provvisorie/); R('TRK_FLD.beach.prov=0');
 });
 
-test('il pannello del campo compare solo per le partite con registrazione avanzata (anche se poi si è tornati al semplice); la partita semplice resta com\'era', APP_ONLY, () => {
-  live({ rec: 's', ra: null }); assert.equal(R('trkFldHtml(G())'), ''); assert.doesNotMatch(R('metaInner(G())'), /av_fld/);
+test('le misure del campo si cambiano in ogni partita; soglia huck e le altre scelte della registrazione avanzata solo per quelle con registrazione avanzata (anche se poi si è tornati al semplice)', APP_ONLY, () => {
+  live({ rec: 's', ra: null });                                                          // partita semplice: solo le misure (lunghezza, larghezza, mete) e «Misure standard»
+  const semplice = R('trkFldHtml(G())'); assert.match(semplice, /data-a='av_fld' data-v='L\+'/); assert.match(semplice, /data-a='av_fld' data-v='Z\+'/); assert.match(semplice, /data-a='av_fld' data-v='R'/);
+  assert.doesNotMatch(semplice, /Soglia huck|av_sl|av_ty|data-v='H/);
   live(); assert.match(R('metaInner(G())'), /data-a='av_fld' data-v='L\+'/); assert.match(R('metaInner(G())'), /data-a='av_fld' data-v='R'/);
   live({ rec: 's', ra: 0 }); assert.match(R('trkFldHtml(G())'), /Soglia huck/);           // modalità tornata a semplice ma la partita ha dati avanzati
 });

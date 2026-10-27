@@ -8,8 +8,8 @@
 </svg>
 </button>
 <div class="htitle">
-<b>Personalizzata 4v4</b>
-<div class="mu">ore 10:00 · ⚙️ Personalizzata 4v4</div>
+<b>Beach semplice</b>
+<div class="mu">ore 10:00 · 🏖 Beach 5v5</div>
 </div>
 <div class="hscore">
 <small>NOI</small>
@@ -26,7 +26,7 @@
 </span>In corso</span>
 <span class="hst" title="Durata della partita">⏱ <span id="gt">0:00</span>
 </span>
-<span class="hst" title="Si gioca a 15">a 15</span>
+<span class="hst" title="Si gioca a 13">a 13</span>
 </span>
 <button class="gbtn icon-only" data-a="help" aria-label="Come funziona">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -183,8 +183,8 @@
 </tr>
 <tr>
 <td data-a="pl" data-v="p5" class="pname">#5 Elena</td>
-<td>0</td>
-<td>0</td>
+<td>1</td>
+<td>1</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -324,7 +324,7 @@
 </button>
 <div class="mt8">
 <div class="row" style="margin:8px 0">
-<input id="gn2" value="Personalizzata 4v4" class="fx3">
+<input id="gn2" value="Beach semplice" class="fx3">
 <button data-a="gname">Salva</button>
 </div>
 <div class="mu mb4">Data</div>
@@ -353,7 +353,7 @@
 </svg>Grass<br>
 <span class="fs12">7v7 · a 15</span>
 </button>
-<button data-a="gmode" data-v="beach" class="">
+<button data-a="gmode" data-v="beach" class="on">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="4">
 </circle>
@@ -371,7 +371,7 @@
 </svg>Indoor<br>
 <span class="fs12">5v5 · a 13</span>
 </button>
-<button data-a="gmode" data-v="custom" class="on">
+<button data-a="gmode" data-v="custom" class="">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 7h9M17 7h3M4 17h3M11 17h9">
 </path>
@@ -380,18 +380,6 @@
 <circle cx="9" cy="17" r="2">
 </circle>
 </svg>Personalizzata</button>
-</div>
-<div class="row" style="align-items:center;margin-top:8px">
-<span class="fx2">Giocatori per squadra</span>
-<button data-a="gmaxp" data-v="-" class="stb">−</button>
-<b style="flex:none;min-width:30px;text-align:center">4</b>
-<button data-a="gmaxp" data-v="+" class="stb">+</button>
-</div>
-<div class="row" style="align-items:center;margin-top:6px">
-<span class="fx2">Punti per vincere</span>
-<button data-a="gcap" data-v="-" class="stb">−</button>
-<b style="flex:none;min-width:30px;text-align:center">15</b>
-<button data-a="gcap" data-v="+" class="stb">+</button>
 </div>
 <b class="lb">Registrazione</b>
 <div class="row">
@@ -411,6 +399,27 @@
 </svg>Avanzata</button>
 </div>
 <div class="mu fs13 mt4">Si può cambiare a partita iniziata: le mete già registrate restano come sono.</div>
+<b class="lb">Campo</b>
+<div class="row" style="align-items:center;margin-top:6px">
+<span class="fx2">Lunghezza</span>
+<button data-a="av_fld" data-v="L-" class="stb" aria-label="Lunghezza: meno">−</button>
+<b style="flex:none;min-width:64px;text-align:center">75 m</b>
+<button data-a="av_fld" data-v="L+" class="stb" aria-label="Lunghezza: più">+</button>
+</div>
+<div class="row" style="align-items:center;margin-top:6px">
+<span class="fx2">Larghezza</span>
+<button data-a="av_fld" data-v="W-" class="stb" aria-label="Larghezza: meno">−</button>
+<b style="flex:none;min-width:64px;text-align:center">25 m</b>
+<button data-a="av_fld" data-v="W+" class="stb" aria-label="Larghezza: più">+</button>
+</div>
+<div class="row" style="align-items:center;margin-top:6px">
+<span class="fx2">Profondità mete</span>
+<button data-a="av_fld" data-v="Z-" class="stb" aria-label="Profondità mete: meno">−</button>
+<b style="flex:none;min-width:64px;text-align:center">15 m</b>
+<button data-a="av_fld" data-v="Z+" class="stb" aria-label="Profondità mete: più">+</button>
+</div>
+<div class="mu fs13 mt4">Le misure servono alla registrazione avanzata (distanze, huck, mappe): se ti serve, ora sono già quelle del tuo campo.</div>
+<button data-a="av_fld" data-v="R" class="mt8">Misure standard</button>
 <b class="lb">Si iniziava in</b>
 <div class="row">
 <button data-a="gfirst" data-v="O" class="on">
@@ -456,6 +465,7 @@
 <button class="chip" data-a="mk" data-i="0" data-v="p2">#2 Bruno</button>
 <button class="chip" data-a="mk" data-i="0" data-v="p3">#3 Carla</button>
 <button class="chip" data-a="mk" data-i="0" data-v="p4">#4 Dario</button>
+<button class="chip" data-a="mk" data-i="0" data-v="p5">#5 Elena</button>
 </div>
 <button data-a="ed" data-i="0" class="rce">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

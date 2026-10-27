@@ -453,3 +453,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 
 ## Nuova partita: timeout sempre visibili
 - Tolto il menù a scomparsa «Altre impostazioni», che conteneva una sola scelta: il numero di timeout per squadra sta ora nella card «Gioco», sotto «Si inizia in» (con la nota «Con 2 a squadra, al massimo 1 per tempo»). Gli scenari golden `s2` e `s3` non aprono più `nfmore`.
+
+## Misure del campo cambiabili in ogni formato
+- Grass, Beach e Indoor partono con le loro misure standard, ma ora si possono cambiare (lunghezza, larghezza, profondità delle mete) **in tre punti**: nel modulo «Nuova partita» (sotto il tipo di partita, con «Misure standard» per tornare indietro), nei **dati della partita** (anche per le partite registrate in modo semplice: prima il pannello c'era solo con la registrazione avanzata; la soglia huck e le altre scelte avanzate restano solo per quelle) e nelle **regole dell'evento** (le partite nuove dell'evento partono con quel campo).
+- Nella partita si salva `fld` solo se le misure sono diverse dallo standard del formato (`fmtFldStd`); cambiando formato le misure tornano a quelle del nuovo formato. `fmtSpec` usa `fld` per ogni formato; `fmtTweak` cambia il campo in ogni formato, giocatori e punti solo nella personalizzata, `'R'` toglie le misure scelte. La soglia huck di partenza resta quella del formato (modificabile).
+- Test: `formati-partita.test.mjs` (nuovo caso), `avanzata-tracking.test.mjs` (il pannello delle misure c'è sempre) e lo scenario golden `s16-formati-partita` (grass con campo cambiato, beach in semplice, evento grass con campo).

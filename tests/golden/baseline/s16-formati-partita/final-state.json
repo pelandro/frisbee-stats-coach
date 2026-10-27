@@ -68,6 +68,101 @@
  "games": [
   {
    "id": "g1792483200000",
+   "name": "Girone 2",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": "e1792483200000",
+   "day": 1,
+   "time": null,
+   "mode": "grass",
+   "maxp": 7,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": null,
+   "tend": null,
+   "fld": {
+    "L": 95,
+    "W": 39,
+    "Z": 18
+   },
+   "u": 1792483200002
+  },
+  {
+   "id": "g1792483200000",
    "name": "Girone 1",
    "date": "20/10/2026",
    "team": null,
@@ -159,7 +254,126 @@
     "W": 18,
     "Z": 5
    },
-   "u": 1792483200003
+   "u": 1792483200011
+  },
+  {
+   "id": "g1792483200000",
+   "name": "Beach semplice",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": "10:00",
+   "mode": "beach",
+   "maxp": 5,
+   "cap": 13,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+     ],
+     "events": [
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    }
+   ],
+   "cur": null,
+   "tmax": 1,
+   "tos": [],
+   "t0": 1792483200000,
+   "tend": null,
+   "u": 1792483200042,
+   "mj": null
   },
   {
    "id": "g1792483200000",
@@ -275,13 +489,198 @@
    "tos": [],
    "t0": 1792483200000,
    "tend": null,
-   "u": 1792483200036,
+   "u": 1792483200066,
    "mj": null,
    "fld": {
     "L": 75,
     "W": 25,
     "Z": 15
    }
+  },
+  {
+   "id": "g1792483200000",
+   "name": "Grass standard",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": null,
+   "mode": "grass",
+   "maxp": 7,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": null,
+   "tend": null,
+   "u": 1792483200078
+  },
+  {
+   "id": "g1792483200000",
+   "name": "Grass campo piccolo",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": null,
+   "mode": "grass",
+   "maxp": 7,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": null,
+   "tend": null,
+   "fld": {
+    "L": 90,
+    "W": 34,
+    "Z": 16
+   },
+   "u": 1792483200085
   },
   {
    "id": "g1792483200000",
@@ -399,7 +798,7 @@
    "rec": "a",
    "rv": 1,
    "sq": 0,
-   "u": 1792483200054,
+   "u": 1792483200103,
    "mj": null
   },
   {
@@ -518,7 +917,7 @@
    "tos": [],
    "t0": 1792483200000,
    "tend": null,
-   "u": 1792483200062,
+   "u": 1792483200111,
    "mj": null
   }
  ],
@@ -539,5 +938,5 @@
  "exc": [],
  "dels": [],
  "schema": 3,
- "ru": 1792483200001
+ "ru": 1792483200005
 }

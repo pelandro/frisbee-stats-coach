@@ -320,3 +320,8 @@
 **Motivo:** Nuova partita: timeout sempre visibili, tolto il menù Altre impostazioni
 - immagini cambiate o nuove: 1/123
 - [light] 32_avanzata-nuova-partita.png
+
+## 2026-10-27 · screenshot
+**Motivo:** Nuova partita: misure del campo cambiabili in ogni formato
+- immagini cambiate o nuove: 6/123
+- [dark] 05_nuova-partita.png, [dark] 32_avanzata-nuova-partita.png, [light] 05_nuova-partita.png, [light] 32_avanzata-nuova-partita.png, [wide] 05_nuova-partita.png, [wide] 32_avanzata-nuova-partita.png

@@ -29,6 +29,21 @@ export default {
     assert.equal(vb, '0 0 36 18');   // il campo si disegna in metri: 36 × 18
     await h.act('back'); await h.tick(300);
 
+    // GRASS con il campo di un'altra misura (campi non standard): dal modulo si cambiano lunghezza, larghezza e mete; si salva solo se diverso dallo standard
+    await h.act('newg'); await h.set('#nn', 'Grass campo piccolo'); await h.act('nfm', 'grass'); await h.act('nff', 'O');
+    const stepM = async (a2, v2, k) => { for (let i = 0; i < k; i++) await h.page.evaluate(([aa, vv]) => document.querySelector(`[data-a="${aa}"][data-v="${vv}"]`).click(), [a2, v2]); await h.tick(40); };
+    await stepM('nfl', 'L-', 2); await stepM('nfl', 'W-', 3); await stepM('nfl', 'Z-', 2); await h.snap('form-grass-campo-cambiato');
+    await h.act('nfc'); await h.tick(15000);
+    g = (await games())[0];
+    assert.equal(g.mode, 'grass'); assert.equal(g.maxp, 7); assert.deepEqual(g.fld, { L: 90, W: 34, Z: 16 });
+    await h.snap('grass-campo-cambiato-creata');
+    await h.act('back'); await h.tick(300);
+    // grass con le misure standard: nessun campo salvato (anche dopo averlo toccato e riportato com'era)
+    await h.act('newg'); await h.set('#nn', 'Grass standard'); await h.act('nfm', 'grass'); await h.act('nff', 'O');
+    await stepM('nfl', 'L+', 1); await stepM('nfl', 'L-', 1); await h.act('nfc'); await h.tick(15000);
+    assert.equal((await games())[0].fld, undefined);
+    await h.act('back'); await h.tick(300);
+
     // PERSONALIZZATA: 4 giocatori, a 11, campo 41 × 20 m con mete da 5 m (parte dai valori del formato usato prima: indoor 36 × 18, mete 4)
     await h.act('newg'); await h.set('#nn', 'Personalizzata 4v4'); await h.act('nfm', 'custom'); await h.act('nff', 'O');
     const step = async (a, v, k) => { for (let i = 0; i < k; i++) await h.page.evaluate(([aa, vv]) => document.querySelector(`[data-a="${aa}"][data-v="${vv}"]`).click(), [a, v]); await h.tick(40); };
@@ -53,6 +68,16 @@ export default {
     await h.snap('dati-personalizzata-cambiata');
     await h.act('back'); await h.tick(300);
 
+    // misure del campo anche dai dati di una partita registrata in modo semplice (beach): si cambiano e si riportano allo standard
+    await h.act('newg'); await h.set('#nn', 'Beach semplice'); await h.act('nfm', 'beach'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
+    const gb = (await games())[0];
+    await sel(5); await h.act('start'); await h.tick(5000); await h.act('goal'); await pick(I[0]); await pick(I[1]); await pick('n'); await h.tick(5000);
+    await h.act('back'); await h.act('opg', gb.id); await h.act('tab', 'stats'); await h.act('lv', 'd'); if (!(await h.page.evaluate(() => !!document.querySelector('[data-a="av_fld"]')))) await h.act('open', 'meta'); await h.snap('dati-beach-semplice-campo');
+    await stepM('av_fld', 'L-', 1); await stepM('av_fld', 'Z+', 1);
+    assert.deepEqual((await games())[0].fld, { L: 70, W: 25, Z: 16 });
+    await h.act('av_fld', 'R'); assert.equal((await games())[0].fld, undefined);
+    await h.act('back'); await h.tick(300);
+
     // EVENTO con regole personalizzate (un torneo for fun): le partite nuove dell'evento partono con quelle regole, senza ripeterle ogni volta
     await h.act('tab', 'home'); await h.act('open', 'evnew'); await h.set('#en', 'Torneo for fun');
     await h.act('evmode', 'custom'); await step('evn', '-', 1); await step('evk', '-', 2); await step('evl', 'L+', 1); await step('evl', 'Z+', 1);
@@ -70,5 +95,12 @@ export default {
     const ev2 = (await h.state()).events[0];
     assert.equal(ev2.mode, 'grass'); assert.equal(ev2.n, undefined); assert.equal(ev2.fld, undefined); assert.equal((await games())[0].maxp, 4);
     await h.snap('evento-grass');
+    await stepM('evl', 'L-', 1); await stepM('evl', 'W+', 2);
+    const ev3 = (await h.state()).events[0]; assert.equal(ev3.mode, 'grass'); assert.deepEqual(ev3.fld, { L: 95, W: 39, Z: 18 });
+    await h.snap('evento-grass-campo');
+    await h.act('newg'); await h.set('#nn', 'Girone 2'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
+    g = (await games())[0]; assert.equal(g.mode, 'grass'); assert.deepEqual(g.fld, { L: 95, W: 39, Z: 18 });   // le partite dell'evento partono con il suo campo
+    await h.act('back'); await h.tick(300);
+    await h.act('evl', 'R'); assert.equal((await h.state()).events[0].fld, undefined);
   }
 };
