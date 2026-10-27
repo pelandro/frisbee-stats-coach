@@ -11,12 +11,13 @@
      rc ricezioni completate · pk riprese (ha preso il disco e lanciato/tenuto senza averlo ricevuto: inizio attacco, recupero, Callahan) · rd drop (lanci a lui non presi) · ri lanci incompleti diretti a lui, non drop
      lt lanci tentati · lc completati · li incompleti non per drop · ld incompleti per drop del ricevitore
      gn lanci con posizione · cn completati con posizione · cf Σ avanzamento (m, verso la meta che attacchiamo)
-     hn huck tentati · hc huck completati · ha huck assist · rn ricezioni con posizione · rf Σ avanzamento ricevuto (m) */
+     hn huck tentati · hc huck completati · ha huck assist · rn ricezioni con posizione · rf Σ avanzamento ricevuto (m)
+     ga goal con assist registrati (solo squadra) · sa assist secondari: il passaggio completato subito prima dell'assist (lo lancia lui, lo riceve chi poi fa l'assist); solo goal con la catena registrata, mai inventato */
 import {trkCover, trkDur, trkFwd, trkHuck, trkPoss, trkThrows, TRK_TIPI} from './27a-avanzata-modello.js';
 
 const sReal = x => !!x && x !== 'unk' && x !== 'team';
-const SNP = ['mp', 'tcT', 'tc', 'rc', 'pk', 'rd', 'ri', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'rn', 'rf'];
-const SNT = ['tc', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'unk'];   // unk = lanci con lanciatore non attribuibile ('non ricordo' o mancante)
+const SNP = ['mp', 'tcT', 'tc', 'rc', 'pk', 'rd', 'ri', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'rn', 'rf', 'sa'];
+const SNT = ['tc', 'lt', 'lc', 'li', 'ld', 'gn', 'cn', 'cf', 'hn', 'hc', 'ha', 'sa', 'ga', 'unk'];   // unk = lanci con lanciatore non attribuibile ('non ricordo' o mancante)
 /* fasce ADATTIVE dei passaggi per possesso: si calcolano sui possessi registrati (quartili), così hanno senso sia per chi fa possessi da 3 passaggi sia da 15.
    ps = elenco [passaggi, 1 se chiuso a goal] dei possessi tracciati chiusi; con meno di TRK_BKMIN possessi non si fanno fasce (il campione è troppo piccolo).
    Ogni fascia {a, b, n, g}: da a a b passaggi (b = null: da a in su), n possessi, g chiusi a goal. Le fasce vuote o doppie (stessi valori ai bordi) si fondono. */
@@ -67,11 +68,14 @@ export function trkStatG(g) {
     });
     Q.forEach(q => { if (q.di === 'us' && q.tr && q.from === 'callahan' && q.b != null && !seen.has(Q.indexOf(q))) { const e = p.events[q.b]; if (e && e.t === 'goal') touch(e.s, 'pk'); } });
     // lanci
-    Th.forEach(t => {
+    Th.forEach((t, i) => {
       if (t.kind === 'stall') return;
       const f = sReal(t.f) ? pl(t.f) : null, r = sReal(t.r) ? pl(t.r) : null, sets = [T]; if (f) sets.push(f);
       sets.forEach(x => { x.lt++; if (t.ok) x.lc++; else if (t.err === 'r') x.ld++; else x.li++; });
       if (!f) T.unk++;
+      if (t.kind === 'goal') T.ga++;   /* goal con assist nei possessi registrati: il denominatore degli assist secondari */
+      const b = i ? Th[i - 1] : null;   /* assist secondario: il lancio subito prima dell'assist, nello stesso possesso, preso da chi fa l'assist */
+      if (t.kind === 'goal' && b && b.q === t.q && b.kind === 'ps' && sReal(b.f) && sReal(t.f) && b.r === t.f && b.f !== t.f) { T.sa++; pl(b.f).sa++; }
       if (t.y && TRK_TIPI.includes(t.y)) { const y = T.ty[t.y] || (T.ty[t.y] = { n: 0, c: 0 }); y.n++; if (t.ok) y.c++; }
       if (!t.ok && r) { if (t.err === 'r') r.rd++; else r.ri++; }
       if (t.c) {

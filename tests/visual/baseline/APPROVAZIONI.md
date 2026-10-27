@@ -289,3 +289,8 @@
 **Motivo:** Vai a e sezioni Analisi scorrevoli su schermi stretti e centrate su quelli larghi
 - immagini cambiate o nuove: 25/123
 - [dark] 11_statistiche-analisi.png, [dark] 12_statistiche.png, [dark] 13_statistiche-avanzate.png, [dark] 36_avanzata-analisi-passaggi.png, [dark] 37_avanzata-dati-partita.png, [dark] 38_avanzata-statistiche.png, [dark] 39_avanzata-analisi.png, [dark] 40_avanzata-confronto.png, [light] 11_statistiche-analisi.png, [light] 12_statistiche.png, [light] 13_statistiche-avanzate.png, [light] 16_generali.png, [light] 36_avanzata-analisi-passaggi.png, [light] 37_avanzata-dati-partita.png, [light] 38_avanzata-statistiche.png, [light] 39_avanzata-analisi.png, [light] 40_avanzata-confronto.png, [wide] 11_statistiche-analisi.png, [wide] 12_statistiche.png, [wide] 13_statistiche-avanzate.png, [wide] 36_avanzata-analisi-passaggi.png, [wide] 37_avanzata-dati-partita.png, [wide] 38_avanzata-statistiche.png, [wide] 39_avanzata-analisi.png, [wide] 40_avanzata-confronto.png
+
+## 2026-10-27 · screenshot
+**Motivo:** Assist secondari (colonna Ass.2, tessere) e registrazione avanzata su iPad/schermi grandi (campo a sinistra, una colonna in verticale)
+- immagini cambiate o nuove: 13/123
+- [dark] 36_avanzata-analisi-passaggi.png, [dark] 39_avanzata-analisi.png, [dark] 40_avanzata-confronto.png, [light] 36_avanzata-analisi-passaggi.png, [light] 39_avanzata-analisi.png, [light] 40_avanzata-confronto.png, [wide] 33_avanzata-inizio.png, [wide] 34_avanzata-passaggi.png, [wide] 35_avanzata-verticale.png, [wide] 36_avanzata-analisi-passaggi.png, [wide] 38_avanzata-statistiche.png, [wide] 39_avanzata-analisi.png, [wide] 41_avanzata-tipo-assist.png

@@ -26,6 +26,7 @@ export function trkTeamHtml(T) {
     ['Passaggi per possesso', vAv(tp.pass, tp.n, 1), pc(tp.pass, tp.n).replace(' su ', ' passaggi in ') + (tp.n ? ' possessi' : '')],
     ['Avanzamento medio dei lanci completati <small>(metri guadagnati verso la meta)</small>', vM1(T.cf, T.cn), T.cn + ' completati con posizione su ' + T.lc],
     ['Huck completati', vPc(T.hc, T.hn), pc(T.hc, T.hn) + ' · huck assist ' + T.ha],
+    ['Assist secondari <small>(il passaggio prima dell\'assist)</small>', T.ga ? T.sa : '–', T.ga ? 'su ' + T.ga + ' goal con assist registrati' : ''],
     ['Durata media dei nostri possessi', tp.durN ? fmt(tp.dur / tp.durN * 1000) : '–', tp.durN + ' possessi con i tempi su ' + tp.n],
     ['Durata media dei possessi avversari', T.op.durN ? fmt(T.op.dur / T.op.durN * 1000) : '–', T.op.durN + ' possessi con i tempi su ' + T.op.n]
   ];
@@ -46,6 +47,7 @@ const PCOL = [
   ['mp', 'Mete reg.', x => x.mp, x => x.mp], ['tc', 'Tocchi', x => x.tc, x => x.tc], ['uso', 'Uso', x => rat(x.tc, x.tcT), x => vPc(x.tc, x.tcT)],
   ['lt', 'Lanci', x => x.lt, x => x.lc + '/' + x.lt], ['cmp', 'Compl.', x => rat(x.lc, x.lt), x => vPc(x.lc, x.lt)],
   ['rc', 'Ric.', x => x.rc, x => x.rc], ['rd', 'Drop', x => x.rd, x => x.rd], ['pre', 'Presa', x => rat(x.rc, x.rc + x.rd), x => vPc(x.rc, x.rc + x.rd)],
+  ['sa', 'Ass.2', x => x.sa, x => x.sa],
   ['hn', 'Huck', x => x.hn, x => x.hn ? x.hc + '/' + x.hn : '–'], ['adv', 'Avanz.', x => rat(x.cf, x.cn), x => x.cn ? vAv(x.cf, x.cn, 1) : '–']
 ];
 export function trkPlayersHtml(P) {
@@ -63,7 +65,7 @@ export function trkPlayersHtml(P) {
   return `<div class='card wrap pw' style='padding:6px 10px'><table class='ptab'><tr>${th}</tr>${rows.map(tr).join('')}</table></div>`;
 }
 
-const LEGP = 'Mete reg. = mete con passaggi registrati in cui era in campo · Tocchi = ricezioni + riprese del disco · Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è ~14 %) · Lanci = completati/tentati (il passaggio dell\'assist conta) · Compl. = completati / tentati · Ric. = ricezioni · Drop = lanci diretti a lui non presi · Presa = ricezioni / (ricezioni + drop) · Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta) · Avanz. = avanzamento medio dei soli lanci completati con posizione: i metri guadagnati verso la end zone che attacchiamo (un lancio laterale vale 0, uno indietro è negativo). Tocca il titolo di una colonna per riordinare. «–» = nessun dato. Formule complete: docs/STATISTICHE-AVANZATE.md';
+const LEGP = 'Mete reg. = mete con passaggi registrati in cui era in campo · Tocchi = ricezioni + riprese del disco · Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è ~14 %) · Lanci = completati/tentati (il passaggio dell\'assist conta) · Compl. = completati / tentati · Ric. = ricezioni · Drop = lanci diretti a lui non presi · Presa = ricezioni / (ricezioni + drop) · Ass.2 = assist secondari: il passaggio completato subito prima dell\'assist (lo lancia lui, lo prende chi poi fa l\'assist) · Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta) · Avanz. = avanzamento medio dei soli lanci completati con posizione: i metri guadagnati verso la end zone che attacchiamo (un lancio laterale vale 0, uno indietro è negativo). Tocca il titolo di una colonna per riordinare. «–» = nessun dato. Formule complete: docs/STATISTICHE-AVANZATE.md';
 
 /* la tabella dei passaggi per giocatore: sta subito sotto «Avanzate · giocatori» (vedi advHtml in 27); la legenda, che spiega proprio le sue colonne, le sta subito dopo */
 export function trkPlayersSection(b) {

@@ -44,6 +44,7 @@ Le definizioni **«tocco»**, **«uso»** e **«huck»** sono **nostre** (le fon
 | `gn, gd` | lanci con posizione: numero e somma delle lunghezze (m) |
 | `cn, cd, cf` | lanci completati con posizione: numero, lunghezza totale (m), avanzamento totale verso la meta (m, può essere negativo) |
 | `hn, hc, ha` | huck tentati, completati, huck assist |
+| `sa` **assist secondari** | il giocatore ha lanciato il passaggio completato **subito prima dell'assist**, nello stesso possesso, preso da chi ha poi fatto l'assist (a→b, b→c, assist c→d, goal di d: l'assist secondario è di **b**). Non si conta se prima dell'assist non c'è un passaggio registrato (chi fa l'assist ha ripreso lui il disco), se manca chi ha lanciato o chi ha ricevuto («non ricordo»), o se la catena è interrotta. È un dato **solo delle mete con i passaggi registrati**: per questo sta nella tabella dei passaggi (colonna **Ass.2**), nella scheda del giocatore e nelle statistiche di squadra, **non** nella tabella di sempre (che conta tutte le mete). Per la squadra si mostra anche `ga` = goal con assist registrati (il denominatore: «x su N») |
 | `rn, rf` | ricezioni con posizione: numero e avanzamento totale ricevuto (m) |
 | `mp` | mete in cui il giocatore era in campo e c'era almeno un possesso tracciato |
 | `tcT` | tocchi della squadra in quelle mete (denominatore dell'uso) |
@@ -66,6 +67,7 @@ Le definizioni **«tocco»**, **«uso»** e **«huck»** sono **nostre** (le fon
 | **Avanzamento medio dei lanci completati** | `cf / cn` | `cn` |
 | **Avanzamento ricevuto medio** | `rf / rn` | `rn` |
 | **Huck** | `hc / hn` e `ha` | `hn` huck tentati |
+| **Assist secondari** | `sa` (a squadra: `sa` su `ga`) | mete con passaggi registrati in cui era in campo (`mp`) |
 
 Il confronto fra giocatori usa **sempre** questi numeri con il campione accanto (nessun indice composto inventato).
 
@@ -109,7 +111,7 @@ Codice: `27g-avanzata-esporta.js` (funzioni pure), `33c-analisi-azioni.js` (azio
 
 | File | Una riga per… | Contenuto |
 |---|---|---|
-| **statistiche** | giocatore | `id_giocatore`, `giocatore`, `numero`; dati di sempre: `mete_giocate`, `goal`, `assist`, `difese`, `turnover`; dati dei passaggi (solo mete tracciate, §3): `mete_con_passaggi`, `tocchi`, `riprese`, `ricezioni`, `drop`, `lanci`, `lanci_completati`, `lanci_incompleti`, `lanci_incompleti_per_drop`, `perc_completati` = completati / lanci, `perc_presa` = ricezioni / (ricezioni + drop), `uso_perc` = tocchi / tocchi della squadra nelle sue mete, `lanci_con_posizione`, `avanzamento_medio_m` (sui **completati** con posizione), `huck_tentati`, `huck_completati`, `huck_assist`. Le percentuali hanno **un decimale** e sono vuote se il denominatore è 0. |
+| **statistiche** | giocatore | `id_giocatore`, `giocatore`, `numero`; dati di sempre: `mete_giocate`, `goal`, `assist`, `difese`, `turnover`; dati dei passaggi (solo mete tracciate, §3): `mete_con_passaggi`, `tocchi`, `riprese`, `ricezioni`, `drop`, `lanci`, `lanci_completati`, `lanci_incompleti`, `lanci_incompleti_per_drop`, `perc_completati` = completati / lanci, `perc_presa` = ricezioni / (ricezioni + drop), `uso_perc` = tocchi / tocchi della squadra nelle sue mete, `lanci_con_posizione`, `avanzamento_medio_m` (sui **completati** con posizione), `huck_tentati`, `huck_completati`, `huck_assist`, `assist_secondari`. Le percentuali hanno **un decimale** e sono vuote se il denominatore è 0. |
 | **eventi** | evento di ogni meta (anche quelle semplici e la meta in corso) | partita, meta, tipo meta (O/D), n. evento, id e tempo (s) se registrati, evento, giocatore, lanciatore (ricavato dal passaggio prima se non scritto), ricevitore, dettaglio (tipo di turnover/difesa/assist/pull), tipo di lancio, `tracciato`, posizioni `x0 y0 x1 y1` come registrate (un solo punto = arrivo). |
 | **passaggi** | lancio (passaggi, assist e turnover di lancio o di presa; **non** gli stall) | meta, possesso, tracciato, evento, lanciatore, ricevitore, `completato`, `errore_di` (lanciatore o ricevitore), tipo di lancio, partenza e arrivo **risolti** (la partenza mancante è l'arrivo dell'evento prima, se la catena è intatta), `avanzamento_m` (negativo se indietro), `huck`, `zona_arrivo`. Un lancio senza posizione c'è, con le misure vuote. |
 | **possessi** | possesso (nostri e avversari) | meta, possesso, `di` (noi/avversari), tracciato (solo nostri), origine, esito (anche «in corso»), passaggi completati (solo nostri tracciati), durata (s, solo se si conoscono inizio e fine). |

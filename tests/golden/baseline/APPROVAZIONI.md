@@ -1643,3 +1643,13 @@
 **Motivo:** Testi piccoli: tolti quelli superflui (note sotto i livelli, frase ripetuta in ogni recap, riga mete della zona, riga vuota delle righe squadra) e riscritti quelli poco chiari; Modifica di Squadra uguale nella barra e nella pagina
 - istantanee cambiate o nuove: 7/15
 - 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 15_copia-alterata-non-ripristinata
+
+## 2026-10-27 · s12-avanzata
+**Motivo:** Assist secondari: tessera di squadra, colonna Ass.2, scheda giocatore, confronto
+- istantanee cambiate o nuove: 13/70
+- 56_analisi-passaggi, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-27 · s13-cambio-modalita
+**Motivo:** Assist secondari: tessera di squadra, colonna Ass.2, scheda giocatore, confronto
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate

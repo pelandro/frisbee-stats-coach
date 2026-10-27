@@ -106,7 +106,7 @@ export function trkPlay(g, pi) {
    v = num/den (null se den = 0). Metriche «per meta» = valore / mete giocate; percentuali = rapporti con il loro campione. Nessun indice composto. */
 export const TRK_CM = [
   ['g', 'Goal per meta', 'per', 'La'], ['a', 'Assist per meta', 'per', 'La'], ['df', 'Difese per meta', 'per', 'La'], ['to', 'Turnover per meta', 'per', 'La'],
-  ['tc', 'Tocchi per meta', 'per', 'Av'], ['cmp', 'Lanci completati', 'pct', 'Av'], ['ric', 'Presa (ricezioni su ricezioni + drop)', 'pct', 'Av'], ['adv', 'Avanzamento medio dei lanci completati (m)', 'avg', 'Av']
+  ['tc', 'Tocchi per meta', 'per', 'Av'], ['sa', 'Assist secondari per meta', 'per', 'Av'], ['cmp', 'Lanci completati', 'pct', 'Av'], ['ric', 'Presa (ricezioni su ricezioni + drop)', 'pct', 'Av'], ['adv', 'Avanzamento medio dei lanci completati (m)', 'avg', 'Av']
 ];
 export function trkCmp(rows, P, ids) {
   const by = {}; rows.forEach(r => { by[r.id] = r; });
@@ -115,6 +115,7 @@ export function trkCmp(rows, P, ids) {
     const r = by[id] || {pt: 0, g: 0, a: 0, df: 0, to: 0}, x = P[id] || {};
     if (k === 'g' || k === 'a' || k === 'df' || k === 'to') return mk(r[k] || 0, r.pt || 0);
     if (k === 'tc') return mk(x.tc || 0, x.mp || 0);
+    if (k === 'sa') return mk(x.sa || 0, x.mp || 0);
     if (k === 'cmp') return mk(x.lc || 0, x.lt || 0);
     if (k === 'ric') return mk(x.rc || 0, (x.rc || 0) + (x.rd || 0));
     return mk(x.cf || 0, x.cn || 0);

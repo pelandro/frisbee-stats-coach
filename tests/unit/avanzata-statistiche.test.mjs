@@ -196,10 +196,11 @@ test('scheda per giocatore: tocchi, uso, lanci, presa e huck; i giocatori senza 
   const g = mkG('g1', G1.points); load([g]);
   const h = html('trkPlayersSection', g), rows = [...h.matchAll(/<tr><td data-a='pl' data-v='(\w)' class='pname'>([^<]*)<\/td>((?:<td>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td>([^<]*)<\/td>/g).map(x => x.replace(/<\/?td>/g, ''))]);
   const by = Object.fromEntries(rows);
-  // colonne: Mete, Tocchi, Uso, Lanci, Compl., Ric., Drop, Presa, Huck, Avanz.
-  assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '1', '0', '100%', '–', '13,3']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3
+  // colonne: Mete, Tocchi, Uso, Lanci, Compl., Ric., Drop, Presa, Ass.2, Huck, Avanz.
+  assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '1', '0', '100%', '0', '–', '13,3']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3
   assert.equal(by.c[7], '50%'); assert.equal(by.c[6], '1'); assert.equal(by.c[2], '20%');            // c: 1 ricezione + 1 drop → presa 1 su 2; uso 2/10
-  assert.deepEqual(by.b.slice(8, 9), ['1/1']);                                                         // b ha lanciato l'unico huck
+  assert.deepEqual(by.b.slice(9, 10), ['1/1']); assert.equal(by.d[8], '1');   // d ha lanciato il passaggio prima dell'assist (d→a, poi assist di a)
+                                                           // b ha lanciato l'unico huck
   assert.equal(by.d[3], '1/2'); assert.equal(by.d[4], '50%');                                           // d: 1 completato su 2 tentati
   assert.equal(rows[0][0], 'a'); assert.ok(rows.length >= 5);
   assert.ok(!('g' in by) || by.g[1] === '0', 'chi non ha toccato il disco ha 0 tocchi');
@@ -275,4 +276,19 @@ test('tipo di lancio nelle statistiche: solo Backhand, Forehand e «Altri» (ham
   assert.match(h, /Solo i lanci con il tipo indicato \(7 su \d+\)/);                                                               // 7 con tipo sul totale dei lanci
   const none = mkG('g2', [pt('O', [ps('a', 'b', [100, 500, 300, 500]), E.goal('c', 'b', 'n')])]); load([none]);
   assert.doesNotMatch(html('trkStatsHtml', none), /Tipo di lancio/);                                                                      // nessun tipo registrato: la scheda non compare
+});
+
+// Assist secondario: il passaggio completato subito prima dell'assist, nello stesso possesso. Meta 1 di G1: a→b, b→c, c→d, d→a, assist a→e → l'assist secondario è di d (d→a).
+test('assist secondari: lo conta chi ha lanciato il passaggio preso da chi fa l\'assist; mai inventato', () => {
+  const { P, T } = S.trkStatG(G1);
+  assert.deepEqual([T.sa, T.ga], [1, 1]); assert.equal(P.d.sa, 1);
+  assert.equal(Object.keys(P).filter(id => P[id].sa).length, 1, 'solo d');
+  // il goal senza assist (Callahan o meta registrata in semplice) non ha assist secondario; l'assist di chi ha ripreso il disco subito (nessun passaggio prima) neanche
+  const solo = game([pt('O', [Object.assign(E.goal('e', 'a', 'n'), {}), ], 0)]);
+  const R = S.trkStatG(solo); assert.deepEqual([R.T.sa, R.T.ga], [0, 1]);
+  // lanciatore «non ricordo» o ignoto: niente assist secondario a nessuno
+  const unk = game([pt('O', [ps('unk', 'a'), E.goal('e', 'a', 'n')], 0)]);
+  const U = S.trkStatG(unk); assert.equal(U.T.sa, 0);
+  // si somma fra partite
+  assert.equal(S.trkStatAll([G1, G1]).P.d.sa, 2); assert.equal(S.trkStatAll([G1, G1]).T.sa, 2);
 });
