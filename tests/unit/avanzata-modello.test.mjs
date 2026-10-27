@@ -112,6 +112,9 @@ test('possessi: meta in difesa — loro possesso dopo il pull, poi recupero per 
   assert.equal(Q[1].tr, true);
   assert.equal(T.trkPoss(pt('D', [E.pull('a'), E.them()]))[0].end, 'them');
   assert.deepEqual(T.trkPoss(pt('D', [])), []);   // nessun pull: nessun possesso
+  const cp = T.trkPoss(pt('D', [E.opp(), ps('b', 'c'), E.goal('d', 'c', 'n')], 0, { np: 1 }));   // continuous play: senza pull il disco è a terra e lo raccoglie l'avversario
+  assert.deepEqual(cp.map(q => [q.di, q.from, q.end]), [['them', 'cont', 'opp'], ['us', 'opp', 'goal']]);
+  assert.deepEqual(T.trkPoss(pt('D', [E.pull('a'), E.opp()], 0, { np: 1 })).map(q => q.from), ['pull', 'opp']);   // se il pull c'è comunque, vale il pull
 });
 
 test('possessi: Callahan = il possesso loro finisce, il disco passa a noi e si segna, senza passaggi', () => {

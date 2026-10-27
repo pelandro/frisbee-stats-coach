@@ -20,7 +20,7 @@ test('nomi e riepilogo; nella personalizzata contano i valori scelti', () => {
   assert.equal(F.fmtLabel({ mode: 'custom', maxp: 4 }), '⚙️ Personalizzata 4v4'); assert.equal(F.fmtLabel({ mode: 'beach' }), '🏖 Beach 5v5');   // senza maxp salvato: quello del formato
   assert.equal(F.fmtLabel({}), ''); assert.equal(F.fmtLabel(null), ''); assert.equal(F.fmtLabel({ mode: 'indoor' }, true), 'Indoor');
   assert.equal(F.fmtInfo({ mode: 'indoor' }), '5v5 · fino a 13 · campo 36 × 18 m, mete 4 m');
-  assert.deepEqual(F.fmtSpec({ mode: 'custom', n: 4, cap: 11, fld: { L: 41, W: 20, Z: 5 } }), { n: 4, cap: 11, fld: { L: 41, W: 20, Z: 5 } });
+  assert.deepEqual(F.fmtSpec({ mode: 'custom', n: 4, cap: 11, fld: { L: 41, W: 20, Z: 5 } }), { n: 4, cap: 11, fld: { L: 41, W: 20, Z: 5 }, cont: false });
   assert.deepEqual(F.fmtSpec({ mode: 'beach', n: 3 }), { n: 5, cap: 13, fld: { L: 75, W: 25, Z: 15 } });   // gli altri formati ignorano i valori sparsi
 });
 test('passi dei valori personalizzati: dentro i limiti, mete al massimo un terzo della lunghezza', () => {
@@ -75,3 +75,15 @@ test('misure del campo cambiabili in ogni formato: valgono per la partita o l\'e
   F.fmtSwitch(beach, 'grass'); assert.equal(beach.fld, undefined);                                                // cambiando formato si torna alle misure del nuovo formato
   F.fmtTweak({}, 'L', +1);                                                                                         // senza formato scelto non succede nulla (nessun errore)
 });
+
+test('continuous play: solo nella personalizzata; si alterna col tasto, sparisce cambiando formato, compare nel riepilogo', () => {
+  const o = { mode: 'custom', n: 4, cap: 11 };
+  assert.equal(F.fmtSpec(o).cont, false); assert.equal(F.fmtSpec({ mode: 'beach', cont: 1 }).cont, undefined);   // gli altri formati ignorano il valore
+  F.fmtTweak(o, 'cont'); assert.equal(o.cont, 1); assert.equal(F.fmtSpec(o).cont, true); assert.ok(F.fmtInfo(o).includes('continuous play'));
+  F.fmtTweak(o, 'cont'); assert.equal(o.cont, undefined); assert.ok(!F.fmtInfo(o).includes('continuous play'));
+  const b = { mode: 'beach' }; F.fmtTweak(b, 'cont'); assert.equal(b.cont, undefined);                           // nel beach non si imposta
+  F.fmtTweak(o, 'cont'); F.fmtSwitch(o, 'custom'); assert.equal(o.cont, 1);                                       // riscegliere la personalizzata non lo perde
+  F.fmtSwitch(o, 'grass'); assert.equal(o.cont, undefined); F.fmtSwitch(o, 'custom'); assert.equal(o.cont, undefined);   // grass lo toglie e non torna da solo
+  assert.ok(F.fmtContHtml('gcp', true).includes('data-v="1" class="on"')); assert.ok(F.fmtContHtml('gcp', false).includes('data-v="0" class="on"'));
+});
+// npSet e locked (05-helper-partita.js) hanno bisogno del browser: li copre lo scenario golden s20-continuous-play.

@@ -1,7 +1,7 @@
 import {svgI} from './30-icone-navigazione.js';
 
 const HELP=[['disc','Possesso','La capsula accanto al titolo dice chi ha il disco. Con il disco registri Goal o Turnover. Senza disco registri Difesa, Meta subita, oppure Turnover se lo perdono da soli.'],
- ['run','Pull','Ogni meta in difesa inizia con il vostro pull: registralo per sbloccare gli altri tasti. Nel Mixed il pull lo fa chi appartiene alla maggioranza della meta.'],
+ ['run','Pull','Ogni meta in difesa inizia con il vostro pull: registralo per sbloccare gli altri tasti. Nel Mixed il pull lo fa chi appartiene alla maggioranza della meta. Nelle partite personalizzate con «Continuous play» il pull c\u2019è solo alla prima meta: poi chi segna lascia il disco a terra e lo raccoglie l\u2019altra squadra, quindi le mete in difesa partono senza pull.'],
  ['bolt','Callahan','Un goal segnato senza disco vale solo come Callahan, senza assist. Conta come goal e come assist.'],
  ['timer','Timeout','Si chiama quando avete il disco, oppure tra una meta e l\u2019altra. Con 2 timeout a squadra, al massimo 1 per tempo.'],
  ['sync','Half','Segna l\u2019half tra due mete: il possesso della meta successiva si inverte. Si può annullare finché non inizia la meta.'],

@@ -75,7 +75,7 @@ export function trkRowsPas(ctx) {
 
 export function trkRowsPos(ctx) {
   const out = [['partita', 'id_partita', 'meta', 'possesso', 'di', 'tracciato', 'origine', 'esito', 'passaggi_completati', 'durata_s']];
-  const OR = {start: 'inizio attacco', pull: 'dopo il pull', to: 'dopo un nostro turnover', def: 'dopo una difesa', opp: 'dopo un errore avversario', callahan: 'Callahan'}, EN = {goal: 'goal', to: 'turnover', def: 'recuperato con una difesa', opp: 'errore avversario', them: 'meta subita', callahan: 'Callahan'};
+  const OR = {start: 'inizio attacco', cont: 'inizio senza pull (continuous play)', pull: 'dopo il pull', to: 'dopo un nostro turnover', def: 'dopo una difesa', opp: 'dopo un errore avversario', callahan: 'Callahan'}, EN = {goal: 'goal', to: 'turnover', def: 'recuperato con una difesa', opp: 'errore avversario', them: 'meta subita', callahan: 'Callahan'};
   ctx.games.forEach(g => eAll(g).forEach((p, pi) => trkPoss(p).forEach((q, qi) => {
     out.push([g.name, g.id, pi + 1, qi + 1, q.di === 'us' ? 'noi' : 'avversari', q.di === 'us' ? q.tr : null, OR[q.from] || q.from, q.end ? EN[q.end] || q.end : 'in corso', q.di === 'us' ? q.n : null, trkDur(q)]);
   })));

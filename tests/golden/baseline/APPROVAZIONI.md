@@ -1935,3 +1935,18 @@
 **Motivo:** scheda giocatore: filtri Categoria/Squadra, sottotitolo con filtro attivo (s17, s3, nuovo s19)
 - istantanee cambiate o nuove: 1/67
 - 62_scheda-giocatore
+
+## 2026-10-27 · s16-formati-partita
+**Motivo:** continuous play: scelta Pull ogni meta / Continuous play nelle partite personalizzate (modulo, evento, dati partita), testo dell'aiuto; nuovo s20
+- istantanee cambiate o nuove: 5/19
+- 07_form-personalizzata, 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 14_evento-regole-personalizzate-form, 16_evento-nuova-partita
+
+## 2026-10-27 · s2-mixed-live
+**Motivo:** continuous play: scelta Pull ogni meta / Continuous play nelle partite personalizzate (modulo, evento, dati partita), testo dell'aiuto; nuovo s20
+- istantanee cambiate o nuove: 1/87
+- 07_aiuto
+
+## 2026-10-27 · s20-continuous-play
+**Motivo:** continuous play: scelta Pull ogni meta / Continuous play nelle partite personalizzate (modulo, evento, dati partita), testo dell'aiuto; nuovo s20
+- istantanee cambiate o nuove: 6/6
+- 01_form-continuous, 02_meta1-pull-da-fare, 03_meta2-prossima-continuous, 04_meta2-difesa-senza-pull, 05_dati-continuous, 06_evento-continuous-form

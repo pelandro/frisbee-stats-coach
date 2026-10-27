@@ -330,3 +330,8 @@
 **Motivo:** Squadra: freccina sulla riga del giocatore (si tocca per aprire la scheda)
 - immagini cambiate o nuove: 6/123
 - [dark] 04_squadra.png, [dark] 17_squadra-completa.png, [light] 04_squadra.png, [light] 17_squadra-completa.png, [wide] 04_squadra.png, [wide] 17_squadra-completa.png
+
+## 2026-10-27 · screenshot
+**Motivo:** continuous play: il testo dell'aiuto sul pull è più lungo (07_aiuto, 08_azione-live)
+- immagini cambiate o nuove: 6/123
+- [light] 07_aiuto.png, [light] 08_azione-live.png, [dark] 07_aiuto.png, [dark] 08_azione-live.png, [wide] 07_aiuto.png, [wide] 08_azione-live.png
