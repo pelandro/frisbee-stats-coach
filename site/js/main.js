@@ -3,6 +3,7 @@
 import './00a-stato.js';
 import './00-piattaforma-file.js';
 import './01-util.js';
+import './01a-formati.js';
 import './02-molle-ios.js';
 import {init02a} from './02a-archivio-base.js';
 import {init02b} from './02b-archivio-copie.js';

@@ -1,4 +1,5 @@
 import {S} from './00a-stato.js';
+import {FMT_ORD, FORMATI, fmtInfo, fmtSpec} from './01a-formati.js';
 import {esc, offA} from './01-util.js';
 import {TM, tv} from './03-stato-dati.js';
 import {dn} from './24-regole-mixed.js';
@@ -6,6 +7,10 @@ import {OPEN} from './26-filtri.js';
 import {CHD} from './30-icone-navigazione.js';
 /* la sezione Evento entra con un'animazione solo quando compare (non a ogni ridisegno del modulo) */
 let nfEvOn=false;
+/* tipo di partita: Grass, Beach, Indoor oppure Personalizzata (giocatori, punti e campo scelti qui) */
+const fmtPicker=f=>{const sp=fmtSpec(f),stp=(a,vp,lab,val)=>`<div class="stpr"><b>${lab} · ${val}</b><div class="stp"><button data-a="${a}" data-v="${vp}-" aria-label="${lab}: meno">−</button><i></i><button data-a="${a}" data-v="${vp}+" aria-label="${lab}: più">+</button></div></div>`;
+ return `<div class="fmts" role="group" aria-label="Tipo di partita">${FMT_ORD.map(k=>{const q=FORMATI[k];return `<button data-a="nfm" data-v="${k}" class="${f.mode===k?'on':''}" aria-pressed="${f.mode===k}">${q.ico} ${q.nome}<br><span class="fs12">${k==='custom'?'scegli tu':q.n+'v'+q.n+' · fino a '+q.cap}</span></button>`}).join('')}</div>${
+  f.mode==='custom'?`<div class="fmtc">${stp('nfn','','Giocatori per squadra',sp.n)}${stp('nfk','','Punti per vincere',sp.cap)}<div class="mu fs12 mt8">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>${stp('nfl','L','Lunghezza',sp.fld.L+' m')}${stp('nfl','W','Larghezza',sp.fld.W+' m')}${stp('nfl','Z','Profondità mete',sp.fld.Z+' m')}<div class="mu fs12 mt4">I timeout sono in «Altre impostazioni».</div></div>`:f.mode?`<div class="mu fs12 fmti">${fmtInfo(f)}${f.mode==='indoor'?' · regole del beach':''}</div>`:''}`};
 export function newHtml(){const f=S.nf;
  const nfL=!f.mode?'Scegli il tipo di partita':!f.first?'Scegli se si inizia in attacco o in difesa':!f.sel.length?'Scegli almeno un giocatore':'Crea partita';
  const T0=TM(f.team),evL=T0?S.events.filter(e=>e.team===T0.id):[],evX=f.ev&&!evL.some(e=>e.id===f.ev)?S.events.filter(e=>e.id===f.ev):[],EV=evL.concat(evX),evShow=EV.length>0,evIn=evShow&&!nfEvOn;nfEvOn=evShow;   /* eventi: solo quelli della squadra scelta (più quello da cui si è partiti, se è senza squadra) */
@@ -14,7 +19,7 @@ export function newHtml(){const f=S.nf;
  ${S.teams.length?`<b class="lb">Squadra</b><div class="grid"><button data-a="nftm" data-v="" class="${!T?'on':''}">Nessuna</button>${S.teams.map(t=>`<button data-a="nftm" data-v="${t.id}" class="${T&&T.id===t.id?'on':''}">${esc(t.name)}</button>`).join('')}</div>`:''}
  ${evShow?`<div class="nfev${evIn?' enter':''}"><b class="lb">Evento</b><div class="grid"><button data-a="nfe" data-v="" class="${!f.ev?'on':''}">Nessuno</button>${EV.map(e=>`<button data-a="nfe" data-v="${e.id}" class="${f.ev===e.id?'on':''}">${esc(e.name)}</button>`).join('')}</div>${f.ev?`<div class="stpr mt12"><b>Giorno del torneo · Day ${f.day||1}</b><div class="stp"><button data-a="nfd" data-v="-">−</button><i></i><button data-a="nfd" data-v="+">+</button></div></div>`:''}</div>`:''}
  <b class="lb">Categoria</b><div class="row segc"><button data-a="nfcat" data-v="O" class="${f.cat!=='M'?'on':''}">Open</button><button data-a="nfcat" data-v="M" class="${f.cat==='M'?'on':''}">Mixed</button></div>${f.cat==='M'&&S.roster.some(p=>f.sel.includes(p.id)&&!p.gen)?'<p class="red mt8 fs14">Alcuni giocatori non hanno il genere: impostalo in Squadra (serve per il Mixed).</p>':''}</div>
- <h2>Gioco</h2><div class="card"><b class="lb lb0">Tipo di partita</b><div class="row segc tall"><button data-a="nfm" data-v="grass" class="${f.mode==='grass'?'on':''}">🌱 Grass<br><span class="fs12">7v7 · fino a 15</span></button><button data-a="nfm" data-v="beach" class="${f.mode==='beach'?'on':''}">🏖 Beach<br><span class="fs12">5v5 · fino a 13</span></button></div>
+ <h2>Gioco</h2><div class="card"><b class="lb lb0">Tipo di partita</b>${fmtPicker(f)}
  <b class="lb">Registrazione</b><div class="row segc tall"><button data-a="nfr" data-v="s" class="${f.rec!=='a'?'on':''}">⚡ Semplice<br><span class="fs12">goal, assist, turnover</span></button><button data-a="nfr" data-v="a" class="${f.rec==='a'?'on':''}">🎯 Avanzata<br><span class="fs12">passaggi e posizioni</span></button></div>${f.rec==='a'?'<div class="mu" style="margin:4px 0 0;font-size:var(--fs-note)">Ogni passaggio e dove avviene. Puoi tornare alla semplice quando vuoi.</div><b class="lb">Nella prima meta segniamo nella end zone</b><div class="row segc"><button data-a="nfsl" data-v="l" class="'+(f.sl==='l'?'on':'')+'">⬅ A sinistra</button><button data-a="nfsl" data-v="r" class="'+(f.sl!=='l'?'on':'')+'">A destra ➡</button></div><div class="mu" style="margin:4px 0 0;font-size:var(--fs-note)">Il lato che vedi sullo schermo. Poi cambia da solo a ogni meta e dopo l\'half.</div>':''}
  <b class="lb">Si inizia in</b><div class="row segc"><button data-a="nff" data-v="O" class="${f.first==='O'?'on':''}">🏃 Attacco</button><button data-a="nff" data-v="D" class="${f.first==='D'?'on':''}">🛡 Difesa</button></div>
  </div>

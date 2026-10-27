@@ -1,3 +1,4 @@
+import {fmtLabel} from './01a-formati.js';
 import {S, UI} from './00a-stato.js';
 import {dec, esc, fpm} from './01-util.js';
 import {TM} from './03-stato-dati.js';
@@ -34,7 +35,7 @@ function repDoc0(id){
  if(all){let w=0,l=0,k=0,tm=0;inc().forEach(x=>{if(!x.points.length)return;k++;if(!x.tend)return;const[u,t]=score(x);u>t?w++:u<t&&l++;if(x.t0)tm+=(x.tend>1?x.tend:Date.now())-x.t0});
   title='Statistiche generali'+(S.games.some(x=>x.cat==='M')?(g.cat==='M'?' · Mixed':' · Open'):'')+(TM(S.tf)?' · '+esc(TM(S.tf).name):'');sub=`${k} ${k===1?'partita':'partite'} · ${w} ${w===1?'vinta':'vinte'} · ${l} ${l===1?'persa':'perse'} · ${g.points.length} mete${tm?' · durata totale '+fmt(tm):''}`}
  else{const[u,t]=score(g);title=`${esc(g.name)} · ${u}-${t}${g.tend?(u>t?' · vittoria':' · sconfitta'):' · in corso'}`;
-  sub=[isMx(g)?'Mixed':'',g.mode?(g.mode==='beach'?'Beach 5v5':'Grass 7v7'):'',g.ev?esc((S.events.find(e=>e.id===g.ev)||{name:''}).name):'',g.day?'Day '+g.day:'',esc(g.date||''),tOf(g)?'ore '+tOf(g):'',allPts(g).length+' mete',g.t0?'durata '+dur(g):''].filter(Boolean).join(' · ')}
+  sub=[isMx(g)?'Mixed':'',fmtLabel(g).replace(/^\S+\s/,''),g.ev?esc((S.events.find(e=>e.id===g.ev)||{name:''}).name):'',g.day?'Day '+g.day:'',esc(g.date||''),tOf(g)?'ore '+tOf(g):'',allPts(g).length+' mete',g.t0?'durata '+dur(g):''].filter(Boolean).join(' · ')}
  const P=(a,b)=>`${a}/${b} (${pct(a,b)})`,tus=g.tos.filter(x=>x.team==='us').length,tth=g.tos.length-tus;
  const team=T(['Indicatore','Valore'],[['Break (su mete partite in difesa)',P(n.brk,n.nd)],['Break chance',n.bc+' avute · convertite '+P(n.brk,n.bc)],['Mete con almeno una break chance → segnata (conta una per meta)',P(n.brk,n.bcp)],['Hold (su mete partite in attacco)',P(n.hold,n.no)],['Clean hold (senza turnover, sugli hold)',P(n.cl,n.hold)],['Pull dentro il campo',P(n.pin,n.pl)],['Mete giocate',`${n.no+n.nd} (in attacco ${n.no} · in difesa ${n.nd})`],['Turnover',`${n.tot} (lancio ${n.l}${n.ix?` · intercetto ${n.ix}`:''} · presa ${n.pr} · stall out ${n.so})`],['Difese',`${n.df} (in tuffo ${n.tf} · stall out ${n.sd} · errori avversari ${n.oe})`],...(n.gu+n.au+n.tu+n.dun+n.pu?[['Non ricordo (non assegnati a un giocatore)',`goal ${n.gu} · assist ${n.au} · turnover ${n.tu} · difese ${n.dun} · pull ${n.pu}`]]:[]),['Durata media meta',n.avg?fmt(n.avg):'–'],['Timeout usati',`noi ${tus} · loro ${tth}`]],{al:'l'});
  const pl=T(['Giocatore','Mete','M.Att','M.Dif','Goal','Assist','G+A','+/-','TO','Difese','Stelle','Dio porco','Pull'],R.map(r=>[esc(r.name),r.pt,r.pa,r.pd,r.g,r.a,r.ga,fpm(r.pm),r.to,r.df,r.st,r.sk,r.pl?r.pin+'/'+r.pl:'–']));
