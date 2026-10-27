@@ -1663,3 +1663,18 @@
 **Motivo:** Scheda giocatore: conteggio del plus/minus, radar accanto, foto del giocatore
 - istantanee cambiate o nuove: 1/67
 - 62_scheda-giocatore
+
+## 2026-10-27 · s1-base
+**Motivo:** Rispetto ai compagni: turnover al posto della presa; Giocatori e confronto anche per le partite in semplice
+- istantanee cambiate o nuove: 5/41
+- 22_analisi-attacco, 23_analisi-difesa, 24_analisi-zona, 25_analisi-turnover, 40_generali-analisi
+
+## 2026-10-27 · s2-mixed-live
+**Motivo:** Rispetto ai compagni: turnover al posto della presa; Giocatori e confronto anche per le partite in semplice
+- istantanee cambiate o nuove: 1/87
+- 75_scheda-giocatore
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Rispetto ai compagni: turnover al posto della presa; Giocatori e confronto anche per le partite in semplice
+- istantanee cambiate o nuove: 2/67
+- 44_generali-analisi, 62_scheda-giocatore

@@ -119,7 +119,7 @@ export function anPlayHtml(g) {
 
 /* ---- confronto fra giocatori ---- */
 export function anCompareHtml(rows, P) {
-  const A = UI.AN, ids = Object.keys(P).filter(id => P[id].mp > 0), sel = A.cp.filter(id => ids.includes(id));
+  const A = UI.AN, adv = Object.keys(P).filter(id => P[id].mp > 0), ids = adv.length ? adv : rows.filter(r => r.pt > 0).map(r => r.id), sel = A.cp.filter(id => ids.includes(id));   /* senza passaggi registrati (partite in semplice) si confrontano goal, assist, difese e turnover di tutti */
   const chips = ids.map(id => `<button class="chip ${sel.includes(id) ? 'on' : 'alt'}" data-a="an_cp" data-v="${esc(id)}" aria-pressed="${sel.includes(id)}">${esc(nm(id))}</button>`).join('');
   const hd = `<div class="mu mb6">Scegli da 2 a ${ANCP_N} giocatori. Sotto ogni valore c'è il numero di casi su cui si basa.</div><div class="chips avy avw">${chips}</div>`;
   if (sel.length < 2) return hd;
@@ -128,33 +128,33 @@ export function anCompareHtml(rows, P) {
   const fmtv = (r, x) => x.v == null ? '–' : r.kind === 'pct' ? aPc(x.v) : r.kind === 'avg' ? dec(x.v, 1) + ' m' : dec(x.v, 2);
   const small = (r, x) => r.kind === 'per' ? x.den + (x.den === 1 ? ' meta' : ' mete') : x.den + (r.k === 'adv' ? (x.den === 1 ? ' lancio completato con posizione' : ' lanci completati con posizione') : r.k === 'ric' ? (x.den === 1 ? ' lancio diretto a lui' : ' lanci diretti a lui') : (x.den === 1 ? ' lancio' : ' lanci'));
   if (mode === 'r') return hd + tog + anRadar(R, sel);
-  const bars = R.map(r => { const mx = Math.max(0, ...r.vals.map(x => x.v || 0));
+  const bars = R.filter(r => r.vals.some(x => x.v != null)).map(r => { const mx = Math.max(0, ...r.vals.map(x => x.v || 0));
     return `<div class="card"><b>${r.label}</b>${r.vals.map((x, i) => `<div class="kpi"><div class="kl">${esc(nm(sel[i]))}<small>${small(r, x)}</small></div><div class="kv"><b>${fmtv(r, x)}</b><span>${x.den > 0 ? (r.kind === 'pct' ? x.num + ' su ' + x.den : '') : ''}</span></div><div class="bar"><i style="width:${mx > 0 && x.v != null ? Math.round(x.v / mx * 100) : 0}%"></i></div></div>`).join('')}</div>`; }).join('');
   return hd + tog + `<div class="mu fs13 mt6">Le barre sono in proporzione al valore più alto di ogni riga.</div>${bars}`;
 }
 function anRadar(R, sel) {
-  const axes = R.filter(r => ['g', 'a', 'df', 'tc', 'cmp', 'ric'].includes(r.k)), n = axes.length, cx = 50, cy = 50, rad = 34;
+  const axes = R.filter(r => ['g', 'a', 'df', 'to', 'tc', 'cmp'].includes(r.k) && r.vals.some(x => x.v != null)), n = axes.length, cx = 50, cy = 50, rad = 34;
   const pt = (i, f) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * rad * f, cy + Math.sin(a) * rad * f]; };
   const mx = axes.map(r => Math.max(0, ...r.vals.map(x => x.v || 0)));
   let s = [0.5, 1].map(f => `<polygon class="rg" points="${axes.map((_, i) => pt(i, f).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`).join('');
   s += axes.map((r, i) => { const p = pt(i, 1), q = pt(i, 1.2); return `<line class="rg" x1="50" y1="50" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/><text class="rl" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}">${esc(r.label.replace(' per meta', '/m').replace('Lanci completati', 'Compl.').replace(/ \(.*\)/, '').replace('Tocchi/m', 'Tocchi/m'))}</text>`; }).join('');
   sel.forEach((id, j) => { s += `<polygon class="rp rp${j}" points="${axes.map((r, i) => pt(i, mx[i] > 0 && r.vals[j].v != null ? r.vals[j].v / mx[i] : 0).map(v => v.toFixed(1)).join(',')).join(' ')}"/>`; });
   const leg = sel.map((id, j) => `<span class="rk rk${j}">■</span> ${short(id)}`).join(' · ');
-  return `<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">${s}</svg><div class="mu fs13">${leg}</div><div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti. Valori e casi in «Barre».</div>`;
+  return `<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">${s}</svg><div class="mu fs13">${leg}</div><div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti.${axes.some(r => r.k === 'to') ? ' Sul turnover meno è meglio.' : ''} Valori e casi in «Barre».</div>`;
 }
 
 /* ---- radar del singolo giocatore, rispetto ai compagni (scheda del giocatore) ----
    b = la partita (anche filtrata) oppure le statistiche generali (b.gm): i compagni sono i giocatori che hanno giocato almeno una meta lì dentro. Ogni asse va da 0 al valore più alto fra i compagni
    (è una scala, non un voto); la linea tratteggiata è la media degli altri compagni. Si tengono solo le categorie su cui qualcuno ha un dato; con meno di 3 categorie o meno di 2 giocatori non si disegna. */
-const RAX = ['g', 'a', 'df', 'tc', 'cmp', 'ric', 'adv'], RSH = {g: 'Goal', a: 'Assist', df: 'Difese', tc: 'Tocchi', cmp: 'Compl.', ric: 'Presa', adv: 'Avanz.'};
-const RLB = {g: 'Goal per meta', a: 'Assist per meta', df: 'Difese per meta', tc: 'Tocchi per meta', cmp: 'Lanci completati', ric: 'Presa', adv: 'Avanzamento medio'};
+const RAX = ['g', 'a', 'df', 'to', 'tc', 'cmp', 'adv'], RSH = {g: 'Goal', a: 'Assist', df: 'Difese', to: 'Turnover', tc: 'Tocchi', cmp: 'Compl.', adv: 'Avanz.'};   /* il turnover viene da tutte le partite (anche in semplice); la presa è nel confronto fra giocatori */
+const RLB = {g: 'Goal per meta', a: 'Assist per meta', df: 'Difese per meta', to: 'Turnover per meta (meno è meglio)', tc: 'Tocchi per meta', cmp: 'Lanci completati', adv: 'Avanzamento medio'};
 export function anPlayerRadar(id, b) {
   const all = stats(b), rows = all.filter(r => r.pt > 0), ids = rows.map(r => r.id), me = ids.indexOf(id);
   if (rows.length < 2 || me < 0) return '';
   const P = trkStatAll((b.gm || [b]).filter(g => g.points.length || g.cur)).P;
   const axes = trkCmp(all, P, ids).filter(r => RAX.includes(r.k)).map(r => {
     const vs = r.vals.map(x => x.v), known = vs.filter(v => v != null), mx = Math.max(0, ...known), mine = vs[me], oth = vs.filter((v, i) => i !== me && v != null);
-    return {r, mine, mx, avg: oth.length ? oth.reduce((a, c) => a + c, 0) / oth.length : null, rank: mine == null ? null : 1 + known.filter(v => v > mine).length, n: known.length};
+    return {r, mine, mx, avg: oth.length ? oth.reduce((a, c) => a + c, 0) / oth.length : null, rank: mine == null ? null : 1 + known.filter(v => r.k === 'to' ? v < mine : v > mine).length, n: known.length};   /* sul turnover il 1° posto è chi ne fa meno */
   }).filter(a => a.mx > 0);
   if (axes.length < 3) return '';
   const n = axes.length, cx = 50, cy = 50, rad = 32, pt = (i, f) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * rad * f, cy + Math.sin(a) * rad * f]; };
@@ -165,7 +165,7 @@ export function anPlayerRadar(id, b) {
   const fmtv = (r, v) => v == null ? '–' : r.kind === 'pct' ? aPc(v) : r.kind === 'avg' ? dec(v, 1) + ' m' : dec(v, 2);
   const tr = axes.map(a => `<tr><td>${RLB[a.r.k]}</td><td><b>${fmtv(a.r, a.mine)}</b></td><td class="mu">${fmtv(a.r, a.avg)}</td><td class="mu">${a.rank == null ? '–' : a.rank + '° su ' + a.n}</td></tr>`).join('');
   const where = b.gm ? 'nelle partite incluse' : 'in questa partita';
-  return `<h2>Rispetto ai compagni</h2><div class="card"><div class="mu fs13 mb6">Il giocatore (pieno) e la media dei compagni (tratteggio) ${where}, su ${rows.length} giocatori con almeno una meta. Ogni asse va da 0 al valore più alto dei compagni.</div>
+  return `<h2>Rispetto ai compagni</h2><div class="card"><div class="mu fs13 mb6">Il giocatore (pieno) e la media dei compagni (tratteggio) ${where}, su ${rows.length} giocatori con almeno una meta. Ogni asse va da 0 al valore più alto dei compagni.${axes.some(a => a.r.k === 'to') ? ' Sul turnover (quelli fatti dal giocatore) meno è meglio.' : ''}</div>
   <svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar del giocatore rispetto ai compagni ${where}">${s}</svg>
   <div class="mu fs13 tc"><span class="rk0">■</span> ${esc(nm(id))} · <span class="rka">┄</span> media dei compagni</div>
   <div class="wrap mt6"><table class="cmp rdt"><tr><th></th><th>Valore</th><th>Compagni</th><th>Posto</th></tr>${tr}</table></div></div>`;
