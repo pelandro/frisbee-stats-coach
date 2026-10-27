@@ -28,11 +28,11 @@ export function trkAssist(g, s) {
   const k = trkHold(g);
   return k.us && k.tr && realId(k.h) && k.h !== s ? k.h : null;
 }
-/* cambio campo: a ogni meta si cambia lato, e dopo l'half si riparte nella metà opposta a quella da cui è iniziata la partita (quindi al passaggio dell'half il lato cambia solo se l'half cade dopo un numero DISPARI di mete).
+/* cambio campo: a ogni meta si cambia lato (nel continuous play NO: nessuno si sposta e la nostra squadra attacca sempre la stessa end zone, il lato cambia solo all'half), e dopo l'half si riparte nella metà opposta a quella da cui è iniziata la partita (quindi al passaggio dell'half il lato cambia solo se l'half cade dopo un numero DISPARI di mete).
    La prima meta parte dal lato scelto all'inizio (g.sl). Vale per il campo dal vivo; le analisi restano nel riferimento d'attacco. Il lato di ogni meta si ricava dal numero di mete giocate (così regge anche a un ricaricamento o a un annulla); fra una meta e la
    successiva si parte dal lato in cui si sta guardando, così una correzione fatta a mano con «Cambia lato» non si perde. */
 const FLIPO = {r: 'l', l: 'r', u: 'd', d: 'u'};
-const flipAt = (g, j) => j > 0 && (g.half != null && j === g.half ? j % 2 === 1 : true);   /* la meta numero j+1 (j mete già giocate) parte dal lato opposto a quella prima? */
+const flipAt = (g, j) => j > 0 && (g.cont && g.mode === 'custom' ? g.half != null && j === g.half : g.half != null && j === g.half ? j % 2 === 1 : true);   /* la meta numero j+1 (j mete già giocate) parte dal lato opposto a quella prima? */
 function trkSideBase(g, n, o) { let f = g.sl === 'l' ? 1 : 0; for (let j = 1; j <= n; j++) if (flipAt(g, j)) f++; const v = o === 'u' || o === 'd'; return v ? (f % 2 ? 'd' : 'u') : (f % 2 ? 'l' : 'r'); }   /* g.sl = 'l': nella prima meta si segna a sinistra */
 /* da che parte si segna nella prima meta ('l' sinistra, 'r' destra: la scelta di base); il campo dal vivo riparte da lì */
 export function trkSideSet(g, v) { if (v === 'l') g.sl = 'l'; else delete g.sl; UI.T.sd = null; }

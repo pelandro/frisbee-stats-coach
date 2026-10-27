@@ -72,5 +72,23 @@ export default {
     await h.act('open', 'evset'); await h.act('evmode', 'grass');             // evento passa a grass: il flag sparisce
     assert.equal((await h.state()).events[0].cont, undefined);
     await h.act('tab', 'home');
+
+    // REGISTRAZIONE AVANZATA: con il continuous play la nostra squadra attacca sempre la stessa end zone, quindi il lato NON cambia a ogni meta (cambia solo all'half);
+    // senza continuous play cambia a ogni meta, come sempre
+    const lato = () => h.page.evaluate(() => UI.T.o || 'r');
+    const giro = async (cont, n) => {
+      await h.act('newg'); await h.set('#nn', cont ? 'Avanzata continuous' : 'Avanzata normale'); await h.act('nfm', 'custom'); await step('nfn', '-', 4);
+      if (cont) await h.act('nfcp', '1'); await h.act('nfr', 'a'); await h.act('nff', 'D'); await h.act('nfc'); await h.tick(15000);
+      const out = [];
+      for (let k = 0; k < n; k++) {
+        await line(3); await h.act('start'); await h.tick(300); out.push(await lato());
+        if (k < n - 1) { await h.act('pull'); await pick(I[0]); await pick('in'); await h.act('them'); await h.tick(300); }   // hanno segnato: la meta dopo si parte in attacco
+      }
+      await h.act('back'); await h.tick(300);
+      return out;
+    };
+    const c = await giro(true, 2), n = await giro(false, 2);
+    assert.equal(new Set(c).size, 1, 'continuous play: stesso lato in ogni meta (' + c + ')');
+    assert.notEqual(n[0], n[1], 'senza continuous play il lato cambia a ogni meta (' + n + ')');
   }
 };
