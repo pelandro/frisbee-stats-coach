@@ -23,7 +23,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = Object.fromEntries(process.argv.slice(2).map(a => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 
 // gruppi degli oggetti di stato: dove vanno le variabili riassegnate da più file (le altre vanno in UI)
-const SYS = ['SAVELOCK', 'RECOVER', 'BOOTST', 'localOk', 'cloud', 'cloudErr', 'APPVER', 'IMP'];
+const SYS = ['SAVELOCK', 'RECOVER', 'BOOTST', 'localOk', 'cloud', 'cloudErr', 'APPVER', 'BUILD', 'IMP'];
 const STATO = 'js/00a-stato.js';
 const ECMA = 2022;
 

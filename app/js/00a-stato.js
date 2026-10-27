@@ -79,5 +79,6 @@ export const SYS = {
   cloudErr: '',
   cloud: 'off',
   APPVER: '',
+  BUILD: '',
   IMP: null
 };

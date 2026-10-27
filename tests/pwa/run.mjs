@@ -19,7 +19,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function until(fn, ms = 8000) { const t = Date.now(); while (Date.now() - t < ms) { try { const v = await fn(); if (v) return v; } catch (e) {} await sleep(100); } return false; }
 
 // Versione A = app attuale. Versione B = stessa app con un file ritoccato (per provare l'aggiornamento).
-const A = buildDist({ out: path.join(tmp, 'A') });
+const A = buildDist({ out: path.join(tmp, 'A'), build: { n: 123, v: 'prova' } });   // con il numero progressivo, come nella pubblicazione vera
 fs.cpSync(path.join(ROOT, 'app'), path.join(tmp, 'srcB'), { recursive: true });
 fs.appendFileSync(path.join(tmp, 'srcB/js/40-avvio.js'), '\n/* versione B (prova di aggiornamento) */\n');
 const B = buildDist({ src: path.join(tmp, 'srcB'), out: path.join(tmp, 'B') });
@@ -82,7 +82,7 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
   // usa l'app senza rete: aggiunge un giocatore, ricarica, il dato c'è ancora
   await safe('la card Salvataggio (scheda Impostazioni) mostra la versione installata (' + A.version.slice(0, 8) + ')', async () => {
     await page.evaluate(() => document.querySelector('[data-a=tab][data-v=set]').click());
-    return page.evaluate(v => document.getElementById('app').innerText.includes('Versione dell’app: ' + v), A.version.slice(0, 8));
+    return page.evaluate(v => document.getElementById('app').innerText.includes('Versione dell’app: 123 · ' + v), A.version.slice(0, 8));
   });
   await safe('con la configurazione di produzione la card offre «Accedi per sincronizzare» (e non fa richieste al servizio finché non si accede)', async () => {
     const reqs = []; page.on('request', r => { if (/supabase\.co/.test(r.url())) reqs.push(r.url()); });

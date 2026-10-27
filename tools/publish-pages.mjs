@@ -9,6 +9,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildDist } from './build-dist.mjs';
+import { nextBuild, prevFromLog } from './build-number.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dry = process.argv.includes('--dry-run');
@@ -31,6 +32,13 @@ try {
   if (remote) { git(['fetch', 'origin', 'gh-pages']); git(['worktree', 'add', '-B', 'gh-pages', wt, 'origin/gh-pages']); }
   else if (local) git(['worktree', 'add', wt, 'gh-pages']);                       // ramo già creato in locale (es. da un --dry-run)
   else { git(['worktree', 'add', '--detach', wt, 'HEAD']); git(['checkout', '--orphan', 'gh-pages'], wt); git(['rm', '-rfq', '.'], wt); }
+  // numero progressivo della versione: dal build.json del sito già pubblicato, o (la prima volta) contando le pubblicazioni passate
+  let prev = null;
+  try { prev = JSON.parse(fs.readFileSync(path.join(wt, layout === 'flat' ? 'build.json' : 'site/build.json'), 'utf8')); } catch (e) {}
+  if (!(prev && Number.isInteger(prev.n))) { try { prev = prevFromLog(git(['log', '--format=%s'], wt).split('\n'), hosting.buildBase || 0); } catch (e) { prev = null; } }
+  const N = nextBuild(prev, r.version, hosting.buildBase || 0);
+  buildDist({ build: { n: N, v: r.version } });
+  console.log(`Numero di versione: ${N}${prev && prev.v === r.version ? ' (stesso contenuto già pubblicato)' : ''}`);
   for (const n of fs.readdirSync(wt)) if (n !== '.git') fs.rmSync(path.join(wt, n), { recursive: true, force: true });
   if (layout === 'flat') fs.cpSync(r.out, wt, { recursive: true });
   else {
@@ -48,7 +56,7 @@ try {
   }
   git(['add', '-A'], wt);
   if (git(['status', '--porcelain'], wt)) {
-    git(['-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', `Pubblica versione ${r.version} (dal commit ${src}, layout ${layout})\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`], wt);
+    git(['-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', `Pubblica versione ${r.version} (n. ${N}, dal commit ${src}, layout ${layout})\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`], wt);
     console.log(`✓ commit su gh-pages: ${git(['rev-parse', '--short', 'HEAD'], wt)}`);
   } else console.log('✓ i file di gh-pages coincidono già con questa versione');
   const head = git(['rev-parse', 'HEAD'], wt), remoteHead = remote ? remote.split('\t')[0] : '';

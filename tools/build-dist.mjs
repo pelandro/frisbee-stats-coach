@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export function buildDist({ src = path.join(ROOT, 'app'), out = path.join(ROOT, 'dist') } = {}) {
+export function buildDist({ src = path.join(ROOT, 'app'), out = path.join(ROOT, 'dist'), build = null } = {}) {   // build = {n, v}: numero progressivo (tools/build-number.mjs); fuori dall'hash, quindi non cambia il codice della versione
   const files = [];
   (function walk(d) { for (const n of fs.readdirSync(d).sort()) { const p = path.join(d, n), rel = path.relative(src, p).split(path.sep).join('/'); if (fs.statSync(p).isDirectory()) walk(p); else if (rel !== 'sw.js' && !n.startsWith('.')) files.push(rel); } })(src);
   // Non precaricati: configurazione dell'hosting (non serviti ai visitatori), robots.txt, e index.html (la pagina è già './';
@@ -18,6 +18,7 @@ export function buildDist({ src = path.join(ROOT, 'app'), out = path.join(ROOT, 
   fs.rmSync(out, { recursive: true, force: true });
   for (const f of files) { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.copyFileSync(path.join(src, f), path.join(out, f)); }
   const assets = ['./', ...files.filter(f => !NO_PRECACHE.has(f))];
+  fs.writeFileSync(path.join(out, 'build.json'), JSON.stringify({ n: build ? build.n : 0, v: build ? build.v : version }) + '\n'); assets.push('build.json');   // sempre presente (senza 404); n = 0: nessun numero, l'app non lo mostra
   let sw = fs.readFileSync(path.join(src, 'sw.js'), 'utf8');
   const a = "/*__VERSION__*/ 'dev'", b = '/*__ASSETS__*/ []';
   if (!sw.includes(a) || !sw.includes(b)) throw new Error('sw.js: segnaposto di versione/elenco non trovati');
