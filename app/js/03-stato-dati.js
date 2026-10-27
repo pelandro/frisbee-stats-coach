@@ -1,5 +1,6 @@
 import {S, setS, SYS, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
+import {fmtTmax} from './01a-formati.js';
 import {KEY_STATE, SCHEMA, storedQuarantine, storedRead, storedSafetyCopy} from './02a-archivio-base.js';
 import {trkNormG, trkNormP} from './27a-avanzata-modello.js';
 function normP(p){p.players=Array.isArray(p.players)?p.players.filter(Boolean):[];p.field=Array.isArray(p.field)?p.field.filter(Boolean):p.players.slice();p.events=Array.isArray(p.events)?p.events.filter(e=>e&&typeof e==='object'&&e.t):[];if(p.type!=='O'&&p.type!=='D')p.type='O';if(p.marks&&typeof p.marks!=='object')delete p.marks;return trkNormP(p)}
@@ -26,7 +27,7 @@ export const tnum=(t,p)=>t&&t.nums&&t.nums[p.id]!=null&&t.nums[p.id]!==''?t.nums
 export const tv=(p,t)=>Object.assign({},p,{num:tnum(t,p)});
 export const gnum=(g,p)=>tnum(TM(g.team),p);
 export const tmName=g=>{const t=TM(g.team);return t?t.name:''};
-export const applyTm=(f,t)=>{if(!t)return;if(t.cat)f.cat=t.cat;if(t.mode){f.mode=t.mode;f.tmax=t.mode==='beach'?1:2}f.sel=t.mem.slice()};
+export const applyTm=(f,t)=>{if(!t)return;if(t.cat)f.cat=t.cat;if(t.mode){f.mode=t.mode;f.tmax=fmtTmax(t.mode)}f.sel=t.mem.slice()};
 
 let preV;   /* versione dei dati letti, prima di qualunque migrazione */
 /* versione dello schema: prima di aggiornare dati di una versione precedente se ne tiene una copia di sicurezza */

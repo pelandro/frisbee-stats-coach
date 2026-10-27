@@ -34,8 +34,8 @@
  <h2>Gioco</h2>
 <div class="card">
 <b class="lb lb0">Tipo di partita</b>
-<div class="row segc tall">
-<button data-a="nfm" data-v="grass" class="on">
+<div class="fmts" role="group" aria-label="Tipo di partita">
+<button data-a="nfm" data-v="grass" class="on" aria-pressed="true">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M5 19.5C5 11 10.5 5 20 4.5c0 9.5-6 15-14.5 15">
 </path>
@@ -44,7 +44,7 @@
 </svg>Grass<br>
 <span class="fs12">7v7 · fino a 15</span>
 </button>
-<button data-a="nfm" data-v="beach" class="">
+<button data-a="nfm" data-v="beach" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="4">
 </circle>
@@ -53,7 +53,28 @@
 </svg>Beach<br>
 <span class="fs12">5v5 · fino a 13</span>
 </button>
+<button data-a="nfm" data-v="indoor" class="" aria-pressed="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="4" y="4" width="16" height="16" rx="3">
+</rect>
+<path d="M4 12h16M12 4v16">
+</path>
+</svg>Indoor<br>
+<span class="fs12">5v5 · fino a 13</span>
+</button>
+<button data-a="nfm" data-v="custom" class="" aria-pressed="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 7h9M17 7h3M4 17h3M11 17h9">
+</path>
+<circle cx="15" cy="7" r="2">
+</circle>
+<circle cx="9" cy="17" r="2">
+</circle>
+</svg>Personalizzata<br>
+<span class="fs12">scegli tu</span>
+</button>
 </div>
+<div class="mu fs12 fmti">7v7 · fino a 15 · campo 100 × 37 m, mete 18 m</div>
  <b class="lb">Registrazione</b>
 <div class="row segc tall">
 <button data-a="nfr" data-v="s" class="on">

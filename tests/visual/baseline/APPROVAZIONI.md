@@ -310,3 +310,8 @@
 **Motivo:** Rispetto ai compagni: turnover al posto della presa
 - immagini cambiate o nuove: 3/123
 - [dark] 15_scheda-giocatore.png, [light] 15_scheda-giocatore.png, [wide] 15_scheda-giocatore.png
+
+## 2026-10-27 · screenshot
+**Motivo:** Formati di partita: Indoor e Personalizzata nel modulo nuova partita e nei dati partita
+- immagini cambiate o nuove: 8/123
+- [dark] 05_nuova-partita.png, [dark] 32_avanzata-nuova-partita.png, [light] 05_nuova-partita.png, [light] 32_avanzata-nuova-partita.png, [light] 37_avanzata-dati-partita.png, [light] 38_avanzata-statistiche.png, [wide] 05_nuova-partita.png, [wide] 32_avanzata-nuova-partita.png

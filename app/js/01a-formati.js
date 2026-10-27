@@ -1,0 +1,34 @@
+/* ---- Formati di partita: valori di partenza e nomi (dati puri, nessun accesso a S o UI) ----
+   n = giocatori per squadra in campo · cap = punti per vincere · tmax = timeout per squadra · fld = campo in metri (L lunghezza totale con le end zone, W larghezza, Z profondità delle mete) ·
+   huck = soglia di partenza degli huck (m; null = un terzo e rotti della lunghezza, vedi trkHuckM).
+   INDOOR 5v5: regole del beach, campo di circa 30–40 × 15–20 m con mete da 3–5 m: i valori di partenza stanno nel mezzo (36 × 18 m, mete 4 m) e si possono cambiare partita per partita.
+   PERSONALIZZATA: n, cap, tmax e campo li sceglie chi crea la partita (partono dal formato scelto prima) e restano nella partita (`maxp`, `cap`, `tmax`, `fld`). */
+export const FORMATI = {
+  grass:  {nome: 'Grass',          ico: '🌱', n: 7, cap: 15, tmax: 2, fld: {L: 100, W: 37, Z: 18}, huck: 35},
+  beach:  {nome: 'Beach',          ico: '🏖', n: 5, cap: 13, tmax: 1, fld: {L: 75, W: 25, Z: 15}, huck: 35},
+  indoor: {nome: 'Indoor',         ico: '🏟', n: 5, cap: 13, tmax: 1, fld: {L: 36, W: 18, Z: 4}, huck: 12},
+  custom: {nome: 'Personalizzata', ico: '⚙️', n: 5, cap: 13, tmax: 1, fld: {L: 36, W: 18, Z: 4}, huck: null}
+};
+export const FMT_ORD = ['grass', 'beach', 'indoor', 'custom'];
+/* limiti dei valori personalizzati (il campo è lo stesso intervallo accettato da trkFld) */
+export const FMT_LIM = {n: [3, 9], cap: [3, 25], L: [20, 200, 5], W: [10, 100, 1], Z: [0, 30, 1]};   // [minimo, massimo, passo]
+export const fmtTmax = mode => (FORMATI[mode] || FORMATI.grass).tmax;
+/* valori della partita (o del modulo «nuova partita») in base al formato; per la personalizzata contano i valori scelti */
+export function fmtSpec(o) {
+  const b = FORMATI[o && o.mode] || FORMATI.grass;
+  if (o && o.mode === 'custom') return {n: o.n || b.n, cap: o.cap || b.cap, fld: o.fld || b.fld};
+  return {n: b.n, cap: b.cap, fld: b.fld};
+}
+/* nome da mostrare: «🌱 Grass 7v7», «🏟 Indoor 5v5», «⚙️ Personalizzata 4v4»; senza formato scelto, vuoto. `corto`: senza icona né giocatori («Beach») */
+export function fmtLabel(g, corto) {
+  const q = FORMATI[g && g.mode]; if (!q) return '';
+  if (corto) return q.nome;
+  const n = (g.maxp || (g.mode === 'custom' ? g.n : 0)) || q.n;
+  return q.ico + ' ' + q.nome + ' ' + n + 'v' + n;
+}
+export const fmtInfo = o => { const s = fmtSpec(o); return s.n + 'v' + s.n + ' · fino a ' + s.cap + ' · campo ' + s.fld.L + ' × ' + s.fld.W + ' m, mete ' + s.fld.Z + ' m'; };
+/* un passo avanti o indietro di un valore personalizzato (k: n, cap, L, W, Z), dentro i limiti; Z non supera un terzo di L (come trkFld) */
+export function fmtStep(k, cur, dir, L) {
+  const [lo, hi, st] = FMT_LIM[k], max = k === 'Z' ? Math.min(hi, Math.floor((L || 100) / 3)) : hi;
+  return Math.max(lo, Math.min(max, cur + dir * (st || 1)));
+}

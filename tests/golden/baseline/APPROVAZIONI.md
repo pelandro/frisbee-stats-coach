@@ -1715,3 +1715,43 @@
 **Motivo:** Rispetto ai compagni: turnover al posto della presa; Giocatori e confronto anche per le partite in semplice
 - istantanee cambiate o nuove: 2/67
 - 44_generali-analisi, 62_scheda-giocatore
+
+## 2026-10-27 · s1-base
+**Motivo:** Formati di partita: Indoor 5v5 e Personalizzata (nuova partita, dati partita, etichette)
+- istantanee cambiate o nuove: 1/41
+- 04_nuova-partita
+
+## 2026-10-27 · s12-avanzata
+**Motivo:** Formati di partita: Indoor 5v5 e Personalizzata (nuova partita, dati partita, etichette)
+- istantanee cambiate o nuove: 17/70
+- 01_nuova-partita-semplice, 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 04_nuova-partita-di-nuovo-semplice, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-27 · s13-cambio-modalita
+**Motivo:** Formati di partita: Indoor 5v5 e Personalizzata (nuova partita, dati partita, etichette)
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-27 · s16-formati-partita
+**Motivo:** Formati di partita: Indoor 5v5 e Personalizzata (nuova partita, dati partita, etichette)
+- istantanee cambiate o nuove: 10/10
+- 01_form-indoor, 02_indoor-creata, 03_indoor-goal, 04_indoor-avanzata-campo, 05_form-personalizzata, 06_personalizzata-creata, 07_personalizzata-in-campo-4, 08_personalizzata-goal, 09_dati-personalizzata, 10_dati-personalizzata-cambiata
+
+## 2026-10-27 · s2-mixed-live
+**Motivo:** Formati di partita: Indoor 5v5 e Personalizzata (nuova partita, dati partita, etichette)
+- istantanee cambiate o nuove: 10/87
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 80_dati-partita, 81_dati-salvati, 82_dati-evento-squadra, 83_dati-aggiungi-half, 84_dati-inizio-attacco, 85_dati-beach, 86_dati-open, 87_partita-riaperta
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Formati di partita: Indoor 5v5 e Personalizzata (nuova partita, dati partita, etichette)
+- istantanee cambiate o nuove: 17/67
+- 03_evento-impostazioni, 04_evento-modificato, 10_nuovo-evento-form, 12_elimina-evento-annullato, 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 19_nuova-partita-beach, 25_squadra-open-a, 26_squadra-nuova, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica
+
+## 2026-10-27 · s4-esporta-importa
+**Motivo:** Formati di partita: Indoor 5v5 e Personalizzata (nuova partita, dati partita, etichette)
+- istantanee cambiate o nuove: 3/29
+- 21_nfc-senza-tipo, 22_nfc-senza-inizio, 23_nfc-senza-giocatori
+
+## 2026-10-27 · s7-half-e-tetto
+**Motivo:** Formati di partita: Indoor 5v5 e Personalizzata (nuova partita, dati partita, etichette)
+- istantanee cambiate o nuove: 20/20
+- 01_inizio, 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro

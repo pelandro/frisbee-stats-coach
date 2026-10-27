@@ -17,19 +17,20 @@
    Meta: `ra` = indice dell'evento da cui si registra in avanzato (0 = dall'inizio della meta; assente = mai) · `rz` = indice da cui si è tornati alla registrazione semplice (assente = mai).
    Un possesso è «tracciato» solo se inizia a partire da `ra` ed è finito prima di `rz`.
    Piano e decisioni: docs/MODALITA-AVANZATA-PIANO.md. */
+import {FORMATI} from './01a-formati.js';
 export const TRK_MAX=1000;
 export const TRK_RV=1;
 export const TRK_TIPI=['bh','fh','ha','sc','bl','ot'];   /* backhand, forehand, hammer, scoober, blade, altro (facoltativo) */
 export const TRK_YL={bh:'Backhand',fh:'Forehand',ha:'Hammer',sc:'Scoober',bl:'Blade',ot:'Altro'};
 /* metri (L = lunghezza totale comprese le end zone). BEACH: valori PROVVISORI (non verificati sul regolamento): `prov` lo segnala all'interfaccia e ai calcoli */
-const TRK_FLD={grass:{L:100,W:37,Z:18,prov:0},beach:{L:75,W:25,Z:15,prov:0}};   /* beach: 75 × 25 m scelti dall'utente; end zone 15 m (≈ 16 yard). `prov:1` fa comparire l'avviso «misure provvisorie» nel pannello del campo */
+const TRK_FLD=Object.fromEntries(Object.entries(FORMATI).map(([k,q])=>[k,{L:q.fld.L,W:q.fld.W,Z:q.fld.Z,prov:0}]));   /* beach: 75 × 25 m scelti dall'utente; end zone 15 m (≈ 16 yard). `prov:1` fa comparire l'avviso «misure provvisorie» nel pannello del campo */
 const isN=v=>typeof v==='number'&&isFinite(v);
 const real=x=>!!x&&x!=='unk'&&x!=='team';
 export const trkMode=g=>g&&g.rec==='a'?'a':'s';
-export function trkFld(g){const f=g&&g.fld,d=TRK_FLD[g&&g.mode==='beach'?'beach':'grass'];
+export function trkFld(g){const f=g&&g.fld,d=TRK_FLD[g&&TRK_FLD[g.mode]?g.mode:'grass'];
  if(f&&isN(f.L)&&isN(f.W)&&f.L>=20&&f.L<=200&&f.W>=10&&f.W<=100)return{L:f.L,W:f.W,Z:isN(f.Z)&&f.Z>=0&&f.Z<=f.L/3?f.Z:d.Z,prov:0};
  return{L:d.L,W:d.W,Z:d.Z,prov:d.prov}}
-export const trkHuckM=g=>g&&isN(g.hk)&&g.hk>=5&&g.hk<=100?g.hk:35;
+export const trkHuckM=g=>{if(g&&isN(g.hk)&&g.hk>=5&&g.hk<=100)return g.hk;const q=g&&FORMATI[g.mode];return g&&g.mode==='custom'?Math.max(5,Math.min(100,Math.round(trkFld(g).L*0.35))):q&&q.huck||35};   /* soglia di partenza: 35 m (grass e beach come sempre), 12 m indoor, circa 35 % della lunghezza nelle personalizzate */
 
 /* ---- coordinate: numeri 0…1000 (interfaccia, calcoli) ↔ testo base 36 (salvataggio) ---- */
 export const trkCo=(c,n)=>Array.isArray(c)&&c.length===n*2&&c.every(v=>Number.isInteger(v)&&v>=0&&v<=TRK_MAX);
