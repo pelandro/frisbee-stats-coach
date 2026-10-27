@@ -36,6 +36,7 @@ export function init33(){
 document.addEventListener('click',ev=>{
  if(ev.target.closest('[data-stop]')&&!ev.target.closest('button'))return;
  const b=ev.target.closest('[data-a]');if(!b)return;
+ if(b.dataset.ne&&UI.EDM)return;   /* data-ne: tocco che vale solo fuori da «Modifica» (la riga di un giocatore in Squadra apre la sua scheda) */
  if(ev.isTrusted&&performance.now()<UI.LOCKT)return;
  if(b.classList.contains('off')){shakeEl(b);if(b.dataset.why)toast(b.dataset.why,{why:true});return}
  if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){f();save();render();toast('Ripristinato')}return}
