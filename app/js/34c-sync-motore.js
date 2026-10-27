@@ -203,7 +203,7 @@ export async function syLinkMerge(){
 async function syShelve(why){const raw=JSON.stringify(S);
  if(ARCH.ok){try{if(await archSnapshot('prima-account',why,raw))return true}catch(e){}}
  try{localStorage.setItem(KEY_STATE+'.account',raw);return localStorage.getItem(KEY_STATE+'.account')===raw}catch(e){return false}}
-const SYDATA=['roster','games','events','teams','exc','dels','ru','tm','tf','evId','gid','nf','tab'];
+export const SYDATA=['roster','games','events','teams','exc','dels','ru','tm','tf','evId','gid','nf','tab'];
 /* primo collegamento, scelta «Archivio separato» / «Usa solo i dati online»: i dati di questo telefono vanno in una copia di sicurezza (se non riesce, non cambia nulla),
    l'archivio riparte vuoto per questo account e il giro normale scarica quello che c'è online */
 export async function syLinkNew(){

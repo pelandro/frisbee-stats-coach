@@ -97,7 +97,8 @@ Servono **due dispositivi** (ad esempio iPhone e un altro telefono o il computer
 - [ ] **Elimino** una partita su un dispositivo → sull'altro sparisce dopo la sincronizzazione
 - [ ] **Modalità aereo**: modifico qualcosa → la card dice «N modifiche in attesa» e «Salvataggio online non riuscito (senza rete)»; tolgo la modalità aereo → riapro l'app → parte da sola
 - [ ] Un dispositivo con dati propri che accede per la prima volta: compare la scelta («Collegare i dati a questo account?» se online è vuoto, «Collegare i dati online?» se ci sono già dati) e **non parte niente** finché non scelgo → **Collega / Unisci**
-- [ ] **Secondo account sullo stesso telefono**: esco, accedo con un'altra email → la scelta nomina l'account precedente; **Archivio separato** → l'archivio è vuoto e i dati di prima sono nelle *Copie automatiche* («Prima di cambiare archivio»)
+- [ ] **Più account sullo stesso telefono**: con l'account A collegato, «Aggiungi o cambia account» → accedo con B → i dati di A **non** compaiono su B (archivio vuoto o quello online di B), nessuna scelta da fare; in Impostazioni → Salvataggio compare «Account su questo telefono» con A e «Passa a» → torno ad A con i suoi dati; «Rimuovi» chiede conferma e toglie solo i dati locali
+- [ ] **Dati mai collegati** (telefono con dati propri, nessun account): al primo accesso compare ancora la scelta («Collega…» / «Archivio separato» / «Non collegare»); con «Archivio separato» i dati restano nell'elenco come «Dati senza account»
 - [ ] **Conflitto**: stessa partita modificata su due dispositivi (uno in modalità aereo) → dopo la rete compare «⚠ 1 elemento modificato su due dispositivi» nella Home e in Impostazioni → «Scegli cosa tenere» mostra i numeri delle due versioni → **Tieni entrambe** le tiene tutte e due
 - [ ] **Esci dall'account**: i dati restano sul telefono
 

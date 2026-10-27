@@ -47,6 +47,7 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 .kvl{margin:8px 0 2px}
 .kvr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:.5px solid var(--sep);font-size:var(--fs-sub)}
 .kvr>span:last-child{color:var(--mu);text-align:right;font-variant-numeric:tabular-nums}
+.kvr>.acb{display:flex;align-items:center;gap:6px;flex:none}   /* account del telefono: «Passa a» e «Rimuovi» */
 
 /* scheda giocatore: riquadri senza la striscia colorata in alto, valori più grandi */
 

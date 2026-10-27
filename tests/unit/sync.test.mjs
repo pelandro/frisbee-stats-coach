@@ -307,58 +307,135 @@ test('«Non collegare»: si esce e non parte nulla', APP_ONLY, async () => {
 });
 
 // Anna ha collegato il telefono; poi Luca accede sullo stesso telefono con un archivio online ancora vuoto
-async function secondAccount() {
-  const fake = new FakeSupabase(), a = device(fake, { state: mkState(2) }); await a.join();
-  await a.ev('syLogout()'); fake.addUser('luca@esempio.it', 'password-di-luca-lunga');
-  await a.ev("syLoginPw('luca@esempio.it','password-di-luca-lunga')"); const puts = fake.calls(/put_docs/).length; await a.sync();
+// telefono con dati MAI collegati a un account (senza proprietario): chi accede la prima volta decide lui cosa farne (foglio del primo collegamento)
+async function unownedPhone() {
+  const fake = new FakeSupabase(), a = device(fake, { state: mkState(2), email: 'luca@esempio.it' });
+  await a.login(); const puts = fake.calls(/put_docs/).length; await a.sync();
   return { fake, a, puts };
 }
+// telefono di Anna (collegato, 2 partite); Anna esce o resta, poi entra Luca con la sua password
+const LUCA = 'password-di-luca-lunga';
+async function secondAccount({ out = true } = {}) {
+  const fake = new FakeSupabase(), a = device(fake, { state: mkState(2) }); await a.join();
+  if (out) await a.ev('syUiOut()'); fake.addUser('luca@esempio.it', LUCA);
+  await a.ev(`syLoginPw('luca@esempio.it','${LUCA}')`); const puts = fake.calls(/put_docs/).length; await a.sync();
+  return { fake, a, puts };
+}
+const slots = a => [...a.app.store.keys()].filter(k => k.startsWith('ult-acct.') && JSON.parse(a.app.store.get(k)).state);   // cassetti con dati (quello dell'account attivo resta solo con l'allineamento)
 
-test('un secondo account sullo stesso telefono con archivio online vuoto: i dati di Anna NON vanno da soli su quello di Luca, prima si sceglie', APP_ONLY, async () => {
-  const { fake, a, puts } = await secondAccount();
-  assert.equal(a.ev('SHEET.k'), 'sylink'); assert.equal(a.ev('SHEET.lock'), 1); assert.equal(a.ev('SY.linked'), false);
-  assert.equal(fake.calls(/put_docs/).length, puts); assert.equal(fake.userDocs('luca@esempio.it').size, 0);        // niente è partito
-  assert.equal(a.ev('SY.ask.own'), false); assert.equal(a.ev('SY.ask.owner'), 'anna@esempio.it'); assert.equal(a.ev('SY.ask.remote.games'), 0);
-  const h = a.ev('sheetHtml()');
-  assert.match(h, /Collegare i dati a questo account\?/); assert.match(h, /Hai fatto l’accesso come <b>luca@esempio.it<\/b>/); assert.match(h, /collegati all’account <b>anna@esempio.it<\/b>/); assert.match(h, /Online questo account è ancora vuoto/);
-  assert.match(h, /data-a="sylink"/); assert.match(h, /data-a="synew"/); assert.match(h, /Archivio separato/); assert.match(h, /data-a="synolink"/); assert.match(h, /Non carico né scarico niente/);
-  await a.sync('push'); await a.sync(); assert.equal(fake.calls(/put_docs/).length, puts); assert.equal(a.ev('SHEET.k'), 'sylink');   // nemmeno con altri giri
-  assert.equal(a.S().games.length, 2);
-});
-
-test('secondo account: «Collega i dati di questo telefono» li carica sul nuovo account (scelta esplicita); l\'archivio di Anna online non cambia', APP_ONLY, async () => {
-  const { fake, a } = await secondAccount(); const anna = fake.userDocs('anna@esempio.it'), before = JSON.stringify([...anna.entries()]);
-  await a.ev('syLinkMerge()'); await a.sync();
-  assert.equal(a.ev('SY.linked'), true); assert.equal(a.ev('SY.owner.email'), 'luca@esempio.it'); assert.equal(a.ev('SHEET'), null);
-  assert.equal(fake.userDocs('luca@esempio.it').size, 3); assert.equal(JSON.stringify([...anna.entries()]), before);
-  assert.equal(JSON.parse(a.app.store.get('ult-owner')).uid, a.ev('SY.uid'));
-});
-
-test('secondo account: «Archivio separato» mette da parte i dati di Anna in una copia e riparte vuoto; nulla va online, nulla di Anna cambia', APP_ONLY, async () => {
-  const { fake, a } = await secondAccount(); const anna = fake.userDocs('anna@esempio.it'), before = JSON.stringify([...anna.entries()]);
-  assert.equal(await a.ev('syLinkNew()'), true); await a.sync();
-  assert.equal(a.S().games.length, 0); assert.equal(a.S().roster.length, 0); assert.equal(a.ev('SY.linked'), true); assert.equal(a.ev('SY.owner.email'), 'luca@esempio.it'); assert.equal(a.ev('SHEET'), null);
-  assert.equal(fake.userDocs('luca@esempio.it').size, 0); assert.equal(JSON.stringify([...anna.entries()]), before);
-  const safe = JSON.parse(a.app.store.get('ult-stats2.account')); assert.equal(safe.games.length, 2); assert.equal(safe.roster.length, 8);   // senza IndexedDB la copia va nella memoria del telefono
+test('PIÙ ACCOUNT: il secondo account NON riceve i dati del primo: Anna resta nel suo cassetto, Luca parte vuoto, nessuna domanda, niente va online', APP_ONLY, async () => {
+  const { fake, a, puts } = await secondAccount(); const anna = fake.userDocs('anna@esempio.it'), before = JSON.stringify([...anna.entries()]);
+  assert.equal(a.ev('SHEET'), null); assert.equal(a.ev('SY.ask'), null);                                            // nessun foglio da decidere
+  assert.equal(a.S().games.length, 0); assert.equal(a.S().roster.length, 0); assert.equal(a.ev('SY.owner.email'), 'luca@esempio.it'); assert.equal(a.ev('SY.linked'), true);
+  assert.equal(fake.calls(/put_docs/).length, puts); assert.equal(fake.userDocs('luca@esempio.it').size, 0); assert.equal(JSON.stringify([...anna.entries()]), before);
   assert.equal(JSON.parse(a.app.store.get('ult-stats2')).games.length, 0);                                           // e l'archivio salvato è davvero quello vuoto
-  // da qui il nuovo archivio funziona e si sincronizza da solo, senza altre domande
+  const k = slots(a); assert.equal(k.length, 1); const rec = JSON.parse(a.app.store.get(k[0])); assert.equal(rec.email, 'anna@esempio.it'); assert.equal(rec.games, 2); assert.equal(rec.roster, 8);
+  // da qui l'archivio di Luca funziona e si sincronizza da solo
   a.edit("S.roster.push({id:'l1',name:'Luca 1'})"); await a.sync('push'); assert.equal(fake.userDocs('luca@esempio.it').get('roster').data.list.length, 1); assert.equal(a.ev('SHEET'), null);
+  assert.equal(JSON.stringify([...anna.entries()]), before);                                                         // Anna online non è cambiata
 });
 
-test('secondo account con dati online già suoi: «Usa solo i dati online» sostituisce quelli del telefono (che restano in una copia)', APP_ONLY, async () => {
+test('PIÙ ACCOUNT: se Luca ha già dati online, entra e li scarica; quelli di Anna non si mescolano. Anche senza essere usciti prima', APP_ONLY, async () => {
   const fake = new FakeSupabase(), l = device(fake, { state: mkState(1, { games: [mkGame(5)] }), email: 'luca@esempio.it' }); await l.join();   // Luca ha la sua partita 5 online
   const a = device(fake, { state: mkState(2) }); await a.join();                                                                                 // Anna ha 1-2 sul telefono
-  await a.ev('syLogout()'); await a.ev("syLoginPw('luca@esempio.it','password-di-prova-lunga')"); await a.sync();
+  await a.ev("syLoginPw('luca@esempio.it','password-di-prova-lunga')"); await a.sync();                           // entra Luca senza che Anna sia uscita
+  assert.equal(a.ev('SHEET'), null); assert.deepEqual(a.ids(), [gid(5)]); assert.equal(a.ev('SY.owner.email'), 'luca@esempio.it');
+  assert.equal(fake.userDocs('luca@esempio.it').size, 2); assert.equal(fake.userDocs('anna@esempio.it').size, 3);
+  assert.equal(a.ev('SYS.cloud'), 'ok');
+});
+
+test('PIÙ ACCOUNT: si torna ad Anna e ci sono i suoi dati, senza domande e senza inviare niente; le modifiche fatte da Luca restano a Luca', APP_ONLY, async () => {
+  const { fake, a } = await secondAccount(); a.edit("S.roster.push({id:'l1',name:'Luca 1'})"); await a.sync('push');
+  await a.ev('syUiOut()'); const putsL = fake.calls(/put_docs/).length;
+  await a.ev("syLoginPw('anna@esempio.it','password-di-prova-lunga')"); await a.sync();
+  assert.equal(a.ev('SHEET'), null); assert.equal(a.ev('SY.owner.email'), 'anna@esempio.it'); assert.equal(a.S().games.length, 2); assert.equal(a.S().roster.length, 8); assert.equal(a.pending(), 0);
+  assert.equal(fake.calls(/put_docs/).length, putsL);                                                              // nessun invio: era tutto già allineato
+  assert.equal(fake.userDocs('luca@esempio.it').get('roster').data.list.length, 1); assert.equal(a.S().roster.some(p => p.id === 'l1'), false);
+  assert.equal(slots(a).length, 1); assert.equal(JSON.parse(a.app.store.get(slots(a)[0])).email, 'luca@esempio.it');   // ora nel cassetto c'è Luca
+});
+
+test('PIÙ ACCOUNT: «Esci» e rientro con lo stesso account: i dati restano, nessuna domanda, nessun invio (l\'allineamento è ricordato)', APP_ONLY, async () => {
+  const fake = new FakeSupabase(), a = device(fake, { state: mkState(2) }); await a.join(); const puts = fake.calls(/put_docs/).length;
+  await a.ev('syUiOut()'); assert.equal(a.ev('syIn()'), false); assert.equal(a.S().games.length, 2); assert.equal(slots(a).length, 0);   // niente copia dei dati: restano nell'archivio attivo
+  await a.ev("syLoginPw('anna@esempio.it','password-di-prova-lunga')"); await a.sync();
+  assert.equal(a.ev('SHEET'), null); assert.equal(a.ev('SY.linked'), true); assert.equal(a.S().games.length, 2); assert.equal(a.pending(), 0); assert.equal(fake.calls(/put_docs/).length, puts);
+});
+
+test('PIÙ ACCOUNT: «Passa a» cambia con un tocco (senza password, la sessione è nel cassetto); archivi separati, nessuna modifica va nell\'account sbagliato', APP_ONLY, async () => {
+  const { fake, a } = await secondAccount({ out: false });                                                           // Anna non è uscita: la sua sessione resta nel cassetto
+  const annaUid = JSON.parse(a.app.store.get(slots(a)[0])).uid; assert.ok(JSON.parse(a.app.store.get(slots(a)[0])).sess);
+  a.edit("S.roster.push({id:'l1',name:'Luca 1'})"); await a.sync('push');
+  assert.equal(a.ev(`acctSwitch('${annaUid}')`), 'ok'); await a.sync();
+  assert.equal(a.ev('SY.owner.email'), 'anna@esempio.it'); assert.equal(a.ev('syIn()'), true); assert.equal(a.ev('SY.email'), 'anna@esempio.it'); assert.equal(a.S().games.length, 2); assert.equal(a.S().roster.some(p => p.id === 'l1'), false);
+  assert.equal(a.ev('SHEET'), null); assert.equal(a.pending(), 0);
+  a.edit("S.roster.push({id:'a9',name:'Anna 9'})"); await a.sync('push');
+  assert.equal(fake.userDocs('anna@esempio.it').get('roster').data.list.some(p => p.id === 'a9'), true); assert.equal(fake.userDocs('luca@esempio.it').get('roster').data.list.some(p => p.id === 'a9'), false);
+  assert.equal(a.ev('acctSwitch(SY.owner.uid)'), 'same'); assert.equal(a.ev("acctSwitch('non-esiste')"), 'none');
+  const lucaUid = JSON.parse(a.app.store.get(slots(a)[0])).uid; assert.equal(a.ev(`acctSwitch('${lucaUid}')`), 'ok'); await a.sync();
+  assert.equal(a.ev('SY.owner.email'), 'luca@esempio.it'); assert.equal(a.S().roster.map(p => p.id).join(), 'l1'); assert.equal(a.S().games.length, 0);
+});
+
+test('PIÙ ACCOUNT: se l\'account è uscito (niente sessione) «Passa a» apre i suoi dati e chiede la password; i dati sono già quelli giusti', APP_ONLY, async () => {
+  const { a } = await secondAccount();                                                                               // Anna è uscita: nel suo cassetto non c'è la sessione
+  const rec = JSON.parse(a.app.store.get(slots(a)[0])); assert.equal(rec.sess, null);
+  assert.equal(a.ev(`acctSwitch('${rec.uid}')`), 'ok');
+  assert.equal(a.ev('SY.owner.email'), 'anna@esempio.it'); assert.equal(a.S().games.length, 2); assert.equal(a.ev('syIn()'), false); assert.equal(a.ev('SHEET.k'), 'syin'); assert.equal(a.ev('SYUI.email'), 'anna@esempio.it');
+});
+
+test('PIÙ ACCOUNT: se non riesco a mettere da parte l\'archivio attuale (spazio pieno) l\'accesso non avviene e non cambia niente', APP_ONLY, async () => {
+  const fake = new FakeSupabase(), a = device(fake, { state: mkState(2) }); await a.join(); await a.ev('syUiOut()'); fake.addUser('luca@esempio.it', LUCA);
+  a.ev("localStorage.setItem=function(){throw new Error('memoria piena')}");
+  await assert.rejects(a.ev(`syLoginPw('luca@esempio.it','${LUCA}')`), e => /spazio/.test(e.msg));
+  assert.equal(a.S().games.length, 2); assert.equal(a.ev('SY.owner.email'), 'anna@esempio.it'); assert.equal(a.ev('syIn()'), false);
+});
+
+test('PIÙ ACCOUNT: togliere un account dal telefono cancella solo i suoi dati locali (online no); l\'account attivo non si può togliere', APP_ONLY, async () => {
+  const { fake, a } = await secondAccount(); const annaOnline = fake.userDocs('anna@esempio.it').size; const uid = JSON.parse(a.app.store.get(slots(a)[0])).uid;
+  assert.match(a.ev('saveCard()'), /Account su questo telefono/); assert.match(a.ev('saveCard()'), new RegExp('data-a="acsw" data-v="' + uid + '"'));
+  assert.equal(a.ev('acctRemove(SY.owner.uid)'), false);
+  a.ev(`syUiRemoveAsk('${uid}')`); assert.equal(a.ev('SHEET.k'), 'syrm'); assert.match(a.ev('sheetHtml()'), /Online non cambia niente/);
+  a.ev(`syUiRemove('${uid}')`); assert.equal(slots(a).length, 0); assert.equal(fake.userDocs('anna@esempio.it').size, annaOnline); assert.doesNotMatch(a.ev('saveCard()'), /data-a="acsw"/);
+});
+
+test('telefono con dati MAI collegati (nessun proprietario): chi accede la prima volta sceglie, come prima — i dati non vanno da soli sull\'account', APP_ONLY, async () => {
+  const { fake, a, puts } = await unownedPhone();
+  assert.equal(a.ev('SHEET.k'), 'sylink'); assert.equal(a.ev('SHEET.lock'), 1); assert.equal(a.ev('SY.linked'), false);
+  assert.equal(fake.calls(/put_docs/).length, puts); assert.equal(fake.userDocs('luca@esempio.it').size, 0);        // niente è partito
+  assert.equal(a.ev('SY.ask.own'), false); assert.equal(a.ev('SY.ask.owner'), ''); assert.equal(a.ev('SY.ask.remote.games'), 0);
+  const h = a.ev('sheetHtml()');
+  assert.match(h, /Collegare i dati a questo account\?/); assert.match(h, /non ancora collegati a nessun account/); assert.match(h, /data-a="sylink"/); assert.match(h, /data-a="synew"/); assert.match(h, /data-a="synolink"/);
+  await a.sync('push'); await a.sync(); assert.equal(fake.calls(/put_docs/).length, puts); assert.equal(a.ev('SHEET.k'), 'sylink'); assert.equal(a.S().games.length, 2);
+});
+
+test('dati mai collegati: «Collega i dati di questo telefono» li carica sull\'account (scelta esplicita)', APP_ONLY, async () => {
+  const { fake, a } = await unownedPhone();
+  await a.ev('syLinkMerge()'); await a.sync();
+  assert.equal(a.ev('SY.linked'), true); assert.equal(a.ev('SY.owner.email'), 'luca@esempio.it'); assert.equal(a.ev('SHEET'), null);
+  assert.equal(fake.userDocs('luca@esempio.it').size, 3); assert.equal(JSON.parse(a.app.store.get('ult-owner')).uid, a.ev('SY.uid'));
+});
+
+test('dati mai collegati: «Archivio separato» li mette da parte (copia + elenco account «Dati senza account») e riparte vuoto; si può tornare ai dati senza account', APP_ONLY, async () => {
+  const { fake, a } = await unownedPhone();
+  await a.ev('syUiNew()'); for (let i = 0; i < 20; i++) await Promise.resolve(); await a.sync();
+  assert.equal(a.S().games.length, 0); assert.equal(a.ev('SY.owner.email'), 'luca@esempio.it'); assert.equal(fake.userDocs('luca@esempio.it').size, 0);
+  assert.equal(JSON.parse(a.app.store.get('ult-stats2.account')).games.length, 2);                                   // copia di sicurezza
+  assert.ok(slots(a).includes('ult-acct.local')); assert.equal(JSON.parse(a.app.store.get('ult-acct.local')).games, 2);
+  assert.equal(a.ev("acctSwitch('local')"), 'ok'); assert.equal(a.S().games.length, 2); assert.equal(a.ev('SY.owner'), null); assert.equal(a.ev('syIn()'), false);
+});
+
+test('dati mai collegati: «Usa solo i dati online» sostituisce quelli del telefono (che restano in una copia)', APP_ONLY, async () => {
+  const fake = new FakeSupabase(), l = device(fake, { state: mkState(1, { games: [mkGame(5)] }), email: 'luca@esempio.it' }); await l.join();   // Luca ha la sua partita 5 online
+  const a = device(fake, { state: mkState(2), email: 'luca@esempio.it' }); await a.login(); await a.sync();
   assert.equal(a.ev('SHEET.k'), 'sylink'); assert.equal(a.ev('SY.ask.remote.games'), 1); assert.match(a.ev('sheetHtml()'), /Collegare i dati online\?/); assert.match(a.ev('sheetHtml()'), /Usa solo i dati online/);
   assert.equal(await a.ev('syLinkNew()'), true); await a.sync();
   assert.deepEqual(a.ids(), [gid(5)]); assert.equal(JSON.parse(a.app.store.get('ult-stats2.account')).games.length, 2); assert.equal(fake.userDocs('luca@esempio.it').size, 2);
 });
 
-test('se la copia di sicurezza non riesce, l\'archivio non cambia: nessun dato perso', APP_ONLY, async () => {
-  const { fake, a, puts } = await secondAccount();
+test('dati mai collegati: se la copia di sicurezza non riesce, l\'archivio non cambia: nessun dato perso', APP_ONLY, async () => {
+  const { fake, a, puts } = await unownedPhone();
   a.ev("localStorage.setItem=function(){throw new Error('memoria piena')}");
   assert.equal(await a.ev('syLinkNew()'), false);
-  assert.equal(a.S().games.length, 2); assert.equal(a.ev('SY.owner.email'), 'anna@esempio.it'); assert.equal(a.ev('SY.linked'), false); assert.equal(fake.calls(/put_docs/).length, puts);
+  assert.equal(a.S().games.length, 2); assert.equal(a.ev('SY.owner'), null); assert.equal(a.ev('SY.linked'), false); assert.equal(fake.calls(/put_docs/).length, puts);
 });
 
 test('lo stesso account che torna sullo stesso telefono (archivio vuoto o online vuoto) non viene interrogato; chi era già collegato prima di questa versione conserva i suoi dati', APP_ONLY, async () => {

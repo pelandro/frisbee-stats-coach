@@ -34,7 +34,7 @@ export default {
     assert.match(mine, /^data:image\/jpeg;base64,/);
     const online = fake.userDocs(email).get('roster').data.list.find(p => p.id === I[0]);
     assert.equal(online.img, mine);                                              // il servizio ha ricevuto la stessa foto
-    await h.snap('foto-inviata');
+    await h.page.evaluate(() => document.querySelectorAll('.tpop').forEach(e => e.classList.remove('tpop'))); await h.snap('foto-inviata');   // l'effetto di pressione della barra schede dura un attimo: qui non conta
 
     // B: secondo dispositivo vuoto, accede e scarica: ha la foto
     const b = await createHarness({ target: 'app', syncFake: fake }); devices.push(b); await adv();

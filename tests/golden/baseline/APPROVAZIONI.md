@@ -1950,3 +1950,18 @@
 **Motivo:** continuous play: scelta Pull ogni meta / Continuous play nelle partite personalizzate (modulo, evento, dati partita), testo dell'aiuto; nuovo s20
 - istantanee cambiate o nuove: 6/6
 - 01_form-continuous, 02_meta1-pull-da-fare, 03_meta2-prossima-continuous, 04_meta2-difesa-senza-pull, 05_dati-continuous, 06_evento-continuous-form
+
+## 2026-10-27 · s11-sincronizzazione
+**Motivo:** più account sullo stesso telefono: archivi separati per account, elenco account nella card Salvataggio, Passa a / Rimuovi, nuovo tasto Aggiungi o cambia account (s11)
+- istantanee cambiate o nuove: 26/31 · rimosse: 8
+- 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-archivio-separato-nessun-foglio-partite-0-giocatori-0-online-luca-0, 21_elenco-account-su-questo-telefono, 22_passa-ad-anna-syin-partite-3-giocatori-11, 23_elenco-dopo-il-cambio, 24_togliere-i-dati-di-luca-dal-telefono, 25_dati-di-luca-tolti-0, 26_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 27_conflitto-avviso-1-roster-in-attesa-1, 28_conflitto-scelta, 29_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 30_unione-arrivata-su-E-giocatori-13, 31_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-10-27 · s18-foto-sincronizzazione
+**Motivo:** più account sullo stesso telefono: archivi separati per account, elenco account nella card Salvataggio, Passa a / Rimuovi, nuovo tasto Aggiungi o cambia account (s11)
+- istantanee cambiate o nuove: 1/1
+- 01_foto-inviata
+
+## 2026-10-27 · s18-foto-sincronizzazione
+**Motivo:** s18: istantanea dopo la fine dell'animazione della barra schede
+- istantanee cambiate o nuove: 1/1
+- 01_foto-inviata

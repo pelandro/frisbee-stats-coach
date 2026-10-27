@@ -23,7 +23,7 @@ import {backupDl, impApply} from './34a-backup-importa.js';
 import {SYUI} from './34b-sync-rete.js';
 import {skey} from './35-vista-tabella-giocatori.js';
 import {archRestore, archWhen, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
-import {syUiConf, syUiLink, syUiNew, syUiNoLink, syUiOut, syUiPw, syUiRes, syUiResAll, syUiRetry} from './36b-sync-pannelli.js';
+import {syUiConf, syUiLink, syUiNew, syUiNoLink, syUiOut, syUiPw, syUiRemove, syUiRemoveAsk, syUiRes, syUiResAll, syUiRetry, syUiSwitch} from './36b-sync-pannelli.js';
 import {fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak} from './01a-formati.js';
 import {TRK_RV} from './27a-avanzata-modello.js';
 import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
@@ -120,6 +120,9 @@ document.addEventListener('click',ev=>{
  else if(a==='syin'){SYUI.err='';UI.SHEET={k:'syin'}}
  else if(a==='sypw'){syUiPw()}
  else if(a==='syout'){syUiOut()}
+ else if(a==='acsw'){syUiSwitch(v)}
+ else if(a==='acrm'){syUiRemoveAsk(v)}
+ else if(a==='acrmgo'){syUiRemove(v)}
  else if(a==='sylink'){syUiLink()}
  else if(a==='synolink'){syUiNoLink()}
  else if(a==='synew'){syUiNew()}

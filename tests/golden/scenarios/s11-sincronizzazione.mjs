@@ -68,11 +68,16 @@ export default {
     await c.act('sybk'); await sc('tocco-fuori-non-chiude');
     await c.act('sylink'); await c.until("cloud==='ok'"); await sc('uniti-' + await c.page.evaluate(() => `partite-${S.games.length}-giocatori-${S.roster.length}`));
     await c.act('syout'); await sc('uscito-' + await label(c));
-    // 7a) sullo stesso telefono accede un altro account (archivio online vuoto): i dati di quel telefono non partono da soli; si sceglie l'archivio separato
+    // 7a) sullo stesso telefono accede un altro account: i dati del primo restano nel loro cassetto, il nuovo parte dal SUO archivio (vuoto o quello online), senza domande
     fake.addUser('luca@esempio.it', PW); await c.act('syin'); await c.set('#syem', 'luca@esempio.it'); await c.set('#sypwd', PW); await c.act('sypw');
-    await c.until("SHEET && SHEET.k === 'sylink'"); const docsLuca = fake.userDocs('luca@esempio.it').size; await sc('secondo-account-scelta-online-' + docsLuca);
-    await c.act('synew'); await c.until("cloud==='ok'"); await sc('archivio-separato-' + await c.page.evaluate(() => `partite-${S.games.length}-giocatori-${S.roster.length}`) + '-online-luca-' + fake.userDocs('luca@esempio.it').size);
-    await c.act('tab', 'set'); await c.act('syout');
+    await c.until("cloud==='ok'"); const nGia = await c.page.evaluate(() => `${SHEET ? SHEET.k : 'nessun-foglio'}-partite-${S.games.length}-giocatori-${S.roster.length}`);
+    await sc('secondo-account-archivio-separato-' + nGia + '-online-luca-' + fake.userDocs('luca@esempio.it').size);
+    await c.act('tab', 'set'); await sc('elenco-account-su-questo-telefono');
+    const annaUid = await c.page.evaluate(() => acctOthers()[0].uid);
+    await c.act('acsw', annaUid); await sc('passa-ad-anna-' + await c.page.evaluate(() => `${SHEET ? SHEET.k : 'nessun-foglio'}-partite-${S.games.length}-giocatori-${S.roster.length}`));   // Anna era uscita: i suoi dati tornano, si chiede la password
+    await c.act('shx'); await c.act('tab', 'set'); await sc('elenco-dopo-il-cambio');
+    const lucaUid = await c.page.evaluate(() => acctOthers()[0].uid);
+    await c.act('acrm', lucaUid); await sc('togliere-i-dati-di-luca-dal-telefono'); await c.act('acrmgo'); await sc('dati-di-luca-tolti-' + await c.page.evaluate(() => acctOthers().length));
     await merge(h, c); await c.close(); devices.pop();
 
     // 7b) un quarto dispositivo con dati propri sceglie «Non collegare»

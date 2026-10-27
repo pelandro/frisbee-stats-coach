@@ -74,7 +74,7 @@ export function loadApp({ state = null, raw = null, legacy = null, claude = null
   if (preStore) Object.entries(preStore).forEach(([k, v]) => store.set(k, v));
   const sb = {
     document: noop, navigator: { vibrate() {}, clipboard: { writeText: async () => {} } }, innerWidth: 390, innerHeight: 844, scrollY: 0,
-    localStorage: { getItem: k => { if (storageThrows) throw new Error('storage bloccato'); return store.has(k) ? store.get(k) : null; }, setItem: (k, v) => { store.set(k, String(v)); }, removeItem: k => store.delete(k) },
+    localStorage: { getItem: k => { if (storageThrows) throw new Error('storage bloccato'); return store.has(k) ? store.get(k) : null; }, setItem: (k, v) => { store.set(k, String(v)); }, removeItem: k => store.delete(k), get length() { return store.size; }, key: i => [...store.keys()][i] ?? null },
     CSS: { supports: () => false, escape: s => String(s) }, matchMedia: () => ({ matches: false }), performance: { now: () => 0 },
     setInterval() { return 0; }, setTimeout() { return 0; }, clearTimeout() {}, requestAnimationFrame() { return 0; }, addEventListener() {}, removeEventListener() {},
     getComputedStyle: () => ({}), getSelection: () => noop,

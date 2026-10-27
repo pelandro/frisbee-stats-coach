@@ -335,3 +335,8 @@
 **Motivo:** continuous play: il testo dell'aiuto sul pull è più lungo (07_aiuto, 08_azione-live)
 - immagini cambiate o nuove: 6/123
 - [light] 07_aiuto.png, [light] 08_azione-live.png, [dark] 07_aiuto.png, [dark] 08_azione-live.png, [wide] 07_aiuto.png, [wide] 08_azione-live.png
+
+## 2026-10-27 · screenshot
+**Motivo:** più account: nella card Salvataggio compare il tasto Aggiungi o cambia account e l'elenco degli account (25_card-collegato)
+- immagini cambiate o nuove: 3/123
+- [light] 25_card-collegato.png, [dark] 25_card-collegato.png, [wide] 25_card-collegato.png
