@@ -18,7 +18,7 @@ export function buildDist({ src = path.join(ROOT, 'app'), out = path.join(ROOT, 
   fs.rmSync(out, { recursive: true, force: true });
   for (const f of files) { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.copyFileSync(path.join(src, f), path.join(out, f)); }
   const assets = ['./', ...files.filter(f => !NO_PRECACHE.has(f))];
-  fs.writeFileSync(path.join(out, 'build.json'), JSON.stringify({ n: build ? build.n : 0, v: build ? build.v : version }) + '\n'); assets.push('build.json');   // sempre presente (senza 404); n = 0: nessun numero, l'app non lo mostra
+  fs.writeFileSync(path.join(out, 'build.json'), JSON.stringify({ n: build ? build.n : 0, v: build ? build.v : version }) + '\n'); if (!assets.includes('build.json')) assets.push('build.json');   // sempre presente (senza 404); n = 0: nessun numero, l'app non lo mostra
   let sw = fs.readFileSync(path.join(src, 'sw.js'), 'utf8');
   const a = "/*__VERSION__*/ 'dev'", b = '/*__ASSETS__*/ []';
   if (!sw.includes(a) || !sw.includes(b)) throw new Error('sw.js: segnaposto di versione/elenco non trovati');
