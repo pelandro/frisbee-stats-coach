@@ -474,3 +474,9 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 ## La foto del giocatore si sincronizza
 - Verificato (scenario golden `s18-foto-sincronizzazione`, servizio finto): la foto (`img` del giocatore) fa parte del documento «roster» che la sincronizzazione invia e scarica, passa dalla stessa pulizia dei dati importati (solo un piccolo JPEG valido; ogni altro valore viene scartato) e compare sul secondo dispositivo, anche nella rosa. Cambiare una foto aggiorna la versione della rosa come ogni altra modifica.
 - Misure: una foto pesa circa 4–10 KB; il documento della rosa è inviato intero a ogni modifica della rosa (30 giocatori con foto ≈ 0,3 MB), con limite del servizio di 4 MB per documento e invii a pezzi da 1,5 MB.
+
+## Foto protette dalle versioni vecchie dell'app
+- **Problema.** Un dispositivo con una versione dell'app che non conosce le foto scarta `img` quando scarica la rosa e, alla modifica successiva, rimanda online una rosa **senza foto**: gli altri dispositivi la scaricavano e le foto sparivano.
+- **Correzione** (`syKeepPhotos` in `34c-sync-motore.js`): quando la rosa scaricata non ha il campo `img` di un giocatore e qui c'è una foto valida, la foto **resta**, e la rosa torna in invio così online le foto si ripristinano. La foto si toglie solo se arriva `img: null`, che è ciò che scrive «Rimuovi foto» (prima cancellava il campo): la rimozione quindi arriva anche agli altri dispositivi.
+- Limite: finché un dispositivo con la versione vecchia continua a mandare rose senza foto, le foto online possono sparire e tornare a ogni passaggio; il dispositivo aggiornato le rimette. Conviene aggiornare tutti i dispositivi.
+- Test: scenario golden `s18-foto-sincronizzazione` (rosa online senza `img` → la foto resta e torna online; «Rimuovi foto» arriva su un secondo dispositivo).

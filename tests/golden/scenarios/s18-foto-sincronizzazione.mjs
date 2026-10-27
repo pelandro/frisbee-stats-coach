@@ -48,6 +48,17 @@ export default {
     const doc = fake.userDocs(email).get('roster'); doc.data.list.find(p => p.id === I[1]).img = '"><img src=x onerror=alert(1)>'; doc.u += 5000;
     await adv(); await h.act('retrydb'); await idle(h);
     assert.equal((await h.state()).roster.find(p => p.id === I[1]).img, undefined);
+    // una versione dell'app che non conosce le foto manda una rosa SENZA il campo `img`: la foto che c'è qui resta, e torna online (la ritrovano tutti)
+    await adv(); const doc2 = fake.userDocs(email).get('roster'); delete doc2.data.list.find(p => p.id === I[0]).img; doc2.u += 5000;
+    await h.act('retrydb'); await idle(h); await h.tick(1000); await idle(h);
+    assert.equal((await h.state()).roster.find(p => p.id === I[0]).img, mine);                                  // la foto non è sparita da A
+    assert.equal(fake.userDocs(email).get('roster').data.list.find(p => p.id === I[0]).img, mine);              // ed è tornata online
+    // «Rimuovi foto» invece si propaga: online arriva null e B la toglie
+    await adv(); await h.act('tab', 'all'); await h.act('lv', 'd'); await h.act('pl', I[0]); await h.act('pimgx'); await h.tick(1000); await idle(h);
+    assert.equal((await h.state()).roster.find(p => p.id === I[0]).img, null);
+    assert.equal(fake.userDocs(email).get('roster').data.list.find(p => p.id === I[0]).img, null);
+    await adv(); await b.act('tab', 'set'); await b.act('retrydb'); await idle(b);
+    assert.ok(!(await b.state()).roster.find(p => p.id === I[0]).img);                                         // B non ha più la foto
     await b.close(); devices.pop();
   }
 };

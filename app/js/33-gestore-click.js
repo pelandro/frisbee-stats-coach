@@ -156,7 +156,7 @@ document.addEventListener('click',ev=>{
   S.games.unshift(ng);S.gid=ng.id;S.nf=null;S.tab='game'}
  else if(a==='impick'){document.getElementById('pdfin').click()}
  else if(a==='pimg'||a==='pimgt'){UI.PIMG=a==='pimgt'?v:null;document.getElementById('pimgin').click();return}
- else if(a==='pimgx'){const p=S.roster.find(x=>x.id===UI.PLY);if(p){delete p.img;save();toast('Foto rimossa ✓')}}
+ else if(a==='pimgx'){const p=S.roster.find(x=>x.id===UI.PLY);if(p){p.img=null;save();toast('Foto rimossa ✓')}   /* null e non «assente»: così la rimozione arriva anche agli altri dispositivi (una rosa senza il campo non toglie la foto) */}
  else if(a==='rep'){UI.REP=v;UI.repMsg=''}
  else if(a==='repx'){UI.REP=null;UI.repMsg=''}
  else if(a==='copyrep'){copyRep().then(r=>{UI.repMsg=r==='ok'?'Copiato ✓ Ora incolla dove vuoi.':'Copia non riuscita: tieni premuto sul testo per selezionarlo.';render()})}
