@@ -39,6 +39,7 @@ node tests/pwa/run.mjs  tests/security/run.mjs  tests/barra/run.mjs  tests/vetro
 - Dentro gli SVG i testi usano unità del disegno (1.7 / 2.4 / 3.6), mai i token da schermo (test `svg-testi.test.mjs`).
 - `offA(why, cls)` genera già l'attributo `class`: non scriverne un secondo.
 - Una classe CSS non va riusata con significati diversi tra fogli (`tools/lint-css.mjs`).
+- Le classi che il codice aggiunge al volo (per esempio `prs` sul tasto premuto, `classList.add`) non devono essere riusate come classi di markup: una regola come `display:none` su quel nome farebbe sparire il tasto sotto il dito (bug dei tasti di Squadra, test `squadra-tasti.test.mjs`).
 - Qualunque testo che arriva da file o dalla rete passa da `impClean` (`34a-backup-importa.js`); il campo `img` (foto del giocatore) accetta solo un JPEG in data URL (`IMG_OK` in `03-stato-dati.js`).
 - Se Cloudflare scrive «error occurred while fetching repository» è l'accesso di Cloudflare a GitHub, non l'app: Retry, poi ricollegare il repository nelle impostazioni del progetto e controllare l'app GitHub. Il ramo `gh-pages` è piccolo (meno di 1 MB).
 
