@@ -1765,3 +1765,33 @@
 **Motivo:** Eventi con regole personalizzate (formato Personalizzata anche per l'evento)
 - istantanee cambiate o nuove: 4/67
 - 03_evento-impostazioni, 04_evento-modificato, 10_nuovo-evento-form, 12_elimina-evento-annullato
+
+## 2026-10-27 · s1-base
+**Motivo:** Nuova partita: timeout sempre visibili, tolto il menù «Altre impostazioni»
+- istantanee cambiate o nuove: 1/41
+- 04_nuova-partita
+
+## 2026-10-27 · s12-avanzata
+**Motivo:** Nuova partita: timeout sempre visibili, tolto il menù «Altre impostazioni»
+- istantanee cambiate o nuove: 4/70
+- 01_nuova-partita-semplice, 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 04_nuova-partita-di-nuovo-semplice
+
+## 2026-10-27 · s16-formati-partita
+**Motivo:** Nuova partita: timeout sempre visibili, tolto il menù «Altre impostazioni»
+- istantanee cambiate o nuove: 3/15
+- 01_form-indoor, 05_form-personalizzata, 13_evento-nuova-partita
+
+## 2026-10-27 · s2-mixed-live
+**Motivo:** Nuova partita: timeout sempre visibili, tolto il menù «Altre impostazioni»
+- istantanee cambiate o nuove: 2/87
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed
+
+## 2026-10-27 · s3-eventi-squadre-generali
+**Motivo:** Nuova partita: timeout sempre visibili, tolto il menù «Altre impostazioni»
+- istantanee cambiate o nuove: 4/67
+- 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 19_nuova-partita-beach
+
+## 2026-10-27 · s4-esporta-importa
+**Motivo:** Nuova partita: timeout sempre visibili, tolto il menù «Altre impostazioni»
+- istantanee cambiate o nuove: 3/29
+- 21_nfc-senza-tipo, 22_nfc-senza-inizio, 23_nfc-senza-giocatori

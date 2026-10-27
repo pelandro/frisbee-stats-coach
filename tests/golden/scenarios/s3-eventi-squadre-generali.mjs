@@ -62,7 +62,7 @@ export default {
       assert.equal(await h.page.evaluate(() => S.nf.ev), null); assert.equal(await h.has('[data-a="nfe"]'), false);                       // Mixed B non ha eventi: Torneo Roma non resta scelto
       await h.act('nftm', tid(1)); await h.act('nfe', eid(1)); await h.act('nfd', '+'); await h.act('nfcat', 'M'); await h.snap('nuova-partita-evento');
     } else { await h.act('nfe', eid(1)); await h.act('nfd', '+'); await h.act('nftm', tid(2)); await h.act('nfcat', 'M'); await h.snap('nuova-partita-evento'); }
-    await h.act('nfm', 'beach'); await h.act('open', 'nfmore'); await h.act('nft', '-'); await h.act('nfs', 'p1'); await h.act('nff', 'D'); await h.set('#nn', 'vs Ancona'); await h.snap('nuova-partita-beach');
+    await h.act('nfm', 'beach'); await h.act('nft', '-'); await h.act('nfs', 'p1'); await h.act('nff', 'D'); await h.set('#nn', 'vs Ancona'); await h.snap('nuova-partita-beach');
     await h.act('nfc'); await h.snap('partita-creata'); await h.act('back');
     await h.act('newg'); await h.act('nfx'); await h.snap('nuova-partita-annullata');
     // partita conclusa

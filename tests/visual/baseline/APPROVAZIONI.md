@@ -315,3 +315,8 @@
 **Motivo:** Formati di partita: Indoor e Personalizzata nel modulo nuova partita e nei dati partita
 - immagini cambiate o nuove: 8/123
 - [dark] 05_nuova-partita.png, [dark] 32_avanzata-nuova-partita.png, [light] 05_nuova-partita.png, [light] 32_avanzata-nuova-partita.png, [light] 37_avanzata-dati-partita.png, [light] 38_avanzata-statistiche.png, [wide] 05_nuova-partita.png, [wide] 32_avanzata-nuova-partita.png
+
+## 2026-10-27 · screenshot
+**Motivo:** Nuova partita: timeout sempre visibili, tolto il menù Altre impostazioni
+- immagini cambiate o nuove: 1/123
+- [light] 32_avanzata-nuova-partita.png
