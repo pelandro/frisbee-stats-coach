@@ -56,15 +56,15 @@ async function nuova(h, nome, rec) {   // partita nuova creata dall'app, per ave
   await h.act('nfc'); await h.tick(15000);
 }
 async function liveSemplice(h, I) {
-  const l1 = I.slice(0, 7), l2 = [I[7], ...I.slice(0, 6)], pull = async () => { await h.act('pull'); await pick(h, I[7]); await pick(h, 'in'); await h.tick(30000); };
+  const l1 = I.slice(0, 7), l2 = [I[7], ...I.slice(0, 6)], pull = async () => { await h.act('pull'); await pick(h, I[7]); await h.tick(30000); };
   await nuova(h, 'vs Padova', 's');
-  await sel(h, l1); await h.act('start'); await h.tick(40000); await h.act('goal'); await pick(h, I[0]); await pick(h, I[1]); await pick(h, 'n'); await h.tick(20000);       // 1–0
+  await sel(h, l1); await h.act('start'); await h.tick(40000); await h.act('goal'); await pick(h, I[0]); await pick(h, I[1]); await h.tick(20000);       // 1–0
   await sel(h, l2); await h.act('start'); await h.tick(5000); await pull();
-  await h.act('def'); await pick(h, I[4]); await pick(h, 't'); await h.tick(20000); await h.act('goal'); await pick(h, I[5]); await pick(h, I[4]); await pick(h, 'n'); await h.tick(20000);   // break: 2–0
+  await h.act('def'); await h.act('popt', 'dk:t'); await pick(h, I[4]); await h.tick(20000); await h.act('goal'); await pick(h, I[5]); await pick(h, I[4]); await h.tick(20000);   // break: 2–0
   await sel(h, l2); await h.act('start'); await h.tick(5000); await pull(); await h.act('them'); await h.tick(20000);                                                                   // 2–1
-  await sel(h, l1); await h.act('start'); await h.tick(30000); await h.act('to'); await pick(h, I[2]); await pick(h, 'p'); await pick(h, 'c'); await h.tick(20000);
-  await h.act('def'); await pick(h, I[3]); await pick(h, 'n'); await h.tick(20000); await h.act('goal'); await pick(h, I[6]); await pick(h, I[3]); await pick(h, 'n'); await h.tick(20000);   // 3–1
-  await sel(h, l2); await h.act('start'); await h.tick(5000); await pull(); await h.act('def'); await pick(h, I[1]); await pick(h, 'n'); await h.tick(8000);                            // in corso, disco nostro
+  await sel(h, l1); await h.act('start'); await h.tick(30000); await h.act('to'); await h.act('popt', 'tk:p'); await h.act('popt', 'tw:c'); await pick(h, I[2]); await h.tick(20000);
+  await h.act('def'); await pick(h, I[3]); await h.tick(20000); await h.act('goal'); await pick(h, I[6]); await pick(h, I[3]); await h.tick(20000);   // 3–1
+  await sel(h, l2); await h.act('start'); await h.tick(5000); await pull(); await h.act('def'); await pick(h, I[1]); await h.tick(8000);                            // in corso, disco nostro
 }
 async function liveAvanzata(h, I, finale) {
   const l1 = I.slice(0, 7), l2 = [I[7], ...I.slice(0, 6)];
@@ -72,7 +72,7 @@ async function liveAvanzata(h, I, finale) {
   await sel(h, l1); await h.act('start'); await h.tick(5000);
   await h.field(.12, .5); await h.act('av_p', I[0]); await h.field(.3, .35); await h.act('av_p', I[1]); await h.field(.55, .62); await h.act('av_p', I[2]); await h.tick(8000);
   await h.field(.8, .5); await h.act('goal'); await pick(h, I[3]); await pick(h, 'n'); await h.tick(20000);
-  await sel(h, l2); await h.act('start'); await h.tick(5000); await h.field(.8, .3); await h.act('pull'); await pick(h, I[7]); await pick(h, 'in'); await h.tick(30000); await h.act('them'); await h.tick(10000);
+  await sel(h, l2); await h.act('start'); await h.tick(5000); await h.field(.8, .3); await h.act('pull'); await pick(h, I[7]); await h.tick(30000); await h.act('them'); await h.tick(10000);
   await sel(h, l1); await h.act('start'); await h.tick(5000);
   await finale();
 }

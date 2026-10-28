@@ -64,6 +64,29 @@
 <button data-a="zone" data-v="z" class="">Zona</button>
 </div>
 </div>
+<div class="lvX mt8" role="group" aria-label="Altre azioni">
+<button class="xs" data-a="inj">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3.5" y="7" width="17" height="12.5" rx="2.5">
+</rect>
+<path d="M9 7V5.2c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2V7M12 10.5v5.5M9.2 13.2h5.6">
+</path>
+</svg>Infortunio</button>
+<button class="xs" data-a="ed" data-i="2" aria-label="Modifica questa meta">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M16.5 3.5l4 4L8 20H4v-4z">
+</path>
+<path d="M13.5 6.5l4 4">
+</path>
+</svg>Modifica</button>
+<button class="xs" data-a="ed" data-i="1" aria-label="Modifica la meta precedente">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M16.5 3.5l4 4L8 20H4v-4z">
+</path>
+<path d="M13.5 6.5l4 4">
+</path>
+</svg>Precedente</button>
+</div>
 </div>
 </div>
 <div class="lvR">
@@ -110,29 +133,6 @@
 <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H10">
 </path>
 </svg>Annulla</button>
-</div>
-<div class="lvX" role="group" aria-label="Altre azioni">
-<button class="xs" data-a="inj">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<rect x="3.5" y="7" width="17" height="12.5" rx="2.5">
-</rect>
-<path d="M9 7V5.2c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2V7M12 10.5v5.5M9.2 13.2h5.6">
-</path>
-</svg>Infortunio</button>
-<button class="xs" data-a="ed" data-i="2" aria-label="Modifica questa meta">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M16.5 3.5l4 4L8 20H4v-4z">
-</path>
-<path d="M13.5 6.5l4 4">
-</path>
-</svg>Modifica</button>
-<button class="xs" data-a="ed" data-i="1" aria-label="Modifica la meta precedente">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M16.5 3.5l4 4L8 20H4v-4z">
-</path>
-<path d="M13.5 6.5l4 4">
-</path>
-</svg>Precedente</button>
 </div>
 </div>
 </div>
@@ -220,7 +220,19 @@
 <button data-a="endg" class="big mt16 endb off" aria-disabled="true" aria-description="Il pareggio non esiste: serve una squadra in vantaggio" data-why="Il pareggio non esiste: serve una squadra in vantaggio">Termina partita</button>
 <div class="modal in" data-a="close">
 <div class="sheet" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht" tabindex="-1">
-<h3 id="sht">Turnover: chi è il giocatore coinvolto? (lanciatore)</h3>
+<h3 id="sht">Turnover: tipo e giocatore coinvolto (lanciatore)</h3>
+<div class="mu fs12 mt4">Tipo di turnover</div>
+<div class="chips pop" role="group" aria-label="Tipo di turnover">
+<button class="chip alt" data-a="popt" data-v="tk:l" aria-pressed="false">Errore di lancio</button>
+<button class="chip alt" data-a="popt" data-v="tk:i" aria-pressed="false">Intercetto avversario</button>
+<button class="chip alt" data-a="popt" data-v="tk:p" aria-pressed="false">Errore di presa</button>
+<button class="chip alt" data-a="popt" data-v="tk:s" aria-pressed="false">Stall out</button>
+</div>
+<div class="mu fs12 mt4">Dove (facoltativo)</div>
+<div class="chips pop" role="group" aria-label="Dove (facoltativo)">
+<button class="chip alt" data-a="popt" data-v="tw:c" aria-pressed="false">Centro campo</button>
+<button class="chip alt" data-a="popt" data-v="tw:m" aria-pressed="false">In meta</button>
+</div>
 <div class="grid">
 <button data-a="pick" data-v="p1792483218540600">#1 Anna</button>
 <button data-a="pick" data-v="p1792483218660447">#2 Bruno</button>

@@ -56,8 +56,8 @@ export default {
     const I = await h.ids();
     await h.act('start'); await h.snap('start-senza-linea');
     await h.act('tog', I[0]); await h.act('tog', I[1]); await h.act('start'); await h.tick(5000);
-    await h.act('goal'); await h.act('pick', I[0]); await h.act('pick', I[1]); await h.act('pick', 'n'); await h.snap('goal-1-0');
-    await h.act('tog', I[0]); await h.act('tog', I[1]); await h.act('start'); await h.act('pull'); await h.act('pick', I[0]); await h.act('pick', 'in'); await h.act('them'); await h.snap('pari-1-1');
+    await h.act('goal'); await h.act('pick', I[0]); await h.act('pick', I[1]); await h.snap('goal-1-0');
+    await h.act('tog', I[0]); await h.act('tog', I[1]); await h.act('start'); await h.act('pull'); await h.act('pick', I[0]); await h.act('them'); await h.snap('pari-1-1');
     await h.act('endg'); await h.snap('pareggio-non-termina');
     await h.act('tog', I[0]); await h.act('tog', I[1]); await h.act('start'); await h.act('to'); await h.snap('turnover-con-disco-scelta-giocatore');
     await h.act('tmo', 'us'); await h.act('tmo', 'us'); await h.snap('timeout-finiti');

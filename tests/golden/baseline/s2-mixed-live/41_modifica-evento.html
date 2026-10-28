@@ -174,7 +174,19 @@
  <button class="big red mt16" data-a="epdel">Elimina meta</button>
 <div class="modal in" data-a="close">
 <div class="sheet" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht" tabindex="-1">
-<h3 id="sht">Turnover: chi è il giocatore coinvolto?</h3>
+<h3 id="sht">Turnover: tipo e giocatore coinvolto</h3>
+<div class="mu fs12 mt4">Tipo di turnover</div>
+<div class="chips pop" role="group" aria-label="Tipo di turnover">
+<button class="chip alt" data-a="popt" data-v="tk:l" aria-pressed="false">Errore di lancio</button>
+<button class="chip alt" data-a="popt" data-v="tk:i" aria-pressed="false">Intercetto avversario</button>
+<button class="chip on" data-a="popt" data-v="tk:p" aria-pressed="true">Errore di presa</button>
+<button class="chip alt" data-a="popt" data-v="tk:s" aria-pressed="false">Stall out</button>
+</div>
+<div class="mu fs12 mt4">Dove (facoltativo)</div>
+<div class="chips pop" role="group" aria-label="Dove (facoltativo)">
+<button class="chip on" data-a="popt" data-v="tw:c" aria-pressed="true">Centro campo</button>
+<button class="chip alt" data-a="popt" data-v="tw:m" aria-pressed="false">In meta</button>
+</div>
 <div class="grid">
 <button data-a="pick" data-v="p1792483200000447">#2 Bruno</button>
 <button data-a="pick" data-v="p1792483200000669">#4 Dario</button>

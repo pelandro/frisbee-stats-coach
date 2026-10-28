@@ -35,8 +35,8 @@ export default {
 
     // meta 2 (difesa): pull con punto, difesa con punto, passaggi, turnover di presa, errore avversario con punto, goal
     await sel(line2); await h.act('start'); await h.snap('meta2-iniziata');
-    await h.field(.80, .30); await h.act('pull'); await pick(I[7]); await pick('in'); await h.snap('meta2-pull');
-    await h.field(.40, .70); await h.act('def'); await pick(I[4]); await pick('n'); await h.snap('meta2-difesa');
+    await h.field(.80, .30); await h.act('pull'); await pick(I[7]); await h.snap('meta2-pull');
+    await h.field(.40, .70); await h.act('def'); await pick(I[4]); await h.snap('meta2-difesa');
     await h.act('av_p', I[4]); await h.field(.50, .50); await h.act('av_p', I[5]); await h.tick(3000); await h.snap('meta2-passaggio');
     await h.field(.60, .40); await h.act('to'); await h.snap('meta2-turnover-tipo'); await pick('p'); await h.snap('meta2-turnover-chi-ha-sbagliato'); await pick(I[0]); await h.snap('meta2-turnover-presa');
     await h.field(.30, .30); await h.act('to'); await h.snap('meta2-errore-avversario');
@@ -44,12 +44,12 @@ export default {
     await h.act('goal'); await pick(I[2]); await pick('n'); await h.tick(15000); await h.snap('meta2-goal');
 
     // meta 3 (difesa): pull e meta subita, tutto in avanzata
-    await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await pick('in'); await h.act('them'); await h.tick(15000); await h.snap('meta3-subita');
+    await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await h.act('them'); await h.tick(15000); await h.snap('meta3-subita');
     // meta 4 (attacco): si passa a semplice a metà meta (il possesso già registrato resta), poi tutto come sempre
     await sel(line1); await h.act('start'); await h.act('av_p', I[0]); await h.act('av_p', I[1]); await h.tick(3000);
-    await h.act('to'); await pick('l'); await pick('n'); await h.snap('meta4-turnover-avanzato');
+    await h.act('to'); await pick('l'); await h.snap('meta4-turnover-avanzato');
     await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('open', 'meta'); await h.act('av_sw', 's'); await h.act('tab', 'game'); await h.snap('meta4-passato-a-semplice');
-    await h.act('def'); await pick(I[3]); await pick('n'); await h.act('goal'); await pick(I[4]); await pick(I[3]); await pick('n'); await h.tick(15000); await h.snap('meta4-goal-semplice');
+    await h.act('def'); await pick(I[3]); await h.act('goal'); await pick(I[4]); await pick(I[3]); await h.tick(15000); await h.snap('meta4-goal-semplice');
 
     // modifica meta: passaggi nell'elenco, modifica di un passaggio, passaggio aggiunto a mano
     await h.act('ed', null, { i: 3 }); await h.snap('modifica-meta4');
@@ -64,7 +64,7 @@ export default {
     await h.act('av_fld', 'L-'); await h.act('av_fld', 'Z-'); await h.act('av_fld', 'W+'); await h.act('av_fld', 'H-'); await h.act('av_fld', 'R'); await h.snap('dati-partita-campo-standard'); await h.act('av_sl', 'l'); await h.snap('dati-partita-lato-sinistra'); await h.act('av_sl', 'r');
     await h.act('av_ty', '1'); await h.snap('dati-partita-tipo-lancio');
     await h.act('tab', 'game');
-    await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await pick('in'); await h.act('def'); await pick(I[4]); await pick('n'); await h.snap('meta5-tipo-lancio-riga');
+    await sel(line2); await h.act('start'); await h.act('pull'); await pick(I[7]); await h.act('def'); await pick(I[4]); await h.snap('meta5-tipo-lancio-riga');
     await h.act('av_p', I[4]); await h.act('av_y', 'fh'); await h.snap('meta5-tipo-scelto'); await h.act('av_p', I[5]); await h.act('av_y', 'ha'); await h.act('av_y', 'ha'); await h.act('av_y', 'bl'); await h.field(.9, .5); await h.snap('meta5-punto-in-end-zone-avversaria'); await h.act('av_p', I[0]); await h.snap('meta5-meta-con-un-tocco'); await pick('s'); await h.tick(15000); await h.snap('meta5-goal-con-tipo');   // disco ricevuto nella end zone avversaria: il tocco sul giocatore avvia la meta (stesso goal di prima: marcatore I[0], assist chi aveva il disco, sparo)
     await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.tick(15000); await h.snap('partita-finita');
     await h.act('tab', 'stats'); await h.act('lv', 'r'); await h.snap('riepilogo'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.snap('analisi-passaggi'); await h.act('lv', 'd'); await h.snap('statistiche');

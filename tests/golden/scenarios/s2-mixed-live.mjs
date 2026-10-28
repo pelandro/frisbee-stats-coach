@@ -34,37 +34,37 @@ export default {
     await h.act('selclr'); await h.snap('svuota-linea'); await sel([P(1), P(3), P(5)]); await h.snap('donne-al-completo'); await h.act('tog', P(7)); await h.snap('donna-in-piu-bloccata'); await h.act('selclr'); await sel([P(2), P(4), P(6), P(8), P(1), P(3), P(5)]); await h.snap('linea-mixed-ok');
     await h.act('start'); await h.tick(20000); await h.snap('meta1-iniziata');
     await h.act('goal'); await h.snap('goal-bloccato-prima-del-pull');
-    await h.act('pull'); await h.snap('pull-scelta-giocatore'); await pick(P(2)); await h.snap('pull-dove'); await pick('out'); await h.snap('pull-registrato');
+    await h.act('pull'); await h.snap('pull-scelta-giocatore'); await h.act('popt', 'po:out'); await h.snap('pull-dove-fuori'); await pick(P(2)); await h.snap('pull-registrato');
     await h.act('zone', 'z'); await h.snap('zona');
-    await h.act('def'); await pick(P(4)); await pick('t'); await h.tick(10000);
+    await h.act('def'); await h.act('popt', 'dk:t'); await pick(P(4)); await h.tick(10000);
     await h.act('inj'); await pick(P(3)); await h.snap('infortunio-chi-entra'); await pick(P(7)); await h.snap('infortunio-fatto');
     await h.act('mk', P(4), { i: 0 }); await h.act('mku', 'star'); await h.act('mku', 'star'); await h.act('mku', 'skull'); await h.act('mkd', 'skull'); await h.snap('stelle-teschi'); await h.act('close');
     await h.act('tmo', 'them'); await h.snap('timeout-loro-non-ammesso'); await h.act('tmo', 'us'); await h.snap('timeout-noi'); await h.act('tmundo'); await h.act('tmo', 'us');
-    await h.act('to'); await pick(P(1)); await pick('l'); await pick('m'); await h.tick(10000);
-    await h.act('def'); await pick(P(6)); await pick('n');
+    await h.act('to'); await h.act('popt', 'tk:l'); await h.act('popt', 'tw:m'); await pick(P(1)); await h.tick(10000);
+    await h.act('def'); await pick(P(6));
     await h.act('goal'); await h.key('Escape'); await h.snap('picker-chiuso-con-esc');
-    await h.act('goal'); await pick(P(4)); await pick(P(1)); await pick('s'); await h.tick(20000); await h.snap('meta1-break');
+    await h.act('goal'); await pick(P(4)); await h.act('popt', 'ak:s'); await pick(P(1)); await h.tick(20000); await h.snap('meta1-break');
 
     // ---- half e meta 2 (maggioranza donne, ABBA)
     await h.act('half'); await h.snap('half-segnato'); await h.act('half'); await h.snap('half-annullato'); await h.act('half');
     await h.act('sellast'); await h.snap('stessa-linea-non-valida'); await h.act('start'); await h.snap('rapporto-genere-errato');
     await h.act('tog', P(2)); await h.act('tog', P(9)); await h.snap('linea-3-uomini-4-donne');
-    await h.act('start'); await h.tick(10000); await h.act('goal'); await pick(P(1)); await pick(P(9)); await pick('n'); await h.tick(20000); await h.snap('meta2-hold');
+    await h.act('start'); await h.tick(10000); await h.act('goal'); await pick(P(1)); await pick(P(9)); await h.tick(20000); await h.snap('meta2-hold');
 
     // ---- meta 3: difesa, pull, meta subita
-    await h.act('sellast'); await h.act('start'); await h.act('pull'); await pick(P(9)); await pick('in'); await h.act('them'); await h.tick(20000); await h.snap('meta3-subita');
+    await h.act('sellast'); await h.act('start'); await h.act('pull'); await pick(P(9)); await h.act('them'); await h.tick(20000); await h.snap('meta3-subita');
     // ---- meta 4: errore, errore avversario, goal "non ricordo", annulla
     await sel([P(2), P(4), P(6), P(8), P(1), P(3), P(5)]); await h.act('start');
-    await h.act('to'); await pick(P(4)); await pick('p'); await pick('c'); await h.act('to'); await h.act('goal'); await pick('unk'); await pick('unk'); await h.tick(20000); await h.snap('meta4-goal-non-ricordo');
-    await h.act('undo'); await h.snap('annulla-goal'); await h.act('goal'); await pick(P(4)); await pick(P(2)); await pick('s'); await h.snap('meta4-goal');
+    await h.act('to'); await h.act('popt', 'tk:p'); await h.act('popt', 'tw:c'); await pick(P(4)); await h.act('to'); await h.act('goal'); await pick('unk'); await pick('unk'); await h.tick(20000); await h.snap('meta4-goal-non-ricordo');
+    await h.act('undo'); await h.snap('annulla-goal'); await h.act('goal'); await pick(P(4)); await h.act('popt', 'ak:s'); await pick(P(2)); await h.snap('meta4-goal');
 
     // ---- modifica meta
     await h.act('ed', null, { i: 3 }); await h.snap('modifica-meta4');
     await h.act('etyp', 'D'); await h.act('etyp', 'O'); await h.act('ezone', 'z'); await h.act('epl', P(5)); await h.act('epl', P(5)); await h.snap('modifica-tipo-zona-linea');
     await h.act('eup', null, { i: 1 }); await h.snap('evento-su'); await h.act('edown', null, { i: 0 }); await h.snap('evento-giu');
-    await h.act('eedit', null, { i: 0 }); await h.snap('modifica-evento'); await pick(P(2)); await pick('p'); await pick('c'); await h.snap('evento-modificato');
-    await h.act('eadd', 'def'); await pick(P(6)); await pick('s'); await h.act('eadd', 'opp'); await h.act('eadd', 'to'); await pick('opp'); await h.act('eadd', 'inj'); await pick(P(1)); await pick(P(9)); await h.snap('eventi-aggiunti');
-    await h.act('eres', 'them'); await h.snap('esito-meta-subita'); await h.act('eres', 'goal'); await pick(P(4)); await pick(P(1)); await pick('n'); await h.snap('esito-goal');
+    await h.act('eedit', null, { i: 0 }); await h.snap('modifica-evento'); await h.act('popt', 'tk:p'); await pick(P(2));   // il «dove» (centro campo) c'era già e resta await h.snap('evento-modificato');
+    await h.act('eadd', 'def'); await h.act('popt', 'dk:s'); await pick(P(6)); await h.act('eadd', 'opp'); await h.act('eadd', 'to'); await pick('opp'); await h.act('eadd', 'inj'); await pick(P(1)); await pick(P(9)); await h.snap('eventi-aggiunti');
+    await h.act('eres', 'them'); await h.snap('esito-meta-subita'); await h.act('eres', 'goal'); await pick(P(4)); await pick(P(1)); await h.snap('esito-goal');
     await h.act('etmo', 'them'); await h.snap('timeout-nella-meta'); await h.act('gtdel', null, { i: (await h.state()).games[0].tos.length - 1 }); await h.snap('timeout-rimosso');
     await h.act('edm'); await h.snap('modalita-modifica'); await h.act('swo', 'e:1'); await h.snap('riga-aperta'); await h.act('edel', null, { i: 1 }); await h.snap('evento-eliminato'); await h.act('tundo'); await h.snap('evento-ripristinato'); await h.act('edm');
     await h.act('epdel'); await h.snap('elimina-meta-conferma'); await h.tick(320); await h.act('cfmx'); await h.snap('elimina-meta-annullata');

@@ -47,7 +47,14 @@ Ramo di lavoro: `revisione-p0-analisi` (da `sviluppo` alla versione pubblicata 1
 | **P6** Funzioni | Vento (direzione/intensità, facoltativo) e analisi solo con campione; mappe di efficienza con copertura; etichette ⭐/💀 personalizzabili; ultima squadra proposta. | P4 | Nuovo campo nei dati (facoltativo, retrocompatibile, da inserire nella sincronizzazione e nel backup). | Test di import/sync con e senza il campo. |
 | **P7** Verifica finale | Prestazioni con partite lunghe e archivio grande (salvataggio incrementale se serve), recupero dopo chiusura improvvisa, sincronizzazione senza duplicati, controllo manuale su iPhone/iPad. | Tutte | — | Suite completa una volta, prove manuali elencate. |
 
-## 5. Decisioni che servono da te
+## 5. Decisioni prese (risposte dell'utente dopo P0)
+- **«+/−» (`G + A + D − TO`) e salvataggio a ogni tocco: restano come sono.**
+- **Vento:** facoltativo, preso da una fonte online (da definire in P6: posizione, privacy, uso offline).
+- **⭐ / 💀:** non personalizzabili. **Ultima linea:** già proposta (chip «Stessa linea della meta N»).
+- **iPad e schermi grandi:** usare tutto lo spazio dello schermo per le informazioni.
+- «Precisione» senza drop: non decisa → si riprende in P4, non prima.
+
+## 6. Decisioni da prendere (storico P0)
 1. **«Precisione» senza drop:** la reintroduciamo (come indicatore aggiuntivo)?
 2. **Nome della metrica `G + A + D − TO`:** proposta «Impatto» (e spiegazione in legenda). Altri nomi?
 3. **Regola sui push:** in questa revisione lavoro sul ramo locale `revisione-p0-analisi` e non faccio push né merge finché non lo autorizzi (prima lo facevo a ogni checkpoint).

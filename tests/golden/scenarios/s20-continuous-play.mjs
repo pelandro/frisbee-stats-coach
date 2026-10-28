@@ -28,8 +28,8 @@ export default {
     // meta 1: si parte in difesa col pull
     await line(3); await h.act('start'); await h.tick(5000);
     assert.equal(await lock(), true); await h.snap('meta1-pull-da-fare');
-    await h.act('pull'); await pick(I[0]); await pick('in'); assert.equal(await lock(), false);
-    await h.act('def'); await pick(I[2]); await pick('n'); await h.act('goal'); await pick(I[1]); await pick(I[2]); await pick('n'); await h.tick(5000);
+    await h.act('pull'); await pick(I[0]); assert.equal(await lock(), false);
+    await h.act('def'); await pick(I[2]); await h.act('goal'); await pick(I[1]); await pick(I[2]); await h.tick(5000);
     g = (await games())[0]; assert.equal(g.points.length, 1);
 
     // meta 2: abbiamo segnato → si parte in difesa MA senza pull: il disco è a terra e lo raccoglie l'avversario
@@ -46,7 +46,7 @@ export default {
     // meta 3: hanno segnato → si parte in attacco (come sempre); goal nostro
     await line(3); await h.act('start'); await h.tick(5000);
     g = (await games())[0]; assert.equal(g.cur.type, 'O');
-    await h.act('goal'); await pick(I[0]); await pick(I[1]); await pick('n'); await h.tick(5000);
+    await h.act('goal'); await pick(I[0]); await pick(I[1]); await h.tick(5000);
     assert.equal((await games())[0].points.length, 3);
     await h.act('back'); await h.tick(300);
 
@@ -82,7 +82,7 @@ export default {
       const out = [];
       for (let k = 0; k < n; k++) {
         await line(3); await h.act('start'); await h.tick(300); out.push(await lato());
-        if (k < n - 1) { await h.act('pull'); await pick(I[0]); await pick('in'); await h.act('them'); await h.tick(300); }   // hanno segnato: la meta dopo si parte in attacco
+        if (k < n - 1) { await h.act('pull'); await pick(I[0]); await h.act('them'); await h.tick(300); }   // hanno segnato: la meta dopo si parte in attacco
       }
       await h.act('back'); await h.tick(300);
       return out;

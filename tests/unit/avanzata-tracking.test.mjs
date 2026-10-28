@@ -177,7 +177,7 @@ test('end zone avversaria: il limite è la linea (820 su 1000 nel grass con end 
 test('nella PROPRIA end zone si passa normalmente (non è una meta); un lancio sbagliato o un turnover nella end zone avversaria non cambiano', APP_ONLY, () => {
   live(); field(500, 500); who(A); field(60, 500); who(B);               // passaggio indietro nella nostra end zone
   assert.deepEqual(cur().events.map(e => [e.t, e.f, e.r]), [['ps', A, B]]); assert.equal(picker(), null);
-  field(950, 500); R('UI.P={k:"to1"}'); pk(B); pk('l'); pk('n');         // lancio sbagliato che arriva nella end zone avversaria: turnover, non una meta
+  field(950, 500); R('UI.P={k:"to1",tk:"l"}'); pk(B);         // lancio sbagliato che arriva nella end zone avversaria: turnover, non una meta
   assert.equal(game().points.length, 0); assert.equal(cur().events.at(-1).t, 'to');
 });
 
@@ -218,8 +218,7 @@ test('Callahan: il punto toccato è dove si prende il disco (un solo punto), sen
 test('turnover con il portatore noto: si salta «chi è coinvolto»; errore di lancio = il portatore, con le posizioni', APP_ONLY, () => {
   live(); field(100, 500); who(A); field(500, 500); who(B);
   R('UI.P=trkToP(G())'); assert.deepEqual(picker(), { k: 'to2', p: B, av: 1 });
-  pk('l'); assert.deepEqual([picker().k, picker().p, picker().kd], ['to3', B, 'l']);
-  field(700, 600); pk('n');                                               // dove è finito il lancio (punto toccato); «salta» per la località
+  field(700, 600); pk('l');                                               // dove è finito il lancio (punto toccato): il tipo basta, nessun passo in più
   const e = cur().events[1]; assert.deepEqual([e.t, e.p, e.k], ['to', B, 'l']); assert.deepEqual(dec(e.c), [700, 600]); assert.equal(e.f, undefined); assert.deepEqual(thr().find(t => t.kind === 'to').c, [500, 500, 700, 600]);
   assert.equal(R('poss(G().cur)'), false);
 });
@@ -228,8 +227,7 @@ test('turnover per errore di presa: si chiede CHI ha lasciato cadere il disco; `
   live(); who(A); who(B);
   R('UI.P=trkToP(G())'); pk('p');
   assert.equal(picker().k, 'to2r'); assert.equal(picker().p, B);          // si ricorda chi lanciava per non proporlo come ricevitore
-  pk(C); assert.deepEqual([picker().k, picker().p, picker().kd], ['to3', C, 'p']);
-  pk('c');
+  R('UI.P.tw="c"'); pk(C);                                               // il «dove» (facoltativo) è sullo stesso foglio
   const e = cur().events[1]; assert.deepEqual([e.t, e.p, e.k, e.loc], ['to', C, 'p', 'c']); assert.equal(e.f, undefined);   // il lanciatore (B) è il ricevitore del passaggio prima
   const th = app.call('trkThrows', cur()).find(t => t.kind === 'to'); assert.deepEqual([th.err, th.f, th.r], ['r', B, C]);
 });
@@ -239,27 +237,27 @@ test('turnover senza portatore noto: come sempre; con errore di presa il lanciat
   live(); who(A); act('av_ch'); who(B);                                   // A ha ricevuto il disco in un modo non registrato: portatore a mano
   assert.equal(ui().h, B);
   R('UI.P=trkToP(G())'); assert.equal(picker().k, 'to2'); assert.equal(picker().p, B);
-  pk('p'); pk(C); pk('n');                                                // C lascia cadere il disco lanciato da B (B non si ricava dai passaggi: era a mano)
+  pk('p'); pk(C);                                                         // C lascia cadere il disco lanciato da B (B non si ricava dai passaggi: era a mano)
   const e = cur().events.find(x => x.t === 'to'); assert.deepEqual([e.p, e.k, e.f], [C, 'p', B]);
 });
 
 test('stall: un solo punto, dove si tiene il disco (il punto toccato, o il disco se non si è toccato nulla)', APP_ONLY, () => {
   live(); field(100, 500); who(A); field(500, 400); who(B);
-  R('UI.P=trkToP(G())'); pk('s'); pk('n');
+  R('UI.P=trkToP(G())'); pk('s');
   assert.deepEqual(dec(cur().events[1].c), [500, 400]);                    // nessun punto toccato → dove stava il disco
 });
 
 test('difesa, errore avversario, pull: ricevono il punto toccato (uno solo) e id/tempo; senza punto, nessuna coordinata', APP_ONLY, () => {
   live({ type: 'D' });
-  field(800, 200); R('UI.P={k:"pl1"}'); pk(A); pk('in');
+  field(800, 200); R('UI.P={k:"pl1"}'); pk(A);
   assert.deepEqual(dec(cur().events[0].c), [800, 200]); assert.equal(cur().events[0].q, 1);
-  field(300, 700); R('UI.P={k:"d1"}'); pk(B); pk('n');                    // difesa: recuperiamo il disco in (300,700)
+  field(300, 700); R('UI.P={k:"d1"}'); pk(B);                    // difesa: recuperiamo il disco in (300,700)
   const d = cur().events[1]; assert.deepEqual([d.t, d.p], ['def', B]); assert.deepEqual(dec(d.c), [300, 700]);
   assert.deepEqual(J('trkDisc(G().cur).x'), [300, 700]);                  // il disco sta lì; chi lo prende non si sa
   assert.equal(R('trkDisc(G().cur).h'), null);
   who(C); who(D);                                                          // primo tocco: chi ha il disco; secondo: passaggio, partenza = dove è stato recuperato
   assert.equal(cur().events.length, 3); assert.deepEqual([cur().events[2].f, cur().events[2].r], [C, D]); assert.equal(cur().events[2].c, undefined);
-  R('UI.P=trkToP(G())'); pk('l'); pk('n');                                // turnover (nessun punto)
+  R('UI.P=trkToP(G())'); pk('l');                                         // turnover (nessun punto)
   R('G().cur.events.push({t:"def",p:"' + B + '",k:"n"})');
   R('G().cur.events.pop()');
   live({ type: 'D', events: [{ t: 'pull', p: A, out: false }] }); field(111, 222);
@@ -274,8 +272,8 @@ test('difesa, errore avversario, pull: ricevono il punto toccato (uno solo) e id
 
 test('partita semplice: nessun id, tempo o posizione sugli eventi (stessi eventi di sempre, byte per byte)', APP_ONLY, () => {
   live({ rec: 's', ra: null, type: 'D' });
-  R('UI.P={k:"pl1"}'); pk(A); pk('in'); R('UI.P={k:"d1"}'); pk(B); pk('n'); R('UI.P=trkToP(G())'); pk(C); pk('l'); pk('n');
-  R('UI.P={k:"d1"}'); pk(D); pk('t'); R('UI.P=trkToP(G())'); assert.deepEqual(picker(), { k: 'to1' }); pk(E_); pk('p'); assert.equal(picker().k, 'to3'); assert.equal(picker().p, E_); pk('m');   // «errore di presa» come sempre: nessuna domanda in più
+  R('UI.P={k:"pl1"}'); pk(A); R('UI.P={k:"d1"}'); pk(B); R('UI.P={k:"to1",tk:"l"}'); pk(C);   // valori di partenza: pull dentro, difesa normale
+  R('UI.P={k:"d1",dk:"t"}'); pk(D); R('UI.P=trkToP(G())'); assert.deepEqual(picker(), { k: 'to1' }); R('UI.P={k:"to1",tk:"p",tw:"m"}'); pk(E_);   // «errore di presa» in meta: tutto sullo stesso foglio
   assert.deepEqual(cur().events, [{ t: 'pull', p: A, out: false }, { t: 'def', p: B, k: 'n' }, { t: 'to', p: C, k: 'l' }, { t: 'def', p: D, k: 't' }, { t: 'to', p: E_, k: 'p', loc: 'm' }]);
   assert.equal(game().rec, undefined); assert.equal(game().sq, undefined);
 });
@@ -316,7 +314,7 @@ test('annulla riporta `ra`/`rz` dentro la meta; togliere o aggiungere un evento 
 
 test('modifica di un evento dalla scheda «Modifica meta»: id, tempo e posizioni restano; un evento nuovo non ne ha', APP_ONLY, () => {
   live({ type: 'D', events: [{ t: 'pull', p: A, out: false, q: 1, d: 5, c: R('trkEnc([800,300])') }, { t: 'def', p: B, k: 'n', q: 2, d: 30, c: R('trkEnc([400,400])') }], extra: { sq: 2 } });
-  R('UI.ED=0;UI.P={k:"d1",ed:{pi:0,ei:1}}'); pk(C); pk('t');              // cambia chi ha fatto la difesa e il tipo
+  R('UI.ED=0;UI.P={k:"d1",dk:"t",ed:{pi:0,ei:1}}'); pk(C);              // cambia chi ha fatto la difesa e il tipo
   const d = cur().events[1]; assert.deepEqual([d.p, d.k, d.q, d.d], [C, 't', 2, 30]); assert.deepEqual(dec(d.c), [400, 400]);
   R('UI.P={k:"ps1",ed:{pi:0,ei:-1}}'); pk(D); pk('auto');                  // aggiunge un passaggio a mano
   const p = cur().events.find(e => e.t === 'ps'); assert.deepEqual([p.r, p.f, p.q, p.d, p.c], [D, undefined, 3, undefined, undefined]); assert.equal(game().sq, 3);
@@ -434,14 +432,14 @@ test('tipo di lancio: arriva anche su assist e turnover (non su stall, pull, dif
   act('av_y', 'sc'); R('UI.P={k:"g1"}'); pk(C); pk('n');
   assert.equal(game().points[0].events[1].y, 'sc');
   live({ extra: { ty: 1 } }); who(A); who(B);
-  act('av_y', 'bl'); R('UI.P=trkToP(G())'); pk('l'); pk('n'); assert.equal(cur().events[1].y, 'bl');
+  act('av_y', 'bl'); R('UI.P=trkToP(G())'); pk('l'); assert.equal(cur().events[1].y, 'bl');
   assert.equal(J('trkThrows(G().cur)')[1].y, 'bl');
   live({ extra: { ty: 1 } }); who(A); who(B);
-  act('av_y', 'bl'); R('UI.P=trkToP(G())'); pk('p'); pk(C); pk('n'); assert.equal(J('trkThrows(G().cur)').find(t => t.kind === 'to').y, 'bl');   // errore di presa: il lancio c'è stato
+  act('av_y', 'bl'); R('UI.P=trkToP(G())'); pk('p'); pk(C); assert.equal(J('trkThrows(G().cur)').find(t => t.kind === 'to').y, 'bl');   // errore di presa: il lancio c'è stato
   live({ extra: { ty: 1 } }); who(A); who(B);
-  act('av_y', 'ot'); R('UI.P=trkToP(G())'); pk('s'); pk('n'); assert.equal(cur().events[1].y, undefined);
+  act('av_y', 'ot'); R('UI.P=trkToP(G())'); pk('s'); assert.equal(cur().events[1].y, undefined);
   live({ type: 'D', extra: { ty: 1 } }); act('av_y', 'bh');                                // tipo scelto senza avere il disco (non serve): non si attacca a nulla
-  R('UI.P={k:"pl1"}'); pk(A); pk('in'); assert.equal(cur().events[0].y, undefined);
+  R('UI.P={k:"pl1"}'); pk(A); assert.equal(cur().events[0].y, undefined);
   assert.match(R('evText({t:"ps",r:"p2",y:"ha"})'), /passaggio.*· hammer/i); assert.doesNotMatch(R('evText({t:"ps",r:"p2",y:"zz"})'), /·/);
   const g = JSON.parse(JSON.stringify(game())); g.ty = 2; g.points.push({ players: [A], field: [A], events: [{ t: 'ps', r: B, y: 'zz' }], type: 'O', t0: 1 });
   app.setS({ roster, games: [g], events: [], teams: [], gid: 'g1' }); assert.equal(app.S().games[0].ty, undefined); assert.equal(app.S().games[0].points[0].events[0].y, undefined);
@@ -461,17 +459,19 @@ test('assist di sparo automatico: il lancio verso il goal avanza almeno 35 m (so
   assert.equal(game().points[0].events.at(-1).k, 's');
 });
 
-test('dove è finito il turnover, dal punto toccato: centro campo = c, qualunque end zone = m; senza punto si chiede come prima', APP_ONLY, () => {
+test('dove è finito il turnover, dal punto toccato: centro campo = c, qualunque end zone = m; senza punto c\'è la scelta facoltativa sullo stesso foglio (nessun passo in più)', APP_ONLY, () => {
   live(); field(100, 500); who(A); field(500, 500); R('UI.P=trkToP(G())'); pk('l');
   assert.equal(picker(), null); assert.deepEqual([cur().events.at(-1).k, cur().events.at(-1).loc], ['l', 'c']);
   live(); field(100, 500); who(A); field(900, 500); R('UI.P=trkToP(G())'); pk('l'); assert.equal(cur().events.at(-1).loc, 'm');   // end zone avversaria
   live(); field(100, 500); who(A); field(50, 500); R('UI.P=trkToP(G())'); pk('l'); assert.equal(cur().events.at(-1).loc, 'm');    // la nostra end zone
-  live(); who(A); R('UI.P=trkToP(G())'); pk('l'); assert.equal(picker().k, 'to3');                                               // niente punto: «dove?»
-  live({ type: 'O', rec: 's', ra: null }); R('UI.P={k:"to1"}'); pk(A); pk('l'); assert.equal(picker().k, 'to3');      // partita semplice: come sempre
+  live(); who(A); R('UI.P=trkToP(G())'); pk('l'); assert.equal(picker(), null); assert.equal(cur().events.at(-1).loc, undefined);   // niente punto e niente scelta: registrato senza «dove»
+  live(); who(A); R('UI.P=trkToP(G())'); R('UI.P.tw="m"'); pk('l'); assert.equal(cur().events.at(-1).loc, 'm');                    // niente punto: il «dove» scelto sul foglio
+  live({ type: 'O', rec: 's', ra: null }); R('UI.P={k:"to1",tk:"l",tw:"c"}'); pk(A); assert.equal(picker(), null); assert.deepEqual(cur().events.at(-1), { t: 'to', p: A, k: 'l', loc: 'c' });      // partita semplice: tipo, dove e giocatore in un foglio
+  live({ type: 'O', rec: 's', ra: null }); R('UI.P={k:"to1"}'); pk(A); assert.equal(picker().k, 'to1'); assert.equal(picker().hint, 1); assert.equal(cur().events.length, 0);   // senza tipo il giocatore non registra: compare l'avviso
 });
 
 test('intercetto avversario: una causa di turnover in più (errore del lanciatore), contata a parte e leggibile nei testi', APP_ONLY, () => {
-  live(); who(A); R('UI.P=trkToP(G())'); pk('i'); pk('c');
+  live(); who(A); R('UI.P=trkToP(G())'); R('UI.P.tw="c"'); pk('i');
   const e = cur().events.at(-1); assert.deepEqual([e.t, e.p, e.k, e.loc], ['to', A, 'i', 'c']);
   assert.equal(J('teamNums(G())').ix, 1); assert.equal(J('teamNums(G())').tot, 1);
   assert.match(R('evText(G().cur.events[0])'), /intercetto avversario/);
@@ -511,8 +511,8 @@ test('cambio campo robusto: il lato si ricava dal numero di mete (ricaricamento,
 
 test('difesa: il disco riparte dal punto della difesa (anello sul campo) e il primo lancio parte da lì', APP_ONLY, () => {
   live({ type: 'D' });
-  field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in');                    // pull
-  field(300, 700); R('UI.P={k:"d1"}'); pk(B); pk('n');                      // difesa nel punto (300,700)
+  field(800, 300); R('UI.P={k:"pl1"}'); pk(A);                    // pull
+  field(300, 700); R('UI.P={k:"d1"}'); pk(B);                      // difesa nel punto (300,700)
   assert.deepEqual(J('trkHold(G()).from'), [300, 700]);
   const svg = R('trkSvg(G(),G().cur)'); assert.match(svg, /class="fdr"/); assert.match(svg, /class="fdk"/);   // anello e disco
   assert.match(R('trkCard(G())'), /Il disco è nel punto giallo \(dove è stato difeso\): tocca chi lo ha preso/);
@@ -522,8 +522,8 @@ test('difesa: il disco riparte dal punto della difesa (anello sul campo) e il pr
 
 test('difesa: un tocco sul campo non sposta il disco; «Sposta disco» lo sposta solo se chiesto (senza portatore e con il portatore scelto a mano)', APP_ONLY, () => {
   live({ type: 'D' });
-  field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in');
-  field(300, 700); R('UI.P={k:"d1"}'); pk(B); pk('n');                      // difesa in (300,700)
+  field(800, 300); R('UI.P={k:"pl1"}'); pk(A);
+  field(300, 700); R('UI.P={k:"d1"}'); pk(B);                      // difesa in (300,700)
   field(100, 100);                                                          // un tocco qualunque: non deve spostare il disco
   assert.equal(ui().x, null); assert.deepEqual(J('trkHold(G()).from'), [300, 700]);
   assert.match(R('trkCard(G())'), /data-a="av_mv"/);                        // il comando c'è, ma non è il comportamento di base
@@ -556,8 +556,8 @@ test('dentro la end zone che attacchiamo non si passa: chi riceve lì ha segnato
   assert.deepEqual(J('trkHold(G()).from'), [819, 500]); assert.equal(cur().events.length, 0);
   // 2) difesa DENTRO la end zone che attacchiamo: il disco riparte dalla linea di meta
   live({ type: 'D' });
-  field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in');
-  field(900, 600); R('UI.P={k:"d1"}'); pk(B); pk('n');                         // difesa a x = 900 (dentro la meta)
+  field(800, 300); R('UI.P={k:"pl1"}'); pk(A);
+  field(900, 600); R('UI.P={k:"d1"}'); pk(B);                         // difesa a x = 900 (dentro la meta)
   const gx = R('trkGoalX(G())'); assert.equal(gx, 819);
   assert.deepEqual(J('trkHold(G()).from'), [819, 600]); assert.equal(J('trkHold(G()).d.ez'), true);
   assert.match(R('trkCard(G())'), /Disco recuperato dentro la end zone che attacchiamo: si riparte dalla linea di meta/);
@@ -565,7 +565,7 @@ test('dentro la end zone che attacchiamo non si passa: chi riceve lì ha segnato
   assert.deepEqual(thr()[0].s, [819, 600]); assert.deepEqual(thr()[0].e, [600, 600]);                  // il lancio parte dalla linea, non da dentro la meta
   assert.deepEqual(J('trkIssues(G().cur,G())'), []);
   // 3) un recupero fuori dalla meta non cambia
-  live({ type: 'D' }); field(800, 300); R('UI.P={k:"pl1"}'); pk(A); pk('in'); field(500, 500); R('UI.P={k:"d1"}'); pk(B); pk('n');
+  live({ type: 'D' }); field(800, 300); R('UI.P={k:"pl1"}'); pk(A); field(500, 500); R('UI.P={k:"d1"}'); pk(B);
   assert.deepEqual(J('trkHold(G()).from'), [500, 500]); assert.equal(J('trkHold(G()).d.ez'), false);
   // 4) dati già scritti con un passaggio da/dentro la end zone: si segnala (non si cambia nulla)
   const p = { players: [], field: [], type: 'O', ra: 0, events: [{ t: 'ps', f: A, r: B, c: R('trkEnc([700,500,900,500])'), q: 1 }, { t: 'ps', r: C, c: R('trkEnc([700,500])'), q: 2 }, { t: 'goal', s: D, a: C, k: 'n', c: R('trkEnc([950,500])'), q: 3 }] };

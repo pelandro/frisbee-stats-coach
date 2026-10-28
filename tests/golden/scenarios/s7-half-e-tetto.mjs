@@ -10,14 +10,14 @@ export default {
   async run(h) {
     const [A, B] = ['p1', 'p2'];
     const start = async () => { await h.act('tog', A); await h.act('tog', B); await h.act('start'); };
-    const goal = async () => { await h.act('goal'); await h.act('pick', A); await h.act('pick', B); await h.act('pick', 'n'); await h.tick(20000); };
-    const pull = async () => { await h.act('pull'); await h.act('pick', A); await h.act('pick', 'in'); };
-    const breakGoal = async () => { await pull(); await h.act('def'); await h.act('pick', B); await h.act('pick', 'n'); await goal(); };
+    const goal = async () => { await h.act('goal'); await h.act('pick', A); await h.act('pick', B); await h.tick(20000); };
+    const pull = async () => { await h.act('pull'); await h.act('pick', A); };
+    const breakGoal = async () => { await pull(); await h.act('def'); await h.act('pick', B); await goal(); };
     const them = async () => { await pull(); await h.act('them'); await h.tick(20000); };
     await h.snap('inizio');
     await start(); await goal(); await h.snap('1-0');                       // meta 1 (attacco): goal
     await start(); await them(); await h.snap('1-1');                       // meta 2 (difesa): subita
-    await start(); await h.act('to'); await h.act('pick', A); await h.act('pick', 'l'); await h.act('pick', 'n'); await h.act('def'); await h.act('pick', B); await h.act('pick', 'n'); await h.act('to'); await h.act('pick', A); await h.act('pick', 'p'); await h.act('pick', 'n'); await h.act('them'); await h.tick(20000); await h.snap('1-2'); // meta 3 (attacco): errori e subita
+    await start(); await h.act('to'); await h.act('popt', 'tk:l'); await h.act('pick', A); await h.act('def'); await h.act('pick', B); await h.act('to'); await h.act('popt', 'tk:p'); await h.act('pick', A); await h.act('them'); await h.tick(20000); await h.snap('1-2'); // meta 3 (attacco): errori e subita
     await start(); await goal(); await h.snap('2-2');                       // meta 4 (attacco)
     await start(); await them(); await h.snap('2-3-half-automatico');      // meta 5: 3° gol avversario → half
     await h.act('half'); await h.snap('half-annullato'); await h.act('half'); await h.snap('half-ripristinato');
@@ -25,7 +25,7 @@ export default {
     await start(); await breakGoal(); await h.snap('4-3');                  // meta 7
     await start(); await breakGoal(); await h.snap('5-3-tetto-raggiunto');  // meta 8 → 5: tetto
     await h.act('start'); await h.snap('start-bloccato-dal-tetto');
-    await h.act('undo'); await h.snap('annulla-oltre-il-tetto'); await h.act('goal'); await h.act('pick', A); await h.act('pick', B); await h.act('pick', 'n');
+    await h.act('undo'); await h.snap('annulla-oltre-il-tetto'); await h.act('goal'); await h.act('pick', A); await h.act('pick', B);
     await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.snap('partita-finita');
     await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('open', 'filt'); await h.act('per', 'h1'); await h.snap('stat-1-half'); await h.act('per', 'h2'); await h.snap('stat-2-half'); await h.act('per', 'all');
 

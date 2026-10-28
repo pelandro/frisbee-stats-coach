@@ -246,7 +246,17 @@
 </div>
 <div class="lvC">
 <div class="card">
-<div class="pt">🩹 #7 Giulia → #8 Hugo</div>
+<div class="pt pte">
+<span>🩹 #7 Giulia → #8 Hugo</span>
+<button class="evx icon-only" data-a="lve" data-i="0" aria-label="Correggi questo evento">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M16.5 3.5l4 4L8 20H4v-4z">
+</path>
+<path d="M13.5 6.5l4 4">
+</path>
+</svg>
+</button>
+</div>
 </div>
 </div>
 </div>
@@ -287,7 +297,19 @@
 <button data-a="endg" class="big mt16 endb">Termina partita</button>
 <div class="modal in" data-a="close">
 <div class="sheet" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht" tabindex="-1">
-<h3 id="sht">Turnover: chi è il giocatore coinvolto? (lanciatore)</h3>
+<h3 id="sht">Turnover: tipo e giocatore coinvolto (lanciatore)</h3>
+<div class="mu fs12 mt4">Tipo di turnover</div>
+<div class="chips pop" role="group" aria-label="Tipo di turnover">
+<button class="chip alt" data-a="popt" data-v="tk:l" aria-pressed="false">Errore di lancio</button>
+<button class="chip alt" data-a="popt" data-v="tk:i" aria-pressed="false">Intercetto avversario</button>
+<button class="chip alt" data-a="popt" data-v="tk:p" aria-pressed="false">Errore di presa</button>
+<button class="chip alt" data-a="popt" data-v="tk:s" aria-pressed="false">Stall out</button>
+</div>
+<div class="mu fs12 mt4">Dove (facoltativo)</div>
+<div class="chips pop" role="group" aria-label="Dove (facoltativo)">
+<button class="chip alt" data-a="popt" data-v="tw:c" aria-pressed="false">Centro campo</button>
+<button class="chip alt" data-a="popt" data-v="tw:m" aria-pressed="false">In meta</button>
+</div>
 <div class="grid">
 <button data-a="pick" data-v="p1">#1 Anna</button>
 <button data-a="pick" data-v="p2">#2 Bruno</button>

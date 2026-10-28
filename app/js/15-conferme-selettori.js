@@ -3,6 +3,7 @@ import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {TM} from './03-stato-dati.js';
 import {allPts, evs, G, nm, poss} from './05-helper-partita.js';
+import {trkLoc} from './05a-avanzata-stato.js';
 import {score} from './06-regole-partita.js';
 import {helpHtml} from './13-aiuto.js';
 import {toast} from './21-avvisi.js';
@@ -40,27 +41,30 @@ export function focusSync(md,om){
   if(sh){sh.setAttribute('tabindex','-1');if(!sh.contains(document.activeElement)){const f=UI.CFM?sh.querySelector('.cfc'):null;try{(f||sh).focus({preventScroll:true})}catch(e){}}}}
  else if(om&&UI.FOCO){const o=UI.FOCO;UI.FOCO=null;if(typing())return;
   try{const el=document.querySelector('#app [data-a="'+o.a+'"]'+(o.v!=null?'[data-v="'+String(o.v).replace(/["\\]/g,'\\$&')+'"]':'')+(o.i!=null?'[data-i="'+o.i+'"]':''));if(el&&!el.classList.contains('swpa')&&el.focus)el.focus({preventScroll:true})}catch(e){}}}
-export function pickerHtml(g){if(UI.P.k==='help')return helpHtml();const f=UI.P.ed?allPts(g)[UI.P.ed.pi].players:(g.cur?g.cur.field:[]);let t='',o='',sub='';
- const B=(v,l)=>{const alt=['unk','team','none','back','auto'].includes(v)||(k==='to3'&&v==='n')||(k==='to1'&&v==='opp'&&!!UI.P.ed);return `<button data-a="pick" data-v="${v}"${alt?' class="alt"':''}>${l}</button>`};
+export function pickerHtml(g){if(UI.P.k==='help')return helpHtml();const f=UI.P.ed?allPts(g)[UI.P.ed.pi].players:(g.cur?g.cur.field:[]);let t='',o='',sub='',opts='';
+ /* opzioni dello stesso foglio (si scelgono prima del nome, con il valore di partenza già evidenziato): chip che non registrano niente (azione popt) */
+ const DEFP={dk:'n',ak:'n',po:'in'};   /* valori di partenza (difesa normale, passaggio normale, pull dentro): evidenziati, si cambiano con un tocco */
+ const ch=(f,lb,L)=>`<div class="mu fs12 mt4">${lb}</div><div class="chips pop" role="group" aria-label="${lb}">${L.map(([v,l])=>{const on=(UI.P[f]==null?DEFP[f]:UI.P[f])===v;return `<button class="chip ${on?'on':'alt'}" data-a="popt" data-v="${f}:${v}" aria-pressed="${on}">${l}</button>`}).join('')}</div>`;
+ const chWhere=()=>ch('tw','Dove (facoltativo)',[['c','Centro campo'],['m','In meta']]);
+ const B=(v,l)=>{const alt=['unk','team','none','back','auto'].includes(v)||(k==='to1'&&v==='opp'&&!!UI.P.ed);return `<button data-a="pick" data-v="${v}"${alt?' class="alt"':''}>${l}</button>`};
  const names=a=>a.map(i=>B(i,esc(nm(i)))).join('');
  const k=UI.P.k;
- if(k==='to1'){if(UI.P.ed){t='Turnover: chi è il giocatore coinvolto?';o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')+B('opp','Errore avversario')}else if(poss(g.cur)){t='Turnover: chi è il giocatore coinvolto? (lanciatore)';o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')}else{t='Turnover avversario';o=B('opp','Errore avversario');sub='Errore degli avversari, senza nostri giocatori'}}
- else if(k==='to2'){t='Tipo di turnover ('+esc(nm(UI.P.p))+')';o=B('l','Errore di lancio')+B('i','Intercetto avversario')+B('p','Errore di presa')+B('s','Stall out')}
+ const TK=()=>ch('tk','Tipo di turnover',[['l','Errore di lancio'],['i','Intercetto avversario'],['p','Errore di presa'],['s','Stall out']])+chWhere()+(UI.P.hint?'<p class="red mt4">Scegli prima il tipo di turnover, poi tocca il giocatore.</p>':'');
+ if(k==='to1'){if(UI.P.ed){t='Turnover: tipo e giocatore coinvolto';opts=TK();o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')+B('opp','Errore avversario')}else if(poss(g.cur)){t='Turnover: tipo e giocatore coinvolto (lanciatore)';opts=TK();o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')}else{t='Turnover avversario';o=B('opp','Errore avversario');sub='Errore degli avversari, senza nostri giocatori'}}
+ else if(k==='to2'){t='Tipo di turnover ('+esc(nm(UI.P.p))+')';if(!trkLoc(g))opts=chWhere();o=B('l','Errore di lancio')+B('i','Intercetto avversario')+B('p','Errore di presa')+B('s','Stall out')}
  else if(k==='to2r'){t='Chi ha lasciato cadere il disco?';o=names(f.filter(i=>i!==UI.P.p))+B('team','Non attribuibile')+B('unk','Non ricordo');sub='Errore di presa: il turnover va a chi doveva prendere il disco'}
  else if(k==='ps1'){t='Passaggio: chi riceve?';o=names(f)+B('unk','Non ricordo')}
  else if(k==='ps2'){t='Passaggio a '+esc(nm(UI.P.r))+': chi lancia?';o=B('auto','Come il ricevitore precedente')+names(f.filter(i=>i!==UI.P.r))+B('unk','Non ricordo');sub='Di solito è chi ha ricevuto il passaggio prima'}
- else if(k==='to3'){t='Dove è avvenuto il turnover?';o=B('c','Centro campo')+B('m','In meta')+B('n','Salta')}
  else if(k==='cal'){t=UI.P.s==='unk'?'Confermi il Callahan?':'Confermi il Callahan di '+esc(nm(UI.P.s))+'?';o=B('ok','Sì, Callahan')+B('back','Cambia giocatore');sub='Senza disco vale solo come Callahan'}
  else if(k==='g1'){t=(UI.P.ed||poss(g.cur))?'Chi ha segnato?':'Callahan: chi ha segnato?';o=names(f)+B('unk','Non ricordo')}
- else if(k==='g2'){t='Assist di chi?';o=names(f.filter(i=>i!==UI.P.s))+B('unk','Non ricordo')+(UI.P.ed?B('none','Nessun assist (Callahan)'):'')}
  else if(k==='g3'){t='Tipo di assist ('+esc(nm(UI.P.a))+')';o=B('n','Passaggio normale')+B('s','Sparo')}
+ else if(k==='g2'){t='Assist di chi?';opts=ch('ak','Tipo di assist',[['n','Passaggio normale'],['s','Sparo']]);o=names(f.filter(i=>i!==UI.P.s))+B('unk','Non ricordo')+(UI.P.ed?B('none','Nessun assist (Callahan)'):'')}
  else if(k==='pl1'){t='Chi ha fatto il pull?';const c=UI.P.ed?allPts(g)[UI.P.ed.pi]:g.cur,mj=c&&c.maj,el=mj?f.filter(i=>gOf(i)===mj):f;
+  opts=ch('po','Dove è finito il disco',[['in','Dentro il campo'],['out','Fuori dal campo']]);
   if(mj&&el.length){t='Chi ha fatto il pull? ('+(mj==='M'?'uomini':'donne')+')';o=names(el)+B('unk','Non ricordo');sub='Solo giocatori della maggioranza'}else o=names(f)+B('unk','Non ricordo')}
- else if(k==='pl2'){t=UI.P.p==='unk'?'Pull: dove è finito?':'Pull di '+esc(nm(UI.P.p));o=B('in','Dentro il campo')+B('out','Fuori dal campo')}
- else if(k==='d1'){t='Difesa: chi?';o=names(f)+B('unk','Non ricordo')}
- else if(k==='d2'){t='Tipo di difesa ('+esc(nm(UI.P.p))+')';o=B('n','Difesa normale')+B('t','Difesa in tuffo')+B('s','Stall out')}
+ else if(k==='d1'){t='Difesa: tipo e giocatore';opts=ch('dk','Tipo di difesa',[['n','Normale'],['t','In tuffo'],['s','Stall out']]);o=names(f)+B('unk','Non ricordo')}
  else if(k==='in1'){t='Infortunio: chi esce?';o=names(f)}
  else if(k==='in2'){const bench=g.roster.map(p=>p.id).filter(i=>UI.P.ed?i!==UI.P.o:(!f.includes(i)&&!evs(g.cur,'inj').some(e=>e.o===i)));t='Chi entra al posto di '+esc(nm(UI.P.o))+'?';o=bench.length?names(bench):'<p class="mu">Nessun giocatore disponibile.</p>'}
  else if(k==='mk'){const pt=allPts(g)[UI.P.i]||{},l=(pt.marks||{})[UI.P.s]||[];t=esc(nm(UI.P.s))+' – meta '+(UI.P.i+1);
   o=`<div class="row gfull"><span class="fx3">⭐ Giocate spettacolari</span><button data-a="mkd" data-v="star">−</button><b class="tac">${cnt(l,'star')}</b><button data-a="mku" data-v="star">+</button></div><div class="row gfull"><span class="fx3">💀 Dio porco</span><button data-a="mkd" data-v="skull">−</button><b class="tac">${cnt(l,'skull')}</b><button data-a="mku" data-v="skull">+</button></div>`}
- return `<div class="modal" data-a="close"><div class="sheet" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht"><h3 id="sht">${t}</h3>${sub?`<p class="mu sbt">${sub}</p>`:''}<div class="grid">${o}</div><div style="height:8px"></div><button class="big" data-a="close">${k==='mk'?'Fatto':'Annulla'}</button></div></div>`}
+ return `<div class="modal" data-a="close"><div class="sheet" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht"><h3 id="sht">${t}</h3>${sub?`<p class="mu sbt">${sub}</p>`:''}${opts}<div class="grid">${o}</div><div style="height:8px"></div><button class="big" data-a="close">${k==='mk'?'Fatto':'Annulla'}</button></div></div>`}
