@@ -54,7 +54,7 @@ document.addEventListener('click',ev=>{
  const fx0=fxN(g);
  preTap(b);
  UI.NAV=['opg','evo','newg','pl','ed','nfc'].includes(a)?'push':['back','evx','nfx','plx','edx'].includes(a)?'pop':a==='tab'&&v!==S.tab?'fade':null;if(a==='tab'&&v===S.tab)UI.NAVSM=true;
- if(UI.P&&!['pick','close','mku','mkd'].includes(a))UI.P=null;
+ if(UI.P&&!['pick','popt','close','mku','mkd'].includes(a))UI.P=null;
  if(UI.SHEET&&!SHEETKEEP.includes(a))UI.SHEET=null;
  if(S.nf){const i=document.getElementById('nn');if(i)S.nf.name=i.value;}
  if(['tab','back','opg','evo','evx','newg','nfx','nfc','pl','plx','tmsel','tmnew','tmdel','tmrm','tmadd'].includes(a))Object.keys(DRAFT).forEach(k=>delete DRAFT[k]);
@@ -191,6 +191,7 @@ document.addEventListener('click',ev=>{
   else if(a==='close')UI.P=null;
   else if(a==='help')UI.P={k:'help'};
   else if(a==='pick')pick(g,v);
+  else if(a==='popt'){const q=String(v).split(':');if(UI.P&&['dk','ak','po','tk','tw'].includes(q[0])){UI.P[q[0]]=q[0]==='tw'&&UI.P.tw===q[1]?'':q[1];delete UI.P.hint}}   /* opzione dello stesso foglio (tipo, dove, sparo, dentro/fuori): non registra niente */
   else if(a==='mk')UI.P={k:'mk',i:+b.dataset.i,s:v};
   else if(a==='tmo'){if(tmoCan(g,v,g.points.length)&&tmoOk(g,v))g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length)})}
   else if(a==='tmundo')g.tos.pop();

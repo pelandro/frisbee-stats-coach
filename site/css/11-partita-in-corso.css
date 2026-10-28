@@ -25,3 +25,37 @@
 .lvX .xs::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
 /* timeout: il contatore resta leggibile anche quando il pulsante è spento (il motivo compare toccandolo) */
 button[data-a=tmo].off{opacity:.62}
+
+/* ---- registrazione semplice su TELEFONO: Goal, Turnover, Difesa, Meta subita e Annulla stanno IN BASSO, a portata di pollice, sopra la barra delle schede.
+   Il blocco va in fondo alla colonna (order) così resta agganciato al bordo basso mentre la meta e i giocatori scorrono sopra. Su iPad e schermi larghi vedi sotto. ---- */
+@media (max-width:699px){
+ .live:not(.av) .lvR{display:block;order:9;position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:7;margin:var(--sp-3) calc(var(--sp-1) * -1) 0;padding:var(--sp-2);border-radius:var(--r-l);background:var(--glass);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
+ .live:not(.av) .lvB .big{min-height:52px}
+ .live:not(.av) .lvB .row{margin-bottom:var(--sp-2)}
+ .live:not(.av) .lvD .row>button{min-height:46px}
+}
+
+/* ---- bersagli di tocco della registrazione: almeno 44 pt (Uomo/Zona, nomi in campo per ⭐ e 💀, scelta attacco/difesa) ---- */
+.live .seg button,.live .card .seg button,.lvE .chips .chip{min-height:44px}
+.row.segc>button[data-a=typ]{min-height:44px}
+
+/* ---- eventi della meta in corso: ✏ per correggere subito (bersaglio da 44 pt) ---- */
+.pte{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.pte>span{min-width:0}
+.evx{position:relative;flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:var(--r-full);font-size:var(--fs-body)}
+.evx::after{content:"";position:absolute;inset:-4px}
+
+/* ---- iPad e schermi grandi (registrazione semplice), in verticale e in orizzontale: si usa tutta la larghezza. A sinistra la meta, i timeout e gli eventi; a destra i comandi, grandi, e sotto i giocatori in campo ---- */
+@media (min-width:700px){
+ .live:not(.av){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"a r" "t r" "c e";grid-template-rows:auto auto 1fr;column-gap:var(--sp-5)}
+ .live:not(.av) .lvB .big{min-height:84px;font-size:var(--fs-t3)}
+ .live:not(.av) .lvB .row{margin-bottom:var(--sp-3);gap:var(--sp-3)}
+ .live:not(.av) .lvD .row>button{min-height:60px;font-size:var(--fs-body)}
+ .live:not(.av) .lvE{margin-top:0}
+ .live:not(.av) .lvE .chips .chip{min-height:52px;font-size:var(--fs-body)}
+ .live:not(.av) .lvA .lvX .xs{min-height:48px;font-size:var(--fs-sub)}
+}
+@media (min-width:900px) and (orientation:landscape){.live:not(.av) .lvB .big{min-height:96px}}
+@media (min-width:1100px) and (orientation:landscape){
+ body:has(.live:not(.av)){padding-left:max(24px,calc(12px + env(safe-area-inset-left,0px)),calc((100vw - 1480px)/2));padding-right:max(24px,calc(12px + env(safe-area-inset-right,0px)),calc((100vw - 1480px)/2))}
+}

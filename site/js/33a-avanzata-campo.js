@@ -62,7 +62,7 @@ export function trkCard(g) {
     : !k.us ? 'Disco avversario: se lo recuperate, tocca il campo dove succede (facoltativo), poi «Difesa» o «Turnover»'
     : !k.tr ? 'Possesso già iniziato prima di passare alla registrazione avanzata: i passaggi di questo possesso non si registrano. Dal prossimo sì.'
     : ok && !T.ch && T.x && trkZona(g, T.x[0]) === 'att' ? '🎯 End zone avversaria: tocca chi ha segnato'
-    : ok && T.ch ? '✎ Correzione: tocca chi ha il disco'
+    : ok && T.ch ? '✎ Tocca chi ha il disco adesso. Se hai perso dei passaggi, restano non registrati: non vengono inventati'
     : ok && T.mv ? '✥ Tocca sul campo dove si trova ora il disco'
     : k.h ? (T.x ? 'Il passaggio parte dal disco e arriva al mirino: tocca chi riceve' : 'Tocca il punto sul campo (facoltativo) e chi riceve il disco')
     : ok && k.d.ez && !k.h && !T.x && !T.ch ? 'Disco recuperato dentro la end zone che attacchiamo: si riparte dalla linea di meta (non si passa da dentro). Tocca chi lo ha preso'

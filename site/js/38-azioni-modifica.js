@@ -14,6 +14,10 @@ import {tmoCan, tmoH} from './29-regole-varie.js';
 import {fromISO} from './30-icone-navigazione.js';
 import {haptic} from './31-effetti.js';
 import {putEv, retype} from './36-regole-modifica.js';
+/* il foglio per correggere un evento (dalla modifica della meta o subito dalla partita): stesso foglio della registrazione, con tipo, «dove», sparo e dentro/fuori già come nell'evento, così cambiando solo il giocatore il resto non si perde */
+function editPicker(e,pi,i){const P={k:e.t==='to'?'to1':e.t==='goal'?'g1':e.t==='pull'?'pl1':e.t==='inj'?'in1':e.t==='ps'?'ps1':'d1',ed:{pi,ei:i}};
+ if(e.t==='to')Object.assign(P,{tk:e.k||undefined,tw:e.loc||''});else if(e.t==='def')P.dk=e.k||'n';else if(e.t==='goal')P.ak=e.k==='s'?'s':'n';else if(e.t==='pull')P.po=e.out?'out':'in';
+ return P}
 export function act2(b){
  const a=b.dataset.a,v=b.dataset.v,g=S.gid?G():null,i=b.dataset.i!=null?+b.dataset.i:null;
  if((a==='pl'&&!UI.PLY)||(a==='ed'&&UI.ED===null))UI.BACKY=window.scrollY;
@@ -35,7 +39,8 @@ export function act2(b){
   else if(p&&a==='edel'){const e=p.events[i];if(e&&!(isEnd(p)&&i===p.events.length-1)){const ps=JSON.stringify(p),nm0=EVN[e.t]||['Evento',0];if(e.t==='inj'&&p===g.cur){p.field=p.field.map(x=>x===e.i?e.o:x);if(e.n)p.players=p.players.filter(x=>x!==e.i)}p.events.splice(i,1);trkShift(p,i,-1);haptic(1);toast(nm0[0]+(nm0[1]?' eliminata':' eliminato'),{undo:()=>{const o=JSON.parse(ps);Object.keys(p).forEach(k=>delete p[k]);Object.assign(p,o)}})}}
   else if(p&&a==='eup'){if(i>0){const t=p.events[i-1];p.events[i-1]=p.events[i];p.events[i]=t}}
   else if(p&&a==='edown'){const lim=isEnd(p)?p.events.length-2:p.events.length-1;if(i<lim){const t=p.events[i+1];p.events[i+1]=p.events[i];p.events[i]=t}}
-  else if(p&&a==='eedit'){const e=p.events[i];UI.P={k:e.t==='to'?'to1':e.t==='goal'?'g1':e.t==='pull'?'pl1':e.t==='inj'?'in1':e.t==='ps'?'ps1':'d1',ed:{pi:UI.ED,ei:i}}}
+  else if(p&&a==='eedit')UI.P=editPicker(p.events[i],UI.ED,i);
+  else if(a==='lve'&&g&&g.cur&&g.cur.events[i]&&g.cur.events[i].t!=='opp')UI.P=editPicker(g.cur.events[i],g.points.length,i);   /* correzione immediata dalla partita: la meta in corso è l'ultima di allPts */
   else if(p&&a==='eadd'){const ed={pi:UI.ED,ei:-1};if(v==='opp')putEv(p,ed,{t:'opp'});else UI.P={k:v==='to'?'to1':v==='def'?'d1':v==='inj'?'in1':v==='ps'?'ps1':'pl1',ed}}
   else if(p&&a==='eres'){if(v==='them'&&sc(p)){p.events[p.events.length-1]={t:'them'};retype(g)}else if(v==='goal'&&!sc(p))UI.P={k:'g1',ed:{pi:UI.ED,ei:p.events.length-1}}}
   else if(p&&a==='epdel')UI.CFM=mkCfm('epdel',UI.ED);

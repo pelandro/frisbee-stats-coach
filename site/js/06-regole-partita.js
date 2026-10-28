@@ -18,20 +18,19 @@ export function undo(g){
 }
 export function pick(g,v){if(!UI.P||UI.P.k==='mk'||UI.P.k==='help')return;const k=UI.P.k,ed=UI.P.ed,c=ed?allPts(g)[ed.pi]:g.cur;if(!c){UI.P=null;return}
  const nx=o=>{UI.P=Object.assign({ed},o)};
- const tp=(p,kd)=>{const l=ed?null:trkLoc(g);if(l)fin(Object.assign({t:'to',p,k:kd},{loc:l}));else nx({k:'to3',p,kd})};
+ /* turnover: il «dove» viene dal punto toccato sul campo (avanzata) oppure dalla scelta facoltativa sullo stesso foglio (tw); mai chiesto in un passo a parte */
+ const tp=(p,kd)=>{const l=(!ed&&trkLoc(g))||UI.P.tw||null;fin(Object.assign({t:'to',p,k:kd},l?{loc:l}:{}))};
  const fin=ev=>{if(ed){const was=isEnd(c)?sc(c):null;putEv(c,ed,ev);const now=isEnd(c)?sc(c):null;if(was!==now)retype(g);UI.P=null}else{c.events.push(ev);UI.P=null;if(ev.t==='goal')endCheck(g)}};
- if(k==='to1'){if(v==='opp')fin({t:'opp'});else if(v==='team'||v==='unk')tp(v,null);else nx({k:'to2',p:v})}
- else if(k==='to2'){if(UI.P.av&&v==='p')nx({k:'to2r',p:UI.P.p});else tp(UI.P.p,v)}
+ /* un solo foglio per evento: le opzioni (tipo, dove, sparo, dentro/fuori) si scelgono PRIMA di toccare il nome, con il valore di partenza già evidenziato; il nome registra */
+ if(k==='to1'){if(v==='opp')fin({t:'opp'});else if(v==='team'||v==='unk')tp(v,null);else if(!UI.P.tk){UI.P.hint=1;return}else tp(v,UI.P.tk)}
+ else if(k==='to2'){if(UI.P.av&&v==='p')nx({k:'to2r',p:UI.P.p,tw:UI.P.tw});else tp(UI.P.p,v)}
  else if(k==='to2r')tp(v,'p');
- else if(k==='to3')fin(Object.assign({t:'to',p:UI.P.p,k:UI.P.kd},v==='c'||v==='m'?{loc:v}:{}));
- else if(k==='g1'){if(ed||poss(c)){const h=ed?null:trkAssist(g,v);if(h&&trkSparo(g))fin({t:'goal',s:v,a:h,k:'s'});else if(h)nx({k:'g3',s:v,a:h});else nx({k:'g2',s:v})}else nx({k:'cal',s:v})}
+ else if(k==='g1'){if(ed||poss(c)){const h=ed?null:trkAssist(g,v);if(h&&trkSparo(g))fin({t:'goal',s:v,a:h,k:'s'});else if(h)nx({k:'g3',s:v,a:h});else nx({k:'g2',s:v,ak:UI.P.ak})}else nx({k:'cal',s:v})}
  else if(k==='cal'){if(v==='ok')fin({t:'goal',s:UI.P.s,a:null,k:null});else nx({k:'g1'})}
- else if(k==='g2'){if(v==='none')fin({t:'goal',s:UI.P.s,a:null,k:null});else if(v==='unk')fin({t:'goal',s:UI.P.s,a:'unk',k:null});else nx({k:'g3',s:UI.P.s,a:v})}
- else if(k==='g3')fin({t:'goal',s:UI.P.s,a:UI.P.a,k:v});
- else if(k==='pl1')nx({k:'pl2',p:v});
- else if(k==='pl2')fin({t:'pull',p:UI.P.p,out:v==='out'});
- else if(k==='d1'){if(v==='unk')fin({t:'def',p:'unk',k:null});else nx({k:'d2',p:v})}
- else if(k==='d2')fin({t:'def',p:UI.P.p,k:v});
+ else if(k==='g2'){if(v==='none')fin({t:'goal',s:UI.P.s,a:null,k:null});else if(v==='unk')fin({t:'goal',s:UI.P.s,a:'unk',k:null});else fin({t:'goal',s:UI.P.s,a:v,k:UI.P.ak==='s'?'s':'n'})}
+ else if(k==='g3')fin({t:'goal',s:UI.P.s,a:UI.P.a,k:v});   /* con il portatore noto (avanzata) il tipo di assist si sceglie qui, a meno che non lo decida la distanza (trkSparo) */
+ else if(k==='pl1')fin({t:'pull',p:v,out:UI.P.po==='out'});
+ else if(k==='d1')fin(v==='unk'?{t:'def',p:'unk',k:null}:{t:'def',p:v,k:['t','s'].includes(UI.P.dk)?UI.P.dk:'n'});
  else if(k==='ps1')nx({k:'ps2',r:v});
  else if(k==='ps2'){const e=Object.assign({t:'ps',r:UI.P.r},v==='auto'?{}:{f:v});if(ed&&ed.ei<0)trkId(g,e);fin(e)}
  else if(k==='in1')nx({k:'in2',o:v});
