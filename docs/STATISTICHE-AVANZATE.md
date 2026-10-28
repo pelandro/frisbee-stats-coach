@@ -140,3 +140,25 @@ Codice: `27g-avanzata-esporta.js` (funzioni pure), `33c-analisi-azioni.js` (azio
 Dentro la end zone che attacchiamo **non si passa**: chi riceve lì ha segnato (il tocco sul campo in quella zona avvia sempre la meta). Di conseguenza:
 - un disco **recuperato** (difesa o errore avversario) dentro quella end zone si rimette in gioco dalla **linea di meta**: il primo lancio parte da lì (`trkGoalX`/`trkRecov`; il punto registrato della difesa non cambia), e lo stesso vale per un portatore scelto a mano con «Chi ha il disco?»;
 - un `ps` che arriva, o un lancio che parte, dentro la end zone che attacchiamo è segnalato come incoerente nei controlli di «Modifica meta».
+
+## Riepilogo in tre domande (revisione P2)
+Il Riepilogo (partita, evento, Generali) è organizzato in tre domande. Nessuna formula esistente è cambiata; le definizioni nuove sono in fondo. Tutto si calcola anche in registrazione semplice (le mete concluse bastano) e sui dati storici.
+
+| Domanda | Numero | Formula | Note |
+|---|---|---|---|
+| Come abbiamo attaccato? | Hold | mete segnate partendo in attacco / mete partite in attacco | come prima |
+| | Clean hold | hold senza alcun turnover / hold | come prima |
+| | Efficienza offensiva | possessi nostri chiusi in goal / possessi nostri | **nuovo**, vedi sotto |
+| | Contro uomo / contro zona | tabella già esistente, ora in una riga che si apre | |
+| Come abbiamo difeso? | Break | mete segnate partendo in difesa / mete partite in difesa | come prima |
+| | Break chance convertite | break / occasioni di break (dischi recuperati nelle mete partite in difesa) | come prima |
+| | Recuperi trasformati in goal | recuperi chiusi in goal / tutti i recuperi (anche dopo un nostro turnover) | **nuovo** |
+| | A uomo / a zona | tabella già esistente, in una riga che si apre | |
+| Dove abbiamo perso efficienza? | Possessi non convertiti | possessi nostri − possessi chiusi in goal (= finiti in turnover) | **nuovo**, su possessi nostri |
+| | Mete con recupero non segnate | mete partite in difesa con almeno un recupero, senza goal | **nuovo**; conta mete, non singole occasioni |
+| | Turnover per tipo | lancio / intercetto / presa / stall out, sul totale dei turnover | come prima |
+| | Dove perdiamo il disco | centro campo / in meta, solo se indicato | in una riga che si apre |
+
+**Possesso** (derivato dagli eventi delle sole mete concluse, `possNums` in `07-statistiche.js`): comincia quando una meta parte in attacco, quando recuperiamo il disco (difesa o errore avversario) o quando segniamo senza che risulti un possesso già aperto (Callahan); finisce con un goal nostro o con un nostro turnover. Un possesso non si salva: si ricostruisce. Il **recupero** è l'inizio di un possesso non dovuto a un pull/meta in attacco. Una meta subita o un turnover dell'avversario senza nostro evento non apre possessi.
+
+**Campione:** sotto 5 mete (in attacco o in difesa) compare «Pochi dati: N mete…». I denominatori sono sempre scritti sotto il numero («7 su 11»). «Turnover per meta» e «Difese per meta» restano in Analisi; «Cosa è cambiato» e Andamento restano nel Riepilogo.

@@ -1,5 +1,5 @@
 /* ---- Statistiche su tre livelli: Riepilogo · Analisi · Dettagli ----
-   Ogni numero ha UNA casa. Riepilogo = sei numeri chiave, l'andamento, cosa è cambiato e il confronto uomo/zona in breve. Analisi = una sezione alla volta:
+   Ogni numero ha UNA casa. Riepilogo = tre domande (come abbiamo attaccato, come abbiamo difeso, dove abbiamo perso efficienza) con il confronto uomo/zona in righe che si aprono, cosa è cambiato e l'andamento. Analisi = una sezione alla volta:
    Attacco e Difesa (le percentuali complete e le loro definizioni), Giocatori (confronto, Mixed per genere), Zona (confronto completo), Turnover (tipi, dove, half),
    Passaggi (schede dei passaggi, mappe di calore, play-by-play). Dettagli = tabelle complete (squadra, giocatori, avanzate), linee, cronologia, esportazioni (vedi statsHtml e allHtml).
    I numeri sono quelli del resto dell'app (teamNums, cmpData…): qui si sceglie solo dove mostrarli.
@@ -8,7 +8,7 @@ import {OPEN} from './26-filtri.js';
 import {UI} from './00a-stato.js';
 import {dec} from './01-util.js';
 import {isEnd, pct, sc} from './05-helper-partita.js';
-import {teamNums} from './07-statistiche.js';
+import {possNums, teamNums} from './07-statistiche.js';
 import {chW, tsg} from './08-vista-home.js';
 import {seasonHtml} from './18-vista-andamento.js';
 import {cmpHtml, cvDen, genCard, locData, locHtml} from './27-statistiche-avanzate.js';
@@ -79,11 +79,6 @@ function zoneTable(Z, kind) {
     att ? zrow('Hold', cell(x.hold, x.no), cell(y.hold, y.no)) : zrow('Break', cell(x.brk, x.nd), cell(y.brk, y.nd))].join('');
   return {low: nx < LOW || ny < LOW, h: `<b>${att ? 'Il nostro attacco' : 'La nostra difesa'}</b><div class="wrap mt6 mb12"><table class="cmp"><tr><th></th><th>${att ? 'Vs uomo' : 'A uomo'}</th><th>${att ? 'Vs zona' : 'A zona'}</th></tr>${rows}</table></div>`};
 }
-/* il confronto in breve (Riepilogo): attacco e difesa in un'unica scheda, con un solo avviso sul campione */
-function zoneCard(Z) {
-  const T = [zoneTable(Z, 'a'), zoneTable(Z, 'd')].filter(Boolean);
-  return T.length ? `<div class="card">${T.map(t => t.h).join('')}${T.some(t => t.low) ? `<div class="mu fs12"><b>Meno di ${LOW} mete in una delle due colonne</b>: con una meta in più i numeri possono cambiare molto.</div>` : ''}</div>` : '';
-}
 
 /* ---- cosa è cambiato: due periodi a confronto (1° e 2° half; oppure ultima partita e quelle prima) ----
    Per ogni misura: i due valori, ognuno con il suo «x su N», e la differenza. Ordine: dalla variazione relativa più grande. Niente soglie né giudizi. */
@@ -119,15 +114,23 @@ function changesHtml(b, agg) {
 
 /* ---- Riepilogo ---- */
 /* b = partita (o somma di più partite) già filtrata · nc = come b ma senza il filtro uomo/zona (per il confronto) · agg = true per le statistiche generali */
+/* Riepilogo = tre domande. Ogni numero ha il suo «x su N»; i confronti uomo/zona e le definizioni stanno in righe che si aprono. Le statistiche dei giocatori sono in Analisi → Giocatori e in Dettagli. */
+const expand = (k, label, html) => html ? `<div class="lgr"><button class="lgb" data-a="open" data-v="${k}" aria-expanded="${!!OPEN[k]}">${label}${CHD}</button></div>${OPEN[k] ? `<div class="mt6">${html}</div>` : ''}` : '';
+const lowNote = (x, where) => x > 0 && x < LOW ? `<div class="mu fs12 hint mt8"><b>Pochi dati: ${mete(x)} ${where}</b> (meno di ${LOW}). Con una meta in più i numeri possono cambiare molto.</div>` : '';
+function zoneBlock(Z, kind, key) {
+  const t = zoneTable(Z, kind);
+  return t ? expand(key, kind === 'a' ? 'Contro uomo e contro zona' : 'A uomo e a zona', t.h + (t.low ? `<div class="mu fs12"><b>Meno di ${LOW} mete in una delle due colonne</b>: con una meta in più i numeri possono cambiare molto.</div>` : '')) : '';
+}
 export function lvSummary(b, nc, agg) {
   const n = teamNums(b), m = n.no + n.nd;
   if (!m) return `<div class="card"><div class="mu">Nessuna meta in questa selezione: togli il filtro o registra una meta.</div></div>`;
-  const kp = kpi('Hold', n.hold, n.no) + kpi('Break', n.brk, n.nd) + kpi('Clean hold', n.cl, n.hold) + kpi('Break chance convertite', n.brk, n.bc) + per('Turnover per meta', n.tot, m) + per('Difese per meta', n.df, m);
-  const Z = zoneSplit(nc), zb = zoneCard(Z);
-  return `<h2 id="rsh">Numeri chiave</h2><div class="card">${tiles(kp)}<div class="mu fs12 mt8">${mete(m)} ${m === 1 ? 'giocata' : 'giocate'} (${n.no} in attacco · ${n.nd} in difesa).</div>${legend('lgk', 'Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean hold = hold senza turnover · Break chance convertite = occasioni di break trasformate in goal · Turnover per meta = i nostri turnover su tutte le mete · Difese per meta = le nostre difese su tutte le mete.')}</div>`
-    + (agg ? seasonHtml() : lvTrend(b))
+  const q = possNums(b), Z = zoneSplit(nc), lk = locData(b).k;
+  const att = `<section class="rsq"><h2 id="rsa">Come abbiamo attaccato?</h2><div class="card">${tiles(kpi('Hold', n.hold, n.no) + kpi('Clean hold', n.cl, n.hold) + kpi('Efficienza offensiva', q.go, q.np))}<div class="mu fs12 mt8">${mete(n.no)} in attacco · ${q.np} ${q.np === 1 ? 'possesso nostro' : 'possessi nostri'}, ${q.go} chiusi in goal.</div>${lowNote(n.no, 'in attacco')}${zoneBlock(Z, 'a', 'rsA')}${legend('lgk', 'Hold = mete segnate partendo in attacco · Clean hold = hold chiusi senza turnover · Efficienza offensiva = possessi nostri chiusi in goal sul totale dei possessi (un possesso comincia con il disco a inizio meta in attacco o quando lo recuperiamo, e finisce con un nostro goal o un nostro turnover): è il rovescio dei turnover per possesso.')}</div></section>`;
+  const def = `<section class="rsq"><h2 id="rsd">Come abbiamo difeso?</h2><div class="card">${tiles(kpi('Break', n.brk, n.nd) + kpi('Break chance convertite', n.brk, n.bc) + kpi('Recuperi trasformati in goal', q.recG, q.rec))}<div class="mu fs12 mt8">${mete(n.nd)} in difesa · ${q.rec} ${q.rec === 1 ? 'recupero' : 'recuperi'} del disco (${q.recDf} per difesa, ${q.recOe} per errore avversario). Difese ${n.df} (tuffo ${n.tf} · stall out ${n.sd}).</div>${lowNote(n.nd, 'in difesa')}${zoneBlock(Z, 'd', 'rsD')}${legend('lgd', 'Break = mete segnate partendo in difesa · Break chance convertite = occasioni di break (dischi recuperati in una meta partita in difesa) trasformate in goal · Recuperi trasformati in goal = di tutti i dischi recuperati (anche dopo un nostro turnover in una meta partita in attacco), quelli che sono finiti in goal.')}</div></section>`;
+  const lose = `<h2 id="rsl">Dove abbiamo perso efficienza?</h2><div class="card">${tiles(tile('Possessi non convertiti', q.np ? q.np - q.go : '–', q.np ? 'su ' + q.np + ' possessi nostri' : 'nessun dato') + tile('Mete con recupero non segnate', n.bcp ? n.bcp - n.brk : '–', n.bcp ? 'su ' + n.bcp + ' mete in difesa con un recupero' : 'nessun dato'))}${n.tot ? `<b style="display:block;margin:12px 0 4px">Turnover per tipo</b><div class="wrap"><table class="cmp"><tr><th></th><th>Turnover</th><th>Sul totale (${n.tot})</th></tr>${turnRows(n)}</table></div>` : '<div class="mu fs13 mt8">Nessun turnover registrato.</div>'}${n.tot ? expand('rsL', 'Dove perdiamo il disco', lk ? locHtml(b) : '<div class="mu fs13">Indica centro campo o meta quando registri un turnover per vedere dove si perde il disco.</div>') : ''}${legend('lgl', 'Possessi non convertiti = possessi nostri finiti in turnover · Mete con recupero non segnate = mete partite in difesa in cui abbiamo recuperato il disco almeno una volta ma non abbiamo segnato (si contano mete, non singole occasioni) · Per tipo: errore di lancio, intercetto avversario, errore di presa, stall out.')}</div>`;
+  return `<div class="rsg">${att}${def}</div>${lose}`
     + changesHtml(b, agg)
-    + (zb ? `<h2>Contro zona o contro uomo?</h2>${zb}` : '')
+    + (agg ? seasonHtml() : lvTrend(b))
     + `<div class="grid g1 mt8"><button data-a="lv" data-v="a">Apri l’Analisi</button></div>`;
 }
 

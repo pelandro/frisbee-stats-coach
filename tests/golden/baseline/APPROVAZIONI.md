@@ -2045,3 +2045,38 @@
 **Motivo:** P1: la riga Infortunio/Modifica resta sotto il campo in avanzata
 - istantanee cambiate o nuove: 1/19
 - 04_indoor-avanzata-campo
+
+## 2026-10-28 · s1-base
+**Motivo:** P2: Riepilogo riorganizzato in tre domande (attacco, difesa, dove perdiamo efficienza)
+- istantanee cambiate o nuove: 4/41
+- 21_statistiche-riepilogo, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 39_generali-riepilogo
+
+## 2026-10-28 · s12-avanzata
+**Motivo:** P2: Riepilogo riorganizzato in tre domande (attacco, difesa, dove perdiamo efficienza)
+- istantanee cambiate o nuove: 1/70
+- 55_riepilogo
+
+## 2026-10-28 · s15-archivio-compresso
+**Motivo:** P2: Riepilogo riorganizzato in tre domande (attacco, difesa, dove perdiamo efficienza)
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-10-28 · s2-mixed-live
+**Motivo:** P2: Riepilogo riorganizzato in tre domande (attacco, difesa, dove perdiamo efficienza)
+- istantanee cambiate o nuove: 1/86
+- 57_stat-riepilogo
+
+## 2026-10-28 · s3-eventi-squadre-generali
+**Motivo:** P2: Riepilogo riorganizzato in tre domande (attacco, difesa, dove perdiamo efficienza)
+- istantanee cambiate o nuove: 1/67
+- 43_generali-riepilogo
+
+## 2026-10-28 · s4-esporta-importa
+**Motivo:** P2: Riepilogo riorganizzato in tre domande (attacco, difesa, dove perdiamo efficienza)
+- istantanee cambiate o nuove: 2/29
+- 18_generali-dopo-import, 19_statistiche-dopo-import
+
+## 2026-10-28 · s6-formato-vecchio
+**Motivo:** P2: Riepilogo riorganizzato in tre domande (attacco, difesa, dove perdiamo efficienza)
+- istantanee cambiate o nuove: 2/4
+- 03_generali-migrate, 04_statistiche-partita-migrata

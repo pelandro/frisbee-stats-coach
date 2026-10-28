@@ -534,3 +534,10 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Passaggi persi (avanzata):** la correzione «Chi ha il disco» spiega che i passaggi persi restano non registrati e non vengono inventati (nessun dato nuovo: la copertura per possesso resta in P4).
 - Tastiera: G / T / D / M / P / U continuano ad aprire gli stessi fogli. Aiuto aggiornato («Registrare in fretta», «Correggere»).
 - Test: `registrazione-rapida.test.mjs` (6 test: tocchi per difesa, goal, turnover, pull, correzione immediata, preimpostazioni in modifica), `avanzata-tracking.test.mjs` adeguato al nuovo flusso, scenari golden convertiti (con `tools/schermate-play.mjs`), 6 nuovi difetti simulati rilevati (uno obsoleto tolto), 7 screenshot di riferimento aggiornati.
+
+## Revisione P2 — Riepilogo in tre domande (ramo `revisione-p2-riepilogo`, non pubblicato)
+- `lvSummary` (`27h-statistiche-livelli.js`) ora ha tre blocchi: **Come abbiamo attaccato?** (Hold, Clean hold, Efficienza offensiva, contro uomo/zona), **Come abbiamo difeso?** (Break, Break chance convertite, Recuperi trasformati in goal, difese, a uomo/zona), **Dove abbiamo perso efficienza?** (Possessi non convertiti, Mete con recupero non segnate, Turnover per tipo, dove si perde il disco). Seguono «Cosa è cambiato», Andamento e «Apri l'Analisi».
+- Nessuna statistica duplicata: le secondarie (uomo/zona, dove si perde il disco, «Come si leggono») stanno in righe che si aprono; «Turnover per meta» e «Difese per meta» generali non sono più nel Riepilogo ma restano in Analisi. Tutte le statistiche avanzate restano raggiungibili.
+- Nuova `possNums` (`07-statistiche.js`) per i possessi nostri; definizioni in `STATISTICHE-AVANZATE.md`. Nessun dato salvato in più, nessuna formula esistente cambiata.
+- Campione in evidenza («Pochi dati», «N mete in attacco · M possessi»). Schermi larghi: attacco e difesa affiancati (≥ 760 px).
+- Test: `livelli.test.mjs` riscritto con valori calcolati a mano; 4 difetti simulati (`riepilogo:`); golden: cambiano solo le istantanee del Riepilogo (12); visual: solo la schermata 10 (3 immagini).

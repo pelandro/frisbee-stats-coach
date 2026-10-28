@@ -350,3 +350,8 @@
 **Motivo:** P1: registrazione semplice con barra dei comandi in basso, riga Infortunio/Modifica nella scheda della meta, ✏ sugli eventi, bersagli da 44 pt (Uomo/Zona), layout largo; avanzata con Uomo/Zona più alto; testo dell'aiuto (06, 07, 08, 33, 34, 35, 41)
 - immagini cambiate o nuove: 21/123
 - [light] 06_partita-in-corso.png, [light] 07_aiuto.png, [light] 08_azione-live.png, [light] 33_avanzata-inizio.png, [light] 34_avanzata-passaggi.png, [light] 35_avanzata-verticale.png, [light] 41_avanzata-tipo-assist.png, [dark] 06_partita-in-corso.png, [dark] 07_aiuto.png, [dark] 08_azione-live.png, [dark] 33_avanzata-inizio.png, [dark] 34_avanzata-passaggi.png, [dark] 35_avanzata-verticale.png, [dark] 41_avanzata-tipo-assist.png, [wide] 06_partita-in-corso.png, [wide] 07_aiuto.png, [wide] 08_azione-live.png, [wide] 33_avanzata-inizio.png, [wide] 34_avanzata-passaggi.png, [wide] 35_avanzata-verticale.png, [wide] 41_avanzata-tipo-assist.png
+
+## 2026-10-28 · screenshot
+**Motivo:** P2: Riepilogo in tre domande (schermata 10)
+- immagini cambiate o nuove: 3/123
+- [light] 10_statistiche-riepilogo.png, [dark] 10_statistiche-riepilogo.png, [wide] 10_statistiche-riepilogo.png

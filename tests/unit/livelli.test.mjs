@@ -33,33 +33,66 @@ const load = g => { app.setS({ roster: ros, games: [g], events: [], teams: [], g
 const page = (lv, g = null, sec = null) => { if (g) load(g); app.ev(`UI.LV='${lv}'`); if (sec) app.ev(`UI.LVS='${sec}'`); return app.ev('statsHtml(G())'); };
 const txt = h => h.replace(/<svg[\s\S]*?<\/svg>/g, '[grafico]').replace(/<(br|\/div|\/tr|\/h2|\/p|\/button|\/small)[^>]*>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-test('Riepilogo: sei tessere con il loro denominatore, calcolate a mano; niente barre', APP_ONLY, () => {
+test('Riepilogo: tre domande (attacco, difesa, dove perdiamo efficienza), ogni tessera col suo denominatore, calcolata a mano; niente barre', APP_ONLY, () => {
   const t = txt(page('r', G()));
-  assert.match(t, /Hold 75% 3 su 4 Break 33% 1 su 3 Clean hold 67% 2 su 3 Break chance convertite 100% 1 su 1 Turnover per meta 0,57 4 in 7 mete Difese per meta 0,14 1 in 7 mete/);   // 1, 2, 4 su 4 · meta 5 su 3 · 1 e 4 sui 3 hold · c, d, a, a
-  assert.match(t, /7 mete giocate \(4 in attacco · 3 in difesa\)/);
-  const h = page('r'); assert.equal((h.match(/class="kt"/g) || []).length, 6); assert.doesNotMatch(h, /class="kpi"|class="bar"/);
-  // le definizioni stanno nella legenda, che si apre con il tasto di sempre
-  assert.doesNotMatch(h, /class='legend mu'|class="legend mu"/); app.ev('OPEN.lgk=true'); assert.match(page('r'), /Hold = mete segnate partendo in attacco/); app.ev('delete OPEN.lgk');
+  assert.match(t, /Come abbiamo attaccato\? Hold 75% 3 su 4 Clean hold 67% 2 su 3 Efficienza offensiva 67% 4 su 6/);   // 3 hold su 4 · 2 puliti su 3 · 4 goal su 6 possessi (4 a inizio meta + il Callahan della meta 2 + il recupero della meta 5)
+  assert.match(t, /Come abbiamo difeso\? Break 33% 1 su 3 Break chance convertite 100% 1 su 1 Recuperi trasformati in goal 100% 1 su 1/);
+  assert.match(t, /Dove abbiamo perso efficienza\? Possessi non convertiti 2 su 6 possessi nostri Mete con recupero non segnate 0 su 1 mete in difesa con un recupero/);
+  assert.match(t, /4 mete in attacco · 6 possessi nostri, 4 chiusi in goal/); assert.match(t, /3 mete in difesa · 1 recupero del disco \(1 per difesa, 0 per errore avversario\)\. Difese 1 \(tuffo 0 · stall out 0\)/);
+  assert.ok(t.indexOf('Come abbiamo attaccato?') < t.indexOf('Come abbiamo difeso?') && t.indexOf('Come abbiamo difeso?') < t.indexOf('Dove abbiamo perso efficienza?'));
+  const h = page('r'); assert.equal((h.match(/class="kt"/g) || []).length, 8); assert.doesNotMatch(h, /class="kpi"|class="bar"/);   // 3 + 3 + 2 tessere
+  assert.doesNotMatch(t, /Numeri chiave|Turnover per meta 0,57|Difese per meta 0,14/);                                         // «per meta» sono ora in Analisi (Attacco, Difesa, Turnover)
+  // le definizioni stanno nelle legende, che si aprono con il tasto di sempre
+  assert.doesNotMatch(h, /class='legend mu'|class="legend mu"/); app.ev('OPEN.lgk=true'); assert.match(page('r'), /Efficienza offensiva = possessi nostri chiusi in goal/); app.ev('delete OPEN.lgk');
+  app.ev('OPEN.lgd=true'); assert.match(page('r'), /Recuperi trasformati in goal = di tutti i dischi recuperati/); app.ev('delete OPEN.lgd');
 });
 
-test('Riepilogo: il campione è sempre scritto («x su N», «in N mete»), nessuna etichetta; senza dati «–» e «nessun dato», mai 0 %', APP_ONLY, () => {
+test('Riepilogo: tipi di turnover (con le percentuali) e «dove» in una riga che si apre; tutte le informazioni di prima restano in Analisi', APP_ONLY, () => {
+  const t = txt(page('r', G()));
+  assert.match(t, /Turnover per tipo Turnover Sul totale \(4\) Lancio 3 75% Intercetto 0 0% Presa 1 25% Stall out 0 0%/);
+  assert.match(t, /Dove perdiamo il disco/); assert.doesNotMatch(t, /Centro campo \d/);                                       // chiuso di base
+  app.ev('OPEN.rsL=true'); assert.match(txt(page('r')), /Centro campo/); app.ev('delete OPEN.rsL');
+  // «per meta» e le altre percentuali complete restano accessibili nell'Analisi
+  assert.match(txt(page('a', null, 'at')), /Turnover per meta in attacco/); assert.match(txt(page('a', null, 'di')), /Difese per meta in difesa/); assert.match(txt(page('a', null, 'to')), /Turnover per meta 0,57/);
+});
+
+test('Riepilogo: il campione è sempre scritto («x su N», «in N mete»), nessuna etichetta; senza dati «–» e «nessun dato», mai 0 %; sotto 5 mete compare l\'avviso del campione', APP_ONLY, () => {
   const h = page('r', G());
-  assert.match(h, /3 su 4/); assert.match(h, /4 in 7 mete/); assert.doesNotMatch(h, /pochi dati|lowd/);
+  assert.match(h, /3 su 4/); assert.match(h, /4 su 6/); assert.match(txt(h), /Pochi dati: 4 mete in attacco \(meno di 5\)/); assert.match(txt(h), /Pochi dati: 3 mete in difesa \(meno di 5\)/);
   const big = G({}, Array.from({ length: 6 }, () => pt('O', [E.goal('a', 'b', 'n')])));
-  assert.match(txt(page('r', big)), /Hold 100% 6 su 6 Break – nessun dato/);                 // nessuna meta in difesa
-  assert.doesNotMatch(txt(page('r', big)), /Break 0%/);
+  const tb = txt(page('r', big));
+  assert.match(tb, /Hold 100% 6 su 6 Clean hold 100% 6 su 6 Efficienza offensiva 100% 6 su 6/); assert.match(tb, /Break – nessun dato Break chance convertite – nessun dato Recuperi trasformati in goal – nessun dato/);   // nessuna meta in difesa
+  assert.doesNotMatch(tb, /Break 0%|Pochi dati: \d+ mete in attacco/);                                                         // 6 mete: campione sufficiente
+  assert.match(tb, /Mete con recupero non segnate – nessun dato/); assert.match(tb, /Nessun turnover registrato/);
 });
 
-test('Riepilogo: «contro zona o contro uomo?» in una sola scheda, con numeri, denominatori e un solo avviso sul campione', APP_ONLY, () => {
-  const t = txt(page('r', G()));
-  assert.match(t, /Contro zona o contro uomo\?/);
+test('Riepilogo: contro uomo / contro zona dentro attacco e difesa, in una riga che si apre, con numeri, denominatori e un solo avviso sul campione per parte', APP_ONLY, () => {
+  const t0 = txt(page('r', G()));
+  assert.match(t0, /Contro uomo e contro zona/); assert.match(t0, /A uomo e a zona/); assert.doesNotMatch(t0, /Vs uomo/);              // chiusi di base
+  app.ev('OPEN.rsA=true;OPEN.rsD=true'); const t = txt(page('r'));
   assert.match(t, /Il nostro attacco Vs uomo Vs zona Mete in attacco 2 2 Turnover nostri per meta 0,50 1 in 2 mete 1,00 2 in 2 mete Hold 2\/2 100% 1\/2 50%/);
   assert.match(t, /La nostra difesa A uomo A zona Mete in difesa 1 2 Turnover avversari causati per meta 1,00 1 in 1 meta 0,00 0 in 2 mete Break 1\/1 100% 0\/2 0%/);
-  assert.equal((t.match(/Meno di 5 mete in una delle due colonne/g) || []).length, 1);
-  assert.doesNotMatch(t, /Turnover per meta: contro zona/);                                    // niente frasi che ripetono la tabella
+  assert.equal((t.match(/Meno di 5 mete in una delle due colonne/g) || []).length, 2);                                           // uno per attacco e uno per difesa
+  assert.ok(t.indexOf('Il nostro attacco') < t.indexOf('Come abbiamo difeso?') && t.indexOf('La nostra difesa') > t.indexOf('Come abbiamo difeso?'));
+  assert.doesNotMatch(t, /Contro zona o contro uomo\?/);
   // senza mete «a zona» il confronto non c'è (e il perché si legge nella sezione Zona)
   const noZ = G({}, G().points.map(p => { const q = JSON.parse(JSON.stringify(p)); delete q.z; return q; }));
-  assert.doesNotMatch(txt(page('r', noZ)), /Contro zona o contro uomo\?/); assert.match(txt(page('a', null, 'zo')), /Nessuna meta segnata come “Zona”/);
+  assert.doesNotMatch(txt(page('r', noZ)), /Contro uomo e contro zona|A uomo e a zona/); assert.match(txt(page('a', null, 'zo')), /Nessuna meta segnata come “Zona”/);
+  app.ev('delete OPEN.rsA;delete OPEN.rsD');
+});
+
+test('possessi (possNums): un possesso comincia a inizio meta in attacco o con un recupero e finisce con un nostro goal o un nostro turnover; il Callahan è possesso e goal insieme, non un recupero', APP_ONLY, () => {
+  const g = mkGame({ id: 'p1', roster: ros, points: [
+    pt('O', [E.goal('a', 'b', 'n')]),                                          // 1 possesso, goal
+    pt('O', [E.to('a', 'l', 'c'), E.def('b'), E.goal('c', 'b', 'n')]),         // 2 possessi: turnover, poi recupero con difesa e goal
+    pt('O', [E.to('c', 'p', 'm'), E.opp(), E.to('d', 'l', 'c'), E.them()]),    // 2 possessi: il primo finito in turnover, il secondo (recupero per errore avversario) pure
+    pt('D', [E.pull('a'), E.def('c'), E.goal('b', 'c', 'n')]),                 // 1 possesso (recupero), goal
+    pt('D', [E.pull('a'), E.goal('d', null, null)]),                           // Callahan: possesso preso e chiuso nello stesso gesto
+    pt('D', [E.pull('a'), E.them()])                                           // nessun possesso nostro
+  ] });
+  assert.deepEqual(JSON.parse(JSON.stringify(app.call('possNums', g))), { np: 7, go: 4, to: 3, rec: 3, recG: 2, recDf: 2, recOe: 1 });
+  assert.deepEqual(app.call('possNums', { points: [] }), { np: 0, go: 0, to: 0, rec: 0, recG: 0, recDf: 0, recOe: 0 });
+  assert.deepEqual(JSON.parse(JSON.stringify(app.call('possNums', { points: [pt('O', [E.def('a')])] }))), { np: 1, go: 0, to: 0, rec: 0, recG: 0, recDf: 0, recOe: 0 });   // un recupero mentre abbiamo già il disco (dato incoerente) non crea un possesso
 });
 
 test('Riepilogo: andamento (differenza punti, serie più lunghe, parziali dei due half) con numeri', APP_ONLY, () => {
@@ -118,7 +151,7 @@ test('Dettagli: tabelle complete, cronologia, esportazioni; Riepilogo e Analisi 
   const d = page('d', G());
   for (const k of ['id="sqh"', 'id="plh"', 'class=\'ptab\'', 'Recap per meta', 'data-a="view"', 'Esporta', 'data-a="pdf"']) assert.ok(d.includes(k), 'Dettagli contiene ' + k);
   for (const lv of ['r', 'a']) { const h = page(lv); for (const k of ['Recap per meta', 'data-a="pdf"', 'id="exh"', "class='ptab'"]) assert.ok(!h.includes(k), lv + ' non contiene ' + k); }
-  assert.ok(page('r').length < d.length / 2, 'il Riepilogo è molto più corto del Dettagli');
+  assert.ok(page('r').length < d.length * 0.8, 'il Riepilogo è più corto del Dettagli');   // il Riepilogo non cresce con i giocatori (tabelle, cronologia): resta la lettura in breve
 });
 
 test('Dettagli: «Statistiche avanzate» è un interruttore (role switch), non una scelta Base/Avanzate', APP_ONLY, () => {
@@ -189,7 +222,7 @@ test('filtri: una riga con ciò che è attivo e «Togli»; si apre per cambiarli
   load(G({ half: 4 }));
   assert.match(txt(page('r')), /Filtri nessuno/); assert.doesNotMatch(page('r'), /data-a="fclr"/);
   app.ev("UI.PER='h1'"); let h = page('r'); assert.match(txt(h), /Filtri 1° half/); assert.match(h, /data-a="fclr"/);
-  assert.match(txt(h), /4 mete giocate/);                                                    // il Riepilogo rispetta il filtro: solo le prime 4 mete
+  assert.match(txt(h), /4 mete in attacco/); assert.match(txt(h), /0 mete in difesa/);                                                    // il Riepilogo rispetta il filtro: solo le prime 4 mete
   app.ev("UI.CTX='az'"); h = page('a'); assert.match(txt(h), /Filtri 1° half · attacco vs zona/);
   assert.match(page('d'), /Filtri/); assert.match(txt(page('d')), /Filtri 1° half · attacco vs zona/);
   app.ev('OPEN.filt=true'); h = page('d'); assert.match(h, /data-a="per"/); assert.match(h, /data-a="ctx" data-v="az"/); assert.match(txt(h), /I filtri valgono per tutte le statistiche/); app.ev('delete OPEN.filt');
@@ -199,7 +232,7 @@ test('filtri: una riga con ciò che è attivo e «Togli»; si apre per cambiarli
 test('statistiche generali: stessi tre livelli, con l\'andamento delle partite nel Riepilogo e le tabelle per evento e avversario in Dettagli', APP_ONLY, () => {
   const g1 = G(), g2 = Object.assign(G(), { id: 'g2', name: 'vs Milano' });
   app.setS({ roster: ros, games: [g1, g2], events: [], teams: [], gid: null, tab: 'all' }); app.ev("UI.PER='all';UI.CTX='all';UI.LV='r';S.exc=[]");
-  let t = txt(app.ev('allHtml()')); assert.match(t, /2 partite/); assert.match(t, /Hold 75% 6 su 8/); assert.match(t, /14 mete giocate|14 mete/); assert.match(t, /Andamento partite/);
+  let t = txt(app.ev('allHtml()')); assert.match(t, /2 partite/); assert.match(t, /Hold 75% 6 su 8/); assert.match(t, /8 mete in attacco/); assert.match(t, /6 mete in difesa/); assert.match(t, /Andamento partite/);
   app.ev("UI.LV='a'"); t = txt(app.ev('allHtml()')); assert.match(t, /Hold 75% 6 su 8/); assert.doesNotMatch(t, /Per avversario/);
   app.ev("UI.LV='d'"); t = txt(app.ev('allHtml()')); assert.match(t, /Per avversario/); assert.match(t, /Per giocatore/); assert.doesNotMatch(t, /Andamento partite/);   // l'andamento sta solo nel Riepilogo
   app.ev("UI.LV='r'");
