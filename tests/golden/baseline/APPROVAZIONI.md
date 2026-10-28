@@ -2080,3 +2080,63 @@
 **Motivo:** P2: Riepilogo riorganizzato in tre domande (attacco, difesa, dove perdiamo efficienza)
 - istantanee cambiate o nuove: 2/4
 - 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-10-28 · s1-base
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 15/41
+- 21_statistiche-riepilogo, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate, 39_generali-riepilogo
+
+## 2026-10-28 · s12-avanzata
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 14/70
+- 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 55_riepilogo, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-28 · s13-cambio-modalita
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-28 · s15-archivio-compresso
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-10-28 · s16-formati-partita
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 3/19
+- 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo
+
+## 2026-10-28 · s2-mixed-live
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 27/86
+- 57_stat-riepilogo, 60_stat-base, 61_stat-avanzate, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_stat-linee-aperte, 72_stat-linee-terzetti, 73_vai-ai-recap, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta
+
+## 2026-10-28 · s20-continuous-play
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 1/6
+- 05_dati-continuous
+
+## 2026-10-28 · s3-eventi-squadre-generali
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 22/67
+- 43_generali-riepilogo, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-10-28 · s4-esporta-importa
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 3/29
+- 04_pdf-generali, 18_generali-dopo-import, 19_statistiche-dopo-import
+
+## 2026-10-28 · s6-formato-vecchio
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 2/4
+- 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-10-28 · s7-half-e-tetto
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 2/20
+- 15_stat-1-half, 16_stat-2-half
+
+## 2026-10-28 · s8-salvataggio-file
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato

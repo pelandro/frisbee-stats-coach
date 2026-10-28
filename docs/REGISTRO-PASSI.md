@@ -541,3 +541,13 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - Nuova `possNums` (`07-statistiche.js`) per i possessi nostri; definizioni in `STATISTICHE-AVANZATE.md`. Nessun dato salvato in più, nessuna formula esistente cambiata.
 - Campione in evidenza («Pochi dati», «N mete in attacco · M possessi»). Schermi larghi: attacco e difesa affiancati (≥ 760 px).
 - Test: `livelli.test.mjs` riscritto con valori calcolati a mano; 4 difetti simulati (`riepilogo:`); golden: cambiano solo le istantanee del Riepilogo (12); visual: solo la schermata 10 (3 immagini).
+
+## Revisione P3 — tabelle, filtri, navigazione (ramo `revisione-p3-tabelle`, non pubblicato)
+- **Colonne essenziali e «Altre colonne»** (`35-vista-tabella-giocatori.js`, `27c-avanzata-vista-statistiche.js`, `10-statistiche.css`). Le tre tabelle per giocatore (di sempre, avanzate, passaggi) marcano le colonne secondarie con la classe `cx`; la scelta si fa solo con CSS, quindi nessun dato cambia e nessuna colonna sparisce dalla pagina.
+  - Telefono (< 700 px): in primo piano Mete, Goal, Assist, +/−, TO, Dif (tabella di sempre); Mete, G+A, +/−, G+A/meta (avanzate); Tocchi, Lanci, Compl., Ric., Drop, m tot. (passaggi). Il tasto «Altre colonne» (accanto alla legenda) le mostra tutte. La colonna per cui si ordina resta sempre visibile.
+  - iPad e schermi larghi: tutte le colonne, con un po' meno spazio fra l'una e l'altra tra 700 e 1000 px (la tabella dei passaggi entra in 820 px senza scorrere).
+  - **Sparo, tuffo, stall out e Callahan** (richiesta dell'utente): sono giocate rare e non hanno più lo stesso peso di goal e assist. Nelle avanzate stanno sotto «Altre colonne» su ogni schermo (classe `cxw`); dal Riepilogo è tolto il dettaglio «tuffo · stall out» (resta in Analisi, nella Squadra e nella scheda giocatore come nota piccola).
+  - Non c'è la «riga espandibile»: il nome apre già la scheda del giocatore, che è il dettaglio della riga.
+- **Filtri:** la riga «Filtri …» mostra sempre cosa è attivo e ora anche il filtro uomini/donne (Mixed); il tasto si chiama «Azzera» e azzera periodo, contesto e genere.
+- **«Vai a»** (Squadra · Giocatori · Avanzate · Linee): una sfumatura dietro i pulsanti, così il testo che scorre sotto non si legge fra l'uno e l'altro.
+- Test: `livelli.test.mjs` (colonne, ordinamento, nessuna riga persa, Azzera), 3 mutazioni `tabelle:`; golden: solo classi delle colonne, tasto «Altre colonne» e riga del Riepilogo; visual: 12 immagini.

@@ -128,3 +128,15 @@ body:not(.edm) .rost .prt::after{content:"";flex:none;width:8px;height:8px;margi
 .rsq{min-width:0}
 .rsq .kts .kt:last-child:nth-child(odd){grid-column:1/-1}
 @media (min-width:760px){.rsg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---- tabelle dei giocatori: colonne secondarie sotto «Altre colonne» ----
+   .cx = secondarie: nascoste sul telefono (< 700 px), su iPad e schermi larghi ci sono sempre tutte
+   .cxw = secondarie anche su schermo largo (giocate rare: sparo, tuffo, stall out, Callahan nelle avanzate)
+   .xall (tabella) = «Altre colonne» aperto: si vedono tutte */
+.lgb.cxb{display:none;margin-left:auto}
+.lgb.cxb.cxw{display:inline-flex}
+.ptab:not(.xall) .cxw{display:none}
+@media (max-width:699px){.lgb.cxb{display:inline-flex}.ptab:not(.xall) .cx{display:none}}
+/* iPad in verticale e finestre medie: la tabella dei passaggi (14 colonne) entra senza scorrere */
+@media (min-width:700px) and (max-width:1000px){table.ptab th,table.ptab td{padding-left:4px;padding-right:4px}}
+/* «Vai a»: una sfumatura dietro i pulsanti, così il testo che scorre sotto non si legge fra l'uno e l'altro */
+.secx:not(.lvc){background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 88%,transparent) 62%,transparent)}

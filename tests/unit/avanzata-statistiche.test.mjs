@@ -195,7 +195,7 @@ test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo de
 
 test('scheda per giocatore: tocchi, uso, lanci, presa e huck; i giocatori senza dati non compaiono; ordine per tocchi', APP_ONLY, () => {
   const g = mkG('g1', G1.points); load([g]);
-  const h = html('trkPlayersSection', g), rows = [...h.matchAll(/<tr><td data-a='pl' data-v='(\w)' class='pname'>([^<]*)<\/td>((?:<td>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td>([^<]*)<\/td>/g).map(x => x.replace(/<\/?td>/g, ''))]);
+  const h = html('trkPlayersSection', g), rows = [...h.matchAll(/<tr><td data-a='pl' data-v='(\w)' class='pname'>([^<]*)<\/td>((?:<td[^>]*>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td[^>]*>([^<]*)<\/td>/g).map(x => x.replace(/<[^>]*>/g, ''))]);   // le colonne secondarie hanno class='cx'
   const by = Object.fromEntries(rows);
   // colonne: Mete, Tocchi, Uso, Lanci, Compl., Ric., Drop, Presa, Ass.2, Huck, Avanz., m lanci, m ric., m tot.
   assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '1', '0', '100%', '0', '–', '13,3', '40', '–', '40']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3

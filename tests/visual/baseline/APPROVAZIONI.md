@@ -355,3 +355,8 @@
 **Motivo:** P2: Riepilogo in tre domande (schermata 10)
 - immagini cambiate o nuove: 3/123
 - [light] 10_statistiche-riepilogo.png, [dark] 10_statistiche-riepilogo.png, [wide] 10_statistiche-riepilogo.png
+
+## 2026-10-28 · screenshot
+**Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne», Riepilogo senza tuffo/stall (12, 13, 16, 37, 38 e Riepilogo largo)
+- immagini cambiate o nuove: 12/123
+- [light] 12_statistiche.png, [light] 13_statistiche-avanzate.png, [light] 16_generali.png, [light] 37_avanzata-dati-partita.png, [light] 38_avanzata-statistiche.png, [dark] 12_statistiche.png, [dark] 13_statistiche-avanzate.png, [dark] 37_avanzata-dati-partita.png, [dark] 38_avanzata-statistiche.png, [wide] 10_statistiche-riepilogo.png, [wide] 13_statistiche-avanzate.png, [wide] 38_avanzata-statistiche.png
