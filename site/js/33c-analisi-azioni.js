@@ -8,7 +8,7 @@ import {agg} from './16-aggregati-linee.js';
 import {fv} from './26-filtri.js';
 import {toast} from './21-avvisi.js';
 import {render} from './32-render.js';
-import {TRK_HK, trkPlay} from './27d-avanzata-analisi.js';
+import {TRK_HF, TRK_HK, trkPlay} from './27d-avanzata-analisi.js';
 import {TRK_EXPF, trkCsv, trkJson, trkRowsEve, trkRowsPas, trkRowsPos, trkRowsSta} from './27g-avanzata-esporta.js';
 
 const ANCP_MAX = 4;
@@ -18,6 +18,7 @@ export function anAct(a, v, g) {
   if (a === 'an_hk') { if (TRK_HK.includes(v)) A.hk = v; }
   else if (a === 'an_hw') A.hw = !v || v === A.hw ? null : v;
   else if (a === 'an_hv') A.hv = v === 'p' ? 'p' : 'z';
+  else if (a === 'an_hf') A.hf = TRK_HF.includes(v) ? v : 'all';
   else if (a === 'an_pp') { const i = +v; if (Number.isInteger(i) && i >= 0) { A.pi = i; A.st = 0; A.play = false; } }
   else if (a === 'an_ps') {
     const N = g ? (trkPlay(g, A.pi) || {steps: []}).steps.length : 0; A.play = false;
