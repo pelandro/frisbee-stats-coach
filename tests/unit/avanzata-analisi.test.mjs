@@ -143,7 +143,7 @@ const ros = makeRoster(8).slice(0, 7).map((p, i) => Object.assign({}, p, { id: P
 const mkG = (id, points, extra = {}) => Object.assign(emptyGame({ id, name: 'Partita ' + id, roster: ros, ids: PL }), { points: JSON.parse(JSON.stringify(points)), first: 'O', tend: 1 }, extra);
 const load = games => app.setS({ roster: ros, games, events: [], teams: [], gid: games[0].id, tab: 'stats' });
 const J = code => JSON.parse(app.ev('JSON.stringify(' + code + ')'));
-const reset = () => { app.ev('UI.AN.hk="arr";UI.AN.hw=null;UI.AN.pi=0;UI.AN.st=0;UI.AN.play=false;UI.AN.cp=[];UI.AN.cm="b";UI.T.o="r";["anhm","anpb","ancp"].forEach(k=>{delete OPEN[k]})'); };
+const reset = () => { app.ev('UI.AN.hk="arr";UI.AN.hw=null;UI.AN.pi=0;UI.AN.st=0;UI.AN.play=false;UI.AN.cp=[];UI.AN.cm="b";UI.AN.rr=0;UI.T.o="r";["anhm","anpb","ancp"].forEach(k=>{delete OPEN[k]})'); };
 const act = (a, v, withGame = true) => app.ev(`anAct(${JSON.stringify(a)},${JSON.stringify(v)},${withGame ? 'G()' : 'null'})`);
 const hh = () => app.ev('(anMapsHtml(G())+anCmpHtml(G()))');
 
@@ -251,6 +251,24 @@ test('radar del giocatore rispetto ai compagni: sulla partita singola o sulle pa
   app.ev("UI.PLY='b'"); const hb = app.ev('playerHtml()'); assert.match(hb, /Avanzamento totale/); assert.doesNotMatch(hb, /NaN|undefined/); app.ev('UI.PLY=null');
 });
 
+test('radar: dove manca il dato l\'asse porta «n.d.» e non vale zero; poche mete = avviso; per ruolo si confronta solo con i compagni dello stesso ruolo', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset(); app.ev('S.roster.concat(G().roster).forEach(p=>{p.role=null})');   // senza ruoli
+  const h = app.ev("anPlayerRadar('e',fv(G()))");                                                           // e non ha lanciato né ricevuto: nessun dato di passaggi
+  assert.match(h, /<text class="rnd rk0"[^>]*>n\.d\.</); assert.match(h, /n\.d\. = dato non disponibile \(non è zero\): [^<]*Lanci completati/);
+  assert.match(h, /<td>Lanci completati<\/td><td><b>–<\/b>/);                                               // nella tabella il valore resta «–», mai 0%
+  assert.match(h, /Pochi dati: 4 mete \(meno di 5\)/);                                                       // e il campione è segnalato
+  const full = app.ev("anPlayerRadar('a',fv(G()))"); assert.doesNotMatch(full, /class="rnd/);               // chi ha tutti i dati non porta nessun «n.d.»
+  act('an_cp', 'a'); act('an_cp', 'e'); app.ev('OPEN.ancp=true'); act('an_cm', 'r'); const c = hh();
+  assert.match(c, /<text class="rnd rk1"[^>]*>n\.d\.</); assert.match(c, /n\.d\. = dato non disponibile \(non è zero\): [^<]*Giocatore E \(Lanci completati\)/); assert.match(c, /Pochi dati: [^<]*meno di 5 mete/);
+  // per ruolo: a, b = handler; c, d = cutter. Il tasto compare solo se ci sono altri compagni dello stesso ruolo
+  assert.doesNotMatch(full, /data-a="an_rr"/);
+  app.ev("S.roster.concat(G().roster).forEach(p=>{p.role={a:'H',b:'H',c:'C',d:'C'}[p.id]||null})");
+  let r = app.ev("anPlayerRadar('a',fv(G()))"); assert.match(r, /data-a="an_rr" data-v="1" class="">Solo Handler/); assert.match(r, /su 7 giocatori/);
+  act('an_rr', '1'); r = app.ev("anPlayerRadar('a',fv(G()))"); assert.match(r, /dello stesso ruolo \(Handler\)/); assert.match(r, /su 2 giocatori/); assert.match(r, /data-v="1" class="on"/);
+  assert.match(r, /\d° su 2/);                                                                              // il posto è fra i due handler
+  assert.equal(app.ev("anPlayerRadar('e',fv(G()))").includes('an_rr'), false);                              // senza ruolo il tasto non c'è
+  act('an_rr', '0');
+});
 test('confronto: scelta, barre con valori e campione, radar con una forma per giocatore; mai un punteggio complessivo', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.ancp=true');
   let h = hh(); assert.match(h, /Scegli da 2 a \d+ giocatori/);

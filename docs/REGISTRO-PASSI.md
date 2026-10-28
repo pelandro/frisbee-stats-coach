@@ -551,3 +551,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Filtri:** la riga «Filtri …» mostra sempre cosa è attivo e ora anche il filtro uomini/donne (Mixed); il tasto si chiama «Azzera» e azzera periodo, contesto e genere.
 - **«Vai a»** (Squadra · Giocatori · Avanzate · Linee): una sfumatura dietro i pulsanti, così il testo che scorre sotto non si legge fra l'uno e l'altro.
 - Test: `livelli.test.mjs` (colonne, ordinamento, nessuna riga persa, Azzera), 3 mutazioni `tabelle:`; golden: solo classi delle colonne, tasto «Altre colonne» e riga del Riepilogo; visual: 12 immagini.
+
+## Revisione P4 — accuratezza (ramo `revisione-p4-accuratezza`, non pubblicato)
+- Radar: dato mancante = «n.d.», non 0 (confronto e scheda giocatore); avviso «Pochi dati» sotto 5 mete; tasto «Tutti i compagni / Solo Handler|Cutter» nella scheda giocatore (`UI.AN.rr`, azione `an_rr`).
+- Decisioni dell'utente rispettate: «+/−» invariato; «precisione» senza drop **non** reintrodotta.
+- Test: `avanzata-analisi.test.mjs` (n.d., campione, ruolo), scenario golden s19 (`an_rr`), visual 15 (scheda giocatore). Formule e dati storici: invariati (golden: stati finali identici).

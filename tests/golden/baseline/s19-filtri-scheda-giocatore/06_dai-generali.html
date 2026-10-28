@@ -9,8 +9,8 @@
 <div class="mu fs12 mb4">Categoria</div>
 <div class="chips pfc">
 <button class="chip alt sm" data-a="pfc" data-v="all" aria-pressed="false">Tutte</button>
-<button class="chip alt sm" data-a="pfc" data-v="O" aria-pressed="false">Open · 2</button>
-<button class="chip on sm" data-a="pfc" data-v="M" aria-pressed="true">Mixed · 2</button>
+<button class="chip on sm" data-a="pfc" data-v="O" aria-pressed="true">Open · 2</button>
+<button class="chip alt sm" data-a="pfc" data-v="M" aria-pressed="false">Mixed · 2</button>
 </div>
 <div class="mu fs12 mb4 mt8">Squadra</div>
 <div class="chips pfc">
@@ -34,7 +34,7 @@
 </button>
 <div class="fx1">
 <div class="hn">Anna</div>
-<div class="mu">Mixed</div>
+<div class="mu">Open</div>
 </div>
 </div>
 <div class="pcols two">
@@ -47,27 +47,27 @@
 </div>
 <div class="pcr pci">
 <span class="pcl">Mete giocate</span>
-<b>9</b>
+<b>15</b>
 </div>
 <div class="pcr pci">
 <span class="pcl">In attacco</span>
-<b>4</b>
+<b>8</b>
 </div>
 <div class="pcr pci">
 <span class="pcl">In difesa</span>
-<b>5</b>
+<b>7</b>
 </div>
 <div class="pcs">
 </div>
 <div class="pcr">
 <span class="pcw up">+1</span>
 <span class="pcl">Goal</span>
-<b>1</b>
+<b>3</b>
 </div>
 <div class="pcr">
 <span class="pcw up">+1</span>
 <span class="pcl">Assist</span>
-<b>2</b>
+<b>0</b>
 </div>
 <div class="pcr">
 <span class="pcw up">+1</span>
@@ -84,22 +84,20 @@
 <span class="pcl">Turnover per errore di presa</span>
 <b>0</b>
 </div>
-<div class="pcr">
-<span class="pcw dn">−1</span>
-<span class="pcl">Altri turnover <small class="mu">grande difesa avversaria, intercetto, stall</small>
-</span>
-<b>1</b>
-</div>
 <div class="pcr pct">
 <span class="pcw">=</span>
 <span class="pcl">Plus/minus</span>
-<b>+2</b>
+<b>+3</b>
 </div>
 </div>
 </div>
 <div>
 <h2>Rispetto ai compagni</h2>
 <div class="card">
+<div class="row segc mb6">
+<button data-a="an_rr" data-v="0" class="on">Tutti i compagni</button>
+<button data-a="an_rr" data-v="1" class="">Solo Handler</button>
+</div>
 <div class="mu fs13 mb6">Il giocatore (pieno) e la media dei compagni (tratteggio) nelle partite incluse, su 10 giocatori con almeno una meta. Ogni asse va da 0 al valore più alto dei compagni. Sul turnover (quelli fatti dal giocatore) meno è meglio.</div>
   <svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar del giocatore rispetto ai compagni nelle partite incluse">
 <polygon class="rg" points="50.0,34.0 66.0,50.0 50.0,66.0 34.0,50.0">
@@ -118,9 +116,9 @@
 <line class="rg" x1="50" y1="50" x2="18.0" y2="50.0">
 </line>
 <text class="rl" x="10.3" y="50.0">Turnover</text>
-<polygon class="rpa" points="50.0,44.4 57.2,50.0 50.0,62.0 37.2,50.0">
+<polygon class="rpa" points="50.0,38.8 62.2,50.0 50.0,59.4 43.7,50.0">
 </polygon>
-<polygon class="rp rp0" points="50.0,46.4 82.0,50.0 50.0,63.0 31.0,50.0">
+<polygon class="rp rp0" points="50.0,21.2 50.0,50.0 50.0,64.9 41.5,50.0">
 </polygon>
 </svg>
   <div class="mu fs13 tc">
@@ -138,34 +136,34 @@
 <tr>
 <td>Goal per meta</td>
 <td>
-<b>0,11</b>
+<b>0,20</b>
 </td>
-<td class="mu">0,18</td>
-<td class="mu">4° su 10</td>
+<td class="mu">0,08</td>
+<td class="mu">2° su 10</td>
 </tr>
 <tr>
 <td>Assist per meta</td>
 <td>
-<b>0,22</b>
+<b>0,00</b>
 </td>
-<td class="mu">0,05</td>
-<td class="mu">1° su 10</td>
+<td class="mu">0,08</td>
+<td class="mu">7° su 10</td>
 </tr>
 <tr>
 <td>Difese per meta</td>
 <td>
-<b>0,11</b>
+<b>0,07</b>
 </td>
-<td class="mu">0,10</td>
-<td class="mu">5° su 10</td>
+<td class="mu">0,04</td>
+<td class="mu">4° su 10</td>
 </tr>
 <tr>
 <td>Turnover per meta (meno è meglio)</td>
 <td>
-<b>0,22</b>
+<b>0,07</b>
 </td>
-<td class="mu">0,15</td>
-<td class="mu">8° su 10</td>
+<td class="mu">0,05</td>
+<td class="mu">7° su 10</td>
 </tr>
 </tbody>
 </table>
@@ -175,28 +173,28 @@
 </div>
 <h2>Per meta</h2>
 <div class="card">
-<div class="mu">2 partite · 9 mete (4 in attacco · 5 in difesa)</div>
+<div class="mu">2 partite · 15 mete (8 in attacco · 7 in difesa)</div>
 <div class="kts mt12">
 <div class="kt">
 <div class="kl">Goal</div>
 <div class="kv">
-<b>1</b>
+<b>3</b>
 </div>
-<div class="ks">0,11 a meta</div>
+<div class="ks">0,20 a meta</div>
 </div>
 <div class="kt">
 <div class="kl">Assist</div>
 <div class="kv">
-<b>2</b>
+<b>0</b>
 </div>
-<div class="ks">0,22 a meta</div>
+<div class="ks">0,00 a meta</div>
 </div>
 <div class="kt">
 <div class="kl">Goal + assist</div>
 <div class="kv">
 <b>3</b>
 </div>
-<div class="ks">0,33 a meta</div>
+<div class="ks">0,20 a meta</div>
 </div>
 <div class="kt">
 <div class="kl">G+A per partita</div>
@@ -208,7 +206,7 @@
 <div class="kt">
 <div class="kl">Mete per partita</div>
 <div class="kv">
-<b>4,5</b>
+<b>7,5</b>
 </div>
 <div class="ks">in 2 partite</div>
 </div>
@@ -217,14 +215,14 @@
 <div class="kv">
 <b>1</b>
 </div>
-<div class="ks">0,11 a meta</div>
+<div class="ks">0,07 a meta</div>
 </div>
 <div class="kt">
 <div class="kl">Turnover</div>
 <div class="kv">
-<b>2</b>
+<b>1</b>
 </div>
-<div class="ks">0,22 a meta · centro 1 · meta 0</div>
+<div class="ks">0,07 a meta · centro 1 · meta 0</div>
 </div>
 <div class="kt">
 <div class="kl">Pull dentro</div>
@@ -255,23 +253,23 @@
 <th>+/−</th>
 </tr>
 <tr>
-<td>Partita 3</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr>
-<td>Partita 4</td>
+<td>Partita 1</td>
 <td>8</td>
 <td>1</td>
-<td>2</td>
-<td>3</td>
-<td>2</td>
+<td>0</td>
 <td>1</td>
+<td>1</td>
+<td>1</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Partita 2</td>
+<td>7</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
 <td>+2</td>
 </tr>
 </tbody>
@@ -279,7 +277,7 @@
 </div>
 [tabs]
 <div class="tb">
-<i id="tpill" style="left:50%;width:25%">
+<i id="tpill" style="left:25%;width:25%">
 </i>
 <button data-a="tab" data-v="home" class="" aria-current="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -290,7 +288,7 @@
 </svg>
 <span>Partite</span>
 </button>
-<button data-a="tab" data-v="all" class="" aria-current="false">
+<button data-a="tab" data-v="all" class="act" aria-current="page">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 4v16h16">
 </path>
@@ -301,7 +299,7 @@
 </svg>
 <span>Generali</span>
 </button>
-<button data-a="tab" data-v="team" class="act" aria-current="page">
+<button data-a="tab" data-v="team" class="" aria-current="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle class="f" cx="9" cy="8" r="3.4">
 </circle>

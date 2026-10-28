@@ -2140,3 +2140,18 @@
 **Motivo:** P3: tabelle giocatori con colonne secondarie sotto «Altre colonne» (cx/cxw), pulsante Azzera, Riepilogo senza tuffo/stall
 - istantanee cambiate o nuove: 2/7
 - 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-28 · s19-filtri-scheda-giocatore
+**Motivo:** P4: radar con n.d. al posto di 0, avviso poche mete, confronto per ruolo (tasto Solo Handler/Cutter nel radar della scheda giocatore)
+- istantanee cambiate o nuove: 6/6 · rimosse: 4
+- 01_da-squadra-tutte, 02_radar-solo-ruolo, 03_mixed, 04_senza-squadra, 05_da-squadra-mixed-b, 06_dai-generali
+
+## 2026-10-28 · s2-mixed-live
+**Motivo:** P4: radar con n.d. al posto di 0, avviso poche mete, confronto per ruolo (tasto Solo Handler/Cutter nel radar della scheda giocatore)
+- istantanee cambiate o nuove: 1/86
+- 74_scheda-giocatore
+
+## 2026-10-28 · s3-eventi-squadre-generali
+**Motivo:** P4: radar con n.d. al posto di 0, avviso poche mete, confronto per ruolo (tasto Solo Handler/Cutter nel radar della scheda giocatore)
+- istantanee cambiate o nuove: 1/67
+- 62_scheda-giocatore

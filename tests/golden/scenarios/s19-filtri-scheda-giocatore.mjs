@@ -21,6 +21,10 @@ export default {
     await h.act('tab', 'team'); await h.act('pl', a);
     assert.deepEqual(await PF(), { cat: 'all', tf: 'all' }); assert.equal(await nGames(), 4); const tutte = await mete(); assert.ok(tutte > 0);
     await h.snap('da-squadra-tutte');
+    // radar «rispetto ai compagni»: il confronto si può restringere ai compagni dello stesso ruolo (solo stato dell'interfaccia: i dati non cambiano)
+    const before = await h.state();
+    await chip('an_rr', '1'); assert.equal(await h.page.evaluate(() => UI.AN.rr), 1); assert.match(await h.page.evaluate(() => document.body.innerText), /dello stesso ruolo/); await h.snap('radar-solo-ruolo');
+    await chip('an_rr', '0'); assert.equal(await h.page.evaluate(() => UI.AN.rr), 0); assert.deepEqual(await h.state(), before);
     // categoria e squadra si cambiano dalla scheda
     await chip('pfc', 'O'); assert.equal(await nGames(), 2); const open = await mete();
     await chip('pfc', 'M'); assert.equal(await nGames(), 2); const mixed = await mete();
