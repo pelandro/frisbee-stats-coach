@@ -29,7 +29,7 @@ button[data-a=tmo].off{opacity:.62}
 /* ---- registrazione semplice su TELEFONO: Goal, Turnover, Difesa, Meta subita e Annulla stanno IN BASSO, a portata di pollice, sopra la barra delle schede.
    Il blocco va in fondo alla colonna (order) così resta agganciato al bordo basso mentre la meta e i giocatori scorrono sopra. Su iPad e schermi larghi vedi sotto. ---- */
 @media (max-width:699px){
- .live:not(.av) .lvR{display:block;order:9;position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:7;margin:var(--sp-3) calc(var(--sp-1) * -1) 0;padding:var(--sp-2);border-radius:var(--r-l);background:var(--glass);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
+ .live:not(.av) .lvR{display:block;order:9;position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:7;margin:var(--sp-3) calc(var(--sp-1) * -1) 0;padding:var(--sp-2);border-radius:var(--r-l);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}   /* quasi piena: i nomi che scorrono sotto non si devono leggere fra i tasti */
  .live:not(.av) .lvB .big{min-height:52px}
  .live:not(.av) .lvB .row{margin-bottom:var(--sp-2)}
  .live:not(.av) .lvD .row>button{min-height:46px}

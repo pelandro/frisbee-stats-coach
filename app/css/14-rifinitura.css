@@ -82,3 +82,9 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 .recaps+button.endb{margin-top:var(--sp-8)}
 button.endb,.card button.endb{background:var(--rdF);color:#fff;border:0;box-shadow:none;min-height:54px;font-weight:700}
 button.endb:disabled,button.endb.off{background:var(--fill);color:var(--mu);opacity:1}
+/* intestazione della partita: quasi piena, così il testo che scorre sotto («Terminata…», titoli, tabelle) non si legge attraverso; resta la sfocatura e il bordo sfumato */
+.hdr{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.hdr::after{background:linear-gradient(color-mix(in srgb,var(--bg) 90%,transparent),transparent)}
+@media (min-width:700px){.hdr::after{background:color-mix(in srgb,var(--bg) 90%,transparent)!important}}
+/* barra Riepilogo / Analisi / Dettagli: una fascia sfumata dietro il selettore, così il testo che scorre sotto non si legge ai lati */
+.vbar{background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 92%,transparent) 72%,transparent)!important}

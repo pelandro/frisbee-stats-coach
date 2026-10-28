@@ -138,6 +138,16 @@ test('modalità campo: due interruttori nella card Aspetto, solo su questo dispo
   assert.equal(app.ev('RM()'), true); app.ev('S.fxr=false;S.hic=false'); assert.equal(app.ev('RM()'), false);
 });
 
+test('modalità campo dalla partita e dimensione del testo: stessi comandi della card Aspetto, tre livelli (0 normale, 1 grande, 2 molto grande), valore sconosciuto = normale', APP_ONLY, () => {
+  app.ev('S.tz=0'); let h = app.ev('fieldControls()');
+  assert.match(h, /Dimensione del testo/); assert.match(h, /data-v="tz:0" class="on" aria-pressed="true">Normale/); assert.match(h, /data-v="tz:1" class="" aria-pressed="false">Grande/); assert.match(h, /data-v="tz:2" class="" aria-pressed="false">Molto grande/);
+  app.ev('S.tz=2'); h = app.ev('fieldControls()'); assert.match(h, /data-v="tz:2" class="on" aria-pressed="true"/); assert.doesNotMatch(h, /data-v="tz:0" class="on"/);
+  app.ev('S.tz=7'); h = app.ev('fieldControls()'); assert.match(h, /data-v="tz:0" class="on"/);                                   // valore non valido: normale
+  app.ev('S.tz=0'); assert.match(app.ev('lookCard()'), /data-v="tz:1"/);                                                           // la card Aspetto ha gli stessi comandi
+  app.ev("UI.SHEET={k:'fldm'}"); const sh = app.ev('sheetHtml()'); assert.match(sh, /Modalità campo/); assert.match(sh, /data-v="fx:1"/); assert.match(sh, /data-v="tz:1"/); assert.match(sh, /data-a="shx">Fatto/); app.ev('UI.SHEET=null');
+  assert.equal(app.ev("SHEETKEEP.includes('fld')"), true);   // cambiare un interruttore non chiude il foglio (si vede subito l'effetto)
+});
+
 test('barra dei livelli: tre voci, quella scelta è «on»; una sola barra fissa; filtri in una riga', APP_ONLY, () => {
   const h = page('r', G());
   assert.match(h, /data-a="lv" data-v="r"[^>]*aria-selected="true" class="on">Riepilogo/); assert.match(h, /data-a="lv" data-v="a"[^>]*aria-selected="false" class="">Analisi/); assert.match(h, /data-a="lv" data-v="d"[^>]*>Dettagli/);

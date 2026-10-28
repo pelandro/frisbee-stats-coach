@@ -6,7 +6,7 @@ import {LSC} from './30-icone-navigazione.js';
 let TAP=null,STARTOK=null;
 /* riscontro visivo + aptico quando si registra un evento */
 let HPT=null;
-const FXC={goal:'22,160,104',to:'245,158,11',def:'59,130,246',them:'239,68,68',pull:'22,160,104',inj:'142,142,147',tmo:'94,92,230'};
+const FXC={goal:'22,160,104',to:'245,158,11',def:'59,130,246',them:'239,68,68',pull:'22,160,104',inj:'142,142,147',tmo:'94,92,230',undo:'142,142,147'};
 export function fxN(g){if(!g||S.tab!=='game'||UI.ED!==null||UI.PLY||g.tend)return null;return{e:(g.cur?g.cur.events.length:0)+g.points.reduce((s,p)=>s+p.events.length,0),t:g.tos.length}}
 export function haptic(n){try{if(navigator.vibrate){navigator.vibrate(n>1?[14,60,14]:14);return}
  if(!HPT){const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-40px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';l.appendChild(i);document.body.appendChild(l);HPT=l}
@@ -14,13 +14,14 @@ export function haptic(n){try{if(navigator.vibrate){navigator.vibrate(n>1?[14,60
 export function fxAfter(f0){if(!f0)return;const g=S.gid&&G(),f1=fxN(g);if(!f1)return;let k=null,v=null;
  if(f1.t>f0.t){k='tmo';v=g.tos[g.tos.length-1].team}
  else if(f1.e>f0.e){const e=g.cur&&g.cur.events.length?last(g.cur):g.points.length?last(g.points[g.points.length-1]):null;if(e)k={goal:'goal',to:'to',opp:'to',def:'def',them:'them',pull:'pull',inj:'inj'}[e.t]||null}
+ else if(f1.e<f0.e)k='undo';   /* Annulla: un anello grigio sul tasto e la targhetta del possesso, come per gli altri eventi */
  if(!k)return;
  const rgb=FXC[k],strong=k==='goal'||k==='them';
  let el=null;try{el=document.querySelector('#app [data-a="'+k+'"]'+(k==='tmo'?'[data-v="'+v+'"]':''))}catch(e){}
  haptic(strong?2:1);
  /* niente onde a tutto schermo: un anello breve sul tasto toccato; il cambio di possesso si vede sulla targhetta «Disco nostro / avversario» */
  if(el&&!RM())el.animate([{boxShadow:`0 0 0 0 rgba(${rgb},.5)`},{boxShadow:`0 0 0 12px rgba(${rgb},0)`}],{duration:MV.fx,easing:'ease-out'});
- if(!RM()&&(k==='to'||k==='def'||k==='opp'||k==='goal'||k==='them')){const pl=document.querySelector('#app .pch .pill');if(pl)pl.animate([{transform:'scale(1.22)',boxShadow:`0 0 0 0 rgba(${rgb},.6)`},{transform:'none',boxShadow:`0 0 0 10px rgba(${rgb},0)`}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}
+ if(!RM()&&(k==='to'||k==='def'||k==='opp'||k==='goal'||k==='them'||k==='undo')){const pl=document.querySelector('#app .pch .pill');if(pl)pl.animate([{transform:'scale(1.22)',boxShadow:`0 0 0 0 rgba(${rgb},.6)`},{transform:'none',boxShadow:`0 0 0 10px rgba(${rgb},0)`}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}
  if(!RM()){const nw=k==='goal'||k==='them'?document.querySelector('#app .recaps .rc'):k==='tmo'?null:document.querySelector('#app .lvC .pt:last-child');
   if(nw)nw.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}
 }

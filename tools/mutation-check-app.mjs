@@ -110,6 +110,8 @@ const M = [
   ["avanzata dal vivo: lo stall non prende la posizione del disco", "js/33b-avanzata-azioni.js", "if (e.k === 's') { const s = x || f; if (s) e.c = trkEnc(s); }", "if (e.k === 's') { if (x) e.c = trkEnc(x); }"],
   ["avanzata dal vivo: il turnover chiede sempre «chi è coinvolto»", "js/05a-avanzata-stato.js", "return h ? { k: 'to2', p: h, av: 1 } : { k: 'to1' };", "return { k: 'to1' };"],
   ["avanzata dal vivo: l'errore di presa nel flusso nuovo non chiede chi ha lasciato cadere", "js/06-regole-partita.js", "if(UI.P.av&&v==='p')nx({k:'to2r',p:UI.P.p,tw:UI.P.tw})", "if(false)nx({k:'to2r',p:UI.P.p,tw:UI.P.tw})"],
+  ["modalità campo: un valore sconosciuto della dimensione del testo non torna a «normale»", "js/26-filtri.js", "const tz=S.tz===1||S.tz===2?S.tz:0,tb=", "const tz=S.tz,tb="],
+  ["modalità campo: il foglio si chiude a ogni interruttore", "js/02a-archivio-base.js", "['rcvno','rcvraw','sybk','fld']", "['rcvno','rcvraw','sybk']"],
   ["radar: il dato mancante non porta «n.d.»", "js/27e-avanzata-vista-analisi.js", "if (a.mine == null) { const q = pt(i, 0.3);", "if (false) { const q = pt(i, 0.3);"],
   ["radar: il confronto per ruolo include anche gli altri ruoli", "js/27e-avanzata-vista-analisi.js", "const byRole = canRole && UI.AN.rr === 1, rows = byRole ? same : every", "const byRole = canRole && UI.AN.rr === 1, rows = every"],
   ["radar: nessun avviso con poche mete", "js/27e-avanzata-vista-analisi.js", "(mm.pt < ANLOW ?", "(false ?"],

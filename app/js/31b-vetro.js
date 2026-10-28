@@ -84,8 +84,9 @@ function applica(){
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 let FLK='';
-/* modalità campo, solo su questo dispositivo: «riduci trasparenze e animazioni» (S.fxr) e «alto contrasto» (S.hic). Gli attributi su <html> li leggono i CSS (css/15-modalita-campo.css); il vetro passa a «solid». */
-export function applyField(){const k=(S.fxr?'1':'0')+(S.hic?'1':'0');if(k===FLK)return;FLK=k;const r=document.documentElement;
+/* modalità campo, solo su questo dispositivo: «riduci trasparenze e animazioni» (S.fxr) e «alto contrasto» (S.hic) e «dimensione del testo» (S.tz: 0 normale, 1 grande, 2 molto grande). Gli attributi su <html> li leggono i CSS (css/15-modalita-campo.css); il vetro passa a «solid». */
+export function applyField(){const tz=S.tz===1||S.tz===2?S.tz:0,k=(S.fxr?'1':'0')+(S.hic?'1':'0')+tz;if(k===FLK)return;FLK=k;const r=document.documentElement;
+ if(tz)r.setAttribute('data-tz',String(tz));else r.removeAttribute('data-tz');
  if(S.fxr)r.setAttribute('data-fx','low');else r.removeAttribute('data-fx');
  if(S.hic)r.setAttribute('data-hc','1');else r.removeAttribute('data-hc');
  applica()}

@@ -88,7 +88,7 @@ svg.fld .hpd{fill:var(--hc);stroke:#fff;stroke-width:.3}
 /* ---- registrazione avanzata su telefono e tablet in verticale: una colonna, il campo usa tutta la larghezza; Goal e Turnover restano a portata di pollice sotto il campo ---- */
 .lvQ{display:none}
 @media (max-width:699px),(min-width:700px) and (max-width:899px),(min-width:900px) and (orientation:portrait){
- .live.av .lvQ{display:flex;gap:var(--sp-2);order:2;position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:7;margin:var(--sp-2) calc(var(--sp-1) * -1) 0;padding:var(--sp-2);border-radius:var(--r-l);background:var(--glass);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
+ .live.av .lvQ{display:flex;gap:var(--sp-2);order:2;position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:7;margin:var(--sp-2) calc(var(--sp-1) * -1) 0;padding:var(--sp-2);border-radius:var(--r-l);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
  .live.av .lvQ>button{flex:1 1 0;min-width:0}
  .live.av .lvB .lvG{display:none}
 }

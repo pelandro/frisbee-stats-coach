@@ -30,3 +30,11 @@
 :root[data-hc="1"] .swi{min-height:0;width:56px;height:34px;border:2px solid var(--bd)}
 :root[data-hc="1"] .swi i{width:26px;height:26px;background:var(--bd)}
 :root[data-hc="1"] .swi.on{background:var(--acf)}:root[data-hc="1"] .swi.on i{transform:translateX(22px);background:var(--acx)}
+
+/* ---- dimensione del testo (S.tz, solo su questo dispositivo): scala tutti i livelli di testo di css/00-token.css ---- */
+:root[data-tz="1"]{--tz:1.12}
+:root[data-tz="2"]{--tz:1.25}
+/* con testo più grande le righe vanno a capo invece di uscire dallo schermo */
+:root[data-tz] .hit{flex-wrap:wrap;white-space:normal;row-gap:2px;overflow:visible}
+:root[data-tz] .row>button,:root[data-tz] .grid>button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+:root[data-tz] .hscore{flex:none}

@@ -18,6 +18,7 @@
     "test:security": "node tests/security/run.mjs",
     "test:barra": "node tests/barra/run.mjs",
     "test:vetro": "node tests/vetro/run.mjs",
+    "test:a11y": "node tests/accessibilita/run.mjs",
     "test:sql": "node tests/sql/run.mjs",
     "build": "node tools/build-dist.mjs",
     "icons": "node tools/build-icons.mjs",

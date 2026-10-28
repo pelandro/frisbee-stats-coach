@@ -40,6 +40,11 @@ export default {
     assert.equal(await h.page.evaluate(() => poss(G().cur)), false);          // il disco è dell'avversario
     assert.equal(await h.page.evaluate(() => !document.querySelector('[data-a="pull"]')), true);   // niente tasto «Registra pull»
     await h.snap('meta2-difesa-senza-pull');
+    // Modalità campo dalla partita (☀): il foglio ha gli stessi comandi di Impostazioni → Aspetto; resta aperto mentre si cambia e non tocca i dati
+    { const prima = (await h.state()).games; await h.act('fldm'); await h.snap('modalita-campo-foglio'); await h.act('fld', 'tz:1');
+      assert.equal(await h.page.evaluate(() => S.tz), 1); assert.ok(await h.page.evaluate(() => !!document.querySelector('.sheet')));   // il foglio non si chiude da solo
+      await h.act('fld', 'tz:0'); await h.act('shx'); await h.tick(600); assert.ok(await h.page.evaluate(() => !document.querySelector('.sheet')));
+      assert.deepEqual((await h.state()).games, prima); }
     await h.act('them'); await h.tick(300);                                   // meta subita senza pull: consentita
     g = (await games())[0]; assert.equal(g.points.length, 2); assert.equal(g.points[1].events.length, 1);
 

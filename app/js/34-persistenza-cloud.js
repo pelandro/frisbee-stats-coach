@@ -6,12 +6,12 @@ import {glassLbl} from './04-tema.js';
 import {archWhen} from './36a-archivio-pannelli.js';
 import {syNextU} from './34b-sync-rete.js';
 import {syBtn, syLines} from './36b-sync-pannelli.js';
-import {swRow} from './26-filtri.js';
+import {fieldControls} from './26-filtri.js';
 import {CHEV, svgI} from './30-icone-navigazione.js';
 const LS={};
 const cloudTxt=()=>SYS.cloud==='ok'?'☁ Salvataggio online attivo'+(SYS.localOk===false?' (memoria del telefono non disponibile)':''):SYS.cloud==='sync'?'☁ Salvataggio in corso…':SYS.cloud==='err'?'⚠ Salvataggio online non riuscito'+(SYS.cloudErr?' ('+SYS.cloudErr+')':'')+(SYS.localOk===false?'':': i dati restano sul telefono'):SYS.localOk===false?'⚠ Nessun salvataggio attivo'+(SYS.cloudErr?' ('+SYS.cloudErr+')':'')+': scarica un backup':'Dati salvati sul telefono'+(SYS.cloudErr?' · online non attivo ('+SYS.cloudErr+')':'');
 /* modalità campo: due scelte indipendenti (S.fxr, S.hic), solo su questo dispositivo */
-const fieldCard=()=>`<div class="card"><b>Modalità campo</b><div class="mu fs13 mt4">Per giocare all\u2019aperto, sotto il sole. Solo su questo dispositivo.</div><div class="swl">${swRow('Trasparenze e animazioni ridotte','Niente sfocature né vetro: superfici piene, nessuna animazione.',!!S.fxr,'fld','fx:'+(S.fxr?0:1))}${swRow('Contrasto alto','Testo nero su bianco (o bianco su nero), bordi netti, pulsanti più grandi.',!!S.hic,'fld','hc:'+(S.hic?0:1))}</div></div>`;
+const fieldCard=()=>`<div class="card"><b>Modalità campo</b><div class="mu fs13 mt4">Per giocare all\u2019aperto, sotto il sole. Solo su questo dispositivo.</div>${fieldControls()}</div>`;
 export const lookCard=()=>{const v=S.glass==null?55:+S.glass;return `<h2>Aspetto</h2><div class="card"><div class="pch"><b>Effetto vetro</b><span class="mu" id="glassv">${glassLbl()}</span></div><input id="glassr" type="range" min="0" max="100" step="1" value="${v}" style="--rv:${v}%" aria-label="Trasparenza dell'effetto vetro"><div class="rlab mu"><span>Più trasparente</span><span>Più colorato</span></div><div class="mu fs12 mt8">Quanto si vede attraverso barra, pulsanti e avvisi in vetro.</div></div>${fieldCard()}`};
 const fmtBytes=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1).replace('.',',')+' MB';
 const copTxt=()=>ARCH.ok?archList().length+(STOR.usage?' · '+fmtBytes(STOR.usage):''):'non disponibili';
