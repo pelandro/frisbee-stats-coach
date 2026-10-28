@@ -573,3 +573,19 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Mappa «Efficienza»:** nuova voce delle heat map (zone 8 × 4, % di lanci riusciti dalla zona, min. 4 lanci).
 - **Non fatto per scelta:** analisi «vento contro/a favore» (serve l'orientamento del campo); etichette ⭐/💀 personalizzabili (decisione dell'utente: no); «ultima squadra proposta» (da confermare con l'utente).
 - Test: `vento.test.mjs` (5), `avanzata-analisi.test.mjs` (+2), golden `s21-vento` (conferma, richiesta unica con coordinate arrotondate, errore, generali, mappa), 9 mutazioni, security (CSP).
+
+## Revisione P7 — verifica finale e prestazioni (ramo `revisione-p7-verifica`, non pubblicato)
+- **Suite completa** (`npm test`): lint, unitari (414), golden (22 scenari), schema SQL, sicurezza, PWA, barra, vetro, accessibilità, screenshot: tutto verde (306 s). «Test dei test» sul codice nuovo: vedi sotto.
+- **Prestazioni** (`tools/misura-prestazioni.mjs`, PC con Chromium; «x4» = CPU rallentata 4 volte, circa un telefono medio; ogni numero in ms, media di 10 prove, metà delle partite avanzate, 20 mete ciascuna):
+
+| Partite | Archivio | Salvataggio a ogni tocco (salva + firma), x1 | idem x4 | Generali → Dettagli x4 | Statistiche di una partita x4 |
+|---|---|---|---|---|---|
+| 20 | 194 KB | 10 | 14 | 98 | 99 |
+| 80 | 762 KB | 30 | 57 | 193 | 103 |
+| 200 | 1,9 MB | 65 | 238 | 542 | 89 |
+
+  Conclusione: fino a circa 100 partite ogni tocco costa meno di 60 ms anche su un telefono lento; oltre le 150 si sente. **Nessuna modifica al salvataggio**: l'utente ha chiesto di tenerlo com'è (un salvataggio completo a ogni tocco) e un salvataggio incrementale (riscrivere solo la partita cambiata) toccherebbe l'archivio e la sincronizzazione. Il profilo del ridisegno di Generali non mostra un solo punto lento (spesa sparsa fra statistiche, possessi e disegno): niente da ottimizzare senza rischio. Se in futuro l'archivio supera le 150 partite: salvataggio incrementale, **da approvare prima**.
+- **Chiusura improvvisa:** nuovo scenario golden `s22-chiusura-improvvisa`: ricaricamento della pagina SENZA chiusura pulita dopo ogni tocco (partita creata, meta iniziata, foglio del pull aperto, dopo pull, difesa, goal, annulla): l'archivio è **identico byte per byte** a quello di un attimo prima e un foglio aperto non lascia eventi a metà.
+- **Sincronizzazione senza duplicati:** già provata dai 30+ test di `sync.test.mjs` (invio, scarico, eliminazioni con lapidi, conflitti, più account, versioni che non tornano indietro); confermati verdi.
+- **Copertura delle azioni dell'interfaccia (golden):** da 95 % a 98 %: aggiunti `an_*` (mappe e confronto, s21) e `lve` (correzione immediata, s20). Restano fuori solo `pimg` (scelta della foto: apre il selettore file di sistema), `synew` e `syresall` (fogli di sincronizzazione): provate nei test unitari.
+- **Manuale:** `docs/CHECKLIST-IPHONE.md` ha la nuova sezione «Revisione P1–P7».

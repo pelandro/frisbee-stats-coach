@@ -147,3 +147,16 @@ Anche qui: finora provate solo in Chromium simulato.
 - [ ] Squadra: righe compatte (numero, nome, ruolo · linea · genere in piccolo); «Modifica» mostra per tutti i selettori; Impostazioni → Modalità campo con due interruttori; Salvataggio a elenco.
 - [ ] Nuova partita: blocchi Partita / Gioco (tipo, registrazione, inizio e timeout sempre visibili) / Giocatori; il tipo di partita parte da quello dell'ultima partita.
 - [ ] Statistiche: valore e denominatore sotto (es. «0,50» / «1 in 2 mete»), fine partita con 4 numeri, «Combinazioni di linea» e «Migliori connection» si aprono con un tocco, «Vai a» resta sotto la barra dei livelli, sfumatura sul bordo delle tabelle larghe, mappa di calore gialla.
+
+### Revisione P1–P7 — da provare con il dito vero (iPhone **e** iPad), prima di fidarsi della versione 138 in partita
+Non verificato da qui: Safari/PWA installata, sole, VoiceOver, memoria, permesso di posizione.
+- [ ] **Registrazione veloce (P1).** Goal = «Goal» + chi segna + assist (3 tocchi); Difesa = «Difesa» + nome (2); Turnover = tipo + nome; Pull = «Pull» + nome. Il tipo di difesa (tuffo, stall out), di assist (sparo), «dove» del turnover e «fuori» del pull si scelgono PRIMA del nome. Tasti Goal/Turnover/Difesa/Meta subita/Annulla in basso, a portata di pollice. Il ✏ su un evento della meta in corso lo corregge senza perdere tipo e dove.
+- [ ] **iPad (P1).** Orizzontale e verticale: meta a sinistra, comandi grandi a destra, pagina larga; nessun tasto coperto.
+- [ ] **Riepilogo (P2).** Le tre domande (attacco, difesa, dove perdiamo efficienza); le righe «Contro uomo e contro zona» e «Dove perdiamo il disco» si aprono; «Pochi dati» sotto 5 mete; su iPad attacco e difesa affiancati.
+- [ ] **Tabelle (P3).** iPhone: colonne essenziali e «Altre colonne»; sparo, tuffo, stall e Callahan solo lì; iPad: tutte; la colonna per cui si ordina resta visibile; «Azzera» nei filtri.
+- [ ] **Radar (P4).** Giocatore senza passaggi: asse «n.d.» (non 0) e nota; «Solo Handler / Solo Cutter» nella scheda giocatore.
+- [ ] **Modalità campo (P5), al sole.** Tasto ☀ in partita: contrasto alto, trasparenze ridotte, dimensione del testo (Normale / Grande / Molto grande) — con «Molto grande» niente esce dallo schermo; il testo è leggibile; VoiceOver legge «Modalità campo…».
+- [ ] **Vento (P6).** A mano: ± 5 km/h e direzione in «Modifica dati partita». «Prendi dal meteo online»: il foglio spiega cosa va fuori; «Continua» chiede il permesso di posizione; il vento compare. Senza rete o senza permesso: messaggio chiaro, dati intatti. Poi Generali → Dettagli → «Vento».
+- [ ] **Mappa «Efficienza» (P6).** Analisi → Passaggi → Heat map: % solo nelle zone con almeno 4 lanci.
+- [ ] **Chiusura improvvisa (P7).** Durante una meta: chiudi Safari/la PWA di colpo dopo un tocco, riapri: la meta e gli eventi ci sono tutti; un foglio aperto a metà non lascia eventi a metà.
+- [ ] **Archivio grande (P7).** Se hai molte partite: tocchi di registrazione ancora immediati? (misure sul PC: `docs/REGISTRO-PASSI.md`, sezione P7.)

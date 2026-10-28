@@ -2275,3 +2275,8 @@
 **Motivo:** P6: scheda Vento nei dati partita e tasto Efficienza nelle mappe
 - istantanee cambiate o nuove: 1/7
 - 06_dati-continuous
+
+## 2026-10-28 · s21-vento
+**Motivo:** P7: più copertura: mappe e confronto (s21), correzione immediata (s20), chiusura improvvisa (s22)
+- istantanee cambiate o nuove: 2/8
+- 07_mappa-prese, 08_confronto-radar

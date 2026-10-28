@@ -54,5 +54,14 @@ export default {
     await h.act('tab', 'home'); await h.act('opg', adv.id); await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); if (!(await h.page.evaluate(() => !!OPEN.anhm))) await h.act('open', 'anhm');   // la mappa si apre da sola nell'analisi dei passaggi
     await h.act('an_hk', 'eff'); await h.snap('mappa-efficienza');
     assert.ok(await h.page.evaluate(() => document.querySelectorAll('.hep').length > 0));
+
+    // le altre mappe e il confronto fra giocatori (stato dell'interfaccia: i dati non cambiano)
+    const prima = (await games()).map(x => x.id + ':' + x.points.length);
+    await h.act('an_hk', 'lanci'); await h.act('an_hf', 'ko'); await h.act('an_hf', 'all');
+    const P = await h.page.evaluate(() => { const R = trkStatAll([G()]); return Object.keys(R.P).filter(i => R.P[i].mp > 0); });
+    await h.act('an_hw', P[0]); await h.act('an_hk', 'arr'); await h.act('an_hv', 'p'); await h.act('an_hv', 'z'); await h.act('an_hw', ''); await h.snap('mappa-prese');
+    await h.act('lvs', 'gi'); if (!(await h.page.evaluate(() => !!OPEN.ancp))) await h.act('open', 'ancp');
+    await h.act('an_cp', P[0]); await h.act('an_cp', P[1]); await h.act('an_cm', 'r'); await h.snap('confronto-radar'); await h.act('an_cm', 'b');
+    assert.deepEqual((await games()).map(x => x.id + ':' + x.points.length), prima);
   }
 };

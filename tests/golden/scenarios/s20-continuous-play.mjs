@@ -45,6 +45,11 @@ export default {
       assert.equal(await h.page.evaluate(() => S.tz), 1); assert.ok(await h.page.evaluate(() => !!document.querySelector('.sheet')));   // il foglio non si chiude da solo
       await h.act('fld', 'tz:0'); await h.act('shx'); await h.tick(600); assert.ok(await h.page.evaluate(() => !document.querySelector('.sheet')));
       assert.deepEqual((await h.state()).games, prima); }
+    // correzione immediata (✏): una difesa registrata col giocatore sbagliato si corregge senza uscire dalla partita; nessun evento in più
+    await h.act('def'); await pick(I[2]); g = (await games())[0]; assert.equal(g.cur.events.length, 1);
+    await h.act('lve', undefined, { i: 0 }); await pick(I[1]); g = (await games())[0];
+    assert.equal(g.cur.events.length, 1); assert.equal(g.cur.events[0].p, I[1]); assert.equal(g.cur.events[0].t, 'def');
+    await h.act('undo'); g = (await games())[0]; assert.equal(g.cur.events.length, 0);   // e si toglie: la meta torna com'era
     await h.act('them'); await h.tick(300);                                   // meta subita senza pull: consentita
     g = (await games())[0]; assert.equal(g.points.length, 2); assert.equal(g.points[1].events.length, 1);
 

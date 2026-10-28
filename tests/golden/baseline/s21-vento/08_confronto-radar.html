@@ -1,0 +1,173 @@
+[app]
+<div class="hdr">
+<div class="hrow">
+<button class="back bkc" data-a="back" aria-label="Partite">
+<svg class="chv" viewBox="0 0 11 19" aria-hidden="true">
+<path d="M9.2 1.7L1.9 9.5l7.3 7.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</button>
+<div class="htitle">
+<b>Partita 3</b>
+<div class="mu">ore 10:00 · 🌱 Grass 7v7 · 🎯 Avanzata</div>
+</div>
+<div class="hscore">
+<small>NOI</small>
+<span class="">4</span>
+<i>–</i>
+<span class="lead">6</span>
+<small>LORO</small>
+</div>
+</div>
+<div class="mu hinfo">
+<span class="hit">
+<span class="hst">Terminata</span>
+<span class="hst" title="Durata della partita">⏱ <span id="gt">36:56</span>
+</span>
+<span class="hst" title="Si gioca a 15">a 15</span>
+</span>
+<span class="hbtns">
+<button class="gbtn" data-a="fldm" aria-label="Modalità campo: contrasto, trasparenze e dimensione del testo">☀︎</button>
+<button class="gbtn icon-only" data-a="help" aria-label="Come funziona">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M12 11v5.5">
+</path>
+<circle cx="12" cy="7.8" r=".6" fill="currentColor">
+</circle>
+</svg>
+</button>
+</span>
+</div>
+</div>
+<div class="vbar">
+<div class="segc" role="tablist" aria-label="Livello di dettaglio">
+<button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
+<button data-a="lv" data-v="a" role="tab" aria-selected="true" class="on">Analisi</button>
+<button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
+</div>
+</div>
+<span id="lvtop">
+</span>
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="false">
+<span>Filtri <small class="mu">nessuno</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+</div>
+<nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="at">Attacco</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="di">Difesa</button>
+<button class="chip on sm" role="tab" aria-selected="true" data-a="lvs" data-v="gi">Giocatori</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="zo">Zona</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="to">Turnover</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="pa">Passaggi</button>
+</nav>
+<div class="lvb">
+<div class="card swc">
+<button class="hdb" data-a="open" data-v="ancp" aria-expanded="true">
+<span>⚖ Confronto giocatori</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<div class="mt8">
+<div class="mu mb6">Scegli da 2 a 4 giocatori. Sotto ogni valore c'è il numero di casi su cui si basa.</div>
+<div class="chips avy avw">
+<button class="chip on" data-a="an_cp" data-v="p5" aria-pressed="true">#5 Elena</button>
+<button class="chip on" data-a="an_cp" data-v="p8" aria-pressed="true">#8 Hugo</button>
+<button class="chip alt" data-a="an_cp" data-v="p3" aria-pressed="false">#3 Carla</button>
+<button class="chip alt" data-a="an_cp" data-v="p9" aria-pressed="false">#9 Irene</button>
+<button class="chip alt" data-a="an_cp" data-v="p10" aria-pressed="false">#10 Luca</button>
+<button class="chip alt" data-a="an_cp" data-v="p1" aria-pressed="false">#1 Anna</button>
+<button class="chip alt" data-a="an_cp" data-v="p4" aria-pressed="false">#4 Dario</button>
+<button class="chip alt" data-a="an_cp" data-v="p2" aria-pressed="false">#2 Bruno</button>
+<button class="chip alt" data-a="an_cp" data-v="p6" aria-pressed="false">#6 Fabio</button>
+<button class="chip alt" data-a="an_cp" data-v="p7" aria-pressed="false">#7 Giulia</button>
+</div>
+<div class="row segc mt8">
+<button data-a="an_cm" data-v="b" class="">Barre</button>
+<button data-a="an_cm" data-v="r" class="on">Radar</button>
+</div>
+<svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar di confronto: ogni asse va da 0 al valore massimo fra i giocatori scelti">
+<polygon class="rg" points="50.0,33.0 64.7,41.5 64.7,58.5 50.0,67.0 35.3,58.5 35.3,41.5">
+</polygon>
+<polygon class="rg" points="50.0,16.0 79.4,33.0 79.4,67.0 50.0,84.0 20.6,67.0 20.6,33.0">
+</polygon>
+<line class="rg" x1="50" y1="50" x2="50.0" y2="16.0">
+</line>
+<text class="rl" x="50.0" y="9.2">Goal/m</text>
+<line class="rg" x1="50" y1="50" x2="79.4" y2="33.0">
+</line>
+<text class="rl" x="85.3" y="29.6">Assist/m</text>
+<line class="rg" x1="50" y1="50" x2="79.4" y2="67.0">
+</line>
+<text class="rl" x="85.3" y="70.4">Difese/m</text>
+<line class="rg" x1="50" y1="50" x2="50.0" y2="84.0">
+</line>
+<text class="rl" x="50.0" y="90.8">Turnover/m</text>
+<line class="rg" x1="50" y1="50" x2="20.6" y2="67.0">
+</line>
+<text class="rl" x="14.7" y="70.4">Tocchi/m</text>
+<line class="rg" x1="50" y1="50" x2="20.6" y2="33.0">
+</line>
+<text class="rl" x="14.7" y="29.6">Compl.</text>
+<polygon class="rp rp0" points="50.0,50.0 79.4,33.0 50.0,50.0 50.0,84.0 23.5,65.3 23.3,34.6">
+</polygon>
+<polygon class="rp rp1" points="50.0,16.0 50.0,50.0 79.4,67.0 50.0,84.0 20.6,67.0 20.6,33.0">
+</polygon>
+</svg>
+<div class="mu fs13">
+<span class="rk rk0">■</span> #5 · <span class="rk rk1">■</span> #8</div>
+<div class="mu fs13 mt4">Ogni asse va da 0 al valore più alto fra i giocatori scelti. Sul turnover meno è meglio. Valori e casi in «Barre».</div>
+</div>
+</div>
+<div class="grid g1 mt8">
+<button data-a="lv" data-v="d">Tabella completa per giocatore: Dettagli</button>
+</div>
+</div>
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:50%;width:50%">
+</i>
+<button data-a="tab" data-v="game" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="12" cy="12" r="8.6">
+</circle>
+<circle cx="12" cy="12" r="5.4">
+</circle>
+<path d="M9.6 9.8a3.4 3.4 0 0 1 4.6-.2">
+</path>
+</svg>
+<span>Partita</span>
+</button>
+<button data-a="tab" data-v="stats" class="act" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect class="f" x="4" y="12.5" width="3.8" height="7.5" rx="1.1">
+</rect>
+<rect class="f" x="10.1" y="8" width="3.8" height="12" rx="1.1">
+</rect>
+<rect class="f" x="16.2" y="3.8" width="3.8" height="16.2" rx="1.1">
+</rect>
+</svg>
+<span>Statistiche</span>
+</button>
+</div>
+[nb]
+
+[rep]
+
+[toast] Il meteo non ha un valore per l’ora di questa partita. Inserisci il vento a mano.
+[menu] 
+[body] 
+[html] 
+[scrollY] 0
+[styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--
