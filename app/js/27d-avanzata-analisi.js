@@ -16,19 +16,19 @@ export const TRK_HKL = {arr: 'Prese', dep: 'Partenze', lanci: 'Lanci', goal: 'Me
 export const TRK_HKD = {
   arr: 'Prese: dove viene preso il disco (arrivo dei lanci completati). Per un giocatore, dove prende il disco lui.',
   dep: 'Partenze: da dove si lancia (la partenza di tutti i lanci, completati o no).',
-  lanci: 'Lanci: una freccia dal punto di partenza (pallino giallo) al punto di arrivo. Bianca = lancio riuscito. Arancione = lancio sbagliato (errore di lancio, intercetto, grande difesa avversaria): il pallino arancione è dove è caduto il disco. Arancione tratteggiata = lancio giusto non preso (drop). Con «Mostra» vedi solo i riusciti o solo gli sbagliati.',
+  lanci: 'Lanci: una freccia dal punto di partenza (pallino giallo) al punto di arrivo. Bianca = lancio riuscito. Arancione = errore di lancio. Bianca con un pallino arancione in fondo = lancio droppato o intercettato (il pallino è dove è finito il disco). Con «Mostra» vedi solo i riusciti o solo i non riusciti.',
   goal: 'Mete: dove è stata fatta la meta, cioè il punto in cui chi segna prende il disco.',
   ass: 'Assist: da dove è partito il lancio dell\'assist (non dove ha segnato chi riceve: quello è in «Mete»).',
-  to: 'Turnover: dove finisce il lancio sbagliato o cade il disco. Dove si conosce la partenza, la freccia arancione mostra anche il lancio sbagliato (dal punto di partenza a dove è caduto il disco).',
-  blk: 'Difese: dove la nostra difesa recupera il disco.', hk: 'Huck: una freccia dalla partenza all\'arrivo di ogni lancio che guadagna almeno la soglia huck (35 m di base), completato o no. Bianca = riuscito; arancione = sbagliato (il pallino è dove è caduto il disco); arancione tratteggiata = drop. Con «Mostra» vedi solo i riusciti o solo gli sbagliati.', pull: 'Pull: un pallino nel punto preciso dove è finito il disco (un pull fuori dal campo non ha posizione).'
+  to: 'Turnover: dove finisce il lancio sbagliato o cade il disco. Dove si conosce la partenza si vede anche il lancio: freccia arancione per un errore di lancio, bianca con il pallino arancione per un drop o un intercetto.',
+  blk: 'Difese: dove la nostra difesa recupera il disco.', hk: 'Huck: una freccia dalla partenza all\'arrivo di ogni lancio che guadagna almeno la soglia huck (35 m di base), completato o no. Bianca = riuscito; arancione = errore di lancio; bianca con pallino arancione = droppato o intercettato. Con «Mostra» vedi solo i riusciti o solo i non riusciti.', pull: 'Pull: un pallino nel punto preciso dove è finito il disco (un pull fuori dal campo non ha posizione).'
 };
 
 /* ---- heatmap: griglia nx × ny; o = {k tipo, who giocatore o null, nx, ny}; games = elenco di partite (anche filtrate con fv()) ----
    Restituisce {cells[ny][nx], n eventi con posizione (contati nella griglia), tot eventi di quel tipo (anche senza posizione), max, zones {att, mid, dif}, arrows}.
    k 'pull': niente griglia, ma `dots` [[x, y]] = i punti precisi dove è atterrato il disco.
-   k 'lanci' e 'hk' (huck): niente griglia, ma l'elenco `arrows` [{s partenza, e arrivo, fail, bad, drop}] dei lanci con partenza e arrivo noti; n = quanti. fail = lancio NON riuscito (kind 'to': si disegna arancione, col pallino
-   dove è caduto il disco); bad = errore di lancio o difesa avversaria (err 't'); drop = lancio giusto non preso per un errore di RICEZIONE (err 'r'; arancione tratteggiato). o.fl filtra le frecce: 'ok' solo riusciti, 'ko' solo sbagliati.
-   k 'to': le zone sono i punti dove cade il disco; in più `arrows` ha i lanci sbagliati (partenza → dove è caduto) per disegnarli sopra. */
+   k 'lanci' e 'hk' (huck): niente griglia, ma l'elenco `arrows` [{s partenza, e arrivo, fail, bad, drop}] dei lanci con partenza e arrivo noti; n = quanti. fail = lancio NON riuscito (kind 'to'); bad = errore di LANCIO (la freccia è arancione); dot = lancio non riuscito
+   per colpa non di chi lancia (drop, intercetto, grande difesa avversaria): freccia bianca con un pallino arancione dove è caduto o stato preso il disco; drop = il caso del drop. o.fl filtra le frecce: 'ok' solo riusciti, 'ko' solo non riusciti.
+   k 'to': le zone sono i punti dove cade il disco; in più `arrows` ha i lanci non riusciti (partenza → dove è finito il disco) per disegnarli sopra. */
 export function trkHeat(games, o) {
   const nx = o.nx || 16, ny = o.ny || 8, k = o.k, who = o.who || null, cells = Array.from({length: ny}, () => new Array(nx).fill(0)), zones = {att: 0, mid: 0, dif: 0};
   let n = 0, tot = 0, max = 0;
@@ -63,7 +63,7 @@ export function trkHeat(games, o) {
       else if (k === 'hk') { take = !!t.c && trkHuck(g, t.c); pt = t.e; }   /* huck: tutti i lanci che avanzano almeno la soglia, completati o no */
       if (!take || !ok(who1) || (who && !aReal(who1))) return;
       tot++;
-      const ar = () => arrows.push({s: t.s, e: t.e, fail, bad: fail && t.err === 't', drop: fail && t.err === 'r'});
+      const ar = () => { const bad = fail && t.err === 't' && t.ek !== 'd' && t.ek !== 'i'; arrows.push({s: t.s, e: t.e, fail, bad, drop: fail && t.err === 'r', dot: fail && !bad}); };
       if (k === 'lanci' || k === 'hk') { if (t.s && t.e) { n++; ar(); } } else { if (pt) put(pt, g); if (k === 'to' && t.s && t.e) ar(); }
     });
   }));

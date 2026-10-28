@@ -46,24 +46,24 @@ export function anHeatHtml(gl, P, rows) {
     nums += `<text class="ht" x="${G.n1((a[0] + b[0]) / 2)}" y="${G.n1((a[1] + b[1]) / 2)}">${c}</text>`;
   }));
   let ar = '';
-  /* ogni lancio NON riuscito è arancione (tratteggiato se è un drop) e ha un pallino arancione dove è caduto il disco; i riusciti sono bianchi e stanno sotto */
-  h.arrows.slice().sort((a, b) => a.fail - b.fail).forEach(r => { ar += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.fail ? 'fp fpa fto' + (r.drop ? ' fdash' : '') : 'fp fpa', 1) + G.dot(r.s, 'fds', 0.7) + (r.fail ? G.dot(r.e, 'fdd', 1.1) : ''); });
+  /* errore di lancio = freccia arancione (senza pallino); lancio droppato o intercettato = freccia bianca col pallino arancione dove è finito il disco; riusciti bianchi. Gli errori di lancio stanno sopra. */
+  h.arrows.slice().sort((a, b) => a.bad - b.bad).forEach(r => { ar += G.line(r.s[0], r.s[1], r.e[0], r.e[1], r.bad ? 'fp fpa fto' : 'fp fpa', 1) + G.dot(r.s, 'fds', 0.7) + (r.dot ? G.dot(r.e, 'fdd', 1.1) : ''); });
   const kinds = trkHkFor(who).map(k => `<button class="chip hk-${k} ${hk === k ? 'on' : 'alt'}" data-a="an_hk" data-v="${k}" aria-pressed="${hk === k}"><i class="hkd"></i>${TRK_HKL[k]}</button>`).join('');
   const ids = Object.keys(P).filter(id => P[id].mp > 0 || P[id].lt > 0), pl = [`<button class="chip ${who ? 'alt' : 'on'}" data-a="an_hw" data-v="" aria-pressed="${!who}">Squadra</button>`].concat(ids.map(id => `<button class="chip ${who === id ? 'on' : 'alt'}" data-a="an_hw" data-v="${esc(id)}" aria-pressed="${who === id}">${esc(nm(id))}</button>`)).join('');
   const z = h.zones, n = h.n;
-  const what = arrow ? (hk === 'hk' ? 'huck con partenza e arrivo' : 'lanci con partenza e arrivo') + (fl === 'ko' ? ' (solo sbagliati)' : fl === 'ok' ? ' (solo riusciti)' : '') : point ? 'pull con posizione' : 'eventi con posizione', sum = `${TRK_HKL[hk]}${who ? ' di ' + nm(who) : ''}: ${n} ${what} su ${h.tot}`;
+  const what = arrow ? (hk === 'hk' ? 'huck con partenza e arrivo' : 'lanci con partenza e arrivo') + (fl === 'ko' ? ' (solo non riusciti)' : fl === 'ok' ? ' (solo riusciti)' : '') : point ? 'pull con posizione' : 'eventi con posizione', sum = `${TRK_HKL[hk]}${who ? ' di ' + nm(who) : ''}: ${n} ${what} su ${h.tot}`;
   const pc = v => Math.round(v / n * 100);
   const zs = !arrow && !point && n ? `End zone che attacchiamo ${pc(z.att)}%, zona centrale ${pc(z.mid)}%, end zone che difendiamo ${pc(z.dif)}%` : '';
   const zbar = zs ? `<div class="zb" role="img" aria-label="${esc(zs)}"><i class="zd" style="flex:${z.dif}"></i><i class="zm" style="flex:${z.mid}"></i><i class="za" style="flex:${z.att}"></i></div>
     <div class="zbl"><span>Difendiamo <b>${aPc(z.dif / n)}</b></span><span>Centro <b>${aPc(z.mid / n)}</b></span><span>Attacchiamo <b>${aPc(z.att / n)}</b></span></div>` : '';
-  const lgFail = '<div class="hml"><i class="hla hlb hld"></i><span class="hlt">lancio sbagliato (errore di lancio, intercetto, grande difesa avversaria): il pallino è dove è caduto il disco</span></div><div class="hml"><i class="hla hlb hld hlx"></i><span class="hlt">tratteggiata: lancio giusto ma non preso (drop)</span></div>';
+  const lgFail = '<div class="hml"><i class="hla hlb"></i><span class="hlt">errore di lancio</span></div><div class="hml"><i class="hla hld"></i><span class="hlt">lancio droppato o intercettato: il pallino arancione è dove è finito il disco</span></div>';
   const legend = arrow ? (n ? '<div class="hml"><i class="hla"></i><span class="hlt">lancio riuscito</span></div>' + lgFail : '')
     : point ? (n ? '<div class="hml"><i class="hpdl"></i><span class="hlt">ogni pallino è un pull: il punto preciso dove è finito il disco</span></div>' : '')
     : exact ? (n ? '<div class="hml"><i class="hpt hptl"></i><span class="hlt">ogni pallino è un evento nel suo punto esatto: dove si sovrappongono più pallini il colore è più intenso</span></div>' : '')
     : h.max ? (h.arrows.length ? lgFail : '') + `<div class="hml"><span>meno</span><span class="hms">${HM_OP.map(q => `<i style="opacity:${q}"></i>`).join('')}</span><span>più eventi</span>${h.max >= 2 ? '<span class="mu">Nei riquadri: numero di eventi</span>' : ''}</div>` : '';
   cs = cs ? `<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".3"/></filter><g filter="url(#hmb)">${cs}</g>` : '';
   return `<div class="hmk hk-${hk}"><div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>
-  ${arrow ? `<div class="mu fs12 mt6">Mostra</div><div class="chips avy avw">${[['all', 'Tutti'], ['ok', 'Riusciti'], ['ko', 'Sbagliati']].map(([v, l]) => `<button class="chip ${fl === v ? 'on' : 'alt'}" data-a="an_hf" data-v="${v}" aria-pressed="${fl === v}">${l}</button>`).join('')}</div>` : ''}
+  ${arrow ? `<div class="mu fs12 mt6">Mostra</div><div class="chips avy avw">${[['all', 'Tutti'], ['ok', 'Riusciti'], ['ko', 'Non riusciti']].map(([v, l]) => `<button class="chip ${fl === v ? 'on' : 'alt'}" data-a="an_hf" data-v="${v}" aria-pressed="${fl === v}">${l}</button>`).join('')}</div>` : ''}
   ${arrow || point ? '' : `<div class="mu fs12 mt6">Come mostrarli</div><div class="chips avy avw"><button class="chip ${exact ? 'alt' : 'on'}" data-a="an_hv" data-v="z" aria-pressed="${!exact}">Zone</button><button class="chip ${exact ? 'on' : 'alt'}" data-a="an_hv" data-v="p" aria-pressed="${exact}">Punti esatti</button></div>`}
   ${G.wrap(cs + nums + dots + ar + trkZoneLabels(G), '', esc(sum) + (zs ? '. ' + esc(zs) : ''))}
   ${legend}${zbar}
@@ -96,7 +96,7 @@ export function anPlayHtml(g) {
   m.steps.slice(0, st).forEach((x, i) => {
     const isCur = i === st - 1, c = isCur ? ' fcur' : ' fold', num = i + 1;
     if (x.t === 'ps' || (x.t === 'to' && x.k !== 's') || (x.t === 'goal' && x.f)) {
-      if (x.s && x.e) s += G.line(x.s[0], x.s[1], x.e[0], x.e[1], (x.t === 'to' ? 'fp fto' + (x.err === 'r' ? ' fdash' : '') : 'fp') + c, 1);   /* ogni lancio non riuscito è arancione (tratteggiato se è un drop) */
+      if (x.s && x.e) s += G.line(x.s[0], x.s[1], x.e[0], x.e[1], (x.t === 'to' && x.err === 't' && x.k !== 'd' && x.k !== 'i' ? 'fp fto' : 'fp') + c, 1);   /* arancione solo per un errore di lancio; drop, intercetto e grande difesa avversaria sono lanci giusti non riusciti: bianchi (il turnover è già il tondo arancione in fondo) */
       if (x.e) { s += G.badge(x.e, num, (x.t === 'goal' ? 'bg' : x.t === 'to' ? 'bt' : '') + (isCur ? ' cur' : '')); if (isCur) cur = x; }
     } else if (x.at) { s += G.badge(x.at, num, (x.t === 'def' || x.t === 'opp' ? 'bd' : x.t === 'goal' ? 'bg' : 'bs') + (isCur ? ' cur' : '')); if (isCur) cur = x; }
   });

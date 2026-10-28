@@ -121,7 +121,7 @@ export function trkCover(pts){let pt=0,pk=0,poss=0,tr=0;
 /* ---- lanci di una meta, con il lanciatore RISOLTO e le posizioni RISOLTE ----
    Per ogni lancio dei nostri possessi: {ei, q, tr, kind, ok, f, r, s, e, c, err}
    kind 'ps' passaggio completato · 'goal' passaggio dell'assist (solo se c'è un assist) · 'to' lancio non riuscito (err 't' = errore del lanciatore: lancio sbagliato o grande difesa avversaria;
-   err 'r' = errore del ricevitore: drop) · 'stall' il disco è tenuto troppo a lungo (non è un lancio) · ok = completato (true/false; null per lo stall)
+   err 'r' = errore del ricevitore: drop; ek = tipo di turnover: l errore di lancio · d grande difesa avversaria · i intercetto · p drop) · 'stall' il disco è tenuto troppo a lungo (non è un lancio) · ok = completato (true/false; null per lo stall)
    f = chi lancia (`f` salvato oppure il ricevitore del passaggio precedente nello stesso possesso; null se non si sa), r = chi riceve.
    s = partenza [x,y] e e = arrivo [x,y]: o null se non si sanno. La partenza è quella scritta (4 numeri) oppure l'arrivo dell'evento prima (o il punto in cui si è recuperato il disco),
    ma NON se la catena è interrotta (chi lancia non è chi aveva ricevuto: un passaggio non è stato registrato, il disco potrebbe stare altrove). c = [x0,y0,x1,y1] solo se si sanno entrambe.
@@ -136,8 +136,8 @@ export function trkThrows(p,g){const E=p.events,Q=trkPoss(p),out=[];
    else if(e.t==='goal'&&e.a)out.push(Object.assign(base,{kind:'goal',ok:true,f:e.a,r:e.s},geo(e.a,h),{y:e.y||null,prev:h}));
    else if(e.t==='to'){
     if(e.k==='s')out.push(Object.assign(base,{kind:'stall',ok:null,f:e.p,r:null,s:null,e:null,c:null,at:c&&c.length===2?c:null}));
-    else if(e.k==='p'){const f=e.f||h||null;out.push(Object.assign(base,{kind:'to',ok:false,err:'r',f,r:e.p},geo(f,h),{y:e.y||null,prev:h}))}
-    else out.push(Object.assign(base,{kind:'to',ok:false,err:'t',f:e.p,r:e.r||null},geo(e.p,h),{y:e.y||null,prev:h}))}}});
+    else if(e.k==='p'){const f=e.f||h||null;out.push(Object.assign(base,{kind:'to',ok:false,err:'r',ek:'p',f,r:e.p},geo(f,h),{y:e.y||null,prev:h}))}
+    else out.push(Object.assign(base,{kind:'to',ok:false,err:'t',ek:e.k||'l',f:e.p,r:e.r||null},geo(e.p,h),{y:e.y||null,prev:h}))}}});
  return out}
 
 /* ---- coerenza (si aggiunge ai controlli di issues() in 36-regole-modifica.js) ---- */
