@@ -119,7 +119,7 @@ async function inspect(h, label, hits) {
   ok(r.csp >= 1, 'Content-Security-Policy: il browser segnala la violazione (' + r.csp + ')');
   const meta = await h.page.evaluate(() => (document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content || '');
   ok(/script-src 'self'/.test(meta) && !/script-src[^;]*unsafe-inline/.test(meta) && /object-src 'none'/.test(meta), 'la policy vieta script inline e oggetti');
-  ok(/connect-src 'self' https:\/\/\*\.supabase\.co;/.test(meta), 'le connessioni sono permesse solo a se stessa e a Supabase');
+  ok(/connect-src 'self' https:\/\/\*\.supabase\.co https:\/\/api\.open-meteo\.com;/.test(meta), 'le connessioni sono permesse solo a se stessa, a Supabase e (per il vento, solo su richiesta) a open-meteo.com');
   await h.close();
 }
 // ---- Parte C: la password scritta nel foglio di accesso non resta in nessun posto dopo l'uso

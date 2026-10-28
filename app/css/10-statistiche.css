@@ -142,3 +142,6 @@ body:not(.edm) .rost .prt::after{content:"";flex:none;width:8px;height:8px;margi
 .secx:not(.lvc){background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 88%,transparent) 62%,transparent)}
 /* radar: «n.d.» = dato non disponibile (il punto resta al centro, non vale zero) */
 .radar .rnd{font-size:3.4px;font-weight:700;text-anchor:middle;dominant-baseline:middle;fill:currentColor;paint-order:stroke;stroke:var(--card);stroke-width:.8px}
+/* vento */
+.windc .chips{margin-top:4px}
+.wlow{color:var(--warn);font-weight:700}

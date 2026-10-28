@@ -93,6 +93,9 @@ Una partita registrata «passaggio per passaggio» ha gli stessi dati di sempre 
 
 **Non riusare** i campi che gli eventi di prima usano già: `t s a k p loc out o i n`. Le statistiche non sono salvate: si ricalcolano dagli eventi. `SCHEMA` resta 3.
 
+### Vento (facoltativo, P6)
+`g.wind = {s, d?, src, t?}`: `s` km/h (0–200), `d` gradi da cui soffia (0 = Nord, 90 = Est), `src` `'m'` (a mano) o `'o'` (dal meteo online), `t` quando è stato letto. Assente nelle partite vecchie e in quelle senza vento: nessuna migrazione, nessun cambio di `rv`. `normG` lo ripulisce (un valore non valido sparisce); l'importazione lo fa passare perché è composto solo da numeri e da `m`/`o`. Viaggia con la partita nella sincronizzazione e nel backup. La posizione usata per leggerlo dal meteo **non è mai salvata**.
+
 ## 4. Versioni dello schema e migrazioni
 
 | Versione | Riconoscibile da | Cosa cambia |

@@ -14,6 +14,7 @@ import {tmoCan, tmoH} from './29-regole-varie.js';
 import {fromISO} from './30-icone-navigazione.js';
 import {haptic} from './31-effetti.js';
 import {putEv, retype} from './36-regole-modifica.js';
+import {windAct} from './38b-vento.js';
 /* il foglio per correggere un evento (dalla modifica della meta o subito dalla partita): stesso foglio della registrazione, con tipo, «dove», sparo e dentro/fuori già come nell'evento, così cambiando solo il giocatore il resto non si perde */
 function editPicker(e,pi,i){const P={k:e.t==='to'?'to1':e.t==='goal'?'g1':e.t==='pull'?'pl1':e.t==='inj'?'in1':e.t==='ps'?'ps1':'d1',ed:{pi,ei:i}};
  if(e.t==='to')Object.assign(P,{tk:e.k||undefined,tw:e.loc||''});else if(e.t==='def')P.dk=e.k||'n';else if(e.t==='goal')P.ak=e.k==='s'?'s':'n';else if(e.t==='pull')P.po=e.out?'out':'in';
@@ -54,6 +55,7 @@ export function act2(b){
   else if(a==='gtm'){g.team=v||null;const T=TM(g.team);g.roster.forEach(r=>{const p=S.roster.find(x=>x.id===r.id);if(p)r.num=tnum(T,p)})}
   else if(a==='gcat'){g.cat=v==='M'?'M':'O';g.mj=null}
   else if(a==='gmode'){if(FORMATI[v]){const cur=trkFld(g);if(v==='custom'){if(g.mode!=='custom'){g.fld={L:cur.L,W:cur.W,Z:cur.Z};g.maxp=g.maxp||FORMATI.custom.n;g.cap=g.cap||FORMATI.custom.cap}}else{g.maxp=FORMATI[v].n;g.cap=FORMATI[v].cap;delete g.fld;delete g.cont}g.mode=v;npSet(g)}}   /* personalizzata: porta con sé il campo di prima; gli altri formati usano il proprio */
+  else if(a.charAt(0)==='w'&&a.charAt(1)==='d'&&a.charAt(2)==='_')windAct(a,v,g);
   else if(a==='gcp'&&g.mode==='custom'){if(v==='1')g.cont=1;else delete g.cont;npSet(g)}
   else if(a==='gmaxp'&&g.mode==='custom')g.maxp=fmtStep('n',g.maxp||5,v==='+'?1:-1);
   else if(a==='gcap'&&g.mode==='custom')g.cap=fmtStep('cap',g.cap||13,v==='+'?1:-1);

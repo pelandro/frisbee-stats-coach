@@ -63,6 +63,19 @@ test('heatmap: ogni lancio NON riuscito è un lancio sbagliato (fail) con parten
   assert.equal(A.trkHeat([G1], { k: 'hk', fl: 'ko' }).arrows.every(r => r.fail), true);
 });
 
+test('heatmap «Efficienza»: per zona di partenza, lanci riusciti su lanci partiti da lì; chi lancia senza posizione non entra in griglia ma conta nel totale', () => {
+  const h = A.trkHeat([G1], { k: 'eff' });
+  assert.deepEqual([h.n, h.tot], [8, 9]);                                    // 9 lanci in tutto (7 riusciti, 2 no); uno (d→a) non ha la partenza
+  const at = (x, y) => [h.cells[Math.min(7, Math.floor(y / 1000 * 8))][Math.min(15, Math.floor(x / 1000 * 16))], h.ok[Math.min(7, Math.floor(y / 1000 * 8))][Math.min(15, Math.floor(x / 1000 * 16))]];
+  assert.deepEqual(at(100, 500), [2, 2]);                                    // a lancia due volte da lì, riusciti entrambi
+  assert.deepEqual(at(150, 500), [1, 0]);                                    // b→c nella meta 4: drop, non riuscito
+  assert.deepEqual(at(600, 500), [1, 0]);                                    // d: errore di lancio
+  assert.deepEqual(at(800, 300), [1, 1]);                                    // l'assist
+  assert.equal(h.cells.flat().reduce((x, y) => x + y, 0), 8); assert.equal(h.ok.flat().reduce((x, y) => x + y, 0), 6);   // 6 dei 8 con partenza riusciti
+  assert.deepEqual([A.trkHeat([G1], { k: 'eff', who: 'a' }).n, A.trkHeat([G1], { k: 'eff', who: 'a' }).tot], [3, 3]);       // di un giocatore: solo i suoi lanci (a ne ha 3)
+  assert.ok(A.TRK_EFFMIN >= 3);
+});
+
 test('heatmap: partenze, assist, turnover (drop al ricevitore), huck, difese, pull', () => {
   const dep = A.trkHeat([G1], { k: 'dep' }); assert.deepEqual([dep.n, dep.tot], [8, 9]);                              // 9 lanci, 8 con partenza nota (d→a senza partenza)
   assert.equal(cellAt(dep, 100, 500), 2); assert.equal(cellAt(dep, 300, 500), 1); assert.equal(cellAt(dep, 800, 300), 1); assert.equal(cellAt(dep, 950, 400), 0);   // partenze (a→b due volte da (100,500)), non gli arrivi: il goal parte da (800,300) e arriva a (950,400)
@@ -80,7 +93,7 @@ test('heatmap: partenze, assist, turnover (drop al ricevitore), huck, difese, pu
   assert.deepEqual(hkA.arrows[0], { s: [300, 500], e: [700, 500], fail: false, bad: false, drop: false, dot: false });
   const lb = A.trkHeat([G1], { k: 'lanci', who: 'b' }); assert.equal(lb.arrows.length, 2); assert.ok(lb.arrows.every(r => r.bad === false)); assert.deepEqual(lb.arrows.map(r => r.drop), [false, true]); assert.deepEqual(lb.arrows.map(r => r.fail), [false, true]);   // il drop è un lancio non riuscito (fail), ma non un errore di lancio (bad); assert.deepEqual(lb.arrows[1].e, [300, 500]);   // il lancio di b non preso da c (drop) NON è un errore di lancio: freccia bianca, con il «drop» segnato dove è caduto
   assert.equal(A.trkHeat([G1], { k: 'lanci', who: 'd' }).arrows.filter(r => r.bad).length, 1);                                                    // d ha sbagliato un lancio (errore di lancio): freccia arancione
-  assert.deepEqual(A.trkHkFor(null), ['arr', 'dep', 'lanci', 'goal', 'ass', 'to', 'blk', 'hk', 'pull']);   assert.deepEqual(A.trkHkFor('a'), ['arr', 'lanci', 'goal', 'ass', 'to', 'blk', 'hk', 'pull']);   // la squadra ha anche le frecce dei lanci; un giocatore no «Partenze»
+  assert.deepEqual(A.trkHkFor(null), ['arr', 'dep', 'lanci', 'goal', 'ass', 'to', 'blk', 'hk', 'pull', 'eff']);   assert.deepEqual(A.trkHkFor('a'), ['arr', 'lanci', 'goal', 'ass', 'to', 'blk', 'hk', 'pull', 'eff']);   // la squadra ha anche le frecce dei lanci; un giocatore no «Partenze»
   assert.equal(A.trkHkFix('dep', 'a'), 'lanci'); assert.equal(A.trkHkFix('lanci', null), 'lanci'); assert.equal(A.trkHkFix('to', 'a'), 'to');
   const to = A.trkHeat([G1], { k: 'to' }); assert.deepEqual([to.n, to.tot], [2, 2]);
   assert.equal(A.trkHeat([G1], { k: 'to', who: 'c' }).tot, 1); assert.equal(A.trkHeat([G1], { k: 'to', who: 'b' }).tot, 0);   // il drop è del ricevitore c, non del lanciatore b
@@ -341,4 +354,15 @@ test('rispetto ai compagni: «Turnover» (quelli fatti dal giocatore) al posto d
   app.ev("UI.AN.cp=['a','d']"); const c2 = app.ev('anCmpHtml(fv(G()))');
   assert.match(c2, /data-a="an_cp" data-v="a"/); assert.match(c2, /Turnover per meta/); assert.doesNotMatch(c2, /Tocchi per meta|Lanci completati/);
   assert.ok(c.length > 0);
+});
+
+test('mappa «Efficienza» (HTML): % solo con almeno 4 lanci dalla zona, col numero nel riquadro (il colore non è l\'unica informazione); sotto soglia solo il conteggio', APP_ONLY, () => {
+  const pts = [0, 1, 2, 3].map(() => pt('O', [ps('a', 'b', [100, 500, 300, 500]), withC(E.goal('c', 'b', 'n'), [950, 400])]));
+  load([game(pts, { id: 'g1' })]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'eff');
+  let h = hh(); assert.match(h, /class="hef hef2"/); assert.equal((h.match(/class="ht hep"/g) || []).length, 2); assert.match(h, /class="ht hep"[^>]*>100%</);   // due zone con 4 lanci: tutti riusciti
+  assert.match(h, /Nei riquadri: % di lanci riusciti partiti da quella zona/); assert.match(h, /Con meno di 4 lanci si vede solo il numero/);
+  assert.doesNotMatch(h, /class="chips avy avw"><button class="chip on" data-a="an_hv"/);                          // niente «Zone / Punti»: non ha senso per questa mappa
+  load([game(pts.slice(0, 3), { id: 'g1' })]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'eff'); h = hh();
+  assert.doesNotMatch(h, /class="ht hep"/); assert.equal((h.match(/class="ht hen"[^>]*>3</g) || []).length, 2);     // 3 lanci per zona: solo «3», nessuna percentuale
+  assert.doesNotMatch(h, /NaN|Infinity|undefined/);
 });

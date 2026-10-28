@@ -2240,3 +2240,38 @@
 **Motivo:** P5: istantanea del foglio Modalità campo aperto dalla partita (s20)
 - istantanee cambiate o nuove: 3/7 · rimosse: 2
 - 05_modalita-campo-foglio, 06_dati-continuous, 07_evento-continuous-form
+
+## 2026-10-28 · s21-vento
+**Motivo:** S21: vento facoltativo e mappa Efficienza (nuovo scenario)
+- istantanee cambiate o nuove: 6/6
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 05_generali-vento, 06_mappa-efficienza
+
+## 2026-10-28 · s21-vento
+**Motivo:** S21: zone 8×4 per l'efficienza
+- istantanee cambiate o nuove: 1/6
+- 06_mappa-efficienza
+
+## 2026-10-28 · s12-avanzata
+**Motivo:** P6: scheda Vento nei dati partita e tasto Efficienza nelle mappe
+- istantanee cambiate o nuove: 20/70
+- 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 56_analisi-passaggi, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-28 · s13-cambio-modalita
+**Motivo:** P6: scheda Vento nei dati partita e tasto Efficienza nelle mappe
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-28 · s16-formati-partita
+**Motivo:** P6: scheda Vento nei dati partita e tasto Efficienza nelle mappe
+- istantanee cambiate o nuove: 3/19
+- 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo
+
+## 2026-10-28 · s2-mixed-live
+**Motivo:** P6: scheda Vento nei dati partita e tasto Efficienza nelle mappe
+- istantanee cambiate o nuove: 8/86
+- 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta
+
+## 2026-10-28 · s20-continuous-play
+**Motivo:** P6: scheda Vento nei dati partita e tasto Efficienza nelle mappe
+- istantanee cambiate o nuove: 1/7
+- 06_dati-continuous
