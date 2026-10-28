@@ -122,3 +122,9 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 body:not(.edm) .rost .pr{cursor:pointer}
 body:not(.edm) .rost .pr input,body:not(.edm) .rost .pr .pav2{pointer-events:none}
 body:not(.edm) .rost .prt::after{content:"";flex:none;width:8px;height:8px;margin:0 var(--sp-2) 0 var(--sp-1);border-right:2px solid var(--mu);border-top:2px solid var(--mu);transform:rotate(45deg);opacity:.55}
+
+/* ---- Riepilogo in tre domande: attacco e difesa affiancati dove c'è spazio (iPad, schermi larghi); con un numero dispari di tessere l'ultima occupa tutta la riga ---- */
+.rsg{display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--sp-4);align-items:start}
+.rsq{min-width:0}
+.rsq .kts .kt:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:760px){.rsg{grid-template-columns:repeat(2,minmax(0,1fr))}}
