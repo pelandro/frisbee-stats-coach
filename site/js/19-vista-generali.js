@@ -1,3 +1,4 @@
+import {windHtmlAll} from './38b-vento.js';
 import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {fmt, pct} from './05-helper-partita.js';
@@ -40,4 +41,4 @@ export function allHtml(){const L=inc(),g=agg();let w=0,l=0,k=0,tm=0;L.forEach(x
  if(lv==='r')return `${top}${hdr}${lvSummary(g,agg(true),true)}`;
  if(lv==='a')return `${top}${lvAnalysis(g,agg(true))}`;
  const body=`${hdr}${teamStats(g)}<h2 id="plh">Per giocatore</h2>${ptable(g,true,false,true)}${viewBar()}${advHtml(g,true)}${lineSection(g)}${conSection()}${expCard('all',false,g)}`;
- return `${top}${grpHtml()}${secx(body)}${body}`}
+ return `${top}${grpHtml()}${windHtmlAll()}${secx(body)}${body}`}

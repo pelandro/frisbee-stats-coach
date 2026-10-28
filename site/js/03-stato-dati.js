@@ -4,11 +4,15 @@ import {fmtTmax} from './01a-formati.js';
 import {KEY_STATE, SCHEMA, storedQuarantine, storedRead, storedSafetyCopy} from './02a-archivio-base.js';
 import {trkNormG, trkNormP} from './27a-avanzata-modello.js';
 function normP(p){p.players=Array.isArray(p.players)?p.players.filter(Boolean):[];p.field=Array.isArray(p.field)?p.field.filter(Boolean):p.players.slice();p.events=Array.isArray(p.events)?p.events.filter(e=>e&&typeof e==='object'&&e.t):[];if(p.type!=='O'&&p.type!=='D')p.type='O';if(p.marks&&typeof p.marks!=='object')delete p.marks;return trkNormP(p)}
+/* vento facoltativo della partita (vedi 38b-vento.js): forma valida o null; qui perché il caricamento dei dati non deve dipendere dalle viste */
+export const windOk=w=>!!w&&typeof w==='object'&&isFinite(w.s)&&w.s>=0&&w.s<=200;
+export function windNorm(w){if(!windOk(w))return null;const o={s:Math.round(w.s)};if(w.d!=null&&isFinite(w.d))o.d=((Math.round(w.d)%360)+360)%360;o.src=w.src==='o'?'o':'m';if(w.t!=null&&isFinite(w.t)&&w.t>0)o.t=Math.round(w.t);return o}
 function normG(g){if(!g||typeof g!=='object'||!g.id)return null;
  g.roster=Array.isArray(g.roster)?g.roster.filter(p=>p&&p.id):[];g.points=(Array.isArray(g.points)?g.points:[]).filter(p=>p&&typeof p==='object').map(normP);
  g.cur=g.cur&&typeof g.cur==='object'?normP(g.cur):null;g.tos=Array.isArray(g.tos)?g.tos.filter(x=>x&&(x.team==='us'||x.team==='them')&&typeof x.pt==='number'):[];
  g.sel=Array.isArray(g.sel)?g.sel.filter(id=>g.roster.some(p=>p.id===id)):[];if(g.tmax==null||isNaN(+g.tmax))g.tmax=2;if(!g.name)g.name='Partita';
- if(g.half!=null&&(typeof g.half!=='number'||g.half<1))g.half=null;return trkNormG(g)}
+ if(g.half!=null&&(typeof g.half!=='number'||g.half<1))g.half=null;
+ if(g.wind!=null){const w=windNorm(g.wind);if(w)g.wind=w;else delete g.wind}return trkNormG(g)}
 /* foto del giocatore: solo un JPEG piccolo (data URL) fatto dall'app stessa; qualunque altro testo in `img` non è una foto e si toglie (finisce dentro un attributo HTML) */
 export const IMG_OK=/^data:image\/jpeg;base64,[A-Za-z0-9+\/]{16,60000}={0,2}$/;
 export const pimg=p=>p&&typeof p.img==='string'&&IMG_OK.test(p.img)?p.img:null;

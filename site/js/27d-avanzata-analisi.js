@@ -6,13 +6,14 @@ import {trkC, trkEnd, trkHuck, trkPoss, trkThrows, trkZona} from './27a-avanzata
 
 const aReal = x => !!x && x !== 'unk' && x !== 'team';
 /* tipi di heat map. Per la squadra: prese, lanci (partenze), mete, assist, turnover, difese, huck, pull. Per un giocatore «Lanci» (frecce) prende il posto di «partenze» */
-export const TRK_HK = ['arr', 'dep', 'lanci', 'goal', 'ass', 'to', 'blk', 'hk', 'pull'];
+export const TRK_HK = ['arr', 'dep', 'lanci', 'goal', 'ass', 'to', 'blk', 'hk', 'pull', 'eff'];
 export const TRK_HKA = ['lanci', 'hk'];   /* i tipi che si disegnano con le frecce (partenza → arrivo) invece che con le celle */
 export const TRK_HKP = ['pull'];          /* un pallino per evento, nel punto preciso (niente zone colorate) */
 export const trkHkFor = who => TRK_HK.filter(k => who ? k !== 'dep' : true);   /* «Lanci» (frecce) c'è anche per la squadra; «Partenze» (zone) solo per la squadra */
 export const trkHkFix = (k, who) => who && k === 'dep' ? 'lanci' : k;   /* il tipo scelto, adattato a squadra / giocatore */
+export const TRK_EFFMIN = 4;   /* sotto questo numero di lanci una zona non mostra la percentuale */
 export const TRK_HF = ['all', 'ok', 'ko'];   /* quali frecce mostrare: tutte · solo i lanci riusciti · solo quelli sbagliati */
-export const TRK_HKL = {arr: 'Prese', dep: 'Partenze', lanci: 'Lanci', goal: 'Mete', ass: 'Assist', to: 'Turnover', blk: 'Difese', hk: 'Huck', pull: 'Pull'};
+export const TRK_HKL = {arr: 'Prese', dep: 'Partenze', lanci: 'Lanci', goal: 'Mete', ass: 'Assist', to: 'Turnover', blk: 'Difese', hk: 'Huck', pull: 'Pull', eff: 'Efficienza'};
 export const TRK_HKD = {
   arr: 'Prese: dove viene preso il disco (arrivo dei lanci completati). Per un giocatore, dove prende il disco lui.',
   dep: 'Partenze: da dove si lancia (la partenza di tutti i lanci, completati o no).',
@@ -20,22 +21,24 @@ export const TRK_HKD = {
   goal: 'Mete: dove è stata fatta la meta, cioè il punto in cui chi segna prende il disco.',
   ass: 'Assist: da dove è partito il lancio dell\'assist (non dove ha segnato chi riceve: quello è in «Mete»).',
   to: 'Turnover: dove finisce il lancio sbagliato o cade il disco. Dove si conosce la partenza si vede anche il lancio: freccia arancione per un errore di lancio, bianca con il pallino arancione per un drop o un intercetto.',
-  blk: 'Difese: dove la nostra difesa recupera il disco.', hk: 'Huck: una freccia dalla partenza all\'arrivo di ogni lancio che guadagna almeno la soglia huck (35 m di base), completato o no. Bianca = riuscito; arancione = errore di lancio; bianca con pallino arancione = droppato o intercettato. Con «Mostra» vedi solo i riusciti o solo i non riusciti.', pull: 'Pull: un pallino nel punto preciso dove è finito il disco (un pull fuori dal campo non ha posizione).'
+  blk: 'Difese: dove la nostra difesa recupera il disco.',
+  eff: 'Efficienza: da ogni zona del campo, quanti lanci riescono (completati o assist) sul totale lanciato da lì. Ogni zona mostra la percentuale solo con almeno 4 lanci; con meno è un campione troppo piccolo e si vede solo il numero.', hk: 'Huck: una freccia dalla partenza all\'arrivo di ogni lancio che guadagna almeno la soglia huck (35 m di base), completato o no. Bianca = riuscito; arancione = errore di lancio; bianca con pallino arancione = droppato o intercettato. Con «Mostra» vedi solo i riusciti o solo i non riusciti.', pull: 'Pull: un pallino nel punto preciso dove è finito il disco (un pull fuori dal campo non ha posizione).'
 };
 
 /* ---- heatmap: griglia nx × ny; o = {k tipo, who giocatore o null, nx, ny}; games = elenco di partite (anche filtrate con fv()) ----
-   Restituisce {cells[ny][nx], n eventi con posizione (contati nella griglia), tot eventi di quel tipo (anche senza posizione), max, zones {att, mid, dif}, arrows}.
+   Restituisce {cells[ny][nx], ok[ny][nx] (solo k 'eff': quanti dei lanci partiti da quella cella sono riusciti; cells = quanti ne sono partiti), n eventi con posizione (contati nella griglia), tot eventi di quel tipo (anche senza posizione), max, zones {att, mid, dif}, arrows}.
    k 'pull': niente griglia, ma `dots` [[x, y]] = i punti precisi dove è atterrato il disco.
    k 'lanci' e 'hk' (huck): niente griglia, ma l'elenco `arrows` [{s partenza, e arrivo, fail, bad, drop}] dei lanci con partenza e arrivo noti; n = quanti. fail = lancio NON riuscito (kind 'to'); bad = errore di LANCIO (la freccia è arancione); dot = lancio non riuscito
    per colpa non di chi lancia (drop, intercetto, grande difesa avversaria): freccia bianca con un pallino arancione dove è caduto o stato preso il disco; drop = il caso del drop. o.fl filtra le frecce: 'ok' solo riusciti, 'ko' solo non riusciti.
    k 'to': le zone sono i punti dove cade il disco; in più `arrows` ha i lanci non riusciti (partenza → dove è finito il disco) per disegnarli sopra. */
 export function trkHeat(games, o) {
-  const nx = o.nx || 16, ny = o.ny || 8, k = o.k, who = o.who || null, cells = Array.from({length: ny}, () => new Array(nx).fill(0)), zones = {att: 0, mid: 0, dif: 0};
+  const nx = o.nx || 16, ny = o.ny || 8, k = o.k, who = o.who || null, cells = Array.from({length: ny}, () => new Array(nx).fill(0)), okc = Array.from({length: ny}, () => new Array(nx).fill(0)), zones = {att: 0, mid: 0, dif: 0};
   let n = 0, tot = 0, max = 0;
   const arrows = [], dots = [], pts = [], ok = id => !who || id === who, fl = o.fl || 'all';
   const put = (pt, g) => {
     n++; pts.push(pt); const ix = Math.min(nx - 1, Math.floor(pt[0] / 1000 * nx)), iy = Math.min(ny - 1, Math.floor(pt[1] / 1000 * ny));
     if (++cells[iy][ix] > max) max = cells[iy][ix]; zones[trkZona(g, pt[0])]++;
+    return [ix, iy];
   };
   games.forEach(g => g.points.concat(g.cur ? [g.cur] : []).forEach(p => {
     if (k === 'goal') {   /* dove si è fatta la meta: l'ultimo punto dell'evento goal (anche senza assist) */
@@ -55,6 +58,7 @@ export function trkHeat(games, o) {
       let take = false, who1 = t.f, pt = null;
       if (k === 'arr') { take = t.ok; who1 = t.r; pt = t.e; }
       else if (k === 'dep') { take = true; pt = t.s; }
+      else if (k === 'eff') { take = true; pt = t.s; }   /* efficienza: da dove si lancia e se il lancio riesce (kind 'to' = non riuscito) */
       else if (k === 'ass') { take = t.kind === 'goal'; pt = t.s; }   /* da dove parte l'assist */
       else if (k === 'lanci') { take = true; pt = null; }
       else if (k === 'to') { take = t.kind === 'to'; who1 = t.err === 'r' ? t.r : t.f; pt = t.e; }
@@ -64,10 +68,10 @@ export function trkHeat(games, o) {
       if (!take || !ok(who1) || (who && !aReal(who1))) return;
       tot++;
       const ar = () => { const bad = fail && t.err === 't' && t.ek !== 'd' && t.ek !== 'i'; arrows.push({s: t.s, e: t.e, fail, bad, drop: fail && t.err === 'r', dot: fail && !bad}); };
-      if (k === 'lanci' || k === 'hk') { if (t.s && t.e) { n++; ar(); } } else { if (pt) put(pt, g); if (k === 'to' && t.s && t.e) ar(); }
+      if (k === 'lanci' || k === 'hk') { if (t.s && t.e) { n++; ar(); } } else { if (pt) { const c = put(pt, g); if (k === 'eff' && !fail) okc[c[1]][c[0]]++; } if (k === 'to' && t.s && t.e) ar(); }
     });
   }));
-  return {cells, n, tot, max, zones, arrows, dots, pts};
+  return {cells, ok: okc, n, tot, max, zones, arrows, dots, pts};
 }
 
 /* ---- sfumatura: da una griglia fine di conteggi (nx × ny) a una densità liscia (gaussiana di `sig` metri, separabile: prima per righe poi per colonne) ----

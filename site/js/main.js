@@ -63,6 +63,7 @@ import './36a-archivio-pannelli.js';
 import {init36b} from './36b-sync-pannelli.js';
 import './37-vista-modifica.js';
 import './38-azioni-modifica.js';
+import './38b-vento.js';
 import {init39} from './39-gestori-input.js';
 import {init40} from './40-avvio.js';
 import {init41} from './41-pwa.js';
