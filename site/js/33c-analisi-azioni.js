@@ -33,6 +33,7 @@ export function anAct(a, v, g) {
     const i = A.cp.indexOf(v);
     if (i >= 0) A.cp.splice(i, 1); else { if (A.cp.length >= ANCP_MAX) A.cp.shift(); A.cp.push(v); }
   } else if (a === 'an_cm') A.cm = v === 'r' ? 'r' : 'b';
+  else if (a === 'an_rr') A.rr = v === '1' ? 1 : 0;
   else if (a === 'an_sp') A.sp = v === ',' ? ',' : ';';
   else if (a === 'an_ex') anExport(v, g);
 }
