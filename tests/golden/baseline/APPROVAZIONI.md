@@ -1965,3 +1965,18 @@
 **Motivo:** s18: istantanea dopo la fine dell'animazione della barra schede
 - istantanee cambiate o nuove: 1/1
 - 01_foto-inviata
+
+## 2026-10-28 · s12-avanzata
+**Motivo:** campo beach (sabbia) e indoor (blu); avanzamento totale (yards) in tessera di squadra, tabella giocatori e scheda giocatore; heat map: lanci sbagliati arancioni, filtro Tutti/Riusciti/Sbagliati, Lanci anche per la squadra, frecce nel Turnover
+- istantanee cambiate o nuove: 13/70
+- 56_analisi-passaggi, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-28 · s13-cambio-modalita
+**Motivo:** campo beach (sabbia) e indoor (blu); avanzamento totale (yards) in tessera di squadra, tabella giocatori e scheda giocatore; heat map: lanci sbagliati arancioni, filtro Tutti/Riusciti/Sbagliati, Lanci anche per la squadra, frecce nel Turnover
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate
+
+## 2026-10-28 · s16-formati-partita
+**Motivo:** campo beach (sabbia) e indoor (blu); avanzamento totale (yards) in tessera di squadra, tabella giocatori e scheda giocatore; heat map: lanci sbagliati arancioni, filtro Tutti/Riusciti/Sbagliati, Lanci anche per la squadra, frecce nel Turnover
+- istantanee cambiate o nuove: 1/19
+- 04_indoor-avanzata-campo

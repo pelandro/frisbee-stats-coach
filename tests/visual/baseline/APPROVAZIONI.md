@@ -340,3 +340,8 @@
 **Motivo:** più account: nella card Salvataggio compare il tasto Aggiungi o cambia account e l'elenco degli account (25_card-collegato)
 - immagini cambiate o nuove: 3/123
 - [light] 25_card-collegato.png, [dark] 25_card-collegato.png, [wide] 25_card-collegato.png
+
+## 2026-10-28 · screenshot
+**Motivo:** campo beach/indoor colorato, heat map con filtro e legenda dei lanci sbagliati, nuove colonne/tessere dell'avanzamento totale (36, 38, 39)
+- immagini cambiate o nuove: 7/123
+- [light] 36_avanzata-analisi-passaggi.png, [light] 39_avanzata-analisi.png, [dark] 36_avanzata-analisi-passaggi.png, [dark] 39_avanzata-analisi.png, [wide] 36_avanzata-analisi-passaggi.png, [wide] 38_avanzata-statistiche.png, [wide] 39_avanzata-analisi.png

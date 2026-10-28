@@ -184,6 +184,7 @@ test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo de
   assert.match(h, /Passaggi per possesso<\/div><div class="kv"><b>2,3<\/b><\/div><div class="ks">7 passaggi in 3 possessi/);
   assert.doesNotMatch(h, /Lunghezza/);                                                                     // niente lunghezza: interessa quanto il lancio si avvicina alla meta
   assert.match(h, /Avanzamento medio dei lanci completati <small>[^<]*<\/small><\/div><div class="kv"><b>20,0 m<\/b><\/div><div class="ks">5 completati con posizione su 7/);
+  assert.match(h, /Avanzamento totale <small>[^<]*<\/small><\/div><div class="kv"><b>100 m<\/b><\/div><div class="ks">5 lanci completati con posizione su 7/);   // le «yards»: 5 lanci per 20 m di media = 100 m
   assert.match(h, /Huck completati<\/div><div class="kv"><b>100%<\/b><\/div><div class="ks">1 su 1 · huck assist 0/);
   assert.doesNotMatch(h, /Durata media dei nostri possessi<\/div>/); assert.match(h, /Senza dati per ora: [^<]*durata media dei nostri possessi/);   // nessun tempo noto: niente tessera con «–» (né 0), una riga dice cosa manca
 
@@ -196,8 +197,8 @@ test('scheda per giocatore: tocchi, uso, lanci, presa e huck; i giocatori senza 
   const g = mkG('g1', G1.points); load([g]);
   const h = html('trkPlayersSection', g), rows = [...h.matchAll(/<tr><td data-a='pl' data-v='(\w)' class='pname'>([^<]*)<\/td>((?:<td>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td>([^<]*)<\/td>/g).map(x => x.replace(/<\/?td>/g, ''))]);
   const by = Object.fromEntries(rows);
-  // colonne: Mete, Tocchi, Uso, Lanci, Compl., Ric., Drop, Presa, Ass.2, Huck, Avanz.
-  assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '1', '0', '100%', '0', '–', '13,3']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3
+  // colonne: Mete, Tocchi, Uso, Lanci, Compl., Ric., Drop, Presa, Ass.2, Huck, Avanz., m lanci, m ric., m tot.
+  assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '1', '0', '100%', '0', '–', '13,3', '40', '–', '40']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3
   assert.equal(by.c[7], '50%'); assert.equal(by.c[6], '1'); assert.equal(by.c[2], '20%');            // c: 1 ricezione + 1 drop → presa 1 su 2; uso 2/10
   assert.deepEqual(by.b.slice(9, 10), ['1/1']); assert.equal(by.d[8], '1');   // d ha lanciato il passaggio prima dell'assist (d→a, poi assist di a)
                                                            // b ha lanciato l'unico huck

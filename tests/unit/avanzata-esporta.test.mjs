@@ -56,6 +56,8 @@ test('statistiche per giocatore: una riga a testa con i contatori, percentuali c
   assert.equal(R.every(r => r.length === H.length), true);
   const a = by.a; assert.deepEqual([a.giocatore, a.numero, a.mete_giocate, a.assist, a.tocchi, a.riprese, a.ricezioni, a.lanci, a.lanci_completati], ["Anna D'Angelo", 1, 4, 1, 3, 2, 1, 3, 3]);
   assert.deepEqual([a.perc_completati, a.perc_presa, a.uso_perc, a.avanzamento_medio_m, a.huck_tentati], [100, 100, 30, 13.3, 0]);
+  assert.deepEqual([a.avanzamento_lanci_m, a.avanzamento_ricevuto_m, a.avanzamento_totale_m], [40, 0, 40]);   // le «yards»: metri guadagnati lanciando + ricevendo
+  assert.equal(by.b.avanzamento_totale_m, by.b.avanzamento_lanci_m + by.b.avanzamento_ricevuto_m);
   const c = by.c; assert.deepEqual([c.ricezioni, c.drop, c.perc_presa, c.lanci, c.lanci_completati], [1, 1, 50, 2, 2]);
   assert.equal(by.b.huck_tentati, 1); assert.equal(by.b.huck_completati, 1);
   assert.equal(by.z.mete_giocate, 2); assert.equal(by.z.lanci, 0); assert.equal(by.z.perc_completati, null); assert.equal(by.z.avanzamento_medio_m, null);          // chi ha solo dati di sempre: lanci 0 e percentuali vuote, non 0 %

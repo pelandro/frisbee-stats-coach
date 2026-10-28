@@ -11,6 +11,7 @@ import {empty} from './17-stati-vuoti.js';
 import {catOf, dn, isMx} from './24-regole-mixed.js';
 import {fv, OPEN} from './26-filtri.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
+import {vMt} from './27c-avanzata-vista-statistiche.js';
 import {tmoCan, tmoWhy} from './29-regole-varie.js';
 import {CHD, svgI, toISO} from './30-icone-navigazione.js';
 import {trkFldHtml} from './33a-avanzata-campo.js';
@@ -51,6 +52,7 @@ export function playerHtml(){const id=UI.PLY,gm=S.gid?G():null,bb=gm?fv(gm):aggP
  const rad=anPlayerRadar(id,bb);
  const tiles=[['Goal',r.g,sb(r.g)+(r.cal?` · di cui Callahan ${r.cal}`:'')],['Assist',r.a,sb(r.a)+(r.sp?` · di sparo ${r.sp}`:'')+(r.cal?` · Callahan ${r.cal}`:'')],['Goal + assist',r.ga,sb(r.ga)],...(gm?[]:[['G+A per partita',rows.length?dec(r.ga/rows.length,2):'–',`in ${rows.length} partite`],['Mete per partita',rows.length?dec(r.pt/rows.length,1):'–',`in ${rows.length} partite`]]),['Difese',r.df,sb(r.df)+(r.tf?` · in tuffo ${r.tf}`:'')+(r.sd?` · stall ${r.sd}`:'')],['Turnover',r.to,sb(r.to)+(r.toc||r.tom?` · centro ${r.toc} · meta ${r.tom}`:'')],['Pull dentro',pf,''],['⭐ / 💀',r.st+' / '+r.sk,'']];
  const pr=S.roster.find(x=>x.id===id),ph=pimg(pr),nu=r.num==null||r.num===''?'·':esc(r.num);
+ if(trk&&(x2.cn||x2.rn))tiles.push(['Avanzamento totale',vMt(x2.cf+x2.rf)+' m',`lanci ${vMt(x2.cf)} m · ricezioni ${vMt(x2.rf)} m`+(x2.cn<x2.lc?` · solo i lanci con posizione (${x2.cn} su ${x2.lc})`:'')]);   /* le «yards»: metri guadagnati verso la meta lanciando e ricevendo */
  return `<button class='back' data-a='plx'>‹ Indietro</button>${fb}<div class='hero'><button class='pav${ph?' has':''}' data-a='pimg' aria-label='${ph?'Cambia la foto del giocatore':'Aggiungi una foto del giocatore'}'>${ph?`<img src="${ph}" alt="">`:`<span class='pn'>${nu}</span>`}<i class='pcam'>${svgI('camera')}</i>${ph?`<span class='pnb'>${nu}</span>`:''}</button><div class='fx1'><div class='hn'>${esc(r.name.replace(/^#\S+\s/,''))}</div><div class='mu'>${gm?'In questa partita · '+esc(gm.name):pfLabel()}${fl?' · con i filtri attivi':''}</div>${ph?`<button class='lnk pimx' data-a='pimgx'>Rimuovi foto</button>`:''}</div></div><div class='pcols${rad?' two':''}'><div>${cnt}</div>${rad?`<div>${rad}</div>`:''}</div><h2>Per meta</h2><div class='card'><div class='mu'>${gm?'':rows.length+(rows.length===1?' partita · ':' partite · ')}${r.pt} mete (${r.pa} in attacco · ${r.pd} in difesa)</div><div class='kts mt12'>${tiles.map(([l,v,sb],i)=>`<div class='kt'><div class='kl'>${l}</div><div class='kv'><b>${v}</b></div>${sb?`<div class='ks'>${sb}</div>`:''}</div>`).join('')}</div></div>${gm?'':`
  <h2>Per partita</h2><div class='card wrap'><table><tr><th>Partita</th><th>Mete</th><th>Goal</th><th>Ass</th><th>G+A</th><th>TO</th><th>Dif</th><th>+/−</th></tr>${rows.map(([g,x])=>`<tr><td>${esc(g.name)}</td><td>${x.pt}</td><td>${x.g}</td><td>${x.a}</td><td>${x.ga}</td><td>${x.to}</td><td>${x.df}</td><td>${fpm(x.pm)}</td></tr>`).join('')}</table></div>`}`}
 export function fixTies(){let c=0;S.games.forEach(g=>{if(g.tend&&g.points.length){const[u,t]=score(g);if(u===t){g.tend=null;c++}}});return c}

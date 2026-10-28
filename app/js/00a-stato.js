@@ -69,7 +69,7 @@ export const UI = {
   ADVGO: false,
   BASEGO: false,
   T: {x: null, s: null, h: null, y: null, ch: false, mv: false, k: null, o: 'r'},
-  AN: {hk: 'arr', hw: null, pi: 0, st: 0, play: false, cp: [], cm: 'b', sp: ';'}
+  AN: {hk: 'arr', hw: null, hf: 'all', pi: 0, st: 0, play: false, cp: [], cm: 'b', sp: ';'}
 };
 export const SYS = {
   SAVELOCK: false,
