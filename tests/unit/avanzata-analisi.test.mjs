@@ -79,7 +79,8 @@ test('heatmap «Efficienza»: per zona di partenza, lanci riusciti su lanci part
 test('heatmap: partenze, assist, turnover (drop al ricevitore), huck, difese, pull', () => {
   const dep = A.trkHeat([G1], { k: 'dep' }); assert.deepEqual([dep.n, dep.tot], [8, 9]);                              // 9 lanci, 8 con partenza nota (d→a senza partenza)
   assert.equal(cellAt(dep, 100, 500), 2); assert.equal(cellAt(dep, 300, 500), 1); assert.equal(cellAt(dep, 800, 300), 1); assert.equal(cellAt(dep, 950, 400), 0);   // partenze (a→b due volte da (100,500)), non gli arrivi: il goal parte da (800,300) e arriva a (950,400)
-  const ass = A.trkHeat([G1], { k: 'ass' }); assert.deepEqual([ass.n, ass.tot, cellAt(ass, 800, 300), cellAt(ass, 950, 400)], [1, 1, 1, 0]);   // assist: DA DOVE parte il lancio (800,300), non dove segna chi riceve
+  const ass = A.trkHeat([G1], { k: 'ass' }); assert.deepEqual([ass.n, ass.tot, ass.arrows.length, ass.cells.flat().reduce((x, y) => x + y, 0)], [1, 1, 1, 0]);   // assist: una FRECCIA (non zone né pallini) dalla partenza (800,300) a dove segna chi riceve (950,400)
+  assert.deepEqual(ass.arrows[0], { s: [800, 300], e: [950, 400], fail: false, bad: false, drop: false, dot: false });
   const goal = A.trkHeat([G1], { k: 'goal' }); assert.deepEqual([goal.n, goal.tot, cellAt(goal, 950, 400), cellAt(goal, 800, 300)], [1, 2, 1, 0]);   // mete: dove si segna; 2 goal, uno solo con posizione
   assert.equal(A.trkHeat([G1], { k: 'goal', who: 'e' }).tot, 1); assert.equal(A.trkHeat([G1], { k: 'goal', who: 'a' }).tot, 0);   // la meta è di chi segna, non di chi fa l'assist
   assert.equal(A.trkHeat([G1], { k: 'ass', who: 'a' }).tot, 1); assert.equal(A.trkHeat([G1], { k: 'ass', who: 'e' }).tot, 0);
@@ -198,11 +199,11 @@ test('mappa di calore: una cella per ogni evento con posizione, i numeri, il tot
   let h = hh();
   assert.ok(rects(h) >= 1 && rects(h) <= 5, 'densità a 5 livelli netti'); assert.match(h, /<filter id="hmb"/); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
   assert.match(h, /<b>6<\/b> eventi con posizione su <b>7<\/b> \(gli altri non hanno la posizione/);
-  assert.match(h, /aria-label="End zone che attacchiamo 17%, zona centrale 67%, end zone che difendiamo 17%"/); assert.match(h, /Difendiamo <b>17%<\/b><\/span><span>Centro <b>67%<\/b><\/span><span>Attacchiamo <b>17%<\/b>/);   // barra delle zone
+  assert.match(h, /aria-label="End zone dove segniamo 17%, zona centrale 67%, end zone che difendiamo 17%"/); assert.match(h, /Segniamo <b>[^<]*<\/b>/); assert.doesNotMatch(h, /Attacchiamo <b>/); assert.match(h, /Difendiamo <b>17%<\/b><\/span><span>Centro <b>67%<\/b><\/span><span>Segniamo <b>17%<\/b>/);   // barra delle zone
   assert.match(h, /<span>meno<\/span><span class="hms">(<i style="opacity:[\d.]+"><\/i>){5}<\/span><span>più eventi<\/span>/); assert.doesNotMatch(h, /i numeri sono gli eventi del riquadro/);
   assert.match(h, /data-a="an_hk" data-v="arr" aria-pressed="true"/); assert.match(h, /data-a="an_hw" data-v="" aria-pressed="true"/);
   act('an_hk', 'ass'); act('an_hw', 'a'); h = hh();
-  assert.ok(rects(h) > 0); assert.match(h, /<b>1<\/b> eventi con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /gli altri non hanno/);
+  assert.equal(rects(h), 0); assert.match(h, /<line class="fp fpa/); assert.match(h, /<b>1<\/b> assist con partenza e arrivo su <b>1<\/b>/); assert.doesNotMatch(h, /gli altri non hanno|class="zb"|data-a="an_hf"|class="ht"/);   // assist: la freccia, niente zone né numeri né barra delle zone, niente filtro riusciti/non riusciti
   act('an_hk', 'pull'); act('an_hw', ''); h = hh(); assert.equal(rects(h), 0); assert.match(h, /<b>0<\/b> pull con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /class="zb"/);   // nessuna mappa, nessuna percentuale
   app.ev('UI.T.o="u"'); act('an_hk', 'arr'); h = hh(); assert.match(h, /viewBox="0 0 37 100"/);          // il campo si gira come nel resto dell'app
   app.ev('UI.T.o="r"'); act('an_hk', 'goal'); act('an_hw', ''); h = hh();                                   // mete: dove si segna
@@ -294,6 +295,7 @@ test('confronto: scelta, barre con valori e campione, radar con una forma per gi
   assert.match(h, /in proporzione al valore più alto/); assert.doesNotMatch(h, /NaN|Infinity|undefined|punteggio complessivo:|indice/i);
   act('an_cm', 'r'); h = hh();
   assert.equal((h.match(/<polygon class="rp rp\d"/g) || []).length, 2);
+  assert.match(h, /<span class="rk rk0">■<\/span> #1 Giocatore A · <span class="rk rk1">■<\/span> #3 Giocatore C/);   // legenda dei colori: numero E nome
   assert.match(h, /class="rp rp0" points="[^"]*79\.4,33\.0[^"]*"/); assert.match(h, /class="rp rp1" points="[^"]*79\.4,33\.0[^"]*"/);   // asse «assist»: entrambi pari al massimo (0,25) → sul bordo esterno (raggio 34) assert.match(h, /Ogni asse va da 0 al valore più alto fra i giocatori scelti/); assert.match(h, /class="radar"/);
   assert.equal((h.match(/<text class="rl"/g) || []).length, 6);
   act('an_cp', 'a'); assert.match(hh(), /Scegli da 2 a \d+ giocatori/);
@@ -359,10 +361,39 @@ test('rispetto ai compagni: «Turnover» (quelli fatti dal giocatore) al posto d
 test('mappa «Efficienza» (HTML): % solo con almeno 4 lanci dalla zona, col numero nel riquadro (il colore non è l\'unica informazione); sotto soglia solo il conteggio', APP_ONLY, () => {
   const pts = [0, 1, 2, 3].map(() => pt('O', [ps('a', 'b', [100, 500, 300, 500]), withC(E.goal('c', 'b', 'n'), [950, 400])]));
   load([game(pts, { id: 'g1' })]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'eff');
-  let h = hh(); assert.match(h, /class="hef hef2"/); assert.equal((h.match(/class="ht hep"/g) || []).length, 2); assert.match(h, /class="ht hep"[^>]*>100%</);   // due zone con 4 lanci: tutti riusciti
+  let h = hh(); assert.match(h, /class="hef hef3"/); assert.equal((h.match(/class="ht hep"/g) || []).length, 2); assert.match(h, /class="ht hep"[^>]*>100%</);   // due zone con 4 lanci: tutti riusciti
   assert.match(h, /Nei riquadri: % di lanci riusciti partiti da quella zona/); assert.match(h, /Con meno di 4 lanci si vede solo il numero/);
   assert.doesNotMatch(h, /class="chips avy avw"><button class="chip on" data-a="an_hv"/);                          // niente «Zone / Punti»: non ha senso per questa mappa
   load([game(pts.slice(0, 3), { id: 'g1' })]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'eff'); h = hh();
   assert.doesNotMatch(h, /class="ht hep"/); assert.equal((h.match(/class="ht hen"[^>]*>3</g) || []).length, 2);     // 3 lanci per zona: solo «3», nessuna percentuale
   assert.doesNotMatch(h, /NaN|Infinity|undefined/);
+});
+
+test('heatmap «Turnover»: con almeno una freccia si vedono solo frecce (e un pallino dove si sa solo dove è finito il disco), niente zone; senza frecce restano le zone', APP_ONLY, () => {
+  load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'to'); let h = hh();
+  assert.equal(rects(h), 0); assert.equal((h.match(/class="ht"/g) || []).length, 0); assert.doesNotMatch(h, /class="zb"|<filter id="hmb"|data-a="an_hf"/);      // G1: due turnover con partenza e arrivo → due frecce, nessuna zona
+  assert.equal((h.match(/<line class="fp fpa/g) || []).length, 2); assert.match(h, /<line class="fp fpa fto"/);                                     // l'errore di lancio (d) è la freccia ARANCIONE; il drop (c) è bianco con il pallino arancione
+  assert.equal((h.match(/class="fdd"/g) || []).length, 1);
+  assert.match(h, /errore di lancio/); assert.match(h, /<b>2<\/b> turnover con la posizione su <b>2<\/b>/);
+  // un turnover di cui si sa solo dove è finito il disco: pallino, niente zona; le frecce degli altri restano
+  const g = game([pt('O', [ps('a', 'b', [100, 500, 300, 500]), withC(E.to('b', 'l'), [350, 500]), E.them()]), pt('O', [Object.assign(E.to('c', 'l'), { c: C([700, 300]) }), E.them()])], { id: 'g1' });
+  load([g]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'to'); h = hh();
+  assert.equal(A.trkHeat([g], { k: 'to' }).arrows.length, 1); assert.equal(A.trkHeat([g], { k: 'to' }).lone.length, 1);
+  assert.equal((h.match(/<line class="fp fpa/g) || []).length, 1); assert.equal(rects(h), 0); assert.match(h, /pallino arancione senza freccia/);
+  // nessuna freccia (niente partenze): restano le zone di sempre
+  const g2 = game([pt('O', [Object.assign(E.to('c', 'l'), { c: C([700, 300]) }), E.them()]), pt('O', [Object.assign(E.to('d', 'p'), { c: C([720, 320]) }), E.them()])], { id: 'g1' });
+  load([g2]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'to'); h = hh();
+  assert.equal(A.trkHeat([g2], { k: 'to' }).arrows.length, 0); assert.ok(rects(h) > 0); assert.doesNotMatch(h, /<line class="fp fpa/);
+});
+
+test('mappa «Efficienza»: quattro fasce (sotto 60 · 60–79 · 80–89 · 90–100) sul numero mostrato; la legenda le elenca tutte', APP_ONLY, () => {
+  const A1 = () => pt('O', [ps('a', 'b', [50, 500, 100, 500]), withC(E.goal('c', 'b', 'n'), [950, 400])]);                    // 2 lanci riusciti dalla zona di sinistra (50,500) e (100,500)
+  const B1 = () => pt('O', [ps('a', 'b', [50, 500, 100, 500]), withC(E.to('b', 'l'), [200, 500]), E.them()]);                 // 1 riuscito + 1 non riuscito
+  const C1 = () => pt('O', [ps('a', 'b', [50, 500, 100, 500]), E.them()]);                                                      // 1 riuscito
+  const band = pts => { load([game(pts, { id: 'g1' })]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'eff'); const h = hh(); return [(h.match(/class="hef hef(\d)"/) || [])[1], (h.match(/class="ht hep"[^>]*>(\d+)%</) || [])[1], h]; };
+  let r = band([A1(), A1(), A1(), A1(), B1()]); assert.deepEqual([r[0], r[1]], ['3', '90']);                                    // 9 su 10 = 90 % → fascia 90–100
+  r = band([A1(), A1(), A1(), B1(), C1()]); assert.deepEqual([r[0], r[1]], ['2', '89']);                                        // 8 su 9 = 89 % → 80–89
+  r = band([A1(), A1(), B1(), B1()]); assert.deepEqual([r[0], r[1]], ['1', '75']);                                              // 6 su 8 = 75 % → 60–79
+  r = band([B1(), B1(), B1(), B1()]); assert.deepEqual([r[0], r[1]], ['0', '50']);                                              // 4 su 8 = 50 % → sotto 60
+  assert.match(r[2], /sotto il 60%.*60–79%.*80–89%.*90–100%/);
 });

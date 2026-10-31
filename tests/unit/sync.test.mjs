@@ -382,6 +382,17 @@ test('PIÙ ACCOUNT: se l\'account è uscito (niente sessione) «Passa a» apre i
   assert.equal(a.ev('SY.owner.email'), 'anna@esempio.it'); assert.equal(a.S().games.length, 2); assert.equal(a.ev('syIn()'), false); assert.equal(a.ev('SHEET.k'), 'syin'); assert.equal(a.ev('SYUI.email'), 'anna@esempio.it');
 });
 
+test('PIÙ ACCOUNT: dopo «Passa a» si vede subito il cambio (foglio «Hai cambiato account» con l\'email, si torna alle Partite, riga «Account in uso»); se serve la password resta il foglio dell\'accesso', APP_ONLY, async () => {
+  const { a } = await secondAccount({ out: false });
+  const uid = JSON.parse(a.app.store.get(slots(a)[0])).uid; a.ev("S.tab='set';UI.SHEET=null");
+  a.ev(`syUiSwitch('${uid}')`);
+  assert.equal(a.ev('SHEET.k'), 'acok'); assert.equal(a.ev('S.tab'), 'home');                                        // impossibile non accorgersene
+  const sh = a.ev('sheetHtml()'); assert.match(sh, /Hai cambiato account/); assert.match(sh, /<b>anna@esempio\.it<\/b>/); assert.match(sh, /2 partite/); assert.match(sh, /La sincronizzazione è attiva/); assert.match(sh, /data-a="shx">OK/);
+  assert.match(a.ev('homeX()'), /Account in uso: <b>anna@esempio\.it<\/b>/);                                        // e in Partite resta scritto quale account è in uso
+  const b = (await secondAccount()).a, rec = JSON.parse(b.app.store.get(slots(b)[0]));                               // Anna è uscita: serve la password
+  b.ev("S.tab='set';UI.SHEET=null"); b.ev(`syUiSwitch('${rec.uid}')`); assert.equal(b.ev('SHEET.k'), 'syin');
+});
+
 test('PIÙ ACCOUNT: se non riesco a mettere da parte l\'archivio attuale (spazio pieno) l\'accesso non avviene e non cambia niente', APP_ONLY, async () => {
   const fake = new FakeSupabase(), a = device(fake, { state: mkState(2) }); await a.join(); await a.ev('syUiOut()'); fake.addUser('luca@esempio.it', LUCA);
   a.ev("localStorage.setItem=function(){throw new Error('memoria piena')}");

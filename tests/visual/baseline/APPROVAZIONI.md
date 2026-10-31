@@ -375,3 +375,8 @@
 **Motivo:** P6: scheda Vento nei dati partita, tasto Efficienza nelle mappe (36-39 chiaro), Generali largo
 - immagini cambiate o nuove: 5/123
 - [light] 36_avanzata-analisi-passaggi.png, [light] 37_avanzata-dati-partita.png, [light] 38_avanzata-statistiche.png, [light] 39_avanzata-analisi.png, [wide] 16_generali.png
+
+## 2026-10-31 · screenshot
+**Motivo:** Ritocchi: tabelle giocatori senza Altre colonne, tabella avanzate unita, dove perdiamo il disco sempre visibile, mappe (assist/turnover con frecce, efficienza 4 fasce)
+- immagini cambiate o nuove: 16/123
+- [light] 10_statistiche-riepilogo.png, [light] 12_statistiche.png, [light] 13_statistiche-avanzate.png, [light] 16_generali.png, [light] 36_avanzata-analisi-passaggi.png, [light] 37_avanzata-dati-partita.png, [light] 38_avanzata-statistiche.png, [light] 39_avanzata-analisi.png, [dark] 12_statistiche.png, [dark] 13_statistiche-avanzate.png, [dark] 37_avanzata-dati-partita.png, [dark] 38_avanzata-statistiche.png, [wide] 12_statistiche.png, [wide] 13_statistiche-avanzate.png, [wide] 37_avanzata-dati-partita.png, [wide] 38_avanzata-statistiche.png

@@ -2280,3 +2280,78 @@
 **Motivo:** P7: più copertura: mappe e confronto (s21), correzione immediata (s20), chiusura improvvisa (s22)
 - istantanee cambiate o nuove: 2/8
 - 07_mappa-prese, 08_confronto-radar
+
+## 2026-10-31 · s1-base
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 15/41
+- 21_statistiche-riepilogo, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate, 39_generali-riepilogo
+
+## 2026-10-31 · s11-sincronizzazione
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 2/31 · rimosse: 1
+- 22_passa-ad-anna-acok-partite-3-giocatori-11, 23_elenco-dopo-il-cambio
+
+## 2026-10-31 · s12-avanzata
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 21/70
+- 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 55_riepilogo, 56_analisi-passaggi, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-10-31 · s13-cambio-modalita
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-10-31 · s15-archivio-compresso
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-10-31 · s16-formati-partita
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 3/19
+- 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo
+
+## 2026-10-31 · s2-mixed-live
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 27/86
+- 57_stat-riepilogo, 60_stat-base, 61_stat-avanzate, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_stat-linee-aperte, 72_stat-linee-terzetti, 73_vai-ai-recap, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta
+
+## 2026-10-31 · s20-continuous-play
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 1/7
+- 06_dati-continuous
+
+## 2026-10-31 · s21-vento
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 8/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 05_generali-vento, 06_mappa-efficienza, 07_mappa-prese, 08_confronto-radar
+
+## 2026-10-31 · s3-eventi-squadre-generali
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 22/67
+- 43_generali-riepilogo, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-10-31 · s4-esporta-importa
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 3/29
+- 04_pdf-generali, 18_generali-dopo-import, 19_statistiche-dopo-import
+
+## 2026-10-31 · s6-formato-vecchio
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 2/4
+- 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-10-31 · s7-half-e-tetto
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 2/20
+- 15_stat-1-half, 16_stat-2-half
+
+## 2026-10-31 · s8-salvataggio-file
+**Motivo:** Ritocchi: tabelle giocatori senza «Altre colonne» e senza sparo/tuffo/stall/Callahan (G+A/meta e Mete/partita dentro), «dove perdiamo il disco» sempre visibile, Segniamo, assist e turnover con le frecce, fascia 90-100, riscontro al cambio account
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-10-31 · s11-sincronizzazione
+**Motivo:** Cambio account: foglio «Hai cambiato account» e riga «Account in uso» nelle Partite
+- istantanee cambiate o nuove: 11/33 · rimosse: 9
+- 22_passa-ad-anna-syin-partite-3-giocatori-11, 24_passa-a-luca-acok-home, 25_home-con-account-in-uso, 26_togliere-i-dati-di-luca-dal-telefono, 27_dati-di-luca-tolti-0, 28_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 29_conflitto-avviso-1-roster-in-attesa-1, 30_conflitto-scelta, 31_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 32_unione-arrivata-su-E-giocatori-13, 33_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3

@@ -27,7 +27,7 @@ export function statsHtml(g){const A=allPts(g),b=fv(g);
  const lv=UI.LV||'r',nc=fv(g,true),top=lvBar()+filtBar(g,lv==='d');   /* Riepilogo e Analisi sono viste brevi; Dettagli è la pagina completa */
  if(lv==='r')return top+lvSummary(b,nc,false);
  if(lv==='a')return top+lvAnalysis(b,nc);
- const body=`${teamStats(b)}<h2 id="plh">Per giocatore</h2>${ptable(b,false,false,false)}${viewBar()}${advHtml(b,false)}${lineSection(b)}${notesCard(g)}${expCard(g.id,true,b)}${metaCard(g)}<h2 id="rch">Recap per meta</h2><p class="mu fs13 hint">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>
+ const body=`${teamStats(b)}<h2 id="plh">Per giocatore</h2>${ptable(b,false,false)}${viewBar()}${advHtml(b,false)}${lineSection(b)}${notesCard(g)}${expCard(g.id,true,b)}${metaCard(g)}<h2 id="rch">Recap per meta</h2><p class="mu fs13 hint">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>
  <div class="recaps">${A.length?A.map((p,i)=>inPer(g,i)&&ctxOk(p)?recapCard(g,p,i):'').join(''):'<p class="mu">Nessuna meta ancora.</p>'}</div>`;
  return `${top}${secx(body)}${body}`}
 export function textExport(g){const[u,t]=score(g),n=teamNums(g);

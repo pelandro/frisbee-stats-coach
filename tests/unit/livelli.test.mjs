@@ -40,7 +40,7 @@ test('Riepilogo: tre domande (attacco, difesa, dove perdiamo efficienza), ogni t
   assert.match(t, /Dove abbiamo perso efficienza\? Possessi non convertiti 2 su 6 possessi nostri Mete con recupero non segnate 0 su 1 mete in difesa con un recupero/);
   assert.match(t, /4 mete in attacco · 6 possessi nostri, 4 chiusi in goal/); assert.match(t, /3 mete in difesa · 1 recupero del disco \(1 per difesa, 0 per errore avversario\)\. Difese 1\./); assert.doesNotMatch(t, /tuffo|Callahan|sparo/i);   // giocate rare: non nel Riepilogo/
   assert.ok(t.indexOf('Come abbiamo attaccato?') < t.indexOf('Come abbiamo difeso?') && t.indexOf('Come abbiamo difeso?') < t.indexOf('Dove abbiamo perso efficienza?'));
-  const h = page('r'); assert.equal((h.match(/class="kt"/g) || []).length, 8); assert.doesNotMatch(h, /class="kpi"|class="bar"/);   // 3 + 3 + 2 tessere
+  const h = page('r'); assert.equal((h.match(/class="kt"/g) || []).length, 11); assert.doesNotMatch(h, /class="kpi"|class="bar"/);   // 3 + 3 + 2 tessere + 3 di «dove perdiamo il disco»
   assert.doesNotMatch(t, /Numeri chiave|Turnover per meta 0,57|Difese per meta 0,14/);                                         // «per meta» sono ora in Analisi (Attacco, Difesa, Turnover)
   // le definizioni stanno nelle legende, che si aprono con il tasto di sempre
   assert.doesNotMatch(h, /class='legend mu'|class="legend mu"/); app.ev('OPEN.lgk=true'); assert.match(page('r'), /Efficienza offensiva = possessi nostri chiusi in goal/); app.ev('delete OPEN.lgk');
@@ -50,8 +50,8 @@ test('Riepilogo: tre domande (attacco, difesa, dove perdiamo efficienza), ogni t
 test('Riepilogo: tipi di turnover (con le percentuali) e «dove» in una riga che si apre; tutte le informazioni di prima restano in Analisi', APP_ONLY, () => {
   const t = txt(page('r', G()));
   assert.match(t, /Turnover per tipo Turnover Sul totale \(4\) Lancio 3 75% Intercetto 0 0% Presa 1 25% Stall out 0 0%/);
-  assert.match(t, /Dove perdiamo il disco/); assert.doesNotMatch(t, /Centro campo \d/);                                       // chiuso di base
-  app.ev('OPEN.rsL=true'); assert.match(txt(page('r')), /Centro campo/); app.ev('delete OPEN.rsL');
+  assert.match(t, /Dove perdiamo il disco Centro campo 3 75% dei turnover In meta 1 25% dei turnover Non indicato 0 0% dei turnover/);   // sempre visibile, non in una riga che si apre
+  assert.doesNotMatch(page('r'), /data-v="rsL"/);
   // «per meta» e le altre percentuali complete restano accessibili nell'Analisi
   assert.match(txt(page('a', null, 'at')), /Turnover per meta in attacco/); assert.match(txt(page('a', null, 'di')), /Difese per meta in difesa/); assert.match(txt(page('a', null, 'to')), /Turnover per meta 0,57/);
 });
@@ -167,8 +167,8 @@ test('Dettagli: tabelle complete, cronologia, esportazioni; Riepilogo e Analisi 
 test('Dettagli: «Statistiche avanzate» è un interruttore (role switch), non una scelta Base/Avanzate', APP_ONLY, () => {
   app.ev('UI.SHOWX=false'); const off = page('d', G());
   assert.match(off, /class="swi" role="switch" aria-checked="false"[^>]*data-a="view" data-v="t"/); assert.doesNotMatch(off, /aria-label="Vista statistiche"|>Base<\/button>/);
-  assert.doesNotMatch(off, /Avanzate · giocatori/);
-  app.ev('UI.SHOWX=true'); const on = page('d'); assert.match(on, /class="swi on" role="switch" aria-checked="true"/); assert.match(on, /Avanzate · giocatori/);
+  assert.doesNotMatch(off, /Avanzate · passaggi per giocatore/);
+  app.ev('UI.SHOWX=true'); const on = page('d'); assert.match(on, /class="swi on" role="switch" aria-checked="true"/); assert.match(on, /Avanzate · passaggi per giocatore/); assert.match(on, /Nessun passaggio registrato: compaiono per le partite in registrazione avanzata/);   // partita semplice: l'interruttore dice cosa serve
   app.ev('UI.SHOWX=false');
 });
 
@@ -176,7 +176,7 @@ test('ogni numero ha una casa: le tessere e i confronti non si ripetono in Detta
   const d = page('d', G()); app.ev('UI.SHOWX=true'); const da = page('d');
   for (const x of [d, da]) { assert.doesNotMatch(x, /class="kt"|class="kpi"/); assert.doesNotMatch(x, /Contro zona|Confronto completo|Turnover per zona di campo|Heat map|Passaggi di squadra|Confronto giocatori|Cosa è cambiato|Andamento della partita/); }
   assert.match(txt(d), /Squadra Mete giocate 7 4 in attacco · 3 in difesa Break chance 1 avute su 3 mete in difesa Turnover 4 lancio 3 · presa 1/);   // il quadro dei conteggi resta
-  assert.match(da, /Avanzate · giocatori/);
+  assert.match(da, /Avanzate · passaggi per giocatore/);
   app.ev('UI.SHOWX=false');
   // Analisi non ripete le tabelle: i giocatori sono nel confronto, la tabella completa è in Dettagli
   assert.doesNotMatch(page('a', null, 'gi'), /class='ptab'/);
@@ -240,18 +240,16 @@ test('filtri: una riga con ciò che è attivo e «Azzera»; si apre per cambiarl
   app.ev("UI.PER='all';UI.CTX='all'");
 });
 
-test('tabelle dei giocatori: sul telefono le colonne secondarie stanno sotto «Altre colonne» (classe cx), la colonna ordinata resta; sparo, tuffo, stall e Callahan sono secondari ovunque; i dati restano tutti nella pagina', APP_ONLY, () => {
-  load(G({ half: 4 })); const cols = h => [...h.matchAll(/<th data-a='sort' data-v='(\w+)' class='([^']*)'/g)].map(m => [m[1], m[2]]);
-  let h = app.ev('ptable(G(),true,false,false)'); let c = Object.fromEntries(cols(h));
-  assert.ok(['g', 'a', 'pm', 'to', 'df', 'pt'].every(k => !/cx/.test(c[k])), 'goal, assist, +/−, TO, difese e mete sempre in primo piano');
-  assert.ok(['pa', 'pd', 'ga', 'st', 'sk', 'pl'].every(k => /\bcx\b/.test(c[k])), 'le altre sono secondarie');
-  assert.doesNotMatch(h, /cxw/); assert.match(h, /data-v='cxb' aria-expanded="false">Altre colonne/); assert.doesNotMatch(h, /class='ptab xall'/);
-  app.ev('UI.SORT={k:"sk",d:-1}'); c = Object.fromEntries(cols(app.ev('ptable(G(),true,false,false)'))); assert.match(c.sk, /sorted/); assert.doesNotMatch(c.sk, /cx/); app.ev('UI.SORT={k:null,d:-1}');
-  app.ev('OPEN.cxb=true'); h = app.ev('ptable(G(),true,false,false)'); assert.match(h, /class='ptab xall'/); assert.match(h, /Meno colonne/); app.ev('delete OPEN.cxb');
-  h = app.ev('ptable(G(),true,true,true)'); c = Object.fromEntries(cols(h));                                                          // avanzate
-  assert.ok(['sp', 'tf', 'sd', 'cal'].every(k => /cx cxw/.test(c[k])), 'sparo, tuffo, stall out e Callahan: sotto «Altre colonne» anche su iPad');
-  assert.ok(['pt', 'ga', 'pm', 'gam'].every(k => !/cx/.test(c[k]))); assert.match(h, /class='lgb cxb cxw' data-a='open' data-v='cxa'/);
-  assert.equal((h.match(/<tr>/g) || []).length, (app.ev('ptable(G(),true,true,true)').match(/<tr>/g) || []).length);                // nessuna riga persa
+test('tabelle dei giocatori: tutte le colonne sempre visibili (niente «Altre colonne»), senza sparo/tuffo/stall/Callahan; G+A/meta accanto a G+A e Mete/partita solo nelle generali; nessuna riga persa', APP_ONLY, () => {
+  load(G({ half: 4 })); const cols = h => [...h.matchAll(/<th data-a='sort' data-v='(\w+)'/g)].map(m => m[1]);
+  let h = app.ev('ptable(G(),true,false)'), c = cols(h);
+  assert.deepEqual(c, ['name', 'pt', 'pa', 'pd', 'g', 'a', 'ga', 'gam', 'pm', 'to', 'df', 'st', 'sk', 'pl']);        // una sola tabella, G+A/meta dopo G+A
+  assert.doesNotMatch(h, /Altre colonne|Meno colonne|class='cx|cxw|xall|cxb/);
+  assert.ok(!['sp', 'tf', 'sd', 'cal'].some(k => c.includes(k)), 'sparo, tuffo, stall e Callahan non sono colonne');
+  assert.deepEqual(cols(app.ev('ptable(G(),true,true)')), c.slice(0, 14).concat(['mpg']));                             // generali: anche Mete/partita
+  app.ev('OPEN.leg=true'); const lg = txt(app.ev('ptable(G(),true,false)')); app.ev('delete OPEN.leg'); assert.match(lg, /G\+A\/meta = goal \+ assist per meta giocata/); assert.doesNotMatch(lg, /Sp = assist di sparo|Tf =|Stall =|Callahan =/);
+  app.ev('UI.SORT={k:"gam",d:-1}'); assert.match(app.ev('ptable(G(),true,false)'), /<th data-a='sort' data-v='gam' class='sorted'>G\+A\/meta ▼/); app.ev('UI.SORT={k:null,d:-1}');
+  assert.equal((h.match(/<tr>/g) || []).length, 1 + app.ev('stats(G()).filter(r=>r.pt).length'));                      // intestazione + una riga per ogni giocatore che ha giocato
 });
 
 test('statistiche generali: stessi tre livelli, con l\'andamento delle partite nel Riepilogo e le tabelle per evento e avversario in Dettagli', APP_ONLY, () => {

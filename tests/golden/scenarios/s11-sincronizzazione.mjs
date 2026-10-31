@@ -1,6 +1,7 @@
 // S11 — Sincronizzazione online con il servizio FINTO (richieste vere dal browser, intercettate): accesso con email e password,
 // scelta al primo collegamento (archivio online vuoto o già con dati), invio, secondo dispositivo, secondo account sullo stesso telefono (archivio separato),
 // conflitto fra due dispositivi con scelta guidata, assenza di rete, uscita. Solo app.
+import assert from 'node:assert/strict';
 import { makeRoster, makeState, genGame, gid, BASE_TS } from '../../fixtures/builders.mjs';
 import { createHarness, T0 } from '../lib/harness.mjs';
 
@@ -76,6 +77,11 @@ export default {
     const annaUid = await c.page.evaluate(() => acctOthers()[0].uid);
     await c.act('acsw', annaUid); await sc('passa-ad-anna-' + await c.page.evaluate(() => `${SHEET ? SHEET.k : 'nessun-foglio'}-partite-${S.games.length}-giocatori-${S.roster.length}`));   // Anna era uscita: i suoi dati tornano, si chiede la password
     await c.act('shx'); await c.act('tab', 'set'); await sc('elenco-dopo-il-cambio');
+    // «Passa a» verso un account con la sessione ancora valida: un foglio da chiudere dice chiaramente in quale account si è, e si torna alle Partite (con la riga «Account in uso»)
+    { const lu = await c.page.evaluate(() => acctOthers()[0].uid); await c.act('acsw', lu); await sc('passa-a-luca-' + await c.page.evaluate(() => `${SHEET ? SHEET.k : 'nessun-foglio'}-${S.tab}`));
+      assert.match(await c.page.evaluate(() => document.querySelector('.sheet').innerText), /Hai cambiato account[\s\S]*luca@esempio\.it/);
+      await c.act('shx'); assert.match(await c.page.evaluate(() => document.querySelector('.acw').innerText), /Account in uso: luca@esempio\.it/); await sc('home-con-account-in-uso');
+      await c.act('tab', 'set'); await c.act('acsw', annaUid); await c.act('shx'); await c.act('tab', 'set'); }
     const lucaUid = await c.page.evaluate(() => acctOthers()[0].uid);
     await c.act('acrm', lucaUid); await sc('togliere-i-dati-di-luca-dal-telefono'); await c.act('acrmgo'); await sc('dati-di-luca-tolti-' + await c.page.evaluate(() => acctOthers().length));
     await merge(h, c); await c.close(); devices.pop();

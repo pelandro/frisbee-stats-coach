@@ -13,6 +13,8 @@ import {TRK_YL, trkMode} from './27a-avanzata-modello.js';
 import {cnt} from './39-gestori-input.js';
 import {spaceNote} from './34-persistenza-cloud.js';
 import {syConfNote} from './36b-sync-pannelli.js';
+import {SY} from './34b-sync-rete.js';
+import {acctOthers} from './34d-account-multipli.js';
 export function evText(e){return evTextB(e)+(e&&e.y&&TRK_YL[e.y]?' · '+TRK_YL[e.y].toLowerCase():'')+(e&&e.c?' 📍':'')}   /* 📍 = l'evento ha una posizione sul campo (solo registrazione avanzata) */
 function evTextB(e){
  if(e.t==='ps')return '🥏 Passaggio '+(e.f?esc(nm(e.f))+' → ':'→ ')+esc(nm(e.r));
@@ -45,7 +47,7 @@ function pinHtml(){const L=livG();if(!L.length)return '';const g=L[0],[u,t]=scor
  return `<div class="pinw"><div class="pinl" data-a="opg" data-v="${g.id}" role="button" tabindex="0" aria-label="Riprendi la partita in corso: ${esc(g.name)}, ${u} a ${t}"><span class="pil"><span class="ldot"></span>Partita in corso${L.length>1?' · +'+(L.length-1)+(L.length===2?' altra':' altre'):''}</span><b class="pin">${esc(g.name)}</b><span class="pis mu">${sub}</span><span class="pisc">${u} – ${t}</span>${CHEV}</div></div>`}
 export function homeX(){
  const ev=S.evId?S.events.find(e=>e.id===S.evId):null;if(S.evId&&!ev)S.evId=null;
- const st=`<div class="cst${SYS.cloud==='err'||SYS.localOk===false?' bad':''}">${cloudShort()}</div>`;
+ const st=`<div class="cst${SYS.cloud==='err'||SYS.localOk===false?' bad':''}">${cloudShort()}</div>`+(acctOthers().length?`<div class="cst acw" role="status">👤 Account in uso: <b>${SY.owner?esc(SY.owner.email||'Account'):'Dati senza account'}</b></div>`:'');   /* con più account sul telefono si vede sempre quale è attivo */
  const createBtn=`<button data-a="newg"${offA(S.roster.length?'':'Prima aggiungi i giocatori in Squadra','big pri')}>＋ Crea partita</button>`,importBtn=`<button class="xs" data-a="impick">⬆ Importa PDF</button>`;
  const btns=`${createBtn}<div class="mt8">${importBtn}</div><div style="height:10px"></div>`;
  if(ev){

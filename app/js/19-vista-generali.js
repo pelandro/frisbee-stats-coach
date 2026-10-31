@@ -40,5 +40,5 @@ export function allHtml(){const L=inc(),g=agg();let w=0,l=0,k=0,tm=0;L.forEach(x
  const top=`${catBar()}${selCard()}${lvBar()}${filtBar(null,lv==='d')}`;
  if(lv==='r')return `${top}${hdr}${lvSummary(g,agg(true),true)}`;
  if(lv==='a')return `${top}${lvAnalysis(g,agg(true))}`;
- const body=`${hdr}${teamStats(g)}<h2 id="plh">Per giocatore</h2>${ptable(g,true,false,true)}${viewBar()}${advHtml(g,true)}${lineSection(g)}${conSection()}${expCard('all',false,g)}`;
+ const body=`${hdr}${teamStats(g)}<h2 id="plh">Per giocatore</h2>${ptable(g,true,true)}${viewBar()}${advHtml(g,true)}${lineSection(g)}${conSection()}${expCard('all',false,g)}`;
  return `${top}${grpHtml()}${windHtmlAll()}${secx(body)}${body}`}

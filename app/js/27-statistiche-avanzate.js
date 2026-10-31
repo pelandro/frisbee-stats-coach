@@ -3,7 +3,6 @@ import {dec} from './01-util.js';
 import {allPts, fmt, pct} from './05-helper-partita.js';
 import {teamNums} from './07-statistiche.js';
 import {gOf} from './24-regole-mixed.js';
-import {ptable} from './35-vista-tabella-giocatori.js';
 import {trkPlayersSection} from './27c-avanzata-vista-statistiche.js';
 export function cmpData(nc){const pts=nc.points;if(!pts.some(p=>p.z))return [];
  const sub=f=>teamNums(Object.assign({},nc,{points:pts.filter(f),cur:null}));
@@ -37,4 +36,4 @@ export function locHtml(b){const d=locData(b);if(!d.k)return '';
  return `<div class="card"><b>Turnover per zona di campo</b><div class="kts k3 mt8">${tl('Centro campo',d.c)}${tl('In meta',d.m)}${tl('Non indicato',d.n)}</div></div>`}
 /* Dettagli → «Avanzate»: le colonne avanzate per giocatore e la tabella dei passaggi per giocatore. Il resto (confronto uomo/zona, turnover per zona di campo, schede dei passaggi, mappe) sta in Analisi. */
 export function advHtml(b,gen){if(!UI.SHOWX)return '';
- return `<div class="advwrap"><h2 class="advh" id="advtop">📈 Avanzate · giocatori</h2>${ptable(b,true,true,gen)}${trkPlayersSection(b)}</div>`}
+ {const pas=trkPlayersSection(b);return `<div class="advwrap">${pas||`<h2 class="advh" id="advtop">🎯 Avanzate · passaggi per giocatore</h2><div class="card mu">Nessun passaggio registrato: compaiono per le partite in registrazione avanzata.</div>`}</div>`}}

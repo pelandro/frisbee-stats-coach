@@ -3,6 +3,7 @@ import {S, setS, SYS, UI} from './00a-stato.js';
 import {saveFile} from './00-piattaforma-file.js';
 import {esc} from './01-util.js';
 import {fieldControls} from './26-filtri.js';
+import {SY} from './34b-sync-rete.js';
 import {windConsent} from './38b-vento.js';
 import {persistLocal} from './02a-archivio-base.js';
 import {ARCH, archEmpty, archList, archLoadJson, archResume, archSnapshot} from './02b-archivio-copie.js';
@@ -27,6 +28,8 @@ export function sheetHtml(){const sh=UI.SHEET;if(!sh)return '';
  if(sh.k==='rcvn'){const o=ARCH.offer||{};
   return cfmSheet('Dati più recenti trovati',`L'ultima volta la memoria del telefono non è riuscita a salvare. Nelle copie automatiche ci sono dati più recenti di quelli che si leggono ora: <b>${archWhen(o.t)}</b>, ${archCount(o)}.`,
    {back:'rcvno',html:`<button class="big cfa ok" data-a="rcvidb">Usa i dati più recenti</button><button class="big cfc" data-a="rcvskip">Tieni quelli del telefono</button>`})}
+ if(sh.k==='acok'){const who=SY.owner?esc(SY.owner.email||'Account'):'Dati senza account',n=S.games.length,r=S.roster.length;
+  return cfmSheet('Hai cambiato account',`Ora sei su <b>${who}</b>.<br>${n} ${n===1?'partita':'partite'} · ${r} ${r===1?'giocatore':'giocatori'}.<br><span class="mu fs13">${SY.sess?'La sincronizzazione è attiva su questo account.':SY.owner?'Per sincronizzare devi accedere.':'Questi dati non sono collegati a nessun account.'}</span>`,{back:'shx',html:'<button class="big cfa ok" data-a="shx">OK</button>'})}
  if(sh.k==='wind'){const c=windConsent();return cfmSheet(c.title,c.msg,{back:'shx',html:'<button class="big cfa ok" data-a="wd_go">Continua</button><button class="big cfc" data-a="shx">Annulla</button>'})}
  if(sh.k==='fldm')return cfmSheet('Modalità campo','Per giocare all’aperto, sotto il sole. Solo su questo dispositivo.',{back:'shx',html:fieldControls()+'<button class="big cfc mt12" data-a="shx">Fatto</button>'});
  if(sh.k.slice(0,2)==='sy')return sySheetHtml(sh);

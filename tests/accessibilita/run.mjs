@@ -75,6 +75,21 @@ console.log('▸ Modalità campo dalla partita');
   ok('si torna alle impostazioni di prima', await h.page.evaluate(() => !document.documentElement.hasAttribute('data-hc') && !document.documentElement.hasAttribute('data-tz')));
   await h.close();
 }
+console.log('▸ Tasto «Indietro» sempre visibile');
+{
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
+  const vis = sel => h.page.evaluate(s => [...document.querySelectorAll(s)].some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.top < 80 && r.bottom <= innerHeight; }), sel);
+  const scrolled = async () => { await h.page.evaluate(() => window.scrollTo(0, 1200)); await h.tick(400); return await h.page.evaluate(() => scrollY); };
+  await h.act('tab', 'team'); await h.act('pl', roster[0].id); await h.tick(300);
+  ok('scheda del giocatore: il tasto ‹ resta in alto anche dopo aver scorso', (await scrolled()) > 300 && await vis('[data-a=plx]'));
+  await h.act('plx'); await h.act('tab', 'home'); await h.page.evaluate(id => { S.gid = id; S.tab = 'stats'; UI.LV = 'd'; render(); }, gid(1)); await h.tick(300);
+  ok('statistiche della partita: il tasto ‹ resta in alto anche dopo aver scorso', (await scrolled()) > 300 && await vis('.hdr [data-a=back]'));
+  await h.page.evaluate(id => { S.tab = 'game'; render(); }, gid(1)); await h.tick(300);
+  ok('partita: il tasto ‹ resta in alto', await vis('.hdr [data-a=back]'));
+  await h.page.evaluate(() => { S.gid = null; S.tab = 'home'; render(); }); await h.act('newg'); await h.tick(300); await scrolled();
+  ok('nuova partita: il tasto «Annulla» resta in alto anche dopo aver scorso', await vis('[data-a=nfx]'));
+  await h.close();
+}
 await shutdown();
 console.log(bad ? `\n✗ ${bad} controllo/i su ${n} falliti` : `\n✓ Accessibilità: ${n} controlli superati`);
 process.exit(bad ? 1 : 0);
