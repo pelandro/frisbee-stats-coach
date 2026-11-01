@@ -125,7 +125,7 @@ svg.fld.fmt-beach .fa{fill:#c9a766}svg.fld.fmt-indoor .fa{fill:#3d78b5}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) svg.fld.fmt-beach .fa{fill:#7d6838}:root:not([data-theme=light]) svg.fld.fmt-indoor .fa{fill:#264e75}:root:not([data-theme=light]) .hmk svg.fld.fmt-beach .fa{fill:#4a3f27}:root:not([data-theme=light]) .hmk svg.fld.fmt-indoor .fa{fill:#1f3246}}
 :root[data-theme=dark] svg.fld.fmt-beach .fa{fill:#7d6838}:root[data-theme=dark] svg.fld.fmt-indoor .fa{fill:#264e75}:root[data-theme=dark] .hmk svg.fld.fmt-beach .fa{fill:#4a3f27}:root[data-theme=dark] .hmk svg.fld.fmt-indoor .fa{fill:#1f3246}
 /* mappa «Efficienza»: zone colorate per % di lanci riusciti (il numero c'è sempre nel riquadro: il colore non è l'unica informazione) */
-.hef{stroke:none}.hef0{fill:#ff6b61;fill-opacity:.5}.hef1{fill:#ffd60a;fill-opacity:.5}.hef2{fill:#5cf0a8;fill-opacity:.5}   /* il campo è sempre verde scuro: colori fissi e chiari, uguali in chiaro e scuro */
+.hef{stroke:none}.hef0{fill:#ff6b61;fill-opacity:.5}.hef1{fill:#ffd60a;fill-opacity:.5}.hef2{fill:#b6f05a;fill-opacity:.5}.hef3{fill:#2fe08a;fill-opacity:.55}   /* il campo è sempre verde scuro: colori fissi e chiari, uguali in chiaro e scuro */
 .hk-eff{--hc:#ffd60a}
 .hep{font-weight:800;font-size:2.8px}.hen{opacity:.55;font-size:2.2px}
-.hefl{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;margin-left:8px}.hefl.hef0{background:#ff6b61}.hefl.hef1{background:#ffd60a}.hefl.hef2{background:#5cf0a8}
+.hefk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 4px}.hefi{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-note);white-space:nowrap}.hefl{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none}.hefl.hef0{background:#ff6b61}.hefl.hef1{background:#ffd60a}.hefl.hef2{background:#b6f05a}.hefl.hef3{background:#2fe08a}

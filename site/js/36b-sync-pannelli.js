@@ -1,5 +1,5 @@
 /* ---- sincronizzazione online: fogli di accesso e di primo collegamento (stesso stile dei fogli di conferma) ---- */
-import {SYS, UI} from './00a-stato.js';
+import {S, SYS, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {toast} from './21-avvisi.js';
 import {render} from './32-render.js';
@@ -66,7 +66,7 @@ export function syUiNew(){toast('Preparo l’archivio…');
   return syncNow('full').then(()=>{toast(SYS.cloud==='ok'?'Archivio pronto ✓':'Collegamento non riuscito: '+(SYS.cloudErr||'errore'))})},e=>{SYS.cloud='err';SYS.cloudErr=e.msg||'errore'}).then(syRender)}
 /* cambio account con un tocco (l'account ha già i suoi dati e, se non si è usciti, la sua sessione) */
 export function syUiSwitch(uid){const r=acctSwitch(uid);
- if(r==='ok'){toast(SY.sess?'Account cambiato ✓':'Account cambiato: accedi per sincronizzare');if(SY.sess)syncNow('full').then(syRender)}
+ if(r==='ok'){S.tab='home';if(!UI.SHEET)UI.SHEET={k:'acok'};   /* se serve la password (account uscito) resta il foglio dell'accesso, che dice già di quale account si tratta */ toast(SY.sess?'Account cambiato ✓':'Account cambiato: accedi per sincronizzare');if(SY.sess)syncNow('full').then(syRender)}   /* un foglio da chiudere con un tocco + si torna alle Partite: impossibile non accorgersene */
  else toast(r==='space'?'Non riesco a mettere da parte i dati di questo account: non cambio niente':r==='busy'?'Sto sincronizzando: riprova tra un attimo':r==='same'?'È già l’account attivo':'Non riesco ad aprire i dati di quell’account');
  syRender()}
 export function syUiRemoveAsk(uid){const a=acctOthers().find(x=>x.uid===uid);if(a)UI.SHEET={k:'syrm',uid}}
