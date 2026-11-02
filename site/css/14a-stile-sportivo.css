@@ -47,7 +47,8 @@ h2::before{display:none}
 /* ---- card ---- */
 .card,.rc,.card.list,.gc{border:0;box-shadow:var(--sh)}
 .card{padding:18px}
-.gc{background-image:none}
+/* alone del colore del risultato (verde vinta · rosso persa · blu in corso): --gt e --gb arrivano dalla card; il gradiente è quello di 03-colori-dettagli */
+.gc{box-shadow:inset 0 0 0 .5px var(--gb),var(--sh)}
 .gh b{font-size:var(--fs-body);font-weight:650;letter-spacing:-.01em}
 .gsc{font-size:calc(40px * var(--tz));font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:6px 0 4px}
 .gpill{font-size:var(--fs-cap);font-weight:650;letter-spacing:0;padding:5px 11px;box-shadow:none}
