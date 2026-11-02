@@ -29,6 +29,11 @@ h2::before{display:none}
 .card,.rc,.card.list,.gc{border:0;box-shadow:var(--sh)}
 .card{padding:18px}
 .gc{box-shadow:inset 0 0 0 .5px var(--gb),var(--sh)}
+.rc{--gt:transparent;--gb:transparent;border-left:5px solid var(--rcF);background-image:radial-gradient(130% 120% at 0% 0%,var(--gt) 0%,transparent 62%);box-shadow:inset 0 0 0 .5px var(--gb),var(--sh)}
+.rc.win{--gt:rgba(40,180,120,.16);--gb:rgba(40,180,120,.2)}
+.rc.loss{--gt:rgba(239,90,75,.15);--gb:rgba(239,90,75,.19)}
+.rc.live{--gt:rgba(10,132,255,.17);--gb:rgba(10,132,255,.3)}
+.gc:has(.gplive){background-image:radial-gradient(130% 120% at 0% 0%,rgba(10,132,255,.17) 0%,transparent 62%);box-shadow:inset 0 0 0 .5px rgba(10,132,255,.3),var(--sh)}
 .gh b{font-size:var(--fs-body);font-weight:650;letter-spacing:-.01em}
 .gsc{font-size:calc(40px * var(--tz));font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:6px 0 4px}
 .gpill{font-size:var(--fs-cap);font-weight:650;letter-spacing:0;padding:5px 11px;box-shadow:none}

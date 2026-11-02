@@ -16,7 +16,7 @@ svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdr{opacity:.9}svg
 #app .avst table.cmp{width:100%;table-layout:fixed}#app .avst table.cmp td:nth-child(2),#app .avst table.cmp th:nth-child(2){width:22%}#app .avst table.cmp td:last-child,#app .avst table.cmp th:last-child{white-space:normal;font-size:var(--fs-cap);line-height:1.25;width:32%}
 
 svg.fld:not([data-a]){cursor:default}
-svg.fld .fto{stroke:#ff9500}svg.fld .fcur{stroke-width:1}
+svg.fld .fp.fto{stroke:#ff9500}svg.fld .fcur{stroke-width:1}   
 .pbcur{font-weight:800;color:var(--ac)}.pbfut{opacity:.45}
 .radar{display:block;width:100%;max-width:340px;margin:8px auto}.radar .rg{fill:none;stroke:var(--sep);stroke-width:.3}.radar .rl{font-size:3.6px;fill:var(--mu);text-anchor:middle;dominant-baseline:central}.radar .rp{fill-opacity:.14;stroke-width:.8}
 .radar .rp0{fill:var(--dv-1);stroke:var(--dv-1)}.radar .rp1{fill:var(--dv-2);stroke:var(--dv-2)}.radar .rp2{fill:var(--dv-3);stroke:var(--dv-3)}.radar .rp3{fill:var(--dv-4);stroke:var(--dv-4)}
