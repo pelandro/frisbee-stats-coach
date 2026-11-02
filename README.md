@@ -6,6 +6,8 @@ App per registrare le partite di **Ultimate Frisbee** meta per meta e ottenere s
 - Indirizzo dell'app: **https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev** (si apre con Safari e si aggiunge alla Home)
 - Nessuna libreria esterna a runtime, nessun passaggio di compilazione: sono file HTML, CSS e JavaScript (moduli ES) che il browser legge così come sono.
 
+Chi riparte da zero (persona o assistente): **leggi prima [`docs/RIPARTENZA.md`](docs/RIPARTENZA.md)** — regole di lavoro, come si prova, cose già inciampate.
+
 ## Stato
 
 | | |

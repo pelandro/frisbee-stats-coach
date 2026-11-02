@@ -9,12 +9,11 @@ body{padding-left:max(var(--mx),calc(8px + env(safe-area-inset-left,0px)));paddi
 #appw{margin-left:calc(0px - var(--mx));margin-right:calc(0px - var(--mx));padding-left:var(--mx);padding-right:var(--mx)}
 @media (max-width:699px){#app::before{left:calc(0px - var(--mx));right:calc(0px - var(--mx))}}
 /* schede, sezioni, spazi */
-.card{padding:var(--sp-4);border-radius:var(--r-l);margin-bottom:var(--sp-3)}
+.card{border-radius:var(--r-l);margin-bottom:var(--sp-3)}
 .card.list{padding:0 0 0 var(--sp-4)}.li{padding-right:var(--sp-4)}
 .card.swc,.card.swc.rost{--cp:var(--sp-4)}
 .card.swc.rost{padding:var(--sp-1) var(--sp-4)}
 .swp.gsw{border-radius:var(--r-l)}
-h2{margin:var(--sp-6) var(--sp-1) var(--sp-2);font-size:var(--fs-lbl);font-weight:700}
 .h2e .edmb{right:calc(0px - var(--sp-1))}
 .grid,.row{gap:var(--sp-2)}
 .recaps{gap:var(--sp-2)}.chips{gap:var(--sp-2) var(--sp-2);margin-top:var(--sp-2)}

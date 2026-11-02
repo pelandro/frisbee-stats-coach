@@ -5,12 +5,11 @@
 .avc .avs{font-size:var(--fs-note);line-height:1.35}.avc .avs b{color:var(--tx)}
 svg.fld{display:block;margin:8px auto;border-radius:var(--r-xs);touch-action:manipulation;cursor:crosshair;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 svg.fld .fa{fill:#4b9a52}svg.fld .fz{fill:rgba(255,255,255,.14)}svg.fld .fzd{fill:rgba(0,0,0,.14)}svg.fld .fza{fill:rgba(255,255,255,.24)}
-svg.fld .fl{stroke:rgba(255,255,255,.85);stroke-width:.35}
-svg.fld .fp{stroke:#fff;stroke-width:.5;stroke-linecap:round;opacity:.9}svg.fld .fm{fill:#fff}svg.fld .fpa{stroke-width:.4;opacity:.75}svg.fld .fds{fill:#ffe14d;stroke:#222;stroke-width:.2}
-svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdr{fill:none;stroke:#ffe14d;stroke-width:.5;opacity:.9}svg.fld .fzt{fill:#fff;font-weight:800;letter-spacing:.08em;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:.35;stroke-linejoin:round}svg.fld .fzta{opacity:.95}svg.fld .fztd{opacity:.6}svg.fld .fs{fill:none;stroke:#ffe14d;stroke-width:.4;stroke-dasharray:1 .8}svg.fld .fx{fill:rgba(255,225,77,.35);stroke:#ffe14d;stroke-width:.5}
+svg.fld .fm{fill:#fff}svg.fld .fpa{stroke-width:.4;opacity:.75}svg.fld .fds{fill:#ffe14d;stroke:#222;stroke-width:.2}
+svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdr{opacity:.9}svg.fld .fzt{fill:#fff;font-weight:800;letter-spacing:.08em;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:.35;stroke-linejoin:round}svg.fld .fzta{opacity:.95}svg.fld .fztd{opacity:.6}svg.fld .fs{fill:none;stroke:#ffe14d;stroke-width:.4;stroke-dasharray:1 .8}svg.fld .fx{fill:rgba(255,225,77,.35);stroke:#ffe14d;stroke-width:.5}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) svg.fld .fa{fill:#2f6a36}}
 :root[data-theme=dark] svg.fld .fa{fill:#2f6a36}
-.avp{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:8px}.avp>button{min-height:48px;padding:4px 5px;font-size:var(--fs-sub);min-width:0;overflow-wrap:anywhere}
+.avp{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:8px}.avp>button{min-height:48px;font-size:var(--fs-sub);min-width:0;overflow-wrap:anywhere}
 .avp>button.on,.avp>button.on.off{background:var(--acf);color:var(--acx);opacity:1;font-weight:800}
 .avc .chips{margin-top:8px}
 .avy{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.avy::-webkit-scrollbar{display:none}.avy .chip{flex:none;min-height:36px;padding:4px 10px;font-size:var(--fs-sub)}.avy.avw{flex-wrap:wrap;overflow:visible}
@@ -20,7 +19,6 @@ svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdr{fill:none;stro
 
 /* analisi sul campo: mappa di calore, play-by-play, radar */
 svg.fld:not([data-a]){cursor:default}
-svg.fld .hm{fill:#ffcf33}
 svg.fld .fto{stroke:#ff9500}svg.fld .fcur{stroke-width:1}
 .pbcur{font-weight:800;color:var(--ac)}.pbfut{opacity:.45}
 .radar{display:block;width:100%;max-width:340px;margin:8px auto}.radar .rg{fill:none;stroke:var(--sep);stroke-width:.3}.radar .rl{font-size:3.6px;fill:var(--mu);text-anchor:middle;dominant-baseline:central}.radar .rp{fill-opacity:.14;stroke-width:.8}

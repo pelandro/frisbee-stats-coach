@@ -15,7 +15,6 @@
 /* ---- valori ---- */
 :root{
  --ff:"FSC Sans",-apple-system,system-ui,"SF Pro Text","Segoe UI",Roboto,sans-serif;
- --r-l:24px;--r-card:24px;
  --bg:#f2f3f6;--card:#fff;--card2:#f4f5f8;--tx:#0f1115;--mu:#636878;--bd:#e6e8ed;--sep:rgba(15,17,21,.1);--fill:#eceef2;--stripe:#f6f7fa;--trk:#eceef2;
  --bar:rgba(242,243,246,.82);--bar2:rgba(242,243,246,.66);--tabbar:rgba(249,249,251,.86);
  --sh:0 1px 2px rgba(16,24,40,.04),0 10px 28px rgba(16,24,40,.06);

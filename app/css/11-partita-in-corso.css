@@ -18,8 +18,7 @@
 
 /* ---- barra di stato compatta: stato, durata della partita, durata della meta, tetto ---- */
 .hit{display:flex;align-items:center;gap:var(--sp-3);white-space:nowrap;overflow:hidden}
-.hst{display:inline-flex;align-items:center;gap:var(--sp-1);font-variant-numeric:tabular-nums}.hst.lv{color:var(--tx);font-weight:600}
-/* ---- azioni rare: una riga piccola sotto «Annulla» ---- */
+.hst{display:inline-flex;align-items:center;gap:var(--sp-1);font-variant-numeric:tabular-nums}/* ---- azioni rare: una riga piccola sotto «Annulla» ---- */
 .lvX{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}
 .lvX .xs{position:relative;flex:1 1 0;min-width:0;min-height:38px;padding:0 var(--sp-2);font-size:var(--fs-note);font-weight:600;border-radius:var(--r-full);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lvX .xs::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}

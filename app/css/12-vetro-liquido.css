@@ -108,9 +108,9 @@ button.back,.row>button.back,.hdr button.back,#nb .nbb,.ltr>button{
  box-shadow:var(--lg-edge-lit),0 0 0 .5px var(--g-edge),var(--g-sh)}
 button.stick:disabled,button.stick.off{
  background-image:var(--lg-glow),var(--lg-sheen);
- -webkit-backdrop-filter:blur(calc(var(--lg-blur) + 10px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
- backdrop-filter:blur(calc(var(--lg-blur) + 10px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
- box-shadow:var(--lg-edge-lit),0 0 0 .5px var(--g-edge),var(--g-sh)}
+ 
+ 
+ }
 
 /* ---- pulsanti principali (azione prominente, colorati): vetro tinto ----
    Solo luce: riflesso in alto a sinistra e filo luminoso sul bordo (stessa tecnica dei pannelli). Colori, misure, ombre e tocco restano quelli di prima;

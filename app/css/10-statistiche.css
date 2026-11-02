@@ -2,7 +2,7 @@
 :root{--shc:rgba(0,0,0,.14)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--shc:rgba(0,0,0,.5)}}
 :root[data-theme="dark"]{--shc:rgba(0,0,0,.5)}
-.secx{display:flex;gap:var(--sp-2);overflow-x:auto;margin:2px calc(0px - var(--mx)) 6px;padding:6px var(--mx);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:none}
+.secx{display:flex;gap:var(--sp-2);margin:2px calc(0px - var(--mx)) 6px;padding:6px var(--mx);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:none}
 .secx::-webkit-scrollbar{display:none}
 .secx .chip{flex:none;max-width:none;white-space:nowrap;min-height:32px;padding:0 12px;font-size:var(--fs-sec);text-align:center}
 .ptab td.best{color:var(--ac);font-weight:800}
@@ -22,14 +22,13 @@
 @media (prefers-reduced-motion:reduce){.hdb .cv,.lgb .cv,#app .wrap th:first-child::after,#app .wrap td:first-child::after{transition:none}}
 /* tessere dei numeri (27h): valore grande, «x su N» sotto; al posto delle righe con barra */
 .kts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
-.kt{background:var(--card2);border-radius:var(--r-s);padding:10px 12px;min-width:0}
-.kt .kl{font-size:var(--fs-lbl);font-weight:600;color:var(--mu);line-height:1.2;min-height:2.4em}
-.kt .kv{text-align:left;margin-top:2px}.kt .kv b{font-size:var(--fs-t2);font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.kt.hl{box-shadow:inset 3px 0 0 var(--ac)}.kt.vuota{opacity:.6}.kts.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt{background:var(--card2);min-width:0}
+.kt .kl{line-height:1.2;min-height:2.4em}
+.kt .kv{text-align:left;margin-top:2px}.kt.vuota{opacity:.6}.kts.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kt .ks{font-size:var(--fs-cap);color:var(--mu);margin-top:2px;font-variant-numeric:tabular-nums}
 .mb12{margin-bottom:12px}.mini.nomt{margin-top:0}
 /* filtri in una riga che dice cosa è attivo */
-.card.flt{padding:var(--sp-1) var(--sp-3)}.flh{display:flex;align-items:center;gap:var(--sp-2)}.flh .hdb{flex:1;min-width:0}.flh .hdb small{font-weight:600;margin-left:6px}.flb{padding:var(--sp-2) 0 var(--sp-2)}.fon{color:var(--ac)}
+.card.flt{padding:var(--sp-1) var(--sp-3)}.flh{display:flex;align-items:center;gap:var(--sp-2)}.flh .hdb{flex:1;min-width:0}.flh .hdb small{font-weight:600;margin-left:6px}.fon{color:var(--ac)}
 /* «cosa è cambiato»: titolo e differenza sulla stessa riga, sotto i due valori affiancati */
 .chg{padding:10px 0;border-bottom:.5px solid var(--sep)}.chg:first-child{padding-top:2px}.chg:last-of-type{border-bottom:0}
 .chh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2)}.chd{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -59,7 +58,7 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 /* ---- «Vai a» in Dettagli e Generali: resta sotto la barra dei livelli mentre si scorre la pagina lunga ---- */
 .secx:not(.lvc){position:sticky;top:calc(var(--stk,0px) + 56px);z-index:11;background:none}
 /* ---- tabelle più larghe dello schermo: una sfumatura sul bordo dice che c'è altro da scorrere ---- */
-.card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.16),transparent),linear-gradient(to left,rgba(0,0,0,.16),transparent);background-position:left center,right center,left center,right center;background-size:28px 100%,28px 100%,14px 100%,14px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
+.card .wrap,.card.wrap{background-position:left center,right center,left center,right center;background-size:28px 100%,28px 100%,14px 100%,14px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
 
 /* ---- intestazioni richiudibili (Filtri, Heat map, Play-by-play…): la casella interna segue l'angolo della card (angolo − margine) e la freccia ha il suo respiro ---- */
 .card.flt,.card.swc:has(>.hdb:first-child){padding:var(--sp-2)}
@@ -113,7 +112,7 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 .fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
 .fmts>button{min-height:58px;padding:var(--sp-2) var(--sp-1);line-height:1.25}
 @media (min-width:700px){.fmts{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.fmti{margin-top:var(--sp-2)}.fmtc{margin-top:var(--sp-3)}
+.fmtc{margin-top:var(--sp-3)}
 
 /* Squadra: ruolo e linea cambiati solo per la squadra scelta (contorno) e la nota che lo spiega (solo in Modifica) */
 .seg2.ovr{box-shadow:inset 0 0 0 1.5px var(--ac)}
