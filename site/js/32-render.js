@@ -27,24 +27,18 @@ export function renderKeep(){if(typing()){UI.PENDR=true;return}render()}
 let RZW=innerWidth,RZH=innerHeight,RZT=0;
 export function shakeEl(el){if(RM()||!el.animate)return;const x=4;try{el.animate([{transform:'translateX(0)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX('+x+'px)'},{transform:'translateX(-'+x+'px)'},{transform:'translateX(0)'}],{duration:MV.fx,easing:'ease-in-out'})}catch(e){}}
 let RSK='';
-/* confronta il nodo attuale con quello nuovo: uguali = non si tocca; stessa forma (stesso tag, stessi attributi, stesso numero di figli) = si scende nei figli; altrimenti si sostituisce il solo nodo.
-   Così, per esempio, aprendo una mappa si cambia solo la sua scheda: le altre restano com'erano (e con loro le dimensioni già calcolate da content-visibility, che altrimenti fanno «saltare» la pagina) */
-/* la classe «scl» (tabella scorsa di lato) la mette lo scorrimento, non la vista: non conta come differenza, così una tabella scorsa non torna a sinistra a ogni ridisegno */
 const clsOf=e=>(e.getAttribute('class')||'').split(/\s+/).filter(t=>t&&t!=='scl').join(' ');
 function morph(o,n){
  if(o.isEqualNode(n))return;
  if(o.nodeType===1&&n.nodeType===1&&o.nodeName===n.nodeName&&o.attributes.length===n.attributes.length&&[...n.attributes].every(a=>a.name==='class'?clsOf(o)===clsOf(n):o.getAttribute(a.name)===a.value)){
-  /* figli: quelli in comune si confrontano uno a uno; quelli in più si aggiungono o si tolgono in coda (così una riga che compare sotto una tabella non fa ricreare la tabella e non la riporta a sinistra) */
   const oc=o.childNodes,nc=n.childNodes,k=Math.min(oc.length,nc.length),add=[...nc].slice(k);
   for(let i=k-1;i>=0;i--)morph(oc[i],nc[i]);
   while(o.childNodes.length>k)o.removeChild(o.lastChild);
   add.forEach(x=>o.appendChild(x));return}
  o.parentNode.replaceChild(n,o)}
-/* tastiera: se il pulsante col focus è stato sostituito dal ridisegno (cambia aria-pressed/aria-expanded, quindi il nodo non è «uguale»), il focus passa al suo gemello nuovo: chi usa Tab non perde il punto */
 function focusKey(app){const a=document.activeElement;if(!a||!app.contains(a)||!a.dataset||!a.dataset.a)return null;return{a:a.dataset.a,v:a.dataset.v,i:a.dataset.i}}
 function focusBack(app,k){if(!k)return;const a=document.activeElement;if(a&&a!==document.body&&app.contains(a))return;
  try{const sel='[data-a="'+k.a+'"]'+(k.v!=null?'[data-v="'+String(k.v).replace(/["\\]/g,'\\$&')+'"]':'')+(k.i!=null?'[data-i="'+k.i+'"]':''),el=app.querySelector(sel);if(el&&el.focus)el.focus({preventScroll:true})}catch(e){}}
-/* ridisegno mirato: a schermata invariata (e senza transizione di pagina) si sostituiscono solo i pezzi cambiati e la posizione di scorrimento resta quella di prima (le altre istruzioni di scorrimento, se ci sono, vengono dopo) */
 function paint(app,h){
  const k=[S.tab,S.gid,S.nf?1:0,S.evId,UI.ED,UI.PLY].join('|'),same=k===RSK&&!UI.NAV;RSK=k;
  if(same){const y=window.scrollY,t=document.createElement('template');t.innerHTML=h;const nn=t.content.childNodes,oo=app.childNodes;
@@ -62,7 +56,7 @@ export function render(){
   if(ai>=0&&UI.PILL&&UI.PILL.k===tk&&UI.PILL.i!==ai&&!RM()){const p=document.getElementById('tpill');if(p)gelMove(p,100/n*UI.PILL.i,100/n,100/n*ai,100/n,'%')}
   UI.PILL=ai>=0?{k:tk,i:ai}:null}
  let h=UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml():S.tab==='set'?lookCard()+saveCard():S.tab==='all'?allHtml():homeX();
- if(!(g&&!UI.PLY&&!S.nf))h=svAlerts(false)+h;   /* senza intestazione della partita: avvisi sui dati in cima alla pagina (nella partita stanno nell'intestazione) */
+ if(!(g&&!UI.PLY&&!S.nf))h=svAlerts(false)+h;   
  const LT=UI.PLY?null:S.nf?'Nuova partita':g?null:S.tab==='team'?'Squadra':S.tab==='set'?'Impostazioni':S.tab==='all'?'Generali':(S.evId&&S.events.some(e=>e.id===S.evId))?null:'Partite';
  if(LT)h=(S.nf&&!UI.PLY?'<button class="back" data-a="nfx">Annulla</button>':'')+(LT==='Squadra'?`<div class="lt ltr" data-t="Squadra"><span>Squadra</span><button data-a="edm">${UI.EDM?'Fine':'Modifica'}</button></div>`:`<div class="lt">${LT}</div>`)+h;
  if(UI.P&&g)h+=pickerHtml(g);else if(UI.CFM)h+=cfmHtml();else if(UI.SHEET)h+=sheetHtml();
@@ -80,10 +74,10 @@ export function render(){
  iconize(app);
  animUi(app,g);
  if(UI.XPD)UI.XPD=null;
- if(UI.LVDIR){const d=UI.LVDIR;UI.LVDIR=0;const lb=app.querySelector('.lvb');if(lb&&!RM())lb.animate([{opacity:0,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}   /* nell'Analisi la sezione nuova arriva dal lato verso cui si è scelta */
+ if(UI.LVDIR){const d=UI.LVDIR;UI.LVDIR=0;const lb=app.querySelector('.lvb');if(lb&&!RM())lb.animate([{opacity:0,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}   
  if(UI.SELFX){UI.SELFX=false;if(!RM())app.querySelectorAll('.ptile.on').forEach((el,j)=>el.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:MV.fast,delay:j*20,easing:'ease-out',fill:'backwards'}))}
  if(UI.ENDFX){UI.ENDFX=false;const bn=app.querySelector('.banner');if(bn){haptic(2);if(!RM())bn.animate([{transform:'scale(.94) translateY(6px)',opacity:0},{transform:'none',opacity:1}],{duration:MV.fx,easing:'cubic-bezier(.2,.8,.3,1)'})}}
- {const h=app.querySelector('.hdr'),v=h?'calc(env(safe-area-inset-top,0px) + '+h.offsetHeight+'px)':(document.getElementById('nb').offsetHeight||0)+'px';if(app.style.getPropertyValue('--stk')!==v)app.style.setProperty('--stk',v)}   /* solo se cambia: un nuovo valore ricalcola gli stili di tutta la pagina */
+ {const h=app.querySelector('.hdr'),v=h?'calc(env(safe-area-inset-top,0px) + '+h.offsetHeight+'px)':(document.getElementById('nb').offsetHeight||0)+'px';if(app.style.getPropertyValue('--stk')!==v)app.style.setProperty('--stk',v)}   
  if(UI.ADVGO){UI.ADVGO=false;const w=app.querySelector('.advwrap');if(w){if(!RM())w.classList.add('drop');const t=document.getElementById('advtop'),vb=app.querySelector('.vbar');if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt>innerHeight*.85||tt<off)window.scrollTo({top:tt+scrollY-off,behavior:RM()?'auto':'smooth'})}}}
  if(UI.MOREGO){const t=document.getElementById(UI.MOREGO),vb=app.querySelector('.vbar');UI.MOREGO=null;if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt<off)window.scrollTo({top:tt+scrollY-off,behavior:'auto'})}}
  if(UI.BASEGO){UI.BASEGO=false;const t=document.getElementById('plh'),vb=app.querySelector('.vbar');if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'auto'})}}Object.keys(DRAFT).forEach(k=>{const i=document.getElementById(k);if(i)i.value=DRAFT[k]});document.getElementById('rep').innerHTML=UI.REP?repHtml():'';iconize(document.getElementById('rep'))}
@@ -97,9 +91,7 @@ function onScroll(){if(SCRQ)return;SCRQ=requestAnimationFrame(()=>{SCRQ=0;const 
  if(m!==TBM){TBM=m;te.classList.toggle('tbmin',m);document.body.classList.toggle('tbm',m)}
  if(Math.abs(dy)>14||y<90)TBY=y})}
 
-/* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init32(){
-/* esito del salvataggio locale: se cambia il quadro (errore, nuovo tentativo, ripristino) la pagina si ridisegna; la conferma «ripristinato» arriva solo dopo che il testo salvato è stato riletto (vedi persistLocal) */
 SV.hook=ev=>{try{if(ev==='recovered')toast('Salvataggio ripristinato ✓');render()}catch(e){}};
 document.addEventListener('focusout',()=>{if(UI.PENDR)setTimeout(()=>{if(UI.PENDR&&!typing())render()},450)});
 addEventListener('resize',()=>{if(UI.MENU)menuClose();if(Math.abs(innerWidth-RZW)<30&&Math.abs(innerHeight-RZH)<150)return;RZW=innerWidth;RZH=innerHeight;clearTimeout(RZT);RZT=setTimeout(()=>{const ae=document.activeElement;if(document.querySelector('#app .modal')||(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))return;render()},200)});

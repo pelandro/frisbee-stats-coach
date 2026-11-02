@@ -12,7 +12,6 @@ export function finishedHtml(g){
  const evn=g.ev?(S.events.find(e=>e.id===g.ev)||{name:''}).name:'';
  const sub=[evn,g.day?'Day '+g.day:'',g.date||'',tOf(g)?'ore '+tOf(g):'',g.t0?'durata '+dur(g):'',A.length+' mete'].filter(Boolean).map(esc).join(' · ');
  const tile=(l,v,sb)=>`<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div>${sb?`<div class="ks">${sb}</div>`:''}</div>`;
- /* quattro numeri chiave; il resto (break chance, clean hold, pull dentro, durata delle mete…) è in Statistiche */
  const tiles=[tile('⚡ Break',n.brk+'/'+n.nd,pct(n.brk,n.nd)+' delle mete partite in difesa'),tile('🏃 Hold',n.hold+'/'+n.no,pct(n.hold,n.no)+' delle mete in attacco'),tile('↻ Turnover',n.tot,'lancio '+n.l+(n.ix?' · intercetto '+n.ix:'')+' · presa '+n.pr+' · stall '+n.so),tile('🛡 Difese',n.df,'tuffo '+n.tf+' · stall '+n.sd+' · err. avv. '+n.oe)].join('');
  return `<div class="banner" style="background:linear-gradient(135deg,${col},${col2})"><div class="bt">${res}</div><div class="bs">${u} – ${t}</div><div class="bi">${sub}</div></div>
  <div class="card"><div class="kts">${tiles}</div></div>

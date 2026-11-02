@@ -1,15 +1,7 @@
-/* ---- compressione dei testi dell'archivio (funzioni pure, nessuna libreria, nessun accesso a S, UI o DOM) ----
-   Serve a tenere nel localStorage (limite di circa 5 MB per sito) molte partite concluse: l'archivio principale resta sincrono e il resto dell'app non se ne accorge.
-   Metodo: LZW sui byte UTF-8 del testo (dizionario di 256 byte + frasi che crescono), codici di larghezza variabile (da 9 bit in su) impacchettati
-   a 15 bit per carattere (codici di carattere 32…32799: sempre caratteri validi, mai coppie surrogate, quasi mai da «proteggere» dentro un JSON).
-   Codici: 0…255 = un byte · 256 = fine · 257… = frasi create via via. Il codice numero n (da 0) ha larghezza = lunghezza in bit di (256 + n), minimo 9:
-   chi legge sa sempre quanti bit leggere senza che sia scritto da nessuna parte.
-   zEnc restituisce null se non può comprimere (testo troppo lungo); zDec restituisce null per qualunque testo che non sia un risultato di zEnc
-   (mai un'eccezione, mai un ciclo infinito: la lunghezza dell'uscita ha un tetto). Chi usa zEnc deve comunque riverificare con zDec (lo fa 02a-archivio-base). */
 
-export const ZMAXIN = 4e6;            // byte massimi del testo da comprimere o da ottenere
+export const ZMAXIN = 4e6;
 const ZOFF = 32, ZBITS = 15, ZBASE = 32768;
-const zW = m => m < 512 ? 9 : 32 - Math.clz32(m);   // larghezza in bit del codice con valore massimo m
+const zW = m => m < 512 ? 9 : 32 - Math.clz32(m);
 
 export function zEnc(s) {
   const b = new TextEncoder().encode(String(s));
@@ -54,10 +46,10 @@ export function zDec(z) {
       else {
         const idx = code - 257;
         if (idx < starts.length) { const s0 = starts[idx]; l = lens[idx]; ensure(len + l); out.copyWithin(len, s0, s0 + l); s = len; len += l; }
-        else if (idx === starts.length && prevS >= 0) { l = prevL + 1; ensure(len + l); out.copyWithin(len, prevS, prevS + prevL); out[len + prevL] = out[prevS]; s = len; len += l; }   // frase appena creata (un caso classico dell'LZW)
+        else if (idx === starts.length && prevS >= 0) { l = prevL + 1; ensure(len + l); out.copyWithin(len, prevS, prevS + prevL); out[len + prevL] = out[prevS]; s = len; len += l; }
         else return null;
       }
-      if (prevS >= 0) { starts.push(prevS); lens.push(prevL + 1); }   // nuova frase = la precedente + il primo byte di questa: sta di fila nell'uscita
+      if (prevS >= 0) { starts.push(prevS); lens.push(prevL + 1); }
       prevS = s; prevL = l;
     }
     return new TextDecoder().decode(out.subarray(0, len));

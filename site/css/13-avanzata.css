@@ -1,26 +1,21 @@
-/* Registrazione avanzata: campo interattivo e scheda «Passaggi». Solo funzionale (nessun ridisegno dell'app); tema chiaro e scuro dalle variabili già esistenti. */
 .live.av{grid-template-areas:"a r" "f r" "t r" "e r" "c r";grid-template-rows:auto auto auto auto 1fr}
 .lvF{order:2}
 @media (min-width:700px){.lvF{grid-area:f}}
 .avc .avs{font-size:var(--fs-note);line-height:1.35}.avc .avs b{color:var(--tx)}
 svg.fld{display:block;margin:8px auto;border-radius:var(--r-xs);touch-action:manipulation;cursor:crosshair;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 svg.fld .fa{fill:#4b9a52}svg.fld .fz{fill:rgba(255,255,255,.14)}svg.fld .fzd{fill:rgba(0,0,0,.14)}svg.fld .fza{fill:rgba(255,255,255,.24)}
-svg.fld .fl{stroke:rgba(255,255,255,.85);stroke-width:.35}
-svg.fld .fp{stroke:#fff;stroke-width:.5;stroke-linecap:round;opacity:.9}svg.fld .fm{fill:#fff}svg.fld .fpa{stroke-width:.4;opacity:.75}svg.fld .fds{fill:#ffe14d;stroke:#222;stroke-width:.2}
-svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdr{fill:none;stroke:#ffe14d;stroke-width:.5;opacity:.9}svg.fld .fzt{fill:#fff;font-weight:800;letter-spacing:.08em;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:.35;stroke-linejoin:round}svg.fld .fzta{opacity:.95}svg.fld .fztd{opacity:.6}svg.fld .fs{fill:none;stroke:#ffe14d;stroke-width:.4;stroke-dasharray:1 .8}svg.fld .fx{fill:rgba(255,225,77,.35);stroke:#ffe14d;stroke-width:.5}
+svg.fld .fm{fill:#fff}svg.fld .fpa{stroke-width:.4;opacity:.75}svg.fld .fds{fill:#ffe14d;stroke:#222;stroke-width:.2}
+svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdr{opacity:.9}svg.fld .fzt{fill:#fff;font-weight:800;letter-spacing:.08em;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:.35;stroke-linejoin:round}svg.fld .fzta{opacity:.95}svg.fld .fztd{opacity:.6}svg.fld .fs{fill:none;stroke:#ffe14d;stroke-width:.4;stroke-dasharray:1 .8}svg.fld .fx{fill:rgba(255,225,77,.35);stroke:#ffe14d;stroke-width:.5}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) svg.fld .fa{fill:#2f6a36}}
 :root[data-theme=dark] svg.fld .fa{fill:#2f6a36}
-.avp{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:8px}.avp>button{min-height:48px;padding:4px 5px;font-size:var(--fs-sub);min-width:0;overflow-wrap:anywhere}
+.avp{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:8px}.avp>button{min-height:48px;font-size:var(--fs-sub);min-width:0;overflow-wrap:anywhere}
 .avp>button.on,.avp>button.on.off{background:var(--acf);color:var(--acx);opacity:1;font-weight:800}
 .avc .chips{margin-top:8px}
 .avy{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.avy::-webkit-scrollbar{display:none}.avy .chip{flex:none;min-height:36px;padding:4px 10px;font-size:var(--fs-sub)}.avy.avw{flex-wrap:wrap;overflow:visible}
 
-/* statistiche dei passaggi: la terza colonna («su quanti») va a capo invece di uscire dallo schermo */
 #app .avst table.cmp{width:100%;table-layout:fixed}#app .avst table.cmp td:nth-child(2),#app .avst table.cmp th:nth-child(2){width:22%}#app .avst table.cmp td:last-child,#app .avst table.cmp th:last-child{white-space:normal;font-size:var(--fs-cap);line-height:1.25;width:32%}
 
-/* analisi sul campo: mappa di calore, play-by-play, radar */
 svg.fld:not([data-a]){cursor:default}
-svg.fld .hm{fill:#ffcf33}
 svg.fld .fto{stroke:#ff9500}svg.fld .fcur{stroke-width:1}
 .pbcur{font-weight:800;color:var(--ac)}.pbfut{opacity:.45}
 .radar{display:block;width:100%;max-width:340px;margin:8px auto}.radar .rg{fill:none;stroke:var(--sep);stroke-width:.3}.radar .rl{font-size:3.6px;fill:var(--mu);text-anchor:middle;dominant-baseline:central}.radar .rp{fill-opacity:.14;stroke-width:.8}
@@ -29,12 +24,10 @@ svg.fld .fto{stroke:#ff9500}svg.fld .fcur{stroke-width:1}
 .rdt{width:100%;table-layout:auto}.rdt th:nth-child(n+2),.rdt td:nth-child(n+2){text-align:right;white-space:nowrap}.rdt td:first-child{white-space:normal}
 .rk0{color:var(--dv-1)}.rk1{color:var(--dv-2)}.rk2{color:var(--dv-3)}.rk3{color:var(--dv-4)}
 svg.fld .fx.fz{fill:rgba(52,199,89,.45);stroke:#34c759}
-/* comandi del campo: una sola riga di icone (Goal e Turnover restano più in alto) */
 .avc2{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:.5px solid var(--sep)}.avc2 .ib{flex:1 1 0;min-width:68px;min-height:58px;padding:var(--sp-1) var(--sp-1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:var(--fs-t3);line-height:1;border-radius:var(--r-s,14px);background:transparent;border:1px solid var(--sep)}.avc2 .ib.on{background:var(--acf);color:var(--acx);border-color:transparent}
 .ib .ibi{font-size:var(--fs-t3);line-height:1}.ib .ibl{font-size:var(--fs-th);font-weight:600;line-height:1.1;text-align:center}
 .nw{white-space:nowrap}
 
-/* ---- grafica del campo (dal vivo, heat map, play-by-play) ---- */
 svg.fld{box-shadow:0 10px 24px -16px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.1)}
 svg.fld .fgr{fill:rgba(255,255,255,.07)}
 svg.fld .fo{fill:none;stroke:rgba(255,255,255,.92);stroke-width:.5;pointer-events:none}
@@ -54,8 +47,6 @@ svg.fld .fpl text{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline
 svg.fld .fbd circle{fill:#fff;stroke:#1f2a22;stroke-width:.25}svg.fld .fbd text{fill:#111;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 svg.fld .fbd.bt circle{fill:#ffb340}svg.fld .fbd.bg circle{fill:#34d17a}svg.fld .fbd.bd circle{fill:#8fd3ff}svg.fld .fbd.bs circle{fill:#e8eee9}
 svg.fld .fbd.cur circle{r:2;stroke:#fff;stroke-width:.5}svg.fld .fbd.cur text{font-size:2.4px}
-/* heat map: colore per tipo di evento, celle sfumate, legenda e barra delle zone */
-/* colori come nel resto dell'app: turnover arancione, difesa blu, goal (e assist) verde, pull indaco; prese, lanci e huck in neutro/oro */
 .hmk{--hc:#f5f5f7}.hk-arr,.hk-dep{--hc:#ff7ab8}.hk-lanci{--hc:#f5f5f7}.hk-goal{--hc:#34d17a}.hk-ass{--hc:#9be8bd}.hk-to{--hc:#ff9500}.hk-blk{--hc:#4da3ff}.hk-hk{--hc:#ffd60a}.hk-pull{--hc:#8f8cff}
 .hmk svg.fld .fa{fill:#365c3d}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hmk svg.fld .fa{fill:#223a27}}:root[data-theme=dark] .hmk svg.fld .fa{fill:#223a27}
 svg.fld .hm{fill:var(--hc)}
@@ -64,7 +55,6 @@ svg.fld .ht{fill:#fff;stroke:rgba(0,0,0,.65);stroke-width:.28;paint-order:stroke
 .hml{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:var(--fs-cap);color:var(--mu);margin-top:6px}.hml>span{white-space:nowrap}.hml>span.mu{white-space:normal;flex-basis:100%}.hml>span.hlt{white-space:normal;flex:1 1 0;min-width:0}
 .zb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:10px;background:rgba(120,130,125,.2)}.zb i{display:block;min-width:0}.zb .zd{background:#3f7f4a}.zb .zm{background:#8cc795}.zb .za{background:#34c759}
 .zbl{display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-cap);color:var(--mu);margin-top:4px}.zbl b{color:var(--tx)}
-/* play-by-play: meta con esito, avanzamento, comandi grandi, elenco a passi toccabili raggruppato per possesso */
 .pbm .pbd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--mu)}.pbd.win{background:var(--live)}.pbd.lose{background:#ff5a52}.pbd.open{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mu)}
 .pbh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 2px;font-size:var(--fs-note)}
 .pbp{height:6px;border-radius:3px;background:rgba(120,130,125,.22);overflow:hidden;margin-top:8px}.pbp i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width var(--mv-base)}
@@ -85,7 +75,6 @@ svg.fld .hpd{fill:var(--hc);stroke:#fff;stroke-width:.3}
 .hms{display:inline-flex;gap:2px;padding:3px;border-radius:5px;background:#365c3d}.hms i{display:block;width:18px;height:9px;border-radius:2px;background:var(--hc)}
 .hpdl{flex:0 0 12px;height:12px;border-radius:50%;background:var(--hc);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);box-sizing:border-box}
 
-/* ---- registrazione avanzata su telefono e tablet in verticale: una colonna, il campo usa tutta la larghezza; Goal e Turnover restano a portata di pollice sotto il campo ---- */
 .lvQ{display:none}
 @media (max-width:699px),(min-width:700px) and (max-width:899px),(min-width:900px) and (orientation:portrait){
  .live.av .lvQ{display:flex;gap:var(--sp-2);order:2;position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:7;margin:var(--sp-2) calc(var(--sp-1) * -1) 0;padding:var(--sp-2);border-radius:var(--r-l);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
@@ -96,38 +85,30 @@ svg.fld .hpd{fill:var(--hc);stroke:#fff;stroke-width:.3}
  .live.av{display:flex;flex-direction:column;align-items:stretch}.live.av .lvR{display:contents;position:static}
  .live.av .lvT{margin-top:var(--sp-4)}
 }
-/* ---- tablet e schermi grandi in orizzontale: il campo a sinistra, grande; meta, azioni e giocatori in campo a destra ---- */
 @media (min-width:900px) and (orientation:landscape){
  .live.av{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);grid-template-areas:"f a" "f r" "f t" "f e" "f c";grid-template-rows:auto auto auto auto 1fr;column-gap:var(--sp-4)}
  .live.av .lvR{position:static}
  .live.av .lvF{position:sticky;top:calc(var(--stk,0px) + 8px)}
 }
-/* con molto spazio la pagina della registrazione avanzata si allarga oltre i 1000 px delle altre pagine */
 @media (min-width:1100px) and (orientation:landscape){
  body:has(.live.av){padding-left:max(24px,calc(12px + env(safe-area-inset-left,0px)),calc((100vw - 1480px)/2));padding-right:max(24px,calc(12px + env(safe-area-inset-right,0px)),calc((100vw - 1480px)/2))}
 }
-/* giocatori e comandi del campo più grandi dove c'è posto (tablet e computer) */
 @media (min-width:700px){
  .live.av .avp{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:var(--sp-2)}
  .live.av .avp>button{min-height:56px;font-size:var(--fs-body)}
  .live.av .avc2 .ib{min-height:64px}
 }
 
-/* passaggio in arrivo: dal disco al mirino, tratteggiato finché non si tocca chi riceve */
 svg.fld .fpv{stroke:#ffe14d;stroke-width:.5;stroke-dasharray:1.6 1.2;stroke-linecap:round;pointer-events:none;opacity:.95}
 
-/* heat map «Punti esatti»: un pallino per evento, semitrasparente (più pallini sovrapposti = colore più intenso) */
 svg.fld .hpt{fill:var(--hc);fill-opacity:.55;stroke:#fff;stroke-opacity:.75;stroke-width:.2;pointer-events:none}
 .hml .hptl{flex:none;width:12px;height:12px;border-radius:50%;background:var(--hc);opacity:.7;border:1px solid #fff;box-sizing:border-box}
-/* colore del campo per formato: beach = sabbia, indoor = campo blu (grass e personalizzata restano verdi); nella heat map il fondo è più scuro, così le macchie e le frecce si leggono */
 svg.fld.fmt-beach .fa{fill:#c9a766}svg.fld.fmt-indoor .fa{fill:#3d78b5}
 .hmk svg.fld.fmt-beach .fa{fill:#6d5c3a}.hmk svg.fld.fmt-indoor .fa{fill:#2e4a66}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) svg.fld.fmt-beach .fa{fill:#7d6838}:root:not([data-theme=light]) svg.fld.fmt-indoor .fa{fill:#264e75}:root:not([data-theme=light]) .hmk svg.fld.fmt-beach .fa{fill:#4a3f27}:root:not([data-theme=light]) .hmk svg.fld.fmt-indoor .fa{fill:#1f3246}}
 :root[data-theme=dark] svg.fld.fmt-beach .fa{fill:#7d6838}:root[data-theme=dark] svg.fld.fmt-indoor .fa{fill:#264e75}:root[data-theme=dark] .hmk svg.fld.fmt-beach .fa{fill:#4a3f27}:root[data-theme=dark] .hmk svg.fld.fmt-indoor .fa{fill:#1f3246}
-/* mappa «Efficienza»: zone colorate per % di lanci riusciti (il numero c'è sempre nel riquadro: il colore non è l'unica informazione) */
-.hef{stroke:none}.hef0{fill:#ff6b61;fill-opacity:.5}.hef1{fill:#ffd60a;fill-opacity:.5}.hef2{fill:#b6f05a;fill-opacity:.5}.hef3{fill:#2fe08a;fill-opacity:.55}   /* il campo è sempre verde scuro: colori fissi e chiari, uguali in chiaro e scuro */
+.hef{stroke:none}.hef0{fill:#ff6b61;fill-opacity:.5}.hef1{fill:#ffd60a;fill-opacity:.5}.hef2{fill:#b6f05a;fill-opacity:.5}.hef3{fill:#2fe08a;fill-opacity:.55}   
 .hk-eff{--hc:#ffd60a}
 .hep{font-weight:800;font-size:2.8px}.hen{opacity:.55;font-size:2.2px}
 .hefk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 4px}.hefi{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-note);white-space:nowrap}.hefl{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none}.hefl.hef0{background:#ff6b61}.hefl.hef1{background:#ffd60a}.hefl.hef2{background:#b6f05a}.hefl.hef3{background:#2fe08a}
-/* efficienza di un giocatore: sotto la percentuale, quanti lanci sono */
 .hec{font-size:1.5px;font-weight:600;opacity:.95;letter-spacing:.12px;word-spacing:.6px;stroke-width:.18px}

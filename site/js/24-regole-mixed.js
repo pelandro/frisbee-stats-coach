@@ -13,9 +13,7 @@ export function mxOk(g){if(!isMx(g)||needN(g)<(g.maxp||5))return{ok:true};
  const[b,sm]=ratio(g),c=gcount(g),wm=mj==='M'?b:sm,wf=mj==='M'?sm:b;
  if(c.x)return{ok:false,msg:'Ci sono giocatori senza genere: impostalo nella tab Squadra',wm,wf,c,mj};
  return{ok:c.m===wm&&c.f===wf,msg:c.m===wm&&c.f===wf?'':'Servono '+wm+' uomini e '+wf+' donne',wm,wf,c,mj}}
-/* quota già raggiunta per un genere (solo con la maggioranza nota e i giocatori tutti con genere): serve a spegnere i nomi che non si possono più aggiungere */
 export const genFull=g=>{const r=mxOk(g);return r.c&&!r.c.x?{M:r.c.m>=r.wm,F:r.c.f>=r.wf,wm:r.wm,wf:r.wf}:{}};
-/* ABBA: la maggioranza si sceglie liberamente fino alla fine della prima meta; poi la sequenza è fissa */
 export const majLocked=g=>isMx(g)&&!!g.A&&g.points.length>0;
 export function mixCard(g){if(!isMx(g))return '';const r=mxOk(g),sg=suggMaj(g),[b,sm]=ratio(g),mj=effMaj(g),lk=majLocked(g);
  const bt=(v,l)=>`<button data-a="maj" data-v="${v}" class="${mj===v?'on':''}" aria-pressed="${!!(mj===v)}">${l}</button>`;
@@ -26,10 +24,6 @@ export function mixCard(g){if(!isMx(g))return '';const r=mxOk(g),sg=suggMaj(g),[
  return `<div class="card">${head}${pick}${cnt}${r.ok?'':`<p class="red mt8 fs14">${r.msg}</p>`}</div>`}
 
 export const needN=g=>Math.min(g.maxp||5,g.roster.length);
-/* ---- STATO DELLA FORMAZIONE (partita «creata» o «pronta») ----
-   Una partita si può creare anche con la formazione incompleta, ma una meta non comincia finché la linea non rispetta le regole di sempre:
-   numero giusto di giocatori (needN), rapporto uomini/donne nel Mixed (mxOk), tipo di meta scelto. Qui si dice a che punto si è e cosa manca, con le stesse regole del tasto «Inizia meta».
-   Ritorna {need, have, missing, lineOk (numero e Mixed a posto), ready (si può iniziare), items (cosa manca, in italiano)}. */
 export function lineState(g){const need=needN(g),have=g.sel.length,missing=Math.max(0,need-have),mx=mxOk(g),items=[];
  if(missing)items.push(have+'/'+need+' giocatori selezionati: '+(missing===1?'ne manca 1':'ne mancano '+missing));
  else if(have>need)items.push(have+'/'+need+' giocatori selezionati: ne hai scelti '+(have-need)+' in più');
@@ -37,6 +31,5 @@ export function lineState(g){const need=needN(g),have=g.sel.length,missing=Math.
  const lineOk=have===need&&mx.ok,type=selType(g),cap=score(g).some(x=>x>=(g.cap||15));
  if(lineOk&&!type&&!cap)items.push('scegli se si inizia in attacco o in difesa');
  return{need,have,missing,lineOk,ready:lineOk&&!!type&&!cap,items}}
-/* tra i presenti si può formare una linea Mixed valida? n = giocatori in campo; gens = i generi dei presenti ('M', 'F' o altro = senza genere) */
 export function mixFeasible(n,gens){let m=0,f=0,x=0;gens.forEach(q=>{if(q==='M')m++;else if(q==='F')f++;else x++});const b=Math.ceil(n/2),sm=n-b;
  return{m,f,x,b,sm,ok:(m>=b&&f>=sm)||(m>=sm&&f>=b)}}

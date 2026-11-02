@@ -16,7 +16,6 @@ import {ptable, srt} from './35-vista-tabella-giocatori.js';
 import {metaCard, notesCard} from './37-vista-modifica.js';
 
 const CTXN={ao:'attacco vs uomo',az:'attacco vs zona',do:'noi a uomo',dz:'noi a zona'};
-/* Dettagli → «Squadra»: il quadro dei conteggi. Hold, break, clean hold, break chance e pull dentro, con le loro percentuali, sono in Riepilogo e in Analisi (Attacco, Difesa). */
 export function teamStats(g){const fa=UI.CTX==='ao'||UI.CTX==='az',fd=UI.CTX==='do'||UI.CTX==='dz',n=teamNums(g),tus=g.tos.filter(x=>x.team==='us').length,tth=g.tos.length-tus;
  const lab=[UI.PER==='h1'?'1° half':UI.PER==='h2'?'2° half':'',CTXN[UI.CTX]||''].filter(Boolean).join(' · ');
  const mi=(l,v,s)=>`<div><span>${l}</span><b>${v}</b>${s?`<span>${s}</span>`:''}</div>`;
@@ -24,7 +23,7 @@ export function teamStats(g){const fa=UI.CTX==='ao'||UI.CTX==='az',fd=UI.CTX==='
 export function expCard(id,txt,b){return `<h2 id="exh">Esporta</h2><div class="card"><button class="big pri" data-a="pdf" data-v="${id}">⬇ Scarica PDF</button><div class="row mt8"><button data-a="rep" data-v="${id}">👁 Anteprima e copia</button>${txt?'<button data-a="copy">📋 Copia come testo</button>':''}</div>${txt&&UI.cpy?`<textarea readonly aria-label="Testo da copiare" style="width:100%;height:160px;margin-top:8px;border-radius:var(--r-s);padding:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd)">${esc(UI.cpy)}</textarea>`:''}${b?anExpSection(b):''}</div>`}
 export function statsHtml(g){const A=allPts(g),b=fv(g);
  if(!A.length)return `${empty('chart','Ancora nessuna meta','Le statistiche della partita compaiono appena registri la prima meta.',[['Torna alla partita','tab','game','pri']])}${notesCard(g)}${metaCard(g)}`;
- const lv=UI.LV||'r',nc=fv(g,true),top=lvBar()+filtBar(g,lv==='d');   /* Riepilogo e Analisi sono viste brevi; Dettagli è la pagina completa */
+ const lv=UI.LV||'r',nc=fv(g,true),top=lvBar()+filtBar(g,lv==='d');   
  if(lv==='r')return top+lvSummary(b,nc,false);
  if(lv==='a')return top+lvAnalysis(b,nc);
  const body=`${teamStats(b)}<h2 id="plh">Per giocatore</h2>${ptable(b,false,false)}${viewBar()}${advHtml(b,false)}${lineSection(b)}${notesCard(g)}${expCard(g.id,true,b)}${metaCard(g)}<h2 id="rch">Recap per meta</h2><p class="mu fs13 hint">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>

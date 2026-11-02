@@ -13,8 +13,6 @@ export const ICTROPHY=SVG('<path d="M7 3.8h10v5.4a5 5 0 0 1-10 0z" fill="current
 export const CHD='<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l5.5 5 5.5-5"/></svg>';
 const SECX=[['sqh','Squadra'],['anh','Andamento'],['plh','Giocatori'],['mxh','Mixed'],['advtop','Avanzate'],['lnh','Linee'],['conh','Connection'],['noh','Note'],['exh','Esporta'],['rch','Recap']];
 export const secx=h=>{const L=SECX.filter(([id])=>h.includes('id="'+id+'"'));return L.length>1?`<nav class="secx" aria-label="Vai a">${L.map(([id,l])=>`<button class="chip alt sm" data-a="go" data-v="${id}">${l}</button>`).join('')}</nav>`:''};
-/* «Dettagli» è una pagina lunga: ogni blocco principale (titolo + ciò che segue fino al titolo successivo) si può chiudere con un tocco sul titolo; lo stato resta (META.fold).
-   Di partenza è aperto tutto tranne il «Recap per meta», il più lungo. Nulla viene tolto: chiuso = nascosto (hidden), non rimosso. */
 export const FOLD={sqh:1,anh:1,plh:1,mxh:1,noh:1,exh:1,rch:0};
 export const foldOpen=id=>typeof META.fold[id]==='boolean'?META.fold[id]:!!FOLD[id];
 export function foldToggle(id){if(!(id in FOLD))return;META.fold[id]=!foldOpen(id);metaWrite()}

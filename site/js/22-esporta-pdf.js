@@ -1,4 +1,3 @@
-/* ---- mini generatore PDF (offline, nessuna libreria esterna) ---- */
 import {S} from './00a-stato.js';
 import {saveFile} from './00-piattaforma-file.js';
 import {accCol, hx} from './04-tema.js';

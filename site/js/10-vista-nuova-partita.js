@@ -5,25 +5,20 @@ import {TM, tv} from './03-stato-dati.js';
 import {dn, mixFeasible} from './24-regole-mixed.js';
 import {OPEN} from './26-filtri.js';
 import {CHD} from './30-icone-navigazione.js';
-/* la sezione Evento entra con un'animazione solo quando compare (non a ogni ridisegno del modulo) */
 let nfEvOn=false;
-/* tipo di partita: Grass, Beach, Indoor oppure Personalizzata (giocatori e punti scelti qui). Le misure del campo stanno fra le «Altre impostazioni». */
 const stp=(a,vp,lab,val)=>`<div class="stpr"><b>${lab} · ${val}</b><div class="stp"><button data-a="${a}" data-v="${vp}-" aria-label="${lab}: meno">−</button><i></i><button data-a="${a}" data-v="${vp}+" aria-label="${lab}: più">+</button></div></div>`;
 const fmtPicker=f=>{const sp=fmtSpec(f);
  return `<div class="fmts" role="group" aria-label="Tipo di partita">${FMT_ORD.map(k=>{const q=FORMATI[k];return `<button data-a="nfm" data-v="${k}" class="${f.mode===k?'on':''}" aria-pressed="${f.mode===k}">${q.ico} ${q.nome}<br><span class="fs12">${k==='custom'?'scegli tu':q.n+'v'+q.n+' · fino a '+q.cap}</span></button>`}).join('')}</div>${
   !f.mode?'':`<div class="fmtc">${f.mode==='custom'?stp('nfn','','Giocatori per squadra',sp.n)+stp('nfk','','Punti per vincere',sp.cap)+fmtContHtml('nfcp',sp.cont):`<div class="mu fs12">${fmtInfo(f,true)}${f.mode==='indoor'?' · regole del beach':''}</div>`}</div>`}`};
-/* misure del campo (servono alla registrazione avanzata: distanze, huck, mappe) */
 const fmtField=f=>{if(!f.mode)return '';const sp=fmtSpec(f);
  return `<div class="mu fs12 mt12">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>${stp('nfl','L','Lunghezza',sp.fld.L+' m')}${stp('nfl','W','Larghezza',sp.fld.W+' m')}${stp('nfl','Z','Profondità mete',sp.fld.Z+' m')}${f.mode!=='custom'&&!fmtFldStd(f)?'<button class="lnk mt4" data-a="nfl" data-v="R">Misure standard</button>':''}`};
-/* cosa hanno preimpostato l'evento o la squadra scelti (si applicano da soli: qui si dice solo da dove vengono) */
 const presetNote=(f,T,e)=>{const bits=[];const src=e&&(e.mode||e.cat||e.tmax!=null)?'l’evento «'+esc(e.name)+'»':T&&(T.mode||T.cat)?'la squadra «'+esc(T.name)+'»':'';if(!src)return '';
  const m=(e&&e.mode)||(T&&T.mode);if(m&&FORMATI[m])bits.push(FORMATI[m].nome);bits.push(f.cat==='M'?'Mixed':'Open');if(f.tmax!=null)bits.push('timeout '+f.tmax);
  return `<div class="mu fs12 mt8 nfpre">Preso da ${src}: ${bits.join(' · ')}. Puoi cambiarlo qui sotto.</div>`};
 export function newHtml(){const f=S.nf;
  const nfL=!f.mode?'Scegli il tipo di partita':!f.sel.length?'Scegli almeno un giocatore':'Crea partita';
- const T0=TM(f.team),evL=T0?S.events.filter(e=>e.team===T0.id):[],evX=f.ev&&!evL.some(e=>e.id===f.ev)?S.events.filter(e=>e.id===f.ev):[],EV=evL.concat(evX),evShow=EV.length>0,evIn=evShow&&!nfEvOn;nfEvOn=evShow;   /* eventi: solo quelli della squadra scelta (più quello da cui si è partiti, se è senza squadra) */
+ const T0=TM(f.team),evL=T0?S.events.filter(e=>e.team===T0.id):[],evX=f.ev&&!evL.some(e=>e.id===f.ev)?S.events.filter(e=>e.id===f.ev):[],EV=evL.concat(evX),evShow=EV.length>0,evIn=evShow&&!nfEvOn;nfEvOn=evShow;   
  const T=T0,PL=T?S.roster.filter(p=>T.mem.includes(p.id)).concat(S.roster.filter(p=>!T.mem.includes(p.id))):S.roster;
- /* formazione: presenti / richiesti (la regola è quella di sempre: la linea di ogni meta ha min(giocatori del formato, presenti) giocatori; nel Mixed rapporto uomini/donne) */
  const sp=f.mode?fmtSpec(f):null,need=sp?sp.n:0,have=f.sel.length,pres=S.roster.filter(p=>f.sel.includes(p.id));
  const mixOn=f.cat==='M'&&need&&have>=need,mf=mixOn?mixFeasible(need,pres.map(p=>p.gen)):null,noGen=f.cat==='M'?pres.filter(p=>!p.gen).length:0;
  const warn=[];
@@ -32,7 +27,6 @@ export function newHtml(){const f=S.nf;
  if(noGen)warn.push(`${noGen===1?'Un giocatore non ha':noGen+' giocatori non hanno'} il genere: impostalo in Squadra (serve per il Mixed).`);
  const ok=need&&have>=need&&!warn.length;
  const rdy=have?`<div class="nfrdy ${ok?'ok':warn.length?'warn':''}" role="status"><b>${ok?'✓ ':''}${need?have+'/'+need+' giocatori selezionati':have+' giocatori selezionati'}${ok&&have>need?' · '+need+' in campo per meta':''}</b>${warn.map(w=>`<div class="mu fs13 mt4">${esc(w)}</div>`).join('')}${ok?'<div class="mu fs13 mt4">Formazione completa: potrai iniziare la prima meta appena scegli la linea.</div>':''}</div>`:'';
- /* «Altre impostazioni»: possesso iniziale, orientamento, campo, timeout (le scelte meno frequenti); chiuse di partenza, con il riassunto di cosa c'è dentro */
  const sum=[f.first==='O'?'si inizia in attacco':f.first==='D'?'si inizia in difesa':'inizio da scegliere',f.rec==='a'?'segniamo '+(f.sl==='l'?'a sinistra':'a destra'):'',f.mode?'timeout '+f.tmax:'',f.mode&&f.rec==='a'?'campo '+sp.fld.L+'×'+sp.fld.W+' m':''].filter(Boolean).join(' · ');
  const op=!!OPEN.nfx;
  const more=`<div class="nfmore"><button class="hdb" data-a="open" data-v="nfx" aria-expanded="${op}" aria-controls="nfmx"><span>Altre impostazioni <small class="mu">${esc(sum)}</small></span>${CHD}</button><div id="nfmx" class="nfmx"${op?'':' hidden'}>

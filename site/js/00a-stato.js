@@ -1,10 +1,3 @@
-/* ---- stato condiviso dell'app ----
-   Con gli script classici ogni file poteva riassegnare le variabili globali degli altri. Con i moduli ES un modulo non può riassegnare
-   ciò che importa: le variabili che più file modificano stanno qui, in tre posti:
-     S    lo stato dei DATI (rosa, partite, eventi…): si legge importandolo, si SOSTITUISCE con setS(nuovo)
-     UI   stato dell'interfaccia (selettore aperto, conferma, menu, filtri, animazioni…): UI.P, UI.CFM, UI.SHEET…
-     SYS  stato di sistema (blocco dei salvataggi, archivio illeggibile, stato del salvataggio e del cloud…): SYS.SAVELOCK, SYS.cloud…
-   Gli oggetti UI e SYS si modificano direttamente (UI.P = null): è l'oggetto ad essere esportato, non le singole variabili. */
 export let S = {roster:[],games:[],events:[],evId:null,gid:null,tab:'home',nf:null};
 export function setS(v) { return S = v; }
 export const UI = {
@@ -82,6 +75,6 @@ export const SYS = {
   APPVER: '',
   BUILD: '',
   IMP: null,
-  NEWER: null,   /* {schema, raw}: l'archivio di questo telefono è stato scritto da una versione più recente dell'app: non si scrive (vedi 03-stato-dati.js) */
-  upd: ''        /* aggiornamento dell'app: '' · 'checking' · 'ready' (versione nuova pronta, si applica alla ricarica) · 'none' (già aggiornata) · 'err' */
+  NEWER: null,   
+  upd: ''        
 };

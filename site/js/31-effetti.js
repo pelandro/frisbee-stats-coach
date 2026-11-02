@@ -4,7 +4,6 @@ import {G, last} from './05-helper-partita.js';
 import {score} from './06-regole-partita.js';
 import {LSC} from './30-icone-navigazione.js';
 let TAP=null,STARTOK=null;
-/* riscontro visivo + aptico quando si registra un evento */
 let HPT=null;
 const FXC={goal:'22,160,104',to:'245,158,11',def:'59,130,246',them:'239,68,68',pull:'22,160,104',inj:'142,142,147',tmo:'94,92,230',undo:'142,142,147'};
 export function fxN(g){if(!g||S.tab!=='game'||UI.ED!==null||UI.PLY||g.tend)return null;return{e:(g.cur?g.cur.events.length:0)+g.points.reduce((s,p)=>s+p.events.length,0),t:g.tos.length}}
@@ -14,18 +13,16 @@ export function haptic(n){try{if(navigator.vibrate){navigator.vibrate(n>1?[14,60
 export function fxAfter(f0){if(!f0)return;const g=S.gid&&G(),f1=fxN(g);if(!f1)return;let k=null,v=null;
  if(f1.t>f0.t){k='tmo';v=g.tos[g.tos.length-1].team}
  else if(f1.e>f0.e){const e=g.cur&&g.cur.events.length?last(g.cur):g.points.length?last(g.points[g.points.length-1]):null;if(e)k={goal:'goal',to:'to',opp:'to',def:'def',them:'them',pull:'pull',inj:'inj'}[e.t]||null}
- else if(f1.e<f0.e)k='undo';   /* Annulla: un anello grigio sul tasto e la targhetta del possesso, come per gli altri eventi */
+ else if(f1.e<f0.e)k='undo';   
  if(!k)return;
  const rgb=FXC[k],strong=k==='goal'||k==='them';
  let el=null;try{el=document.querySelector('#app [data-a="'+k+'"]'+(k==='tmo'?'[data-v="'+v+'"]':''))}catch(e){}
  haptic(strong?2:1);
- /* niente onde a tutto schermo: un anello breve sul tasto toccato; il cambio di possesso si vede sulla targhetta «Disco nostro / avversario» */
  if(el&&!RM())el.animate([{boxShadow:`0 0 0 0 rgba(${rgb},.5)`},{boxShadow:`0 0 0 12px rgba(${rgb},0)`}],{duration:MV.fx,easing:'ease-out'});
  if(!RM()&&(k==='to'||k==='def'||k==='opp'||k==='goal'||k==='them'||k==='undo')){const pl=document.querySelector('#app .pch .pill');if(pl)pl.animate([{transform:'scale(1.22)',boxShadow:`0 0 0 0 rgba(${rgb},.6)`},{transform:'none',boxShadow:`0 0 0 10px rgba(${rgb},0)`}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}
  if(!RM()){const nw=k==='goal'||k==='them'?document.querySelector('#app .recaps .rc'):k==='tmo'?null:document.querySelector('#app .lvC .pt:last-child');
   if(nw)nw.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}
 }
-/* movimento ridotto: impostazione del sistema oppure «Riduci trasparenze e animazioni» (modalità campo) */
 export const RM=()=>!!S.fxr||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 export function gelMove(el,x0,w0,x1,w1,u){u=u||'px';const r=x1>x0,a0=x0,b0=x0+w0,a1=x1,b1=x1+w1,am=r?a0+(a1-a0)*.32:a0+(a1-a0)*.86,bm=r?b0+(b1-b0)*.86:b0+(b1-b0)*.32;
  try{return el.animate([{left:a0+u,width:w0+u,transform:'scale(1,1)'},{left:am+u,width:Math.max(0,bm-am)+u,transform:'scale(1,.88)',offset:.38},{left:a1+u,width:w1+u,transform:'scale(1,1)'}],{duration:Math.max(460,SPR.gelD),easing:SPR.gel})}catch(e){return null}}

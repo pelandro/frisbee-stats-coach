@@ -9,7 +9,6 @@ export const curCat=()=>S.cat==='M'&&S.games.some(g=>g.cat==='M')?'M':'O';
 export function inc(){const c=curCat();return S.games.filter(g=>!(S.exc||[]).includes(g.id)&&catOf(g)===c&&(!S.tf||g.team===S.tf))}
 export function catBar(){const hm=S.games.some(g=>g.cat==='M'),c=curCat(),tl=S.teams.filter(t=>(t.cat==='M'?'M':'O')===c);if(S.tf&&!tl.some(t=>t.id===S.tf))S.tf=null;if(!hm&&!tl.length)return '';
  return `<div class="card">${hm?`<div class="mu mb6">Categoria (Open e Mixed non si mescolano mai)</div><div class="row segc"><button data-a="cat" data-v="O" class="${c==='O'?'on':''}" aria-pressed="${!!(c==='O')}">Open</button><button data-a="cat" data-v="M" class="${c==='M'?'on':''}" aria-pressed="${!!(c==='M')}">Mixed</button></div>`:''}${tl.length?`<div class="mu" style="margin:${hm?'12px':'0'} 0 6px">Squadra</div><div class="chips"><button class="chip${!S.tf?' on':''}" aria-pressed="${!S.tf}" data-a="tf" data-v="">Tutte</button>${tl.map(t=>`<button class="chip${S.tf===t.id?' on':''}" aria-pressed="${S.tf===t.id}" data-a="tf" data-v="${t.id}">${esc(t.name)}</button>`).join('')}</div>`:''}</div>`}
-/* partite per la SCHEDA di un giocatore: stesse partite incluse dei Generali (S.exc), ma categoria e squadra le sceglie la scheda stessa (UI.PF): cat 'all'|'O'|'M', tf 'all'|'none' (senza squadra)|id squadra */
 export function incP(f){f=f||UI.PF||{cat:'all',tf:'all'};return S.games.filter(g=>!(S.exc||[]).includes(g.id)&&(f.cat==='all'||catOf(g)===f.cat)&&(f.tf==='all'||(f.tf==='none'?!g.team:g.team===f.tf)))}
 export const aggP=nc=>agg(nc,incP());
 export function agg(nc,L0){const ids={},roster=[],L=L0||inc();L.forEach(g=>g.roster.forEach(p=>{if(!ids[p.id]){ids[p.id]=1;roster.push({id:p.id,name:p.name,num:p.num,gen:(S.roster.find(x=>x.id===p.id)||p).gen||null})}}));return{name:'Statistiche generali',cat:curCat(),gm:L.map(x=>fv(x)),roster,points:[].concat(...L.map(g=>fv(g,nc).points)),cur:null,tos:[].concat(...L.map(g=>fv(g,nc).tos)),tmax:L.reduce((s,g)=>s+g.tmax,0)}}
@@ -24,7 +23,6 @@ export function lineData(b,mode,ty){const m={},min=lnMin(b,mode);
   ks.forEach(ids=>{const k=ids.join('|'),o=m[k]||(m[k]={ids,n:0,gf:0});o.n++;if(w)o.gf++})});
  return Object.values(m).filter(o=>o.n>=min).sort((x,y)=>y.n-x.n||y.gf/y.n-x.gf/x.n)}
 export const lnName=id=>nm(id).replace(/^#\S+\s/,'');
-/* sezione che si apre con un tocco: il titolo (e il suo id per la barra «Vai a») resta, il contenuto compare solo da aperta */
 const fold=(k,id,title,hint,body)=>`<h2 id="${id}">${title}</h2><div class="card swc fold"><button class="hdb" data-a="open" data-v="${k}" aria-expanded="${!!OPEN[k]}"><span>${OPEN[k]?'Nascondi':'Mostra'} <small class="mu">${hint}</small></span>${CHD}</button></div>${OPEN[k]?body:''}`;
 export function lineSection(b){const tot=b.points.filter(isEnd).length;if(tot<2)return '';
  const pr=UI.LNV==='t',mn=lnMin(b,UI.LNV),sz=new Set(b.points.filter(isEnd).map(lnK)),WD=sz.size>1?['Terzetti e quartetti','tre o quattro giocatori','gruppo']:sz.has(4)?['Quartetti','Quattro giocatori','quartetto']:['Terzetti','Tre giocatori','terzetto'],K=UI.LNALL?1e9:2,pc=(a,c)=>c?Math.round(a/c*100)+'%':'',

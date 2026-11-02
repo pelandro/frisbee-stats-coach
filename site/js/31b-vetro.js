@@ -1,39 +1,26 @@
-/* ---- Vetro liquido (Liquid Glass di iOS 26): scelta del livello e rifrazione dei bordi ----
-   Il CSS (css/12-vetro-liquido.css) disegna il materiale; questo file decide COSA il dispositivo sa fare, e dove serve aggiunge la rifrazione:
-     refract  Chromium (Chrome, Android): un filtro SVG sposta il fondo ai bordi della barra, con aberrazione cromatica (3 passate sfalsate sui canali R, G, B)
-     css      Safari/WebKit e il resto: solo CSS. WebKit non applica i filtri SVG al fondo (backdrop-filter): qui NON si prova nemmeno, per non perdere la sfocatura
-     solid    «riduci trasparenza», nessun backdrop-filter, dispositivi molto lenti o con il risparmio dati: superficie opaca
-   Prova a mano: aggiungi all'indirizzo ?vetro=refract, ?vetro=css o ?vetro=solid.
-   Il calcolo della mappa di spostamento (bordo a «squircle» convesso, legge di Snell, distanza con segno) è adattato da LiquidLens
-   (https://github.com/DevBehindYou/liquidlens, licenza MIT, © 2026 Ashutosh Sharma): testo della licenza in docs/LICENZE-TERZE-PARTI.md. */
 import {S} from './00a-stato.js';
-const NS='http://www.w3.org/2000/svg',FID='lg-bar',TOPE=640;   /* TOPE: lato massimo (px) della bitmap della mappa: oltre, si calcola più piccola e la si stira (costo di calcolo) */
-let LV='css',MAP=null,KEY='',TMV=0;   /* LV: livello in uso · MAP: ultima mappa · KEY: dimensioni della mappa · TMV: attesa prima di ricalcolare */
+const NS='http://www.w3.org/2000/svg',FID='lg-bar',TOPE=640;   
+let LV='css',MAP=null,KEY='',TMV=0;   
 const mm=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const hasBF=()=>{try{return CSS.supports('backdrop-filter','blur(1px)')||CSS.supports('-webkit-backdrop-filter','blur(1px)')}catch(e){return false}};
 const isChromium=()=>((navigator.userAgentData&&navigator.userAgentData.brands)||[]).some(b=>/Chrom/.test(b.brand));
 const cv=(n,d)=>{const v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));return isNaN(v)?d:v};
 function livello(){
  let q='';try{q=new URLSearchParams(location.search).get('vetro')||''}catch(e){}
- if(S.fxr||S.hic||mm('(prefers-reduced-transparency: reduce)')||!hasBF())return 'solid';   /* S.fxr / S.hic: modalità campo (vedi applyField) */
+ if(S.fxr||S.hic||mm('(prefers-reduced-transparency: reduce)')||!hasBF())return 'solid';   
  if(q==='solid'||q==='css')return q;
  if(!isChromium())return 'css';
  if(q==='refract')return 'refract';
  const c=navigator.connection;
- if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(c&&c.saveData))return 'css';   /* dispositivo lento o risparmio dati: niente filtro per pixel */
+ if((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(c&&c.saveData))return 'css';   
  return 'refract'}
 
-/* profilo di rifrazione di un bordo convesso (0…1 lungo lo spessore): pendenza → angolo d'incidenza → legge di Snell (aria 1, vetro 1,5) → deviazione */
 let PROF=null;
 function profilo(){if(PROF)return PROF;const N=128,f=u=>Math.pow(1-Math.pow(1-Math.min(Math.max(u,0),1),4),.25),a=[];let m=0;
  for(let i=0;i<=N;i++){const t=i/N,e=.001,s=(f(t+e)-f(t-e))/(2*e),t1=Math.atan(s),t2=Math.asin(Math.min(1,Math.sin(t1)/1.5)),d=Math.tan(t1-t2);a.push(d);if(d>m)m=d}
  return PROF=a.map(v=>m>0?v/m:0)}
 const camp=t=>{const P=profilo(),x=Math.min(Math.max(t,0),1)*(P.length-1),i=Math.floor(x),fr=x-i;return P[i]*(1-fr)+P[Math.min(i+1,P.length-1)]*fr};
-const sd=(x,y,w,h,r)=>{const qx=Math.abs(x-w/2)-(w/2-r),qy=Math.abs(y-h/2)-(h/2-r);return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r};   /* distanza con segno dal rettangolo arrotondato */
-/* mappa di spostamento: R = spostamento in x, G = spostamento in y, 128 = nessuno. dir: verso (−1 dal bordo verso l'interno).
-   ATTENZIONE: Chromium disegna una bitmap in feImage alla sua dimensione naturale, ignorando width/height: una mappa più piccola dell'elemento lascerebbe
-   scoperte le fasce a destra e in basso (che si sposterebbero di mezzo «scale»). Per questo la bitmap è grande quanto l'elemento; se va ridotta (elementi grandi)
-   la si avvolge in un SVG della dimensione giusta, che la stira. */
+const sd=(x,y,w,h,r)=>{const qx=Math.abs(x-w/2)-(w/2-r),qy=Math.abs(y-h/2)-(h/2-r);return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r};   
 export function mappaSpostamento(w,h,raggio,bordo,dir){
  const s=Math.min(1,TOPE/Math.max(w,h)),W=Math.max(8,Math.round(w*s)),H=Math.max(8,Math.round(h*s)),R=Math.max(1,raggio*s),B=Math.max(2,bordo*s),
   c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),im=x.createImageData(W,H),d=im.data;
@@ -56,7 +43,6 @@ function filtro(w,h,url,sc,ca){
 
 function misure(){const te=document.getElementById('tabs');if(!te)return null;const r=te.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(w<8||h<8)return null;
  return{te,w,h,raggio:Math.min(parseFloat(getComputedStyle(te).borderTopLeftRadius)||h/2,h/2)}}
-/* durante la transizione di larghezza (barra che si rimpicciolisce, scheda in più) la mappa si stira; a transizione finita si ricalcola */
 function adatta(){if(LV!=='refract')return;sombra();const m=misure();if(!m)return;const f=document.getElementById(FID),img=f&&f.querySelector('feImage');if(img){img.setAttribute('width',m.w);img.setAttribute('height',m.h)}
  clearTimeout(TMV);TMV=setTimeout(ricalcola,140)}
 function ricalcola(){if(LV!=='refract')return;const m=misure();if(!m)return;
@@ -64,15 +50,12 @@ function ricalcola(){if(LV!=='refract')return;const m=misure();if(!m)return;
  if(key!==KEY){KEY=key;MAP=mappaSpostamento(m.w,m.h,m.raggio,bz,dir)}
  filtro(m.w,m.h,MAP,sc,ca)}
 
-/* Ombra di profondità della barra nel livello refract: un div gemello dietro la barra (vedi css/12-vetro-liquido.css), allineato alla barra a ogni misura */
-let NT=0;   /* transizioni in corso sulla barra: finché ce ne sono, l'ombra si riallinea a ogni fotogramma */
+let NT=0;   
 function sombra(){const sh=document.getElementById('lg-sombra'),te=document.getElementById('tabs');if(!sh||!te)return;const r=te.getBoundingClientRect();
  if(LV!=='refract'||r.width<8||r.height<8){sh.style.display='none';return}
  sh.style.cssText='display:block;left:'+r.left.toFixed(2)+'px;top:'+r.top.toFixed(2)+'px;width:'+r.width.toFixed(2)+'px;height:'+r.height.toFixed(2)+'px'}
 function segui(){sombra();if(NT>0)requestAnimationFrame(segui)}
 
-/* applica il livello: attributo su <html> (lo leggono i CSS) e, solo per refract, la regola con il filtro sul fondo della barra e l'ombra gemella.
-   La regola sta in un <style> creato qui, non nei fogli: così WebKit non vede mai un url() dentro backdrop-filter e il riferimento #lg-bar è del documento. */
 function applica(){
  LV=livello();document.documentElement.setAttribute('data-lg',LV);
  let st=document.getElementById('lg-style'),sh=document.getElementById('lg-sombra');const te=document.getElementById('tabs');
@@ -82,9 +65,7 @@ function applica(){
   sombra()}
  else{if(st)st.remove();if(sh)sh.remove();clearTimeout(TMV)}}
 
-/* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 let FLK='';
-/* modalità campo, solo su questo dispositivo: «riduci trasparenze e animazioni» (S.fxr) e «alto contrasto» (S.hic) e «dimensione del testo» (S.tz: 0 normale, 1 grande, 2 molto grande). Gli attributi su <html> li leggono i CSS (css/15-modalita-campo.css); il vetro passa a «solid». */
 export function applyField(){const tz=S.tz===1||S.tz===2?S.tz:0,k=(S.fxr?'1':'0')+(S.hic?'1':'0')+tz;if(k===FLK)return;FLK=k;const r=document.documentElement;
  if(tz)r.setAttribute('data-tz',String(tz));else r.removeAttribute('data-tz');
  if(S.fxr)r.setAttribute('data-fx','low');else r.removeAttribute('data-fx');

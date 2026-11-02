@@ -1,21 +1,13 @@
-/* ====== Modalità campo (uso all'aperto) ======
-   Due scelte indipendenti, solo su questo dispositivo (Impostazioni → Aspetto), lette da js/31b-vetro.js (applyField):
-   html[data-fx="low"]  «Trasparenze e animazioni: ridotte»  → superfici piene, niente sfocature, nessuna animazione
-   html[data-hc="1"]    «Contrasto: alto»                    → nero su bianco (o bianco su nero), bordi netti, pulsanti più grandi
-   Sta in fondo ai fogli apposta: è l'unico posto dove si decide cosa vince in queste due modalità. */
 
-/* ---- trasparenze e animazioni ridotte ---- */
 :root[data-fx="low"] *,:root[data-fx="low"] *::before,:root[data-fx="low"] *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 :root[data-fx="low"]{--glass:var(--card);--glass2:var(--card);--sheet:var(--card);--sbtn:var(--card2);--bar:var(--bg);--bar2:var(--bg);--tabbar:var(--card);--g-sheen:none;--g-sh:0 1px 3px rgba(0,0,0,.25)}
 :root[data-fx="low"] .modal{background:rgba(0,0,0,.45)}
 :root[data-fx="low"] button:active{transform:none;opacity:.7}
 
-/* ---- alto contrasto: colori ---- */
 :root[data-hc="1"]{--bg:#fff;--card:#fff;--card2:#ececf0;--tx:#000;--mu:#2b2b31;--bd:#000;--sep:rgba(0,0,0,.6);--fill:rgba(0,0,0,.12);--ac:#00573a;--acf:#00573a;--acx:#fff;--rd:#a50f00;--to:#7a3b00;--df:#00479a;--tabi:#2b2b31;--bar:#fff;--bar2:#fff;--glass:#fff;--glass2:#fff;--sheet:#fff;--sbtn:#ececf0;--thumb:#fff;--g-edge:#000;--g-sheen:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"])[data-hc="1"]{--bg:#000;--card:#000;--card2:#1c1c1e;--tx:#fff;--mu:#e8e8ed;--bd:#fff;--sep:rgba(255,255,255,.65);--fill:rgba(255,255,255,.18);--ac:#5cf0a8;--acf:#5cf0a8;--acx:#000;--rd:#ff6b61;--to:#ffc266;--df:#8ec5ff;--tabi:#e8e8ed;--bar:#000;--bar2:#000;--glass:#000;--glass2:#000;--sheet:#000;--sbtn:#1c1c1e;--thumb:#3a3a3c;--g-edge:#fff}}
 :root[data-theme="dark"][data-hc="1"]{--bg:#000;--card:#000;--card2:#1c1c1e;--tx:#fff;--mu:#e8e8ed;--bd:#fff;--sep:rgba(255,255,255,.65);--fill:rgba(255,255,255,.18);--ac:#5cf0a8;--acf:#5cf0a8;--acx:#000;--rd:#ff6b61;--to:#ffc266;--df:#8ec5ff;--tabi:#e8e8ed;--bar:#000;--bar2:#000;--glass:#000;--glass2:#000;--sheet:#000;--sbtn:#1c1c1e;--thumb:#3a3a3c;--g-edge:#fff}
 
-/* ---- alto contrasto: forme e dimensioni ---- */
 :root[data-hc="1"] body{font-size:var(--fs-body)}
 :root[data-hc="1"] .card,:root[data-hc="1"] .sheet,:root[data-hc="1"] .tabs,:root[data-hc="1"] #toast{border:2px solid var(--bd)!important;box-shadow:none!important;background-image:none!important}
 :root[data-hc="1"] button{min-height:58px;border:2px solid var(--bd);font-weight:700;background-image:none!important;box-shadow:none!important}
@@ -31,14 +23,11 @@
 :root[data-hc="1"] .swi i{width:26px;height:26px;background:var(--bd)}
 :root[data-hc="1"] .swi.on{background:var(--acf)}:root[data-hc="1"] .swi.on i{transform:translateX(22px);background:var(--acx)}
 
-/* ---- dimensione del testo (S.tz, solo su questo dispositivo): scala tutti i livelli di testo di css/00-token.css ---- */
 :root[data-tz="1"]{--tz:1.12}
 :root[data-tz="2"]{--tz:1.25}
-/* con testo più grande le righe vanno a capo invece di uscire dallo schermo */
 :root[data-tz] .hit{flex-wrap:wrap;white-space:normal;row-gap:2px;overflow:visible}
 :root[data-tz] .row>button,:root[data-tz] .grid>button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 :root[data-tz] .hscore{flex:none}
-/* M3: i pulsanti «stesi» (nome della partita, intestazioni e nomi nelle tabelle) e le righe-pulsante non prendono il riquadro dei pulsanti normali */
 :root[data-hc="1"] button.stx{min-height:0;border:0;font-weight:inherit}
 :root[data-hc="1"] button.li{min-height:58px;border:0;border-bottom:1px solid var(--bd);font-weight:inherit}
 :root[data-hc="1"] button.li:last-child{border-bottom:0}

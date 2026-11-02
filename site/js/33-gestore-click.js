@@ -33,17 +33,16 @@ import {anAct} from './33c-analisi-azioni.js';
 import {act2} from './38-azioni-modifica.js';
 
 
-/* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init33(){
 document.addEventListener('click',ev=>{
  if(ev.target.closest('[data-stop]')&&!ev.target.closest('button'))return;
  const b=ev.target.closest('[data-a]');if(!b)return;
- if(b.dataset.ne&&UI.EDM)return;   /* data-ne: tocco che vale solo fuori da «Modifica» (la riga di un giocatore in Squadra apre la sua scheda) */
+ if(b.dataset.ne&&UI.EDM)return;   
  if(ev.isTrusted&&performance.now()<UI.LOCKT)return;
  if(b.classList.contains('off')){shakeEl(b);if(b.dataset.why)toast(b.dataset.why,{why:true});return}
  if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){f();save();render();toast('Ripristinato')}return}
  if(b.dataset.a==='swo'){swToggle(b.dataset.v);return}
- if(b.dataset.a==='go'){const id=b.dataset.v;if(document.getElementById('fb-'+id)&&!foldOpen(id)){foldToggle(id);render()}goSec(id);return}   /* una sezione chiusa si apre prima di andarci */
+ if(b.dataset.a==='go'){const id=b.dataset.v;if(document.getElementById('fb-'+id)&&!foldOpen(id)){foldToggle(id);render()}goSec(id);return}   
  if(b.dataset.a==='edm'){UI.EDM=!UI.EDM;document.body.classList.toggle('edm',UI.EDM);edmInert();document.querySelectorAll('#app [data-a=edm],#nb [data-a=edm]').forEach(x=>{x.textContent=UI.EDM?'Fine':'Modifica'});if(!UI.EDM)swClose();return}
  if(b.dataset.a==='menu'){UI.LASTB={a:'menu',v:b.dataset.v};menuToggle(b,b.dataset.v);return}
  if((UI.LPD||performance.now()<UI.LPX)&&(b.dataset.a==='mclose'||b.closest('.gc,#ctxm')))return;
@@ -76,7 +75,7 @@ document.addEventListener('click',ev=>{
  else if(a==='tmrm'){const t=TM(S.tm);if(t&&t.mem.includes(v)){const ix=t.mem.indexOf(v),hn=Object.prototype.hasOwnProperty.call(t.nums,v),nn=t.nums[v],ho=t.ov&&t.ov[v],q=S.roster.find(x=>x.id===v);t.mem=t.mem.filter(i=>i!==v);delete t.nums[v];if(t.ov)delete t.ov[v];toast(String(q?q.name:'Giocatore').replace(/^#\S+\s/,'')+' tolto da '+t.name,{undo:()=>{if(!t.mem.includes(v)){t.mem.splice(Math.min(ix,t.mem.length),0,v);if(hn)t.nums[v]=nn;if(ho){t.ov=t.ov||{};t.ov[v]=ho}}}})}}
  else if(a==='nrole'||a==='nline'||a==='ngen'){if(a==='nrole')UI.NR=UI.NR===v?null:v;else if(a==='nline')UI.NL=UI.NL===v?null:v;else UI.NG=UI.NG===v?null:v}
  else if(a==='prole'||a==='pline'||a==='pgen'){const q=S.roster.find(x=>x.id===v);if(q){const f=a==='prole'?'role':a==='pline'?'line':'gen',r=b.dataset.r,T=TM(S.tm);
-  if(T&&f!=='gen'){   /* dentro una squadra ruolo e linea cambiano solo per quella squadra (il genere resta uguale per tutti) */
+  if(T&&f!=='gen'){   
    const nv=tattr(T,q,f)===r?null:r,def=q[f]||null;T.ov=T.ov||{};const o=T.ov[q.id]=T.ov[q.id]||{};
    if(nv===def)delete o[f];else o[f]=nv===null?'':nv;if(!Object.keys(o).length)delete T.ov[q.id];
    S.games.forEach(g=>{if(g.team===T.id)g.roster.forEach(z=>{if(z.id===q.id)z[f]=nv})})}
@@ -107,11 +106,11 @@ document.addEventListener('click',ev=>{
  else if(a==='lnall'){if(UI.LNALL)UI.MOREGO='lnh';else UI.XPD='ln';UI.LNALL=!UI.LNALL}
  else if(a==='lnv'){UI.LNV=v;UI.LNALL=false}
  else if(a==='fixnums'){const n=fixNums();toast(n?n+' nomi sistemati ✓':'Nessun nome da sistemare')}
- else if(a==='savenow'||a==='svretry'){const m=svSaveNow();if(m)toast(m)}   /* il successo si dichiara solo dopo aver riletto il testo salvato */
+ else if(a==='savenow'||a==='svretry'){const m=svSaveNow();if(m)toast(m)}   
  else if(a==='svd'){UI.SHEET={k:'svd'}}
  else if(a==='updchk'){updCheck().then(r=>toast(r==='ready'?'Versione nuova pronta: ricarica l’app quando vuoi':r==='none'?'L’app è già all’ultima versione disponibile':'Non riesco a controllare: sei offline?'))}
  else if(a==='updgo'){if(!updGo())toast('Hai una meta in corso: ricarica quando la finisci (i dati sono già salvati)')}
- else if(a==='newro'){UI.SHEET=null}   /* solo consultazione: nulla viene salvato, l'avviso in cima resta */
+ else if(a==='newro'){UI.SHEET=null}   
  else if(a==='shx'){UI.SHEET=null}
  else if(a==='rcvno'){}
  else if(a==='rcvnew'){recoverNew()}
@@ -154,9 +153,9 @@ document.addEventListener('click',ev=>{
  else if(a==='evdel'){if(S.events.some(e=>e.id===v))UI.CFM=mkCfm('evdel',v)}
  else if(a==='nff')S.nf.first=v;
  else if(a==='nfcat')S.nf.cat=v;
- else if(a==='nftm'){S.nf.team=v||null;const T=TM(v);if(T)applyTm(S.nf,T);else S.nf.sel=S.roster.map(p=>p.id);{const e=S.events.find(x=>x.id===S.nf.ev);if(S.nf.ev&&(!e||e.team!==S.nf.team)){S.nf.ev=null;S.nf.day=1}}applyEv(S.nf,S.events.find(e=>e.id===S.nf.ev))}   /* un evento di un'altra squadra non resta scelto */
+ else if(a==='nftm'){S.nf.team=v||null;const T=TM(v);if(T)applyTm(S.nf,T);else S.nf.sel=S.roster.map(p=>p.id);{const e=S.events.find(x=>x.id===S.nf.ev);if(S.nf.ev&&(!e||e.team!==S.nf.team)){S.nf.ev=null;S.nf.day=1}}applyEv(S.nf,S.events.find(e=>e.id===S.nf.ev))}   
  else if(a==='nfm'){const f=S.nf;fmtSwitch(f,v);if(v==='custom'){if(f.tmax==null)f.tmax=fmtTmax(v)}else f.tmax=fmtTmax(v)}
- else if(a==='nfn'||a==='nfk'||a==='nfl')fmtTweak(S.nf,a==='nfn'?'n':a==='nfk'?'cap':v.charAt(0),(a==='nfl'?v.charAt(1):v)==='+'?1:-1);   /* nfl: 'L+' 'W-' 'Z+' … o 'R' (misure standard) */
+ else if(a==='nfn'||a==='nfk'||a==='nfl')fmtTweak(S.nf,a==='nfn'?'n':a==='nfk'?'cap':v.charAt(0),(a==='nfl'?v.charAt(1):v)==='+'?1:-1);   
  else if(a==='nfcp'){const f=S.nf;if(f.mode==='custom'){if(v==='1')f.cont=1;else delete f.cont}}
  else if(a==='nfr'){if(v==='a')S.nf.rec='a';else delete S.nf.rec}
  else if(a==='nfsl')S.nf.sl=v==='l'?'l':'r';
@@ -165,13 +164,13 @@ document.addEventListener('click',ev=>{
  else if(a==='nfx')S.nf=null;
  else if(a==='nfc'){const f=S.nf;let dt='';try{dt=new Date().toLocaleDateString('it-IT')}catch(e){}
   const ng={id:'g'+Date.now(),name:(f.name||'').trim()||'Partita '+(S.games.length+1),date:dt,team:TM(f.team)?f.team:null,roster:S.roster.filter(p=>f.sel.includes(p.id)).map(p=>({id:p.id,name:p.name,num:tnum(TM(f.team),p),role:tattr(TM(f.team),p,'role'),line:tattr(TM(f.team),p,'line'),gen:p.gen||null})),cat:f.cat==='M'?'M':'O',first:f.first,ev:f.ev||null,day:f.ev?(f.day||1):null,time:null,mode:f.mode,maxp:fmtSpec(f).n,cap:fmtSpec(f).cap,half:null,ov:null,sel:[],points:[],cur:null,tmax:f.tmax,tos:[],t0:null,tend:null};
-  if(f.mode==='custom'&&f.cont)ng.cont=1;   /* continuous play: pull solo alla prima meta */
-  if(f.mode==='custom'||(f.fld&&!fmtFldStd(f)))ng.fld=Object.assign({},fmtSpec(f).fld);   /* il campo scelto (e quello della personalizzata) si salva nella partita; le misure standard no */
+  if(f.mode==='custom'&&f.cont)ng.cont=1;   
+  if(f.mode==='custom'||(f.fld&&!fmtFldStd(f)))ng.fld=Object.assign({},fmtSpec(f).fld);   
   if(f.rec==='a'){ng.rec='a';ng.rv=TRK_RV;ng.sq=0;if(f.sl==='l')ng.sl='l'}
   S.games.unshift(ng);S.gid=ng.id;S.nf=null;S.tab='game'}
  else if(a==='impick'){document.getElementById('pdfin').click()}
  else if(a==='pimg'||a==='pimgt'){UI.PIMG=a==='pimgt'?v:null;document.getElementById('pimgin').click();return}
- else if(a==='pimgx'){const p=S.roster.find(x=>x.id===UI.PLY);if(p){p.img=null;save();toast('Foto rimossa ✓')}   /* null e non «assente»: così la rimozione arriva anche agli altri dispositivi (una rosa senza il campo non toglie la foto) */}
+ else if(a==='pimgx'){const p=S.roster.find(x=>x.id===UI.PLY);if(p){p.img=null;save();toast('Foto rimossa ✓')}  }
  else if(a==='rep'){UI.REP=v;UI.repMsg=''}
  else if(a==='repx'){UI.REP=null;UI.repMsg=''}
  else if(a==='copyrep'){copyRep().then(r=>{UI.repMsg=r==='ok'?'Copiato ✓ Ora incolla dove vuoi.':'Copia non riuscita: tieni premuto sul testo per selezionarlo.';render()})}
@@ -199,7 +198,7 @@ document.addEventListener('click',ev=>{
   else if(a==='close')UI.P=null;
   else if(a==='help')UI.P={k:'help'};
   else if(a==='pick')pick(g,v);
-  else if(a==='popt'){const q=String(v).split(':');if(UI.P&&['dk','ak','po','tk','tw'].includes(q[0])){UI.P[q[0]]=q[0]==='tw'&&UI.P.tw===q[1]?'':q[1];delete UI.P.hint}}   /* opzione dello stesso foglio (tipo, dove, sparo, dentro/fuori): non registra niente */
+  else if(a==='popt'){const q=String(v).split(':');if(UI.P&&['dk','ak','po','tk','tw'].includes(q[0])){UI.P[q[0]]=q[0]==='tw'&&UI.P.tw===q[1]?'':q[1];delete UI.P.hint}}   
   else if(a==='mk')UI.P={k:'mk',i:+b.dataset.i,s:v};
   else if(a==='tmo'){if(tmoCan(g,v,g.points.length)&&tmoOk(g,v))g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length)})}
   else if(a==='tmundo')g.tos.pop();

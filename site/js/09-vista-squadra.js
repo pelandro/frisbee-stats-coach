@@ -8,7 +8,7 @@ export function teamHtml(){
  const RO=[['H','Handler'],['C','Cutter']],LI=[['O','Att.'],['D','Dif.']],GE=[['M','M'],['F','F']];
  const T=S.tm?TM(S.tm):null;if(S.tm&&!T)S.tm=null;
  const nv=p=>T?tnum(T,p):p.num;
- const rl=p=>T?tattr(T,p,'role'):p.role,ln=p=>T?tattr(T,p,'line'):p.line,ov=(p,f)=>!!(T&&T.ov&&T.ov[p.id]&&Object.prototype.hasOwnProperty.call(T.ov[p.id],f));   /* ruolo e linea della squadra scelta; ov = diverso dal predefinito */
+ const rl=p=>T?tattr(T,p,'role'):p.role,ln=p=>T?tattr(T,p,'line'):p.line,ov=(p,f)=>!!(T&&T.ov&&T.ov[p.id]&&Object.prototype.hasOwnProperty.call(T.ov[p.id],f));   
  const DU=T||!S.teams.length?dupNums(T?S.roster.filter(p=>T.mem.includes(p.id)):S.roster,nv):[],dset=new Set(DU.flatMap(([k,a])=>a.map(p=>p.id)));
  const nu=p=>{const v=nv(p);return v==null||v===''?9999:+v};
  const L=(T?S.roster.filter(p=>T.mem.includes(p.id)):S.roster).slice();if(UI.TSORT==='num')L.sort((a,b)=>nu(a)-nu(b));else if(UI.TSORT==='name')L.sort((a,b)=>a.name.localeCompare(b.name));

@@ -1,4 +1,3 @@
-/* ---- pannello di conferma (sostituisce le conferme a tempo) ---- */
 import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {TM} from './03-stato-dati.js';
@@ -35,15 +34,13 @@ export function cfmRun(c){const g=S.gid?G():null,v=c.id;
  else if(c.k==='del'){S.roster=S.roster.filter(p=>p.id!==v);S.teams.forEach(t=>{t.mem=t.mem.filter(i=>i!==v);delete t.nums[v];if(t.ov)delete t.ov[v]});haptic(2);toast('Giocatore eliminato')}
  else if(c.k==='tmdel'){const t=TM(v);if(t){S.teams=S.teams.filter(x=>x.id!==t.id);S.games.forEach(g=>{if(g.team===t.id)g.team=null});S.events.forEach(e=>{if(e.team===t.id)delete e.team});if(S.tf===t.id)S.tf=null;S.tm=null;haptic(2);toast('Squadra eliminata')}}
  else if(c.k==='epdel'){if(g){const n=v;if(g.cur&&n===g.points.length)g.cur=null;else if(n<g.points.length){g.points.splice(n,1);g.tos.forEach(x=>{if(x.pt>n)x.pt--});if(g.half!=null&&g.half>n)g.half--;if(g.half!=null&&(g.half<1||g.half>g.points.length))g.half=null;retype(g)}UI.ED=null;haptic(2);toast('Meta eliminata')}}}
-/* fuoco: entra nel pannello (in una conferma su Annulla), resta dentro, torna al tasto di partenza */
 export function focusSync(md,om){
  if(md){if(!om)UI.FOCO=UI.LASTB;const sh=md.querySelector('.sheet');
   if(sh){sh.setAttribute('tabindex','-1');if(!sh.contains(document.activeElement)){const f=UI.CFM?sh.querySelector('.cfc'):null;try{(f||sh).focus({preventScroll:true})}catch(e){}}}}
  else if(om&&UI.FOCO){const o=UI.FOCO;UI.FOCO=null;if(typing())return;
   try{const el=document.querySelector('#app [data-a="'+o.a+'"]'+(o.v!=null?'[data-v="'+String(o.v).replace(/["\\]/g,'\\$&')+'"]':'')+(o.i!=null?'[data-i="'+o.i+'"]':''));if(el&&!el.classList.contains('swpa')&&el.focus)el.focus({preventScroll:true})}catch(e){}}}
 export function pickerHtml(g){if(UI.P.k==='help')return helpHtml();const f=UI.P.ed?allPts(g)[UI.P.ed.pi].players:(g.cur?g.cur.field:[]);let t='',o='',sub='',opts='';
- /* opzioni dello stesso foglio (si scelgono prima del nome, con il valore di partenza già evidenziato): chip che non registrano niente (azione popt) */
- const DEFP={dk:'n',ak:'n',po:'in'};   /* valori di partenza (difesa normale, passaggio normale, pull dentro): evidenziati, si cambiano con un tocco */
+ const DEFP={dk:'n',ak:'n',po:'in'};   
  const ch=(f,lb,L)=>`<div class="mu fs12 mt4">${lb}</div><div class="chips pop" role="group" aria-label="${lb}">${L.map(([v,l])=>{const on=(UI.P[f]==null?DEFP[f]:UI.P[f])===v;return `<button class="chip ${on?'on':'alt'}" data-a="popt" data-v="${f}:${v}" aria-pressed="${on}">${l}</button>`}).join('')}</div>`;
  const chWhere=()=>ch('tw','Dove (facoltativo)',[['c','Centro campo'],['m','In meta']]);
  const B=(v,l)=>{const alt=['unk','team','none','back','auto'].includes(v)||(k==='to1'&&v==='opp'&&!!UI.P.ed);return `<button data-a="pick" data-v="${v}"${alt?' class="alt"':''}>${l}</button>`};

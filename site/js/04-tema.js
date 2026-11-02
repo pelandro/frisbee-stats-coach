@@ -1,5 +1,5 @@
 import {S} from './00a-stato.js';
-const ACC=['#0c7a55','#34d17a','#18864b'];   /* accento: chiaro · scuro · pieno scuro */
+const ACC=['#0c7a55','#34d17a','#18864b'];   
 export const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 export const mixc=(a,b,t)=>{const x=hx(a),y=hx(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 export const accCol=()=>ACC;

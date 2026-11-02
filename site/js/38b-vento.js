@@ -1,10 +1,3 @@
-/* ---- Vento (facoltativo) ----
-   Una partita può avere `g.wind = {s, d?, src, t?}`: s = velocità in km/h (0–200), d = da dove soffia, in gradi (0 = Nord, 90 = Est: la direzione METEOROLOGICA, «vento da Nord»),
-   src = 'm' (inserito a mano) oppure 'o' (preso dal meteo online), t = quando è stato letto. Nessun campo è obbligatorio e le partite vecchie non lo hanno: tutto funziona come prima.
-   Di base si scrive a mano (anche senza rete). «Prendi dal meteo online» è un tasto che l'utente deve toccare, dopo aver letto cosa viene inviato (foglio `wind`):
-   a open-meteo.com vanno SOLO la posizione approssimata (arrotondata a un decimo di grado, circa 10 km) e nient'altro; la posizione non viene salvata. Il vento di una partita
-   si legge all'ora in cui è cominciata (entro gli ultimi 30 giorni); per le altre si inserisce a mano.
-   Nelle statistiche generali le partite con il vento si raggruppano per forza (calmo / moderato / forte): hold, break e turnover per meta, sempre con il numero di partite e mete. */
 import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {save} from './05-helper-partita.js';
@@ -17,7 +10,7 @@ import {toast} from './21-avvisi.js';
 import {render} from './32-render.js';
 
 export const WIND_BANDS = [['c', 'Calmo', 'meno di 10 km/h', 0, 10], ['m', 'Moderato', '10–24 km/h', 10, 25], ['f', 'Forte', '25 km/h o più', 25, 1e9]];
-const WIND_PTS = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], WIND_LOW = 3;   /* sotto 3 partite una fascia è «pochi dati» */
+const WIND_PTS = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], WIND_LOW = 3;   
 export const WIND_URL = 'https://api.open-meteo.com/v1/forecast';
 export const WIND_DAYS = 30;
 
@@ -25,10 +18,8 @@ export const windPoint = d => WIND_PTS[Math.round(((d % 360) + 360) % 360 / 45) 
 export const windBand = s => WIND_BANDS.find(b => s >= b[3] && s < b[4]) || WIND_BANDS[2];
 export const windText = w => !windOk(w) ? '' : w.s + ' km/h' + (w.d != null ? ' da ' + windPoint(w.d) : '') + ' · ' + windBand(w.s)[1].toLowerCase();
 
-/* ---- lettura dal meteo online ---- */
 export const windUrl = (lat, lon) => WIND_URL + '?latitude=' + (Math.round(lat * 10) / 10).toFixed(1) + '&longitude=' + (Math.round(lon * 10) / 10).toFixed(1) +
   '&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh&past_days=' + WIND_DAYS + '&forecast_days=1&timezone=UTC';
-/* dalla risposta di open-meteo: l'ora più vicina a ts (entro 90 minuti), come vento della partita; null se manca */
 export function windPick(j, ts) {
   const h = j && j.hourly;
   if (!h || !Array.isArray(h.time) || !Array.isArray(h.wind_speed_10m)) return null;
@@ -49,7 +40,6 @@ export async function windFetch(ts) {
   return w;
 }
 
-/* ---- la scheda «Vento» nei dati della partita ---- */
 export function windCard(g) {
   const w = windOk(g.wind) ? g.wind : null, busy = !!UI.WINDBUSY;
   const dirs = WIND_PTS.map((p, i) => `<button data-a="wd_d" data-v="${i * 45}" class="${w && w.d != null && windPoint(w.d) === p ? 'on' : ''}" aria-pressed="${!!(w && w.d != null && windPoint(w.d) === p)}">${p}</button>`).join('');
@@ -60,10 +50,8 @@ export function windCard(g) {
    ${w ? `<div class="mu fs12">Da dove soffia</div><div class="chips avy avw" role="group" aria-label="Direzione del vento">${dirs}</div>` : ''}
    <button class="big mt8" data-a="wd_q"${busy ? ' disabled aria-busy="true"' : ''}>${busy ? 'Cerco il vento…' : '🌐 Prendi dal meteo online'}</button></div>`;
 }
-/* il foglio che spiega cosa va online, prima di ogni lettura (contenuto in cfmSheet, vedi 36a) */
 export const windConsent = () => ({title: 'Leggere il vento dal meteo?', msg: 'Per trovare il vento mando a <b>open-meteo.com</b> la tua posizione <b>approssimata</b> (arrotondata a circa 10 km) e nient’altro: né nomi, né dati della partita. La posizione non viene salvata. Dopo il tocco il telefono ti chiede il permesso di leggere la posizione.'});
 
-/* azioni wd_* (solo nei dati di una partita) */
 export function windAct(a, v, g) {
   if (!g) return;
   const w = windOk(g.wind) ? g.wind : null;
@@ -83,7 +71,6 @@ async function windRead(g) {
   UI.WINDBUSY = 0; render();
 }
 
-/* ---- statistiche generali: le partite con il vento, per fascia di forza ---- */
 export function windHtmlAll() {
   const L = inc(), W = L.filter(g => windOk(g.wind) && g.points.length);
   if (!W.length) return '';

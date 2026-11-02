@@ -15,7 +15,6 @@ import {fromISO} from './30-icone-navigazione.js';
 import {haptic} from './31-effetti.js';
 import {putEv, retype} from './36-regole-modifica.js';
 import {windAct} from './38b-vento.js';
-/* il foglio per correggere un evento (dalla modifica della meta o subito dalla partita): stesso foglio della registrazione, con tipo, «dove», sparo e dentro/fuori già come nell'evento, così cambiando solo il giocatore il resto non si perde */
 function editPicker(e,pi,i){const P={k:e.t==='to'?'to1':e.t==='goal'?'g1':e.t==='pull'?'pl1':e.t==='inj'?'in1':e.t==='ps'?'ps1':'d1',ed:{pi,ei:i}};
  if(e.t==='to')Object.assign(P,{tk:e.k||undefined,tw:e.loc||''});else if(e.t==='def')P.dk=e.k||'n';else if(e.t==='goal')P.ak=e.k==='s'?'s':'n';else if(e.t==='pull')P.po=e.out?'out':'in';
  return P}
@@ -25,7 +24,7 @@ export function act2(b){
  if(['tab','opg','back','evo','evx','ed','pl','nfc','newg'].includes(a))UI.NAVY=0;
  else if(a==='plx'||a==='edx'){UI.NAVY=UI.BACKY||0;UI.BACKY=null}
  if(a==='tab'||a==='back'||a==='opg'){UI.ED=null;UI.PLY=null}
- if(a==='pl'){UI.PLY=v;UI.PF=S.tab==='team'?{cat:'all',tf:S.tm&&TM(S.tm)?S.tm:'all'}:{cat:curCat(),tf:S.tf||'all'}}   /* da Squadra: tutte le partite, o quelle della squadra scelta; dai Generali: gli stessi filtri dei Generali */
+ if(a==='pl'){UI.PLY=v;UI.PF=S.tab==='team'?{cat:'all',tf:S.tm&&TM(S.tm)?S.tm:'all'}:{cat:curCat(),tf:S.tf||'all'}}   
  else if(a==='pfc'){UI.PF=Object.assign({cat:'all',tf:'all'},UI.PF,{cat:v==='O'||v==='M'?v:'all'})}
  else if(a==='pft'){UI.PF=Object.assign({cat:'all',tf:'all'},UI.PF,{tf:v})}
  else if(a==='plx'){UI.PLY=null}
@@ -41,7 +40,7 @@ export function act2(b){
   else if(p&&a==='eup'){if(i>0){const t=p.events[i-1];p.events[i-1]=p.events[i];p.events[i]=t}}
   else if(p&&a==='edown'){const lim=isEnd(p)?p.events.length-2:p.events.length-1;if(i<lim){const t=p.events[i+1];p.events[i+1]=p.events[i];p.events[i]=t}}
   else if(p&&a==='eedit')UI.P=editPicker(p.events[i],UI.ED,i);
-  else if(a==='lve'&&g&&g.cur&&g.cur.events[i]&&g.cur.events[i].t!=='opp')UI.P=editPicker(g.cur.events[i],g.points.length,i);   /* correzione immediata dalla partita: la meta in corso è l'ultima di allPts */
+  else if(a==='lve'&&g&&g.cur&&g.cur.events[i]&&g.cur.events[i].t!=='opp')UI.P=editPicker(g.cur.events[i],g.points.length,i);   
   else if(p&&a==='eadd'){const ed={pi:UI.ED,ei:-1};if(v==='opp')putEv(p,ed,{t:'opp'});else UI.P={k:v==='to'?'to1':v==='def'?'d1':v==='inj'?'in1':v==='ps'?'ps1':'pl1',ed}}
   else if(p&&a==='eres'){if(v==='them'&&sc(p)){p.events[p.events.length-1]={t:'them'};retype(g)}else if(v==='goal'&&!sc(p))UI.P={k:'g1',ed:{pi:UI.ED,ei:p.events.length-1}}}
   else if(p&&a==='epdel')UI.CFM=mkCfm('epdel',UI.ED);
@@ -54,7 +53,7 @@ export function act2(b){
   else if(a==='gtdel'){const x=g.tos[i];if(x){g.tos.splice(i,1);toast('Timeout rimosso',{undo:()=>{g.tos.splice(Math.min(i,g.tos.length),0,x)}})}}
   else if(a==='gtm'){g.team=v||null;const T=TM(g.team);g.roster.forEach(r=>{const p=S.roster.find(x=>x.id===r.id);if(p)r.num=tnum(T,p)})}
   else if(a==='gcat'){g.cat=v==='M'?'M':'O';g.mj=null}
-  else if(a==='gmode'){if(FORMATI[v]){const cur=trkFld(g);if(v==='custom'){if(g.mode!=='custom'){g.fld={L:cur.L,W:cur.W,Z:cur.Z};g.maxp=g.maxp||FORMATI.custom.n;g.cap=g.cap||FORMATI.custom.cap}}else{g.maxp=FORMATI[v].n;g.cap=FORMATI[v].cap;delete g.fld;delete g.cont}g.mode=v;npSet(g)}}   /* personalizzata: porta con sé il campo di prima; gli altri formati usano il proprio */
+  else if(a==='gmode'){if(FORMATI[v]){const cur=trkFld(g);if(v==='custom'){if(g.mode!=='custom'){g.fld={L:cur.L,W:cur.W,Z:cur.Z};g.maxp=g.maxp||FORMATI.custom.n;g.cap=g.cap||FORMATI.custom.cap}}else{g.maxp=FORMATI[v].n;g.cap=FORMATI[v].cap;delete g.fld;delete g.cont}g.mode=v;npSet(g)}}   
   else if(a.charAt(0)==='w'&&a.charAt(1)==='d'&&a.charAt(2)==='_')windAct(a,v,g);
   else if(a==='gcp'&&g.mode==='custom'){if(v==='1')g.cont=1;else delete g.cont;npSet(g)}
   else if(a==='gmaxp'&&g.mode==='custom')g.maxp=fmtStep('n',g.maxp||5,v==='+'?1:-1);

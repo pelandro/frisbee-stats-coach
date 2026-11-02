@@ -15,7 +15,6 @@ export const evs=(p,t)=>p.events.filter(e=>e.t===t);
 export const np=(g,id)=>allPts(g).filter(p=>p.players.includes(id)).length;
 export const poss=c=>{let p=c.type==='O';c.events.forEach(e=>{if(e.t==='to')p=false;if(e.t==='def'||e.t==='opp')p=true});return p};
 export const locked=c=>c.type==='D'&&!c.np&&!evs(c,'pull').length;
-/* continuous play (partita personalizzata con `cont`): il pull c'è solo alla primissima meta; dalle successive il disco resta a terra e chi ha subìto la meta lo raccoglie, quindi la meta in difesa parte senza pull (`np`) */
 export const npSet=g=>allPts(g).forEach((p,i)=>{if(g.cont&&g.mode==='custom'&&i>0)p.np=1;else delete p.np});
 export const bcOf=p=>p.type==='D'?p.events.filter(e=>e.t==='def'||e.t==='opp'||(e.t==='goal'&&!e.a)).length:0;
 export const bk=p=>!isEnd(p)?'':(p.type==='D'&&sc(p))?'f':(p.type==='O'&&!sc(p))?'s':'';

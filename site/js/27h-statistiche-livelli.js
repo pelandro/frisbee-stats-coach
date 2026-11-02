@@ -1,9 +1,3 @@
-/* ---- Statistiche su tre livelli: Riepilogo · Analisi · Dettagli ----
-   Ogni numero ha UNA casa. Riepilogo = tre domande (come abbiamo attaccato, come abbiamo difeso, dove abbiamo perso efficienza) con il confronto uomo/zona in righe che si aprono, cosa è cambiato e l'andamento. Analisi = una sezione alla volta:
-   Attacco e Difesa (le percentuali complete e le loro definizioni), Giocatori (confronto, Mixed per genere), Zona (confronto completo), Turnover (tipi, dove, half),
-   Passaggi (schede dei passaggi, mappe di calore, play-by-play). Dettagli = tabelle complete (squadra, giocatori, avanzate), linee, cronologia, esportazioni (vedi statsHtml e allHtml).
-   I numeri sono quelli del resto dell'app (teamNums, cmpData…): qui si sceglie solo dove mostrarli.
-   Regola: nessuna interpretazione. Ogni valore porta il denominatore («x su N», «in N mete»). */
 import {OPEN} from './26-filtri.js';
 import {UI} from './00a-stato.js';
 import {dec} from './01-util.js';
@@ -17,31 +11,26 @@ import {trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
 import {CHD} from './30-icone-navigazione.js';
 
-export const LOW = 5;   /* sotto questo numero di mete il confronto uomo/zona porta un avviso */
+export const LOW = 5;   
 export const LV_NAMES = [['r', 'Riepilogo'], ['a', 'Analisi'], ['d', 'Dettagli']];
 export const AN_SECS = [['at', 'Attacco'], ['di', 'Difesa'], ['gi', 'Giocatori'], ['zo', 'Zona'], ['to', 'Turnover'], ['pa', 'Passaggi']];
-/* Passaggi e confronto giocatori esistono solo con possessi registrati in modo avanzato: nelle partite semplici le due voci non compaiono (in Mixed «Giocatori» resta per il confronto uomini/donne) */
 const hasTrk = b => trkStatAll(b.gm || [b]).T.cov.tr > 0;
-export const anSecs = b => { const t = hasTrk(b); return AN_SECS.filter(([k]) => k === 'pa' ? t : true); };   /* «Giocatori» c'è sempre: il confronto vale anche per le partite in semplice (goal, assist, difese, turnover) */
+export const anSecs = b => { const t = hasTrk(b); return AN_SECS.filter(([k]) => k === 'pa' ? t : true); };   
 const mete = n => n + (n === 1 ? ' meta' : ' mete');
 const cell = (a, b) => b ? a + '/' + b + ' (' + pct(a, b) + ')' : '–';
 const sign = d => (d > 0 ? '+' : d < 0 ? '−' : '') + dec(Math.abs(d), 2);
-/* tessere dei numeri: valore grande e, sotto, «x su N» (o «x in N mete»); niente barre. Le definizioni stanno in una legenda sotto il gruppo */
 const tile = (l, v, s) => `<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div><div class="ks">${s}</div></div>`;
 const kpi = (l, a, b) => tile(l, b ? Math.round(a / b * 100) + '%' : '–', b ? a + ' su ' + b : 'nessun dato');
 const per = (l, a, b) => tile(l, b ? dec(a / b, 2) : '–', b ? a + ' in ' + mete(b) : 'nessun dato');
 const tiles = h => `<div class="kts">${h}</div>`;
 const legend = (k, t) => `<div class="lgr"><button class="lgb" data-a="open" data-v="${k}" aria-expanded="${!!OPEN[k]}">ⓘ Come si leggono${CHD}</button></div>${OPEN[k] ? `<div class="legend mu">${t}</div>` : ''}`;
-/* la prima volta che si entra in una sezione la scheda principale è già aperta (poi la scelta resta quella dell'utente) */
 const firstOpen = (k, key) => { if (!UI.LVI[k]) { UI.LVI[k] = 1; OPEN[key] = true; } };
 const sub = (nc, f) => teamNums(Object.assign({}, nc, {points: nc.points.filter(f), cur: null}));
 
-/* ---- barra dei livelli e filtro attivo ---- */
 export function lvBar() {
   const cur = UI.LV || 'r';
   return `<div class="vbar"><div class="segc" role="tablist" aria-label="Livello di dettaglio">${LV_NAMES.map(([k, l]) => `<button data-a="lv" data-v="${k}" role="tab" aria-selected="${cur === k}" class="${cur === k ? 'on' : ''}">${l}</button>`).join('')}</div></div><span id="lvtop"></span>`;
 }
-/* ---- andamento di una partita: differenza punti dopo ogni meta, parziali, serie più lunghe ---- */
 export function trendData(g) {
   const P = g.points.filter(isEnd); if (P.length < 2) return null;
   let u = 0, t = 0; const D = P.map(p => { if (sc(p)) u++; else t++; return {d: u - t, w: sc(p)}; });
@@ -64,13 +53,11 @@ function lvTrend(g) {
   <div class="mu fs13 mt6">Noi ${T.u} · Loro ${T.t} dopo ${mete(N)}${T.half ? ` · 1° half ${T.half.u1}–${T.half.t1} · 2° half ${T.half.u2}–${T.half.t2}` : ''}${ser.length ? '<br>Serie più lunghe: ' + ser.join(' · ') : ''}</div><div class="mu fs12 mt4">Sopra lo zero siamo in vantaggio · verde = meta segnata, rosso = subita${T.half ? ' · tratteggio = half' : ''}.</div></div>`;
 }
 
-/* ---- uomo / zona ---- */
 export function zoneSplit(nc) {
   return {any: nc.points.some(p => p.z), ao: sub(nc, p => p.type === 'O' && !p.z), az: sub(nc, p => p.type === 'O' && p.z), dm: sub(nc, p => p.type === 'D' && !p.z), dz: sub(nc, p => p.type === 'D' && p.z)};
 }
-const tpm = (x, m) => m ? dec(x / m, 2) + ' (' + x + ' in ' + mete(m) + ')' : '–';   /* cvDen lo scrive «0,50» con «1 in 2 mete» sotto, in piccolo */
+const tpm = (x, m) => m ? dec(x / m, 2) + ' (' + x + ' in ' + mete(m) + ')' : '–';   
 const zrow = (l, a, b) => `<tr><td>${l}</td><td>${cvDen(a)}</td><td>${cvDen(b)}</td></tr>`;
-/* kind 'a' = il nostro attacco contro la difesa avversaria a uomo o a zona · 'd' = la nostra difesa a uomo o a zona. Ritorna la tabella e se uno dei due campioni è piccolo */
 function zoneTable(Z, kind) {
   const att = kind === 'a', x = att ? Z.ao : Z.dm, y = att ? Z.az : Z.dz, nx = att ? x.no : x.nd, ny = att ? y.no : y.nd;
   if (!ny) return null;
@@ -80,8 +67,6 @@ function zoneTable(Z, kind) {
   return {low: nx < LOW || ny < LOW, h: `<b>${att ? 'Il nostro attacco' : 'La nostra difesa'}</b><div class="wrap mt6 mb12"><table class="cmp"><tr><th></th><th>${att ? 'Vs uomo' : 'A uomo'}</th><th>${att ? 'Vs zona' : 'A zona'}</th></tr>${rows}</table></div>`};
 }
 
-/* ---- cosa è cambiato: due periodi a confronto (1° e 2° half; oppure ultima partita e quelle prima) ----
-   Per ogni misura: i due valori, ognuno con il suo «x su N», e la differenza. Ordine: dalla variazione relativa più grande. Niente soglie né giudizi. */
 const chPair = (a, b) => ({a, b, ma: a.no + a.nd, mb: b.no + b.nd});
 export function changeRows(P) {
   const R = [], pc = (x, y) => y ? x / y : null, ok = (u, v) => u != null && v != null;
@@ -112,12 +97,8 @@ function changesHtml(b, agg) {
   return `<h2>Cosa è cambiato</h2><div class="card">${R.map(r => `<div class="chg"><div class="chh"><b>${r.t}</b><b class="chd">${arrow(r)} ${dd(r)}</b></div><div class="cdv">${col(la, v(r, r.ua), r.fa)}<i>→</i>${col(lb, v(r, r.ub), r.fb)}</div></div>`).join('')}<div class="mu fs12 mt8">${la}: ${mete(P.ma)} · ${lb}: ${mete(P.mb)}.</div></div>`;
 }
 
-/* ---- Riepilogo ---- */
-/* b = partita (o somma di più partite) già filtrata · nc = come b ma senza il filtro uomo/zona (per il confronto) · agg = true per le statistiche generali */
-/* Riepilogo = tre domande. Ogni numero ha il suo «x su N»; i confronti uomo/zona e le definizioni stanno in righe che si aprono. Le statistiche dei giocatori sono in Analisi → Giocatori e in Dettagli. */
 const expand = (k, label, html) => html ? `<div class="lgr"><button class="lgb" data-a="open" data-v="${k}" aria-expanded="${!!OPEN[k]}">${label}${CHD}</button></div>${OPEN[k] ? `<div class="mt6">${html}</div>` : ''}` : '';
 const lowNote = (x, where) => x > 0 && x < LOW ? `<div class="mu fs12 hint mt8"><b>Pochi dati: ${mete(x)} ${where}</b> (meno di ${LOW}). Con una meta in più i numeri possono cambiare molto.</div>` : '';
-/* dove si perde il disco (centro campo / in meta), sempre visibile nel Riepilogo: tre tessere con il numero e la quota sui turnover */
 function locBlock(b) {
   const d = locData(b);
   if (!d.k) return '<div class="mu fs13">Indica centro campo o meta quando registri un turnover per vedere dove si perde il disco.</div>';
@@ -141,7 +122,6 @@ export function lvSummary(b, nc, agg) {
     + `<div class="grid g1 mt8"><button data-a="lv" data-v="a">Apri l’Analisi</button></div>`;
 }
 
-/* ---- Analisi: una sezione alla volta ---- */
 const turnRows = (n) => {
   const R = [['Lancio', n.l], ['Intercetto', n.ix], ['Presa', n.pr], ['Stall out', n.so]], rest = n.tot - R.reduce((s, r) => s + r[1], 0);
   if (rest > 0) R.push(['Altro / non indicato', rest]);

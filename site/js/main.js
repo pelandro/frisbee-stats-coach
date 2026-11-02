@@ -1,5 +1,3 @@
-/* ---- punto di ingresso: carica tutti i moduli nell'ordine degli script originali ----
-   Con i moduli ES l'ordine di valutazione lo decidono gli import; questo elenco mantiene l'ordine storico dove non c'è una dipendenza. */
 import './00a-stato.js';
 import './00-piattaforma-file.js';
 import './01-util.js';
@@ -68,8 +66,6 @@ import {init39} from './39-gestori-input.js';
 import {init40} from './40-avvio.js';
 import {init41} from './41-pwa.js';
 
-/* Istruzioni di avvio (ascoltatori, lettura dell'archivio, primo disegno…): prima si valutano tutti i moduli, poi si eseguono queste,
-   nello stesso ordine in cui gli script classici le eseguivano. */
 init02a();
 init02b();
 init03();

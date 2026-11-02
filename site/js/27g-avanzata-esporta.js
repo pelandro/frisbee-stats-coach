@@ -1,7 +1,3 @@
-/* ---- Registrazione avanzata: esportazioni (funzioni pure) — CSV di statistiche, eventi, passaggi, possessi e dati strutturati JSON ----
-   Si esporta ciò che si sta guardando (partite incluse, periodo e contesto scelti). Regole: UTF-8 con BOM (Excel legge accenti e apostrofi), righe CRLF, campi tra virgolette quando serve
-   (separatore, virgolette, a capo) e NEUTRALIZZATI se iniziano con = + - @ (formule di Excel); posizioni sempre come numeri 0–1000 (riferimento d'attacco) e, per i lanci, anche in metri;
-   un dato mancante è una cella VUOTA, mai 0. Il formato con «;» (Excel italiano) usa la virgola come separatore dei decimali; quello con «,» usa il punto. Formule: docs/STATISTICHE-AVANZATE.md. */
 import {trkC, trkDur, trkFld, trkFwd, trkHuck, trkHuckM, trkMode, trkPoss, trkThrows, trkZona} from './27a-avanzata-modello.js';
 import {trkStatMerge, trkStatG} from './27b-avanzata-statistiche.js';
 
@@ -10,23 +6,21 @@ export const TRK_EXP = ['sta', 'eve', 'pas', 'pos', 'jso'];
 export const TRK_EXPL = {sta: 'Statistiche per giocatore (CSV)', eve: 'Eventi (CSV)', pas: 'Passaggi con posizioni (CSV)', pos: 'Possessi (CSV)', jso: 'Dati strutturati (JSON)'};
 export const TRK_EXPF = {sta: 'statistiche', eve: 'eventi', pas: 'passaggi', pos: 'possessi', jso: 'dati'};
 
-/* una cella: stringa tra virgolette se serve; i numeri col separatore decimale giusto; null/undefined/NaN = cella vuota */
 export function trkCell(v, o) {
   if (v == null || (typeof v === 'number' && !isFinite(v))) return '';
   if (typeof v === 'number') { const t = String(Math.round(v * 1000) / 1000); return o.sep === ';' ? t.replace('.', ',') : t; }
   if (typeof v === 'boolean') return v ? '1' : '0';
   let t = String(v).replace(/\r\n|\r|\n/g, ' ');
-  if (/^[=+\-@\t]/.test(t)) t = "'" + t;          // un testo non deve diventare una formula
+  if (/^[=+\-@\t]/.test(t)) t = "'" + t;
   return /[";,\t]/.test(t) || t !== t.trim() ? '"' + t.replace(/"/g, '""') + '"' : t;
 }
 export const trkCsv = (rows, o) => TRK_BOM + rows.map(r => r.map(v => trkCell(v, o)).join(o.sep)).join('\r\n') + '\r\n';
 
-const pc = (a, b) => b > 0 ? Math.round(a / b * 1000) / 10 : null;      // percentuale con un decimale, vuota senza casi
+const pc = (a, b) => b > 0 ? Math.round(a / b * 1000) / 10 : null;
 const av = (s, n) => n > 0 ? Math.round(s / n * 10) / 10 : null;
 const eAll = g => g.points.concat(g.cur ? [g.cur] : []);
 const eName = {pull: 'pull', ps: 'passaggio', goal: 'goal', to: 'turnover', def: 'difesa', opp: 'errore avversario', them: 'meta subita', inj: 'infortunio'};
 
-/* ctx: {games: [partite filtrate], name(id) → nome senza numero, num(id) → numero o null, rows: stats() di sempre (per goal, assist, difese, turnover)} */
 export function trkRowsSta(ctx) {
   const R = trkStatMerge(ctx.games.map(trkStatG)), by = {}; (ctx.rows || []).forEach(r => { by[r.id] = r; });
   const ids = Object.keys(R.P).concat((ctx.rows || []).filter(r => r.pt && !R.P[r.id]).map(r => r.id));
@@ -58,7 +52,6 @@ export function trkRowsEve(ctx) {
   return out;
 }
 
-/* un lancio per riga: partenza e arrivo RISOLTI (la partenza è l'arrivo dell'evento prima se non scritta), distanze in metri dalle misure della partita */
 export function trkRowsPas(ctx) {
   const out = [['partita', 'id_partita', 'meta', 'possesso', 'tracciato', 'n_evento', 'id_evento', 'tempo_s', 'lancio', 'lanciatore', 'ricevitore', 'completato', 'errore_di', 'tipo_lancio', 'x0', 'y0', 'x1', 'y1', 'avanzamento_m', 'huck', 'zona_arrivo']];
   const ZN = {att: 'end zone che attacchiamo', mid: 'centro', dif: 'end zone che difendiamo'};
@@ -82,7 +75,6 @@ export function trkRowsPos(ctx) {
   return out;
 }
 
-/* dati strutturati: partite → mete → possessi, lanci, eventi (come registrati), con campo, soglia huck e copertura; non sostituisce il backup (che si usa per ripristinare) */
 export function trkJson(ctx, now) {
   const R = trkStatMerge(ctx.games.map(trkStatG));
   return {
