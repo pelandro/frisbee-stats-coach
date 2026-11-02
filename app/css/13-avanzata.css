@@ -19,7 +19,7 @@ svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdr{opacity:.9}svg
 
 /* analisi sul campo: mappa di calore, play-by-play, radar */
 svg.fld:not([data-a]){cursor:default}
-svg.fld .fto{stroke:#ff9500}svg.fld .fcur{stroke-width:1}
+svg.fld .fp.fto{stroke:#ff9500}svg.fld .fcur{stroke-width:1}   /* errore di lancio: arancione. Con .fp.fto vince su svg.fld .fp{stroke:#fff}, scritto più sotto (con solo .fto le frecce restavano bianche) */
 .pbcur{font-weight:800;color:var(--ac)}.pbfut{opacity:.45}
 .radar{display:block;width:100%;max-width:340px;margin:8px auto}.radar .rg{fill:none;stroke:var(--sep);stroke-width:.3}.radar .rl{font-size:3.6px;fill:var(--mu);text-anchor:middle;dominant-baseline:central}.radar .rp{fill-opacity:.14;stroke-width:.8}
 .radar .rp0{fill:var(--dv-1);stroke:var(--dv-1)}.radar .rp1{fill:var(--dv-2);stroke:var(--dv-2)}.radar .rp2{fill:var(--dv-3);stroke:var(--dv-3)}.radar .rp3{fill:var(--dv-4);stroke:var(--dv-4)}
