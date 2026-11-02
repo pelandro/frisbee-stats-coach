@@ -28,7 +28,7 @@ Cloudflare propone oggi due strade: **Workers** (quella che trovi di default) e 
 
 ## Ad ogni aggiornamento (lo faccio io)
 
-`npm run publish:pages` aggiorna il ramo `gh-pages`; Cloudflare lo ripubblica da solo in circa un minuto (in Cloudflare → *Deployments* vedi lo stato).
+`npm run publish:pages` (serve `npm ci` una volta: lo strumento che toglie i commenti usa `espree`) aggiorna il ramo `gh-pages` con il sito **senza i commenti** dei file `js/` e `css/` (`tools/strip-comments.mjs`; per una copia con i commenti: `node tools/build-dist.mjs <cartella> --con-commenti`); Cloudflare lo ripubblica da solo in circa un minuto (in Cloudflare → *Deployments* vedi lo stato).
 Le app già installate ricevono l'aggiornamento da sole: **la prima riapertura scarica la novità, la riapertura successiva la mostra** (le pagine aperte non cambiano a metà partita).
 
 ## Installare l'app

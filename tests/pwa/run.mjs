@@ -21,7 +21,8 @@ async function until(fn, ms = 8000) { const t = Date.now(); while (Date.now() - 
 // Versione A = app attuale. Versione B = stessa app con un file ritoccato (per provare l'aggiornamento).
 const A = buildDist({ out: path.join(tmp, 'A'), build: { n: 123, v: 'prova' } });   // con il numero progressivo, come nella pubblicazione vera
 fs.cpSync(path.join(ROOT, 'app'), path.join(tmp, 'srcB'), { recursive: true });
-fs.appendFileSync(path.join(tmp, 'srcB/js/40-avvio.js'), '\n/* versione B (prova di aggiornamento) */\n');
+// la versione B deve differire nel CODICE: i commenti non arrivano alla copia pubblicata (tools/strip-comments.mjs), quindi un commento non farebbe cambiare versione
+fs.appendFileSync(path.join(tmp, 'srcB/js/40-avvio.js'), "\nglobalThis.__prova = 'versione B (prova di aggiornamento)';\n");
 const B = buildDist({ src: path.join(tmp, 'srcB'), out: path.join(tmp, 'B') });
 const PREFIX = '/frisbee-stats-coach';
 const srv = await startServer(0, A.out, { prefix: PREFIX });

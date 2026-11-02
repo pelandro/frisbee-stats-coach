@@ -44,6 +44,8 @@ node tests/pwa/run.mjs  tests/security/run.mjs  tests/barra/run.mjs  tests/vetro
 - Qualunque testo che arriva da file o dalla rete passa da `impClean` (`34a-backup-importa.js`); il campo `img` (foto del giocatore) accetta solo un JPEG in data URL (`IMG_OK` in `03-stato-dati.js`).
 - Se Cloudflare scrive «error occurred while fetching repository» è l'accesso di Cloudflare a GitHub, non l'app: Retry, poi ricollegare il repository nelle impostazioni del progetto e controllare l'app GitHub. Il ramo `gh-pages` è piccolo (meno di 1 MB).
 
+- La versione pubblicata è l'hash del contenuto **servito**, cioè senza commenti (`tools/strip-comments.mjs`): cambiare solo un commento non produce una versione nuova. Un test che vuole una «versione B» deve cambiare il codice (vedi `tests/pwa/run.mjs`).
+
 ## Idee aperte (non decise)
 - Pacchetto per Google Play (TWA con Bubblewrap o PWABuilder), icona 512×512 e immagine 1024×500, didascalie sulle schermate.
 - PDF di partita: la heat map usa ancora riquadri grandi (16 × 8).

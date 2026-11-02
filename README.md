@@ -4,7 +4,7 @@ App per registrare le partite di **Ultimate Frisbee** meta per meta e ottenere s
 È una **PWA**: si installa sulla schermata Home (iPhone prima, Android poi), funziona **senza internet**, salva i dati **sul dispositivo** e, se vuoi, li **sincronizza online** fra più dispositivi.
 
 - Indirizzo dell'app: **https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev** (si apre con Safari e si aggiunge alla Home)
-- Nessuna libreria esterna a runtime, nessun passaggio di compilazione: sono file HTML, CSS e JavaScript (moduli ES) che il browser legge così come sono.
+- Nessuna libreria esterna a runtime, nessuna compilazione del codice: sono file HTML, CSS e JavaScript (moduli ES) che il browser legge così come sono. Il sito pubblicato (`dist/`) è lo stesso codice **senza i commenti** (`tools/strip-comments.mjs`, circa 112 KB in meno); i sorgenti in `app/` restano commentati.
 
 Chi riparte da zero (persona o assistente): **leggi prima [`docs/RIPARTENZA.md`](docs/RIPARTENZA.md)** — regole di lavoro, come si prova, cose già inciampate.
 
