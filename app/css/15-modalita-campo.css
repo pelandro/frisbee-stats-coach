@@ -17,6 +17,7 @@
 
 /* ---- alto contrasto: forme e dimensioni ---- */
 :root[data-hc="1"] body{font-size:var(--fs-body)}
+:root[data-hc="1"] .rc{background-image:none!important}
 :root[data-hc="1"] .card,:root[data-hc="1"] .sheet,:root[data-hc="1"] .tabs,:root[data-hc="1"] #toast{border:2px solid var(--bd)!important;box-shadow:none!important;background-image:none!important}
 :root[data-hc="1"] button{min-height:58px;border:2px solid var(--bd);font-weight:700;background-image:none!important;box-shadow:none!important}
 :root[data-hc="1"] .grid>button{min-height:64px}
