@@ -126,6 +126,8 @@ button.li:focus-visible,button.pinl:focus-visible{outline:2px solid var(--ac);ou
 td.pname .tdb{color:var(--ac);font-weight:700;text-align:left}
 th.thc .tdb{color:inherit;font-weight:inherit}
 .prop{inset:0;width:100%;height:100%;display:block;z-index:1}.prop::after{display:none}
+/* il pulsante che copre la riga del giocatore deve essere assoluto (senza, restava alto 0 e la riga non si toccava) */
+button.stx.prop{position:absolute}
 .prop:focus-visible{outline:2px solid var(--ac);outline-offset:-2px;border-radius:var(--r-s)}
 body.edm .prop{display:none}
 input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ac);outline-offset:2px}

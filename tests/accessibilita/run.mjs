@@ -143,6 +143,13 @@ const audit = () => ({ fn: () => {
   // squadra: fuori da «Modifica» la riga è un solo pulsante raggiungibile da tastiera; in «Modifica» i campi tornano modificabili
   await backHome(); await h.act('tab', 'team'); await h.tick(300);
   ok('Squadra: fuori da Modifica foto, numero e nome non sono raggiungibili con Tab (un solo pulsante per giocatore)', await h.page.evaluate(() => { const r = document.querySelector('#app .rost .pr'); return !!r && r.querySelector('button.prop[data-a=pl]') && r.querySelector('.prt').hasAttribute('inert'); }));
+  // tocco VERO (non element.click()): il pulsante che copre la riga deve avere un'area, altrimenti la riga non si tocca (difetto reale della versione 141: pulsante alto 0)
+  { const rc = await h.page.evaluate(() => { const r = document.querySelector('#app .rost .pr').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
+    const hit = await h.page.evaluate(([l, t, w, hh]) => [.12, .5, .9].map(f => { const e = document.elementFromPoint(l + w * f, t + hh / 2); return !!(e && e.closest('button.prop[data-a=pl]')); }), rc);
+    ok('Squadra: un tocco vero in qualunque punto della riga (foto, centro, destra) arriva al pulsante «Apri la scheda»', hit.every(Boolean), JSON.stringify(hit));
+    await h.page.mouse.click(rc[0] + rc[2] * .5, rc[1] + rc[3] / 2); await h.tick(500);
+    ok('Squadra: toccando la riga si apre la scheda del giocatore', await h.page.evaluate(() => !!document.querySelector('#app [data-a=plx]')));
+    await h.act('plx'); await h.tick(300); }
   await h.act('edm'); await h.tick(300);
   ok('Squadra: in Modifica i campi tornano raggiungibili', await h.page.evaluate(() => { const r = document.querySelector('#app .rost .pr'); return !r.querySelector('.prt').hasAttribute('inert') && getComputedStyle(r.querySelector('.prop')).display === 'none'; }));
   await h.act('edm');
