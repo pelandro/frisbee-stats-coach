@@ -8,9 +8,9 @@
    Il servizio rifiuta una scrittura se online c'è una versione diversa da quella che il dispositivo conosceva (campo `base`, vedi schema.sql).
    Le eliminazioni si propagano (lapidi); prima di sostituire qualcosa che ha modifiche non ancora inviate si salva una copia di sicurezza. */
 import {S, setS, SYS, UI} from './00a-stato.js';
-import {KEY_STATE, persistLocal, storedSafetyCopy} from './02a-archivio-base.js';
+import {KEY_STATE, persistLocal, SCHEMA, storedSafetyCopy} from './02a-archivio-base.js';
 import {ARCH, archSched, archSnapshot} from './02b-archivio-copie.js';
-import {normS, pimg, TM} from './03-stato-dati.js';
+import {docNewer, normS, pimg, TM} from './03-stato-dati.js';
 import {score} from './06-regole-partita.js';
 import {renderKeep} from './32-render.js';
 import {lsRebuild} from './34-persistenza-cloud.js';
@@ -45,8 +45,8 @@ const syFree=()=>{const c=new Set(SY.conf.map(x=>x.id));return syPending().filte
 /* corpo di un documento da inviare */
 function syDoc(id){const L=syLocal()[id];if(!L)return null;
  if(L.del)return{id,u:L.u,deleted:true};
- if(id==='roster')return{id,u:L.u,data:{list:S.roster,ev:S.events,tm:S.teams,u:L.u}};
- const g=S.games.find(x=>syGid(x.id)===id);return g?{id,u:L.u,data:g}:null}
+ if(id==='roster')return{id,u:L.u,data:{list:S.roster,ev:S.events,tm:S.teams,u:L.u,sch:SCHEMA}};   /* sch = schema di chi scrive: un'app più vecchia lo riconosce e non lo sovrascrive */
+ const g=S.games.find(x=>syGid(x.id)===id);return g?{id,u:L.u,data:Object.assign({},g,{sch:SCHEMA})}:null}
 
 /* ---- scaricare e applicare ---- */
 async function syList(){const out={};
@@ -70,7 +70,7 @@ function syKeepPhotos(list,old){let k=0;const by={};(old||[]).forEach(p=>{if(p&&
 /* i dati arrivati dal servizio passano dalla stessa pulizia dei file importati */
 function syCleanRoster(d){const st={fields:0},cl=a=>(Array.isArray(a)?a:[]).map(v=>impClean(v,'',0,st));
  return{list:cl(d&&d.list).filter(impOkId),ev:cl(d&&d.ev).filter(impOkId),tm:cl(d&&d.tm).filter(t=>impOkId(t)&&Array.isArray(t.mem))}}
-function syCleanGame(d,id){const g=impClean(d,'',0,{fields:0});return impOkId(g)&&syGid(g.id)===id&&Array.isArray(g.points)&&Array.isArray(g.roster)?g:null}
+function syCleanGame(d,id){const g=impClean(d,'',0,{fields:0});if(g)delete g.sch;return impOkId(g)&&syGid(g.id)===id&&Array.isArray(g.points)&&Array.isArray(g.roster)?g:null}
 async function syBackupFirst(why){if(!syHas())return;
  if(ARCH.ok)try{await Promise.race([archSnapshot('prima-sync',why,JSON.stringify(S)),new Promise(r=>setTimeout(r,2500))])}catch(e){}
  else storedSafetyCopy('presync',JSON.stringify(S))}
@@ -80,6 +80,7 @@ async function syApply(rows,force){if(!rows.length)return 0;
  if(force||rows.some(r=>pend.has(r.id)))await syBackupFirst(force?'Prima di usare la versione online':'Prima di sincronizzare');
  let n=0,gamesTouched=false,photosKept=false;
  rows.forEach(r=>{
+  if(!r.deleted&&docNewer(r.data)){SY.newer[r.id]=+r.u;return}   /* scritto da una versione più recente dell'app: non si scarica (la riscriverei perdendo ciò che questa versione non conosce) */
   const lu=r.id==='roster'?S.ru||0:(S.games.find(x=>syGid(x.id)===r.id)||{u:SY.del[r.id]||0}).u||0;
   if(!force&&lu>r.u)return;   /* è stato modificato qui mentre si scaricava: resta com'è e verrà inviato */
   if(r.id==='roster'){if(r.deleted||!r.data)return;const d=syCleanRoster(r.data);if(syKeepPhotos(d.list,S.roster))photosKept=true;S.roster=d.list;S.events=d.ev;S.teams=d.tm;S.ru=r.u;SY.known.roster=r.u;n++;return}
@@ -133,6 +134,7 @@ async function syConflicts(ids,R){const out=[],need=[];
  const rows={};if(need.length)(await syFetch(need)).forEach(r=>{rows[r.id]=r});
  let aligned=false;
  ids.forEach(id=>{if(out.some(x=>x.id===id))return;
+  if(rows[id]&&docNewer(rows[id].data)){SY.newer[id]=R[id].u;return}   /* online c'è una versione più recente dell'app: nessuna scelta da proporre, non si tocca niente */
   const d=syDoc(id),rdel=R[id].del,r=rows[id];if(!d)return;
   if(!d.deleted&&!rdel&&r&&syCanon(id,d.data)!==null&&syCanon(id,d.data)===syCanon(id,r.data)){   /* stesso contenuto: basta allineare la versione */
    if(id==='roster')S.ru=R[id].u;else{const g=S.games.find(x=>syGid(x.id)===id);if(g)g.u=R[id].u}
@@ -153,6 +155,7 @@ export async function syResolve(id,choice){
  try{
   const r=(await syFetch([id]))[0];
   if(!r||+r.u!==c.r.u){SY.conf=SY.conf.filter(x=>x.id!==id);return 'changed'}
+  if(!r.deleted&&docNewer(r.data)){SY.conf=SY.conf.filter(x=>x.id!==id);SY.newer[id]=+r.u;return 'newer'}   /* né «mia» né «online»: scritto da una versione più recente */
   await syBackupFirst('Prima di risolvere un conflitto');
   SY.known[id]=+r.u;                               /* da qui sappiamo com'è online: ciò che si sceglie sta «sopra» */
   const g=id==='roster'?null:S.games.find(x=>syGid(x.id)===id);
@@ -182,6 +185,10 @@ async function syFull(){
    UI.SHEET={k:'sylink',lock:1};syRender();return 'ask'}
   SY.linked=true;syOwnerSet()}
  const plan=syPlan(L,R,SY.known);
+ Object.keys(SY.newer).forEach(id=>{if(!R[id]||R[id].u!==SY.newer[id])delete SY.newer[id]});   /* se online è cambiato di nuovo si ricontrolla */
+ ['pull','push','conf'].forEach(k=>{plan[k]=plan[k].filter(id=>SY.newer[id]==null)});   /* documenti di una versione più recente: né scaricati né sovrascritti */
+ { const risky=plan.push.filter(id=>R[id]&&!R[id].del&&SY.known[id]==null);   /* mai allineati e già online: prima di sovrascrivere si guarda chi li ha scritti */
+   if(risky.length){(await syFetch(risky)).forEach(r=>{if(!r.deleted&&docNewer(r.data))SY.newer[r.id]=+r.u});plan.push=plan.push.filter(id=>SY.newer[id]==null)} }
  plan.same.forEach(id=>{SY.known[id]=R[id].u;if(L[id]&&L[id].del&&R[id].del)SY.del[id]=R[id].u});
  Object.keys(L).forEach(id=>{if(L[id].del&&!R[id])SY.known[id]=L[id].u});   /* eliminata qui una partita che online non c'è mai stata: niente da inviare, non è "in attesa" */
  SY.conf=plan.conf.length?await syConflicts(plan.conf,R):[];
@@ -192,7 +199,8 @@ async function syFull(){
  return again?'again':'ok'}
 /* le due possibilità del primo collegamento che non buttano via niente */
 const syRosterJoin=async()=>{const r=(await syFetch(['roster']))[0];
- if(r&&r.data&&!r.deleted){syUnion(syCleanRoster(r.data));S.ru=Math.max(syNextU(S.ru,'roster'),(+r.u||0)+1)}}   /* l'unione è la versione più recente: viene inviata */
+ if(r&&r.data&&!r.deleted&&docNewer(r.data))SY.newer.roster=+r.u;   /* rosa online di una versione più recente: non la tocco */
+ else if(r&&r.data&&!r.deleted){syUnion(syCleanRoster(r.data));S.ru=Math.max(syNextU(S.ru,'roster'),(+r.u||0)+1)}}   /* l'unione è la versione più recente: viene inviata */
 /* primo collegamento, scelta «Unisci»/«Collega»: prima una copia; rosa/eventi/squadre si uniscono per id (non vince una parte sola), poi il giro normale */
 export async function syLinkMerge(){
  await syBackupFirst('Prima del primo collegamento online');
@@ -211,7 +219,7 @@ export async function syLinkNew(){
  const keep={};Object.keys(S).forEach(k=>{if(!SYDATA.includes(k))keep[k]=S[k]});
  setS(Object.assign(keep,{roster:[],games:[],events:[],teams:[],exc:[],dels:[],evId:null,gid:null,nf:null,tab:'home'}));
  normS();UI.P=null;UI.CFM=null;UI.MENU=null;
- SY.linked=true;SY.ask=null;SY.known={};SY.del={};SY.conf=[];syOwnerSet();if(UI.SHEET&&UI.SHEET.k==='sylink')UI.SHEET=null;
+ SY.linked=true;SY.ask=null;SY.known={};SY.newer={};SY.del={};SY.conf=[];syOwnerSet();if(UI.SHEET&&UI.SHEET.k==='sylink')UI.SHEET=null;
  lsRebuild();persistLocal();archSched();sySave();return true}
 
 /* ---- quando e come ---- */

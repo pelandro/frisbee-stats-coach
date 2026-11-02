@@ -81,5 +81,7 @@ export const SYS = {
   cloud: 'off',
   APPVER: '',
   BUILD: '',
-  IMP: null
+  IMP: null,
+  NEWER: null,   /* {schema, raw}: l'archivio di questo telefono è stato scritto da una versione più recente dell'app: non si scrive (vedi 03-stato-dati.js) */
+  upd: ''        /* aggiornamento dell'app: '' · 'checking' · 'ready' (versione nuova pronta, si applica alla ricarica) · 'none' (già aggiornata) · 'err' */
 };

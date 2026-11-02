@@ -1,11 +1,11 @@
 import {UI} from './00a-stato.js';
-import {offA} from './01-util.js';
+import {esc, offA} from './01-util.js';
 import {evs, locked, poss, sc, typ} from './05-helper-partita.js';
 import {score, selType} from './06-regole-partita.js';
 import {chips, evText} from './08-vista-home.js';
 import {startLine} from './16-aggregati-linee.js';
 import {finishedHtml} from './23-vista-partita-finita.js';
-import {mixCard, mxOk, needN} from './24-regole-mixed.js';
+import {lineState, mixCard, mxOk, needN} from './24-regole-mixed.js';
 import {recapSection} from './25-vista-recap.js';
 import {zoneBar} from './26-filtri.js';
 import {lineup} from './28-vista-linea.js';
@@ -26,7 +26,8 @@ export function gameHtml(g){
    stL=g.sel.length!==needN(g)?'Servono '+needN(g)+' giocatori ('+g.sel.length+'/'+needN(g)+')':!mxOk(g).ok?'Rapporto di genere non valido':capHit?'Punteggio massimo raggiunto':!st?'Scegli se si inizia in attacco o in difesa':'Inizia meta';
   const lp=n?g.points[n-1]:null,lastL=lp?(lp.field&&lp.field.length?lp.field:startLine(lp)).filter(id=>g.roster.some(p=>p.id===id)):[],same=lastL.length===g.sel.length&&lastL.every(id=>g.sel.includes(id));
   const lq=(lastL.length&&!same)||g.sel.length?`<div class="chips lnq">${lastL.length&&!same?`<button class="chip" data-a="sellast">🔄 Stessa linea della meta ${n}</button>`:''}${g.sel.length?`<button class="chip alt" data-a="selclr">✕ Svuota</button>`:''}</div>`:'';
-  h+=`${capHit?`<div class="card"><b>Punteggio massimo raggiunto (${g.cap||15})</b><div class="mu">La partita è finita. Se hai sbagliato qualcosa, usa Annulla qui sotto.</div><button class="big pri mt12" data-a="endg">Termina partita</button></div>`:''}<div class="card"><b>${n?'Prossima meta':'Inizio partita'}: si parte in</b>${n?`<div class="mu">${hh?'Half: possesso cambiato':sc(g.points[n-1])?(g.cont?'Avete segnato: il disco resta a terra e lo raccoglie l\u2019avversario (continuous play), si parte in difesa':'Avete segnato: tirate voi il pull, si parte in difesa'):(g.cont?'Hanno segnato: raccogliete voi il disco a terra (continuous play), si parte in attacco':'Hanno segnato: si parte in attacco')}</div>`:''}<div class="row segc mt8"><button data-a="typ" data-v="O"${offA(n&&wTyp,st==='O'?'on':'')}>🏃 Attacco</button><button data-a="typ" data-v="D"${offA(n&&wTyp,st==='D'?'on':'')}>🛡 Difesa</button></div>${n&&g.half==null?'<button data-a="half" class="mt8 w100">Segna half (cambio possesso)</button>':''}${hh?'<button data-a="half" class="mt8 w100">Annulla half</button>':''}</div>
+  const ls=lineState(g),rdy=!n&&!g.t0?`<div class="card nfrdy ${ls.ready?'ok':'warn'}" role="status"><b>${ls.ready?'✓ Partita pronta':'Partita creata'}</b><div class="mu fs13 mt4">${ls.ready?'Formazione '+ls.have+'/'+ls.need+' · si parte in '+(st==='O'?'attacco':'difesa')+'. Tocca «Inizia meta».':esc(ls.items.length?ls.items.join(' · ').replace(/^./,c=>c.toUpperCase())+'.':'Scegli la linea della prima meta.')}</div></div>`:'';   /* creata = configurazione salvata · pronta = formazione valida per iniziare (stesse regole di «Inizia meta») */
+  h+=`${rdy}${capHit?`<div class="card"><b>Punteggio massimo raggiunto (${g.cap||15})</b><div class="mu">La partita è finita. Se hai sbagliato qualcosa, usa Annulla qui sotto.</div><button class="big pri mt12" data-a="endg">Termina partita</button></div>`:''}<div class="card"><b>${n?'Prossima meta':'Inizio partita'}: si parte in</b>${n?`<div class="mu">${hh?'Half: possesso cambiato':sc(g.points[n-1])?(g.cont?'Avete segnato: il disco resta a terra e lo raccoglie l\u2019avversario (continuous play), si parte in difesa':'Avete segnato: tirate voi il pull, si parte in difesa'):(g.cont?'Hanno segnato: raccogliete voi il disco a terra (continuous play), si parte in attacco':'Hanno segnato: si parte in attacco')}</div>`:''}<div class="row segc mt8"><button data-a="typ" data-v="O" aria-pressed="${st==='O'}"${offA(n&&wTyp,st==='O'?'on':'')}>🏃 Attacco</button><button data-a="typ" data-v="D" aria-pressed="${st==='D'}"${offA(n&&wTyp,st==='D'?'on':'')}>🛡 Difesa</button></div>${n&&g.half==null?'<button data-a="half" class="mt8 w100">Segna half (cambio possesso)</button>':''}${hh?'<button data-a="half" class="mt8 w100">Annulla half</button>':''}</div>
   <h2>Meta ${n+1}: chi gioca? (${g.sel.length}/${needN(g)})</h2>${lq}${UI.msg?`<p class="red">${UI.msg}</p>`:''}${mixCard(g)}${lineup(g,st)}
   <div style="height:10px"></div><button data-a="start"${offA(stOk?'':stL,'big pri stick')}>${stL}</button>`;
  }else{

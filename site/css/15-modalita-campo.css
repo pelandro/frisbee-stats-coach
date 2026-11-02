@@ -38,3 +38,9 @@
 :root[data-tz] .hit{flex-wrap:wrap;white-space:normal;row-gap:2px;overflow:visible}
 :root[data-tz] .row>button,:root[data-tz] .grid>button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 :root[data-tz] .hscore{flex:none}
+/* M3: i pulsanti «stesi» (nome della partita, intestazioni e nomi nelle tabelle) e le righe-pulsante non prendono il riquadro dei pulsanti normali */
+:root[data-hc="1"] button.stx{min-height:0;border:0;font-weight:inherit}
+:root[data-hc="1"] button.li{min-height:58px;border:0;border-bottom:1px solid var(--bd);font-weight:inherit}
+:root[data-hc="1"] button.li:last-child{border-bottom:0}
+:root[data-hc="1"] button.pinl{min-height:0;font-weight:inherit}
+:root[data-hc="1"] button.fhb{min-height:44px;border:0;font-weight:inherit}

@@ -45,8 +45,10 @@ export function trkTeamHtml(T) {
 
 /* tabella dei passaggi per giocatore: ogni colonna si può usare per riordinare (UI.SORTP, stesso gesto della tabella delle avanzate); di base per tocchi. Il valore per ordinare e quello mostrato coincidono: «–» (nessun dato) va sempre in fondo */
 const rat = (a, b) => b > 0 ? a / b : null;
+/* nome esteso delle colonne abbreviate (tooltip e nome per VoiceOver) */
+const PCOLN = { mp: 'Mete con passaggi registrati', tc: 'Ricezioni più riprese del disco', uso: 'Quota dei tocchi della squadra', lt: 'Lanci completati su tentati', cmp: 'Lanci completati', rc: 'Ricezioni', rd: 'Lanci diretti a lui non presi', pre: 'Ricezioni su ricezioni più drop', sa: 'Assist secondari', hn: 'Huck completati su tentati', adv: 'Avanzamento medio dei lanci completati', mtl: 'Metri guadagnati con i lanci', mtr: 'Metri guadagnati con le ricezioni', mtt: 'Metri totali' };
 const PCOL = [
-  ['name', 'Giocatore', x => nm(x.id), x => `<td data-a='pl' data-v='${esc(x.id)}' class='pname'>${esc(nm(x.id))}</td>`],
+  ['name', 'Giocatore', x => nm(x.id), x => `<td class='pname'><button class='stx tdb' data-a='pl' data-v='${esc(x.id)}'>${esc(nm(x.id))}</button></td>`],
   ['mp', 'Mete reg.', x => x.mp, x => x.mp], ['tc', 'Tocchi', x => x.tc, x => x.tc], ['uso', 'Uso', x => rat(x.tc, x.tcT), x => vPc(x.tc, x.tcT)],
   ['lt', 'Lanci', x => x.lt, x => x.lc + '/' + x.lt], ['cmp', 'Compl.', x => rat(x.lc, x.lt), x => vPc(x.lc, x.lt)],
   ['rc', 'Ric.', x => x.rc, x => x.rc], ['rd', 'Drop', x => x.rd, x => x.rd], ['pre', 'Presa', x => rat(x.rc, x.rc + x.rd), x => vPc(x.rc, x.rc + x.rd)],
@@ -65,7 +67,7 @@ export function trkPlayersHtml(P) {
     if (u == null || w == null) return u == null && w == null ? 0 : u == null ? 1 : -1;   /* senza dato: sempre in fondo, qualunque sia il verso */
     return (typeof u === 'string' ? u.localeCompare(w) : u - w) * S0.d;
   });
-  const th = PCOL.map(c => `<th data-a='sort' data-v='p:${c[0]}' class='${S0.k === c[0] ? 'sorted' : ''}'>${c[1]}${S0.k === c[0] ? (S0.d > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('');
+  const th = PCOL.map(c => `<th class='thc${S0.k === c[0] ? ' sorted' : ''}'${S0.k === c[0] ? ` aria-sort='${S0.d > 0 ? 'ascending' : 'descending'}'` : ''}><button class='stx tdb' data-a='sort' data-v='p:${c[0]}'${PCOLN[c[0]] ? ` title='${PCOLN[c[0]]}' aria-label='${c[1]}: ${PCOLN[c[0]]}'` : ''}>${c[1]}${S0.k === c[0] ? (S0.d > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('');
   const tr = x => '<tr>' + PCOL.map((c, i) => { const v = c[3](x); return i ? `<td${S0.k === c[0] ? " class='sorted'" : ''}>${v}</td>` : v; }).join('') + '</tr>';
   return `<div class='card wrap pw' style='padding:6px 10px'><table class='ptab'><tr>${th}</tr>${rows.map(tr).join('')}</table></div>`;
 }

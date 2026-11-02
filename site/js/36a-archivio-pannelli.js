@@ -4,6 +4,7 @@ import {saveFile} from './00-piattaforma-file.js';
 import {esc} from './01-util.js';
 import {fieldControls} from './26-filtri.js';
 import {SY} from './34b-sync-rete.js';
+import {svDetails, svList, updLine} from './34-persistenza-cloud.js';
 import {windConsent} from './38b-vento.js';
 import {persistLocal} from './02a-archivio-base.js';
 import {ARCH, archEmpty, archList, archLoadJson, archResume, archSnapshot} from './02b-archivio-copie.js';
@@ -12,6 +13,7 @@ import {save} from './05-helper-partita.js';
 import {toast} from './21-avvisi.js';
 import {render} from './32-render.js';
 import {lsRebuild} from './34-persistenza-cloud.js';
+import {svLevel} from './02b-archivio-copie.js';
 import {sySheetHtml} from './36b-sync-pannelli.js';
 
 export const archWhen=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())};
@@ -28,6 +30,13 @@ export function sheetHtml(){const sh=UI.SHEET;if(!sh)return '';
  if(sh.k==='rcvn'){const o=ARCH.offer||{};
   return cfmSheet('Dati più recenti trovati',`L'ultima volta la memoria del telefono non è riuscita a salvare. Nelle copie automatiche ci sono dati più recenti di quelli che si leggono ora: <b>${archWhen(o.t)}</b>, ${archCount(o)}.`,
    {back:'rcvno',html:`<button class="big cfa ok" data-a="rcvidb">Usa i dati più recenti</button><button class="big cfc" data-a="rcvskip">Tieni quelli del telefono</button>`})}
+ if(sh.k==='svd'){const L=svList(),rows=svDetails().map(([k,v])=>`<div class="kvr"><span>${esc(k)}</span><span class="mu">${esc(v)}</span></div>`).join('');
+  const bad=svLevel()!=='ok'||L.some(x=>x.k!=='info'),ul=updLine();
+  return cfmSheet('Salvataggio e dati',bad?'Questo è lo stato dei salvataggi. Finché c’è un problema l’avviso resta visibile.':'Tutto a posto: i dati si salvano sul telefono a ogni tocco.',
+   {back:'shx',html:`<div class="kvl mt8">${rows}</div>${ul?`<div class="mu fs13 mt8" role="status">${esc(ul)}</div>`:''}<div class="grid g1 mt12">${svLevel()!=='ok'?'<button class="big cfa ok" data-a="svretry">Riprova a salvare</button>':''}<button class="big cfc" data-a="bkdl">⬇ Scarica backup</button>${SYS.NEWER||(SY.newer&&Object.keys(SY.newer).length)?'<button class="big cfc" data-a="updchk">Controlla aggiornamenti</button>':''}${SYS.upd==='ready'?'<button class="big cfc" data-a="updgo">Ricarica l’app</button>':''}<button class="big cfc" data-a="shx">Chiudi</button></div>`})}
+ if(sh.k==='schnew'){const ul=updLine();
+  return cfmSheet('Dati di una versione più recente','Su questo telefono ci sono dati salvati da una versione <b>più recente</b> dell’app (schema '+SYS.NEWER.schema+(SYS.NEWER.rv?', registrazione avanzata v'+SYS.NEWER.rv:'')+'). Per non rovinarli <b>non li modifico e non li salvo</b>. Aggiorna l’app per usarli.'+(ul?'<br><span class="mu fs13" role="status">'+esc(ul)+'</span>':''),
+   {back:'noop',html:`<button class="big cfa ok" data-a="updchk">Aggiorna l’app</button>${SYS.upd==='ready'?'<button class="big cfc" data-a="updgo">Ricarica l’app</button>':''}<button class="big cfc" data-a="bkdl">⬇ Scarica i dati (copia intatta)</button><button class="big cfc" data-a="newro">Continua senza salvare (solo consultazione)</button>`})}
  if(sh.k==='acok'){const who=SY.owner?esc(SY.owner.email||'Account'):'Dati senza account',n=S.games.length,r=S.roster.length;
   return cfmSheet('Hai cambiato account',`Ora sei su <b>${who}</b>.<br>${n} ${n===1?'partita':'partite'} · ${r} ${r===1?'giocatore':'giocatori'}.<br><span class="mu fs13">${SY.sess?'La sincronizzazione è attiva su questo account.':SY.owner?'Per sincronizzare devi accedere.':'Questi dati non sono collegati a nessun account.'}</span>`,{back:'shx',html:'<button class="big cfa ok" data-a="shx">OK</button>'})}
  if(sh.k==='wind'){const c=windConsent();return cfmSheet(c.title,c.msg,{back:'shx',html:'<button class="big cfa ok" data-a="wd_go">Continua</button><button class="big cfc" data-a="shx">Annulla</button>'})}
@@ -48,7 +57,7 @@ export function sheetHtml(){const sh=UI.SHEET;if(!sh)return '';
 export function recoverNew(){SYS.RECOVER=null;SYS.SAVELOCK=false;UI.SHEET=null;S.tab='home';S.gid=null;persistLocal();archResume();toast('Ho ricominciato da zero: i dati illeggibili restano conservati')}
 /* chiamata dentro al tocco dell'utente (requisito del foglio di condivisione di iOS) */
 export function recoverRaw(){if(!SYS.RECOVER)return;
- saveFile('frisbee-dati-illeggibili-'+new Date().toISOString().slice(0,10)+'.json',new Blob([SYS.RECOVER.raw],{type:'application/json'})).then(r=>toast(r.status==='declined'?'Download annullato':'Copia pronta ✓'),()=>toast('Non sono riuscito a salvare la copia'))}
+ saveFile('frisbee-dati-illeggibili-'+new Date().toISOString().slice(0,10)+'.json',new Blob([SYS.RECOVER.raw],{type:'application/json'})).then(r=>toast(r.status==='declined'?'Download annullato':'Copia pronta ✓'),()=>toast('Non sono riuscito a salvare la copia',{err:1}))}
 /* "Parti da zero" (telefono vuoto) o "Tieni quelli del telefono" (dati più recenti nella copia): la copia non si usa ma resta fra le copie
    "di sicurezza", che non scadono con la routine */
 export function recoverSkip(){const o=ARCH.offer,k=ARCH.offerK;UI.SHEET=null;SYS.SAVELOCK=false;
