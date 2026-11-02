@@ -2,9 +2,17 @@ import {S, setS, SYS, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {fmtTmax} from './01a-formati.js';
 import {KEY_STATE, SCHEMA, storedQuarantine, storedRead, storedSafetyCopy} from './02a-archivio-base.js';
-import {trkNormG, trkNormP} from './27a-avanzata-modello.js';
+import {TRK_RV, trkNormG, trkNormP} from './27a-avanzata-modello.js';
 function normP(p){p.players=Array.isArray(p.players)?p.players.filter(Boolean):[];p.field=Array.isArray(p.field)?p.field.filter(Boolean):p.players.slice();p.events=Array.isArray(p.events)?p.events.filter(e=>e&&typeof e==='object'&&e.t):[];if(p.type!=='O'&&p.type!=='D')p.type='O';if(p.marks&&typeof p.marks!=='object')delete p.marks;return trkNormP(p)}
 /* vento facoltativo della partita (vedi 38b-vento.js): forma valida o null; qui perché il caricamento dei dati non deve dipendere dalle viste */
+/* COMPATIBILITÀ FRA VERSIONI. Dati scritti da una versione PIÙ RECENTE dell'app (schema più alto, o partite avanzate con una versione di registrazione più alta) non si possono
+   leggere e riscrivere senza rischiare di perdere ciò che questa versione non conosce: si rilevano PRIMA di qualunque scrittura. null = compatibili. */
+export const newerThanApp=o=>{if(!o||typeof o!=='object')return null;
+ if(+o.schema>SCHEMA)return{schema:+o.schema,rv:0};
+ const g=(Array.isArray(o.games)?o.games:[]).find(x=>x&&+x.rv>TRK_RV);
+ return g?{schema:SCHEMA,rv:+g.rv}:null};
+/* un documento scaricato o importato (partita o rosa) scritto da una versione più recente: `sch` = schema di chi l'ha scritto (messo dalla sincronizzazione), `rv` = versione della registrazione avanzata */
+export const docNewer=d=>!!d&&typeof d==='object'&&(+d.sch>SCHEMA||+d.rv>TRK_RV);
 export const windOk=w=>!!w&&typeof w==='object'&&isFinite(w.s)&&w.s>=0&&w.s<=200;
 export function windNorm(w){if(!windOk(w))return null;const o={s:Math.round(w.s)};if(w.d!=null&&isFinite(w.d))o.d=((Math.round(w.d)%360)+360)%360;o.src=w.src==='o'?'o':'m';if(w.t!=null&&isFinite(w.t)&&w.t>0)o.t=Math.round(w.t);return o}
 function normG(g){if(!g||typeof g!=='object'||!g.id)return null;
@@ -42,9 +50,10 @@ let preV;   /* versione dei dati letti, prima di qualunque migrazione */
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init03(){
 {const st=storedRead();SYS.BOOTST=st.status;
-if(st.status==='corrupt'){SYS.RECOVER={raw:st.raw,key:storedQuarantine(st.raw),err:st.err};SYS.SAVELOCK=true}   /* illeggibile: non si sovrascrive */
+if(st.status==='corrupt'){SYS.RECOVER={raw:st.raw,key:storedQuarantine(st.raw),err:st.err};SYS.SAVELOCK=true}
 else try{
- if(st.status==='ok')setS(Object.assign(S,st.state));
+ if(st.status==='ok'){const nw=newerThanApp(st.state);if(nw){SYS.NEWER={schema:nw.schema,rv:nw.rv,raw:localStorage.getItem(KEY_STATE)};SYS.SAVELOCK=true}   /* scritto da una versione più recente: si legge ma non si riscrive niente, nemmeno migrando */
+  setS(Object.assign(S,st.state))}
  else{const o=JSON.parse(localStorage.getItem('ult-stats')||'null');
   if(o){S.roster=o.roster||[];
    const mg=(x,k)=>({id:x.id||'g'+Date.now()+k,name:x.name||'Partita',date:x.date||'',roster:x.roster||o.roster||[],first:x.first||'O',half:x.half==null?null:x.half,ov:null,sel:[],points:(x.points||[]).map(p=>Object.assign({field:p.players},p)),cur:null,tmax:2,tos:[],t0:null,tend:1});
@@ -58,5 +67,5 @@ S.teams=S.teams||[];
 preV=S.schema||(S.tmv?2:1);
 if(!S.tmv){S.games.forEach(g=>{if(g.tmax===1)g.tmax=2});S.events.forEach(e=>{if(e.tmax===1)e.tmax=2});S.tmv=1}
 if((S.schema||0)<SCHEMA){if(S.games.length||S.roster.length){try{storedSafetyCopy('premig-v'+preV,localStorage.getItem(KEY_STATE))}catch(e){}}S.schema=SCHEMA}
-if(SYS.RECOVER)UI.SHEET={k:'rcv',lock:1};
+if(SYS.RECOVER)UI.SHEET={k:'rcv',lock:1};else if(SYS.NEWER)UI.SHEET={k:'schnew',lock:1};
 }

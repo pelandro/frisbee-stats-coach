@@ -1,5 +1,14 @@
 [app]
 <div class="lt">Impostazioni</div>
+<div class="card svb crit" role="alert">
+<b class="svt">⚠ Dati di una versione più recente dell’app: nulla viene salvato</b>
+<div class="mu fs13 mt4">Aggiorna l’app per usarli. Intanto puoi scaricarne una copia.</div>
+<div class="svbb mt8">
+<button class="chip" data-a="updchk">Aggiorna l’app</button>
+<button class="chip" data-a="bkdl">Scarica i dati</button>
+<button class="chip alt" data-a="svd">Dettagli</button>
+</div>
+</div>
 <h2>Aspetto</h2>
 <div class="card">
 <div class="pch">
@@ -49,11 +58,11 @@
 </div>
 <h2>Salvataggio</h2>
 <div class="card">
-<div class="sst">⚠ Nessun salvataggio attivo: scarica un backup</div>
+<div class="sst">Dati salvati sul telefono</div>
 <div class="kvl">
 <div class="kvr">
 <span>Memoria del telefono</span>
-<span>non disponibile</span>
+<span>attiva · protetta</span>
 </div>
 <div class="kvr">
 <span>Ultimo backup</span>
@@ -81,43 +90,43 @@
 </svg>Riprova online</button>
 </div>
 <div class="lst">
-<div class="li" data-a="bkdl" role="button" tabindex="0">
+<button class="li" data-a="bkdl">
 <span class="ico">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
 </path>
 </svg>
 </span>
-<div class="lic">
+<span class="lic">
 <b>Scarica backup</b>
 <span class="mu">Un file .json con tutti i dati, da reimportare quando vuoi</span>
-</div>
+</span>
 <span class="lir mu">
 <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M1.5 1.5l5 5-5 5">
 </path>
 </svg>
 </span>
-</div>
-<div class="li" data-a="impick" role="button" tabindex="0">
+</button>
+<button class="li" data-a="impick">
 <span class="ico">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 20V9M7 13.5l5-5 5 5M5 4h14">
 </path>
 </svg>
 </span>
-<div class="lic">
+<span class="lic">
 <b>Importa backup / PDF</b>
 <span class="mu">Ripristina da un backup o da un PDF di partita</span>
-</div>
+</span>
 <span class="lir mu">
 <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M1.5 1.5l5 5-5 5">
 </path>
 </svg>
 </span>
-</div>
-<div class="li" data-a="snaplist" role="button" tabindex="0">
+</button>
+<button class="li" data-a="snaplist">
 <span class="ico">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5">
@@ -128,17 +137,17 @@
 </path>
 </svg>
 </span>
-<div class="lic">
+<span class="lic">
 <b>Copie automatiche</b>
-<span class="mu">2 · 2,5 MB</span>
-</div>
+<span class="mu">non disponibili</span>
+</span>
 <span class="lir mu">
 <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M1.5 1.5l5 5-5 5">
 </path>
 </svg>
 </span>
-</div>
+</button>
 </div>
 </div>
 [tabs]
@@ -192,7 +201,7 @@
 <span>Impostazioni</span>
 [rep]
 
-[toast] Backup pronto ✓
+[toast] Dati di una versione più recente: non salvo niente
 [menu] 
 [body] 
 [html] 

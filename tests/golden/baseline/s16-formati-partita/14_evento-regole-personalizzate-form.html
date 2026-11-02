@@ -8,7 +8,7 @@
 <div class="hm">
 <div class="hmL">
 <div class="pinw">
-<div class="pinl" data-a="opg" data-v="g1792483200000" role="button" tabindex="0" aria-label="Riprendi la partita in corso: Beach semplice, 1 a 0">
+<button class="pinl" data-a="opg" data-v="g1792483200000" aria-label="Riprendi la partita in corso: Beach semplice, 1 a 0">
 <span class="pil">
 <span class="ldot">
 </span>Partita in corso · +3 altre</span>
@@ -20,7 +20,7 @@
 <path d="M1.5 1.5l5 5-5 5">
 </path>
 </svg>
-</div>
+</button>
 </div>
 <div class="mt8">
 <button data-a="newg" class="big pri">＋ Crea partita</button>
@@ -34,14 +34,14 @@
 <button class="lnk" data-a="open" data-v="evnew">Annulla</button>
 </div>
 <div class="row">
-<input id="en" placeholder="Nome (es. Torneo di Roma)" autocomplete="off" style="flex:3;min-width:0">
+<input id="en" aria-label="Nome del nuovo evento" placeholder="Nome (es. Torneo di Roma)" autocomplete="off" style="flex:3;min-width:0">
 <button class="pri" data-a="evadd" style="flex:none;white-space:nowrap;padding:10px 16px">＋ Crea</button>
 </div>
 <div class="mu" style="font-size:var(--fs-note);margin-top:10px">Facoltativo: le partite dell’evento partono con queste impostazioni.</div>
 <div class="mu lbm">Categoria</div>
 <div class="segc">
-<button data-a="evcat" data-v="O" class="">Open</button>
-<button data-a="evcat" data-v="M" class="">Mixed</button>
+<button data-a="evcat" data-v="O" class="" aria-pressed="false">Open</button>
+<button data-a="evcat" data-v="M" class="" aria-pressed="false">Mixed</button>
 </div>
 <div class="mu lbm">Tipo di partita</div>
 <div class="fmts">
@@ -164,9 +164,11 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1792483200000" tabindex="0" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
+<div class="card gc" data-v="g1792483200000" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
 <div class="gh">
-<b>Beach semplice</b>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1792483200000">Beach semplice</button>
+</b>
 <span class="gpill gplive" style="background:var(--livF)">IN CORSO</span>
 <button class="mre" data-a="menu" data-v="g1792483200000" aria-label="Altre azioni per Beach semplice" aria-haspopup="menu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -202,9 +204,11 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1792483200000" tabindex="0" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
+<div class="card gc" data-v="g1792483200000" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
 <div class="gh">
-<b>Personalizzata 4v4</b>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1792483200000">Personalizzata 4v4</button>
+</b>
 <span class="gpill gplive" style="background:var(--livF)">IN CORSO</span>
 <button class="mre" data-a="menu" data-v="g1792483200000" aria-label="Altre azioni per Personalizzata 4v4" aria-haspopup="menu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -240,10 +244,12 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1792483200000" tabindex="0" style="--gt:transparent;--gb:transparent">
+<div class="card gc" data-v="g1792483200000" style="--gt:transparent;--gb:transparent">
 <div class="gh">
-<b>Grass standard</b>
-<span class="gpill" style="background:var(--mu)">—</span>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1792483200000">Grass standard</button>
+</b>
+<span class="gpill" style="background:var(--mu)" title="Formazione incompleta" aria-label="Formazione incompleta: 0 giocatori su 7">0/7</span>
 <button class="mre" data-a="menu" data-v="g1792483200000" aria-label="Altre azioni per Grass standard" aria-haspopup="menu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none">
@@ -277,10 +283,12 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1792483200000" tabindex="0" style="--gt:transparent;--gb:transparent">
+<div class="card gc" data-v="g1792483200000" style="--gt:transparent;--gb:transparent">
 <div class="gh">
-<b>Grass campo piccolo</b>
-<span class="gpill" style="background:var(--mu)">—</span>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1792483200000">Grass campo piccolo</button>
+</b>
+<span class="gpill" style="background:var(--mu)" title="Formazione incompleta" aria-label="Formazione incompleta: 0 giocatori su 7">0/7</span>
 <button class="mre" data-a="menu" data-v="g1792483200000" aria-label="Altre azioni per Grass campo piccolo" aria-haspopup="menu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="5.5" cy="12" r="1.7" fill="currentColor" stroke="none">
@@ -314,9 +322,11 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1792483200000" tabindex="0" style="--gt:transparent;--gb:transparent">
+<div class="card gc" data-v="g1792483200000" style="--gt:transparent;--gb:transparent">
 <div class="gh">
-<b>Indoor avanzata</b>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1792483200000">Indoor avanzata</button>
+</b>
 <span class="gpill" style="background:var(--mu)">—</span>
 <button class="mre" data-a="menu" data-v="g1792483200000" aria-label="Altre azioni per Indoor avanzata" aria-haspopup="menu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -352,9 +362,11 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1792483200000" tabindex="0" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
+<div class="card gc" data-v="g1792483200000" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
 <div class="gh">
-<b>Indoor Roma</b>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1792483200000">Indoor Roma</button>
+</b>
 <span class="gpill gplive" style="background:var(--livF)">IN CORSO</span>
 <button class="mre" data-a="menu" data-v="g1792483200000" aria-label="Altre azioni per Indoor Roma" aria-haspopup="menu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

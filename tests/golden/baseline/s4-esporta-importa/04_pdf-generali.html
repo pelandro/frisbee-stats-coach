@@ -3,8 +3,8 @@
 <div class="card">
 <div class="mu mb6">Categoria (Open e Mixed non si mescolano mai)</div>
 <div class="row segc">
-<button data-a="cat" data-v="O" class="on">Open</button>
-<button data-a="cat" data-v="M" class="">Mixed</button>
+<button data-a="cat" data-v="O" class="on" aria-pressed="true">Open</button>
+<button data-a="cat" data-v="M" class="" aria-pressed="false">Mixed</button>
 </div>
 </div>
 <div class="card">
@@ -48,7 +48,9 @@
 <th>Clean</th>
 </tr>
 <tr>
-<td class="pname" data-a="grp" data-v="0" style="white-space:normal;min-width:84px">Senza evento<div class="mu" style="font-size:var(--fs-th);font-weight:500;color:var(--mu)">1 partita</div>
+<td class="pname" style="white-space:normal;min-width:84px">
+<button class="stx tdb" data-a="grp" data-v="0">Senza evento<span class="mu" style="display:block;font-size:var(--fs-th);font-weight:500;color:var(--mu)">1 partita</span>
+</button>
 </td>
 <td>1–0</td>
 <td>7–4</td>
@@ -57,7 +59,9 @@
 <td>75%</td>
 </tr>
 <tr>
-<td class="pname" data-a="grp" data-v="1" style="white-space:normal;min-width:84px">Torneo Roma<div class="mu" style="font-size:var(--fs-th);font-weight:500;color:var(--mu)">1 partita</div>
+<td class="pname" style="white-space:normal;min-width:84px">
+<button class="stx tdb" data-a="grp" data-v="1">Torneo Roma<span class="mu" style="display:block;font-size:var(--fs-th);font-weight:500;color:var(--mu)">1 partita</span>
+</button>
 </td>
 <td>0–0</td>
 <td>6–6</td>
@@ -83,7 +87,9 @@
 <th>Clean</th>
 </tr>
 <tr>
-<td class="pname" data-a="grp" data-v="2" style="white-space:normal;min-width:84px">Genova<div class="mu" style="font-size:var(--fs-th);font-weight:500;color:var(--mu)">7-4</div>
+<td class="pname" style="white-space:normal;min-width:84px">
+<button class="stx tdb" data-a="grp" data-v="2">Genova<span class="mu" style="display:block;font-size:var(--fs-th);font-weight:500;color:var(--mu)">7-4</span>
+</button>
 </td>
 <td>1–0</td>
 <td>7–4</td>
@@ -92,7 +98,9 @@
 <td>75%</td>
 </tr>
 <tr>
-<td class="pname" data-a="grp" data-v="3" style="white-space:normal;min-width:84px">Torino<div class="mu" style="font-size:var(--fs-th);font-weight:500;color:var(--mu)">6-6</div>
+<td class="pname" style="white-space:normal;min-width:84px">
+<button class="stx tdb" data-a="grp" data-v="3">Torino<span class="mu" style="display:block;font-size:var(--fs-th);font-weight:500;color:var(--mu)">6-6</span>
+</button>
 </td>
 <td>0–0</td>
 <td>6–6</td>
@@ -114,7 +122,16 @@
 <div class="card">
 <b>2 partite</b> · 1 vinta · 0 perse · 1 in corso<div class="mu">23 mete (11 in attacco · 12 in difesa) · ⏱ 39:55</div>
 </div>
-<h2 id="sqh">Squadra</h2>
+<h2 id="sqh" class="fh">
+<button class="fhb" data-a="fold" data-v="sqh" aria-expanded="true" aria-controls="fb-sqh">
+<span>Squadra</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-sqh" class="fb">
 <div class="card">
 <div class="mini nomt">
 <div>
@@ -147,29 +164,71 @@
 </div>
 </div>
 </div>
-<h2 id="plh">Per giocatore</h2>
+</div>
+<h2 id="plh" class="fh">
+<button class="fhb" data-a="fold" data-v="plh" aria-expanded="true" aria-controls="fb-plh">
+<span>Per giocatore</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-plh" class="fb">
 <div class="card wrap pw" style="padding:6px 10px">
 <table class="ptab">
 <tbody>
 <tr>
-<th data-a="sort" data-v="name" class="">Giocatore</th>
-<th data-a="sort" data-v="pt" class="">Mete</th>
-<th data-a="sort" data-v="pa" class="">M.Att</th>
-<th data-a="sort" data-v="pd" class="">M.Dif</th>
-<th data-a="sort" data-v="g" class="">Goal</th>
-<th data-a="sort" data-v="a" class="">Ass</th>
-<th data-a="sort" data-v="ga" class="">G+A</th>
-<th data-a="sort" data-v="gam" class="">G+A/meta</th>
-<th data-a="sort" data-v="pm" class="">+/−</th>
-<th data-a="sort" data-v="to" class="">TO</th>
-<th data-a="sort" data-v="df" class="">Dif</th>
-<th data-a="sort" data-v="st" class="">⭐</th>
-<th data-a="sort" data-v="sk" class="">💀</th>
-<th data-a="sort" data-v="pl" class="">Pull</th>
-<th data-a="sort" data-v="mpg" class="">Mete/partita</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="name">Giocatore</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pt" title="Mete giocate" aria-label="Mete: Mete giocate">Mete</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pa" title="Mete giocate partendo in attacco" aria-label="M.Att: Mete giocate partendo in attacco">M.Att</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pd" title="Mete giocate partendo in difesa" aria-label="M.Dif: Mete giocate partendo in difesa">M.Dif</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="g">Goal</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="a" title="Assist" aria-label="Ass: Assist">Ass</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="ga" title="Goal più assist" aria-label="G+A: Goal più assist">G+A</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="gam" title="Goal più assist per meta giocata" aria-label="G+A/meta: Goal più assist per meta giocata">G+A/meta</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pm" title="Goal + assist + difese − turnover" aria-label="+/−: Goal + assist + difese − turnover">+/−</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="to" title="Turnover" aria-label="TO: Turnover">TO</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="df" title="Difese" aria-label="Dif: Difese">Dif</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="st" title="Giocate spettacolari" aria-label="⭐: Giocate spettacolari">⭐</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="sk" title="Dio porco" aria-label="💀: Dio porco">💀</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pl" title="Pull dentro su totali" aria-label="Pull: Pull dentro su totali">Pull</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="mpg" title="Mete giocate per partita" aria-label="Mete/partita: Mete giocate per partita">Mete/partita</button>
+</th>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1" class="pname">#1 Anna</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1">#1 Anna</button>
+</td>
 <td>22</td>
 <td>11</td>
 <td>11</td>
@@ -186,7 +245,9 @@
 <td>11,0</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p2" class="pname">#2 Bruno</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p2">#2 Bruno</button>
+</td>
 <td>15</td>
 <td>7</td>
 <td>8</td>
@@ -203,7 +264,9 @@
 <td>7,5</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p3" class="pname">#3 Carla</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p3">#3 Carla</button>
+</td>
 <td>20</td>
 <td>9</td>
 <td>11</td>
@@ -220,7 +283,9 @@
 <td>10,0</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p4" class="pname">#4 Dario</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p4">#4 Dario</button>
+</td>
 <td>23</td>
 <td>11</td>
 <td>12</td>
@@ -237,7 +302,9 @@
 <td>11,5</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p5" class="pname">#5 Elena</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p5">#5 Elena</button>
+</td>
 <td>21</td>
 <td>10</td>
 <td>11</td>
@@ -254,7 +321,9 @@
 <td>10,5</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p6" class="pname">#6 Fabio</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p6">#6 Fabio</button>
+</td>
 <td>23</td>
 <td>11</td>
 <td>12</td>
@@ -271,7 +340,9 @@
 <td>11,5</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p7" class="pname">#7 Giulia</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p7">#7 Giulia</button>
+</td>
 <td>7</td>
 <td>4</td>
 <td>3</td>
@@ -288,7 +359,9 @@
 <td>7,0</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p8" class="pname">#8 Hugo</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p8">#8 Hugo</button>
+</td>
 <td>8</td>
 <td>4</td>
 <td>4</td>
@@ -321,7 +394,7 @@
 </path>
 </svg>
 </button>
-<span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
+<span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda · scorri di lato per le altre colonne</span>
 </div>
 <div class="card">
 <div class="swr">
@@ -333,6 +406,7 @@
 <i>
 </i>
 </button>
+</div>
 </div>
 </div>
 <h2 id="lnh">Combinazioni di linea</h2>
@@ -357,7 +431,16 @@
 </svg>
 </button>
 </div>
-<h2 id="exh">Esporta</h2>
+<h2 id="exh" class="fh">
+<button class="fhb" data-a="fold" data-v="exh" aria-expanded="true" aria-controls="fb-exh">
+<span>Esporta</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-exh" class="fb">
 <div class="card">
 <button class="big pri" data-a="pdf" data-v="all">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -372,6 +455,7 @@
 <circle cx="12" cy="12" r="3">
 </circle>
 </svg>Anteprima e copia</button>
+</div>
 </div>
 </div>
 [tabs]

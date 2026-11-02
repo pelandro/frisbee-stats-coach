@@ -1,5 +1,6 @@
 // S10 — La memoria del telefono smette di salvare (spazio pieno) mentre le copie automatiche (IndexedDB vero) continuano:
 // avviso, backup ancora possibile, e alla riapertura la proposta di usare i dati più recenti. Solo app.
+import assert from 'node:assert/strict';
 import { makeRoster, makeState, genGame, gid, BASE_TS } from '../../fixtures/builders.mjs';
 
 const roster = makeRoster(8);
@@ -29,6 +30,12 @@ export default {
 
     // la memoria del telefono si riempie: l'app avvisa, ma i dati restano nella copia
     await fillUp(h); await addPlayer(h, 'Nuova'); await h.snap('avviso-nessun-salvataggio');
+    // errore temporaneo: durante la registrazione niente allarmi; dopo i nuovi tentativi (≈10 s) l'avviso resta, e dice che le copie ci sono
+    assert.equal(await h.page.evaluate(() => svLevel()), 'retry'); assert.equal(await h.has('.svb'), false);
+    await h.tick(12000); await flush(h);
+    assert.equal(await h.page.evaluate(() => svLevel()), 'copies'); assert.equal(await h.has('.svb.warn'), true); await h.snap('avviso-persistente-con-copie');
+    await h.act('svd'); assert.match(await h.page.evaluate(() => document.querySelector('.sheet').innerText), /Memoria del telefono[\s\S]*non salva \(ci sono le copie automatiche\)[\s\S]*Copie automatiche/); await h.snap('dettagli-salvataggio');
+    await h.act('svretry'); assert.equal(await h.page.evaluate(() => svLevel()), 'copies'); await h.act('shx');   // riprova: la memoria è ancora piena, l'avviso resta
     await h.act('tab', 'set'); await h.act('savenow'); await h.snap('salva-ora-non-riesce');
     await h.act('bkdl'); await h.tick(300); await h.snap('backup-ancora-possibile');
     await flush(h); await h.snap('copia-aggiornata-' + await info(h));

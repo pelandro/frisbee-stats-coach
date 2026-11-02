@@ -17,7 +17,9 @@ import {DRAFT} from './26-filtri.js';
 import {fixP} from './29-regole-varie.js';
 import {ICN, iconize} from './30-icone-navigazione.js';
 import {animUi, gelMove, haptic, numFx, RM} from './31-effetti.js';
-import {lookCard, saveCard} from './34-persistenza-cloud.js';
+import {lookCard, saveCard, svAlerts} from './34-persistenza-cloud.js';
+import {SV} from './02a-archivio-base.js';
+import {toast} from './21-avvisi.js';
 import {sheetHtml} from './36a-archivio-pannelli.js';
 import {editHtml, playerHtml} from './37-vista-modifica.js';
 export const typing=()=>{const ae=document.activeElement;return !!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='file'&&ae.closest&&ae.closest('#app'))};
@@ -27,11 +29,21 @@ export function shakeEl(el){if(RM()||!el.animate)return;const x=4;try{el.animate
 let RSK='';
 /* confronta il nodo attuale con quello nuovo: uguali = non si tocca; stessa forma (stesso tag, stessi attributi, stesso numero di figli) = si scende nei figli; altrimenti si sostituisce il solo nodo.
    Così, per esempio, aprendo una mappa si cambia solo la sua scheda: le altre restano com'erano (e con loro le dimensioni già calcolate da content-visibility, che altrimenti fanno «saltare» la pagina) */
+/* la classe «scl» (tabella scorsa di lato) la mette lo scorrimento, non la vista: non conta come differenza, così una tabella scorsa non torna a sinistra a ogni ridisegno */
+const clsOf=e=>(e.getAttribute('class')||'').split(/\s+/).filter(t=>t&&t!=='scl').join(' ');
 function morph(o,n){
  if(o.isEqualNode(n))return;
- if(o.nodeType===1&&n.nodeType===1&&o.nodeName===n.nodeName&&o.attributes.length===n.attributes.length&&o.childNodes.length===n.childNodes.length&&[...n.attributes].every(a=>o.getAttribute(a.name)===a.value)){
-  for(let i=o.childNodes.length-1;i>=0;i--)morph(o.childNodes[i],n.childNodes[i]);return}
+ if(o.nodeType===1&&n.nodeType===1&&o.nodeName===n.nodeName&&o.attributes.length===n.attributes.length&&[...n.attributes].every(a=>a.name==='class'?clsOf(o)===clsOf(n):o.getAttribute(a.name)===a.value)){
+  /* figli: quelli in comune si confrontano uno a uno; quelli in più si aggiungono o si tolgono in coda (così una riga che compare sotto una tabella non fa ricreare la tabella e non la riporta a sinistra) */
+  const oc=o.childNodes,nc=n.childNodes,k=Math.min(oc.length,nc.length),add=[...nc].slice(k);
+  for(let i=k-1;i>=0;i--)morph(oc[i],nc[i]);
+  while(o.childNodes.length>k)o.removeChild(o.lastChild);
+  add.forEach(x=>o.appendChild(x));return}
  o.parentNode.replaceChild(n,o)}
+/* tastiera: se il pulsante col focus è stato sostituito dal ridisegno (cambia aria-pressed/aria-expanded, quindi il nodo non è «uguale»), il focus passa al suo gemello nuovo: chi usa Tab non perde il punto */
+function focusKey(app){const a=document.activeElement;if(!a||!app.contains(a)||!a.dataset||!a.dataset.a)return null;return{a:a.dataset.a,v:a.dataset.v,i:a.dataset.i}}
+function focusBack(app,k){if(!k)return;const a=document.activeElement;if(a&&a!==document.body&&app.contains(a))return;
+ try{const sel='[data-a="'+k.a+'"]'+(k.v!=null?'[data-v="'+String(k.v).replace(/["\\]/g,'\\$&')+'"]':'')+(k.i!=null?'[data-i="'+k.i+'"]':''),el=app.querySelector(sel);if(el&&el.focus)el.focus({preventScroll:true})}catch(e){}}
 /* ridisegno mirato: a schermata invariata (e senza transizione di pagina) si sostituiscono solo i pezzi cambiati e la posizione di scorrimento resta quella di prima (le altre istruzioni di scorrimento, se ci sono, vengono dopo) */
 function paint(app,h){
  const k=[S.tab,S.gid,S.nf?1:0,S.evId,UI.ED,UI.PLY].join('|'),same=k===RSK&&!UI.NAV;RSK=k;
@@ -50,10 +62,11 @@ export function render(){
   if(ai>=0&&UI.PILL&&UI.PILL.k===tk&&UI.PILL.i!==ai&&!RM()){const p=document.getElementById('tpill');if(p)gelMove(p,100/n*UI.PILL.i,100/n,100/n*ai,100/n,'%')}
   UI.PILL=ai>=0?{k:tk,i:ai}:null}
  let h=UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml():S.tab==='set'?lookCard()+saveCard():S.tab==='all'?allHtml():homeX();
+ if(!(g&&!UI.PLY&&!S.nf))h=svAlerts(false)+h;   /* senza intestazione della partita: avvisi sui dati in cima alla pagina (nella partita stanno nell'intestazione) */
  const LT=UI.PLY?null:S.nf?'Nuova partita':g?null:S.tab==='team'?'Squadra':S.tab==='set'?'Impostazioni':S.tab==='all'?'Generali':(S.evId&&S.events.some(e=>e.id===S.evId))?null:'Partite';
  if(LT)h=(S.nf&&!UI.PLY?'<button class="back" data-a="nfx">Annulla</button>':'')+(LT==='Squadra'?`<div class="lt ltr" data-t="Squadra"><span>Squadra</span><button data-a="edm">${UI.EDM?'Fine':'Modifica'}</button></div>`:`<div class="lt">${LT}</div>`)+h;
  if(UI.P&&g)h+=pickerHtml(g);else if(UI.CFM)h+=cfmHtml();else if(UI.SHEET)h+=sheetHtml();
- const app=document.getElementById('app'),om=app.querySelector('.modal'),ob=om?[...om.querySelectorAll('.sheet .row>b')].map(x=>x.textContent):null,osh=om&&om.querySelector('.sheet'),oh=osh?osh.getBoundingClientRect().height:0;paint(app,h);UI.PENDR=false;
+ const app=document.getElementById('app'),fk=focusKey(app),om=app.querySelector('.modal'),ob=om?[...om.querySelectorAll('.sheet .row>b')].map(x=>x.textContent):null,osh=om&&om.querySelector('.sheet'),oh=osh?osh.getBoundingClientRect().height:0;paint(app,h);UI.PENDR=false;
  if(UI.NAVY!=null){const y=UI.NAVY,sm=UI.NAVSM;UI.NAVY=null;UI.NAVSM=false;window.scrollTo({top:y,behavior:sm&&!RM()?'smooth':'auto'})}
  if(om&&!app.querySelector('.modal')){om.classList.remove('in');om.classList.add('closing');const sh=om.querySelector('.sheet');if(sh)sh.classList.add('out');om.style.pointerEvents='none';om.querySelectorAll('[data-a]').forEach(x=>x.removeAttribute('data-a'));document.body.appendChild(om);setTimeout(()=>om.remove(),200)}
  const lt=app.querySelector('.lt'),nb=document.getElementById('nb');{const ttl=lt?(lt.dataset.t!=null?lt.dataset.t:lt.textContent):'',pv=lt&&lt.previousElementSibling,bk=pv&&pv.classList.contains('back')?pv:null;const ed=lt&&lt.querySelector('button[data-a=edm]');nb.innerHTML=ttl?(bk?`<button class="nbb" data-a="${bk.dataset.a}"${bk.dataset.v!=null?` data-v="${esc(bk.dataset.v)}"`:''}>${bk.innerHTML}</button>`:'')+`<span>${esc(ttl)}</span>`+(ed?`<button class="nbb nbr" data-a="edm">${esc(ed.textContent)}</button>`:''):'';nb.classList.toggle('hasb',!!(ttl&&bk));nb.classList.toggle('hasr',!!(ttl&&ed));iconize(nb)}navBar();
@@ -62,7 +75,7 @@ export function render(){
   if(Math.abs(nh-oh)>2){sh.style.overflow='hidden';const an=sh.animate([{height:oh+'px'},{height:nh+'px'}],{duration:SPR.sheetD,easing:SPR.sheet}),done=()=>{sh.style.overflow=''};an.onfinish=done;an.oncancel=done}
   sh.querySelectorAll(':scope>h3,:scope>.grid').forEach((el,j)=>el.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:MV.base,delay:j*20,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}))}
  if(md&&ob&&pk===UI.PKEY)md.querySelectorAll('.sheet .row>b').forEach((b,i)=>{if(ob[i]!=null&&ob[i]!==b.textContent)numFx(b,+ob[i],+b.textContent)});
- UI.MODAL=!!md;UI.PKEY=pk;focusSync(md,om);swRestore();
+ UI.MODAL=!!md;UI.PKEY=pk;focusSync(md,om);swRestore();if(!md)focusBack(app,fk);
  if(UI.NAV){app.classList.remove('push','pop','fade','enter','rise');void app.offsetWidth;if(UI.NAV!=='vt')app.classList.add(UI.NAV);app.classList.add('enter');if(UI.NAV==='fade')app.classList.add('rise');UI.NAV=null;UI.ENTNEW=true;clearTimeout(UI.ENT);UI.ENT=setTimeout(()=>app.classList.remove('enter','rise'),500)}else app.classList.remove('enter','rise');
  iconize(app);
  animUi(app,g);
@@ -86,6 +99,8 @@ function onScroll(){if(SCRQ)return;SCRQ=requestAnimationFrame(()=>{SCRQ=0;const 
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init32(){
+/* esito del salvataggio locale: se cambia il quadro (errore, nuovo tentativo, ripristino) la pagina si ridisegna; la conferma «ripristinato» arriva solo dopo che il testo salvato è stato riletto (vedi persistLocal) */
+SV.hook=ev=>{try{if(ev==='recovered')toast('Salvataggio ripristinato ✓');render()}catch(e){}};
 document.addEventListener('focusout',()=>{if(UI.PENDR)setTimeout(()=>{if(UI.PENDR&&!typing())render()},450)});
 addEventListener('resize',()=>{if(UI.MENU)menuClose();if(Math.abs(innerWidth-RZW)<30&&Math.abs(innerHeight-RZH)<150)return;RZW=innerWidth;RZH=innerHeight;clearTimeout(RZT);RZT=setTimeout(()=>{const ae=document.activeElement;if(document.querySelector('#app .modal')||(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))return;render()},200)});
 window.addEventListener('scroll',onScroll,{passive:true});

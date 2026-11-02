@@ -114,7 +114,8 @@ test('partita avanzata: passaggi, coordinate, id e tempi viaggiano online intatt
   const adv = Object.assign(toAvanzata(mkGame(1), { seed: 3, kmin: 1, kspan: 5 }), { u: 2000 });
   const fake = new FakeSupabase(), a = device(fake, { state: mkState(2, { games: [adv, mkGame(2)] }) }); await a.join();
   const doc = fake.userDocs('anna@esempio.it').get('g_' + adv.id);
-  assert.deepEqual(JSON.parse(JSON.stringify(doc.data)), adv);   // il servizio riceve la partita com'è: nessun campo avanzato perso (né aggiunto)
+  const sent = JSON.parse(JSON.stringify(doc.data)); assert.equal(sent.sch, 3); delete sent.sch;   // l'unica aggiunta è `sch`, lo schema di chi scrive (serve alle versioni più vecchie per non sovrascrivere)
+  assert.deepEqual(sent, adv);   // il servizio riceve la partita com'è: nessun campo avanzato perso (né aggiunto)
   const b = device(fake); await b.join();
   const got = b.S().games.find(g => g.id === adv.id); assert.deepEqual(got, adv);
   assert.equal(b.pending(), 0); const puts = fake.calls(/put_docs/).length; await b.sync(); assert.equal(fake.calls(/put_docs/).length, puts);   // scaricare non è modificare
@@ -391,6 +392,36 @@ test('PIÙ ACCOUNT: dopo «Passa a» si vede subito il cambio (foglio «Hai camb
   assert.match(a.ev('homeX()'), /Account in uso: <b>anna@esempio\.it<\/b>/);                                        // e in Partite resta scritto quale account è in uso
   const b = (await secondAccount()).a, rec = JSON.parse(b.app.store.get(slots(b)[0]));                               // Anna è uscita: serve la password
   b.ev("S.tab='set';UI.SHEET=null"); b.ev(`syUiSwitch('${rec.uid}')`); assert.equal(b.ev('SHEET.k'), 'syin');
+});
+
+test('VERSIONI DIVERSE: un documento online scritto da una versione più recente non si scarica né si sovrascrive (partita e rosa); l\'avviso resta; tornato compatibile, si sincronizza di nuovo', APP_ONLY, async () => {
+  const { fake, a, b } = await pair(); const docs = () => fake.userDocs('anna@esempio.it'), doc = () => docs().get('g_' + gid(1));
+  const nome0 = b.S().games.find(g => g.id === gid(1)).name;
+  // un altro dispositivo con l'app più nuova riscrive la partita (e la rosa) con campi che questa versione non conosce
+  const d = doc(); d.u += 5000; d.data = Object.assign({}, d.data, { sch: 99, name: 'Dal futuro', nuovoCampo: { x: 1 } });
+  const r = docs().get('roster'); r.u += 5000; r.data = Object.assign({}, r.data, { sch: 99, nuovoCampoRosa: [1, 2] });
+  await b.sync();
+  assert.equal(b.S().games.find(g => g.id === gid(1)).name, nome0);                                                            // non scaricata
+  assert.deepEqual(Object.keys(JSON.parse(b.ev('JSON.stringify(SY.newer)'))).sort(), ['g_' + gid(1), 'roster']);
+  assert.equal(b.ev('SY.conf.length'), 0);                                                                                       // nessuna «scelta» da proporre: non c'è niente da scegliere
+  const al = b.ev('svAlerts(false)'); assert.match(al, /Online ci sono dati di una versione più recente dell’app/); assert.match(al, /data-a="updchk">Aggiorna l’app/);
+  // B modifica la stessa partita e la rosa: NON va online (non si perde ciò che la versione nuova ha scritto)
+  b.edit(`${G(1)}.name='Locale'`); b.edit("S.roster.push({id:'zz',name:'Zeta'})"); await b.sync();
+  assert.equal(doc().data.name, 'Dal futuro'); assert.deepEqual(doc().data.nuovoCampo, { x: 1 }); assert.deepEqual(docs().get('roster').data.nuovoCampoRosa, [1, 2]); assert.equal(docs().get('roster').data.list.some(p => p.id === 'zz'), false);
+  assert.equal(b.S().games.find(g => g.id === gid(1)).name, 'Locale'); assert.ok(b.pending() >= 1);                             // i dati locali restano al loro posto, ancora «in attesa»
+  const gets = fake.calls(/rest\/v1\/docs\?select=id,u,deleted,data/).length; await b.sync(); assert.equal(fake.calls(/rest\/v1\/docs\?select=id,u,deleted,data/).length, gets);   // non si riscaricano a ogni giro
+  // l'altro dispositivo torna compatibile (stesso schema): se ne parla di nuovo, ora come conflitto normale (entrambi hanno cambiato)
+  delete doc().data.sch; delete docs().get('roster').data.sch; doc().u += 10; docs().get('roster').u += 10; await b.sync();   // (una riscrittura cambia anche la versione)
+  assert.equal(b.ev('Object.keys(SY.newer).length'), 0); assert.ok(conf(b).length >= 1);
+});
+
+test('VERSIONI DIVERSE: la prima volta che si collega, un documento online di una versione più recente non viene sovrascritto da quello locale', APP_ONLY, async () => {
+  const fake = new FakeSupabase(); const a = device(fake, { state: mkState(2) }); await a.join();
+  const d = fake.userDocs('anna@esempio.it').get('g_' + gid(1)); d.data = Object.assign({}, d.data, { sch: 99, name: 'Dal futuro' });
+  const b = device(fake, { state: mkState(2) });                                                                                 // un altro telefono con la STESSA partita, mai collegato, modificata più di recente
+  b.edit(`${G(1)}.u=${d.u + 9000};${G(1)}.name='Mia'`);
+  await b.join();
+  assert.equal(fake.userDocs('anna@esempio.it').get('g_' + gid(1)).data.name, 'Dal futuro'); assert.equal(fake.userDocs('anna@esempio.it').get('g_' + gid(1)).data.sch, 99);
 });
 
 test('PIÙ ACCOUNT: se non riesco a mettere da parte l\'archivio attuale (spazio pieno) l\'accesso non avviene e non cambia niente', APP_ONLY, async () => {

@@ -90,6 +90,117 @@ console.log('▸ Tasto «Indietro» sempre visibile');
   ok('nuova partita: il tasto «Annulla» resta in alto anche dopo aver scorso', await vis('[data-a=nfx]'));
   await h.close();
 }
+
+/* ---- Semantica: ciò che si tocca è un vero pulsante, i campi hanno un nome, i pulsanti a stato dicono il loro stato ---- */
+console.log('▸ Semantica, nomi accessibili e tastiera');
+const audit = () => ({ fn: () => {
+  const out = [], vis = e => e.getClientRects().length > 0;
+  const name = e => { const al = e.getAttribute('aria-label'); if (al && al.trim()) return al; const lb = e.getAttribute('aria-labelledby'); if (lb && lb.split(/\s+/).some(i => (document.getElementById(i) || {}).textContent)) return 'lb'; if (e.id && document.querySelector(`label[for="${e.id}"]`)) return 'label'; if (e.closest('label')) return 'wrap'; if (e.getAttribute('title')) return e.getAttribute('title'); return (e.textContent || '').trim(); };
+  const d = e => (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.dataset && e.dataset.a ? '[' + e.dataset.a + (e.dataset.v ? '=' + e.dataset.v : '') + ']' : '')).slice(0, 60);
+  document.querySelectorAll('#app input:not([type=hidden]),#app select,#app textarea').forEach(e => { if (vis(e) && !name(e)) out.push('campo senza nome ' + d(e)); });
+  document.querySelectorAll('#app button,#nb button').forEach(e => { if (vis(e) && !name(e)) out.push('pulsante senza nome ' + d(e)); });
+  document.querySelectorAll('#app [data-a],#nb [data-a]').forEach(e => { if (vis(e) && !/^(BUTTON|INPUT|A|SELECT|TEXTAREA|LABEL)$/.test(e.tagName) && !e.classList.contains('modal')) out.push('non semantico ' + d(e)); });
+  document.querySelectorAll('#app button.on,.modal button.on').forEach(e => { if (vis(e) && !['aria-pressed', 'aria-selected', 'aria-current', 'aria-checked', 'aria-expanded'].some(a => e.hasAttribute(a))) out.push('stato senza ARIA ' + d(e)); });
+  document.querySelectorAll('[role=tablist] button').forEach(b => { if (b.getAttribute('role') !== 'tab' || !b.hasAttribute('aria-selected')) out.push('tab incompleto ' + d(b)); });
+  const ids = {}; document.querySelectorAll('[id]').forEach(e => { ids[e.id] = (ids[e.id] || 0) + 1; }); Object.entries(ids).filter(([, c]) => c > 1).forEach(([i]) => out.push('id duplicato ' + i));
+  return out;
+} });
+{
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], events: [{ id: 'e1', name: 'Coppa', team: null }], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
+  const aud = () => h.page.evaluate(audit().fn);
+  const backHome = () => h.page.evaluate(() => { S.gid = null; S.tab = 'home'; S.nf = null; UI.PLY = null; UI.SHEET = null; UI.P = null; render(); });
+  const SC = {
+    'Partite': async () => {}, 'Nuova partita': async () => { await h.act('newg'); }, 'Nuova partita (altre impostazioni)': async () => { await h.act('newg'); await h.act('open', 'nfx'); },
+    'Squadra': async () => { await h.act('tab', 'team'); }, 'Squadra (Modifica)': async () => { await h.act('tab', 'team'); await h.act('edm'); },
+    'Generali': async () => { await h.act('tab', 'all'); }, 'Generali (Dettagli)': async () => { await h.act('tab', 'all'); await h.act('lv', 'd'); },
+    'Impostazioni': async () => { await h.act('tab', 'set'); }, 'Nuovo evento': async () => { await h.act('open', 'evnew'); },
+    'Partita': async () => { await h.act('opg', gid(1)); await h.act('tab', 'game'); }, 'Statistiche partita': async () => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); },
+    'Dettagli partita': async () => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('view', 't'); }
+  };
+  for (const [k, f] of Object.entries(SC)) {
+    await backHome(); await f(); await h.tick(400);
+    const r = [...new Set(await aud())];
+    ok(`${k}: pulsanti veri, nomi e stati accessibili`, !r.length, r.slice(0, 4).join('; '));
+  }
+  await backHome(); await h.tick(300);
+  // tastiera: il nome della partita è un pulsante che si attiva con Invio, e tutta la scheda risponde al tocco
+  const gcb = h.page.locator('#app .gc button[data-a=opg]').first();
+  ok('Partite: il nome della partita è un pulsante e la scheda non ha tabindex né data-a', await h.page.evaluate(() => { const c = document.querySelector('#app .gc'); return !!c && !c.hasAttribute('data-a') && !c.hasAttribute('tabindex') && !!c.querySelector('button[data-a=opg]'); }));
+  await gcb.focus(); await h.page.keyboard.press('Enter'); await h.tick(300);
+  ok('Partite: Invio sul nome apre la partita', await h.page.evaluate(id => S.gid === id, gid(1)));
+  await backHome(); await h.tick(300);
+  const card = h.page.locator('#app .gc').first(), box = await card.boundingBox();
+  await card.click({ position: { x: box.width / 2, y: box.height - 8 } }); await h.tick(300);   // tocco in basso nella scheda, lontano dal nome
+  ok('Partite: toccare un punto qualsiasi della scheda apre la partita', await h.page.evaluate(id => S.gid === id, gid(1)));
+  // tabelle: intestazioni ordinabili = pulsanti con aria-sort, nome del giocatore = pulsante
+  await backHome(); await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('view', 't'); await h.tick(400);
+  const sb = h.page.locator('#app th button[data-a=sort]').nth(2); await sb.focus(); await h.page.keyboard.press('Enter'); await h.tick(300);
+  ok('Tabella: Invio su un’intestazione ordina e la colonna dichiara aria-sort', await h.page.evaluate(() => document.querySelectorAll('#app th[aria-sort]').length === 1));
+  await h.page.keyboard.press('Space'); await h.tick(300);
+  ok('Tabella: Spazio sullo stesso pulsante inverte l’ordine', await h.page.evaluate(() => /descending|ascending/.test(document.querySelector('#app th[aria-sort]').getAttribute('aria-sort'))));
+  const nb = h.page.locator('#app td.pname button[data-a=pl]').first(); await nb.focus(); await h.page.keyboard.press('Enter'); await h.tick(300);
+  ok('Tabella: Invio sul nome del giocatore ne apre la scheda', await h.page.evaluate(() => !!document.querySelector('#app [data-a=plx]')));
+  // squadra: fuori da «Modifica» la riga è un solo pulsante raggiungibile da tastiera; in «Modifica» i campi tornano modificabili
+  await backHome(); await h.act('tab', 'team'); await h.tick(300);
+  ok('Squadra: fuori da Modifica foto, numero e nome non sono raggiungibili con Tab (un solo pulsante per giocatore)', await h.page.evaluate(() => { const r = document.querySelector('#app .rost .pr'); return !!r && r.querySelector('button.prop[data-a=pl]') && r.querySelector('.prt').hasAttribute('inert'); }));
+  await h.act('edm'); await h.tick(300);
+  ok('Squadra: in Modifica i campi tornano raggiungibili', await h.page.evaluate(() => { const r = document.querySelector('#app .rost .pr'); return !r.querySelector('.prt').hasAttribute('inert') && getComputedStyle(r.querySelector('.prop')).display === 'none'; }));
+  await h.act('edm');
+  // fogli: il focus entra nel foglio e, alla chiusura con Esc, torna al pulsante che l'aveva aperto
+  await backHome(); await h.act('opg', gid(1)); await h.act('tab', 'game'); await h.tick(300);
+  await h.page.locator('#app [data-a=help]').first().focus(); await h.act('help'); await h.tick(300);
+  ok('Aiuto: il foglio è un dialogo modale e il focus è al suo interno', await h.page.evaluate(() => { const s = document.querySelector('.modal .sheet'); return !!s && s.getAttribute('role') === 'dialog' && s.getAttribute('aria-modal') === 'true' && s.contains(document.activeElement); }));
+  await h.page.keyboard.press('Escape'); await h.tick(300);
+  ok('Aiuto: con Esc il foglio si chiude e il focus torna sul pulsante di prima', await h.page.evaluate(() => !document.querySelector('.modal') && document.activeElement && document.activeElement.dataset.a === 'help'));
+  await h.close();
+}
+
+/* ---- «Dettagli»: sezioni richiudibili e tabelle dense ---- */
+console.log('▸ Dettagli: sezioni e tabelle');
+{
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
+  const p = h.page;
+  await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.tick(400);
+  const exp = id => p.evaluate(i => { const b = document.querySelector(`[data-a=fold][data-v=${i}]`); const f = document.getElementById('fb-' + i); return b && f ? b.getAttribute('aria-expanded') + '/' + f.hidden : 'manca'; }, id);
+  ok('Recap per meta: chiuso di partenza (aria-expanded=false, contenuto nascosto ma presente)', (await exp('rch')) === 'false/true' && await p.evaluate(() => !!document.querySelector('#fb-rch .recaps')));
+  ok('Squadra e Per giocatore: aperti di partenza', (await exp('sqh')) === 'true/false' && (await exp('plh')) === 'true/false');
+  const hid = await p.evaluate(() => { const f = document.getElementById('fb-rch'); return getComputedStyle(f).display; });
+  ok('una sezione chiusa non occupa spazio (display: none)', hid === 'none');
+  await p.locator('[data-a=fold][data-v=rch]').focus(); await p.keyboard.press('Enter'); await h.tick(300);
+  ok('Invio sul titolo apre la sezione', (await exp('rch')) === 'true/false' && await p.evaluate(() => document.activeElement && document.activeElement.dataset.v === 'rch'));
+  await p.keyboard.press('Space'); await h.tick(300);
+  ok('Spazio sul titolo la richiude e il focus resta sul titolo', (await exp('rch')) === 'false/true' && await p.evaluate(() => document.activeElement && document.activeElement.dataset.v === 'rch'));
+  await h.act('fold', 'plh'); await h.tick(300);
+  ok('lo stato si salva fra le preferenze del telefono, non nei dati', await p.evaluate(() => { const m = JSON.parse(localStorage.getItem('ult-meta')); return m.fold && m.fold.plh === false && !/"fold"/.test(localStorage.getItem('ult-stats2') || ''); }));
+  await p.evaluate(() => window.scrollTo(0, 0)); await h.act('go', 'rch'); await h.tick(900);
+  ok('«Recap» nell\'indice apre la sezione chiusa e ci porta', (await exp('rch')) === 'true/false' && await p.evaluate(() => { const t = document.getElementById('rch').getBoundingClientRect().top; return t > 0 && t < innerHeight; }));
+  await p.evaluate(() => { document.documentElement.scrollWidth > innerWidth + 1 && (window.__ov = 1); });
+  ok('nessuna scorrimento orizzontale della pagina', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await h.act('fold', 'plh'); await h.tick(300);   // riapre «Per giocatore»
+  // tabella scorsa di lato: non torna a sinistra quando la vista si ridisegna (apre la Legenda)
+  const sc = await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'); if (!w) return null; w.scrollLeft = 150; return w.scrollWidth > w.clientWidth; });
+  ok('Per giocatore: la tabella è più larga dello schermo e scorre di lato', sc === true);
+  await h.tick(200); await p.evaluate(() => { OPEN.leg = true; render(); }); await h.tick(300);
+  ok('Per giocatore: dopo un ridisegno la tabella resta dov\'era (non torna a sinistra)', await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'); return w.scrollLeft > 100 && w.classList.contains('scl'); }));
+  ok('Per giocatore: il nome resta fermo mentre la tabella scorre', await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'), c = w.querySelector('td.pname'); return getComputedStyle(c).position === 'sticky' && Math.abs(c.getBoundingClientRect().left - w.getBoundingClientRect().left) < 2; }));
+  ok('Per giocatore: le colonne abbreviate hanno il nome esteso (tooltip e nome accessibile)', await p.evaluate(() => { const b = document.querySelector('#app th button[data-v=pa]'); return !!b && /attacco/.test(b.title) && b.getAttribute('aria-label').startsWith('M.Att'); }));
+  ok('Per giocatore: la colonna ordinata è evidenziata (th e celle .sorted)', await h.act('sort', 'ga').then(() => h.tick(300)).then(() => p.evaluate(() => { const th = document.querySelector('#app th.sorted'), td = document.querySelector('#app td.sorted'); return !!th && !!td && getComputedStyle(td).backgroundColor !== 'rgba(0, 0, 0, 0)'; })));
+  await h.close();
+}
+
+/* ---- Avvisi: gli errori si annunciano subito, le conferme no ---- */
+console.log('▸ Avvisi');
+for (const scheme of ['light', 'dark']) {
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: scheme, scale: 1 });
+  const p = h.page, st = () => p.evaluate(() => { const t = document.getElementById('toast'); return t ? [t.getAttribute('role'), t.getAttribute('aria-live'), t.classList.contains('err'), !!t.querySelector('.ic')].join('/') : 'manca'; });
+  await p.evaluate(() => toast('Errore nel salvataggio', { err: 1 })); await h.tick(400);
+  ok(`${scheme}: un errore è un avviso (role=alert, assertive, icona)`, (await st()) === 'alert/assertive/true/true');
+  const col = await p.evaluate(() => { const c = (e) => getComputedStyle(e).color; const t = document.getElementById('toast'); return [c(t.querySelector('.tt')), c(t.querySelector('.ic'))]; });
+  ok(`${scheme}: l'icona dell'errore ha il colore dell'errore, il testo no`, col[0] !== col[1]);
+  await p.evaluate(() => toast('Note salvate ✓')); await h.tick(400);
+  ok(`${scheme}: una conferma resta uno stato cortese (role=status, polite)`, (await st()) === 'status/polite/false/false');
+  await h.close();
+}
 await shutdown();
 console.log(bad ? `\n✗ ${bad} controllo/i su ${n} falliti` : `\n✓ Accessibilità: ${n} controlli superati`);
 process.exit(bad ? 1 : 0);

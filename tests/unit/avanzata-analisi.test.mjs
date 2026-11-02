@@ -277,7 +277,7 @@ test('radar: dove manca il dato l\'asse porta «n.d.» e non vale zero; poche me
   // per ruolo: a, b = handler; c, d = cutter. Il tasto compare solo se ci sono altri compagni dello stesso ruolo
   assert.doesNotMatch(full, /data-a="an_rr"/);
   app.ev("S.roster.concat(G().roster).forEach(p=>{p.role={a:'H',b:'H',c:'C',d:'C'}[p.id]||null})");
-  let r = app.ev("anPlayerRadar('a',fv(G()))"); assert.match(r, /data-a="an_rr" data-v="1" class="">Solo Handler/); assert.match(r, /su 7 giocatori/);
+  let r = app.ev("anPlayerRadar('a',fv(G()))"); assert.match(r, /data-a="an_rr" data-v="1" class="" aria-pressed="false">Solo Handler/); assert.match(r, /su 7 giocatori/);
   act('an_rr', '1'); r = app.ev("anPlayerRadar('a',fv(G()))"); assert.match(r, /dello stesso ruolo \(Handler\)/); assert.match(r, /su 2 giocatori/); assert.match(r, /data-v="1" class="on"/);
   assert.match(r, /\d° su 2/);                                                                              // il posto è fra i due handler
   assert.equal(app.ev("anPlayerRadar('e',fv(G()))").includes('an_rr'), false);                              // senza ruolo il tasto non c'è

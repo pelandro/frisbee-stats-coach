@@ -8,7 +8,7 @@
 <div class="hm">
 <div class="hmL">
 <div class="pinw">
-<div class="pinl" data-a="opg" data-v="g1792483200000" role="button" tabindex="0" aria-label="Riprendi la partita in corso: vs Verona, 3 a 1">
+<button class="pinl" data-a="opg" data-v="g1792483200000" aria-label="Riprendi la partita in corso: vs Verona, 3 a 1">
 <span class="pil">
 <span class="ldot">
 </span>Partita in corso</span>
@@ -20,7 +20,7 @@
 <path d="M1.5 1.5l5 5-5 5">
 </path>
 </svg>
-</div>
+</button>
 </div>
 <div class="mt8">
 <button data-a="newg" class="big pri">＋ Crea partita</button>
@@ -29,7 +29,7 @@
 <h2>Eventi</h2>
 </div>
 <div class="card list">
-<div class="li" data-a="evo" data-v="e1792396800000">
+<button class="li" data-a="evo" data-v="e1792396800000">
 <span class="ico" style="background:#ff9f0a">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M7 3.8h10v5.4a5 5 0 0 1-10 0z" fill="currentColor">
@@ -38,17 +38,17 @@
 </path>
 </svg>
 </span>
-<div class="lic">
+<span class="lic">
 <b>Torneo di Roma</b>
 <span class="mu">Open A · Open · Grass · 3 vinte · 2 perse</span>
-</div>
+</span>
 <span class="lir mu">5 partite<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M1.5 1.5l5 5-5 5">
 </path>
 </svg>
 </span>
-</div>
-<div class="li" data-a="evo" data-v="e1792310400000">
+</button>
+<button class="li" data-a="evo" data-v="e1792310400000">
 <span class="ico" style="background:#0a84ff">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M7 3.8h10v5.4a5 5 0 0 1-10 0z" fill="currentColor">
@@ -57,16 +57,16 @@
 </path>
 </svg>
 </span>
-<div class="lic">
+<span class="lic">
 <b>Beach Cup</b>
 <span class="mu">Beach · 1 vinta · 0 perse</span>
-</div>
+</span>
 <span class="lir mu">1 partita<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M1.5 1.5l5 5-5 5">
 </path>
 </svg>
 </span>
-</div>
+</button>
 </div>
 <div class="card">
 <div class="pch" style="margin-bottom:10px">
@@ -74,20 +74,20 @@
 <button class="lnk" data-a="open" data-v="evnew">Annulla</button>
 </div>
 <div class="row">
-<input id="en" placeholder="Nome (es. Torneo di Roma)" autocomplete="off" style="flex:3;min-width:0">
+<input id="en" aria-label="Nome del nuovo evento" placeholder="Nome (es. Torneo di Roma)" autocomplete="off" style="flex:3;min-width:0">
 <button class="pri" data-a="evadd" style="flex:none;white-space:nowrap;padding:10px 16px">＋ Crea</button>
 </div>
 <div class="mu" style="font-size:var(--fs-note);margin-top:10px">Facoltativo: le partite dell’evento partono con queste impostazioni.</div>
 <div class="mu lbm">Squadra</div>
 <div class="grid">
-<button data-a="evtm" data-v="" class="">Nessuna</button>
-<button data-a="evtm" data-v="t1792396800000" class="">Open A</button>
-<button data-a="evtm" data-v="t1792310400000" class="on">Mixed B</button>
+<button data-a="evtm" data-v="" class="" aria-pressed="false">Nessuna</button>
+<button data-a="evtm" data-v="t1792396800000" class="" aria-pressed="false">Open A</button>
+<button data-a="evtm" data-v="t1792310400000" class="on" aria-pressed="true">Mixed B</button>
 </div>
 <div class="mu lbm">Categoria</div>
 <div class="segc">
-<button data-a="evcat" data-v="O" class="">Open</button>
-<button data-a="evcat" data-v="M" class="on">Mixed</button>
+<button data-a="evcat" data-v="O" class="" aria-pressed="false">Open</button>
+<button data-a="evcat" data-v="M" class="on" aria-pressed="true">Mixed</button>
 </div>
 <div class="mu lbm">Tipo di partita</div>
 <div class="fmts">
@@ -187,9 +187,11 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1792483200000" tabindex="0" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
+<div class="card gc" data-v="g1792483200000" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
 <div class="gh">
-<b>vs Verona</b>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1792483200000">vs Verona</button>
+</b>
 <span class="gpill gplive" style="background:var(--livF)">IN CORSO</span>
 <button class="mre" data-a="menu" data-v="g1792483200000" aria-label="Altre azioni per vs Verona" aria-haspopup="menu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -225,9 +227,10 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1791878400000" tabindex="0" style="--gt:rgba(40,180,120,.16);--gb:rgba(40,180,120,.2)">
+<div class="card gc" data-v="g1791878400000" style="--gt:rgba(40,180,120,.16);--gb:rgba(40,180,120,.2)">
 <div class="gh">
-<b>vs Bologna <span class="pill">Mixed</span>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1791878400000">vs Bologna</button> <span class="pill">Mixed</span>
 </b>
 <span class="gpill" style="background:var(--winF)">VINTA</span>
 <button class="mre" data-a="menu" data-v="g1791878400000" aria-label="Altre azioni per vs Bologna" aria-haspopup="menu">
@@ -264,9 +267,10 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1791792000000" tabindex="0" style="--gt:rgba(40,180,120,.16);--gb:rgba(40,180,120,.2)">
+<div class="card gc" data-v="g1791792000000" style="--gt:rgba(40,180,120,.16);--gb:rgba(40,180,120,.2)">
 <div class="gh">
-<b>vs Padova <span class="pill">Mixed</span>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1791792000000">vs Padova</button> <span class="pill">Mixed</span>
 </b>
 <span class="gpill" style="background:var(--winF)">VINTA</span>
 <button class="mre" data-a="menu" data-v="g1791792000000" aria-label="Altre azioni per vs Padova" aria-haspopup="menu">

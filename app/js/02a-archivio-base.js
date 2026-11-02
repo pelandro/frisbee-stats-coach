@@ -6,7 +6,7 @@ import {zDec, zEnc} from './02c-archivio-compresso.js';
 export const KEY_STATE='ult-stats2',KEY_LEGACY='ult-stats',KEY_META='ult-meta';
 export const SCHEMA=3;  /* versione dello schema dei dati. 1: senza `tmv` · 2: con `tmv` (timeout per squadra) · 3: con `schema` (questa versione) */
    /* SAVELOCK: finché non si decide cosa fare dell'archivio illeggibile non si scrive · SHEET: pannello aperto {k,lock?,...} · BOOTST: esito della lettura all'avvio */
-export const SHEETKEEP=['rcvno','rcvraw','sybk','fld'];            /* azioni che gestiscono da sole il pannello (le altre lo chiudono) */
+export const SHEETKEEP=['rcvno','rcvraw','sybk','fld','svretry','updchk','noop','bkdl'];            /* azioni che gestiscono da sole il pannello (le altre lo chiudono) */
 export const sheetClosable=()=>!!UI.SHEET&&!UI.SHEET.lock;   /* i pannelli con lock chiedono una scelta: non si chiudono toccando fuori */
 /* hash veloce non crittografico (cyrb53): controllo di integrità e identificativi, non sicurezza */
 export const h53=(s,seed=0)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
@@ -48,11 +48,26 @@ export function stateUnpack(raw){
 /* spazio: il localStorage regge circa 5 MB per sito (su Safari forse 2,5 milioni di caratteri): per prudenza si ragiona su quest'ultimo valore. Sopra il 70 % compare l'invito a esportare e archiviare le stagioni vecchie. */
 export const SPACECAP=2500000,SPACEWARN=70;
 export const spacePct=()=>Math.round((SYS.stored||0)/SPACECAP*100);
-export function persistLocal(){if(SYS.SAVELOCK)return false;try{const v=statePack(S);localStorage.setItem(KEY_STATE,v);SYS.stored=v.length;SYS.localOk=true}catch(e){SYS.localOk=false}return SYS.localOk}
+/* ESITO DEL SALVATAGGIO LOCALE (usato da persistLocal e dal banner/foglio «Salvataggio»).
+   SV.fails = errori di fila · SV.retries = nuovi tentativi già fatti · SV.since = quando è cominciato l'errore · SV.err = motivo (testo breve) · SV.hook(evento) = chi ridisegna (impostato da 33).
+   Durante la registrazione non si dice nulla finché un nuovo tentativo può ancora andare a buon fine (errore temporaneo): se il problema dura, vedi svLevel in 02b. */
+export const SV={fails:0,retries:0,since:0,err:'',tm:0,okAt:0,hook:null},SV_MAXRETRY=3;
+const svErrTxt=e=>{const n=String(e&&e.name||'Errore'),m=String(e&&e.message||'');return(/quota/i.test(n+m)?'memoria piena (QuotaExceededError)':n)+(m&&!/quota/i.test(n+m)?': '+m.slice(0,100):'')};
+const svRetry=()=>{if(SV.tm||SV.retries>=SV_MAXRETRY)return;
+ SV.tm=setTimeout(()=>{SV.tm=0;SV.retries++;persistLocal(true);if(SV.hook)SV.hook('retry')},1500*Math.pow(2,SV.retries))};   /* dopo 1,5 s, 3 s, 6 s */
+/* verify = dopo la scrittura si rilegge: il successo si dichiara solo se il testo salvato è proprio quello (Riprova, Salva ora, primo salvataggio dopo un errore) */
+export function persistLocal(verify){if(SYS.SAVELOCK)return false;
+ let ok=false;
+ try{const v=statePack(S);localStorage.setItem(KEY_STATE,v);if((verify||SV.fails)&&localStorage.getItem(KEY_STATE)!==v)throw new Error('verifica non riuscita: il testo letto è diverso');SYS.stored=v.length;ok=true}
+ catch(e){SV.err=svErrTxt(e)}
+ const was=SYS.localOk;SYS.localOk=ok;
+ if(ok){if(SV.fails||SV.tm){clearTimeout(SV.tm);SV.tm=0;SV.fails=0;SV.retries=0;SV.since=0;SV.err='';if(was===false&&SV.hook)SV.hook('recovered')}SV.okAt=Date.now()}
+ else{if(!SV.fails)SV.since=Date.now();SV.fails++;svRetry();if(SV.hook&&SV.fails===1)SV.hook('fail')}
+ return ok}
 /* informazioni sul dispositivo (non fanno parte dei dati): per ora la data dell'ultimo backup scaricato */
-export const META={lb:0};
-function metaRead(){try{const o=JSON.parse(localStorage.getItem(KEY_META)||'null');if(o&&typeof o==='object'&&typeof o.lb==='number'&&isFinite(o.lb))META.lb=o.lb}catch(e){}}
-export function metaWrite(){try{localStorage.setItem(KEY_META,JSON.stringify({lb:META.lb}))}catch(e){}}
+export const META={lb:0,fold:{}};   /* lb = ultimo backup scaricato; fold = sezioni di «Dettagli» aperte (true) o chiuse (false): solo preferenze di questo telefono, non fanno parte dei dati né dei backup */
+function metaRead(){try{const o=JSON.parse(localStorage.getItem(KEY_META)||'null');if(o&&typeof o==='object'){if(typeof o.lb==='number'&&isFinite(o.lb))META.lb=o.lb;if(o.fold&&typeof o.fold==='object')Object.keys(o.fold).forEach(k=>{if(typeof o.fold[k]==='boolean'&&/^\w{1,12}$/.test(k))META.fold[k]=o.fold[k]})}}catch(e){}}
+export function metaWrite(){try{localStorage.setItem(KEY_META,JSON.stringify({lb:META.lb,fold:META.fold}))}catch(e){}}
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init02a(){

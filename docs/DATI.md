@@ -96,6 +96,12 @@ Una partita registrata «passaggio per passaggio» ha gli stessi dati di sempre 
 ### Vento (facoltativo, P6)
 `g.wind = {s, d?, src, t?}`: `s` km/h (0–200), `d` gradi da cui soffia (0 = Nord, 90 = Est), `src` `'m'` (a mano) o `'o'` (dal meteo online), `t` quando è stato letto. Assente nelle partite vecchie e in quelle senza vento: nessuna migrazione, nessun cambio di `rv`. `normG` lo ripulisce (un valore non valido sparisce); l'importazione lo fa passare perché è composto solo da numeri e da `m`/`o`. Viaggia con la partita nella sincronizzazione e nel backup. La posizione usata per leggerlo dal meteo **non è mai salvata**.
 
+### Compatibilità fra versioni dell'app (revisione UI/UX, macroarea 1)
+- **Dati di una versione più recente sul telefono** (`schema` più alto di `SCHEMA`, o una partita avanzata con `rv` più alto di `TRK_RV`): all'avvio si **leggono ma non si riscrive niente** (`SYS.NEWER`, `SAVELOCK`), nemmeno migrando; foglio non chiudibile con «Aggiorna l'app», «Scarica i dati» (copia intatta col loro schema) e «Continua senza salvare».
+- **Importazione**: un backup/PDF con schema o `rv` più alto è rifiutato prima di qualunque scrittura (messaggio: aggiorna l'app).
+- **Sincronizzazione**: ogni documento inviato porta `sch` (schema di chi scrive; si toglie alla lettura, non resta nei dati locali). Un documento online con `sch`/`rv` più alto **non si scarica e non si sovrascrive** (`SY.newer`, in memoria): vale per scarico, conflitti, scelta «mia/online», rosa e primo collegamento; l'avviso resta finché non si aggiorna. Nessuna modifica allo schema SQL.
+- **Aggiornamento della PWA**: la versione nuova si scarica da sola e **non ricarica mai la pagina**; avviso discreto «Nuova versione pronta» (non nella partita); «Ricarica» non parte durante una meta in corso.
+
 ## 4. Versioni dello schema e migrazioni
 
 | Versione | Riconoscibile da | Cosa cambia |

@@ -3,31 +3,32 @@
 <div class="lt">Nuova partita</div>
 <h2>Partita</h2>
 <div class="card">
-<input id="nn" placeholder="Nome partita (es. vs Torino)" value="" autocomplete="off">
+<input id="nn" placeholder="Nome partita (es. vs Torino)" aria-label="Nome della partita o avversario" value="" autocomplete="off">
  
  <div class="nfev enter">
 <b class="lb">Evento</b>
-<div class="grid">
-<button data-a="nfe" data-v="" class="">Nessuno</button>
-<button data-a="nfe" data-v="e1792483200000" class="on">Torneo for fun</button>
+<div class="grid" role="group" aria-label="Evento">
+<button data-a="nfe" data-v="" class="" aria-pressed="false">Nessuno</button>
+<button data-a="nfe" data-v="e1792483200000" class="on" aria-pressed="true">Torneo for fun</button>
 </div>
 <div class="stpr mt12">
 <b>Giorno del torneo · Day 1</b>
 <div class="stp">
-<button data-a="nfd" data-v="-">−</button>
+<button data-a="nfd" data-v="-" aria-label="Giorno: meno">−</button>
 <i>
 </i>
-<button data-a="nfd" data-v="+">+</button>
+<button data-a="nfd" data-v="+" aria-label="Giorno: più">+</button>
 </div>
 </div>
 </div>
  <b class="lb">Categoria</b>
-<div class="row segc">
-<button data-a="nfcat" data-v="O" class="on">Open</button>
-<button data-a="nfcat" data-v="M" class="">Mixed</button>
+<div class="row segc" role="group" aria-label="Categoria">
+<button data-a="nfcat" data-v="O" class="on" aria-pressed="true">Open</button>
+<button data-a="nfcat" data-v="M" class="" aria-pressed="false">Mixed</button>
 </div>
+<div class="mu fs12 mt8 nfpre">Preso da l’evento «Torneo for fun»: Personalizzata · Open · timeout 0. Puoi cambiarlo qui sotto.</div>
 </div>
- <h2>Gioco</h2>
+ <h2>Formato</h2>
 <div class="card">
 <b class="lb lb0">Tipo di partita</b>
 <div class="fmts" role="group" aria-label="Tipo di partita">
@@ -94,7 +95,65 @@
 <button data-a="nfcp" data-v="0" class="on" aria-pressed="true">Pull ogni meta</button>
 <button data-a="nfcp" data-v="1" class="" aria-pressed="false">Continuous play</button>
 </div>
-<div class="mu fs12 mt8">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>
+</div>
+ <b class="lb">Registrazione</b>
+<div class="row segc tall" role="group" aria-label="Registrazione">
+<button data-a="nfr" data-v="s" class="on" aria-pressed="true">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z">
+</path>
+</svg>Semplice<br>
+<span class="fs12">goal, assist, turnover</span>
+</button>
+<button data-a="nfr" data-v="a" class="" aria-pressed="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<circle cx="12" cy="12" r="5">
+</circle>
+<circle cx="12" cy="12" r="1.3" fill="currentColor">
+</circle>
+</svg>Avanzata<br>
+<span class="fs12">passaggi e posizioni</span>
+</button>
+</div>
+ <div class="nfmore">
+<button class="hdb" data-a="open" data-v="nfx" aria-expanded="false" aria-controls="nfmx">
+<span>Altre impostazioni <small class="mu">inizio da scegliere · timeout 0</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<div id="nfmx" class="nfmx" hidden="">
+  <b class="lb lb0">Si inizia in <small class="mu">(facoltativo: si può scegliere anche prima della prima meta)</small>
+</b>
+<div class="row segc" role="group" aria-label="Possesso iniziale">
+<button data-a="nff" data-v="O" class="" aria-pressed="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>Attacco</button>
+<button data-a="nff" data-v="D" class="" aria-pressed="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
+</path>
+</svg>Difesa</button>
+</div>
+  
+  <div class="stpr mt12">
+<b>Timeout per squadra · 0</b>
+<div class="stp">
+<button data-a="nft" data-v="-" aria-label="Timeout: meno">−</button>
+<i>
+</i>
+<button data-a="nft" data-v="+" aria-label="Timeout: più">+</button>
+</div>
+</div>
+  <div class="mu fs12 mt12">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>
 <div class="stpr">
 <b>Lunghezza · 41 m</b>
 <div class="stp">
@@ -122,70 +181,29 @@
 <button data-a="nfl" data-v="Z+" aria-label="Profondità mete: più">+</button>
 </div>
 </div>
-<div class="mu fs12 mt4">I timeout sono più sotto, in questa stessa scheda.</div>
-</div>
- <b class="lb">Registrazione</b>
-<div class="row segc tall">
-<button data-a="nfr" data-v="s" class="on">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z">
-</path>
-</svg>Semplice<br>
-<span class="fs12">goal, assist, turnover</span>
-</button>
-<button data-a="nfr" data-v="a" class="">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<circle cx="12" cy="12" r="5">
-</circle>
-<circle cx="12" cy="12" r="1.3" fill="currentColor">
-</circle>
-</svg>Avanzata<br>
-<span class="fs12">passaggi e posizioni</span>
-</button>
-</div>
- <b class="lb">Si inizia in</b>
-<div class="row segc">
-<button data-a="nff" data-v="O" class="">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M4.5 12h14">
-</path>
-<path d="M13 6l6 6-6 6">
-</path>
-</svg>Attacco</button>
-<button data-a="nff" data-v="D" class="">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
-</path>
-</svg>Difesa</button>
-</div>
- <div class="stpr mt12">
-<b>Timeout per squadra · 0</b>
-<div class="stp">
-<button data-a="nft" data-v="-" aria-label="Timeout: meno">−</button>
-<i>
-</i>
-<button data-a="nft" data-v="+" aria-label="Timeout: più">+</button>
 </div>
 </div>
- </div>
+</div>
  <h2>Giocatori presenti (8)</h2>
 <div class="card">
-<div class="grid">
-<button data-a="nfs" data-v="p1" class="on">#1 Anna</button>
-<button data-a="nfs" data-v="p2" class="on">#2 Bruno</button>
-<button data-a="nfs" data-v="p3" class="on">#3 Carla</button>
-<button data-a="nfs" data-v="p4" class="on">#4 Dario</button>
-<button data-a="nfs" data-v="p5" class="on">#5 Elena</button>
-<button data-a="nfs" data-v="p6" class="on">#6 Fabio</button>
-<button data-a="nfs" data-v="p7" class="on">#7 Giulia</button>
-<button data-a="nfs" data-v="p8" class="on">#8 Hugo</button>
+<div class="grid" role="group" aria-label="Giocatori presenti">
+<button data-a="nfs" data-v="p1" class="on" aria-pressed="true">#1 Anna</button>
+<button data-a="nfs" data-v="p2" class="on" aria-pressed="true">#2 Bruno</button>
+<button data-a="nfs" data-v="p3" class="on" aria-pressed="true">#3 Carla</button>
+<button data-a="nfs" data-v="p4" class="on" aria-pressed="true">#4 Dario</button>
+<button data-a="nfs" data-v="p5" class="on" aria-pressed="true">#5 Elena</button>
+<button data-a="nfs" data-v="p6" class="on" aria-pressed="true">#6 Fabio</button>
+<button data-a="nfs" data-v="p7" class="on" aria-pressed="true">#7 Giulia</button>
+<button data-a="nfs" data-v="p8" class="on" aria-pressed="true">#8 Hugo</button>
+</div>
+<div class="nfrdy ok" role="status">
+<b>✓ 8/4 giocatori selezionati · 4 in campo per meta</b>
+<div class="mu fs13 mt4">Formazione completa: potrai iniziare la prima meta appena scegli la linea.</div>
 </div>
 </div>
  <div style="height:8px">
 </div>
-<button data-a="nfc" class="big pri stick stick0 off" aria-disabled="true" aria-description="Scegli se si inizia in attacco o in difesa" data-why="Scegli se si inizia in attacco o in difesa">Scegli se si inizia in attacco o in difesa</button>
+<button data-a="nfc" class="big pri stick stick0">Crea partita</button>
 <div style="height:12px">
 </div>
 [tabs]

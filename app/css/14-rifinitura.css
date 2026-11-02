@@ -90,3 +90,58 @@ button.endb:disabled,button.endb.off{background:var(--fill);color:var(--mu);opac
 .vbar{background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 92%,transparent) 72%,transparent)!important}
 /* scheda del giocatore: il tasto «‹ Indietro» resta sempre visibile mentre si scorre (come nelle altre schermate: intestazione della partita, barra del titolo in Eventi e Nuova partita) */
 #app>.back[data-a=plx]{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:14;align-self:flex-start}
+/* avvisi persistenti sui dati (salvataggio, versione più recente, aggiornamento): restano finché il problema c'è; nella partita sono una riga nell'intestazione */
+.card.svb{display:block;border-left:4px solid var(--warn);background:var(--warn-b);margin-bottom:var(--sp-3)}
+.card.svb.crit{border-left-color:var(--err);background:var(--err-b)}
+.card.svb.info{border-left-color:var(--info);background:var(--info-b)}
+.svt{color:var(--tx);display:block}
+.svbb{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.svb.compact{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-top:var(--sp-2);padding:6px 10px;border-radius:var(--r-s);font-size:var(--fs-note);font-weight:600;background:var(--warn-b);border:1px solid var(--warn)}
+.svb.compact.crit{background:var(--err-b);border-color:var(--err)}
+.svb.compact button{min-height:32px;padding:2px 12px;flex:none;font-size:var(--fs-note)}
+.card.svb{padding-left:var(--sp-5)}
+.sheet .kvl{text-align:left}.sheet .kvr{gap:var(--sp-3);align-items:flex-start}.sheet .kvr>span:first-child{flex:none;max-width:42%}.sheet .kvr>span:last-child{text-align:right;flex:1}
+/* creazione partita: «Altre impostazioni» chiuse di partenza, stato della formazione (presenti / richiesti), partita creata o pronta */
+.nfmore{margin-top:var(--sp-4);border-top:.5px solid var(--sep);padding-top:var(--sp-2)}
+.nfmore .hdb{padding-left:0;padding-right:0}.nfmore .hdb small{display:block;font-weight:400;font-size:var(--fs-note);margin-top:2px}
+.nfmx[hidden]{display:none}.nfmx{padding-bottom:var(--sp-1)}
+.nfrdy{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-s);border-left:4px solid var(--bd);background:var(--card2)}
+.nfrdy.ok{border-left-color:var(--ok);background:var(--ok-b)}.nfrdy.warn{border-left-color:var(--warn);background:var(--warn-b)}
+.card.nfrdy{margin-top:0;border-radius:var(--r-m)}
+.nfpre{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);background:var(--info-b)}
+
+/* M3 · accessibilità: ciò che si tocca è un vero pulsante (tastiera, VoiceOver); l'area di tocco resta quella di prima */
+button.li,.card button.li{width:100%;margin:0;border-radius:0;border-top:0;border-left:0;border-right:0;background:none;font:inherit;letter-spacing:inherit;word-spacing:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-user-select:auto;user-select:auto}
+button.li,.card button.li{border-bottom:.5px solid var(--sep)}button.li:last-child,.card button.li:last-child{border-bottom:0}
+button.pinl{width:100%;margin:0;border:0;font:inherit;letter-spacing:inherit;word-spacing:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-user-select:auto;user-select:auto}   /* lo sfondo e il raggio sono quelli di .pinl */
+span.lic{display:block}
+button.li:focus-visible,button.pinl:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+/* pulsante «steso»: il testo (nome della partita, del giocatore, intestazione della colonna) è il pulsante, ma tutta la scheda/cella/riga risponde al tocco */
+.stx,.card .stx{position:static;min-height:0;padding:0;border:0;border-radius:0;background:none;font:inherit;letter-spacing:inherit;word-spacing:inherit;color:inherit;text-align:inherit;cursor:pointer;-webkit-user-select:auto;user-select:auto;transform:none!important;opacity:1!important}
+.stx::after{content:"";position:absolute;inset:0}
+.stx:focus-visible{outline:none}.stx:focus-visible::after{outline:2px solid var(--ac);outline-offset:-2px;border-radius:inherit}
+.gc,.pr,th.thc:not(:first-child){position:relative}
+.gcb{display:inline;font-weight:inherit}
+.tdb{display:inline;font-weight:inherit;text-transform:inherit;letter-spacing:inherit}
+td.pname .tdb{color:var(--ac);font-weight:700;text-align:left}
+th.thc .tdb{color:inherit;font-weight:inherit}
+.prop{inset:0;width:100%;height:100%;display:block;z-index:1}.prop::after{display:none}
+.prop:focus-visible{outline:2px solid var(--ac);outline-offset:-2px;border-radius:var(--r-s)}
+body.edm .prop{display:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ac);outline-offset:2px}
+input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--ac);outline-offset:2px}
+table.grp .tdb{display:block}
+/* M4 · tabelle dense: su telefono le colonne stanno più vicine (restano tutte, il nome resta fermo), l'ombra a destra è un po' più marcata */
+@media (max-width:430px){table.ptab th,table.ptab td{padding-left:4px;padding-right:4px}table.ptab th:first-child,table.ptab td:first-child{padding-right:8px}}
+.card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.2),transparent),linear-gradient(to left,rgba(0,0,0,.2),transparent)}
+/* M4 · «Dettagli»: titoli di sezione che si chiudono (stato in META.fold) */
+.fhb{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:0;padding:0 var(--sp-1);border:0;border-radius:var(--r-s);background:none!important;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-align:left;cursor:pointer}
+.fhb:active{transform:none;opacity:.6}
+.fhb .cv{flex:none;width:14px;height:8px;margin:0 0 0 var(--sp-2);color:var(--mu);transition:transform var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease)}
+.fhb[aria-expanded=true] .cv{transform:rotate(180deg)}
+.fhb:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+h2.fh{display:flex;align-items:center;margin-bottom:0}h2.fh .fhb{flex:1;width:auto;min-width:0}h2.fh::before{flex:none;margin-bottom:0}.fhb>span{min-width:0}
+.fb[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.fhb .cv{transition:none}}
+/* M5 · gli errori hanno un avviso a sé: icona nel colore dell'errore, testo invariato (leggibile in chiaro, scuro e alto contrasto), annuncio immediato */
+#toast.err .ic{color:var(--rd)}

@@ -72,7 +72,16 @@
 <button class="chip alt sm" data-a="go" data-v="exh">Esporta</button>
 <button class="chip alt sm" data-a="go" data-v="rch">Recap</button>
 </nav>
-<h2 id="sqh">Squadra</h2>
+<h2 id="sqh" class="fh">
+<button class="fhb" data-a="fold" data-v="sqh" aria-expanded="true" aria-controls="fb-sqh">
+<span>Squadra</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-sqh" class="fb">
 <div class="card">
 <div class="mini nomt">
 <div>
@@ -106,28 +115,68 @@
 </div>
 </div>
 </div>
-<h2 id="plh">Per giocatore</h2>
+</div>
+<h2 id="plh" class="fh">
+<button class="fhb" data-a="fold" data-v="plh" aria-expanded="true" aria-controls="fb-plh">
+<span>Per giocatore</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-plh" class="fb">
 <div class="card wrap pw" style="padding:6px 10px">
 <table class="ptab">
 <tbody>
 <tr>
-<th data-a="sort" data-v="name" class="">Giocatore</th>
-<th data-a="sort" data-v="pt" class="">Mete</th>
-<th data-a="sort" data-v="pa" class="">M.Att</th>
-<th data-a="sort" data-v="pd" class="">M.Dif</th>
-<th data-a="sort" data-v="g" class="">Goal</th>
-<th data-a="sort" data-v="a" class="">Ass</th>
-<th data-a="sort" data-v="ga" class="">G+A</th>
-<th data-a="sort" data-v="gam" class="">G+A/meta</th>
-<th data-a="sort" data-v="pm" class="">+/−</th>
-<th data-a="sort" data-v="to" class="">TO</th>
-<th data-a="sort" data-v="df" class="">Dif</th>
-<th data-a="sort" data-v="st" class="">⭐</th>
-<th data-a="sort" data-v="sk" class="">💀</th>
-<th data-a="sort" data-v="pl" class="">Pull</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="name">Giocatore</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pt" title="Mete giocate" aria-label="Mete: Mete giocate">Mete</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pa" title="Mete giocate partendo in attacco" aria-label="M.Att: Mete giocate partendo in attacco">M.Att</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pd" title="Mete giocate partendo in difesa" aria-label="M.Dif: Mete giocate partendo in difesa">M.Dif</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="g">Goal</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="a" title="Assist" aria-label="Ass: Assist">Ass</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="ga" title="Goal più assist" aria-label="G+A: Goal più assist">G+A</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="gam" title="Goal più assist per meta giocata" aria-label="G+A/meta: Goal più assist per meta giocata">G+A/meta</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pm" title="Goal + assist + difese − turnover" aria-label="+/−: Goal + assist + difese − turnover">+/−</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="to" title="Turnover" aria-label="TO: Turnover">TO</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="df" title="Difese" aria-label="Dif: Difese">Dif</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="st" title="Giocate spettacolari" aria-label="⭐: Giocate spettacolari">⭐</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="sk" title="Dio porco" aria-label="💀: Dio porco">💀</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pl" title="Pull dentro su totali" aria-label="Pull: Pull dentro su totali">Pull</button>
+</th>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1" class="pname">#1 Anna</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1">#1 Anna</button>
+</td>
 <td>4</td>
 <td>2</td>
 <td>2</td>
@@ -143,7 +192,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p2" class="pname">#2 Bruno</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p2">#2 Bruno</button>
+</td>
 <td>4</td>
 <td>2</td>
 <td>2</td>
@@ -159,7 +210,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p3" class="pname">#3 Carla</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p3">#3 Carla</button>
+</td>
 <td>4</td>
 <td>2</td>
 <td>2</td>
@@ -175,7 +228,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p4" class="pname">#4 Dario</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p4">#4 Dario</button>
+</td>
 <td>4</td>
 <td>2</td>
 <td>2</td>
@@ -191,7 +246,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p5" class="pname">#5 Elena</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p5">#5 Elena</button>
+</td>
 <td>4</td>
 <td>2</td>
 <td>2</td>
@@ -207,7 +264,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p6" class="pname">#6 Fabio</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p6">#6 Fabio</button>
+</td>
 <td>4</td>
 <td>2</td>
 <td>2</td>
@@ -223,7 +282,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p7" class="pname">#7 Giulia</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p7">#7 Giulia</button>
+</td>
 <td>2</td>
 <td>2</td>
 <td>0</td>
@@ -239,7 +300,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p8" class="pname">#8 Hugo</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p8">#8 Hugo</button>
+</td>
 <td>2</td>
 <td>0</td>
 <td>2</td>
@@ -271,7 +334,7 @@
 </path>
 </svg>
 </button>
-<span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
+<span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda · scorri di lato per le altre colonne</span>
 </div>
 <div class="card">
 <div class="swr">
@@ -285,6 +348,7 @@
 </button>
 </div>
 </div>
+</div>
 <h2 id="lnh">Combinazioni di linea</h2>
 <div class="card swc fold">
 <button class="hdb" data-a="open" data-v="lnsec" aria-expanded="false">
@@ -296,9 +360,18 @@
 </svg>
 </button>
 </div>
-<h2 id="noh">Note sulla partita</h2>
+<h2 id="noh" class="fh">
+<button class="fhb" data-a="fold" data-v="noh" aria-expanded="true" aria-controls="fb-noh">
+<span>Note sulla partita</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-noh" class="fb">
 <div class="card">
-<textarea id="gnote" rows="4" placeholder="Scrivi qui le note (cosa ha funzionato, da migliorare, avversari…)" style="width:100%;border-radius:var(--r-s);padding:12px;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd)">
+<textarea id="gnote" rows="4" aria-label="Note sulla partita" placeholder="Scrivi qui le note (cosa ha funzionato, da migliorare, avversari…)" style="width:100%;border-radius:var(--r-s);padding:12px;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd)">
 </textarea>
 <button class="big mt8" data-a="savenote">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -308,7 +381,17 @@
 </path>
 </svg>Salva note</button>
 </div>
-<h2 id="exh">Esporta</h2>
+</div>
+<h2 id="exh" class="fh">
+<button class="fhb" data-a="fold" data-v="exh" aria-expanded="true" aria-controls="fb-exh">
+<span>Esporta</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-exh" class="fb">
 <div class="card">
 <button class="big pri" data-a="pdf" data-v="g1792483200000">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -337,8 +420,8 @@
 <div class="mu mb6">Si esporta ciò che stai guardando (partite, periodo e contesto scelti). Per il backup completo usa Impostazioni.</div>
   <div class="mu">Formato dei numeri:</div>
 <div class="row segc">
-<button data-a="an_sp" data-v=";" class="on">Excel italiano (;)</button>
-<button data-a="an_sp" data-v="," class="">Internazionale (,)</button>
+<button data-a="an_sp" data-v=";" class="on" aria-pressed="true">Excel italiano (;)</button>
+<button data-a="an_sp" data-v="," class="" aria-pressed="false">Internazionale (,)</button>
 </div>
   <div class="grid mt8">
 <button data-a="an_ex" data-v="sta">
@@ -384,13 +467,13 @@
 </button>
 <div class="mt8">
 <div class="row" style="margin:8px 0">
-<input id="gn2" value="vs Avanzata" class="fx3">
+<input id="gn2" aria-label="Nome della partita" value="vs Avanzata" class="fx3">
 <button data-a="gname">Salva</button>
 </div>
 <div class="mu mb4">Data</div>
-<input id="gd2" type="date" value="2026-10-20" class="mb8">
+<input id="gd2" type="date" aria-label="Data della partita" value="2026-10-20" class="mb8">
 <div class="mu mb4">Ora di inizio</div>
-<input id="gt2" type="time" value="10:00" class="mb8">
+<input id="gt2" type="time" aria-label="Ora della partita" value="10:00" class="mb8">
 <div class="row" style="align-items:center">
 <span>Timeout per squadra</span>
 <button data-a="gtmax" data-v="-" class="stb">−</button>
@@ -399,12 +482,12 @@
 </div>
 <b class="lb">Categoria</b>
 <div class="row">
-<button data-a="gcat" data-v="O" class="on">Open</button>
-<button data-a="gcat" data-v="M" class="">Mixed</button>
+<button data-a="gcat" data-v="O" class="on" aria-pressed="true">Open</button>
+<button data-a="gcat" data-v="M" class="" aria-pressed="false">Mixed</button>
 </div>
 <b class="lb">Tipo di partita</b>
 <div class="fmts">
-<button data-a="gmode" data-v="grass" class="on">
+<button data-a="gmode" data-v="grass" class="on" aria-pressed="true">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M5 19.5C5 11 10.5 5 20 4.5c0 9.5-6 15-14.5 15">
 </path>
@@ -413,7 +496,7 @@
 </svg>Grass<br>
 <span class="fs12">7v7 · a 15</span>
 </button>
-<button data-a="gmode" data-v="beach" class="">
+<button data-a="gmode" data-v="beach" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="4">
 </circle>
@@ -422,7 +505,7 @@
 </svg>Beach<br>
 <span class="fs12">5v5 · a 13</span>
 </button>
-<button data-a="gmode" data-v="indoor" class="">
+<button data-a="gmode" data-v="indoor" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <rect x="4" y="4" width="16" height="16" rx="3">
 </rect>
@@ -431,7 +514,7 @@
 </svg>Indoor<br>
 <span class="fs12">5v5 · a 13</span>
 </button>
-<button data-a="gmode" data-v="custom" class="">
+<button data-a="gmode" data-v="custom" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4 7h9M17 7h3M4 17h3M11 17h9">
 </path>
@@ -443,12 +526,12 @@
 </div>
 <b class="lb">Registrazione</b>
 <div class="row">
-<button data-a="av_sw" data-v="s" class="">
+<button data-a="av_sw" data-v="s" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z">
 </path>
 </svg>Semplice</button>
-<button data-a="av_sw" data-v="a" class="on">
+<button data-a="av_sw" data-v="a" class="on" aria-pressed="true">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="9">
 </circle>
@@ -486,26 +569,26 @@
 </div>
 <b class="lb">Prima meta: segniamo nella end zone</b>
 <div class="row segc">
-<button data-a="av_sl" data-v="l" class="">⬅ A sinistra</button>
+<button data-a="av_sl" data-v="l" class="" aria-pressed="false">⬅ A sinistra</button>
 <button data-a="av_sl" data-v="r" class="on">A destra ➡</button>
 </div>
 <b class="lb">Tipo di lancio</b>
 <div class="row segc">
 <button data-a="av_ty" data-v="0" class="on">Non registrarlo</button>
-<button data-a="av_ty" data-v="1" class="">Chiedilo a ogni lancio</button>
+<button data-a="av_ty" data-v="1" class="" aria-pressed="false">Chiedilo a ogni lancio</button>
 </div>
 <div class="mu fs13 mt4">Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div>
 <button data-a="av_fld" data-v="R" class="mt8">Misure standard</button>
 <b class="lb">Si iniziava in</b>
 <div class="row">
-<button data-a="gfirst" data-v="O" class="on">
+<button data-a="gfirst" data-v="O" class="on" aria-pressed="true">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4.5 12h14">
 </path>
 <path d="M13 6l6 6-6 6">
 </path>
 </svg>Attacco</button>
-<button data-a="gfirst" data-v="D" class="">
+<button data-a="gfirst" data-v="D" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
@@ -533,7 +616,17 @@
 </div>
 </div>
 </div>
-<h2 id="rch">Recap per meta</h2>
+</div>
+<h2 id="rch" class="fh">
+<button class="fhb" data-a="fold" data-v="rch" aria-expanded="false" aria-controls="fb-rch">
+<span>Recap per meta</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-rch" class="fb" hidden="">
 <p class="mu fs13 hint">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>
  <div class="recaps">
 <div class="rc win">
@@ -665,6 +758,7 @@
 <path d="M13.5 6.5l4 4">
 </path>
 </svg>Modifica meta</button>
+</div>
 </div>
 </div>
 [tabs]

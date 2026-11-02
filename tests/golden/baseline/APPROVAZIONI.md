@@ -2360,3 +2360,213 @@
 **Motivo:** Efficienza di un giocatore: percentuale anche con pochi lanci; descrizione della mappa aggiornata
 - istantanee cambiate o nuove: 1/8
 - 06_mappa-efficienza
+
+## 2026-11-02 · s23-versione-piu-recente
+**Motivo:** S23: dati di una versione più recente (nuovo scenario)
+- istantanee cambiate o nuove: 4/4
+- 01_foglio-dati-piu-recenti, 02_controllo-aggiornamenti, 03_consultazione-con-avviso, 04_impostazioni-con-avviso
+
+## 2026-11-02 · s10-memoria-piena
+**Motivo:** M1: avviso persistente sul salvataggio (copie disponibili), foglio Dettagli, Riprova, testi del livello di salvataggio
+- istantanee cambiate o nuove: 10/12 · rimosse: 8
+- 03_avviso-persistente-con-copie, 04_dettagli-salvataggio, 05_salva-ora-non-riesce, 06_backup-ancora-possibile, 07_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 08_dati-piu-recenti-trovati, 09_tocco-fuori-non-chiude, 10_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 11_di-nuovo-dati-piu-recenti, 12_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-11-02 · s1-base
+**Motivo:** M2: form nuova partita riorganizzato (Partita/Formato/Giocatori, Altre impostazioni richiudibili, riquadro giocatori selezionati e Mixed), scheda «Partita creata/pronta» nella partita, pillola PRONTA o N/M in Home; il possesso iniziale non è più obbligatorio (s4 adattato)
+- istantanee cambiate o nuove: 3/41
+- 04_nuova-partita, 05_partita-creata, 06_linea-scelta
+
+## 2026-11-02 · s12-avanzata
+**Motivo:** M2: form nuova partita riorganizzato (Partita/Formato/Giocatori, Altre impostazioni richiudibili, riquadro giocatori selezionati e Mixed), scheda «Partita creata/pronta» nella partita, pillola PRONTA o N/M in Home; il possesso iniziale non è più obbligatorio (s4 adattato)
+- istantanee cambiate o nuove: 5/70
+- 01_nuova-partita-semplice, 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 04_nuova-partita-di-nuovo-semplice, 05_partita-creata
+
+## 2026-11-02 · s16-formati-partita
+**Motivo:** M2: form nuova partita riorganizzato (Partita/Formato/Giocatori, Altre impostazioni richiudibili, riquadro giocatori selezionati e Mixed), scheda «Partita creata/pronta» nella partita, pillola PRONTA o N/M in Home; il possesso iniziale non è più obbligatorio (s4 adattato)
+- istantanee cambiate o nuove: 11/19
+- 01_form-indoor, 02_indoor-creata, 05_form-grass-campo-cambiato, 06_grass-campo-cambiato-creata, 07_form-personalizzata, 08_personalizzata-creata, 14_evento-regole-personalizzate-form, 16_evento-nuova-partita, 17_evento-partita-creata, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-11-02 · s2-mixed-live
+**Motivo:** M2: form nuova partita riorganizzato (Partita/Formato/Giocatori, Altre impostazioni richiudibili, riquadro giocatori selezionati e Mixed), scheda «Partita creata/pronta» nella partita, pillola PRONTA o N/M in Home; il possesso iniziale non è più obbligatorio (s4 adattato)
+- istantanee cambiate o nuove: 10/86
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 06_partita-mixed-creata, 07_aiuto, 08_inizia-meta-non-valido, 09_troppi-giocatori, 10_svuota-linea, 11_donne-al-completo, 12_donna-in-piu-bloccata, 13_linea-mixed-ok
+
+## 2026-11-02 · s20-continuous-play
+**Motivo:** M2: form nuova partita riorganizzato (Partita/Formato/Giocatori, Altre impostazioni richiudibili, riquadro giocatori selezionati e Mixed), scheda «Partita creata/pronta» nella partita, pillola PRONTA o N/M in Home; il possesso iniziale non è più obbligatorio (s4 adattato)
+- istantanee cambiate o nuove: 1/7
+- 01_form-continuous
+
+## 2026-11-02 · s3-eventi-squadre-generali
+**Motivo:** M2: form nuova partita riorganizzato (Partita/Formato/Giocatori, Altre impostazioni richiudibili, riquadro giocatori selezionati e Mixed), scheda «Partita creata/pronta» nella partita, pillola PRONTA o N/M in Home; il possesso iniziale non è più obbligatorio (s4 adattato)
+- istantanee cambiate o nuove: 6/67
+- 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 19_nuova-partita-beach, 20_partita-creata, 23_partita-in-corso
+
+## 2026-11-02 · s4-esporta-importa
+**Motivo:** M2: form nuova partita riorganizzato (Partita/Formato/Giocatori, Altre impostazioni richiudibili, riquadro giocatori selezionati e Mixed), scheda «Partita creata/pronta» nella partita, pillola PRONTA o N/M in Home; il possesso iniziale non è più obbligatorio (s4 adattato)
+- istantanee cambiate o nuove: 8/28 · rimosse: 8
+- 21_nfc-senza-tipo, 22_nfc-senza-giocatori, 23_start-senza-linea, 24_goal-1-0, 25_pari-1-1, 26_pareggio-non-termina, 27_turnover-con-disco-scelta-giocatore, 28_timeout-finiti
+
+## 2026-11-02 · s7-half-e-tetto
+**Motivo:** M2: form nuova partita riorganizzato (Partita/Formato/Giocatori, Altre impostazioni richiudibili, riquadro giocatori selezionati e Mixed), scheda «Partita creata/pronta» nella partita, pillola PRONTA o N/M in Home; il possesso iniziale non è più obbligatorio (s4 adattato)
+- istantanee cambiate o nuove: 1/20
+- 01_inizio
+
+## 2026-11-02 · s1-base
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 34/41
+- 02_squadra-vuota, 03_squadra-8-giocatori, 05_partita-creata, 06_linea-scelta, 07_meta1-iniziata, 08_meta1-turnover, 09_meta1-difesa, 10_meta1-goal-assist-sparo, 11_meta2-pull, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 20_partita-finita, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate, 39_generali-riepilogo, 40_generali-analisi, 41_backup
+
+## 2026-11-02 · s10-memoria-piena
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 12/12
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 02_avviso-nessun-salvataggio, 03_avviso-persistente-con-copie, 04_dettagli-salvataggio, 05_salva-ora-non-riesce, 06_backup-ancora-possibile, 07_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 08_dati-piu-recenti-trovati, 09_tocco-fuori-non-chiude, 10_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 11_di-nuovo-dati-piu-recenti, 12_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-11-02 · s11-sincronizzazione
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 31/33
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-archivio-separato-nessun-foglio-partite-0-giocatori-0-online-luca-0, 21_elenco-account-su-questo-telefono, 22_passa-ad-anna-syin-partite-3-giocatori-11, 23_elenco-dopo-il-cambio, 26_togliere-i-dati-di-luca-dal-telefono, 27_dati-di-luca-tolti-0, 28_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 29_conflitto-avviso-1-roster-in-attesa-1, 30_conflitto-scelta, 31_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 32_unione-arrivata-su-E-giocatori-13, 33_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-11-02 · s12-avanzata
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 57/70
+- 05_partita-creata, 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 24_meta1-goal, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 38_modifica-meta4, 39_modifica-passaggio-ricevitore, 40_modifica-passaggio-lanciatore, 41_modifica-passaggio-fatto, 42_modifica-passaggio-aggiunto, 43_dati-partita-semplice, 44_dati-partita-avanzata, …
+
+## 2026-11-02 · s13-cambio-modalita
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 16/16
+- 01_meta1-semplice, 02_dati-partita-semplice, 03_meta2-semplice-in-corso, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 09_meta2-goal, 10_meta3-iniziata, 11_meta4-pronta-semplice, 12_meta4-semplice, 13_meta5-break-semplice, 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-11-02 · s15-archivio-compresso
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 3/4
+- 01_salvato-ora, 02_partite-dopo-il-ricaricamento, 04_partita-nuova-con-meta-in-corso
+
+## 2026-11-02 · s16-formati-partita
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 15/19
+- 02_indoor-creata, 03_indoor-goal, 04_indoor-avanzata-campo, 06_grass-campo-cambiato-creata, 08_personalizzata-creata, 09_personalizzata-in-campo-4, 10_personalizzata-goal, 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 15_evento-creato, 17_evento-partita-creata, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-11-02 · s17-ruolo-per-squadra
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 7/8
+- 01_tutti-elenco, 03_tutti-modifica, 04_squadra-a-modifica, 05_squadra-a-eccezioni, 06_squadra-b-predefiniti, 07_tutti-cambiato, 08_fine
+
+## 2026-11-02 · s18-foto-sincronizzazione
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 1/1
+- 01_foto-inviata
+
+## 2026-11-02 · s19-filtri-scheda-giocatore
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 6/6
+- 01_da-squadra-tutte, 02_radar-solo-ruolo, 03_mixed, 04_senza-squadra, 05_da-squadra-mixed-b, 06_dai-generali
+
+## 2026-11-02 · s2-mixed-live
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 80/86
+- 01_numeri-sistemati, 02_squadra-creata, 06_partita-mixed-creata, 07_aiuto, 08_inizia-meta-non-valido, 09_troppi-giocatori, 10_svuota-linea, 11_donne-al-completo, 12_donna-in-piu-bloccata, 13_linea-mixed-ok, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove-fuori, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_eventi-aggiunti, 43_esito-meta-subita, …
+
+## 2026-11-02 · s20-continuous-play
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 6/7
+- 02_meta1-pull-da-fare, 03_meta2-prossima-continuous, 04_meta2-difesa-senza-pull, 05_modalita-campo-foglio, 06_dati-continuous, 07_evento-continuous-form
+
+## 2026-11-02 · s21-vento
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 6/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 05_generali-vento, 08_confronto-radar
+
+## 2026-11-02 · s23-versione-piu-recente
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 4/4
+- 01_foglio-dati-piu-recenti, 02_controllo-aggiornamenti, 03_consultazione-con-avviso, 04_impostazioni-con-avviso
+
+## 2026-11-02 · s3-eventi-squadre-generali
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 63/67
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 20_partita-creata, 21_nuova-partita-annullata, 22_partita-conclusa, 23_partita-in-corso, 24_squadra, 25_squadra-open-a, 26_squadra-nuova, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti, 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale, 43_generali-riepilogo, 44_generali-analisi, …
+
+## 2026-11-02 · s4-esporta-importa
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 20/28
+- 01_backup-json, 02_partita-conclusa-beach, 03_pdf-dalla-partita, 04_pdf-generali, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 17_importa-piu-file, 18_generali-dopo-import, 20_nome-mancante, 23_start-senza-linea, 24_goal-1-0, 25_pari-1-1, 26_pareggio-non-termina, 27_turnover-con-disco-scelta-giocatore, 28_timeout-finiti
+
+## 2026-11-02 · s5-casi-limite
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-11-02 · s6-formato-vecchio
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 2/4
+- 01_home-migrata, 02_squadra-migrata
+
+## 2026-11-02 · s7-half-e-tetto
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 20/20
+- 01_inizio, 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-11-02 · s8-salvataggio-file
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 7/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download, 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-11-02 · s9-copie-automatiche
+**Motivo:** M3: accessibilità — pulsanti veri (nome della partita, eventi, partita in corso, righe di Impostazioni, intestazioni e nomi nelle tabelle, riga giocatore), aria-pressed/aria-sort, nomi dei campi, aria-invalid e avviso negli errori di accesso
+- istantanee cambiate o nuove: 11/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
+
+## 2026-11-02 · s1-base
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 11/41
+- 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate
+
+## 2026-11-02 · s12-avanzata
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 13/70
+- 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-11-02 · s13-cambio-modalita
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-11-02 · s16-formati-partita
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 3/19
+- 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo
+
+## 2026-11-02 · s2-mixed-live
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 26/86
+- 60_stat-base, 61_stat-avanzate, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_stat-linee-aperte, 72_stat-linee-terzetti, 73_vai-ai-recap, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta
+
+## 2026-11-02 · s20-continuous-play
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 1/7
+- 06_dati-continuous
+
+## 2026-11-02 · s21-vento
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 5/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 05_generali-vento
+
+## 2026-11-02 · s3-eventi-squadre-generali
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 21/67
+- 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-11-02 · s4-esporta-importa
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 1/28
+- 04_pdf-generali
+
+## 2026-11-02 · s7-half-e-tetto
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 2/20
+- 15_stat-1-half, 16_stat-2-half
+
+## 2026-11-02 · s8-salvataggio-file
+**Motivo:** M4: «Dettagli» con sezioni richiudibili (titoli-pulsante, Recap chiuso di partenza), nomi estesi delle colonne abbreviate, testo guida sulle tabelle
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato

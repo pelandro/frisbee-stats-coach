@@ -58,7 +58,7 @@ export function windCard(g) {
    <div class="mu fs13 mt4">Facoltativo. Direzione = da dove soffia il vento. ${w ? esc(windText(w)) + ' · ' + src + '.' : 'Non indicato.'}</div>
    <div class="row" style="align-items:center;margin:8px 0"><span class="fx2">Velocità (km/h)</span><button data-a="wd_s" data-v="-" class="stb" aria-label="Meno vento">−</button><b style="flex:none;min-width:48px;text-align:center">${w ? w.s : '–'}</b><button data-a="wd_s" data-v="+" class="stb" aria-label="Più vento">+</button></div>
    ${w ? `<div class="mu fs12">Da dove soffia</div><div class="chips avy avw" role="group" aria-label="Direzione del vento">${dirs}</div>` : ''}
-   <button class="big mt8" data-a="wd_q"${busy ? ' disabled' : ''}>${busy ? 'Cerco il vento…' : '🌐 Prendi dal meteo online'}</button></div>`;
+   <button class="big mt8" data-a="wd_q"${busy ? ' disabled aria-busy="true"' : ''}>${busy ? 'Cerco il vento…' : '🌐 Prendi dal meteo online'}</button></div>`;
 }
 /* il foglio che spiega cosa va online, prima di ogni lettura (contenuto in cfmSheet, vedi 36a) */
 export const windConsent = () => ({title: 'Leggere il vento dal meteo?', msg: 'Per trovare il vento mando a <b>open-meteo.com</b> la tua posizione <b>approssimata</b> (arrotondata a circa 10 km) e nient’altro: né nomi, né dati della partita. La posizione non viene salvata. Dopo il tocco il telefono ti chiede il permesso di leggere la posizione.'});
@@ -79,7 +79,7 @@ async function windRead(g) {
   try {
     const ts = g.t0 || Date.now(), w = await windFetch(ts), g1 = S.games.find(x => x.id === g.id);
     if (g1) { g1.wind = w; save(); toast('Vento: ' + windText(w) + ' ✓'); }
-  } catch (e) { toast(e && e.message ? e.message : WERR.net); }
+  } catch (e) { toast(e && e.message ? e.message : WERR.net,{err:1}); }
   UI.WINDBUSY = 0; render();
 }
 

@@ -195,7 +195,7 @@ test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo de
 
 test('scheda per giocatore: tocchi, uso, lanci, presa e huck; i giocatori senza dati non compaiono; ordine per tocchi', APP_ONLY, () => {
   const g = mkG('g1', G1.points); load([g]);
-  const h = html('trkPlayersSection', g), rows = [...h.matchAll(/<tr><td data-a='pl' data-v='(\w)' class='pname'>([^<]*)<\/td>((?:<td[^>]*>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td[^>]*>([^<]*)<\/td>/g).map(x => x.replace(/<[^>]*>/g, ''))]);   // le colonne secondarie hanno class='cx'
+  const h = html('trkPlayersSection', g), rows = [...h.matchAll(/<tr><td class='pname'><button class='stx tdb' data-a='pl' data-v='(\w)'>([^<]*)<\/button><\/td>((?:<td[^>]*>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td[^>]*>([^<]*)<\/td>/g).map(x => x.replace(/<[^>]*>/g, ''))]);   // le colonne secondarie hanno class='cx'
   const by = Object.fromEntries(rows);
   // colonne: Mete, Tocchi, Uso, Lanci, Compl., Ric., Drop, Presa, Ass.2, Huck, Avanz., m lanci, m ric., m tot.
   assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '1', '0', '100%', '0', '–', '13,3', '40', '–', '40']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3
@@ -253,7 +253,7 @@ test('fasce adattive dei passaggi per possesso: quartili dei possessi registrati
 
 test('scheda per giocatore: ogni colonna si può usare per riordinare; senza dato va sempre in fondo', APP_ONLY, () => {
   const g = mkG('g1', G1.points); load([g]);
-  const order = k => { app.ev(`UI.SORTP=${JSON.stringify(k)}`); const h = html('trkPlayersSection', g); return [...h.matchAll(/data-v='(\w)' class='pname'/g)].map(m => m[1]); };
+  const order = k => { app.ev(`UI.SORTP=${JSON.stringify(k)}`); const h = html('trkPlayersSection', g); return [...h.matchAll(/data-a='pl' data-v='(\w)'>/g)].map(m => m[1]); };
   const base = order({ k: null, d: -1 });
   assert.equal(base[0], 'a');                                                                    // di base per tocchi
   const rd = order({ k: 'rd', d: -1 }); assert.equal(rd[0], 'c');                                // più drop: c
@@ -261,8 +261,8 @@ test('scheda per giocatore: ogni colonna si può usare per riordinare; senza dat
   assert.equal(adv.length, advUp.length); assert.equal(adv[adv.length - 1], advUp[advUp.length - 1]);   // chi non ha il dato resta ultimo in entrambi i versi
   assert.deepEqual(adv.slice(0, 3).sort(), advUp.slice(0, 3).sort());                            // chi ha il dato sta sempre davanti, qualunque sia il verso
   assert.equal(order({ k: 'name', d: 1 })[0], 'a'); assert.equal(order({ k: 'name', d: -1 })[0], base.slice().sort().pop());   // per nome, in entrambi i versi
-  const h = html('trkPlayersSection', g); assert.match(h, /<th data-a='sort' data-v='p:tc' class=''>Tocchi/);
-  app.ev('UI.SORTP={k:"tc",d:-1}'); assert.match(html('trkPlayersSection', g), /<th data-a='sort' data-v='p:tc' class='sorted'>Tocchi ▼/);
+  const h = html('trkPlayersSection', g); assert.match(h, /<th class='thc'><button class='stx tdb' data-a='sort' data-v='p:tc' title='Ricezioni più riprese del disco' aria-label='Tocchi: Ricezioni più riprese del disco'>Tocchi/); assert.doesNotMatch(h, /<th class='thc' aria-sort[^>]*><button[^>]*p:tc/);   // solo la colonna ordinata dichiara aria-sort
+  app.ev('UI.SORTP={k:"tc",d:-1}'); assert.match(html('trkPlayersSection', g), /<th class='thc sorted' aria-sort='descending'><button class='stx tdb' data-a='sort' data-v='p:tc' title='Ricezioni più riprese del disco' aria-label='Tocchi: Ricezioni più riprese del disco'>Tocchi ▼<\/button>/);
   app.ev('UI.SORTP={k:null,d:-1}');
 });
 

@@ -64,7 +64,7 @@
 <span class="mu" style="font-size:var(--fs-note);line-height:1.25">Difesa avversaria</span>
 <div class="seg">
 <button data-a="zone" data-v="m" class="on">Uomo</button>
-<button data-a="zone" data-v="z" class="">Zona</button>
+<button data-a="zone" data-v="z" class="" aria-pressed="false">Zona</button>
 </div>
 </div>
 <div class="lvX mt8" role="group" aria-label="Altre azioni">
@@ -141,16 +141,24 @@
 </div>
 <div class="lvT">
 <div class="row mb8">
-<button data-a="tmo" data-v="us">
+<button data-a="tmo" data-v="us" class="off" aria-disabled="true" aria-description="Timeout già usato in questo tempo" data-why="Timeout già usato in questo tempo">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 5.5v13M15 5.5v13" stroke-width="2.6">
 </path>
-</svg>Timeout noi 0/2</button>
+</svg>Timeout noi 1/2</button>
 <button data-a="tmo" data-v="them">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 5.5v13M15 5.5v13" stroke-width="2.6">
 </path>
 </svg>Timeout loro 0/2</button>
+</div>
+<div class="mu" style="margin:0 0 8px">Timeout presi: noi (meta 3) <button data-a="tmundo" style="min-height:30px;padding:2px 8px">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M9 14L4 9l5-5">
+</path>
+<path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H10">
+</path>
+</svg>togli ultimo</button>
 </div>
 </div>
 <div class="lvE">
@@ -221,32 +229,6 @@
 </div>
 </div>
 <button data-a="endg" class="big mt16 endb off" aria-disabled="true" aria-description="Il pareggio non esiste: serve una squadra in vantaggio" data-why="Il pareggio non esiste: serve una squadra in vantaggio">Termina partita</button>
-<div class="modal in" data-a="close">
-<div class="sheet" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht" tabindex="-1">
-<h3 id="sht">Turnover: tipo e giocatore coinvolto (lanciatore)</h3>
-<div class="mu fs12 mt4">Tipo di turnover</div>
-<div class="chips pop" role="group" aria-label="Tipo di turnover">
-<button class="chip alt" data-a="popt" data-v="tk:l" aria-pressed="false">Errore di lancio</button>
-<button class="chip alt" data-a="popt" data-v="tk:i" aria-pressed="false">Intercetto avversario</button>
-<button class="chip alt" data-a="popt" data-v="tk:p" aria-pressed="false">Errore di presa</button>
-<button class="chip alt" data-a="popt" data-v="tk:s" aria-pressed="false">Stall out</button>
-</div>
-<div class="mu fs12 mt4">Dove (facoltativo)</div>
-<div class="chips pop" role="group" aria-label="Dove (facoltativo)">
-<button class="chip alt" data-a="popt" data-v="tw:c" aria-pressed="false">Centro campo</button>
-<button class="chip alt" data-a="popt" data-v="tw:m" aria-pressed="false">In meta</button>
-</div>
-<div class="grid">
-<button data-a="pick" data-v="p1792483218540600">#1 Anna</button>
-<button data-a="pick" data-v="p1792483218660447">#2 Bruno</button>
-<button data-a="pick" data-v="team" class="alt">Non attribuibile</button>
-<button data-a="pick" data-v="unk" class="alt">Non ricordo</button>
-</div>
-<div style="height:8px">
-</div>
-<button class="big" data-a="close">Annulla</button>
-</div>
-</div>
 [tabs]
 <div class="tb">
 <i id="tpill" style="left:0%;width:50%">
@@ -278,7 +260,7 @@
 
 [rep]
 
-[toast] Il pareggio non esiste: serve una squadra in vantaggio
+[toast] Timeout già usato in questo tempo
 [menu] 
 [body] 
 [html] 

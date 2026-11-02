@@ -51,17 +51,21 @@
 </path>
 </svg>Timeout loro 0/0</button>
 </div>
+<div class="card nfrdy warn" role="status">
+<b>Partita creata</b>
+<div class="mu fs13 mt4">0/5 giocatori selezionati: ne mancano 5 · scegli quale maggioranza gioca questa meta.</div>
+</div>
 <div class="card">
 <b>Inizio partita: si parte in</b>
 <div class="row segc mt8">
-<button data-a="typ" data-v="O">
+<button data-a="typ" data-v="O" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4.5 12h14">
 </path>
 <path d="M13 6l6 6-6 6">
 </path>
 </svg>Attacco</button>
-<button data-a="typ" data-v="D" class="on">
+<button data-a="typ" data-v="D" aria-pressed="true" class="on">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
@@ -75,21 +79,21 @@
 </div>
 <div class="mu" style="margin:4px 0 8px">Prima meta: scegli la maggioranza (poi l’app propone A-B-B-A). Si può cambiare solo fino alla fine della prima meta.</div>
 <div class="row segc">
-<button data-a="maj" data-v="M" class="">Più uomini (3-2)</button>
-<button data-a="maj" data-v="F" class="">Più donne (3-2)</button>
+<button data-a="maj" data-v="M" class="" aria-pressed="false">Più uomini (3-2)</button>
+<button data-a="maj" data-v="F" class="" aria-pressed="false">Più donne (3-2)</button>
 </div>
 <p class="red mt8 fs14">Scegli quale maggioranza gioca questa meta</p>
 </div>
 <div class="mu lb">Difesa uomini · consigliata</div>
 <div class="grid">
-<button data-a="tog" data-v="p4" class="ptile ">
+<button data-a="tog" data-v="p4" class="ptile " aria-pressed="false">
 <span class="pn rC">4</span>
 <span class="pi">
 <b>Dario</b>
 <span>Cutter · 0 su 0</span>
 </span>
 </button>
-<button data-a="tog" data-v="p8" class="ptile ">
+<button data-a="tog" data-v="p8" class="ptile " aria-pressed="false">
 <span class="pn rC">8</span>
 <span class="pi">
 <b>Hugo</b>
@@ -99,14 +103,14 @@
 </div>
 <div class="mu lb">Difesa donne · consigliata</div>
 <div class="grid">
-<button data-a="tog" data-v="p7" class="ptile ">
+<button data-a="tog" data-v="p7" class="ptile " aria-pressed="false">
 <span class="pn rH">7</span>
 <span class="pi">
 <b>Giulia</b>
 <span>Handler · 0 su 0</span>
 </span>
 </button>
-<button data-a="tog" data-v="p3" class="ptile ">
+<button data-a="tog" data-v="p3" class="ptile " aria-pressed="false">
 <span class="pn ">3</span>
 <span class="pi">
 <b>Carla</b>
@@ -116,14 +120,14 @@
 </div>
 <div class="mu lb">Attacco uomini</div>
 <div class="grid">
-<button data-a="tog" data-v="p2" class="ptile ">
+<button data-a="tog" data-v="p2" class="ptile " aria-pressed="false">
 <span class="pn rC">2</span>
 <span class="pi">
 <b>Bruno</b>
 <span>Cutter · 0 su 0</span>
 </span>
 </button>
-<button data-a="tog" data-v="p6" class="ptile ">
+<button data-a="tog" data-v="p6" class="ptile " aria-pressed="false">
 <span class="pn ">6</span>
 <span class="pi">
 <b>Fabio</b>
@@ -133,7 +137,7 @@
 </div>
 <div class="mu lb">Attacco donne</div>
 <div class="grid">
-<button data-a="tog" data-v="p5" class="ptile ">
+<button data-a="tog" data-v="p5" class="ptile " aria-pressed="false">
 <span class="pn rH">5</span>
 <span class="pi">
 <b>Elena</b>
