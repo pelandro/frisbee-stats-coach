@@ -14,7 +14,7 @@ export function trkGeom(g, o) {
   const P = (x, y) => { const s = trkScr(o, x, y); return [s[0] * vw, s[1] * vh]; };
   const box = (x0, x1, cls) => { const a = P(x0, 0), b = P(x1, TRK_MAX); return `<rect class="${cls}" x="${n1(Math.min(a[0], b[0]))}" y="${n1(Math.min(a[1], b[1]))}" width="${n1(Math.abs(b[0] - a[0]))}" height="${n1(Math.abs(b[1] - a[1]))}"/>`; };
   /* una freccia ha sotto un bordo scuro (si legge sia sull'erba chiara sia su quella scura) */
-  const line = (x0, y0, x1, y1, cls, mk) => { const a = P(x0, y0), b = P(x1, y1), d = `x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}"`; return (mk && /\bfp\b/.test(cls) ? `<line class="fpc" ${d}/>` : '') + `<line class="${cls}" ${d}${mk ? ' marker-end="url(#fah)"' : ''}/>`; };
+  const line = (x0, y0, x1, y1, cls, mk) => { const a = P(x0, y0), b = P(x1, y1), d = `x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}"`; return (mk && /\bfp\b/.test(cls) ? `<line class="fpc" ${d}/>` : '') + `<line class="${cls}" ${d}${mk ? ` marker-end="url(#${/\bfto\b/.test(cls) ? 'fao' : 'fah'})"` : ''}/>`; };
   const dot = (p, cls, r) => { const a = P(p[0], p[1]); return `<circle class="${cls}" cx="${n1(a[0])}" cy="${n1(a[1])}" r="${r}"/>`; };
   /* il disco: cerchio bianco con anello, e un'ombra */
   const disc = (p, r) => { const a = P(p[0], p[1]), x = n1(a[0]), y = n1(a[1]); return `<circle class="fdsh" cx="${x}" cy="${n1(a[1] + r * 0.28)}" r="${r}"/><circle class="fdk" cx="${x}" cy="${y}" r="${r}"/><circle class="fdi" cx="${x}" cy="${y}" r="${n1(r * 0.55)}"/>`; };
@@ -31,7 +31,7 @@ export function trkGeom(g, o) {
   const base = stripes + box(0, z, 'fz fzd') + box(TRK_MAX - z, TRK_MAX, 'fz fza') + line(z, 0, z, TRK_MAX, 'fl') + line(TRK_MAX - z, 0, TRK_MAX - z, TRK_MAX, 'fl') + line(500, 0, 500, TRK_MAX, 'fl fmid') + chev + `<rect class="fo" x=".3" y=".3" width="${n1(vw - .6)}" height="${n1(vh - .6)}" rx="1.2"/>`;
   const w = 'min(100%,' + n1(60 * vw / vh) + 'vh)';   /* mai più alto del 60% dello schermo */
   const fc = g && (g.mode === 'beach' || g.mode === 'indoor') ? ' fmt-' + g.mode : '';   /* colore del campo per formato (css/13): beach sabbia, indoor blu; grass e personalizzata restano verdi */
-  const wrap = (inner, attrs, aria) => `<svg class="fld${fc}"${attrs} viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="${aria}"><defs><marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${base}${inner}</svg>`;
+  const wrap = (inner, attrs, aria) => `<svg class="fld${fc}"${attrs} viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="${aria}"><defs><marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker><marker id="fao" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path class="fm fmo" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${base}${inner}</svg>`;
   return { f, hz, vw, vh, z, P, box, line, dot, disc, cross, pill, badge, base, wrap, n1 };
 }
 /* scritte nelle end zone: dove segniamo e dove difendiamo (il lato cambia a ogni meta). Niente scritte se la end zone è troppo stretta per leggerle */

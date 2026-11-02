@@ -213,8 +213,9 @@ console.log('▸ Mappa di calore: frecce degli errori di lancio');
   await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.tick(400);
   for (const hk of ['to', 'lanci']) {   // colore DISEGNATO, non il nome della classe: con due regole in conflitto le frecce restavano bianche (difetto della versione 140-141)
     await h.act('an_hk', hk); await h.tick(400);
-    const r = await h.page.evaluate(() => { const L = [...document.querySelectorAll('svg.fld line.fto')]; return { n: L.length, colori: [...new Set(L.map(l => getComputedStyle(l).stroke))] }; });
-    ok(`Mappa di calore «${hk}»: gli errori di lancio sono frecce arancioni (${r.n})`, r.n > 0 && r.colori.length === 1 && r.colori[0] === 'rgb(255, 149, 0)', JSON.stringify(r)); }
+    const r = await h.page.evaluate(() => { const L = [...document.querySelectorAll('svg.fld line.fto')]; const f = id => { const p = document.querySelector(`svg.fld marker#${id} path`); return p && getComputedStyle(p).fill; }; return { n: L.length, colori: [...new Set(L.map(l => getComputedStyle(l).stroke))], punte: [...new Set(L.map(l => l.getAttribute('marker-end')))], fao: f('fao'), fah: f('fah') }; });
+    ok(`Mappa di calore «${hk}»: gli errori di lancio sono frecce arancioni (${r.n})`, r.n > 0 && r.colori.length === 1 && r.colori[0] === 'rgb(255, 149, 0)', JSON.stringify(r));
+    ok(`Mappa di calore «${hk}»: la punta della freccia dell'errore di lancio è arancione, le altre restano bianche`, r.punte.length === 1 && r.punte[0] === 'url(#fao)' && r.fao === 'rgb(255, 149, 0)' && r.fah === 'rgb(255, 255, 255)', JSON.stringify(r)); }
   await h.close(); }
 await shutdown();
 console.log(bad ? `\n✗ ${bad} controllo/i su ${n} falliti` : `\n✓ Accessibilità: ${n} controlli superati`);

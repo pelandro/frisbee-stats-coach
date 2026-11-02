@@ -2595,3 +2595,28 @@
 **Motivo:** Restyling grafico (css/14a-stile-sportivo.css): nessun testo né elemento cambia. Cambiano solo la posizione di scorrimento (card più alte: +14 px) e, nella registrazione avanzata (s12), le coordinate e i valori derivati dai tocchi simulati sul campo: il campo è largo 4 px in meno e il tocco cade su pixel interi (12% di 322 px 
 - istantanee cambiate o nuove: 21/67
 - 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 58_nessuna-partita, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-11-02 · s12-avanzata
+**Motivo:** Punte delle frecce del campo più piccole (marcatore fah 4,2 -> 3) e punta arancione per gli errori di lancio (nuovo marcatore fao; le linee fto lo usano). Le differenze sono solo la definizione dei marcatori e marker-end delle frecce fto, in 5 scenari con il campo avanzato.
+- istantanee cambiate o nuove: 38/70
+- 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 35_meta4-turnover-avanzato, 49_meta5-tipo-lancio-riga, 50_meta5-tipo-scelto, 51_meta5-punto-in-end-zone-avversaria, 52_meta5-meta-con-un-tocco, 56_analisi-passaggi, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2
+
+## 2026-11-02 · s13-cambio-modalita
+**Motivo:** Punte delle frecce del campo più piccole (marcatore fah 4,2 -> 3) e punta arancione per gli errori di lancio (nuovo marcatore fao; le linee fto lo usano). Le differenze sono solo la definizione dei marcatori e marker-end delle frecce fto, in 5 scenari con il campo avanzato.
+- istantanee cambiate o nuove: 5/16
+- 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 10_meta3-iniziata
+
+## 2026-11-02 · s15-archivio-compresso
+**Motivo:** Punte delle frecce del campo più piccole (marcatore fah 4,2 -> 3) e punta arancione per gli errori di lancio (nuovo marcatore fao; le linee fto lo usano). Le differenze sono solo la definizione dei marcatori e marker-end delle frecce fto, in 5 scenari con il campo avanzato.
+- istantanee cambiate o nuove: 1/4
+- 04_partita-nuova-con-meta-in-corso
+
+## 2026-11-02 · s16-formati-partita
+**Motivo:** Punte delle frecce del campo più piccole (marcatore fah 4,2 -> 3) e punta arancione per gli errori di lancio (nuovo marcatore fao; le linee fto lo usano). Le differenze sono solo la definizione dei marcatori e marker-end delle frecce fto, in 5 scenari con il campo avanzato.
+- istantanee cambiate o nuove: 1/19
+- 04_indoor-avanzata-campo
+
+## 2026-11-02 · s21-vento
+**Motivo:** Punte delle frecce del campo più piccole (marcatore fah 4,2 -> 3) e punta arancione per gli errori di lancio (nuovo marcatore fao; le linee fto lo usano). Le differenze sono solo la definizione dei marcatori e marker-end delle frecce fto, in 5 scenari con il campo avanzato.
+- istantanee cambiate o nuove: 2/8
+- 06_mappa-efficienza, 07_mappa-prese

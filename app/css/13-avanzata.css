@@ -5,7 +5,7 @@
 .avc .avs{font-size:var(--fs-note);line-height:1.35}.avc .avs b{color:var(--tx)}
 svg.fld{display:block;margin:8px auto;border-radius:var(--r-xs);touch-action:manipulation;cursor:crosshair;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 svg.fld .fa{fill:#4b9a52}svg.fld .fz{fill:rgba(255,255,255,.14)}svg.fld .fzd{fill:rgba(0,0,0,.14)}svg.fld .fza{fill:rgba(255,255,255,.24)}
-svg.fld .fm{fill:#fff}svg.fld .fpa{stroke-width:.4;opacity:.75}svg.fld .fds{fill:#ffe14d;stroke:#222;stroke-width:.2}
+svg.fld .fm{fill:#fff}svg.fld .fm.fmo{fill:#ff9500}   /* punta della freccia dell'errore di lancio (marcatore #fao) */svg.fld .fpa{stroke-width:.4;opacity:.75}svg.fld .fds{fill:#ffe14d;stroke:#222;stroke-width:.2}
 svg.fld .fd{fill:#ffe14d;stroke:#222;stroke-width:.3}svg.fld .fdr{opacity:.9}svg.fld .fzt{fill:#fff;font-weight:800;letter-spacing:.08em;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:.35;stroke-linejoin:round}svg.fld .fzta{opacity:.95}svg.fld .fztd{opacity:.6}svg.fld .fs{fill:none;stroke:#ffe14d;stroke-width:.4;stroke-dasharray:1 .8}svg.fld .fx{fill:rgba(255,225,77,.35);stroke:#ffe14d;stroke-width:.5}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) svg.fld .fa{fill:#2f6a36}}
 :root[data-theme=dark] svg.fld .fa{fill:#2f6a36}
