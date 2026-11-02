@@ -8,7 +8,7 @@ export function trkGeom(g, o) {
   const f = trkFld(g), hz = o === 'r' || o === 'l', vw = hz ? f.L : f.W, vh = hz ? f.W : f.L, z = f.Z / f.L * TRK_MAX;
   const P = (x, y) => { const s = trkScr(o, x, y); return [s[0] * vw, s[1] * vh]; };
   const box = (x0, x1, cls) => { const a = P(x0, 0), b = P(x1, TRK_MAX); return `<rect class="${cls}" x="${n1(Math.min(a[0], b[0]))}" y="${n1(Math.min(a[1], b[1]))}" width="${n1(Math.abs(b[0] - a[0]))}" height="${n1(Math.abs(b[1] - a[1]))}"/>`; };
-  const line = (x0, y0, x1, y1, cls, mk) => { const a = P(x0, y0), b = P(x1, y1), d = `x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}"`; return (mk && /\bfp\b/.test(cls) ? `<line class="fpc" ${d}/>` : '') + `<line class="${cls}" ${d}${mk ? ' marker-end="url(#fah)"' : ''}/>`; };
+  const line = (x0, y0, x1, y1, cls, mk) => { const a = P(x0, y0), b = P(x1, y1), d = `x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}"`; return (mk && /\bfp\b/.test(cls) ? `<line class="fpc" ${d}/>` : '') + `<line class="${cls}" ${d}${mk ? ` marker-end="url(#${/\bfto\b/.test(cls) ? 'fao' : 'fah'})"` : ''}/>`; };
   const dot = (p, cls, r) => { const a = P(p[0], p[1]); return `<circle class="${cls}" cx="${n1(a[0])}" cy="${n1(a[1])}" r="${r}"/>`; };
   const disc = (p, r) => { const a = P(p[0], p[1]), x = n1(a[0]), y = n1(a[1]); return `<circle class="fdsh" cx="${x}" cy="${n1(a[1] + r * 0.28)}" r="${r}"/><circle class="fdk" cx="${x}" cy="${y}" r="${r}"/><circle class="fdi" cx="${x}" cy="${y}" r="${n1(r * 0.55)}"/>`; };
   const cross = (p, cls, r) => { const a = P(p[0], p[1]), x = a[0], y = a[1], k = r * 1.7; return `<g class="${cls}"><circle cx="${n1(x)}" cy="${n1(y)}" r="${r}"/><path d="M${n1(x - k)} ${n1(y)}H${n1(x + k)}M${n1(x)} ${n1(y - k)}V${n1(y + k)}"/></g>`; };
@@ -20,7 +20,7 @@ export function trkGeom(g, o) {
   const base = stripes + box(0, z, 'fz fzd') + box(TRK_MAX - z, TRK_MAX, 'fz fza') + line(z, 0, z, TRK_MAX, 'fl') + line(TRK_MAX - z, 0, TRK_MAX - z, TRK_MAX, 'fl') + line(500, 0, 500, TRK_MAX, 'fl fmid') + chev + `<rect class="fo" x=".3" y=".3" width="${n1(vw - .6)}" height="${n1(vh - .6)}" rx="1.2"/>`;
   const w = 'min(100%,' + n1(60 * vw / vh) + 'vh)';   
   const fc = g && (g.mode === 'beach' || g.mode === 'indoor') ? ' fmt-' + g.mode : '';   
-  const wrap = (inner, attrs, aria) => `<svg class="fld${fc}"${attrs} viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="${aria}"><defs><marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${base}${inner}</svg>`;
+  const wrap = (inner, attrs, aria) => `<svg class="fld${fc}"${attrs} viewBox="0 0 ${n1(vw)} ${n1(vh)}" style="width:${w};aspect-ratio:${n1(vw)}/${n1(vh)}" role="img" aria-label="${aria}"><defs><marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path class="fm" d="M0 0L6 3L0 6z"/></marker><marker id="fao" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path class="fm fmo" d="M0 0L6 3L0 6z"/></marker></defs><rect class="fa" x="0" y="0" width="${n1(vw)}" height="${n1(vh)}"/>${base}${inner}</svg>`;
   return { f, hz, vw, vh, z, P, box, line, dot, disc, cross, pill, badge, base, wrap, n1 };
 }
 const ZLAB = {r: 'a destra', l: 'a sinistra', u: 'in alto', d: 'in basso'};
