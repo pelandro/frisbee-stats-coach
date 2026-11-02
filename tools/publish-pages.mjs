@@ -52,7 +52,7 @@ try {
   "assets": { "directory": "./site" }
 }
 `);
-    fs.writeFileSync(path.join(wt, 'LEGGIMI.txt'), 'Ramo generato da tools/publish-pages.mjs: non modificarlo a mano.\nContiene l\'app pronta da servire (site/) e la configurazione per Cloudflare Workers (wrangler.jsonc).\n');
+    fs.writeFileSync(path.join(wt, 'LEGGIMI.txt'), `Ramo generato da tools/publish-pages.mjs: non modificarlo a mano.\nContiene l'app pronta da servire (site/) e la configurazione per Cloudflare Workers (wrangler.jsonc).\n\nUltima pubblicazione: versione ${r.version} (n. ${N}), dal commit ${src}.\n`);
   }
   git(['add', '-A'], wt);
   if (git(['status', '--porcelain'], wt)) {
