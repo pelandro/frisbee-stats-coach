@@ -99,7 +99,7 @@ button.endb:disabled,button.endb.off{background:var(--fill);color:var(--mu);opac
 .sheet .kvl{text-align:left}.sheet .kvr{gap:var(--sp-3);align-items:flex-start}.sheet .kvr>span:first-child{flex:none;max-width:42%}.sheet .kvr>span:last-child{text-align:right;flex:1}
 /* creazione partita: «Altre impostazioni» chiuse di partenza, stato della formazione (presenti / richiesti), partita creata o pronta */
 .nfmore{margin-top:var(--sp-4);border-top:.5px solid var(--sep);padding-top:var(--sp-2)}
-.nfmore .hdb{padding-left:0;padding-right:0}.nfmore .hdb small{display:block;font-weight:400;font-size:var(--fs-note);margin-top:2px}
+.nfmore .hdb{padding:var(--sp-3) var(--sp-4);min-height:56px;text-align:left;border-radius:var(--r-m)}.nfmore .hdb small{display:block;font-weight:400;font-size:var(--fs-note);margin-top:2px}
 .nfmx[hidden]{display:none}.nfmx{padding-bottom:var(--sp-1)}
 .nfrdy{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-s);border-left:4px solid var(--bd);background:var(--card2)}
 .nfrdy.ok{border-left-color:var(--ok);background:var(--ok-b)}.nfrdy.warn{border-left-color:var(--warn);background:var(--warn-b)}

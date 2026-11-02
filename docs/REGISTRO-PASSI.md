@@ -659,3 +659,8 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Come è stato provato:** `tests/unit/strip-comments.test.mjs` (casi limite e tutti i file dell'app); CSS: 1.249 regole del sito costruito uguali a quelle con i commenti (confronto nel browser, senza commenti e spazi); **22 scenari golden su una copia con il sito senza commenti al posto di `app/`: tutti identici** (HTML, file generati, stato); `test:pwa` 81 controlli.
 - **Nota:** serve `npm ci` per pubblicare (lo strumento usa `espree`, già fra le dipendenze di sviluppo).
 
+## Ritocchi: alone delle partite in corso e «Altre impostazioni»
+- **Alone blu delle partite in corso:** il valore scritto nella card (`--gt: rgba(10,132,255,.11)`) era molto più debole di quello delle partite finite (.16) e della card «Partita in corso» in alto (.17, anello .3): in scuro quasi non si vedeva. In `14a-stile-sportivo.css`, `.gc:has(.gplive)` usa ora gli stessi valori della card in alto. Solo CSS (l'HTML e le baseline golden non cambiano).
+- **Nuova partita → «Altre impostazioni»:** il pulsante aveva `padding:0` (da `.hdb`) e il testo centrato (eredita `text-align:center` dal pulsante), quindi titolo e sintesi non erano allineati e la sintesi toccava il bordo basso del riquadro. Difetto già presente su `main` e nella 141. In `14-rifinitura.css`: `.nfmore .hdb{padding:var(--sp-3) var(--sp-4);min-height:56px;text-align:left;border-radius:var(--r-m)}`.
+- Provato: `test:a11y` (71), golden (tutto verde), `lint-css`.
+
