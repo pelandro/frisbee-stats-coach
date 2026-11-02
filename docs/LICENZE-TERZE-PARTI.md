@@ -34,3 +34,10 @@ SOFTWARE.
 ```
 
 «Liquid Glass» è un linguaggio di design di Apple Inc. LiquidLens è un'implementazione indipendente della comunità e non è affiliata né approvata da Apple Inc.; lo stesso vale per questo progetto.
+
+## Plus Jakarta Sans (carattere dei testi e dei numeri)
+
+- Origine: <https://github.com/tokotype/PlusJakartaSans> · licenza **SIL Open Font License 1.1** · © 2020 The Plus Jakarta Sans Project Authors
+- Che cosa è stato preso: il file `plus-jakarta-sans-latin-wght.woff2` (sottoinsieme latino, peso variabile 200–800, 27 KB) dal pacchetto `@fontsource-variable/plus-jakarta-sans` 5.2.8. Non è stato modificato.
+- Dove sta: `app/fonts/` (con il testo della licenza in `OFL.txt`, come richiede la licenza). Viene dichiarato in `app/css/14a-stile-sportivo.css` e finisce nella copia per l'uso senza rete come ogni altro file dell'app.
+- Il sito continua a non caricare nulla da reti esterne: il carattere è servito dallo stesso indirizzo dell'app.

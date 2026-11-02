@@ -81,7 +81,8 @@ console.log('▸ allineamento della lente (scena: nero a sinistra, bianco a dest
 const RIGHE = [.2, .5, .8, .92];   // altezze della barra in cui si misura (in basso la mappa fuori posto si vedeva di più)
 async function passaggio(query, scheme = 'light') {
   const t = await open(query, { scheme });
-  await t.page.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:160px;z-index:5;background:linear-gradient(90deg,#000 50%,#fff 50%)'; document.body.appendChild(d); }); await sleep(700);
+  // si misura il MATERIALE della barra: tondo della scheda attiva ed etichette (che con lo stile sportivo sono verdi e bianche) si nascondono, altrimenti la scansione dei pixel incontrerebbe loro e non il vetro
+  await t.page.evaluate(() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:160px;z-index:5;background:linear-gradient(90deg,#000 50%,#fff 50%)'; document.body.appendChild(d); const s = document.createElement('style'); s.textContent = '#tpill{opacity:0!important}.tabs button{visibility:hidden!important}'; document.head.appendChild(s); }); await sleep(700);
   const r = await t.page.evaluate(() => { const b = document.getElementById('tabs').getBoundingClientRect(); return { top: b.top, h: b.height, left: Math.round(b.left), w: Math.round(b.width) }; });
   const png = decodePng(await t.page.screenshot()); const out = [];
   for (const f of RIGHE) {

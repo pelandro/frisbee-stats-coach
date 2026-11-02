@@ -1,0 +1,106 @@
+/* ====== Stile sportivo («player analytics») ======
+   Restyling grafico: carattere geometrico, card bianche molto arrotondate, numeri grandi, pulsanti di gioco a colore pieno,
+   punteggio come tabellone, barra delle schede scura in vetro liquido. Il verde resta il colore principale; il lime è l'accento.
+   Sta DOPO 14-rifinitura e PRIMA di 15-modalita-campo: Modalità campo (contrasto alto, trasparenze ridotte, dimensione del testo) vince sempre.
+   Solo CSS: non cambia nessun testo né nessun elemento della pagina (i test golden restano identici).
+   Regole di questo foglio:
+   · niente !important (le modalità di sicurezza e il vetro solido devono poter vincere), tranne uno: l'etichetta della partita (VINTA/PERSA)
+     ha il colore scritto nello stile dell'elemento, che nessuna regola normale può battere;
+   · i colori passano dalle variabili, chiaro/scuro con lo stesso schema di 01-base (chiaro · scuro di sistema · scuro scelto);
+   · testo su colore pieno: contrasto ≥ 4,5 (verificato da tests/accessibilita). */
+
+/* ---- carattere (incluso nell'app: nessuna rete, resta nella copia per l'uso senza connessione) ---- */
+@font-face{font-family:"FSC Sans";src:url("../fonts/plus-jakarta-sans-latin-wght.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+
+/* ---- valori ---- */
+:root{
+ --ff:"FSC Sans",-apple-system,system-ui,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+ --r-l:24px;--r-card:24px;
+ --bg:#f2f3f6;--card:#fff;--card2:#f4f5f8;--tx:#0f1115;--mu:#636878;--bd:#e6e8ed;--sep:rgba(15,17,21,.1);--fill:#eceef2;--stripe:#f6f7fa;--trk:#eceef2;
+ --bar:rgba(242,243,246,.82);--bar2:rgba(242,243,246,.66);--tabbar:rgba(249,249,251,.86);
+ --sh:0 1px 2px rgba(16,24,40,.04),0 10px 28px rgba(16,24,40,.06);
+ /* accento e superfici scure (tabellone, etichette, scelta attiva) */
+ --lime:#cdf24a;--lime-tx:#1c2500;--ink:#121318;--ink-tx:#fff;--ink-mu:rgba(255,255,255,.62);--sel:#121318;--sel-tx:#fff;
+ /* azioni di gioco: colore pieno + testo (contrasto ≥ 4,5) */
+ --g-goal:var(--lime);--g-goal-t:var(--lime-tx);--g-goal-sh:rgba(120,160,10,.3);
+ --g-to:#ff8a1f;--g-to-t:#2a1300;--g-df:#1f4fff;--g-df-t:#fff;--g-rd:#d63323;--g-rd-t:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0b0c10;--card:#16181e;--card2:#1e2128;--tx:#f3f4f7;--mu:#9a9fad;--bd:#262932;--sep:rgba(255,255,255,.12);--fill:#20232a;--stripe:#1a1d23;--trk:#20232a;
+ --bar:rgba(11,12,16,.78);--bar2:rgba(11,12,16,.66);--tabbar:rgba(20,22,27,.86);--sh:0 0 0 1px rgba(255,255,255,.05);
+ --ink:#262932;--sel:#f3f4f7;--sel-tx:#0b0c10;--g-df:#2f5bff;--g-goal-sh:rgba(205,242,74,.2)}}
+:root[data-theme="dark"]{
+ --bg:#0b0c10;--card:#16181e;--card2:#1e2128;--tx:#f3f4f7;--mu:#9a9fad;--bd:#262932;--sep:rgba(255,255,255,.12);--fill:#20232a;--stripe:#1a1d23;--trk:#20232a;
+ --bar:rgba(11,12,16,.78);--bar2:rgba(11,12,16,.66);--tabbar:rgba(20,22,27,.86);--sh:0 0 0 1px rgba(255,255,255,.05);
+ --ink:#262932;--sel:#f3f4f7;--sel-tx:#0b0c10;--g-df:#2f5bff;--g-goal-sh:rgba(205,242,74,.2)}
+
+/* ---- testo ---- */
+body,button,input,select,textarea{font-family:var(--ff)}
+/* il carattere è un po' più largo di quello di sistema: spazio tra le lettere leggermente stretto (i pulsanti lo azzerano di serie) e un po' più tra le parole */
+body,button,input,select,textarea{letter-spacing:-.012em;word-spacing:.06em}
+/* tasti dei giocatori (registrazione avanzata): meno margine interno, così «#2 Bruno» resta su una riga */
+.avp>button{padding:4px 3px}
+.lt{font-weight:650;letter-spacing:-.03em;line-height:1.1}
+h2{font-size:var(--fs-sub);font-weight:650;color:var(--tx);text-transform:none;letter-spacing:-.01em;margin:26px 4px 10px}
+h2::before{display:none}
+.kv b,.kt .kv b,.hscore,.gsc,.score,.rsc,.banner .bs{font-variant-numeric:tabular-nums}
+
+/* ---- card ---- */
+.card,.rc,.card.list,.gc{border:0;box-shadow:var(--sh)}
+.card{padding:18px}
+.gc{background-image:none}
+.gh b{font-size:var(--fs-body);font-weight:650;letter-spacing:-.01em}
+.gsc{font-size:calc(40px * var(--tz));font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:6px 0 4px}
+.gpill{font-size:var(--fs-cap);font-weight:650;letter-spacing:0;padding:5px 11px;box-shadow:none}
+/* etichetta della partita: vinta/pronta = lime con testo scuro, persa = rosso, in corso = blu (i colori di esito dei grafici non cambiano) */
+.gpill[style*="--winF"]{background:var(--lime)!important;color:var(--lime-tx)}
+.mre{background:var(--card2)}
+
+/* ---- intestazione e tabellone ---- */
+.hscore{background:var(--ink);color:var(--ink-tx);border-radius:999px;padding:7px 16px;gap:8px;font-weight:650;letter-spacing:-.03em;box-shadow:0 6px 18px rgba(16,24,40,.18)}
+.hscore small{color:var(--ink-mu);font-size:calc(10px * var(--tz));font-weight:600;letter-spacing:.06em}
+.hscore i{color:var(--ink-mu)}
+.hscore .lead{color:var(--lime)}
+.htitle b{font-weight:650;letter-spacing:-.02em}
+.hst.lv{font-weight:650;color:var(--ac)}
+.pch b{font-size:calc(19px * var(--tz));font-weight:650;letter-spacing:-.02em}
+.pill.us{background:var(--ink);color:var(--ink-tx);border-radius:999px;font-weight:600;box-shadow:none;background-image:none}
+
+/* ---- pulsanti ---- */
+button{font-weight:600}
+/* azioni di gioco: colore pieno, angoli ampi; la principale (Goal) è lime */
+button.big[data-a=goal],button.big[data-a=to],button.big[data-a=def],button.big[data-a=them],.lvB .row>button.big{border-radius:22px;font-weight:650;font-size:var(--fs-body)}
+button.big[data-a=goal]{background:var(--g-goal);background-image:none;color:var(--g-goal-t);box-shadow:0 8px 20px var(--g-goal-sh)}
+button.big[data-a=to],.card button.big[data-a=to]{background:var(--g-to);color:var(--g-to-t);box-shadow:0 8px 20px rgba(255,138,31,.25)}
+button.big[data-a=def],.card button.big[data-a=def]{background:var(--g-df);color:var(--g-df-t);box-shadow:0 8px 20px rgba(31,79,255,.25)}
+button.big[data-a=them],.card button.big[data-a=them]{background:var(--g-rd);color:var(--g-rd-t);box-shadow:0 8px 20px rgba(214,51,35,.22)}
+button.big[data-a=goal].off,button.big[data-a=to].off,button.big[data-a=def].off,button.big[data-a=them].off{opacity:.3;box-shadow:none}
+/* pulsante principale delle pagine (Crea partita…): verde pieno, a pillola */
+button.big.pri:not([data-a=goal]):not(:disabled):not(.off){border-radius:999px;box-shadow:0 8px 20px rgba(var(--acr),.28)}
+.lvS>button[data-a=undo]{background:var(--card2);color:var(--tx);box-shadow:none;border-radius:999px}
+button.stick:disabled,button.stick.off{border-radius:999px}
+button.xs,.lvX button,.chip{border-radius:999px}
+.chip{background:var(--card2);border:0;font-weight:600}
+.grid>button,.card .grid>button{border-radius:18px}
+
+/* ---- selettori: la scelta attiva è scura (chiara nel tema scuro) ---- */
+.segc>button.on,.card .segc>button.on,.seg button.on,.card .seg button.on{background:var(--sel);color:var(--sel-tx);font-weight:650;box-shadow:0 4px 12px rgba(16,24,40,.18)}
+
+/* ---- numeri delle statistiche ---- */
+.kt{border-radius:18px;padding:14px 16px}
+.kt .kl{font-size:var(--fs-note);font-weight:550;color:var(--mu)}
+.kt .kv b{font-size:calc(34px * var(--tz));font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.kt.hl{box-shadow:inset 0 0 0 1.5px rgba(var(--acr),.35)}
+
+/* ---- campi di testo ---- */
+input,select{border-radius:16px;border:0;background:var(--card2)}
+
+/* ---- barra delle schede: pillola scura in vetro liquido, scheda attiva in verde ----
+   Le variabili del vetro sono ridefinite SOLO dentro .tabs: così anche il vetro solido, «riduci trasparenza» e il contrasto alto
+   (che leggono --lg-solid / --glass / --glass2) restano scuri con testo chiaro, senza regole in più. */
+.tabs{--glass:rgba(18,19,24,.78);--glass2:#16181d;--lg-solid:#16181d;--lg-solid-edge:rgba(255,255,255,.16);--g-sheen:none;
+ --lg-spec:.38;--lg-chroma-cool:rgba(120,170,255,.24);--lg-chroma-warm:rgba(255,130,190,.2);   /* riflessi e frange come nel tema scuro: il fondo della barra è scuro anche col tema chiaro */
+ --pill:var(--acf);--pill-up:var(--acf);--pill-rim:rgba(255,255,255,.28)}
+.tabs button{color:rgba(255,255,255,.66)}
+.tabs button.act{color:var(--acx)}
+.tabs.tbdrag button.hv{color:var(--acx)}
+#tpill{box-shadow:0 6px 16px rgba(var(--acr),.4)}
