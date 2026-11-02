@@ -3,16 +3,16 @@
 <div class="lt">Nuova partita</div>
 <h2>Partita</h2>
 <div class="card">
-<input id="nn" placeholder="Nome partita (es. vs Torino)" value="" autocomplete="off">
+<input id="nn" placeholder="Nome partita (es. vs Torino)" aria-label="Nome della partita o avversario" value="" autocomplete="off">
  
  
  <b class="lb">Categoria</b>
-<div class="row segc">
-<button data-a="nfcat" data-v="O" class="on">Open</button>
-<button data-a="nfcat" data-v="M" class="">Mixed</button>
+<div class="row segc" role="group" aria-label="Categoria">
+<button data-a="nfcat" data-v="O" class="on" aria-pressed="true">Open</button>
+<button data-a="nfcat" data-v="M" class="" aria-pressed="false">Mixed</button>
 </div>
 </div>
- <h2>Gioco</h2>
+ <h2>Formato</h2>
 <div class="card">
 <b class="lb lb0">Tipo di partita</b>
 <div class="fmts" role="group" aria-label="Tipo di partita">
@@ -56,15 +56,15 @@
 </button>
 </div>
  <b class="lb">Registrazione</b>
-<div class="row segc tall">
-<button data-a="nfr" data-v="s" class="on">
+<div class="row segc tall" role="group" aria-label="Registrazione">
+<button data-a="nfr" data-v="s" class="on" aria-pressed="true">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z">
 </path>
 </svg>Semplice<br>
 <span class="fs12">goal, assist, turnover</span>
 </button>
-<button data-a="nfr" data-v="a" class="">
+<button data-a="nfr" data-v="a" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="9">
 </circle>
@@ -76,22 +76,34 @@
 <span class="fs12">passaggi e posizioni</span>
 </button>
 </div>
- <b class="lb">Si inizia in</b>
-<div class="row segc">
-<button data-a="nff" data-v="O" class="">
+ <div class="nfmore">
+<button class="hdb" data-a="open" data-v="nfx" aria-expanded="false" aria-controls="nfmx">
+<span>Altre impostazioni <small class="mu">inizio da scegliere</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<div id="nfmx" class="nfmx" hidden="">
+  <b class="lb lb0">Si inizia in <small class="mu">(facoltativo: si può scegliere anche prima della prima meta)</small>
+</b>
+<div class="row segc" role="group" aria-label="Possesso iniziale">
+<button data-a="nff" data-v="O" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M4.5 12h14">
 </path>
 <path d="M13 6l6 6-6 6">
 </path>
 </svg>Attacco</button>
-<button data-a="nff" data-v="D" class="">
+<button data-a="nff" data-v="D" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>Difesa</button>
 </div>
- <div class="stpr mt12">
+  
+  <div class="stpr mt12">
 <b>Timeout per squadra · 2</b>
 <div class="stp">
 <button data-a="nft" data-v="-" aria-label="Timeout: meno">−</button>
@@ -100,13 +112,18 @@
 <button data-a="nft" data-v="+" aria-label="Timeout: più">+</button>
 </div>
 </div>
-<div class="mu" style="margin:4px 0 0;font-size:var(--fs-note)">Con 2 a squadra, al massimo 1 per tempo.</div>
- </div>
+<div class="mu fs12 mt4">Con 2 a squadra, al massimo 1 per tempo.</div>
+  </div>
+</div>
+</div>
  <h2>Giocatori presenti (2)</h2>
 <div class="card">
-<div class="grid">
-<button data-a="nfs" data-v="p1792483218540600" class="on">#1 Anna</button>
-<button data-a="nfs" data-v="p1792483218660447" class="on">#2 Bruno</button>
+<div class="grid" role="group" aria-label="Giocatori presenti">
+<button data-a="nfs" data-v="p1792483218540600" class="on" aria-pressed="true">#1 Anna</button>
+<button data-a="nfs" data-v="p1792483218660447" class="on" aria-pressed="true">#2 Bruno</button>
+</div>
+<div class="nfrdy " role="status">
+<b>2 giocatori selezionati</b>
 </div>
 </div>
  <div style="height:8px">

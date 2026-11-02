@@ -47,7 +47,7 @@ function anExport(v, g) {
   const rows = {sta: trkRowsSta, eve: trkRowsEve, pas: trkRowsPas, pos: trkRowsPos}[v];
   const text = v === 'jso' ? JSON.stringify(trkJson(ctx), null, 1) : trkCsv(rows(ctx), o);
   const fn = 'frisbee-' + slug(g ? g.name : 'generali') + '-' + TRK_EXPF[v] + '-' + new Date().toISOString().slice(0, 10) + (v === 'jso' ? '.json' : '.csv');
-  saveFile(fn, new Blob([text], {type: v === 'jso' ? 'application/json' : 'text/csv;charset=utf-8'})).then(r => toast(r.status === 'declined' ? 'Download annullato' : 'File pronto ✓'), () => toast('Errore nel salvataggio'));
+  saveFile(fn, new Blob([text], {type: v === 'jso' ? 'application/json' : 'text/csv;charset=utf-8'})).then(r => toast(r.status === 'declined' ? 'Download annullato' : 'File pronto ✓'), () => toast('Errore nel salvataggio',{err:1}));
 }
 /* un passo ogni 0,9 secondi finché la riproduzione è accesa; si ferma alla fine o se si lascia la schermata delle statistiche */
 export function anTick() {

@@ -8,7 +8,7 @@
 <div class="hm">
 <div class="hmL">
 <div class="pinw">
-<div class="pinl" data-a="opg" data-v="g1792483200000" role="button" tabindex="0" aria-label="Riprendi la partita in corso: Continuous 3v3, 2 a 1">
+<button class="pinl" data-a="opg" data-v="g1792483200000" aria-label="Riprendi la partita in corso: Continuous 3v3, 2 a 1">
 <span class="pil">
 <span class="ldot">
 </span>Partita in corso</span>
@@ -20,7 +20,7 @@
 <path d="M1.5 1.5l5 5-5 5">
 </path>
 </svg>
-</div>
+</button>
 </div>
 <div class="mt8">
 <button data-a="newg" class="big pri">＋ Crea partita</button>
@@ -34,14 +34,14 @@
 <button class="lnk" data-a="open" data-v="evnew">Annulla</button>
 </div>
 <div class="row">
-<input id="en" placeholder="Nome (es. Torneo di Roma)" autocomplete="off" style="flex:3;min-width:0">
+<input id="en" aria-label="Nome del nuovo evento" placeholder="Nome (es. Torneo di Roma)" autocomplete="off" style="flex:3;min-width:0">
 <button class="pri" data-a="evadd" style="flex:none;white-space:nowrap;padding:10px 16px">＋ Crea</button>
 </div>
 <div class="mu" style="font-size:var(--fs-note);margin-top:10px">Facoltativo: le partite dell’evento partono con queste impostazioni.</div>
 <div class="mu lbm">Categoria</div>
 <div class="segc">
-<button data-a="evcat" data-v="O" class="">Open</button>
-<button data-a="evcat" data-v="M" class="">Mixed</button>
+<button data-a="evcat" data-v="O" class="" aria-pressed="false">Open</button>
+<button data-a="evcat" data-v="M" class="" aria-pressed="false">Mixed</button>
 </div>
 <div class="mu lbm">Tipo di partita</div>
 <div class="fmts">
@@ -165,9 +165,11 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1792483200000" tabindex="0" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
+<div class="card gc" data-v="g1792483200000" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
 <div class="gh">
-<b>Continuous 3v3</b>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1792483200000">Continuous 3v3</button>
+</b>
 <span class="gpill gplive" style="background:var(--livF)">IN CORSO</span>
 <button class="mre" data-a="menu" data-v="g1792483200000" aria-label="Altre azioni per Continuous 3v3" aria-haspopup="menu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

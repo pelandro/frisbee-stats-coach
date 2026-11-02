@@ -1,5 +1,14 @@
 [app]
 <div class="lt">Partite</div>
+<div class="card svb crit" role="alert">
+<b class="svt">⚠ Dati di una versione più recente dell’app: nulla viene salvato</b>
+<div class="mu fs13 mt4">Aggiorna l’app per usarli. Intanto puoi scaricarne una copia.</div>
+<div class="svbb mt8">
+<button class="chip" data-a="updchk">Aggiorna l’app</button>
+<button class="chip" data-a="bkdl">Scarica i dati</button>
+<button class="chip alt" data-a="svd">Dettagli</button>
+</div>
+</div>
 <div class="cst">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 18.5z">
@@ -8,19 +17,19 @@
 <div class="hm">
 <div class="hmL">
 <div class="pinw">
-<div class="pinl" data-a="opg" data-v="g1792396800000" role="button" tabindex="0" aria-label="Riprendi la partita in corso: vs Torino, 4 a 4">
+<button class="pinl" data-a="opg" data-v="g1792396800000" aria-label="Riprendi la partita in corso: vs Torino, 3 a 3">
 <span class="pil">
 <span class="ldot">
 </span>Partita in corso</span>
 <b class="pin">vs Torino</b>
-<span class="pis mu">Meta 9 · scegli la linea · ⏱ <span id="pint">24:00:12</span>
+<span class="pis mu">Meta 7 · scegli la linea · ⏱ <span id="pint">24:00:00</span>
 </span>
-<span class="pisc">4 – 4</span>
+<span class="pisc">3 – 3</span>
 <svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M1.5 1.5l5 5-5 5">
 </path>
 </svg>
-</div>
+</button>
 </div>
 <div class="mt8">
 <button data-a="newg" class="big pri">＋ Crea partita</button>
@@ -47,9 +56,11 @@
 </svg>Elimina</span>
 </button>
 <div class="swpc">
-<div class="card gc" data-a="opg" data-v="g1792396800000" tabindex="0" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
+<div class="card gc" data-v="g1792396800000" style="--gt:rgba(10,132,255,.11);--gb:rgba(10,132,255,.14)">
 <div class="gh">
-<b>vs Torino</b>
+<b>
+<button class="stx gcb" data-a="opg" data-v="g1792396800000">vs Torino</button>
+</b>
 <span class="gpill gplive" style="background:var(--livF)">IN CORSO</span>
 <button class="mre" data-a="menu" data-v="g1792396800000" aria-label="Altre azioni per vs Torino" aria-haspopup="menu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -63,9 +74,9 @@
 </button>
 </div>
 <div class="gsr">
-<span class="gsc">4 – 4</span>
+<span class="gsc">3 – 3</span>
 </div>
-<div class="mu">20/10/2026 · ore 10:00 · 8 mete · <span class="nw">⏱ 24:00:12</span>
+<div class="mu">20/10/2026 · ore 10:00 · 6 mete · <span class="nw">⏱ 24:00:00</span>
 </div>
 </div>
 </div>
@@ -79,12 +90,17 @@
 </div>
 </div>
 </div>
-<div class="modal" data-a="rcvno">
+<div class="modal in" data-a="noop">
 <div class="sheet cfm" data-stop="1" role="alertdialog" aria-modal="true" aria-labelledby="sht" aria-describedby="cfmm" tabindex="-1">
-<h3 id="sht">Dati più recenti trovati</h3>
-<p class="cm" id="cfmm">L'ultima volta la memoria del telefono non è riuscita a salvare. Nelle copie automatiche ci sono dati più recenti di quelli che si leggono ora: <b>20/10/2026 10:00</b>, 1 partita · 9 giocatori.</p>
-<button class="big cfa ok" data-a="rcvidb">Usa i dati più recenti</button>
-<button class="big cfc" data-a="rcvskip">Tieni quelli del telefono</button>
+<h3 id="sht">Dati di una versione più recente</h3>
+<p class="cm" id="cfmm">Su questo telefono ci sono dati salvati da una versione <b>più recente</b> dell’app (schema 99). Per non rovinarli <b>non li modifico e non li salvo</b>. Aggiorna l’app per usarli.</p>
+<button class="big cfa ok" data-a="updchk">Aggiorna l’app</button>
+<button class="big cfc" data-a="bkdl">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Scarica i dati (copia intatta)</button>
+<button class="big cfc" data-a="newro">Continua senza salvare (solo consultazione)</button>
 </div>
 </div>
 [tabs]

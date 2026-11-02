@@ -6,7 +6,7 @@
 <h2>Squadre</h2>
 <div class="card">
 <div class="chips">
-<button class="chip on" data-a="tmsel" data-v="">Tutti · 1</button>
+<button class="chip on" aria-pressed="true" data-a="tmsel" data-v="">Tutti · 1</button>
 <button class="chip" data-a="tmnew">＋ Nuova squadra</button>
 </div>
 <div class="mu" style="font-size:var(--fs-note);margin-top:8px">Una squadra per ogni formazione (Open, Mixed…), con i suoi giocatori e numeri. Un giocatore può stare in più squadre.</div>
@@ -14,22 +14,22 @@
 <h2>Rosa · 1 giocatori</h2>
 <div class="card" style="padding:10px">
 <div class="row" style="gap:8px">
-<input id="np" placeholder="Nuovo giocatore" autocomplete="off" style="flex:1;min-height:44px;padding:8px 12px">
-<input id="npn" type="number" inputmode="numeric" placeholder="N°" style="flex:none;width:64px;min-height:44px;padding:8px;text-align:center">
+<input id="np" placeholder="Nuovo giocatore" aria-label="Nome del nuovo giocatore" autocomplete="off" style="flex:1;min-height:44px;padding:8px 12px">
+<input id="npn" type="number" inputmode="numeric" placeholder="N°" aria-label="Numero di maglia del nuovo giocatore" style="flex:none;width:64px;min-height:44px;padding:8px;text-align:center">
 <button class="pri" data-a="add" style="flex:none;min-height:44px;padding:0 16px;font-size:var(--fs-t3)">＋</button>
 </div>
   <div class="prc mt8">
 <div class="seg2">
-<button data-a="nrole" data-v="H" class="">Handler</button>
-<button data-a="nrole" data-v="C" class="">Cutter</button>
+<button data-a="nrole" data-v="H" class="" aria-pressed="false">Handler</button>
+<button data-a="nrole" data-v="C" class="" aria-pressed="false">Cutter</button>
 </div>
 <div class="seg2">
-<button data-a="nline" data-v="O" class="">Att.</button>
-<button data-a="nline" data-v="D" class="">Dif.</button>
+<button data-a="nline" data-v="O" class="" aria-pressed="false">Att.</button>
+<button data-a="nline" data-v="D" class="" aria-pressed="false">Dif.</button>
 </div>
 <div class="seg2">
-<button data-a="ngen" data-v="M" class="">M</button>
-<button data-a="ngen" data-v="F" class="">F</button>
+<button data-a="ngen" data-v="M" class="" aria-pressed="false">M</button>
+<button data-a="ngen" data-v="F" class="" aria-pressed="false">F</button>
 </div>
 </div>
   <div class="mu fs12 mt6">Ruolo, linea e genere sono facoltativi; il genere serve nel Mixed.</div>
@@ -55,26 +55,28 @@
 <i>
 </i>
 </button>
-<div class="pr" data-a="pl" data-v="p1792483200000600" data-ne="1">
-<div class="prt">
+<div class="pr" data-v="p1792483200000600">
+<button class="stx prop" data-a="pl" data-v="p1792483200000600" data-ne="1" aria-label="Apri la scheda di Nuova">
+</button>
+<div class="prt" inert="">
 <button class="pav2" data-a="pimgt" data-v="p1792483200000600" aria-label="Aggiungi una foto a Nuova">N</button>
-<input id="rn_p1792483200000600" type="number" inputmode="numeric" placeholder="N°" value="" class="pnum">
-<input id="rnm_p1792483200000600" value="Nuova" class="pnm" autocomplete="off">
+<input id="rn_p1792483200000600" type="number" inputmode="numeric" placeholder="N°" aria-label="Numero di Nuova" value="" class="pnum">
+<input id="rnm_p1792483200000600" aria-label="Nome del giocatore" value="Nuova" class="pnm" autocomplete="off">
 </div>
 <div class="prsum mu">
 </div>
 <div class="prc">
 <div class="seg2">
-<button data-a="prole" data-v="p1792483200000600" data-r="H" class="">Handler</button>
-<button data-a="prole" data-v="p1792483200000600" data-r="C" class="">Cutter</button>
+<button data-a="prole" data-v="p1792483200000600" data-r="H" class="" aria-pressed="false">Handler</button>
+<button data-a="prole" data-v="p1792483200000600" data-r="C" class="" aria-pressed="false">Cutter</button>
 </div>
 <div class="seg2">
-<button data-a="pline" data-v="p1792483200000600" data-r="O" class="">Att.</button>
-<button data-a="pline" data-v="p1792483200000600" data-r="D" class="">Dif.</button>
+<button data-a="pline" data-v="p1792483200000600" data-r="O" class="" aria-pressed="false">Att.</button>
+<button data-a="pline" data-v="p1792483200000600" data-r="D" class="" aria-pressed="false">Dif.</button>
 </div>
 <div class="seg2">
-<button data-a="pgen" data-v="p1792483200000600" data-r="M" class="">M</button>
-<button data-a="pgen" data-v="p1792483200000600" data-r="F" class="">F</button>
+<button data-a="pgen" data-v="p1792483200000600" data-r="M" class="" aria-pressed="false">M</button>
+<button data-a="pgen" data-v="p1792483200000600" data-r="F" class="" aria-pressed="false">F</button>
 </div>
 </div>
 </div>

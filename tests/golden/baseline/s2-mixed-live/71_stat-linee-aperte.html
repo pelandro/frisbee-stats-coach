@@ -64,23 +64,23 @@
 <div class="flb">
 <div class="mu mb6">Periodo</div>
 <div class="row segc">
-<button data-a="per" data-v="all" class="on">Tutta</button>
-<button data-a="per" data-v="h1" class="">1° half</button>
-<button data-a="per" data-v="h2" class="">2° half</button>
+<button data-a="per" data-v="all" class="on" aria-pressed="true">Tutta</button>
+<button data-a="per" data-v="h1" class="" aria-pressed="false">1° half</button>
+<button data-a="per" data-v="h2" class="" aria-pressed="false">2° half</button>
 </div>
 <div class="mu lbm">Contesto (difesa a uomo o a zona)</div>
 <div class="chips">
-<button class="chip on" data-a="ctx" data-v="all">Tutto</button>
-<button class="chip " data-a="ctx" data-v="ao">Attacco vs uomo</button>
-<button class="chip " data-a="ctx" data-v="az">Attacco vs zona</button>
-<button class="chip " data-a="ctx" data-v="do">Noi a uomo</button>
-<button class="chip " data-a="ctx" data-v="dz">Noi a zona</button>
+<button class="chip on" aria-pressed="true" data-a="ctx" data-v="all">Tutto</button>
+<button class="chip " aria-pressed="false" data-a="ctx" data-v="ao">Attacco vs uomo</button>
+<button class="chip " aria-pressed="false" data-a="ctx" data-v="az">Attacco vs zona</button>
+<button class="chip " aria-pressed="false" data-a="ctx" data-v="do">Noi a uomo</button>
+<button class="chip " aria-pressed="false" data-a="ctx" data-v="dz">Noi a zona</button>
 </div>
 <div class="mu lbm">Giocatori nelle tabelle</div>
 <div class="chips">
-<button class="chip on" data-a="gen" data-v="all">Tutti</button>
-<button class="chip " data-a="gen" data-v="M">Uomini</button>
-<button class="chip " data-a="gen" data-v="F">Donne</button>
+<button class="chip on" aria-pressed="true" data-a="gen" data-v="all">Tutti</button>
+<button class="chip " aria-pressed="false" data-a="gen" data-v="M">Uomini</button>
+<button class="chip " aria-pressed="false" data-a="gen" data-v="F">Donne</button>
 </div>
 </div>
 </div>
@@ -93,7 +93,16 @@
 <button class="chip alt sm" data-a="go" data-v="exh">Esporta</button>
 <button class="chip alt sm" data-a="go" data-v="rch">Recap</button>
 </nav>
-<h2 id="sqh">Squadra</h2>
+<h2 id="sqh" class="fh">
+<button class="fhb" data-a="fold" data-v="sqh" aria-expanded="true" aria-controls="fb-sqh">
+<span>Squadra</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-sqh" class="fb">
 <div class="card">
 <div class="mini nomt">
 <div>
@@ -127,28 +136,68 @@
 </div>
 </div>
 </div>
-<h2 id="plh">Per giocatore</h2>
+</div>
+<h2 id="plh" class="fh">
+<button class="fhb" data-a="fold" data-v="plh" aria-expanded="true" aria-controls="fb-plh">
+<span>Per giocatore</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-plh" class="fb">
 <div class="card wrap pw" style="padding:6px 10px">
 <table class="ptab">
 <tbody>
 <tr>
-<th data-a="sort" data-v="name" class="">Giocatore</th>
-<th data-a="sort" data-v="pt" class="">Mete</th>
-<th data-a="sort" data-v="pa" class="">M.Att</th>
-<th data-a="sort" data-v="pd" class="">M.Dif</th>
-<th data-a="sort" data-v="g" class="">Goal</th>
-<th data-a="sort" data-v="a" class="">Ass</th>
-<th data-a="sort" data-v="ga" class="">G+A</th>
-<th data-a="sort" data-v="gam" class="">G+A/meta</th>
-<th data-a="sort" data-v="pm" class="">+/−</th>
-<th data-a="sort" data-v="to" class="">TO</th>
-<th data-a="sort" data-v="df" class="">Dif</th>
-<th data-a="sort" data-v="st" class="">⭐</th>
-<th data-a="sort" data-v="sk" class="">💀</th>
-<th data-a="sort" data-v="pl" class="">Pull</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="name">Giocatore</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pt" title="Mete giocate" aria-label="Mete: Mete giocate">Mete</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pa" title="Mete giocate partendo in attacco" aria-label="M.Att: Mete giocate partendo in attacco">M.Att</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pd" title="Mete giocate partendo in difesa" aria-label="M.Dif: Mete giocate partendo in difesa">M.Dif</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="g">Goal</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="a" title="Assist" aria-label="Ass: Assist">Ass</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="ga" title="Goal più assist" aria-label="G+A: Goal più assist">G+A</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="gam" title="Goal più assist per meta giocata" aria-label="G+A/meta: Goal più assist per meta giocata">G+A/meta</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pm" title="Goal + assist + difese − turnover" aria-label="+/−: Goal + assist + difese − turnover">+/−</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="to" title="Turnover" aria-label="TO: Turnover">TO</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="df" title="Difese" aria-label="Dif: Difese">Dif</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="st" title="Giocate spettacolari" aria-label="⭐: Giocate spettacolari">⭐</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="sk" title="Dio porco" aria-label="💀: Dio porco">💀</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pl" title="Pull dentro su totali" aria-label="Pull: Pull dentro su totali">Pull</button>
+</th>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1792483200000600" class="pname">#1 Anna</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1792483200000600">#1 Anna</button>
+</td>
 <td>3</td>
 <td>1</td>
 <td>2</td>
@@ -164,7 +213,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1792483200000447" class="pname">#2 Bruno</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1792483200000447">#2 Bruno</button>
+</td>
 <td>1</td>
 <td>0</td>
 <td>1</td>
@@ -180,7 +231,9 @@
 <td>0/1</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1792483200000851" class="pname">#3 Carla</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1792483200000851">#3 Carla</button>
+</td>
 <td>1</td>
 <td>0</td>
 <td>1</td>
@@ -196,7 +249,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1792483200000669" class="pname">#4 Dario</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1792483200000669">#4 Dario</button>
+</td>
 <td>3</td>
 <td>1</td>
 <td>2</td>
@@ -212,7 +267,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1792483200000174" class="pname">#5 Elena</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1792483200000174">#5 Elena</button>
+</td>
 <td>3</td>
 <td>1</td>
 <td>2</td>
@@ -228,7 +285,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1792483200000526" class="pname">#6 Fabio</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1792483200000526">#6 Fabio</button>
+</td>
 <td>3</td>
 <td>1</td>
 <td>2</td>
@@ -244,7 +303,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1792483200000272" class="pname">#7 Giulia</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1792483200000272">#7 Giulia</button>
+</td>
 <td>3</td>
 <td>1</td>
 <td>2</td>
@@ -260,7 +321,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1792483200000624" class="pname">#8 Hugo</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1792483200000624">#8 Hugo</button>
+</td>
 <td>3</td>
 <td>1</td>
 <td>2</td>
@@ -276,7 +339,9 @@
 <td>–</td>
 </tr>
 <tr>
-<td data-a="pl" data-v="p1792483200000864" class="pname">#9 Irene</td>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1792483200000864">#9 Irene</button>
+</td>
 <td>2</td>
 <td>1</td>
 <td>1</td>
@@ -308,7 +373,7 @@
 </path>
 </svg>
 </button>
-<span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda</span>
+<span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda · scorri di lato per le altre colonne</span>
 </div>
 <div class="card">
 <div class="swr">
@@ -323,6 +388,7 @@
 </div>
 </div>
 <div class="advwrap">
+</div>
 <h2 class="advh" id="advtop">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="9">
@@ -348,14 +414,23 @@
 <div class="card drop">
 <div class="segc">
 <button data-a="lnv" data-v="l" class="on">Linee complete</button>
-<button data-a="lnv" data-v="t" class="">Quartetti</button>
+<button data-a="lnv" data-v="t" class="" aria-pressed="false">Quartetti</button>
 </div>
  <div class="mu" style="font-size:var(--fs-cap);margin:8px 2px 0">Stessa formazione a inizio meta, almeno 2 mete (le sostituzioni per infortunio non contano). Attacco e difesa separati.</div>
  <p class="mu" style="margin:12px 2px 2px">Nessuna formazione si è ancora ripetuta: serve la stessa linea in almeno 2 mete dello stesso tipo.</p>
  </div>
-<h2 id="noh" class="drop">Note sulla partita</h2>
-<div class="card drop">
-<textarea id="gnote" rows="4" placeholder="Scrivi qui le note (cosa ha funzionato, da migliorare, avversari…)" style="width:100%;border-radius:var(--r-s);padding:12px;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd)">
+<h2 id="noh" class="fh drop">
+<button class="fhb" data-a="fold" data-v="noh" aria-expanded="true" aria-controls="fb-noh">
+<span>Note sulla partita</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-noh" class="fb drop">
+<div class="card">
+<textarea id="gnote" rows="4" aria-label="Note sulla partita" placeholder="Scrivi qui le note (cosa ha funzionato, da migliorare, avversari…)" style="width:100%;border-radius:var(--r-s);padding:12px;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd)">
 </textarea>
 <button class="big mt8" data-a="savenote">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -365,8 +440,18 @@
 </path>
 </svg>Salva note</button>
 </div>
-<h2 id="exh" class="drop">Esporta</h2>
-<div class="card drop">
+</div>
+<h2 id="exh" class="fh drop">
+<button class="fhb" data-a="fold" data-v="exh" aria-expanded="true" aria-controls="fb-exh">
+<span>Esporta</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-exh" class="fb drop">
+<div class="card">
 <button class="big pri" data-a="pdf" data-v="g1792483200000">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
@@ -389,7 +474,7 @@
 </svg>Copia come testo</button>
 </div>
 </div>
-<div class="card swc drop">
+<div class="card swc">
 <button class="hdb" data-a="open" data-v="meta" aria-expanded="false">
 <span>
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -404,9 +489,19 @@
 </svg>
 </button>
 </div>
-<h2 id="rch" class="drop">Recap per meta</h2>
-<p class="mu fs13 hint drop">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>
- <div class="recaps drop">
+</div>
+<h2 id="rch" class="fh drop">
+<button class="fhb" data-a="fold" data-v="rch" aria-expanded="false" aria-controls="fb-rch">
+<span>Recap per meta</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</h2>
+<div id="fb-rch" class="fb drop" hidden="">
+<p class="mu fs13 hint">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>
+ <div class="recaps">
 <div class="rc win" style="background-image:linear-gradient(rgba(25,133,92,.12),rgba(25,133,92,.12))">
 <div class="rch">
 <span class="rcb">1</span>
@@ -508,6 +603,7 @@
 </svg>Modifica meta</button>
 </div>
 </div>
+</div>
 [tabs]
 <div class="tb">
 <i id="tpill" style="left:50%;width:50%">
@@ -543,5 +639,5 @@
 [menu] 
 [body] tbm
 [html] 
-[scrollY] 1148
+[scrollY] 1200
 [styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

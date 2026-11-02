@@ -143,7 +143,7 @@ export function anCompareHtml(rows, P) {
   const hd = `<div class="mu mb6">Scegli da 2 a ${ANCP_N} giocatori. Sotto ogni valore c'è il numero di casi su cui si basa.</div><div class="chips avy avw">${chips}</div>`;
   if (sel.length < 2) return hd;
   const R = trkCmp(rows, P, sel), mode = A.cm === 'r' ? 'r' : 'b';
-  const tog = `<div class="row segc mt8"><button data-a="an_cm" data-v="b" class="${mode === 'b' ? 'on' : ''}">Barre</button><button data-a="an_cm" data-v="r" class="${mode === 'r' ? 'on' : ''}">Radar</button></div>`;
+  const tog = `<div class="row segc mt8"><button data-a="an_cm" data-v="b" class="${mode === 'b' ? 'on' : ''}" aria-pressed="${!!(mode === 'b')}">Barre</button><button data-a="an_cm" data-v="r" class="${mode === 'r' ? 'on' : ''}" aria-pressed="${!!(mode === 'r')}">Radar</button></div>`;
   const fmtv = (r, x) => x.v == null ? '–' : r.kind === 'pct' ? aPc(x.v) : r.kind === 'avg' ? dec(x.v, 1) + ' m' : dec(x.v, 2);
   const small = (r, x) => r.kind === 'per' ? x.den + (x.den === 1 ? ' meta' : ' mete') : x.den + (r.k === 'adv' ? (x.den === 1 ? ' lancio completato con posizione' : ' lanci completati con posizione') : r.k === 'ric' ? (x.den === 1 ? ' lancio diretto a lui' : ' lanci diretti a lui') : (x.den === 1 ? ' lancio' : ' lanci'));
   if (mode === 'r') return hd + tog + anRadar(R, sel, rows);
@@ -190,7 +190,7 @@ export function anPlayerRadar(id, b) {
   s += poly(a => a.avg == null ? 0 : Math.max(0, a.avg) / a.mx, 'rpa') + poly(a => a.mine == null ? 0 : Math.max(0, a.mine) / a.mx, 'rp rp0');
   /* dato mancante ≠ zero: il punto resta al centro ma l'asse porta «n.d.» (e la nota lo dice) */
   const nd = axes.filter(a => a.mine == null); axes.forEach((a, i) => { if (a.mine == null) { const q = pt(i, 0.3); s += `<text class="rnd rk0" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}">n.d.</text>`; } });
-  const mm = every.find(r => r.id === id) || {pt: 0}, tog = canRole ? `<div class="row segc mb6"><button data-a="an_rr" data-v="0" class="${byRole ? '' : 'on'}">Tutti i compagni</button><button data-a="an_rr" data-v="1" class="${byRole ? 'on' : ''}">Solo ${RN[mine0] || mine0}</button></div>` : '';
+  const mm = every.find(r => r.id === id) || {pt: 0}, tog = canRole ? `<div class="row segc mb6"><button data-a="an_rr" data-v="0" class="${byRole ? '' : 'on'}">Tutti i compagni</button><button data-a="an_rr" data-v="1" class="${byRole ? 'on' : ''}" aria-pressed="${!!(byRole)}">Solo ${RN[mine0] || mine0}</button></div>` : '';
   const fmtv = (r, v) => v == null ? '–' : r.kind === 'pct' ? aPc(v) : r.kind === 'avg' ? dec(v, 1) + ' m' : dec(v, 2);
   const tr = axes.map(a => `<tr><td>${RLB[a.r.k]}</td><td><b>${fmtv(a.r, a.mine)}</b></td><td class="mu">${fmtv(a.r, a.avg)}</td><td class="mu">${a.rank == null ? '–' : a.rank + '° su ' + a.n}</td></tr>`).join('');
   const where = b.gm ? 'nelle partite incluse' : 'in questa partita';
@@ -205,7 +205,7 @@ export function anPlayerRadar(id, b) {
 export function anExpHtml() {
   const sp = UI.AN.sp === ',' ? ',' : ';';
   return `<div class="mu mb6">Si esporta ciò che stai guardando (partite, periodo e contesto scelti). Per il backup completo usa Impostazioni.</div>
-  <div class="mu">Formato dei numeri:</div><div class="row segc"><button data-a="an_sp" data-v=";" class="${sp === ';' ? 'on' : ''}">Excel italiano (;)</button><button data-a="an_sp" data-v="," class="${sp === ',' ? 'on' : ''}">Internazionale (,)</button></div>
+  <div class="mu">Formato dei numeri:</div><div class="row segc"><button data-a="an_sp" data-v=";" class="${sp === ';' ? 'on' : ''}" aria-pressed="${!!(sp === ';')}">Excel italiano (;)</button><button data-a="an_sp" data-v="," class="${sp === ',' ? 'on' : ''}" aria-pressed="${!!(sp === ',')}">Internazionale (,)</button></div>
   <div class="grid mt8">${TRK_EXP.map(k => `<button data-a="an_ex" data-v="${k}">⬇ ${TRK_EXPL[k]}</button>`).join('')}</div>`;
 }
 /* i file con i dati delle analisi stanno nella sezione «Esporta» (vedi expCard in 12-vista-statistiche.js); b come per anMapsHtml; '' se non c'è nessun possesso tracciato */

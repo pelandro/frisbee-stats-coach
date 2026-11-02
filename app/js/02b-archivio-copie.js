@@ -3,7 +3,7 @@
    se ne può recuperare il contenuto, e le copie automatiche permettono di tornare indietro dopo un errore.
    Tutto è facoltativo: se IndexedDB non c'è (navigazione privata, browser vecchi) l'app funziona come prima. */
 import {S, SYS, UI} from './00a-stato.js';
-import {h53} from './02a-archivio-base.js';
+import {h53, SV, SV_MAXRETRY} from './02a-archivio-base.js';
 import {render} from './32-render.js';
 import {syKick} from './34c-sync-motore.js';
 
@@ -11,7 +11,17 @@ const IDB_NAME='frisbee-stats';
 const SNAPMAX={avvio:3,giorno:7,prima:5};   /* quante copie si tengono per tipo (le più recenti) */
 let SNAPBYTES=40e6;                            /* tetto allo spazio delle copie (caratteri): superato, si tolgono le automatiche più vecchie */
 export const ARCH={ok:false,ready:false,snaps:[],cur:null,q:Promise.resolve(),tm:0,lastH:null,err:'',offer:null,offerK:'',boot:null};
-export const STOR={persisted:null,usage:null};   /* stato dell'archiviazione del browser: protetta dalla cancellazione? quanto spazio si usa? */
+export const STOR={persisted:null,usage:null};
+/* LIVELLO DEL SALVATAGGIO LOCALE, in parole che l'interfaccia può usare:
+   'ok'       la memoria del telefono salva
+   'retry'    ha appena fallito: si sta riprovando da sola (errore temporaneo): niente allarmi
+   'copies'   la memoria principale non salva da un po', ma le copie automatiche (IndexedDB) hanno i dati più recenti
+   'critical' non salva da nessuna parte: l'unica salvezza è scaricare un backup adesso */
+export function svLevel(){
+ if(SYS.localOk!==false)return 'ok';
+ if(SV.retries<SV_MAXRETRY)return 'retry';
+ const c=ARCH.cur;
+ return ARCH.ok&&!ARCH.err&&c&&c.t>=SV.since?'copies':'critical'}   /* stato dell'archiviazione del browser: protetta dalla cancellazione? quanto spazio si usa? */
 /* Contenitore: 3 depositi senza chiave interna. kv['current'] = ultimo salvataggio · snaps[id] = descrizione · snapdata[id] = testo JSON.
    È un oggetto a parte perché i test lo sostituiscono con uno in memoria. */
 let ARCHDB={db:null,

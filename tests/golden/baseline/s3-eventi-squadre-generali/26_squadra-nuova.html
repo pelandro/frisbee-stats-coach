@@ -6,37 +6,37 @@
 <h2>Squadre</h2>
 <div class="card">
 <div class="chips">
-<button class="chip" data-a="tmsel" data-v="">Tutti · 10</button>
-<button class="chip" data-a="tmsel" data-v="t1792396800000">Open A · 8</button>
-<button class="chip" data-a="tmsel" data-v="t1792310400000">Mixed B · 10</button>
-<button class="chip on" data-a="tmsel" data-v="t1792483200000">Under 20 · 0</button>
+<button class="chip" aria-pressed="false" data-a="tmsel" data-v="">Tutti · 10</button>
+<button class="chip" aria-pressed="false" data-a="tmsel" data-v="t1792396800000">Open A · 8</button>
+<button class="chip" aria-pressed="false" data-a="tmsel" data-v="t1792310400000">Mixed B · 10</button>
+<button class="chip on" aria-pressed="true" data-a="tmsel" data-v="t1792483200000">Under 20 · 0</button>
 <button class="chip" data-a="tmnew">＋ Nuova squadra</button>
 </div>
 <div class="sepb">
 <div class="mu mb6">Nome squadra</div>
-<input id="tmn" value="Under 20" autocomplete="off">
+<input id="tmn" aria-label="Nome della squadra" value="Under 20" autocomplete="off">
 <div class="mu lbm">Categoria</div>
 <div class="row segc">
-<button data-a="tmcat" data-v="O" class="">Open</button>
-<button data-a="tmcat" data-v="M" class="on">Mixed</button>
+<button data-a="tmcat" data-v="O" class="" aria-pressed="false">Open</button>
+<button data-a="tmcat" data-v="M" class="on" aria-pressed="true">Mixed</button>
 </div>
 <div class="mu lbm">Tipo di partita</div>
 <div class="row segc">
-<button data-a="tmmode" data-v="grass" class="on">
+<button data-a="tmmode" data-v="grass" class="on" aria-pressed="true">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M5 19.5C5 11 10.5 5 20 4.5c0 9.5-6 15-14.5 15">
 </path>
 <path d="M5 19.5l7.5-7.5">
 </path>
 </svg>Grass 7v7</button>
-<button data-a="tmmode" data-v="beach" class="">
+<button data-a="tmmode" data-v="beach" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="4">
 </circle>
 <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4">
 </path>
 </svg>Beach 5v5</button>
-<button data-a="tmmode" data-v="indoor" class="">
+<button data-a="tmmode" data-v="indoor" class="" aria-pressed="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <rect x="4" y="4" width="16" height="16" rx="3">
 </rect>
@@ -50,22 +50,22 @@
 <h2>Rosa · Under 20 · 0 giocatori</h2>
 <div class="card" style="padding:10px">
 <div class="row" style="gap:8px">
-<input id="np" placeholder="Nuovo giocatore" autocomplete="off" style="flex:1;min-height:44px;padding:8px 12px">
-<input id="npn" type="number" inputmode="numeric" placeholder="N°" style="flex:none;width:64px;min-height:44px;padding:8px;text-align:center">
+<input id="np" placeholder="Nuovo giocatore" aria-label="Nome del nuovo giocatore" autocomplete="off" style="flex:1;min-height:44px;padding:8px 12px">
+<input id="npn" type="number" inputmode="numeric" placeholder="N°" aria-label="Numero di maglia del nuovo giocatore" style="flex:none;width:64px;min-height:44px;padding:8px;text-align:center">
 <button class="pri" data-a="add" style="flex:none;min-height:44px;padding:0 16px;font-size:var(--fs-t3)">＋</button>
 </div>
   <div class="prc mt8">
 <div class="seg2">
-<button data-a="nrole" data-v="H" class="">Handler</button>
-<button data-a="nrole" data-v="C" class="">Cutter</button>
+<button data-a="nrole" data-v="H" class="" aria-pressed="false">Handler</button>
+<button data-a="nrole" data-v="C" class="" aria-pressed="false">Cutter</button>
 </div>
 <div class="seg2">
-<button data-a="nline" data-v="O" class="">Att.</button>
-<button data-a="nline" data-v="D" class="">Dif.</button>
+<button data-a="nline" data-v="O" class="" aria-pressed="false">Att.</button>
+<button data-a="nline" data-v="D" class="" aria-pressed="false">Dif.</button>
 </div>
 <div class="seg2">
-<button data-a="ngen" data-v="M" class="">M</button>
-<button data-a="ngen" data-v="F" class="">F</button>
+<button data-a="ngen" data-v="M" class="" aria-pressed="false">M</button>
+<button data-a="ngen" data-v="F" class="" aria-pressed="false">F</button>
 </div>
 </div>
   <div class="mu fs12 mt6">Ruolo, linea e genere sono facoltativi; il genere serve nel Mixed. Il nuovo giocatore entra in questa squadra.</div>
@@ -92,17 +92,17 @@
  <h2>Aggiungi a Under 20</h2>
 <div class="card">
 <div class="chips">
-<button class="chip" data-a="tmadd" data-v="*">＋ Tutti</button>
-<button class="chip" data-a="tmadd" data-v="p1">＋ Anna</button>
-<button class="chip" data-a="tmadd" data-v="p2">＋ Bruno</button>
-<button class="chip" data-a="tmadd" data-v="p3">＋ Carla</button>
-<button class="chip" data-a="tmadd" data-v="p4">＋ Dario</button>
-<button class="chip" data-a="tmadd" data-v="p5">＋ Elena</button>
-<button class="chip" data-a="tmadd" data-v="p6">＋ Fabio</button>
-<button class="chip" data-a="tmadd" data-v="p7">＋ Giulia</button>
-<button class="chip" data-a="tmadd" data-v="p8">＋ Hugo</button>
-<button class="chip" data-a="tmadd" data-v="p9">＋ Irene</button>
-<button class="chip" data-a="tmadd" data-v="p10">＋ Luca</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="*">＋ Tutti</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p1">＋ Anna</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p2">＋ Bruno</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p3">＋ Carla</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p4">＋ Dario</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p5">＋ Elena</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p6">＋ Fabio</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p7">＋ Giulia</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p8">＋ Hugo</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p9">＋ Irene</button>
+<button class="chip" aria-pressed="false" data-a="tmadd" data-v="p10">＋ Luca</button>
 </div>
 <div class="mu fs12 mt8">Dalla rosa generale: il numero di maglia si imposta poi in questa squadra.</div>
 </div>

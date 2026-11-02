@@ -175,7 +175,7 @@ test('Dettagli: «Statistiche avanzate» è un interruttore (role switch), non u
 test('ogni numero ha una casa: le tessere e i confronti non si ripetono in Dettagli, e Dettagli non ripete ciò che sta in Analisi', APP_ONLY, () => {
   const d = page('d', G()); app.ev('UI.SHOWX=true'); const da = page('d');
   for (const x of [d, da]) { assert.doesNotMatch(x, /class="kt"|class="kpi"/); assert.doesNotMatch(x, /Contro zona|Confronto completo|Turnover per zona di campo|Heat map|Passaggi di squadra|Confronto giocatori|Cosa è cambiato|Andamento della partita/); }
-  assert.match(txt(d), /Squadra Mete giocate 7 4 in attacco · 3 in difesa Break chance 1 avute su 3 mete in difesa Turnover 4 lancio 3 · presa 1/);   // il quadro dei conteggi resta
+  assert.match(txt(d), /Squadra \[grafico\] Mete giocate 7 4 in attacco · 3 in difesa Break chance 1 avute su 3 mete in difesa Turnover 4 lancio 3 · presa 1/);   // il quadro dei conteggi resta
   assert.match(da, /Avanzate · passaggi per giocatore/);
   app.ev('UI.SHOWX=false');
   // Analisi non ripete le tabelle: i giocatori sono nel confronto, la tabella completa è in Dettagli
@@ -241,14 +241,14 @@ test('filtri: una riga con ciò che è attivo e «Azzera»; si apre per cambiarl
 });
 
 test('tabelle dei giocatori: tutte le colonne sempre visibili (niente «Altre colonne»), senza sparo/tuffo/stall/Callahan; G+A/meta accanto a G+A e Mete/partita solo nelle generali; nessuna riga persa', APP_ONLY, () => {
-  load(G({ half: 4 })); const cols = h => [...h.matchAll(/<th data-a='sort' data-v='(\w+)'/g)].map(m => m[1]);
+  load(G({ half: 4 })); const cols = h => [...h.matchAll(/<button class='stx tdb' data-a='sort' data-v='(\w+)'/g)].map(m => m[1]);
   let h = app.ev('ptable(G(),true,false)'), c = cols(h);
   assert.deepEqual(c, ['name', 'pt', 'pa', 'pd', 'g', 'a', 'ga', 'gam', 'pm', 'to', 'df', 'st', 'sk', 'pl']);        // una sola tabella, G+A/meta dopo G+A
   assert.doesNotMatch(h, /Altre colonne|Meno colonne|class='cx|cxw|xall|cxb/);
   assert.ok(!['sp', 'tf', 'sd', 'cal'].some(k => c.includes(k)), 'sparo, tuffo, stall e Callahan non sono colonne');
   assert.deepEqual(cols(app.ev('ptable(G(),true,true)')), c.slice(0, 14).concat(['mpg']));                             // generali: anche Mete/partita
   app.ev('OPEN.leg=true'); const lg = txt(app.ev('ptable(G(),true,false)')); app.ev('delete OPEN.leg'); assert.match(lg, /G\+A\/meta = goal \+ assist per meta giocata/); assert.doesNotMatch(lg, /Sp = assist di sparo|Tf =|Stall =|Callahan =/);
-  app.ev('UI.SORT={k:"gam",d:-1}'); assert.match(app.ev('ptable(G(),true,false)'), /<th data-a='sort' data-v='gam' class='sorted'>G\+A\/meta ▼/); app.ev('UI.SORT={k:null,d:-1}');
+  app.ev('UI.SORT={k:"gam",d:-1}'); assert.match(app.ev('ptable(G(),true,false)'), /<th class='thc sorted' aria-sort='descending'><button class='stx tdb' data-a='sort' data-v='gam' title='Goal più assist per meta giocata' aria-label='G\+A\/meta: Goal più assist per meta giocata'>G\+A\/meta ▼/); app.ev('UI.SORT={k:null,d:-1}');
   assert.equal((h.match(/<tr>/g) || []).length, 1 + app.ev('stats(G()).filter(r=>r.pt).length'));                      // intestazione + una riga per ogni giocatore che ha giocato
 });
 

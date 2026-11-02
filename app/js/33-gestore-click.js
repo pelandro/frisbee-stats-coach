@@ -1,13 +1,15 @@
 import {S, SYS, UI} from './00a-stato.js';
-import {persistLocal, SHEETKEEP} from './02a-archivio-base.js';
-import {ARCH, archFlush, archResume, storPersist, storRefresh} from './02b-archivio-copie.js';
+import {SHEETKEEP} from './02a-archivio-base.js';
+import {ARCH, archResume} from './02b-archivio-copie.js';
+import {svSaveNow} from './34-persistenza-cloud.js';
+import {updCheck, updGo} from './41-pwa.js';
 import {applyTm, dupMsg, rosDup, tattr, TM, tnum} from './03-stato-dati.js';
 import {fmt, G, locked, npSet, poss, save} from './05-helper-partita.js';
 import {trkSideStart, trkToP} from './05a-avanzata-stato.js';
 import {endCheck, pick, score, selType, undo, undoLabel} from './06-regole-partita.js';
 import {applyEv, defDay, evTarget, livG} from './08-vista-home.js';
 import {textExport} from './12-vista-statistiche.js';
-import {menuClose, menuToggle, swClose, swToggle} from './14-scorrimento-menu.js';
+import {edmInert, menuClose, menuToggle, swClose, swToggle} from './14-scorrimento-menu.js';
 import {cfmRun, mkCfm} from './15-conferme-selettori.js';
 import {curCat, startLine} from './16-aggregati-linee.js';
 import {GRP} from './19-vista-generali.js';
@@ -16,7 +18,7 @@ import {copyRep, pdfDownload} from './22-esporta-pdf.js';
 import {catOf, effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mixed.js';
 import {DRAFT, OPEN} from './26-filtri.js';
 import {fixNums, tmoCan, tmoH, tmoOk} from './29-regole-varie.js';
-import {goSec} from './30-icone-navigazione.js';
+import {foldOpen, foldToggle, goSec} from './30-icone-navigazione.js';
 import {fxAfter, fxN, preTap, RM} from './31-effetti.js';
 import {render, shakeEl} from './32-render.js';
 import {backupDl, impApply} from './34a-backup-importa.js';
@@ -41,8 +43,8 @@ document.addEventListener('click',ev=>{
  if(b.classList.contains('off')){shakeEl(b);if(b.dataset.why)toast(b.dataset.why,{why:true});return}
  if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){f();save();render();toast('Ripristinato')}return}
  if(b.dataset.a==='swo'){swToggle(b.dataset.v);return}
- if(b.dataset.a==='go'){goSec(b.dataset.v);return}
- if(b.dataset.a==='edm'){UI.EDM=!UI.EDM;document.body.classList.toggle('edm',UI.EDM);document.querySelectorAll('#app [data-a=edm],#nb [data-a=edm]').forEach(x=>{x.textContent=UI.EDM?'Fine':'Modifica'});if(!UI.EDM)swClose();return}
+ if(b.dataset.a==='go'){const id=b.dataset.v;if(document.getElementById('fb-'+id)&&!foldOpen(id)){foldToggle(id);render()}goSec(id);return}   /* una sezione chiusa si apre prima di andarci */
+ if(b.dataset.a==='edm'){UI.EDM=!UI.EDM;document.body.classList.toggle('edm',UI.EDM);edmInert();document.querySelectorAll('#app [data-a=edm],#nb [data-a=edm]').forEach(x=>{x.textContent=UI.EDM?'Fine':'Modifica'});if(!UI.EDM)swClose();return}
  if(b.dataset.a==='menu'){UI.LASTB={a:'menu',v:b.dataset.v};menuToggle(b,b.dataset.v);return}
  if((UI.LPD||performance.now()<UI.LPX)&&(b.dataset.a==='mclose'||b.closest('.gc,#ctxm')))return;
  const mnuId=UI.MENU&&b.closest('#ctxm')?UI.MENU.id:null;
@@ -80,6 +82,7 @@ document.addEventListener('click',ev=>{
    S.games.forEach(g=>{if(g.team===T.id)g.roster.forEach(z=>{if(z.id===q.id)z[f]=nv})})}
   else{q[f]=q[f]===r?null:r;S.games.forEach(g=>g.roster.forEach(z=>{if(z.id===q.id)z[f]=f==='gen'?q.gen||null:tattr(TM(g.team),q,f)}))}}}
  else if(a==='del'){if(S.roster.some(p=>p.id===v))UI.CFM=mkCfm('del',v)}
+ else if(a==='fold')foldToggle(v);
  else if(a==='open'){OPEN[v]=!OPEN[v];if(OPEN[v])UI.OPA=v;else if(v==='evnew'){UI.EVF={cat:null,mode:null,tmax:null,team:null};delete DRAFT.en}}
  else if(a==='newg'){const lg=S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{},lm=lg.mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='custom'&&lg.tmax!=null?lg.tmax:fmtTmax(lm),team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};if(lm==='custom'){S.nf.n=lg.maxp||5;S.nf.cap=lg.cap||13;S.nf.fld=Object.assign({},fmtSpec(lg).fld);if(lg.cont)S.nf.cont=1}{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
  else if(a==='per'){UI.PER=v}
@@ -104,19 +107,23 @@ document.addEventListener('click',ev=>{
  else if(a==='lnall'){if(UI.LNALL)UI.MOREGO='lnh';else UI.XPD='ln';UI.LNALL=!UI.LNALL}
  else if(a==='lnv'){UI.LNV=v;UI.LNALL=false}
  else if(a==='fixnums'){const n=fixNums();toast(n?n+' nomi sistemati ✓':'Nessun nome da sistemare')}
- else if(a==='savenow'){persistLocal();storPersist().then(storRefresh);archFlush();toast(SYS.SAVELOCK?'Salvataggio sospeso: prima scegli cosa fare dei dati illeggibili':SYS.localOk?'Salvato sul telefono ✓':'Salvataggio non riuscito: scarica un backup da Squadra')}
+ else if(a==='savenow'||a==='svretry'){const m=svSaveNow();if(m)toast(m)}   /* il successo si dichiara solo dopo aver riletto il testo salvato */
+ else if(a==='svd'){UI.SHEET={k:'svd'}}
+ else if(a==='updchk'){updCheck().then(r=>toast(r==='ready'?'Versione nuova pronta: ricarica l’app quando vuoi':r==='none'?'L’app è già all’ultima versione disponibile':'Non riesco a controllare: sei offline?'))}
+ else if(a==='updgo'){if(!updGo())toast('Hai una meta in corso: ricarica quando la finisci (i dati sono già salvati)')}
+ else if(a==='newro'){UI.SHEET=null}   /* solo consultazione: nulla viene salvato, l'avviso in cima resta */
  else if(a==='shx'){UI.SHEET=null}
  else if(a==='rcvno'){}
  else if(a==='rcvnew'){recoverNew()}
  else if(a==='rcvraw'){recoverRaw()}
  else if(a==='rcvskip'){recoverSkip()}
- else if(a==='rcvidb'){const o=ARCH.offer;if(o)archRestore(o.id).then(ok=>{if(ok)toast('Dati ripristinati dalla copia del '+archWhen(o.t)+' ✓');else{ARCH.offer=null;if(SYS.RECOVER){delete SYS.RECOVER.copy;UI.SHEET={k:'rcv',lock:1}}else{SYS.SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia')}render()})}
+ else if(a==='rcvidb'){const o=ARCH.offer;if(o)archRestore(o.id).then(ok=>{if(ok)toast('Dati ripristinati dalla copia del '+archWhen(o.t)+' ✓');else{ARCH.offer=null;if(SYS.RECOVER){delete SYS.RECOVER.copy;UI.SHEET={k:'rcv',lock:1}}else{SYS.SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia',{err:1})}render()})}
  else if(a==='snaplist'){UI.SHEET={k:'snaps'}}
  else if(a==='impmerge'){impApply('merge')}
  else if(a==='impall'){impApply('restore')}
  else if(a==='impno'){SYS.IMP=null}
  else if(a==='snapq'){UI.SHEET={k:'snapq',id:v}}
- else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok?'Copia ripristinata ✓':'Non riesco a leggere questa copia');render()})}
+ else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok?'Copia ripristinata ✓':'Non riesco a leggere questa copia',{err:!ok});render()})}
  else if(a==='retrydb'){syUiRetry()}
  else if(a==='syin'){SYUI.err='';UI.SHEET={k:'syin'}}
  else if(a==='sypw'){syUiPw()}
@@ -198,7 +205,7 @@ document.addEventListener('click',ev=>{
   else if(a==='tmundo')g.tos.pop();
   else if(a==='endg'){if(!g.tend&&score(g)[0]!==score(g)[1])UI.CFM=mkCfm('endg',g.id)}
   else if(a.charAt(0)==='a'&&a.charAt(1)==='v'&&a.charAt(2)==='_')trkAct(a,v,b,ev,g);
-  else if(a==='copy'){UI.cpy=textExport(g);const no=()=>toast('Copia automatica non riuscita: tieni premuto sul testo qui sotto per copiarlo');try{navigator.clipboard.writeText(UI.cpy).then(()=>toast('Testo copiato ✓'),no)}catch(e){no()}}
+  else if(a==='copy'){UI.cpy=textExport(g);const no=()=>toast('Copia automatica non riuscita: tieni premuto sul testo qui sotto per copiarlo',{err:1});try{navigator.clipboard.writeText(UI.cpy).then(()=>toast('Testo copiato ✓'),no)}catch(e){no()}}
  }
  act2(b);
  trkAfter(g,tsn);

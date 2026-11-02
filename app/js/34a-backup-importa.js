@@ -4,9 +4,9 @@
    quindi anche le versioni precedenti dell'app (e l'originale) lo leggono. */
 import {S, SYS, UI} from './00a-stato.js';
 import {saveFile} from './00-piattaforma-file.js';
-import {h53, META, metaWrite, SCHEMA, storedSafetyCopy} from './02a-archivio-base.js';
+import {h53, META, metaWrite, SCHEMA, stateUnpack, storedSafetyCopy} from './02a-archivio-base.js';
 import {ARCH, archEmpty, archSnapshot, storPersist, storRefresh} from './02b-archivio-copie.js';
-import {IMG_OK, normS} from './03-stato-dati.js';
+import {IMG_OK, newerThanApp, normS} from './03-stato-dati.js';
 import {applyGlass} from './04-tema.js';
 import {save} from './05-helper-partita.js';
 import {toast} from './21-avvisi.js';
@@ -17,11 +17,14 @@ import {fixTies} from './37-vista-modifica.js';
 const BK_FORMAT='frisbee-stats-backup';
    /* importazione che aspetta una scelta (Unisci / Ripristina tutto): {c: dati ripuliti, bad: file non validi, sum: file danneggiati} */
 const impSum=o=>h53(JSON.stringify([o.roster,o.events,o.teams,o.pf,o.games,o.settings])).toString(36);
-function backupBuild(){
- const settings={};['glass','cat','tf'].forEach(k=>{if(S[k]!=null)settings[k]=S[k]});settings.exc=(S.exc||[]).slice();
- const body={roster:S.roster,events:S.events,teams:S.teams,games:S.games.map(g=>Object.assign({},g,{cur:null,sel:[],ov:null})),settings};
- return Object.assign({v:2,format:BK_FORMAT,version:2,app:'Frisbee Stats',schema:SCHEMA,exportedAt:new Date().toISOString(),counts:{games:body.games.length,roster:body.roster.length,events:body.events.length,teams:body.teams.length},checksum:impSum(body)},body)}
-export async function backupDl(){try{const blob=new Blob([JSON.stringify(backupBuild())],{type:'application/json'});const r=await saveFile('frisbee-backup-'+new Date().toISOString().slice(0,10)+'.json',blob);if(r.status==='declined')return 'Download annullato';META.lb=Date.now();metaWrite();storPersist().then(storRefresh);return 'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
+/* src = i dati da salvare (di norma lo stato attuale); sch = lo schema da dichiarare. Con i dati di una versione più recente (SYS.NEWER) si esportano quelli LETTI dall'archivio, intatti, col LORO schema. */
+function backupBuild(src,sch){src=src||S;sch=sch||SCHEMA;
+ const settings={};['glass','cat','tf'].forEach(k=>{if(src[k]!=null)settings[k]=src[k]});settings.exc=(src.exc||[]).slice();
+ const body={roster:src.roster||[],events:src.events||[],teams:src.teams||[],games:(src.games||[]).map(g=>Object.assign({},g,{cur:null,sel:[],ov:null})),settings};
+ return Object.assign({v:2,format:BK_FORMAT,version:2,app:'Frisbee Stats',schema:sch,exportedAt:new Date().toISOString(),counts:{games:body.games.length,roster:body.roster.length,events:body.events.length,teams:body.teams.length},checksum:impSum(body)},body)}
+/* cosa si salva nel backup: di norma lo stato attuale; con dati di una versione più recente, quelli letti dall'archivio (intatti) col loro schema */
+export function backupSrc(){const nw=SYS.NEWER;if(!nw)return{src:S,sch:SCHEMA,nw:false};const o=stateUnpack(nw.raw);return{src:o,sch:+o.schema||nw.schema,nw:true}}
+export async function backupDl(){try{const b=backupSrc(),blob=new Blob([JSON.stringify(backupBuild(b.src,b.sch))],{type:'application/json'});const r=await saveFile('frisbee-backup-'+(b.nw?'dati-piu-recenti-':'')+new Date().toISOString().slice(0,10)+'.json',blob);if(r.status==='declined')return 'Download annullato';META.lb=Date.now();metaWrite();storPersist().then(storRefresh);return 'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
 
 /* ---- pulizia dei dati letti da file ----
    Nell'HTML gli identificativi finiscono dentro attributi senza escape: un file costruito ad arte potrebbe inserire elementi nella pagina.
@@ -69,10 +72,13 @@ async function impRead(f){
   let o;try{o=JSON.parse(new TextDecoder().decode(b))}catch(e){throw new Error(/\.pdf$/i.test(f.name)?'pdf':'json')}
   if(!impObj(o))throw new Error('json');
   if(o.format===BK_FORMAT&&o.checksum&&impSum(o)!==o.checksum)throw new Error('sum');   /* file modificato o danneggiato */
+  if(newerThanApp(o))throw new Error('newer');   /* creato da una versione più recente: prima di scrivere qualunque cosa si ferma l'importazione */
   return{o,pdf:false}}
  let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));
  const m=s.match(/FRISBEESTATS1:([A-Za-z0-9+\/=]+)/);if(!m)throw new Error('pdf');
- try{return{o:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))),pdf:true}}catch(e){throw new Error('pdf')}}
+ let o;try{o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0))))}catch(e){throw new Error('pdf')}
+ if(newerThanApp(o))throw new Error('newer');
+ return{o,pdf:true}}
 
 /* Unisci: aggiunge solo ciò che manca (è ciò che l'importazione ha sempre fatto). Ritorna {add, dup} = partite aggiunte / già presenti. */
 function impMerge(c){let add=0,dup=0;
@@ -90,8 +96,9 @@ function impRestore(c){const was=S.games.map(g=>g.id),now=c.games.map(g=>g.id);
  const st=c.settings;if(st.glass!=null)S.glass=st.glass;if(st.cat)S.cat=st.cat;if(st.tf&&S.teams.some(t=>t.id===st.tf))S.tf=st.tf;if(st.exc)S.exc=st.exc.filter(id=>now.includes(id));
  return{games:S.games.length,roster:S.roster.length}}
 /* k = file non importati per motivo: {pdf, json, sum, nogames, big}; mrg = cosa è stato unito senza partite {roster, events, teams} */
-const impMsg=(add,dup,k,drop,fields,mrg)=>{let m;k=k||{};const bad=(k.pdf||0)+(k.json||0)+(k.sum||0)+(k.nogames||0)+(k.big||0);
+const impMsg=(add,dup,k,drop,fields,mrg)=>{let m;k=k||{};const bad=(k.pdf||0)+(k.json||0)+(k.sum||0)+(k.nogames||0)+(k.big||0)+(k.newer||0);
  if(add)m='Importate '+add+(add===1?' partita':' partite')+(dup?' ('+dup+' già presenti)':'')+(bad?' · '+bad+(bad===1?' file non valido':' file non validi'):'');
+ else if(k.newer&&!dup)m='Il file è stato creato da una versione più recente dell’app: aggiorna l’app e riprova. Non ho cambiato nessun dato.';
  else if(dup)m='Partite già presenti: nessuna importata.';
  else if(k.sum)m='Backup danneggiato: il controllo di integrità non è superato.';
  else if(drop)m='Nessuna partita importata';
@@ -113,6 +120,7 @@ export async function impApply(mode){const m=SYS.IMP;SYS.IMP=null;if(!m)return;a
  render();toast(msg)}
 /* file scelti dall'utente (PDF dell'app o backup .json) */
 async function impFiles(fs){const k={},cs=[];
+ if(SYS.NEWER){toast('I dati di questo telefono sono di una versione più recente: prima aggiorna l’app (non importo niente)',{err:1});return}
  for(const f of fs){try{cs.push(impPrepare(await impRead(f)))}catch(err){const e=err&&err.message;k[e]=(k[e]||0)+1}}
  /* un solo backup completo in un archivio che ha già dei dati: si chiede se unire o ripristinare */
  if(fs.length===1&&cs.length===1&&cs[0].full&&cs[0].games.length&&!archEmpty()){SYS.IMP={c:cs[0],k};UI.SHEET={k:'imp'};render();return}

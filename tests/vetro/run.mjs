@@ -145,7 +145,7 @@ async function conPopup(query, opts = {}) {
   const t = await open(query, { seed: SEED, ...opts });
   await t.page.evaluate(() => document.querySelector('#app .gc .mre').click()); await sleep(500);
   const menu = await popup(t.page);
-  await t.page.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); document.querySelector('#app .gc').click(); }); await sleep(600);
+  await t.page.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); document.querySelector('#app .gc [data-a=opg]').click(); }); await sleep(600);
   await t.page.evaluate(() => document.querySelector('[data-a=help]').click()); await sleep(600);
   const all = await popup(t.page); all.ctxm = menu.ctxm;
   await t.ctx.close(); return { ...all, errs: t.errs };
@@ -174,7 +174,7 @@ async function controlli(query, opts = {}) {
     return { bf: c.backdropFilter, bg: c.backgroundColor, img: c.backgroundImage === 'none' ? 'none' : 'sì', sh: c.boxShadow, content: c.display === 'none' ? 'none' : c.content }; }, [sel, pseudo]);
   const out = {}; out.pri = await st('#app button.pri'); out.priAfter = await st('#app button.pri', '::after');
   await p.evaluate(() => { const b = document.querySelector('#app button.pri'); b.dataset.dis = '1'; b.disabled = true; }); out.priOffAfter = await st('#app button.pri', '::after');
-  await p.evaluate(() => document.querySelector('#app .gc').click()); await sleep(700);
+  await p.evaluate(() => document.querySelector('#app .gc [data-a=opg]').click()); await sleep(700);
   out.hdr = await st('.hdr'); out.back = await st('.hdr button.back'); out.goal = await st('button[data-a=goal]'); out.goalAfter = await st('button[data-a=goal]', '::after');
   await p.evaluate(() => document.querySelector('[data-a=tab][data-v=stats]').click()); await sleep(700);
   out.segc = await st('.vbar .segc'); out.errs = t.errs; await t.ctx.close(); return out;

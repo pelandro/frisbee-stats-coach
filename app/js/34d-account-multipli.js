@@ -53,7 +53,7 @@ function activate(uid,email,rec){
  lsRebuild();persistLocal();archSched()}
 /* l'allineamento online ricordato nel cassetto */
 function restoreSync(m){if(m&&typeof m==='object'){SY.linked=!!m.linked;SY.last=+m.last||0;SY.known=m.known&&typeof m.known==='object'?m.known:{};SY.del=m.del&&typeof m.del==='object'?m.del:{}}
- else{SY.linked=false;SY.last=0;SY.known={};SY.del={}}}
+ else{SY.linked=false;SY.last=0;SY.known={};SY.newer={};SY.del={}}}
 
 /* cambia account senza digitare la password (l'account ha un cassetto). Risposte: 'ok' · 'same' (è già quello attivo) · 'none' (nessun cassetto) · 'bad' (cassetto illeggibile) ·
    'space' (non riesco a mettere da parte l'archivio attuale: non cambia niente) · 'busy'. */
