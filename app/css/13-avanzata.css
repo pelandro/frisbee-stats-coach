@@ -129,3 +129,5 @@ svg.fld.fmt-beach .fa{fill:#c9a766}svg.fld.fmt-indoor .fa{fill:#3d78b5}
 .hk-eff{--hc:#ffd60a}
 .hep{font-weight:800;font-size:2.8px}.hen{opacity:.55;font-size:2.2px}
 .hefk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 4px}.hefi{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-note);white-space:nowrap}.hefl{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none}.hefl.hef0{background:#ff6b61}.hefl.hef1{background:#ffd60a}.hefl.hef2{background:#b6f05a}.hefl.hef3{background:#2fe08a}
+/* efficienza di un giocatore: sotto la percentuale, quanti lanci sono */
+.hec{font-size:1.5px;font-weight:600;opacity:.95;letter-spacing:.12px;word-spacing:.6px;stroke-width:.18px}

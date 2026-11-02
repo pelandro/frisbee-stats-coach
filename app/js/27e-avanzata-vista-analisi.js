@@ -41,13 +41,14 @@ export function anHeatHtml(gl, P, rows) {
   }
   h.dots.forEach(c => { dots += G.dot(c, 'hpd', 1.1); });
   if (exact) h.pts.forEach(c => { dots += G.dot(c, 'hpt', 0.9); });
-  const EX = h.cells[0].length, EY = h.cells.length;
+  const EX = h.cells[0].length, EY = h.cells.length, effMin = who ? 1 : TRK_EFFMIN;   /* squadra: percentuale con almeno 4 lanci nella zona; un giocatore (pochi lanci in tutto): da 1 lancio, con il numero di lanci scritto sotto */
   if (eff) h.cells.forEach((row, iy) => row.forEach((c, ix) => {   /* efficienza: % di lanci riusciti per zona di partenza, solo con campione sufficiente; il colore non è l'unica informazione: c'è sempre il numero */
     if (!c) return;
     const a = G.P(ix / EX * 1000, iy / EY * 1000), b = G.P((ix + 1) / EX * 1000, (iy + 1) / EY * 1000), x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.abs(b[0] - a[0]), hh = Math.abs(b[1] - a[1]), cx = G.n1(x + w / 2), cy = G.n1(y + hh / 2);
-    if (c < TRK_EFFMIN) { nums += `<text class="ht hen" x="${cx}" y="${cy}">${c}</text>`; return; }
+    if (c < effMin) { nums += `<text class="ht hen" x="${cx}" y="${cy}">${c}</text>`; return; }
     const p = Math.round(h.ok[iy][ix] / c * 100);
-    ef += `<rect class="hef hef${p >= 90 ? 3 : p >= 80 ? 2 : p >= 60 ? 1 : 0}" x="${G.n1(x)}" y="${G.n1(y)}" width="${G.n1(w)}" height="${G.n1(hh)}"/>`; nums += `<text class="ht hep" x="${cx}" y="${cy}">${p}%</text>`;
+    ef += `<rect class="hef hef${p >= 90 ? 3 : p >= 80 ? 2 : p >= 60 ? 1 : 0}" x="${G.n1(x)}" y="${G.n1(y)}" width="${G.n1(w)}" height="${G.n1(hh)}"/>`;
+    nums += who ? `<text class="ht hep" x="${cx}" y="${G.n1(+cy - 1.1)}">${p}%</text><text class="ht hen hec" x="${cx}" y="${G.n1(+cy + 1.6)}">${c} ${c === 1 ? 'lancio' : 'lanci'}</text>` : `<text class="ht hep" x="${cx}" y="${cy}">${p}%</text>`;   /* un giocatore ha pochi lanci: ogni zona ha la percentuale e sotto quanti lanci sono */
   }));
   if (arrowTo) h.lone.forEach(c => { dots += G.dot(c, 'fdd', 1.1); });
   if (!exact && !eff && !arrowTo) h.cells.forEach((row, iy) => row.forEach((c, ix) => {
@@ -67,7 +68,7 @@ export function anHeatHtml(gl, P, rows) {
   const zbar = zs ? `<div class="zb" role="img" aria-label="${esc(zs)}"><i class="zd" style="flex:${z.dif}"></i><i class="zm" style="flex:${z.mid}"></i><i class="za" style="flex:${z.att}"></i></div>
     <div class="zbl"><span>Difendiamo <b>${aPc(z.dif / n)}</b></span><span>Centro <b>${aPc(z.mid / n)}</b></span><span>Segniamo <b>${aPc(z.att / n)}</b></span></div>` : '';
   const lgFail = '<div class="hml"><i class="hla hlb"></i><span class="hlt">errore di lancio</span></div><div class="hml"><i class="hla hld"></i><span class="hlt">lancio droppato o intercettato: il pallino arancione è dove è finito il disco</span></div>';
-  const lgEff = '<div class="hefk"><span class="hefi"><i class="hefl hef0"></i>sotto il 60%</span><span class="hefi"><i class="hefl hef1"></i>60–79%</span><span class="hefi"><i class="hefl hef2"></i>80–89%</span><span class="hefi"><i class="hefl hef3"></i>90–100%</span></div><div class="mu fs12">Nei riquadri: % di lanci riusciti partiti da quella zona. Con meno di ' + TRK_EFFMIN + ' lanci si vede solo il numero (campione troppo piccolo). Non dice dove il lancio arriva.</div>';
+  const lgEff = '<div class="hefk"><span class="hefi"><i class="hefl hef0"></i>sotto il 60%</span><span class="hefi"><i class="hefl hef1"></i>60–79%</span><span class="hefi"><i class="hefl hef2"></i>80–89%</span><span class="hefi"><i class="hefl hef3"></i>90–100%</span></div><div class="mu fs12">' + (who ? 'Nei riquadri: % di lanci riusciti partiti da quella zona e, sotto, quanti lanci sono: di un giocatore sono pochi, quindi con 1–3 lanci la percentuale dice poco. Non dice dove il lancio arriva.' : 'Nei riquadri: % di lanci riusciti partiti da quella zona. Con meno di ' + TRK_EFFMIN + ' lanci si vede solo il numero (campione troppo piccolo). Non dice dove il lancio arriva.') + '</div>';
   const legend = eff ? (n ? lgEff : '') : hk === 'ass' ? (n ? '<div class="hml"><i class="hla"></i><span class="hlt">assist: dal punto da cui parte il lancio a dove segna chi riceve</span></div>' : '') : arrowTo ? lgFail + (h.lone.length ? '<div class="hml"><i class="hla hld"></i><span class="hlt">pallino arancione senza freccia: si sa solo dove è finito il disco</span></div>' : '') : arrow ? (n ? '<div class="hml"><i class="hla"></i><span class="hlt">lancio riuscito</span></div>' + lgFail : '')
     : point ? (n ? '<div class="hml"><i class="hpdl"></i><span class="hlt">ogni pallino è un pull: il punto preciso dove è finito il disco</span></div>' : '')
     : exact ? (n ? '<div class="hml"><i class="hpt hptl"></i><span class="hlt">ogni pallino è un evento nel suo punto esatto: dove si sovrappongono più pallini il colore è più intenso</span></div>' : '')

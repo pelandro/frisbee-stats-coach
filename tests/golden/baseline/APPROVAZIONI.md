@@ -2355,3 +2355,8 @@
 **Motivo:** Cambio account: foglio «Hai cambiato account» e riga «Account in uso» nelle Partite
 - istantanee cambiate o nuove: 11/33 · rimosse: 9
 - 22_passa-ad-anna-syin-partite-3-giocatori-11, 24_passa-a-luca-acok-home, 25_home-con-account-in-uso, 26_togliere-i-dati-di-luca-dal-telefono, 27_dati-di-luca-tolti-0, 28_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 29_conflitto-avviso-1-roster-in-attesa-1, 30_conflitto-scelta, 31_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 32_unione-arrivata-su-E-giocatori-13, 33_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-11-02 · s21-vento
+**Motivo:** Efficienza di un giocatore: percentuale anche con pochi lanci; descrizione della mappa aggiornata
+- istantanee cambiate o nuove: 1/8
+- 06_mappa-efficienza

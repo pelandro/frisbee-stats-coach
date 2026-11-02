@@ -599,3 +599,6 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Radar del confronto:** la legenda dei colori ha numero e nome.
 - **Riepilogo, heat map:** vedi `STATISTICHE-AVANZATE.md`.
 - Test: unitari aggiornati e nuovi (tabelle, riepilogo, assist/turnover/efficienza, cambio account, legenda radar), golden (s11 con foglio e riga account), visual 15 immagini, 8 mutazioni `ritocchi:` (3 vecchie `tabelle:` tolte perché riguardavano «Altre colonne»).
+
+## Efficienza del singolo giocatore (ramo `efficienza-giocatore`, non pubblicato)
+- Mappa «Efficienza» con un giocatore scelto: percentuale e colore da **1 lancio** per zona, con «N lanci» sotto (`effMin` in `anHeatHtml`); squadra invariata (soglia 4). Test: `avanzata-analisi.test.mjs` (squadra a soglia 4, giocatore da 1 lancio, 1 solo lancio), golden s21 (descrizione), mutazioni `efficienza:` ancora tutte rilevate.

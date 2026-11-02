@@ -397,3 +397,15 @@ test('mappa «Efficienza»: quattro fasce (sotto 60 · 60–79 · 80–89 · 90�
   r = band([B1(), B1(), B1(), B1()]); assert.deepEqual([r[0], r[1]], ['0', '50']);                                              // 4 su 8 = 50 % → sotto 60
   assert.match(r[2], /sotto il 60%.*60–79%.*80–89%.*90–100%/);
 });
+
+test('mappa «Efficienza» di un giocatore: la percentuale c\'è anche con 1–3 lanci per zona, col numero di lanci sotto; la squadra resta a soglia 4', APP_ONLY, () => {
+  const pts = [0, 1, 2].map(() => pt('O', [ps('a', 'b', [100, 500, 300, 500]), withC(E.goal('c', 'b', 'n'), [950, 400])]));
+  load([game(pts, { id: 'g1' })]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'eff');
+  let h = hh(); assert.equal((h.match(/class="ht hep"/g) || []).length, 0); assert.equal((h.match(/class="ht hen"[^>]*>3</g) || []).length, 2);     // squadra: 3 lanci per zona, solo il numero
+  act('an_hw', 'a'); h = hh();                                                                                                                     // un giocatore: a lancia 3 volte da (100,500), tutti riusciti
+  assert.equal((h.match(/class="ht hep"[^>]*>100%</g) || []).length, 1); assert.match(h, /class="hef hef3"/); assert.match(h, /class="ht hen hec"[^>]*>3 lanci</);
+  assert.match(h, /di un giocatore sono pochi, quindi con 1–3 lanci la percentuale dice poco/);
+  const g2 = game([pt('O', [ps('a', 'b', [100, 500, 300, 500]), withC(E.to('b', 'l'), [350, 500]), E.them()])], { id: 'g1' });
+  load([g2]); reset(); app.ev('OPEN.anhm=true'); act('an_hk', 'eff'); act('an_hw', 'a'); h = hh();                                                      // 1 solo lancio
+  assert.match(h, /class="ht hep"[^>]*>100%</); assert.match(h, /class="ht hen hec"[^>]*>1 lancio</); assert.doesNotMatch(h, /NaN|undefined/);
+});
