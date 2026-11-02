@@ -1,0 +1,658 @@
+{
+ "roster": [
+  {
+   "id": "p1",
+   "name": "Anna",
+   "num": 1,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p2",
+   "name": "Bruno",
+   "num": 2,
+   "role": "C",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p3",
+   "name": "Carla",
+   "num": 3,
+   "role": null,
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p4",
+   "name": "Dario",
+   "num": 4,
+   "role": "C",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p5",
+   "name": "Elena",
+   "num": 5,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p6",
+   "name": "Fabio",
+   "num": 6,
+   "role": null,
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p7",
+   "name": "Giulia",
+   "num": 7,
+   "role": "H",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p8",
+   "name": "Hugo",
+   "num": 8,
+   "role": "C",
+   "line": "D",
+   "gen": null
+  }
+ ],
+ "games": [
+  {
+   "id": "g1792483200000",
+   "name": "Avanzata normale",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "D",
+   "ev": "e1792483200000",
+   "day": 1,
+   "time": "10:00",
+   "mode": "custom",
+   "maxp": 3,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false,
+       "q": 1,
+       "d": 0
+      },
+      {
+       "t": "them",
+       "q": 2,
+       "d": 0
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "ra": 0,
+     "t1": 1792483200000
+    }
+   ],
+   "cur": {
+    "players": [
+     "p1",
+     "p2",
+     "p3"
+    ],
+    "field": [
+     "p1",
+     "p2",
+     "p3"
+    ],
+    "events": [],
+    "type": "O",
+    "t0": 1792483200000,
+    "ra": 0
+   },
+   "tmax": 2,
+   "tos": [],
+   "t0": 1792483200000,
+   "tend": null,
+   "fld": {
+    "L": 100,
+    "W": 37,
+    "Z": 18
+   },
+   "rec": "a",
+   "rv": 1,
+   "sq": 2,
+   "u": 1792483200012,
+   "mj": null
+  },
+  {
+   "id": "g1792483200000",
+   "name": "Avanzata continuous",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "D",
+   "ev": "e1792483200000",
+   "day": 1,
+   "time": "10:00",
+   "mode": "custom",
+   "maxp": 3,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false,
+       "q": 1,
+       "d": 0
+      },
+      {
+       "t": "them",
+       "q": 2,
+       "d": 0
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "ra": 0,
+     "t1": 1792483200000
+    }
+   ],
+   "cur": {
+    "players": [
+     "p1",
+     "p2",
+     "p3"
+    ],
+    "field": [
+     "p1",
+     "p2",
+     "p3"
+    ],
+    "events": [],
+    "type": "O",
+    "t0": 1792483200000,
+    "np": 1,
+    "ra": 0
+   },
+   "tmax": 2,
+   "tos": [],
+   "t0": 1792483200000,
+   "tend": null,
+   "cont": 1,
+   "fld": {
+    "L": 100,
+    "W": 37,
+    "Z": 18
+   },
+   "rec": "a",
+   "rv": 1,
+   "sq": 2,
+   "u": 1792483200033,
+   "mj": null
+  },
+  {
+   "id": "g1792483200000",
+   "name": "Girone 1",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": "e1792483200000",
+   "day": 1,
+   "time": null,
+   "mode": "custom",
+   "maxp": 5,
+   "cap": 13,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [],
+   "cur": null,
+   "tmax": 1,
+   "tos": [],
+   "t0": null,
+   "tend": null,
+   "cont": 1,
+   "fld": {
+    "L": 36,
+    "W": 18,
+    "Z": 4
+   },
+   "u": 1792483200047
+  },
+  {
+   "id": "g1792483200000",
+   "name": "Continuous 3v3",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "D",
+   "ev": null,
+   "day": null,
+   "time": "10:00",
+   "mode": "custom",
+   "maxp": 5,
+   "cap": 13,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "def",
+       "p": "p3",
+       "k": "n"
+      },
+      {
+       "t": "goal",
+       "s": "p2",
+       "a": "p3",
+       "k": "n"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "events": [
+      {
+       "t": "them"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3"
+     ],
+     "events": [
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    }
+   ],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": 1792483200000,
+   "tend": null,
+   "u": 1792483200072,
+   "mj": null,
+   "fld": {
+    "L": 75,
+    "W": 25,
+    "Z": 15
+   }
+  }
+ ],
+ "events": [
+  {
+   "id": "e1792483200000",
+   "name": "Torneo continuous",
+   "mode": "grass",
+   "tmax": 2
+  }
+ ],
+ "evId": "e1792483200000",
+ "gid": null,
+ "tab": "home",
+ "nf": null,
+ "teams": [],
+ "tmv": 1,
+ "exc": [],
+ "dels": [],
+ "schema": 3,
+ "tz": 0,
+ "ru": 1792483200001
+}

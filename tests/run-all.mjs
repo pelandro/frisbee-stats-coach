@@ -1,0 +1,28 @@
+// Esegue tutta la suite: unitari → golden master → visivi.   node tests/run-all.mjs [--quick] [--target=original|app]
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import fs from 'node:fs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const extra = process.argv.slice(2).filter(a => a.startsWith('--target='));
+const quick = process.argv.includes('--quick');
+const target = (extra[0] || '').replace('--target=', '') || (fs.existsSync(path.join(ROOT, 'app/index.html')) ? 'app' : 'original');
+console.log(`Target dei test: ${target}`);
+process.env.APP_TARGET = target;
+const steps = [
+  ...(target === 'app' ? [['Controllo statico e struttura dei moduli (nomi, importazioni, avvio)', ['node', 'tools/lint-app.mjs']]] : []),
+  ...(target === 'app' ? [['Stili: classi riusate con significati diversi tra fogli', ['node', 'tools/lint-css.mjs']]] : []),
+  ['Test unitari (logica e statistiche)', ['node', '--test', 'tests/unit/**/*.test.mjs']],
+  ['Golden master (comportamento dell\'interfaccia)', ['node', 'tests/golden/run.mjs', ...extra]],
+  ...(target === 'app' ? [['Schema SQL dell\'archivio online (Postgres vero in-process)', ['node', 'tests/sql/run.mjs']], ['Sicurezza (iniezione di HTML, Content-Security-Policy)', ['node', 'tests/security/run.mjs']], ['PWA (offline, installabilità, aggiornamento)', ['node', 'tests/pwa/run.mjs']], ['Barra delle schede (tocco e trascinamento, gesti veri)', ['node', 'tests/barra/run.mjs']], ['Vetro liquido (livelli, rifrazione, allineamento della lente)', ['node', 'tests/vetro/run.mjs']], ['Accessibilità (contrasto, testo grande, Modalità campo)', ['node', 'tests/accessibilita/run.mjs']]] : []),
+  ...(quick ? [] : [['Test visivi (aspetto)', ['node', 'tests/visual/run.mjs', ...extra]]])
+];
+let bad = 0; const t0 = Date.now();
+for (const [name, cmd] of steps) {
+  console.log(`\n━━━ ${name} ━━━`);
+  const r = spawnSync(cmd[0], cmd.slice(1), { cwd: ROOT, stdio: 'inherit', env: process.env });
+  if (r.status !== 0) { bad++; console.log(`✗ FALLITO: ${name}`); }
+}
+console.log(`\n${bad ? `✗ ${bad} gruppo/i di test falliti` : '✓ Tutti i test sono passati'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+process.exit(bad ? 1 : 0);

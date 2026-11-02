@@ -1,5 +1,8 @@
 # Frisbee Stats Coach — Analisi e piano di lavoro
 
+> **Documento storico.** È l'analisi e il piano scritti **all'inizio** del lavoro (poi aggiornati fino alla Fase 6). Lo stato reale, le decisioni prese lungo la strada e ciò che i test hanno trovato sono in [`REGISTRO-PASSI.md`](REGISTRO-PASSI.md); l'architettura attuale è in [`ARCHITETTURA.md`](ARCHITETTURA.md). Differenze principali rispetto al piano: l'accesso online è con **email e password** (non con codice, che richiede un server email proprio); la **Fase 7 (moduli ES) non è stata fatta** per scelta dell'utente; IndexedDB è la *seconda copia* (l'archivio principale resta `localStorage`).
+
+
 Stato: **piano da approvare (aggiornato: sincronizzazione online richiesta, iPhone prioritario + Android). Nessun file dell'app è stato modificato.**
 Riferimenti di riga: sono quelli di `original/frisbee-stats-coach-original.html` (il tuo documento, senza l'involucro dell'Artifact).
 

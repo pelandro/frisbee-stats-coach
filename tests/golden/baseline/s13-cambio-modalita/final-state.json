@@ -1,0 +1,385 @@
+{
+ "roster": [
+  {
+   "id": "p1",
+   "name": "Anna",
+   "num": 1,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p2",
+   "name": "Bruno",
+   "num": 2,
+   "role": "C",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p3",
+   "name": "Carla",
+   "num": 3,
+   "role": null,
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p4",
+   "name": "Dario",
+   "num": 4,
+   "role": "C",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p5",
+   "name": "Elena",
+   "num": 5,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p6",
+   "name": "Fabio",
+   "num": 6,
+   "role": null,
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p7",
+   "name": "Giulia",
+   "num": 7,
+   "role": "H",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p8",
+   "name": "Hugo",
+   "num": 8,
+   "role": "C",
+   "line": "D",
+   "gen": null
+  }
+ ],
+ "games": [
+  {
+   "id": "g1792483200000",
+   "name": "vs Cambio",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p8",
+     "name": "Hugo",
+     "num": 8,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": "10:00",
+   "mode": "grass",
+   "maxp": 7,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "to",
+       "p": "p3",
+       "k": "l"
+      },
+      {
+       "t": "them"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p8"
+     ],
+     "events": [
+      {
+       "t": "inj",
+       "o": "p7",
+       "i": "p8",
+       "n": true
+      },
+      {
+       "t": "to",
+       "p": "p3",
+       "k": "l",
+       "q": 1,
+       "d": 0
+      },
+      {
+       "t": "def",
+       "p": "p4",
+       "k": "n",
+       "q": 2,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p5",
+       "f": "p4",
+       "q": 3,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p6",
+       "q": 4,
+       "d": 0
+      },
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p6",
+       "k": "n",
+       "q": 5,
+       "d": 0
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "ra": 1,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false,
+       "q": 6,
+       "d": 0
+      },
+      {
+       "t": "them",
+       "q": 7,
+       "d": 0
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "ra": 0,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "def",
+       "p": "p2",
+       "k": "n"
+      },
+      {
+       "t": "goal",
+       "s": "p3",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483200000
+    }
+   ],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": 1792483200000,
+   "tend": 1792483200000,
+   "u": 1792483200057,
+   "mj": null,
+   "rv": 1,
+   "sq": 7
+  }
+ ],
+ "events": [],
+ "evId": null,
+ "gid": "g1792483200000",
+ "tab": "stats",
+ "nf": null,
+ "teams": [],
+ "tmv": 1,
+ "exc": [],
+ "dels": [],
+ "schema": 3
+}

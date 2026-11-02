@@ -1,0 +1,212 @@
+[app]
+<div class="lt">Impostazioni</div>
+<h2>Aspetto</h2>
+<div class="card">
+<div class="pch">
+<b>Effetto vetro</b>
+<span class="mu" id="glassv">Bilanciato</span>
+</div>
+<input id="glassr" type="range" min="0" max="100" step="1" value="55" style="--rv:55%" aria-label="Trasparenza dell'effetto vetro">
+<div class="rlab mu">
+<span>Più trasparente</span>
+<span>Più colorato</span>
+</div>
+<div class="mu fs12 mt8">Quanto si vede attraverso barra, pulsanti e avvisi in vetro.</div>
+</div>
+<div class="card">
+<b>Modalità campo</b>
+<div class="mu fs13 mt4">Per giocare all’aperto, sotto il sole. Solo su questo dispositivo.</div>
+<div class="swl">
+<div class="swr">
+<div class="swt">
+<b>Trasparenze e animazioni ridotte</b>
+<div class="mu fs12">Niente sfocature né vetro: superfici piene, nessuna animazione.</div>
+</div>
+<button class="swi" role="switch" aria-checked="false" aria-label="Trasparenze e animazioni ridotte" data-a="fld" data-v="fx:1">
+<i>
+</i>
+</button>
+</div>
+<div class="swr">
+<div class="swt">
+<b>Contrasto alto</b>
+<div class="mu fs12">Testo nero su bianco (o bianco su nero), bordi netti, pulsanti più grandi.</div>
+</div>
+<button class="swi" role="switch" aria-checked="false" aria-label="Contrasto alto" data-a="fld" data-v="hc:1">
+<i>
+</i>
+</button>
+</div>
+</div>
+<div class="mu mt8 mb6">
+<b>Dimensione del testo</b>
+</div>
+<div class="row segc" role="group" aria-label="Dimensione del testo">
+<button data-a="fld" data-v="tz:0" class="on" aria-pressed="true">Normale</button>
+<button data-a="fld" data-v="tz:1" class="" aria-pressed="false">Grande</button>
+<button data-a="fld" data-v="tz:2" class="" aria-pressed="false">Molto grande</button>
+</div>
+</div>
+<h2>Salvataggio</h2>
+<div class="card">
+<div class="sst">Dati salvati sul telefono</div>
+<div class="kvl">
+<div class="kvr">
+<span>Memoria del telefono</span>
+<span>attiva · protetta</span>
+</div>
+<div class="kvr">
+<span>Ultimo backup</span>
+<span>mai</span>
+</div>
+</div>
+<div class="grid mt12">
+<button class="pri" data-a="savenow">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 14.5V19a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4.5">
+</path>
+<path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5">
+</path>
+</svg>Salva ora</button>
+<button data-a="retrydb">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20 11.5A8 8 0 0 0 6 6.5L4 8.5">
+</path>
+<path d="M4 3.5v5h5">
+</path>
+<path d="M4 12.5A8 8 0 0 0 18 17.5l2-2">
+</path>
+<path d="M20 20.5v-5h-5">
+</path>
+</svg>Riprova online</button>
+</div>
+<div class="lst">
+<button class="li" data-a="bkdl">
+<span class="ico">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>
+</span>
+<span class="lic">
+<b>Scarica backup</b>
+<span class="mu">Un file .json con tutti i dati, da reimportare quando vuoi</span>
+</span>
+<span class="lir mu">
+<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1.5 1.5l5 5-5 5">
+</path>
+</svg>
+</span>
+</button>
+<button class="li" data-a="impick">
+<span class="ico">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 20V9M7 13.5l5-5 5 5M5 4h14">
+</path>
+</svg>
+</span>
+<span class="lic">
+<b>Importa backup / PDF</b>
+<span class="mu">Ripristina da un backup o da un PDF di partita</span>
+</span>
+<span class="lir mu">
+<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1.5 1.5l5 5-5 5">
+</path>
+</svg>
+</span>
+</button>
+<button class="li" data-a="snaplist">
+<span class="ico">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5">
+</path>
+<path d="M3.5 3.8v4.7h4.7">
+</path>
+<path d="M12 7.5V12l3 2">
+</path>
+</svg>
+</span>
+<span class="lic">
+<b>Copie automatiche</b>
+<span class="mu">1 · 2,5 MB</span>
+</span>
+<span class="lir mu">
+<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M1.5 1.5l5 5-5 5">
+</path>
+</svg>
+</span>
+</button>
+</div>
+</div>
+<div class="modal in" data-a="shx">
+<div class="sheet cfm" data-stop="1" role="alertdialog" aria-modal="true" aria-labelledby="sht" aria-describedby="cfmm" tabindex="-1">
+<h3 id="sht">Copie automatiche</h3>
+<p class="cm" id="cfmm">L’app tiene da sola copie dei tuoi dati su questo dispositivo. Tocca una copia per ripristinarla.</p>
+<button class="big cfc" data-a="snapq" data-v="current">
+<b>20/10/2026 10:00</b>
+<br>
+<span class="mu fs13">Ultimo salvataggio · 2 partite · 8 giocatori</span>
+</button>
+<button class="big cfc" data-a="shx">Chiudi</button>
+</div>
+</div>
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:75%;width:25%">
+</i>
+<button data-a="tab" data-v="home" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z">
+</path>
+<path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8">
+</path>
+</svg>
+<span>Partite</span>
+</button>
+<button data-a="tab" data-v="all" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 4v16h16">
+</path>
+<path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none">
+</path>
+<path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2">
+</path>
+</svg>
+<span>Generali</span>
+</button>
+<button data-a="tab" data-v="team" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="9" cy="8" r="3.4">
+</circle>
+<path class="f" d="M2.8 19.6c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z">
+</path>
+<circle cx="16.8" cy="8.6" r="2.6">
+</circle>
+<path d="M17.2 13.7c2.4.3 4.2 2.4 4.2 5.4">
+</path>
+</svg>
+<span>Squadra</span>
+</button>
+<button data-a="tab" data-v="set" class="act" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0z">
+</path>
+<circle cx="12" cy="12" r="3">
+</circle>
+</svg>
+<span>Impostazioni</span>
+</button>
+</div>
+[nb]
+<span>Impostazioni</span>
+[rep]
+
+[toast] 
+[menu] 
+[body] 
+[html] 
+[scrollY] 0
+[styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

@@ -1,0 +1,6 @@
+{
+  "_nota": "Impostazioni per la pubblicazione su Cloudflare Workers (Static Assets). workerName DEVE coincidere con il nome del Worker creato in Cloudflare (Workers & Pages → nome del progetto).",
+  "workerName": "frisbee-stats-coach",
+  "compatibilityDate": "2025-10-01",
+  "buildBase": 86
+}

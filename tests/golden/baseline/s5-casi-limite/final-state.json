@@ -1,0 +1,24 @@
+{
+ "roster": [
+  {
+   "id": "p1792483200000600",
+   "name": "Nuova",
+   "num": null,
+   "role": null,
+   "line": null,
+   "gen": null
+  }
+ ],
+ "games": [],
+ "events": [],
+ "evId": null,
+ "gid": null,
+ "tab": "home",
+ "nf": null,
+ "teams": [],
+ "exc": [],
+ "dels": [],
+ "tmv": 1,
+ "schema": 3,
+ "ru": 1792483200000
+}

@@ -1,0 +1,15 @@
+/* ===== Progetto UX/UI · fase 3: pannello di conferma ===== */
+:root{--rdF:#c62a1f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rdF:#d63323}}
+:root[data-theme="dark"]{--rdF:#d63323}
+.sheet:focus{outline:none}
+body:not(.kbd) button:focus-visible,body:not(.kbd) [data-a]:focus-visible{outline:none}
+.sheet.cfm{max-width:420px;text-align:center}
+.sheet.cfm h3{font-size:var(--fs-body);font-weight:600;line-height:1.3;margin:2px 0 6px;overflow-wrap:anywhere}
+.sheet.cfm .cm{margin:0 0 14px;font-size:var(--fs-sub);line-height:1.4;color:var(--mu)}
+.sheet.cfm .cw{display:flex;align-items:flex-start;justify-content:center;gap:6px;margin:-4px 0 14px;font-size:var(--fs-sub);font-weight:600;line-height:1.3;color:var(--rd)}
+.sheet.cfm .cw .ic{flex:none;width:18px;height:18px;margin:0}
+.sheet.cfm .big{min-height:56px;font-size:var(--fs-body);font-weight:600}
+.sheet.cfm .cfc{margin-top:8px;background:var(--sbtn)}
+.sheet.cfm .cfa.dng{background:var(--rdF);color:#fff;border-color:transparent}
+.sheet.cfm .cfa.ok{background:var(--acf);color:var(--acx)}

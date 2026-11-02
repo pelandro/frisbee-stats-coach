@@ -1,0 +1,119 @@
+[app]
+<div class="lt">Partite</div>
+<div class="cst">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 18.5z">
+</path>
+</svg>Salvato sul telefono</div>
+<div class="hm">
+<div class="hmL">
+<div class="card emp">
+<svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="48" cy="48" r="44" fill="var(--sortbg)" stroke="none">
+</circle>
+<ellipse cx="48" cy="58" rx="27" ry="9.5">
+</ellipse>
+<path d="M24 54c3-17 45-17 48 0">
+</path>
+<path d="M36 58c4 3 20 3 24 0" opacity=".55">
+</path>
+<path d="M12 38h12M8 47h10M17 29h9" opacity=".5">
+</path>
+</svg>
+<b>Benvenuto</b>
+<div class="mu">Registra le partite meta per meta e ottieni statistiche per giocatore, squadra, evento e avversario.</div>
+<div class="obl">
+<div class="obs">
+<i>1</i>
+<div>
+<b>Aggiungi i giocatori</b>
+<div class="mu">Dalla tab Squadra: bastano nome e numero</div>
+</div>
+</div>
+<div class="obs">
+<i>2</i>
+<div>
+<b>Crea la partita</b>
+<div class="mu">Scegli i presenti, l’avversario e il tipo di gioco</div>
+</div>
+</div>
+<div class="obs">
+<i>3</i>
+<div>
+<b>Registra le mete</b>
+<div class="mu">Goal, assist, turnover e difese con pochi tocchi</div>
+</div>
+</div>
+</div>
+<button class="big pri" data-a="tab" data-v="team">Aggiungi i giocatori</button>
+</div>
+<button class="big mt8" data-a="impick">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 20V9M7 13.5l5-5 5 5M5 4h14">
+</path>
+</svg>Importa PDF</button>
+<div style="height:10px">
+</div>
+<button class="big mb8" data-a="open" data-v="evnew">＋ Crea un evento <span class="mu" style="font-weight:500">(facoltativo)</span>
+</button>
+</div>
+<div class="hmR">
+</div>
+</div>
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:0%;width:25%">
+</i>
+<button data-a="tab" data-v="home" class="act" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z">
+</path>
+<path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8">
+</path>
+</svg>
+<span>Partite</span>
+</button>
+<button data-a="tab" data-v="all" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 4v16h16">
+</path>
+<path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none">
+</path>
+<path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2">
+</path>
+</svg>
+<span>Generali</span>
+</button>
+<button data-a="tab" data-v="team" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="9" cy="8" r="3.4">
+</circle>
+<path class="f" d="M2.8 19.6c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z">
+</path>
+<circle cx="16.8" cy="8.6" r="2.6">
+</circle>
+<path d="M17.2 13.7c2.4.3 4.2 2.4 4.2 5.4">
+</path>
+</svg>
+<span>Squadra</span>
+</button>
+<button data-a="tab" data-v="set" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0z">
+</path>
+<circle cx="12" cy="12" r="3">
+</circle>
+</svg>
+<span>Impostazioni</span>
+</button>
+</div>
+[nb]
+<span>Partite</span>
+[rep]
+
+[toast] Il file non è un backup valido: non si riesce a leggerlo.
+[menu] 
+[body] 
+[html] 
+[scrollY] 0
+[styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

@@ -1,0 +1,903 @@
+{
+ "formato": "frisbee-stats-analisi",
+ "versione": 1,
+ "esportato": "2026-10-20T08:00:00.000Z",
+ "nota": "Posizioni 0–1000 nel riferimento d'attacco (x: 0 = fondo dell'end zone che difendiamo, 1000 = fondo di quella che attacchiamo; y: da sinistra a destra guardando l'attacco). Cella assente = dato non rilevato.",
+ "copertura": {
+  "pt": 5,
+  "pk": 4,
+  "poss": 6,
+  "tr": 5,
+  "gm": 1,
+  "gk": 1
+ },
+ "partite": [
+  {
+   "id": "g1792483200000",
+   "nome": "vs Avanzata",
+   "data": "20/10/2026",
+   "modalita": "avanzata",
+   "tipo": "grass",
+   "campo": {
+    "L": 100,
+    "W": 37,
+    "Z": 18
+   },
+   "soglia_huck_m": 35,
+   "mete": [
+    {
+     "n": 1,
+     "tipo": "O",
+     "giocatori": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "ra": 0,
+     "rz": null,
+     "possessi": [
+      {
+       "di": "us",
+       "tracciato": true,
+       "origine": "start",
+       "esito": "goal",
+       "passaggi": 7,
+       "durata_s": null
+      }
+     ],
+     "lanci": [
+      {
+       "evento": 1,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p1",
+       "ricevitore": "p2",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": [
+        120,
+        492
+       ],
+       "arrivo": [
+        298,
+        343
+       ]
+      },
+      {
+       "evento": 2,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p2",
+       "ricevitore": "p3",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": [
+        298,
+        343
+       ],
+       "arrivo": null
+      },
+      {
+       "evento": 3,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p3",
+       "ricevitore": "p4",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": null,
+       "arrivo": [
+        549,
+        617
+       ]
+      },
+      {
+       "evento": 4,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p4",
+       "ricevitore": "unk",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": [
+        549,
+        617
+       ],
+       "arrivo": null
+      },
+      {
+       "evento": 5,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p5",
+       "ricevitore": "p6",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": null,
+       "arrivo": [
+        699,
+        443
+       ]
+      },
+      {
+       "evento": 6,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p6",
+       "ricevitore": "p7",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": [
+        699,
+        443
+       ],
+       "arrivo": [
+        498,
+        505
+       ]
+      },
+      {
+       "evento": 7,
+       "tracciato": true,
+       "tipo": "goal",
+       "lanciatore": "p7",
+       "ricevitore": "p1",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": [
+        498,
+        505
+       ],
+       "arrivo": [
+        798,
+        492
+       ]
+      }
+     ],
+     "eventi": [
+      {
+       "t": "ps",
+       "r": "p2",
+       "f": "p1",
+       "c": "3cdo8a9j",
+       "q": 1,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p3",
+       "q": 2,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p4",
+       "c": "f9h5",
+       "q": 3,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "unk",
+       "q": 4,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p6",
+       "f": "p5",
+       "c": "jfcb",
+       "q": 5,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p7",
+       "c": "due1",
+       "q": 6,
+       "d": 0
+      },
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p7",
+       "k": "s",
+       "q": 7,
+       "d": 0,
+       "c": "m6do"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tipo": "D",
+     "giocatori": [
+      "p8",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6"
+     ],
+     "ra": 0,
+     "rz": null,
+     "possessi": [
+      {
+       "di": "them",
+       "tracciato": null,
+       "origine": "pull",
+       "esito": "def",
+       "passaggi": null,
+       "durata_s": 0
+      },
+      {
+       "di": "us",
+       "tracciato": true,
+       "origine": "def",
+       "esito": "to",
+       "passaggi": 1,
+       "durata_s": 0
+      },
+      {
+       "di": "them",
+       "tracciato": null,
+       "origine": "to",
+       "esito": "opp",
+       "passaggi": null,
+       "durata_s": 0
+      },
+      {
+       "di": "us",
+       "tracciato": true,
+       "origine": "opp",
+       "esito": "goal",
+       "passaggi": 2,
+       "durata_s": 0
+      }
+     ],
+     "lanci": [
+      {
+       "evento": 3,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p5",
+       "ricevitore": "p6",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": [
+        601,
+        300
+       ],
+       "arrivo": [
+        500,
+        508
+       ]
+      },
+      {
+       "evento": 4,
+       "tracciato": true,
+       "tipo": "to",
+       "lanciatore": "p6",
+       "ricevitore": "p1",
+       "completato": false,
+       "errore_di": "ricevitore",
+       "tipo_lancio": null,
+       "partenza": [
+        500,
+        508
+       ],
+       "arrivo": [
+        402,
+        607
+       ]
+      },
+      {
+       "evento": 6,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p1",
+       "ricevitore": "p2",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": [
+        702,
+        707
+       ],
+       "arrivo": null
+      },
+      {
+       "evento": 7,
+       "tracciato": true,
+       "tipo": "goal",
+       "lanciatore": "p2",
+       "ricevitore": "p3",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": null,
+       "arrivo": null
+      }
+     ],
+     "eventi": [
+      {
+       "t": "pull",
+       "p": "p8",
+       "out": false,
+       "q": 8,
+       "d": 0,
+       "c": "5mjn"
+      },
+      {
+       "t": "def",
+       "p": "p5",
+       "k": "n",
+       "q": 9,
+       "d": 0,
+       "c": "gp8c"
+      },
+      {
+       "t": "ps",
+       "r": "p6",
+       "f": "p5",
+       "c": "dwe4",
+       "q": 10,
+       "d": 0
+      },
+      {
+       "t": "to",
+       "p": "p1",
+       "k": "p",
+       "loc": "c",
+       "q": 11,
+       "d": 0,
+       "c": "b6gv"
+      },
+      {
+       "t": "opp",
+       "q": 12,
+       "d": 0,
+       "c": "jijn"
+      },
+      {
+       "t": "ps",
+       "r": "p2",
+       "f": "p1",
+       "q": 13,
+       "d": 0
+      },
+      {
+       "t": "goal",
+       "s": "p3",
+       "a": "p2",
+       "k": "n",
+       "q": 14,
+       "d": 0
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tipo": "D",
+     "giocatori": [
+      "p8",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6"
+     ],
+     "ra": 0,
+     "rz": null,
+     "possessi": [
+      {
+       "di": "them",
+       "tracciato": null,
+       "origine": "pull",
+       "esito": "them",
+       "passaggi": null,
+       "durata_s": 0
+      }
+     ],
+     "lanci": [],
+     "eventi": [
+      {
+       "t": "pull",
+       "p": "p8",
+       "out": false,
+       "q": 15,
+       "d": 0
+      },
+      {
+       "t": "them",
+       "q": 16,
+       "d": 0
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tipo": "O",
+     "giocatori": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "ra": 0,
+     "rz": 2,
+     "possessi": [
+      {
+       "di": "us",
+       "tracciato": true,
+       "origine": "start",
+       "esito": "to",
+       "passaggi": 1,
+       "durata_s": null
+      },
+      {
+       "di": "them",
+       "tracciato": null,
+       "origine": "to",
+       "esito": "def",
+       "passaggi": null,
+       "durata_s": null
+      },
+      {
+       "di": "us",
+       "tracciato": false,
+       "origine": "def",
+       "esito": "goal",
+       "passaggi": 2,
+       "durata_s": null
+      }
+     ],
+     "lanci": [
+      {
+       "evento": 1,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p1",
+       "ricevitore": "p7",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": null,
+       "arrivo": null
+      },
+      {
+       "evento": 2,
+       "tracciato": true,
+       "tipo": "to",
+       "lanciatore": "p2",
+       "ricevitore": null,
+       "completato": false,
+       "errore_di": "lanciatore",
+       "tipo_lancio": null,
+       "partenza": null,
+       "arrivo": null
+      },
+      {
+       "evento": 4,
+       "tracciato": false,
+       "tipo": "ps",
+       "lanciatore": null,
+       "ricevitore": "p3",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": null,
+       "arrivo": null
+      },
+      {
+       "evento": 5,
+       "tracciato": false,
+       "tipo": "goal",
+       "lanciatore": "p4",
+       "ricevitore": "p5",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": null,
+       "partenza": null,
+       "arrivo": null
+      }
+     ],
+     "eventi": [
+      {
+       "t": "ps",
+       "r": "p7",
+       "f": "p1",
+       "q": 17,
+       "d": 0
+      },
+      {
+       "t": "to",
+       "p": "p2",
+       "k": "l",
+       "q": 18,
+       "d": 0
+      },
+      {
+       "t": "def",
+       "p": "p4",
+       "k": "n"
+      },
+      {
+       "t": "ps",
+       "r": "p3",
+       "q": 19
+      },
+      {
+       "t": "goal",
+       "s": "p5",
+       "a": "p4",
+       "k": "n"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tipo": "D",
+     "giocatori": [
+      "p8",
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6"
+     ],
+     "ra": 0,
+     "rz": null,
+     "possessi": [
+      {
+       "di": "them",
+       "tracciato": null,
+       "origine": "pull",
+       "esito": "def",
+       "passaggi": null,
+       "durata_s": 0
+      },
+      {
+       "di": "us",
+       "tracciato": true,
+       "origine": "def",
+       "esito": "goal",
+       "passaggi": 2,
+       "durata_s": 0
+      }
+     ],
+     "lanci": [
+      {
+       "evento": 3,
+       "tracciato": true,
+       "tipo": "ps",
+       "lanciatore": "p5",
+       "ricevitore": "p6",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": "fh",
+       "partenza": null,
+       "arrivo": null
+      },
+      {
+       "evento": 4,
+       "tracciato": true,
+       "tipo": "goal",
+       "lanciatore": "p6",
+       "ricevitore": "p1",
+       "completato": true,
+       "errore_di": null,
+       "tipo_lancio": "bl",
+       "partenza": null,
+       "arrivo": [
+        899,
+        492
+       ]
+      }
+     ],
+     "eventi": [
+      {
+       "t": "pull",
+       "p": "p8",
+       "out": false,
+       "q": 20,
+       "d": 0
+      },
+      {
+       "t": "def",
+       "p": "p5",
+       "k": "n",
+       "q": 21,
+       "d": 0
+      },
+      {
+       "t": "ps",
+       "r": "p6",
+       "f": "p5",
+       "y": "fh",
+       "q": 22,
+       "d": 0
+      },
+      {
+       "t": "goal",
+       "s": "p1",
+       "a": "p6",
+       "k": "s",
+       "q": 23,
+       "d": 0,
+       "c": "ozdo",
+       "y": "bl"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "statistiche": {
+  "giocatori": {
+   "p1": {
+    "mp": 4,
+    "tcT": 18,
+    "tc": 5,
+    "rc": 2,
+    "pk": 3,
+    "rd": 1,
+    "ri": 0,
+    "lt": 3,
+    "lc": 3,
+    "li": 0,
+    "ld": 0,
+    "gn": 1,
+    "cn": 1,
+    "cf": 17.8,
+    "hn": 0,
+    "hc": 0,
+    "ha": 0,
+    "rn": 1,
+    "rf": 30,
+    "sa": 1
+   },
+   "p2": {
+    "mp": 4,
+    "tcT": 18,
+    "tc": 2,
+    "rc": 2,
+    "pk": 0,
+    "rd": 0,
+    "ri": 0,
+    "lt": 3,
+    "lc": 2,
+    "li": 1,
+    "ld": 0,
+    "gn": 0,
+    "cn": 0,
+    "cf": 0,
+    "hn": 0,
+    "hc": 0,
+    "ha": 0,
+    "rn": 1,
+    "rf": 17.8,
+    "sa": 0
+   },
+   "p3": {
+    "mp": 4,
+    "tcT": 18,
+    "tc": 2,
+    "rc": 2,
+    "pk": 0,
+    "rd": 0,
+    "ri": 0,
+    "lt": 1,
+    "lc": 1,
+    "li": 0,
+    "ld": 0,
+    "gn": 0,
+    "cn": 0,
+    "cf": 0,
+    "hn": 0,
+    "hc": 0,
+    "ha": 0,
+    "rn": 0,
+    "rf": 0,
+    "sa": 0
+   },
+   "p4": {
+    "mp": 4,
+    "tcT": 18,
+    "tc": 1,
+    "rc": 1,
+    "pk": 0,
+    "rd": 0,
+    "ri": 0,
+    "lt": 1,
+    "lc": 1,
+    "li": 0,
+    "ld": 0,
+    "gn": 0,
+    "cn": 0,
+    "cf": 0,
+    "hn": 0,
+    "hc": 0,
+    "ha": 0,
+    "rn": 0,
+    "rf": 0,
+    "sa": 0
+   },
+   "p6": {
+    "mp": 4,
+    "tcT": 18,
+    "tc": 3,
+    "rc": 3,
+    "pk": 0,
+    "rd": 0,
+    "ri": 0,
+    "lt": 3,
+    "lc": 2,
+    "li": 0,
+    "ld": 1,
+    "gn": 2,
+    "cn": 1,
+    "cf": -20.1,
+    "hn": 0,
+    "hc": 0,
+    "ha": 0,
+    "rn": 1,
+    "rf": -10.100000000000001,
+    "sa": 1
+   },
+   "p7": {
+    "mp": 2,
+    "tcT": 10,
+    "tc": 2,
+    "rc": 2,
+    "pk": 0,
+    "rd": 0,
+    "ri": 0,
+    "lt": 1,
+    "lc": 1,
+    "li": 0,
+    "ld": 0,
+    "gn": 1,
+    "cn": 1,
+    "cf": 30,
+    "hn": 0,
+    "hc": 0,
+    "ha": 0,
+    "rn": 1,
+    "rf": -20.1,
+    "sa": 0
+   },
+   "p5": {
+    "mp": 4,
+    "tcT": 18,
+    "tc": 2,
+    "rc": 0,
+    "pk": 2,
+    "rd": 0,
+    "ri": 0,
+    "lt": 3,
+    "lc": 3,
+    "li": 0,
+    "ld": 0,
+    "gn": 1,
+    "cn": 1,
+    "cf": -10.100000000000001,
+    "hn": 0,
+    "hc": 0,
+    "ha": 0,
+    "rn": 0,
+    "rf": 0,
+    "sa": 1
+   },
+   "p8": {
+    "mp": 2,
+    "tcT": 8,
+    "tc": 0,
+    "rc": 0,
+    "pk": 0,
+    "rd": 0,
+    "ri": 0,
+    "lt": 0,
+    "lc": 0,
+    "li": 0,
+    "ld": 0,
+    "gn": 0,
+    "cn": 0,
+    "cf": 0,
+    "hn": 0,
+    "hc": 0,
+    "ha": 0,
+    "rn": 0,
+    "rf": 0,
+    "sa": 0
+   }
+  },
+  "squadra": {
+   "tc": 18,
+   "lt": 15,
+   "lc": 13,
+   "li": 1,
+   "ld": 1,
+   "gn": 5,
+   "cn": 4,
+   "cf": 17.599999999999998,
+   "hn": 0,
+   "hc": 0,
+   "ha": 0,
+   "sa": 3,
+   "ga": 3,
+   "unk": 0,
+   "tp": {
+    "n": 5,
+    "g": 3,
+    "t": 2,
+    "pass": 13,
+    "dur": 0,
+    "durN": 3,
+    "ps": [
+     [
+      7,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "ty": {
+    "fh": {
+     "n": 1,
+     "c": 1
+    },
+    "bl": {
+     "n": 1,
+     "c": 1
+    }
+   },
+   "op": {
+    "n": 5,
+    "dur": 0,
+    "durN": 4
+   },
+   "cov": {
+    "pt": 5,
+    "pk": 4,
+    "poss": 6,
+    "tr": 5,
+    "gm": 1,
+    "gk": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+/* ====== Valori comuni (token) ======
+   Un solo posto per testo, angoli, spazi e durate: i fogli seguenti usano var(--…) e non numeri scritti a mano.
+   Testo: 7 livelli + «th» (intestazioni di tabella e nomi delle schede) · Angoli: 5 valori + il pannello dal basso · Durate: 4 (le molle sono in js/02-molle-ios.js). */
+:root{
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--mx:16px;
+ /* testo */
+ /* --tz = «Dimensione del testo» (Impostazioni, o dalla partita): 1 normale, 1.12 grande, 1.25 molto grande (html[data-tz], css/15) */
+ --tz:1;--fs-hero:calc(48px * var(--tz));--fs-title:calc(34px * var(--tz));--fs-t2:calc(28px * var(--tz));--fs-t3:calc(22px * var(--tz));--fs-body:calc(17px * var(--tz));--fs-sub:calc(15px * var(--tz));--fs-note:calc(13px * var(--tz));--fs-cap:calc(12px * var(--tz));--fs-th:calc(11px * var(--tz));
+ /* nomi usati nel codice: restano, ma puntano ai livelli sopra */
+ --fs-score:var(--fs-t2);--fs-val:var(--fs-t3);--fs-row:var(--fs-body);--fs-call:var(--fs-sub);--fs-sec:var(--fs-sub);--fs-lbl:var(--fs-note);--fs-tab:var(--fs-th);
+ /* angoli */
+ --r-xs:8px;--r-s:12px;--r-m:16px;--r-l:22px;--r-full:999px;--r-sheet:34px;
+ /* significato dei colori: positivo, negativo, avviso, informazione (testo) e la loro tinta tenue di sfondo; seguono chiaro/scuro/contrasto alto perché partono dai colori base */
+ --ok:var(--ac);--err:var(--rd);--warn:var(--to);--info:var(--df);--ok-b:rgba(25,133,92,.13);--err-b:var(--rdb);--warn-b:var(--tob);--info-b:var(--dfb);
+ /* serie dei grafici (radar di confronto): quattro colori ben distinti anche per chi vede male i colori */
+ --dv-1:#2e9e5b;--dv-2:#e8892b;--dv-3:#3b82f6;--dv-4:#b34fd1;
+ /* durate (le stesse che js/02-molle-ios.js riscrive all'avvio): pressione, veloce, base, effetto */
+ --mv-press:90ms;--mv-fast:150ms;--mv-base:220ms;--mv-fx:300ms;
+}
+@media (max-width:374px){:root{--mx:12px}}

@@ -4,3 +4,7 @@ playwright-report/
 *.log
 .DS_Store
 .env
+tests/golden/actual/
+tests/golden/_mutants/
+tests/visual/actual/
+dist/

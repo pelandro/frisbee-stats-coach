@@ -1,0 +1,251 @@
+{
+ "roster": [
+  {
+   "id": "p1",
+   "name": "Anna",
+   "num": 1,
+   "role": "H",
+   "line": "O",
+   "gen": "F"
+  },
+  {
+   "id": "p2",
+   "name": "Bruno",
+   "num": 2,
+   "role": "C",
+   "line": "O",
+   "gen": "M"
+  },
+  {
+   "id": "p3",
+   "name": "Carla",
+   "num": 3,
+   "role": null,
+   "line": "D",
+   "gen": "F"
+  },
+  {
+   "id": "p4",
+   "name": "Dario",
+   "num": 4,
+   "role": "C",
+   "line": "D",
+   "gen": "M"
+  },
+  {
+   "id": "p5",
+   "name": "Elena",
+   "num": 5,
+   "role": "H",
+   "line": "O",
+   "gen": "F"
+  },
+  {
+   "id": "p6",
+   "name": "Fabio",
+   "num": 6,
+   "role": null,
+   "line": "O",
+   "gen": "M"
+  }
+ ],
+ "games": [
+  {
+   "id": "g1792483200000",
+   "name": "Partita Open B",
+   "date": "20/10/2026",
+   "team": "t1792310400000",
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": "F"
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": "M"
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": "F"
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": "M"
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": "F"
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": "M"
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": null,
+   "mode": "grass",
+   "maxp": 7,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": null,
+   "tend": null,
+   "u": 1792483200006
+  },
+  {
+   "id": "g1792483200000",
+   "name": "Partita Open A",
+   "date": "20/10/2026",
+   "team": "t1792396800000",
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "D",
+     "gen": "F"
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": "M"
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": "F"
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": "M"
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": "F"
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": "M"
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": null,
+   "mode": "grass",
+   "maxp": 7,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": null,
+   "tend": null,
+   "u": 1792483200007
+  }
+ ],
+ "events": [],
+ "evId": null,
+ "gid": null,
+ "tab": "team",
+ "nf": null,
+ "teams": [
+  {
+   "id": "t1792396800000",
+   "name": "Open A",
+   "cat": "O",
+   "mode": "grass",
+   "mem": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "nums": {},
+   "ov": {
+    "p1": {
+     "line": "D"
+    }
+   }
+  },
+  {
+   "id": "t1792310400000",
+   "name": "Open B",
+   "cat": "O",
+   "mode": "grass",
+   "mem": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "nums": {},
+   "ov": {}
+  }
+ ],
+ "tmv": 1,
+ "exc": [],
+ "dels": [],
+ "schema": 3,
+ "tm": "t1792396800000",
+ "ru": 1792483200012
+}

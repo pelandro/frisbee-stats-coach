@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.open-meteo.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frisbee Stats</title>
+<meta name="description" content="Statistiche di Ultimate Frisbee meta per meta, anche senza internet">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Frisbee Stats">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/00-token.css">
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-stile-ios.css">
+<link rel="stylesheet" href="css/03-colori-dettagli.css">
+<link rel="stylesheet" href="css/04-schermi-larghi-esiti.css">
+<link rel="stylesheet" href="css/05-liquid-glass.css">
+<link rel="stylesheet" href="css/06-aiuto-motivi.css">
+<link rel="stylesheet" href="css/07-conferma.css">
+<link rel="stylesheet" href="css/08-menu-scorrimento.css">
+<link rel="stylesheet" href="css/09-allineamento.css">
+<link rel="stylesheet" href="css/10-statistiche.css">
+<link rel="stylesheet" href="css/11-partita-in-corso.css">
+<link rel="stylesheet" href="css/12-vetro-liquido.css">
+<link rel="stylesheet" href="css/13-avanzata.css">
+<link rel="stylesheet" href="css/14-rifinitura.css">
+<link rel="stylesheet" href="css/15-modalita-campo.css">
+</head>
+<body>
+<div id="appw"><div id="app"></div></div>
+<div id="nb"></div>
+<div class="tabs" id="tabs"></div>
+<div id="rep"></div>
+<input type="file" id="pimgin" accept="image/*" style="display:none">
+<input type="file" id="pdfin" accept="application/pdf,.pdf,application/json,.json,text/plain,.txt" multiple style="display:none">
+<script src="sync-config.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

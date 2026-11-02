@@ -1,0 +1,160 @@
+/* ===================== VETRO LIQUIDO (Liquid Glass di iOS 26) · sistema a variabili =====================
+   Va caricato DOPO gli altri fogli: rifà il materiale della barra delle schede (e, più avanti, degli altri componenti in vetro).
+   Il livello lo sceglie js/31b-vetro.js e lo scrive su <html data-lg="…">:
+     refract  Chromium (Chrome, Android): rifrazione dei bordi con un filtro SVG sul fondo + aberrazione cromatica vera
+     css      Safari/WebKit (iPhone), Firefox: solo CSS — sfocatura, saturazione, luce, riflessi, bordi (WebKit non sa rifrangere il fondo)
+     solid    «riduci trasparenza» attivo, o nessun backdrop-filter: superficie opaca e leggibile
+   Per regolare il vetro basta cambiare le variabili qui sotto (o sovrascriverle su :root). */
+:root{
+ --lg-blur-k:1;      /* quanta parte della sfocatura dell'impostazione «Effetto vetro» si usa (con la rifrazione va ridotta: troppa sfocatura cancella la lente) */
+ --lg-sat:1.9;       /* saturazione del fondo */
+ --lg-bri:1.04;      /* luminosità del fondo */
+ --lg-tint-k:1;      /* quanto della tinta dell'impostazione «Effetto vetro» resta (1 = tutta) */
+ --lg-spec:1;        /* intensità dei riflessi speculari, 0 … 1,5 */
+ --lg-refr:26;       /* px: spostamento massimo del fondo ai bordi (solo livello refract) */
+ --lg-bezel:22;      /* px: spessore della fascia dei bordi che rifrange (solo refract) */
+ --lg-ca:.12;        /* aberrazione cromatica, 0 … 0,3: differenza fra i canali rosso e blu (solo refract; 0 = spenta) */
+ --lg-dir:-1;        /* verso della rifrazione: -1 il fondo viene «tirato» dall'interno verso il bordo, 1 il contrario (solo refract) */
+ --lg-chroma-cool:rgba(110,170,255,.20);--lg-chroma-warm:rgba(255,130,190,.17);   /* frange colorate del bordo */
+ --lg-solid:#f2f2f7;--lg-solid-edge:rgba(0,0,0,.14);
+ --lg-lens-blur:1;--lg-lens-tint:1;   /* fattori in più per i componenti con la lente (solo la barra, e solo nel livello refract): vedi sotto */
+ --lg-blur:calc(var(--gblur,22px) * var(--lg-blur-k));
+ --lg-blur-lens:calc(var(--lg-blur) * var(--lg-lens-blur));   /* sfocatura della barra con la lente */
+ --lg-tint-lens:calc(var(--lg-tint-k) * var(--lg-lens-tint));
+ --lg-sax:calc(env(safe-area-inset-left,0px) + env(safe-area-inset-right,0px));   /* tacche e bordi arrotondati in orizzontale */
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lg-spec:.38;--lg-chroma-cool:rgba(120,170,255,.24);--lg-chroma-warm:rgba(255,130,190,.2);--lg-solid:#1c1c1f;--lg-solid-edge:rgba(255,255,255,.18)}}
+:root[data-theme="dark"]{--lg-spec:.38;--lg-chroma-cool:rgba(120,170,255,.24);--lg-chroma-warm:rgba(255,130,190,.2);--lg-solid:#1c1c1f;--lg-solid-edge:rgba(255,255,255,.18)}
+html[data-lg="refract"]{--lg-lens-blur:.32;--lg-lens-tint:.72}   /* la lente deve vedersi: meno sfocatura e meno tinta (solo sui componenti con la lente, non su pannelli e menu) */
+
+/* ---- barra delle schede ---- */
+.tabs{
+ background-color:var(--glass);
+ background-color:color-mix(in srgb,var(--glass) calc(var(--lg-tint-lens) * 100%),transparent);
+ background-image:linear-gradient(180deg,rgba(255,255,255,calc(.5 * var(--lg-spec))),rgba(255,255,255,calc(.1 * var(--lg-spec))) 46%,rgba(255,255,255,0) 62%);
+ -webkit-backdrop-filter:blur(var(--lg-blur-lens)) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ backdrop-filter:blur(var(--lg-blur-lens)) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ box-shadow:
+  inset 0 1px 0 var(--g-rim),inset 0 -1px 0 var(--g-rim2),      /* luce sul bordo alto, rimbalzo sul basso */
+  inset 3px 0 5px -3px var(--lg-chroma-cool),inset -3px 0 5px -3px var(--lg-chroma-warm),   /* frange colorate ai lati, come la dispersione di una lente */
+  0 0 0 .5px var(--g-edge),var(--g-sh)}                          /* filo del bordo e ombra morbida di profondità */
+/* bagliore interno: la luce che resta nello spessore del vetro, in alto a sinistra e un po' in basso a destra */
+.tabs::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(120% 150% at 10% -10%,rgba(255,255,255,calc(.5 * var(--lg-spec))),rgba(255,255,255,0) 52%),radial-gradient(80% 120% at 94% 120%,rgba(255,255,255,calc(.26 * var(--lg-spec))),rgba(255,255,255,0) 60%)}
+
+/* ---- livello refract (Chromium): ombra esterna su un elemento gemello ----
+   Chromium dispone la mappa del filtro SVG a partire dal bordo dell'OMBRA ESTERNA dell'elemento: con un'ombra sulla stessa barra la mappa scivola di qualche pixel,
+   la lente non coincide più con i bordi e restano fasce non rifratte. Lo si è misurato (vedi tests/vetro). Quindi nel livello refract la barra ha SOLO ombre interne
+   e l'ombra di profondità la porta #lg-sombra, un div gemello (creato e tenuto allineato da js/31b-vetro.js) dietro la barra.
+   Il filtro (url(#lg-bar)) lo aggiunge js/31b-vetro.js con una regola propria: qui non compare, così WebKit non lo vede mai.
+   Il vetro NON può stare su ::before: #tabs ha un view-transition-name, che per Chromium è una «radice del fondo», e un figlio non vedrebbe più la pagina. */
+html[data-lg="refract"] .tabs{box-shadow:inset 0 0 0 .5px var(--g-edge),inset 0 1px 0 var(--g-rim),inset 0 -1px 0 var(--g-rim2),inset 3px 0 5px -3px var(--lg-chroma-cool),inset -3px 0 5px -3px var(--lg-chroma-warm)}
+.lg-sombra{display:none;position:fixed;z-index:11;margin:0;padding:0;border-radius:999px;pointer-events:none;box-shadow:0 0 0 .5px var(--g-edge),var(--g-sh)}
+@media (prefers-reduced-transparency:reduce){.lg-sombra{display:none!important}}
+html[data-lg="solid"] .lg-sombra{display:none!important}
+
+/* ---- pannelli dal basso, avviso e menu contestuale: stesso materiale, solo CSS ----
+   Nessuna rifrazione qui: la mappa e il filtro costano quanto la superficie, e questi elementi sono grandi e si muovono mentre appaiono (batteria, fluidità).
+   Valgono per tutti i livelli (Chromium e Safari ottengono lo stesso aspetto); con «riduci trasparenza» o «aumenta contrasto» tornano superfici piene (in fondo al foglio). */
+:root{
+ --lg-rim:linear-gradient(155deg,rgba(255,255,255,.95),rgba(255,255,255,.28) 28%,rgba(255,255,255,0) 52%,rgba(255,255,255,.22) 82%,rgba(255,255,255,.55));   /* luce speculare sul bordo: forte in alto a sinistra, riflesso in basso a destra */
+ --lg-sheen:linear-gradient(180deg,rgba(255,255,255,calc(.34 * var(--lg-spec))),rgba(255,255,255,calc(.06 * var(--lg-spec))) 40%,rgba(255,255,255,0) 62%);
+ --lg-glow:radial-gradient(110% 55% at 8% -8%,rgba(255,255,255,calc(.4 * var(--lg-spec))),rgba(255,255,255,0) 62%);   /* la luce che resta nello spessore del vetro, in alto a sinistra */
+ --lg-edge-lit:inset 0 1px 0 var(--g-rim),inset 0 -1px 0 var(--g-rim2),inset 3px 0 6px -3px var(--lg-chroma-cool),inset -3px 0 6px -3px var(--lg-chroma-warm);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lg-rim:linear-gradient(155deg,rgba(255,255,255,.38),rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 52%,rgba(255,255,255,.06) 82%,rgba(255,255,255,.2))}}
+:root[data-theme="dark"]{--lg-rim:linear-gradient(155deg,rgba(255,255,255,.38),rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 52%,rgba(255,255,255,.06) 82%,rgba(255,255,255,.2))}
+.sheet{
+ background-color:color-mix(in srgb,var(--sheet) calc(var(--lg-tint-k) * 100%),transparent);
+ background-image:var(--lg-glow),var(--lg-sheen);
+ -webkit-backdrop-filter:blur(calc(34px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ backdrop-filter:blur(calc(34px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ box-shadow:var(--lg-edge-lit),0 0 0 .5px var(--g-edge),0 24px 64px rgba(0,0,0,.24)}
+#toast{
+ background-image:var(--lg-glow),var(--lg-sheen);
+ -webkit-backdrop-filter:blur(calc(26px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ backdrop-filter:blur(calc(26px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ box-shadow:var(--lg-edge-lit),0 0 0 .5px var(--g-edge),var(--g-sh)}
+.ctxm{
+ background-image:var(--lg-glow),var(--lg-sheen);
+ -webkit-backdrop-filter:blur(calc(30px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ backdrop-filter:blur(calc(30px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ box-shadow:var(--lg-edge-lit),0 0 0 .5px var(--g-edge),0 12px 36px rgba(0,0,0,.22)}
+.ctxm::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:var(--lg-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* ---- barre in alto e intestazioni ----
+   Restano barre piene, a tutta larghezza, con il contenuto che ci scorre sotto e la sfumatura verso il basso (come lo «scroll edge» di iOS 26): niente capsula.
+   Cambiano solo sfocatura e saturazione, che ora seguono le variabili. Qui non c'è rifrazione: la barra sta sotto al contenuto, non ha bordi da deviare.
+   Dentro queste barre (che sono esse stesse un fondo sfocato) i pulsanti non possono sfocare la pagina: restano vetro «dipinto» (luce e bordi). */
+#nb,.hdr{-webkit-backdrop-filter:blur(calc(20px * var(--lg-blur-k))) saturate(var(--lg-sat));backdrop-filter:blur(calc(20px * var(--lg-blur-k))) saturate(var(--lg-sat))}
+@media (min-width:700px){.hdr::after{-webkit-backdrop-filter:blur(calc(20px * var(--lg-blur-k))) saturate(var(--lg-sat));backdrop-filter:blur(calc(20px * var(--lg-blur-k))) saturate(var(--lg-sat))}.hdr{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ---- controlli flottanti ----
+   · pulsanti tondi (indietro, strumenti) dentro le barre: vetro dipinto
+   · controllo segmentato fisso delle statistiche, «mostra altro» e pulsante fisso disattivato: vetro con sfocatura */
+button.back,.row>button.back,.hdr button.back,#nb .nbb,.ltr>button{
+ background-image:var(--lg-glow),var(--lg-sheen);
+ box-shadow:var(--lg-edge-lit),0 0 0 .5px var(--g-edge),0 4px 14px rgba(0,0,0,.08)}
+.vbar .segc{
+ background-color:color-mix(in srgb,var(--glass) calc(var(--lg-tint-k) * 100%),transparent);
+ background-image:var(--lg-glow),var(--lg-sheen);
+ -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ box-shadow:var(--lg-edge-lit),0 0 0 .5px var(--g-edge),var(--g-sh)}
+.moreb.on,.card .moreb.on{
+ background-image:var(--lg-glow),var(--lg-sheen);
+ -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ box-shadow:var(--lg-edge-lit),0 0 0 .5px var(--g-edge),var(--g-sh)}
+button.stick:disabled,button.stick.off{
+ background-image:var(--lg-glow),var(--lg-sheen);
+ -webkit-backdrop-filter:blur(calc(var(--lg-blur) + 10px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ backdrop-filter:blur(calc(var(--lg-blur) + 10px * var(--lg-blur-k))) saturate(var(--lg-sat)) brightness(var(--lg-bri));
+ box-shadow:var(--lg-edge-lit),0 0 0 .5px var(--g-edge),var(--g-sh)}
+
+/* ---- pulsanti principali (azione prominente, colorati): vetro tinto ----
+   Solo luce: riflesso in alto a sinistra e filo luminoso sul bordo (stessa tecnica dei pannelli). Colori, misure, ombre e tocco restano quelli di prima;
+   i pulsanti disattivati e gli altri (chip, interruttori, righe) non cambiano. */
+:root{--lg-glow-btn:radial-gradient(120% 90% at 10% -12%,rgba(255,255,255,calc(.3 * var(--lg-spec))),rgba(255,255,255,0) 62%)}
+button.pri:not(:disabled):not(.off),button[data-a=goal]:not(:disabled):not(.off),button[data-a=pull]:not(:disabled):not(.off){
+ background-image:var(--lg-glow-btn),linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 56%)}
+button.pri:not(:disabled):not(.off)::after,button[data-a=goal]:not(:disabled):not(.off)::after,button[data-a=pull]:not(:disabled):not(.off)::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:var(--lg-rim);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* ---- sicurezza dei bordi: tacche e angoli arrotondati (iPhone in orizzontale) ---- */
+.tabs{width:min(calc(100% - 30px - var(--lg-sax)),400px)}
+.tabs.two{width:min(calc(100% - 30px - var(--lg-sax)),290px)}
+.tabs.tbmin{width:min(calc(100% - 30px - var(--lg-sax)),236px)}
+.tabs.tbmin.two{width:min(calc(100% - 30px - var(--lg-sax)),168px)}
+@media (min-width:700px),(orientation:landscape) and (max-height:500px){
+ .tabs{width:min(calc(100% - 30px - var(--lg-sax)),520px)}.tabs.two{width:min(calc(100% - 30px - var(--lg-sax)),380px)}
+ .tabs.tbmin{width:min(calc(100% - 30px - var(--lg-sax)),360px)}.tabs.tbmin.two{width:min(calc(100% - 30px - var(--lg-sax)),260px)}
+}
+
+/* ---- accessibilità ---- */
+@media (prefers-contrast:more){
+ button.pri:not(:disabled):not(.off)::after,button[data-a=goal]:not(:disabled):not(.off)::after,button[data-a=pull]:not(:disabled):not(.off)::after{display:none}
+ .tabs,html[data-lg="refract"] .tabs{background:var(--glass2);box-shadow:inset 0 0 0 1px var(--lg-solid-edge),var(--g-sh)}
+ .tabs::before,.tabs::after{display:none}
+ .sheet,#toast,.ctxm{background-color:var(--lg-solid);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px var(--lg-solid-edge),var(--g-sh)}
+ #toast::after,.ctxm::after{display:none}
+ button.back,.row>button.back,.hdr button.back,#nb .nbb,.ltr>button,.vbar .segc,.moreb.on,.card .moreb.on,button.stick:disabled,button.stick.off{background-color:var(--lg-solid);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px var(--lg-solid-edge)}
+}
+/* trasparenza ridotta (e nessun supporto del backdrop-filter): superficie opaca, senza lavoro per la GPU */
+@media (prefers-reduced-transparency:reduce){
+ .tabs{background:var(--lg-solid);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--lg-solid-edge),var(--g-sh)}
+ .tabs::before,.tabs::after{display:none}
+ .sheet,#toast,.ctxm{background-color:var(--lg-solid);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--lg-solid-edge),var(--g-sh)}
+ #toast::after,.ctxm::after{display:none}
+ button.back,.row>button.back,.hdr button.back,#nb .nbb,.ltr>button,.vbar .segc,.moreb.on,.card .moreb.on,button.stick:disabled,button.stick.off{background-color:var(--lg-solid);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--lg-solid-edge)}
+}
+html[data-lg="solid"] .tabs{background:var(--lg-solid);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--lg-solid-edge),var(--g-sh)}
+html[data-lg="solid"] .tabs::before,html[data-lg="solid"] .tabs::after{display:none}
+html[data-lg="solid"] :is(.sheet,#toast,.ctxm){background-color:var(--lg-solid);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--lg-solid-edge),var(--g-sh)}
+html[data-lg="solid"] :is(#toast,.ctxm)::after{display:none}
+html[data-lg="solid"] :is(button.back,.row>button.back,.hdr button.back,#nb .nbb,.ltr>button,.vbar .segc,.moreb.on,.card .moreb.on,button.stick:disabled,button.stick.off){background-color:var(--lg-solid);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--lg-solid-edge)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .tabs,.sheet,#toast,.ctxm,.vbar .segc,.moreb.on,.card .moreb.on,button.stick:disabled,button.stick.off{background:var(--lg-solid);box-shadow:0 0 0 1px var(--lg-solid-edge),var(--g-sh)}
+ .tabs::before,.tabs::after,#toast::after,.ctxm::after{display:none}
+}

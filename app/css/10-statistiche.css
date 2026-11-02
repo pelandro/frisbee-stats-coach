@@ -1,0 +1,141 @@
+/* ====== Progetto UX/UI · fase 6 · aiuti per le statistiche ====== */
+:root{--shc:rgba(0,0,0,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--shc:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--shc:rgba(0,0,0,.5)}
+.secx{display:flex;gap:var(--sp-2);overflow-x:auto;margin:2px calc(0px - var(--mx)) 6px;padding:6px var(--mx);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:none}
+.secx::-webkit-scrollbar{display:none}
+.secx .chip{flex:none;max-width:none;white-space:nowrap;min-height:32px;padding:0 12px;font-size:var(--fs-sec);text-align:center}
+.ptab td.best{color:var(--ac);font-weight:800}
+#app .wrap th:first-child::after,#app .wrap td:first-child::after{content:"";position:absolute;top:0;bottom:0;right:-6px;width:6px;background:linear-gradient(90deg,var(--shc),rgba(0,0,0,0));opacity:0;transition:opacity var(--mv-base);pointer-events:none}
+#app .wrap.scl th:first-child::after,#app .wrap.scl td:first-child::after{opacity:1}
+.hdb .cv,.lgb .cv{flex:none;width:14px;height:8px;margin:0 0 0 var(--sp-2);transition:transform var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease)}
+.lgb{display:inline-flex;align-items:center}
+.hdb[aria-expanded=true] .cv,.lgb[aria-expanded=true] .cv{transform:rotate(180deg)}
+.hdb .cv{color:var(--mu)}
+.fs13{font-size:var(--fs-lbl)}
+.hint{margin:0 var(--sp-1) var(--sp-2)}
+.card.warnc{border-color:var(--rd)}
+/* statistiche su tre livelli (27h): avviso di campione piccolo, segnalazioni, sezioni dell'analisi */
+.crit{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:.5px solid var(--sep)}.crit:first-child{padding-top:2px}.crit>div{min-width:0}.crit b{display:block}
+.lvc{margin:2px 0 12px}
+#lvtop{display:block;height:0}
+@media (prefers-reduced-motion:reduce){.hdb .cv,.lgb .cv,#app .wrap th:first-child::after,#app .wrap td:first-child::after{transition:none}}
+/* tessere dei numeri (27h): valore grande, «x su N» sotto; al posto delle righe con barra */
+.kts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+.kt{background:var(--card2);border-radius:var(--r-s);padding:10px 12px;min-width:0}
+.kt .kl{font-size:var(--fs-lbl);font-weight:600;color:var(--mu);line-height:1.2;min-height:2.4em}
+.kt .kv{text-align:left;margin-top:2px}.kt .kv b{font-size:var(--fs-t2);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kt.hl{box-shadow:inset 3px 0 0 var(--ac)}.kt.vuota{opacity:.6}.kts.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt .ks{font-size:var(--fs-cap);color:var(--mu);margin-top:2px;font-variant-numeric:tabular-nums}
+.mb12{margin-bottom:12px}.mini.nomt{margin-top:0}
+/* filtri in una riga che dice cosa è attivo */
+.card.flt{padding:var(--sp-1) var(--sp-3)}.flh{display:flex;align-items:center;gap:var(--sp-2)}.flh .hdb{flex:1;min-width:0}.flh .hdb small{font-weight:600;margin-left:6px}.flb{padding:var(--sp-2) 0 var(--sp-2)}.fon{color:var(--ac)}
+/* «cosa è cambiato»: titolo e differenza sulla stessa riga, sotto i due valori affiancati */
+.chg{padding:10px 0;border-bottom:.5px solid var(--sep)}.chg:first-child{padding-top:2px}.chg:last-of-type{border-bottom:0}
+.chh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2)}.chd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cdv{display:flex;align-items:center;gap:var(--sp-3);margin-top:4px}.cdv>span{flex:1;min-width:0}.cdv small{display:block;font-size:var(--fs-cap);color:var(--mu)}.cdv b{font-size:var(--fs-val);font-variant-numeric:tabular-nums}.cdv em{display:block;font-style:normal;font-size:var(--fs-cap);color:var(--mu)}.cdv i{font-style:normal;color:var(--mu)}
+.kt .kl small{display:block;font-weight:400;font-size:var(--fs-cap)}
+
+/* ---- interruttore (Dettagli → Statistiche avanzate) ---- */
+.swr{display:flex;align-items:center;gap:var(--sp-3);justify-content:space-between;padding:var(--sp-3) 0}.card>.swr{padding:2px 0}.swl{margin-top:var(--sp-2)}.swl>.swr+.swr{border-top:.5px solid var(--sep)}
+.swt{min-width:0}.swt .mu{margin-top:2px}
+.swi{flex:none;position:relative;width:51px;height:31px;min-height:0;padding:0;border:0;border-radius:999px;background:var(--fill);transition:background var(--mv-fast) ease}
+.swi i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.28);transition:transform var(--spr-bouncy-d,var(--mv-fx)) var(--spr-bouncy,ease)}
+.swi.on{background:var(--acf)}.swi.on i{transform:translateX(20px)}
+.swi:active i{width:31px}.swi.on:active i{transform:translateX(16px)}
+.swi::after{content:"";position:absolute;left:-6px;right:-6px;top:-8px;bottom:-8px}
+@media (prefers-reduced-motion:reduce){.swi,.swi i{transition:none}}
+/* ---- numeri di maglia ripetuti: avviso non bloccante ---- */
+.pnum.dup{border-color:var(--rd);box-shadow:0 0 0 1px var(--rd);color:var(--rd)}
+.card.dupn{margin:0 0 var(--sp-3)}
+.card.dupn b{color:var(--rd)}
+/* ---- Impostazioni → Salvataggio: righe a elenco dentro la card ---- */
+.lst{margin-top:var(--sp-3);border-top:.5px solid var(--sep)}.lst .li{padding-right:0}.lst .li:last-child{border-bottom:0}.lst .ico{background:var(--fill);color:var(--ac)}.lst .lic{min-width:0}.lst .lic .mu{display:block;font-size:var(--fs-cap)}.lst .lir{display:flex;align-items:center}.lst .lir .chev{width:8px;height:13px}
+
+/* ---- tabelle di confronto: etichetta a sinistra, valore e denominatore in piccolo sotto ---- */
+#app table.cmp td:first-child,#app table.cmp th:first-child{width:40%}
+#app table.cmp td{font-variant-numeric:tabular-nums}
+table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(--mu)}
+/* ---- «Vai a» in Dettagli e Generali: resta sotto la barra dei livelli mentre si scorre la pagina lunga ---- */
+.secx:not(.lvc){position:sticky;top:calc(var(--stk,0px) + 56px);z-index:11;background:none}
+/* ---- tabelle più larghe dello schermo: una sfumatura sul bordo dice che c'è altro da scorrere ---- */
+.card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.16),transparent),linear-gradient(to left,rgba(0,0,0,.16),transparent);background-position:left center,right center,left center,right center;background-size:28px 100%,28px 100%,14px 100%,14px 100%;background-repeat:no-repeat;background-attachment:local,local,scroll,scroll}
+
+/* ---- intestazioni richiudibili (Filtri, Heat map, Play-by-play…): la casella interna segue l'angolo della card (angolo − margine) e la freccia ha il suo respiro ---- */
+.card.flt,.card.swc:has(>.hdb:first-child){padding:var(--sp-2)}
+.flh .hdb,.card.swc>.hdb:first-child{border-radius:calc(var(--r-l) - var(--sp-2));padding:0 var(--sp-4);min-height:46px}
+.card.swc>.hdb:first-child+*{padding:var(--sp-2) var(--sp-2) var(--sp-2)}
+.flb{padding:var(--sp-2)}
+
+/* ---- Squadra: «Modifica» / «Fine» resta nella barra in alto quando il titolo grande scorre via: stesso aspetto del pulsante della pagina (vetro) e stessa colonna a destra ---- */
+#nb .nbb.nbr{left:auto;right:18px;min-height:38px;padding:4px 16px;font-size:var(--fs-sub)}
+@media (min-width:700px){#nb .nbb.nbr{right:calc(max(24px,(100vw - 1000px)/2) + 2px)}}
+#nb.hasr{padding-right:96px}
+
+/* ---- «Vai a» e sezioni dell'Analisi: tasti singoli (non un blocco unico), pieni e con un'ombra così si leggono sopra il contenuto, centrati ---- */
+.secx{justify-content:flex-start}
+.secx>.chip:first-child{margin-left:auto}.secx>.chip:last-child{margin-right:auto}
+.secx .chip,.secx .chip.alt{background:var(--card);border:1px solid var(--bd);color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.secx .chip.on{background:var(--acf);border-color:var(--acf);color:var(--acx)}
+/* «Come si leggono»: l'icona e la freccia non toccano più il bordo */
+.lgb{padding:var(--sp-1) var(--sp-3)}
+
+/* ---- «Vai a» e sezioni dell'Analisi: sugli schermi stretti scorrono con il dito (i bordi sfumati dicono che c'è altro); dove le voci ci stanno tutte restano centrate ---- */
+.secx{overflow-x:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);overscroll-behavior-x:contain}
+
+/* scheda giocatore: il conteggio del plus/minus (peso + voce + valore) e, dove c'è posto, il radar accanto */
+.pcols{display:block}
+@media (min-width:760px){.pcols.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--sp-4);align-items:start}}
+.pcc{padding:var(--sp-2) var(--sp-4)}
+.pcr{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0;font-size:var(--fs-sub)}
+.pcw{flex:none;width:28px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mu)}
+.pcw.up{color:var(--ok)}.pcw.dn{color:var(--err)}
+.pcl{flex:1;min-width:0}.pcl small{display:block;font-size:var(--fs-cap);font-weight:400}
+.pcr>b{flex:none;font-variant-numeric:tabular-nums}
+.pci .pcl{color:var(--mu)}.pci{padding:var(--sp-1) 0;font-size:var(--fs-note)}.pci>b{color:var(--tx)}
+.pcs{height:0;border-top:.5px solid var(--sep);margin:var(--sp-2) 0}
+.pct{border-top:.5px solid var(--sep);margin-top:var(--sp-1);padding-top:var(--sp-3);font-weight:800}.pct>b{font-size:var(--fs-t3)}
+.pcx .pcl{color:var(--mu)}.pcx>b{color:var(--tx)}
+/* foto del giocatore: tondo toccabile (scegli o cambia la foto); senza foto resta il numero, con la foto il numero sta in un cartellino */
+.hero .pav{position:relative;flex:none;width:72px;height:72px;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;overflow:visible}
+.hero .pav img{display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--bd),0 6px 18px rgba(0,0,0,.18)}
+.hero .pav .pn{width:72px;height:72px;font-size:var(--fs-t2);box-shadow:0 6px 18px rgba(15,138,95,.3)}
+.hero .pav .pcam{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--card);color:var(--tx);box-shadow:0 0 0 1px var(--bd),0 2px 6px rgba(0,0,0,.2)}
+.hero .pav .pcam .ic{width:14px;height:14px;margin:0}
+.hero .pav .pnb{position:absolute;left:-4px;bottom:-4px;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;display:grid;place-items:center;border-radius:13px;background:var(--acf);color:var(--acx);font-size:var(--fs-note);font-weight:800;box-shadow:0 0 0 2px var(--card)}
+.hero>.fx1{flex:1;min-width:0}.hero .pimx{display:block;margin-top:var(--sp-1);padding:0;min-height:0;font-size:var(--fs-note);color:var(--err)}
+
+/* foto del giocatore nella rosa: tondo toccabile (aggiungi o cambia), senza foto l'iniziale */
+.pav2{flex:none;width:38px;height:38px;min-height:0;padding:0;border:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--card2);color:var(--mu);font-size:var(--fs-sub);font-weight:800;box-shadow:inset 0 0 0 1px var(--bd)}
+.pav2 img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* tipo di partita: quattro formati in griglia (2 × 2 sul telefono); la personalizzata mostra i suoi valori sotto */
+.fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+.fmts>button{min-height:58px;padding:var(--sp-2) var(--sp-1);line-height:1.25}
+@media (min-width:700px){.fmts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fmti{margin-top:var(--sp-2)}.fmtc{margin-top:var(--sp-3)}
+
+/* Squadra: ruolo e linea cambiati solo per la squadra scelta (contorno) e la nota che lo spiega (solo in Modifica) */
+.seg2.ovr{box-shadow:inset 0 0 0 1.5px var(--ac)}
+.tmnote{display:none}body.edm .tmnote{display:block;padding:var(--sp-2) 0 var(--sp-3)}
+/* Squadra, fuori da «Modifica»: la riga di un giocatore si tocca e apre la sua scheda (nome, numero e foto non si scrivono: si modificano in «Modifica») */
+body:not(.edm) .rost .pr{cursor:pointer}
+body:not(.edm) .rost .pr input,body:not(.edm) .rost .pr .pav2{pointer-events:none}
+body:not(.edm) .rost .prt::after{content:"";flex:none;width:8px;height:8px;margin:0 var(--sp-2) 0 var(--sp-1);border-right:2px solid var(--mu);border-top:2px solid var(--mu);transform:rotate(45deg);opacity:.55}
+
+/* ---- Riepilogo in tre domande: attacco e difesa affiancati dove c'è spazio (iPad, schermi larghi); con un numero dispari di tessere l'ultima occupa tutta la riga ---- */
+.rsg{display:grid;grid-template-columns:minmax(0,1fr);gap:0 var(--sp-4);align-items:start}
+.rsq{min-width:0}
+.rsq .kts .kt:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:760px){.rsg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* iPad in verticale e finestre medie: la tabella dei passaggi (14 colonne) entra senza scorrere */
+@media (min-width:700px) and (max-width:1000px){table.ptab th,table.ptab td{padding-left:4px;padding-right:4px}}
+/* «Vai a»: una sfumatura dietro i pulsanti, così il testo che scorre sotto non si legge fra l'uno e l'altro */
+.secx:not(.lvc){background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 88%,transparent) 62%,transparent)}
+/* radar: «n.d.» = dato non disponibile (il punto resta al centro, non vale zero) */
+.radar .rnd{font-size:3.4px;font-weight:700;text-anchor:middle;dominant-baseline:middle;fill:currentColor;paint-order:stroke;stroke:var(--card);stroke-width:.8px}
+/* vento */
+.windc .chips{margin-top:4px}
+.wlow{color:var(--warn);font-weight:700}
+/* riga «Account in uso» nelle Partite (solo con più archivi sul telefono) */
+.cst.acw{color:var(--tx);margin-top:-8px}

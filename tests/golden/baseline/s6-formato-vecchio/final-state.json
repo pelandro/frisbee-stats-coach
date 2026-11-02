@@ -1,0 +1,160 @@
+{
+ "roster": [
+  {
+   "id": "a",
+   "name": "Anna",
+   "num": 1
+  },
+  {
+   "id": "b",
+   "name": "Bruno",
+   "num": 2
+  },
+  {
+   "id": "c",
+   "name": "Carla",
+   "num": 3
+  }
+ ],
+ "games": [
+  {
+   "id": "g179248320000099",
+   "name": "Partita precedente",
+   "date": "",
+   "roster": [
+    {
+     "id": "a",
+     "name": "Anna",
+     "num": 1
+    },
+    {
+     "id": "b",
+     "name": "Bruno",
+     "num": 2
+    },
+    {
+     "id": "c",
+     "name": "Carla",
+     "num": 3
+    }
+   ],
+   "first": "O",
+   "half": 1,
+   "ov": null,
+   "sel": [],
+   "points": [
+    {
+     "field": [
+      "a",
+      "b",
+      "c"
+     ],
+     "players": [
+      "a",
+      "b",
+      "c"
+     ],
+     "events": [
+      {
+       "t": "goal",
+       "s": "a",
+       "a": "b",
+       "k": "n"
+      }
+     ],
+     "type": "O",
+     "t0": 1792483200000,
+     "t1": 1792483260000
+    },
+    {
+     "field": [
+      "a",
+      "b",
+      "c"
+     ],
+     "players": [
+      "a",
+      "b",
+      "c"
+     ],
+     "events": [
+      {
+       "t": "to",
+       "p": "c",
+       "k": "l"
+      },
+      {
+       "t": "them"
+      }
+     ],
+     "type": "D",
+     "t0": 1792483200000,
+     "t1": 1792483260000
+    }
+   ],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": null,
+   "tend": null,
+   "u": 1792483200000
+  },
+  {
+   "id": "g1700000000001",
+   "name": "Amichevole",
+   "date": "01/10/2026",
+   "roster": [
+    {
+     "id": "a",
+     "name": "Anna",
+     "num": 1
+    },
+    {
+     "id": "b",
+     "name": "Bruno",
+     "num": 2
+    }
+   ],
+   "first": "D",
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [
+    {
+     "field": [
+      "a",
+      "b"
+     ],
+     "players": [
+      "a",
+      "b"
+     ],
+     "events": [
+      {
+       "t": "goal",
+       "s": "b",
+       "a": "a",
+       "k": "n"
+      }
+     ],
+     "type": "D"
+    }
+   ],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": null,
+   "tend": 1
+  }
+ ],
+ "events": [],
+ "evId": null,
+ "gid": null,
+ "tab": "home",
+ "nf": null,
+ "teams": [],
+ "exc": [],
+ "dels": [],
+ "tmv": 1,
+ "schema": 3
+}
