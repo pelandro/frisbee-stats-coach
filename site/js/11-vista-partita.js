@@ -2,7 +2,7 @@ import {UI} from './00a-stato.js';
 import {esc, offA} from './01-util.js';
 import {evs, locked, poss, sc, typ} from './05-helper-partita.js';
 import {score, selType} from './06-regole-partita.js';
-import {chips, evText} from './08-vista-home.js';
+import {chips, evText, undoShort} from './08-vista-home.js';
 import {startLine} from './16-aggregati-linee.js';
 import {finishedHtml} from './23-vista-partita-finita.js';
 import {lineState, mixCard, mxOk, needN} from './24-regole-mixed.js';
@@ -33,21 +33,23 @@ export function gameHtml(g){
  }else{
   const c=g.cur,i=g.points.length;
   const lock=locked(c),hp=poss(c);
-  const adv=trkLive(g),X=`<div class="lvX mt8" role="group" aria-label="Altre azioni"><button class="xs" data-a="inj">🩹 Infortunio</button><button class="xs" data-a="ed" data-i="${i}" aria-label="Modifica questa meta">✏ Modifica</button>${i?`<button class="xs" data-a="ed" data-i="${i-1}" aria-label="Modifica la meta precedente">✏ Precedente</button>`:''}</div>`;   
+  const adv=trkLive(g),X=`<div class="lvX mt8" role="group" aria-label="Altre azioni"><button class="xs" data-a="inj">🩹 Infortunio</button><button class="xs" data-a="ed" data-i="${i}" aria-label="Modifica questa meta">✏ Questa meta</button>${i?`<button class="xs" data-a="ed" data-i="${i-1}" aria-label="Modifica la meta precedente">✏ Meta prec.</button>`:''}</div>`;   
   const A=`<div class="card"><div class="pch"><b>Meta ${i+1} · ${typ(c)}</b><span class="pill ${lock?'':hp?'us':'them'}">${lock?'🥏 Pull da fare':hp?'🥏 Disco nostro':'Disco avversario'}</span></div><div class="mu mt4">Turnover in questa meta: <b>${evs(c,'to').length}</b></div>${zoneBar(c)}${adv?'':X}</div>`;
   const E=`<div class="card"><div class="mu">In campo · tocca un nome per ⭐ / 💀</div><div class="chips">${chips(c,i)}</div></div>`;
   let B='';if(lock)B+='<button class="big pri mb8" data-a="pull">🥏 Registra pull</button>';
   const wP='Prima registra il pull',wD='Avete il disco: prima serve un turnover',wDef=lock?wP:hp?wD:'';
   const gT=`<button data-a="goal"${offA(lock&&wP,'big pri')}>🎯 Goal</button><button data-a="to"${offA(lock&&wP,'big')}>↻ Turnover</button>`;
+  const dT=`<button data-a="def"${offA(wDef,'big')}>🛡 Difesa</button><button data-a="them"${offA(wDef,'big')}>✖ Meta subita</button>`;
   B+=`<div class="row mb8 lvG">${gT}</div>
-  <div class="row mb8"><button data-a="def"${offA(wDef,'big')}>🛡 Difesa</button><button data-a="them"${offA(wDef,'big')}>✖ Meta subita</button></div>`;
+  <div class="row mb8">${dT}</div>`;
+  const Q=lock?'<button class="big pri" data-a="pull">🥏 Registra pull</button>':hp?gT:dT;
   const ev=c.events.map((e,ix)=>[e,ix]).filter(([e])=>['pull','to','opp','def','inj'].includes(e.t));
   let C='';if(ev.length)C+=`<div class="card">${ev.map(([e,ix])=>`<div class="pt pte"><span>${evText(e)}</span>${e.t==='opp'?'':`<button class="evx" data-a="lve" data-i="${ix}" aria-label="Correggi questo evento">✏</button>`}</div>`).join('')}</div>`;
- const D=`<div class="row lvS"><button class="big" data-a="undo">↩ Annulla</button></div>${adv?X.replace(' mt8',''):''}`;
+ const uw=undoShort(g),D=`<div class="row lvS"><button class="big" data-a="undo">↩ Annulla${uw?`<span class="und"> · ${esc(uw)}</span>`:''}</button></div>${adv?X.replace(' mt8',''):''}`;
   const F=trkLive(g)?trkCard(g):'';
-  h+=`<div class="live${F?' av':''}"><div class="lvA">${A}</div>${F?`<div class="lvF">${F}</div><div class="lvQ">${gT}</div>`:''}<div class="lvR"><div class="lvB">${B}</div><div class="lvD">${D}</div></div><div class="lvT">${tm}</div><div class="lvE">${E}</div><div class="lvC">${C}</div></div>`;
+  h+=`<div class="live${F?' av':''}"><div class="lvA">${A}</div>${F?`<div class="lvF">${F}</div><div class="lvQ">${Q}</div>`:''}<div class="lvR"><div class="lvB">${B}</div><div class="lvD">${D}</div></div><div class="lvT">${tm}</div><div class="lvE">${E}</div><div class="lvC">${C}</div></div>`;
  }
- if(!g.cur&&g.points.length)h+='<button class="big mt8" data-a="undo">↩ Annulla ultima azione</button>'+(g.cur?`<button class="big mt8" data-a="ed" data-i="${g.points.length}">✏ Modifica questa meta</button>`:'')+(g.points.length?`<button class="big mt8" data-a="ed" data-i="${g.points.length-1}">✏ Modifica ultima meta</button>`:'')+'';
+ if(!g.cur&&g.points.length)h+=`<button class="big mt8" data-a="undo">↩ Annulla ultima azione${undoShort(g)?`<span class="und"> · ${esc(undoShort(g))}</span>`:''}</button>`+(g.cur?`<button class="big mt8" data-a="ed" data-i="${g.points.length}">✏ Modifica questa meta</button>`:'')+(g.points.length?`<button class="big mt8" data-a="ed" data-i="${g.points.length-1}">✏ Modifica ultima meta</button>`:'')+'';
  h+=recapSection(g);
  h+=`<button data-a="endg"${offA(score(g)[0]===score(g)[1]?'Il pareggio non esiste: serve una squadra in vantaggio':'','big mt16 endb')}>Termina partita</button>`  ;
  return h}

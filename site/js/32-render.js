@@ -3,6 +3,7 @@ import {esc} from './01-util.js';
 import {MV, SPR} from './02-molle-ios.js';
 import {applyAcc, applyGlass} from './04-tema.js';
 import {applyField} from './31b-vetro.js';
+import {wlSync} from './31c-schermo-acceso.js';
 import {G} from './05-helper-partita.js';
 import {hdr, homeX} from './08-vista-home.js';
 import {teamHtml} from './09-vista-squadra.js';
@@ -45,7 +46,7 @@ function paint(app,h){
   if(nn.length===oo.length){for(let i=nn.length-1;i>=0;i--)morph(oo[i],nn[i]);if(Math.abs(window.scrollY-y)>1)window.scrollTo({top:y,left:0,behavior:'instant'});return}}
  app.innerHTML=h}
 export function render(){
- applyAcc();applyGlass();applyField();
+ applyAcc();applyGlass();applyField();wlSync();
  let g=S.gid?G():null;if(S.gid&&!g){S.gid=null;S.tab='home';g=null}
  if(UI.CFM&&!cfmOk())UI.CFM=null;
  fixP(g);

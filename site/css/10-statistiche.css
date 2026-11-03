@@ -51,6 +51,8 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 
 .card.flt,.card.swc:has(>.hdb:first-child){padding:var(--sp-2)}
 .flh .hdb,.card.swc>.hdb:first-child{border-radius:calc(var(--r-l) - var(--sp-2));padding:0 var(--sp-4);min-height:46px}
+.card.flt:not(:has(.flb,.fon)){padding:0}
+.card.flt:not(:has(.flb,.fon)) .flh .hdb{background:transparent;border-radius:inherit;min-height:44px}
 .card.swc>.hdb:first-child+*{padding:var(--sp-2) var(--sp-2) var(--sp-2)}
 .flb{padding:var(--sp-2)}
 

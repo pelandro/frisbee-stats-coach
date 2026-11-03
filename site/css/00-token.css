@@ -1,6 +1,6 @@
 :root{
  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--mx:16px;
- --tz:1;--fs-title:calc(34px * var(--tz));--fs-t2:calc(28px * var(--tz));--fs-t3:calc(22px * var(--tz));--fs-body:calc(17px * var(--tz));--fs-sub:calc(15px * var(--tz));--fs-note:calc(13px * var(--tz));--fs-cap:calc(12px * var(--tz));--fs-th:calc(11px * var(--tz));
+ --tz:1;--fs-title:calc(34px * var(--tz));--fs-t2:calc(28px * var(--tz));--fs-t3:calc(22px * var(--tz));--fs-body:calc(17px * var(--tz));--fs-sub:calc(15px * var(--tz));--fs-note:calc(13px * var(--tz));--fs-cap:calc(12px * var(--tz));--fs-th:calc(12px * var(--tz));
  --fs-val:var(--fs-t3);--fs-sec:var(--fs-sub);--fs-lbl:var(--fs-note);
  --r-xs:8px;--r-s:12px;--r-m:16px;--r-l:24px;--r-full:999px;--r-sheet:34px;
  --ok:var(--ac);--err:var(--rd);--warn:var(--to);--info:var(--df);--ok-b:rgba(25,133,92,.13);--err-b:var(--rdb);--warn-b:var(--tob);--info-b:var(--dfb);
