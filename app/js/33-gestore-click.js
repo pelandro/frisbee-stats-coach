@@ -96,7 +96,7 @@ document.addEventListener('click',ev=>{
  else if(a==='selnone'){S.exc=S.games.map(g=>g.id)}
  else if(a==='exct'){const e=S.exc||[];S.exc=e.includes(v)?e.filter(x=>x!==v):e.concat([v])}
  else if(a==='exev'){S.exc=S.games.filter(g=>g.ev!==v).map(g=>g.id)}
- else if(a==='fld'){const[fk,fv]=v.split(':');if(fk==='fx')S.fxr=fv==='1';else if(fk==='tz')S.tz=fv==='1'?1:fv==='2'?2:0;else S.hic=fv==='1'}
+ else if(a==='fld'){const[fk,fv]=v.split(':');if(fk==='fx')S.fxr=fv==='1';else if(fk==='wk')S.nwk=fv!=='1';else if(fk==='tz')S.tz=fv==='1'?1:fv==='2'?2:0;else S.hic=fv==='1'}
  else if(a==='fldm'){UI.SHEET={k:'fldm'}}
  else if(a==='lv'){if(UI.LV!==v){UI.LV=v;UI.MOREGO='lvtop'}}
  else if(a==='lvs'){const ix=k=>['at','di','gi','zo','to','pa'].indexOf(k);UI.LVDIR=ix(v)>ix(UI.LVS)?1:-1;UI.LVS=v}

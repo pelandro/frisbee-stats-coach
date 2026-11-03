@@ -43,6 +43,9 @@ export default {
     // Modalità campo dalla partita (☀): il foglio ha gli stessi comandi di Impostazioni → Aspetto; resta aperto mentre si cambia e non tocca i dati
     { const prima = (await h.state()).games; await h.act('fldm'); await h.snap('modalita-campo-foglio'); await h.act('fld', 'tz:1');
       assert.equal(await h.page.evaluate(() => S.tz), 1); assert.ok(await h.page.evaluate(() => !!document.querySelector('.sheet')));   // il foglio non si chiude da solo
+      // schermo sempre acceso in partita: di norma acceso (S.nwk assente), si spegne e si riaccende dal foglio, senza chiuderlo
+      assert.equal(await h.page.evaluate(() => !!S.nwk), false); await h.act('fld', 'wk:0'); assert.equal(await h.page.evaluate(() => S.nwk), true);
+      assert.ok(await h.page.evaluate(() => !!document.querySelector('.sheet'))); await h.snap('modalita-campo-schermo-spento'); await h.act('fld', 'wk:1'); assert.equal(await h.page.evaluate(() => !!S.nwk), false);
       await h.act('fld', 'tz:0'); await h.act('shx'); await h.tick(600); assert.ok(await h.page.evaluate(() => !document.querySelector('.sheet')));
       assert.deepEqual((await h.state()).games, prima); }
     // correzione immediata (✏): una difesa registrata col giocatore sbagliato si corregge senza uscire dalla partita; nessun evento in più

@@ -117,6 +117,7 @@ button.li:focus-visible,button.pinl:focus-visible{outline:2px solid var(--ac);ou
 .stx::after{content:"";position:absolute;inset:0}
 .stx:focus-visible{outline:none}.stx:focus-visible::after{outline:2px solid var(--ac);outline-offset:-2px;border-radius:inherit}
 .gc,.pr,th.thc:not(:first-child){position:relative}
+th.thc{min-width:24px}   /* la cella è l'area di tocco dell'ordinamento (.stx::after): almeno 24 px anche per le colonne ⭐ e 💀 */
 .gcb{display:inline;font-weight:inherit}
 .tdb{display:inline;font-weight:inherit;text-transform:inherit;letter-spacing:inherit}
 td.pname .tdb{color:var(--ac);font-weight:700;text-align:left}

@@ -2690,3 +2690,118 @@
 **Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
 - istantanee cambiate o nuove: 16/20
 - 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-11-03 · s1-base
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 33/41
+- 05_partita-creata, 06_linea-scelta, 07_meta1-iniziata, 08_meta1-turnover, 09_meta1-difesa, 10_meta1-goal-assist-sparo, 11_meta2-pull, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 20_partita-finita, 21_statistiche-riepilogo, 22_analisi-attacco, 23_analisi-difesa, 24_analisi-zona, 25_analisi-turnover, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 41_backup
+
+## 2026-11-03 · s10-memoria-piena
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 9/12
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 05_salva-ora-non-riesce, 06_backup-ancora-possibile, 07_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 08_dati-piu-recenti-trovati, 09_tocco-fuori-non-chiude, 10_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 11_di-nuovo-dati-piu-recenti, 12_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-11-03 · s11-sincronizzazione
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 33/33
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-archivio-separato-nessun-foglio-partite-0-giocatori-0-online-luca-0, 21_elenco-account-su-questo-telefono, 22_passa-ad-anna-syin-partite-3-giocatori-11, 23_elenco-dopo-il-cambio, 24_passa-a-luca-acok-home, 25_home-con-account-in-uso, 26_togliere-i-dati-di-luca-dal-telefono, 27_dati-di-luca-tolti-0, 28_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 29_conflitto-avviso-1-roster-in-attesa-1, 30_conflitto-scelta, 31_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 32_unione-arrivata-su-E-giocatori-13, 33_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-11-03 · s12-avanzata
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 66/70
+- 05_partita-creata, 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 24_meta1-goal, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 38_modifica-meta4, 39_modifica-passaggio-ricevitore, 40_modifica-passaggio-lanciatore, 41_modifica-passaggio-fatto, 42_modifica-passaggio-aggiunto, 43_dati-partita-semplice, 44_dati-partita-avanzata, …
+
+## 2026-11-03 · s13-cambio-modalita
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 16/16
+- 01_meta1-semplice, 02_dati-partita-semplice, 03_meta2-semplice-in-corso, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 09_meta2-goal, 10_meta3-iniziata, 11_meta4-pronta-semplice, 12_meta4-semplice, 13_meta5-break-semplice, 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-11-03 · s15-archivio-compresso
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 4/4
+- 01_salvato-ora, 02_partite-dopo-il-ricaricamento, 03_statistiche-di-una-partita, 04_partita-nuova-con-meta-in-corso
+
+## 2026-11-03 · s16-formati-partita
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 15/19
+- 02_indoor-creata, 03_indoor-goal, 04_indoor-avanzata-campo, 06_grass-campo-cambiato-creata, 08_personalizzata-creata, 09_personalizzata-in-campo-4, 10_personalizzata-goal, 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 15_evento-creato, 17_evento-partita-creata, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-11-03 · s18-foto-sincronizzazione
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 1/1
+- 01_foto-inviata
+
+## 2026-11-03 · s2-mixed-live
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 80/86
+- 06_partita-mixed-creata, 07_aiuto, 08_inizia-meta-non-valido, 09_troppi-giocatori, 10_svuota-linea, 11_donne-al-completo, 12_donna-in-piu-bloccata, 13_linea-mixed-ok, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove-fuori, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_eventi-aggiunti, 43_esito-meta-subita, 44_esito-goal, 45_timeout-nella-meta, …
+
+## 2026-11-03 · s20-continuous-play
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 7/8 · rimosse: 2
+- 02_meta1-pull-da-fare, 03_meta2-prossima-continuous, 04_meta2-difesa-senza-pull, 05_modalita-campo-foglio, 06_modalita-campo-schermo-spento, 07_dati-continuous, 08_evento-continuous-form
+
+## 2026-11-03 · s21-vento
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 8/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 05_generali-vento, 06_mappa-efficienza, 07_mappa-prese, 08_confronto-radar
+
+## 2026-11-03 · s23-versione-piu-recente
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 4/4
+- 01_foglio-dati-piu-recenti, 02_controllo-aggiornamenti, 03_consultazione-con-avviso, 04_impostazioni-con-avviso
+
+## 2026-11-03 · s3-eventi-squadre-generali
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 47/67
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 20_partita-creata, 21_nuova-partita-annullata, 22_partita-conclusa, 23_partita-in-corso, 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale, 43_generali-riepilogo, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, …
+
+## 2026-11-03 · s4-esporta-importa
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 20/28
+- 01_backup-json, 02_partita-conclusa-beach, 03_pdf-dalla-partita, 04_pdf-generali, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 17_importa-piu-file, 18_generali-dopo-import, 19_statistiche-dopo-import, 23_start-senza-linea, 24_goal-1-0, 25_pari-1-1, 26_pareggio-non-termina, 27_turnover-con-disco-scelta-giocatore, 28_timeout-finiti
+
+## 2026-11-03 · s6-formato-vecchio
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 1/4
+- 04_statistiche-partita-migrata
+
+## 2026-11-03 · s7-half-e-tetto
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 20/20
+- 01_inizio, 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-11-03 · s8-salvataggio-file
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 7/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download, 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-11-03 · s9-copie-automatiche
+**Motivo:** Audit UX blocco 3: emoji sostituite da icone SVG nel testo (registro eventi, stato meta, durate, ☀ ⓘ), interruttore «Schermo sempre acceso» in Impostazioni e nel foglio Modalità campo, filtri chiusi senza filtri attivi in un solo contenitore da 44 px (scrollY −18 px)
+- istantanee cambiate o nuove: 11/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
+
+## 2026-11-03 · s10-memoria-piena
+**Motivo:** Audit UX blocco 3 (seguito): anche 🗺 🔥 📍 💨 👤 🌐 e ☁ in «Salvataggio» diventano icone
+- istantanee cambiate o nuove: 4/12
+- 05_salva-ora-non-riesce, 06_backup-ancora-possibile, 07_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 08_dati-piu-recenti-trovati
+
+## 2026-11-03 · s11-sincronizzazione
+**Motivo:** Audit UX blocco 3 (seguito): anche 🗺 🔥 📍 💨 👤 🌐 e ☁ in «Salvataggio» diventano icone
+- istantanee cambiate o nuove: 16/33
+- 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 18_uniti-partite-3-giocatori-11, 20_secondo-account-archivio-separato-nessun-foglio-partite-0-giocatori-0-online-luca-0, 21_elenco-account-su-questo-telefono, 29_conflitto-avviso-1-roster-in-attesa-1, 30_conflitto-scelta, 31_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 32_unione-arrivata-su-E-giocatori-13
+
+## 2026-11-03 · s12-avanzata
+**Motivo:** Audit UX blocco 3 (seguito): anche 🗺 🔥 📍 💨 👤 🌐 e ☁ in «Salvataggio» diventano icone
+- istantanee cambiate o nuove: 7/70
+- 56_analisi-passaggi, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2
+
+## 2026-11-03 · s18-foto-sincronizzazione
+**Motivo:** Audit UX blocco 3 (seguito): anche 🗺 🔥 📍 💨 👤 🌐 e ☁ in «Salvataggio» diventano icone
+- istantanee cambiate o nuove: 1/1
+- 01_foto-inviata
+
+## 2026-11-03 · s21-vento
+**Motivo:** Audit UX blocco 3 (seguito): anche 🗺 🔥 📍 💨 👤 🌐 e ☁ in «Salvataggio» diventano icone
+- istantanee cambiate o nuove: 2/8
+- 06_mappa-efficienza, 07_mappa-prese

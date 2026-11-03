@@ -126,3 +126,7 @@ input,select{border-radius:16px;border:0;background:var(--card2)}
  :root:not([data-theme="light"]) button:not(:disabled):not(.off):hover,:root:not([data-theme="light"]) .gc:hover,:root:not([data-theme="light"]) .pinl:hover,:root:not([data-theme="light"]) .li:hover,:root:not([data-theme="light"]) .card[data-a]:hover{filter:brightness(1.14)}
 }
 @media (hover:hover){:root[data-theme="dark"] button:not(:disabled):not(.off):hover,:root[data-theme="dark"] .gc:hover,:root[data-theme="dark"] .pinl:hover,:root[data-theme="dark"] .li:hover,:root[data-theme="dark"] .card[data-a]:hover{filter:brightness(1.14)}}
+
+/* ---- icone al posto delle emoji dentro le righe di testo (registro eventi, stato della meta, durate) ---- */
+.rev .ic,.rcm .ic,.pt .ic,.pch .ic,.pbg .ic{color:var(--ac-tx)}
+.hst .ic,.hit .ic{margin-right:0}

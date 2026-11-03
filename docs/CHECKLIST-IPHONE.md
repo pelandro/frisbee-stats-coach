@@ -17,7 +17,9 @@ Da eseguire insieme nella **Fase 4**, con l'app installata dalla schermata Home 
 - [ ] B1 Barra di stato/notch: il titolo non finisce sotto la barra, nessun doppio margine in alto/basso
 - [ ] B2 Vibrazione tattile su goal/turnover
 - [ ] B3 Tabelle giocatori: altezza corretta (`100vh`), scorrimento fluido
-- [ ] B4 Durante una partita lo schermo si spegne? (valutare *wake lock*)
+- [ ] B4 **Schermo sempre acceso** (`31c-schermo-acceso.js`, Screen Wake Lock): apro una partita in corso e lascio il telefono fermo oltre il tempo di blocco automatico: lo schermo **resta acceso**; torno alle Partite o la finisco: dopo il solito tempo si spegne di nuovo. **Da verificare con l'app installata:** su iOS la funzione nelle app dalla schermata Home è affidabile solo da iOS 18.4; con versioni precedenti può non funzionare (l'app non dà errori, semplicemente lo schermo si spegne come prima)
+- [ ] B4b Impostazioni → Aspetto → «Schermo sempre acceso in partita»: se lo spengo, lo schermo si spegne come prima; l'impostazione resta su questo telefono (non si sincronizza e non è nel backup)
+- [ ] Statistiche (Riepilogo/Analisi/Dettagli): **scorro il dito di lato** sul contenuto e il livello cambia (verso sinistra = successivo, verso destra = precedente); non cambia se parto dal bordo dello schermo, da un grafico, da una tabella che scorre di lato o con un foglio aperto; il gesto «indietro» di iOS dal bordo sinistro funziona ancora
 - [ ] B5 «Copia come testo» e «Copia» dal report funzionano
 - [ ] Tema chiaro/scuro seguono l'impostazione del telefono
 - [ ] Rotazione orizzontale: layout a due colonne nella partita
