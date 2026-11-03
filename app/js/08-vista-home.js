@@ -2,7 +2,7 @@ import {FMT_ORD, FORMATI, fmtContHtml, fmtFldStd, fmtLabel, fmtSpec} from './01a
 import {S, SYS, UI} from './00a-stato.js';
 import {esc, offA} from './01-util.js';
 import {TM, tmName} from './03-stato-dati.js';
-import {dur, evs, fmt, KL, nm} from './05-helper-partita.js';
+import {dur, evs, fmt, KL, last, nm} from './05-helper-partita.js';
 import {score} from './06-regole-partita.js';
 import {swp} from './14-scorrimento-menu.js';
 import {empty, onbHtml} from './17-stati-vuoti.js';
@@ -15,6 +15,10 @@ import {spaceNote, svAlerts} from './34-persistenza-cloud.js';
 import {syConfNote} from './36b-sync-pannelli.js';
 import {SY} from './34b-sync-rete.js';
 import {acctOthers} from './34d-account-multipli.js';
+/* cosa toglierebbe «Annulla» adesso, in breve (per il pulsante): «Goal #8 Hugo», «Turnover #3 Carla», «Meta subita»; vuoto se non c'è nulla da annullare */
+export function undoShort(g){const c=g.cur||(g.points.length?g.points[g.points.length-1]:null);if(!c)return '';const e=last(c);if(!e)return g.cur?'inizio meta':'';
+ const W={goal:'Goal',to:'Turnover',def:'Difesa',pull:'Pull',inj:'Infortunio',opp:'Errore avversario',them:'Meta subita',ps:'Passaggio'},who=e.t==='goal'?e.s:e.t==='ps'?e.r:e.t==='inj'||e.t==='opp'||e.t==='them'?null:e.p;
+ return (W[e.t]||'Azione')+(who&&who!=='team'&&who!=='unk'?' '+nm(who):'')}
 export function evText(e){return evTextB(e)+(e&&e.y&&TRK_YL[e.y]?' · '+TRK_YL[e.y].toLowerCase():'')+(e&&e.c?' 📍':'')}   /* 📍 = l'evento ha una posizione sul campo (solo registrazione avanzata) */
 function evTextB(e){
  if(e.t==='ps')return '🥏 Passaggio '+(e.f?esc(nm(e.f))+' → ':'→ ')+esc(nm(e.r));

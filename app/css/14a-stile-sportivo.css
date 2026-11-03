@@ -70,6 +70,9 @@ h2::before{display:none}
 .hscore i{color:var(--ink-mu)}
 .hscore .lead{color:var(--lime)}
 .htitle b{font-weight:650;letter-spacing:-.02em}
+.htitle .mu{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}   /* formato e orario su due righe invece di tagliarli */
+.und{font-weight:400;opacity:.78}
+.lvS>button[data-a=undo]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hst.lv{font-weight:650;color:var(--ac)}
 .pch b{font-size:calc(19px * var(--tz));font-weight:650;letter-spacing:-.02em}
 .pill.us{background:var(--ink);color:var(--ink-tx);border-radius:999px;font-weight:600;box-shadow:none;background-image:none}

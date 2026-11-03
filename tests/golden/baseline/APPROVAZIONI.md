@@ -2645,3 +2645,48 @@
 **Motivo:** Audit UX, blocco 1 (solo CSS): testo minimo 12 px (--fs-th 11->12, NOI/LORO), pulsanti e chip a peso 500, verde del testo selezionato più scuro, timeout sotto i giocatori in campo. Cambiano solo le posizioni di scorrimento (1-11 px); HTML identico.
 - istantanee cambiate o nuove: 20/67
 - 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-11-03 · s1-base
+**Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
+- istantanee cambiate o nuove: 15/41
+- 07_meta1-iniziata, 08_meta1-turnover, 09_meta1-difesa, 10_meta1-goal-assist-sparo, 11_meta2-pull, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 29_filtri-aperti, 30_statistiche-1-half
+
+## 2026-11-03 · s12-avanzata
+**Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
+- istantanee cambiate o nuove: 50/70
+- 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 24_meta1-goal, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 49_meta5-tipo-lancio-riga, 50_meta5-tipo-scelto, 51_meta5-punto-in-end-zone-avversaria, 52_meta5-meta-con-un-tocco, 53_meta5-goal-con-tipo, 56_analisi-passaggi, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, …
+
+## 2026-11-03 · s13-cambio-modalita
+**Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
+- istantanee cambiate o nuove: 11/16
+- 01_meta1-semplice, 03_meta2-semplice-in-corso, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 09_meta2-goal, 10_meta3-iniziata, 11_meta4-pronta-semplice, 12_meta4-semplice, 13_meta5-break-semplice
+
+## 2026-11-03 · s15-archivio-compresso
+**Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
+- istantanee cambiate o nuove: 1/4
+- 04_partita-nuova-con-meta-in-corso
+
+## 2026-11-03 · s16-formati-partita
+**Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
+- istantanee cambiate o nuove: 4/19
+- 03_indoor-goal, 04_indoor-avanzata-campo, 09_personalizzata-in-campo-4, 10_personalizzata-goal
+
+## 2026-11-03 · s2-mixed-live
+**Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
+- istantanee cambiate o nuove: 48/86
+- 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove-fuori, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 53_modifica-chiusa, 55_meta4-eliminata, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_stat-linee-aperte, 72_stat-linee-terzetti, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, …
+
+## 2026-11-03 · s20-continuous-play
+**Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
+- istantanee cambiate o nuove: 4/7
+- 02_meta1-pull-da-fare, 03_meta2-prossima-continuous, 04_meta2-difesa-senza-pull, 05_modalita-campo-foglio
+
+## 2026-11-03 · s4-esporta-importa
+**Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
+- istantanee cambiate o nuove: 5/28
+- 24_goal-1-0, 25_pari-1-1, 26_pareggio-non-termina, 27_turnover-con-disco-scelta-giocatore, 28_timeout-finiti
+
+## 2026-11-03 · s7-half-e-tetto
+**Motivo:** Audit UX, blocco 2: etichette «Questa meta» / «Meta prec.» (prima Modifica / Precedente); pulsante Annulla con l'ultimo evento («Annulla · Goal #1 Anna», span.und); in registrazione avanzata il blocco fisso .lvQ mostra la coppia di azioni possibili (pull, Goal/Turnover o Difesa/Meta subita). Cambiano anche coordinate SVG del campo (tocchi simulati su pixel interi) e classi body tbm (posizione di scorrimento).
+- istantanee cambiate o nuove: 16/20
+- 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro

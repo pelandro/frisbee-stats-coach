@@ -679,3 +679,10 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Ritirato (11):** ☀ e ⓘ misurano 30 px ma hanno già un'area di tocco di 44×44 (`.gbtn::after{inset:-7px}`, misurata con `elementFromPoint`): nessun difetto.
 - Golden: solo posizioni di scorrimento (1–11 px), riapprovate con motivo.
 
+## Audit UX/UI e correzioni (blocco 2: HTML e comportamento)
+- **Blocco fisso in avanzata (6):** `.lvQ` (telefono e iPad verticale) mostrava sempre Goal/Turnover, anche spenti; con il disco avversario Difesa e Meta subita stavano nel flusso, 37 px sotto la barra delle schede (a 375×667 fuori schermo) e il tasto Annulla 19 px sotto. Ora il blocco fisso mostra la coppia POSSIBILE: «Registra pull», Goal/Turnover (disco nostro) o Difesa/Meta subita (disco loro); `.live.av .lvB` è nascosto. Misurato: copertura 0 px in tutti e tre i casi (390×844 e 375×667).
+- **Annulla con l'ultimo evento (9):** `undoShort(g)` in `08-vista-home.js` → «↩ Annulla · Goal #8 Hugo» (`span.und`); vuoto se non c'è nulla. Test: `tests/unit/annulla-breve.test.mjs` (6).
+- **Testi tagliati (2):** riga di stato `.hit` a capo invece di `overflow:hidden` («a 15» diventava «a 1»); sottotitolo `.htitle .mu` su due righe; i tre pulsanti sotto la meta hanno larghezza proporzionale al testo e vanno a capo sugli schermi stretti (nessuna etichetta tagliata a 320, 375, 390, 430, 820 px); etichette «Questa meta» / «Meta prec.» al posto di «Modifica» / «Precedente» (stessa icona ✏, significato poco chiaro).
+- **Non fatto (13):** togliere la partita in corso dall'elenco della Home. È duplicata nella card «Partita in corso», ma l'elenco è l'unico posto con il menu (Apri, Elimina) e il gesto di eliminazione per la partita in corso: toglierla impedirebbe di eliminare una partita iniziata per sbaglio senza chiuderla.
+- Golden: riapprovati con motivo (etichette, `.lvQ`, Annulla, coordinate SVG dei tocchi simulati, classe `body.tbm`).
+
