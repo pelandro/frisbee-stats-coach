@@ -165,6 +165,7 @@ Dettagli del formato in `DATI.md`. Funzionamento:
 **Cosa resta com'è:**
 - **Il ciclo di importazioni** (40 moduli): non è un errore, ma un modulo non si può provare da solo con le sue dipendenze. Per romperlo bisognerebbe passare le dipendenze in modo esplicito (cambiando la logica): non fatto.
 - La catena `if/else` del gestore dei tocchi, le righe molto lunghe (i file sono stati scritti a mano in forma compatta), le statistiche che leggono lo stato condiviso (`G()`, `S.exc`, filtri `UI.PER`/`UI.CTX`).
+- **Browser minimi (decisione dell'utente):** iOS/Safari **16.2** o successivo (usa `color-mix()`, `:has()` e, dove c'è, le transizioni di vista); Chrome e Android recenti. Su versioni più vecchie intestazione e barre possono risultare trasparenti.
 - **Safari/iOS reali** non sono provabili da qui: i moduli ES sono supportati da iOS 11, ma il caricamento a moduli con il service worker e la modalità «schermata Home» va controllato a mano ([`CHECKLIST-IPHONE.md`](CHECKLIST-IPHONE.md), sezione Fase 7).
 - Le funzioni interne di un modulo non esportate (usate solo da lui) restano private. Le prove nel browser le vedono comunque perché il server di prova le esporta (vedi «Strumentazione» in [`TEST.md`](TEST.md)); il sito pubblicato no.
 
