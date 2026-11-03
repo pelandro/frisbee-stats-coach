@@ -667,3 +667,15 @@ Con la configurazione di produzione il bottone c'è (provato nel browser, sia da
 - **Mappa di calore: le frecce degli errori di lancio erano bianche, non arancioni** (anche nel play-by-play). Difetto già presente su `main` e nelle versioni 140-141, non del restyling: in `13-avanzata.css` la regola `svg.fld .fp{stroke:#fff}` è scritta due volte e la seconda, più in basso, batteva `svg.fld .fto{stroke:#ff9500}` (stessa forza, viene dopo). Ora `svg.fld .fp.fto`. Nuovi controlli in `tests/accessibilita/run.mjs` che leggono il **colore disegnato** (arancione `rgb(255, 149, 0)`) per «Turnover» e «Lanci»; verificato che falliscono senza la correzione (73 controlli).
 - **Punte delle frecce del campo (mappa di calore, play-by-play, registrazione):** più piccole (marcatore `#fah`, 4,2 → 3) e **arancioni** sugli errori di lancio (nuovo marcatore `#fao`, riempimento `.fm.fmo`; `line()` in `33a-avanzata-campo.js` lo sceglie per le linee con classe `fto`). Non uso `context-stroke`: non è sicuro su Safari/iPhone. Cambia l'HTML del campo (definizione dei marcatori + `marker-end`): baseline golden riapprovate con motivo (5 scenari, solo quelle righe). Test: `tests/accessibilita` controlla colore della freccia e della punta (75 controlli).
 
+## Audit UX/UI e correzioni (blocco 1: solo CSS)
+- **Audit:** sonde `ux-ui-audit` su 12 schermate telefono (390×844) e 5 iPad (820×1180). Fuori misura: iPhone/iPad reali, sole, VoiceOver.
+- **Contrasto (3):** squadra/evento selezionati 4,39:1 → verde del testo `--ac-tx` (`#0a6244` in chiaro, `--ac` in scuro): 0 errori in tutte le schermate.
+- **Un solo stile per le scelte singole a elenco (7):** squadra, evento e tipo di partita usano tinta verde chiara + anello. Restano diversi di proposito: i controlli segmentati (categoria, registrazione: pillola nera) e la selezione multipla dei giocatori (pieno verde).
+- **Testo minimo 12 px (12):** `--fs-th` 11 → 12; «NOI/LORO» 10 → 12.
+- **Peso del testo (8):** pulsanti e chip a 500 (prima 600): grassetto in partita 67 → 33%, scelta della linea 76 → 26%. Home, Evento e Impostazioni restano alte (titoli, punteggi, etichette di esito: gerarchia voluta).
+- **Hover (15):** `@media (hover:hover)`, leggero cambio di luminosità su pulsanti, card e righe.
+- **Timeout (4):** sotto i giocatori in campo (telefono e iPad verticale), non al centro della prima schermata.
+- **iPad verticale (10):** una colonna come sul telefono, con le azioni grandi in basso (`11-partita-in-corso.css`); `align-items:stretch` perché le regole per schermi larghi hanno `align-items:start`.
+- **Ritirato (11):** ☀ e ⓘ misurano 30 px ma hanno già un'area di tocco di 44×44 (`.gbtn::after{inset:-7px}`, misurata con `elementFromPoint`): nessun difetto.
+- Golden: solo posizioni di scorrimento (1–11 px), riapprovate con motivo.
+

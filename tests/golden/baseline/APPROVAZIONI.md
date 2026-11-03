@@ -2620,3 +2620,28 @@
 **Motivo:** Punte delle frecce del campo più piccole (marcatore fah 4,2 -> 3) e punta arancione per gli errori di lancio (nuovo marcatore fao; le linee fto lo usano). Le differenze sono solo la definizione dei marcatori e marker-end delle frecce fto, in 5 scenari con il campo avanzato.
 - istantanee cambiate o nuove: 2/8
 - 06_mappa-efficienza, 07_mappa-prese
+
+## 2026-11-03 · s1-base
+**Motivo:** Audit UX, blocco 1 (solo CSS): testo minimo 12 px (--fs-th 11->12, NOI/LORO), pulsanti e chip a peso 500, verde del testo selezionato più scuro, timeout sotto i giocatori in campo. Cambiano solo le posizioni di scorrimento (1-11 px); HTML identico.
+- istantanee cambiate o nuove: 4/41
+- 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half
+
+## 2026-11-03 · s12-avanzata
+**Motivo:** Audit UX, blocco 1 (solo CSS): testo minimo 12 px (--fs-th 11->12, NOI/LORO), pulsanti e chip a peso 500, verde del testo selezionato più scuro, timeout sotto i giocatori in campo. Cambiano solo le posizioni di scorrimento (1-11 px); HTML identico.
+- istantanee cambiate o nuove: 2/70
+- 58_statistiche-avanzate, 59_statistiche-avanzate-legenda
+
+## 2026-11-03 · s13-cambio-modalita
+**Motivo:** Audit UX, blocco 1 (solo CSS): testo minimo 12 px (--fs-th 11->12, NOI/LORO), pulsanti e chip a peso 500, verde del testo selezionato più scuro, timeout sotto i giocatori in campo. Cambiano solo le posizioni di scorrimento (1-11 px); HTML identico.
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate
+
+## 2026-11-03 · s2-mixed-live
+**Motivo:** Audit UX, blocco 1 (solo CSS): testo minimo 12 px (--fs-th 11->12, NOI/LORO), pulsanti e chip a peso 500, verde del testo selezionato più scuro, timeout sotto i giocatori in campo. Cambiano solo le posizioni di scorrimento (1-11 px); HTML identico.
+- istantanee cambiate o nuove: 25/86
+- 61_stat-avanzate, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_stat-linee-aperte, 72_stat-linee-terzetti, 73_vai-ai-recap, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta
+
+## 2026-11-03 · s3-eventi-squadre-generali
+**Motivo:** Audit UX, blocco 1 (solo CSS): testo minimo 12 px (--fs-th 11->12, NOI/LORO), pulsanti e chip a peso 500, verde del testo selezionato più scuro, timeout sotto i giocatori in campo. Cambiano solo le posizioni di scorrimento (1-11 px); HTML identico.
+- istantanee cambiate o nuove: 20/67
+- 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali

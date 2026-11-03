@@ -20,7 +20,7 @@
 .hit{display:flex;align-items:center;gap:var(--sp-3);white-space:nowrap;overflow:hidden}
 .hst{display:inline-flex;align-items:center;gap:var(--sp-1);font-variant-numeric:tabular-nums}/* ---- azioni rare: una riga piccola sotto «Annulla» ---- */
 .lvX{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}
-.lvX .xs{position:relative;flex:1 1 0;min-width:0;min-height:38px;padding:0 var(--sp-2);font-size:var(--fs-note);font-weight:600;border-radius:var(--r-full);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvX .xs{position:relative;flex:1 1 0;min-width:0;min-height:38px;padding:0 var(--sp-2);font-size:var(--fs-note);font-weight:500;border-radius:var(--r-full);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lvX .xs::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
 /* timeout: il contatore resta leggibile anche quando il pulsante è spento (il motivo compare toccandolo) */
 button[data-a=tmo].off{opacity:.62}
@@ -32,6 +32,7 @@ button[data-a=tmo].off{opacity:.62}
  .live:not(.av) .lvB .big{min-height:52px}
  .live:not(.av) .lvB .row{margin-bottom:var(--sp-2)}
  .live:not(.av) .lvD .row>button{min-height:46px}
+ .live .lvE{order:4}.live .lvT{order:5}   /* i timeout (si usano al massimo due volte per squadra) stanno sotto i giocatori in campo, non al centro della prima schermata */
 }
 
 /* ---- bersagli di tocco della registrazione: almeno 44 pt (Uomo/Zona, nomi in campo per ⭐ e 💀, scelta attacco/difesa) ---- */
@@ -53,6 +54,13 @@ button[data-a=tmo].off{opacity:.62}
  .live:not(.av) .lvE{margin-top:0}
  .live:not(.av) .lvE .chips .chip{min-height:52px;font-size:var(--fs-body)}
  .live:not(.av) .lvA .lvX .xs{min-height:48px;font-size:var(--fs-sub)}
+}
+/* iPad in verticale (700-899): una colonna, come sul telefono, con le azioni in basso: l'iPad si tiene dai bordi e il pollice arriva in basso, non in alto a destra */
+@media (min-width:700px) and (max-width:899px) and (orientation:portrait){
+ .live:not(.av){display:flex;flex-direction:column;align-items:stretch}   /* le regole per schermi larghi hanno align-items:start: i blocchi non si allargherebbero */
+ .live:not(.av) .lvR{display:block;order:9;position:sticky;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:7;margin:var(--sp-3) 0 0;padding:var(--sp-2);border-radius:var(--r-l);background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(var(--gblur,20px)) saturate(1.6);backdrop-filter:blur(var(--gblur,20px)) saturate(1.6)}
+ .live:not(.av) .lvB .big{min-height:72px;font-size:var(--fs-t3)}
+ .live .lvE{order:4}.live .lvT{order:5;margin-top:var(--sp-3)}
 }
 @media (min-width:900px) and (orientation:landscape){.live:not(.av) .lvB .big{min-height:96px}}
 @media (min-width:1100px) and (orientation:landscape){
