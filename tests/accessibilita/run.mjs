@@ -10,6 +10,7 @@ const roster = makeRoster(12, { gender: false });
 const team = { id: tid(1), name: 'Open A', cat: 'O', mode: 'grass', mem: roster.map(p => p.id), nums: {}, ov: {} };
 const g0 = Object.assign(genGame({ id: gid(1), name: 'vs Torino', roster, date: '18/10/2026', startTs: BASE_TS - 86400000, seed: 12, nPoints: 18, team: tid(1) }), { u: 1 });
 const g = toAvanzata(g0, { seed: 3, full: true });
+const gLive = genGame({ id: gid(2), name: 'vs Verona', roster, date: '20/10/2026', startTs: BASE_TS - 3600000, seed: 19, nPoints: 5, live: true, team: tid(1) });   // meta in corso con il disco avversario (pillola rossa «Disco avversario»)
 // elementi con sfondo sfumato (banner, pulsanti pieni) non si misurano: il colore di sfondo non è uno solo
 const fn = () => {
   const parse = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[, /]+/).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
@@ -41,17 +42,28 @@ const screens = {
 const home = h => h.page.evaluate(() => { S.gid = null; S.tab = 'home'; UI.PLY = null; UI.SHEET = null; render(); });
 for (const scheme of ['light', 'dark']) {
   console.log(`▸ Contrasto del testo, tema ${scheme === 'light' ? 'chiaro' : 'scuro'}`);
-  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: scheme, scale: 1 });
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g, gLive], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: scheme, scale: 1 });
   for (const [k, f] of Object.entries(screens)) {
     await home(h); await f(h); await h.tick(400);
     const r = await h.page.evaluate(fn), agg = {}; r.forEach(x => { agg[x.t + '|' + x.cls] = x; });
     ok(`${k}: nessun testo sotto soglia`, !Object.keys(agg).length, Object.values(agg).slice(0, 4).map(x => `${x.r}<${x.need} «${x.t}»`).join('; '));
   }
+  // la pillola rossa «Disco avversario» sta su un fondo che il confronto qui sopra salta (sfumato): si misura a parte, sul colore pieno della card
+  await home(h); await h.act('opg', gid(2)); await h.act('tab', 'game'); await h.tick(400);
+  const rp = await h.page.evaluate(() => {
+    const el = document.querySelector('.pill.them'); if (!el) return null;
+    const P = c => { const m = c.match(/rgba?\(([^)]+)\)/), p = m[1].split(/[, /]+/).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+    const L = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+    let base = { r: 255, g: 255, b: 255, a: 1 }; for (let e = el.parentElement; e; e = e.parentElement) { const c = P(getComputedStyle(e).backgroundColor); if (c.a > .5) { base = c; break; } }
+    const f = P(getComputedStyle(el).backgroundColor), bg = { r: f.r * f.a + base.r * (1 - f.a), g: f.g * f.a + base.g * (1 - f.a), b: f.b * f.a + base.b * (1 - f.a) };
+    const t = P(getComputedStyle(el).color), a = L(t), b = L(bg); return +((Math.max(a, b) + .05) / (Math.min(a, b) + .05)).toFixed(2);
+  });
+  ok(`Disco avversario (pillola rossa): contrasto almeno 4,5 (${rp})`, rp !== null && rp >= 4.5, 'misurato ' + rp);
   await h.close();
 }
 console.log('▸ Testo «Molto grande»: niente esce dallo schermo');
 {
-  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], extra: { ru: 1, tz: 2 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g, gLive], teams: [team], extra: { ru: 1, tz: 2 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
   ok('l\'attributo data-tz="2" è sull\'elemento radice', await h.page.evaluate(() => document.documentElement.getAttribute('data-tz') === '2'));
   for (const [k, f] of Object.entries(screens)) {
     await home(h); await f(h); await h.tick(400);
@@ -62,7 +74,7 @@ console.log('▸ Testo «Molto grande»: niente esce dallo schermo');
 }
 console.log('▸ Modalità campo dalla partita');
 {
-  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g, gLive], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
   await h.act('opg', gid(1)); await h.act('tab', 'game'); await h.tick(300);
   ok('il tasto ☀ c\'è nell\'intestazione della partita, con il nome per VoiceOver', await h.page.evaluate(() => { const b = document.querySelector('.hdr [data-a="fldm"]'); return !!b && /Modalità campo/.test(b.getAttribute('aria-label') || ''); }));
   await h.act('fldm'); await h.tick(200);
@@ -77,7 +89,7 @@ console.log('▸ Modalità campo dalla partita');
 }
 console.log('▸ Tasto «Indietro» sempre visibile');
 {
-  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g, gLive], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
   const vis = sel => h.page.evaluate(s => [...document.querySelectorAll(s)].some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.top < 80 && r.bottom <= innerHeight; }), sel);
   const scrolled = async () => { await h.page.evaluate(() => window.scrollTo(0, 1200)); await h.tick(400); return await h.page.evaluate(() => scrollY); };
   await h.act('tab', 'team'); await h.act('pl', roster[0].id); await h.tick(300);
@@ -165,7 +177,7 @@ const audit = () => ({ fn: () => {
 /* ---- «Dettagli»: sezioni richiudibili e tabelle dense ---- */
 console.log('▸ Dettagli: sezioni e tabelle');
 {
-  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g, gLive], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
   const p = h.page;
   await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.tick(400);
   const exp = id => p.evaluate(i => { const b = document.querySelector(`[data-a=fold][data-v=${i}]`); const f = document.getElementById('fb-' + i); return b && f ? b.getAttribute('aria-expanded') + '/' + f.hidden : 'manca'; }, id);
@@ -198,7 +210,7 @@ console.log('▸ Dettagli: sezioni e tabelle');
 /* ---- Avvisi: gli errori si annunciano subito, le conferme no ---- */
 console.log('▸ Avvisi');
 for (const scheme of ['light', 'dark']) {
-  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: scheme, scale: 1 });
+  const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g, gLive], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: scheme, scale: 1 });
   const p = h.page, st = () => p.evaluate(() => { const t = document.getElementById('toast'); return t ? [t.getAttribute('role'), t.getAttribute('aria-live'), t.classList.contains('err'), !!t.querySelector('.ic')].join('/') : 'manca'; });
   await p.evaluate(() => toast('Errore nel salvataggio', { err: 1 })); await h.tick(400);
   ok(`${scheme}: un errore è un avviso (role=alert, assertive, icona)`, (await st()) === 'alert/assertive/true/true');

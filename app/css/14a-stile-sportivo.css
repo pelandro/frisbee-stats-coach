@@ -130,3 +130,7 @@ input,select{border-radius:16px;border:0;background:var(--card2)}
 /* ---- icone al posto delle emoji dentro le righe di testo (registro eventi, stato della meta, durate) ---- */
 .rev .ic,.rcm .ic,.pt .ic,.pch .ic,.pbg .ic{color:var(--ac-tx)}
 .hst .ic,.hit .ic{margin-right:0}
+
+/* ---- «Disco avversario» in tema scuro: il rosso del testo sul fondo tinto dava 4,42:1 (minimo 4,5); un rosso più chiaro arriva a 5,2:1 ---- */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.them{color:#ff6a60}}
+:root[data-theme="dark"] .pill.them{color:#ff6a60}
