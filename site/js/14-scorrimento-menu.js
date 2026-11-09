@@ -41,6 +41,7 @@ function menuOpen(btn,id,lp){menuClose();const it=menuItems(id);if(!it.length||!
  const r=btn.getBoundingClientRect(),w=Math.min(250,innerWidth-32);m.style.width=w+'px';
  const h=m.offsetHeight,left=Math.max(16,Math.min(innerWidth-16-w,r.right-w)),tb=document.getElementById('tabs'),lim=innerHeight-((tb&&tb.style.display!=='none'?tb.offsetHeight:0))-8;
  let top=r.bottom+6,up=false;if(top+h>lim){const t2=r.top-6-h;if(t2>=8){top=t2;up=true}else top=Math.max(8,lim-h)}
+ top=Math.max(8,Math.min(top,lim-h));   
  m.style.left=left+'px';m.style.top=top+'px';m.style.transformOrigin=(up?'bottom':'top')+' right';
  UI.MENU={id,y:window.scrollY};void m.offsetWidth;m.classList.add('in');
  if(lp)haptic(1);

@@ -46,6 +46,7 @@ h2::before{display:none}
 .hscore i{color:var(--ink-mu)}
 .hscore .lead{color:var(--lime)}
 .htitle b{font-weight:650;letter-spacing:-.02em}
+.htitle b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere}   
 .htitle .mu{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}   
 .und{font-weight:400;opacity:.78}
 .lvS>button[data-a=undo]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -98,3 +99,14 @@ input,select{border-radius:16px;border:0;background:var(--card2)}
 
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.them{color:#ff6a60}}
 :root[data-theme="dark"] .pill.them{color:#ff6a60}
+
+.card.ok .mu,.card.warn .mu,.card.crit .mu,.card.ok .chip.alt,.card.warn .chip.alt,.card.crit .chip.alt{color:color-mix(in srgb,var(--tx) 74%,transparent)}
+.cfa.ok .mu,button.pri .mu{color:inherit;opacity:1}
+.und{opacity:1;color:var(--mu)}
+.pbr:not(.pbcur) .pbt.mu{color:color-mix(in srgb,var(--tx) 72%,transparent)}
+.pbr.pbcur .pbn{background:#fff;color:var(--acf)}
+.pbr.pbcur .pbt{opacity:1}   
+button.stick.off,button.stick:disabled,button.big.pri.off,button.big.pri:disabled{color:color-mix(in srgb,var(--tx) 72%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gpill[style*="var(--mu)"]{color:var(--bg)}}
+:root[data-theme="dark"] .gpill[style*="var(--mu)"]{color:var(--bg)}
+.sheet .swr,.sheet .swl+.mu{text-align:left}

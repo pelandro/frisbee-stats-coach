@@ -3,7 +3,7 @@ import {S, UI} from './00a-stato.js';
 import {dec, esc, fpm} from './01-util.js';
 import {TM} from './03-stato-dati.js';
 import {accCol, mixc} from './04-tema.js';
-import {allPts, bk, dur, fmt, isEnd, nm, pct, sc} from './05-helper-partita.js';
+import {allPts, bk, dur, fmt, isEnd, nm, nPl, pct, sc} from './05-helper-partita.js';
 import {score} from './06-regole-partita.js';
 import {stats, teamNums} from './07-statistiche.js';
 import {evText, tOf} from './08-vista-home.js';
@@ -19,7 +19,7 @@ function hmSec(g,H,k,label){
  const h=trkHeat([g],{k,nx:16,ny:8});if(!h.n)return '';
  const f=trkFld(g),c=HMC[k],z=f.Z/f.L*100,d=JSON.stringify({c:h.cells,mx:h.max,n:h.n,t:h.tot,L:f.L,W:f.W,Z:f.Z,col:c}),fw=100,fh=100*f.W/f.L,cw=fw/16,ch=fh/8;
  const cells=h.cells.map((r,iy)=>r.map((v,ix)=>v?`<rect x='${(ix*cw).toFixed(2)}' y='${(iy*ch).toFixed(2)}' width='${cw.toFixed(2)}' height='${ch.toFixed(2)}' fill='rgb(${c})' fill-opacity='${(.25+.75*v/h.max).toFixed(2)}'/>`:'').join('')).join('');
- return H(label+' · heat map')+`<div data-k='hm' data-d="${esc(d)}"><svg viewBox='0 0 ${fw} ${fh.toFixed(1)}' style='width:100%;max-width:520px;display:block'><rect width='${fw}' height='${fh.toFixed(1)}' fill='#d2e8dc'/><rect width='${z.toFixed(1)}' height='${fh.toFixed(1)}' fill='#c3d6ea'/><rect x='${(fw-z).toFixed(1)}' width='${z.toFixed(1)}' height='${fh.toFixed(1)}' fill='#a9dcc0'/>${cells}</svg><div style='font-size:11px;color:#555;margin-top:3px'>${h.n} eventi con posizione su ${h.tot} · attacco verso destra · più scuro = più eventi</div></div>`}
+ return H(label+' · heat map')+`<div data-k='hm' data-d="${esc(d)}"><svg viewBox='0 0 ${fw} ${fh.toFixed(1)}' style='width:100%;max-width:520px;display:block'><rect width='${fw}' height='${fh.toFixed(1)}' fill='#d2e8dc'/><rect width='${z.toFixed(1)}' height='${fh.toFixed(1)}' fill='#c3d6ea'/><rect x='${(fw-z).toFixed(1)}' width='${z.toFixed(1)}' height='${fh.toFixed(1)}' fill='#a9dcc0'/>${cells}</svg><div style='font-size:11px;color:#555;margin-top:3px'>${nPl(h.n,'evento','eventi')} con posizione su ${h.tot} · attacco verso destra · più scuro = più eventi</div></div>`}
 export function repDoc(id){const sp=UI.PER,sx=UI.CTX;UI.PER='all';UI.CTX='all';try{return repDoc0(id)}finally{UI.PER=sp;UI.CTX=sx}}
 function grpPdf(H,T,N){const mk=(t,rows)=>rows.length?H(t)+T(['','Partite','V-P','Mete','Hold','Break','Clean'],rows.map(r=>[esc(r.name)+(t==='Per avversario'&&r.sc?' ('+r.sc+')':''),r.np,r.w+'-'+r.l,r.gf+'-'+r.ga,r.hold,r.brk,r.cl])):'';
  return mk('Per evento',S.events.length?grpRows('e'):[])+mk('Per avversario',grpRows('o'))+(grpRows('o').length||S.events.length?N('Mete = segnate-subite · Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean = hold senza turnover.'):'')}

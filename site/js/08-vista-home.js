@@ -2,7 +2,7 @@ import {FMT_ORD, FORMATI, fmtContHtml, fmtFldStd, fmtLabel, fmtSpec} from './01a
 import {S, SYS, UI} from './00a-stato.js';
 import {esc, offA} from './01-util.js';
 import {TM, tmName} from './03-stato-dati.js';
-import {dur, evs, fmt, KL, last, nm} from './05-helper-partita.js';
+import {dur, evs, fmt, KL, last, nm, nPl} from './05-helper-partita.js';
 import {score} from './06-regole-partita.js';
 import {swp} from './14-scorrimento-menu.js';
 import {empty, onbHtml} from './17-stati-vuoti.js';
@@ -43,7 +43,7 @@ const recOf=gs=>{let w=0,l=0;gs.forEach(g=>{if(!g.points.length||!g.tend)return;
 function gameCard(g){const[u,t]=score(g);
  const pre=!g.points.length&&!g.cur&&!g.t0,ls=pre?lineState(g):null;   
  const lab=ls?(ls.ready?'PRONTA':ls.have+'/'+ls.need):!g.points.length?'—':!g.tend?'IN CORSO':u>t?'VINTA':'PERSA',col=ls?(ls.ready?'var(--winF)':'var(--mu)'):!g.points.length?'var(--mu)':!g.tend?'var(--livF)':u>t?'var(--winF)':'var(--losF)';
- const inner=`<div class="card gc" data-v="${g.id}" style="--gt:${!g.points.length?'transparent':!g.tend?'rgba(10,132,255,.11)':u>t?'rgba(40,180,120,.16)':'rgba(239,90,75,.15)'};--gb:${!g.points.length?'transparent':!g.tend?'rgba(10,132,255,.14)':u>t?'rgba(40,180,120,.2)':'rgba(239,90,75,.19)'}"><div class="gh"><b><button class="stx gcb" data-a="opg" data-v="${g.id}">${esc(g.name)}</button>${isMx(g)?' <span class="pill">Mixed</span>':''}</b><span class="gpill${g.points.length&&!g.tend?' gplive':''}" style="background:${col}"${ls&&!ls.ready?` title="Formazione incompleta" aria-label="Formazione incompleta: ${ls.have} giocatori su ${ls.need}"`:ls?' aria-label="Partita pronta"':''}>${lab}</span><button class="mre" data-a="menu" data-v="${g.id}" aria-label="Altre azioni per ${esc(g.name)}" aria-haspopup="menu">${svgI('dots')}</button></div><div class="gsr"><span class="gsc">${u} – ${t}</span></div><div class="mu">${tmName(g)?esc(tmName(g))+' · ':''}${g.day?'Day '+g.day+' · ':''}${esc(g.date||'')}${tOf(g)?' · ore '+tOf(g):''} · ${g.points.length} mete${g.t0?' · <span class="nw">⏱ '+dur(g)+'</span>':''}</div></div>`;
+ const inner=`<div class="card gc" data-v="${g.id}" style="--gt:${!g.points.length?'transparent':!g.tend?'rgba(10,132,255,.11)':u>t?'rgba(40,180,120,.16)':'rgba(239,90,75,.15)'};--gb:${!g.points.length?'transparent':!g.tend?'rgba(10,132,255,.14)':u>t?'rgba(40,180,120,.2)':'rgba(239,90,75,.19)'}"><div class="gh"><b><button class="stx gcb" data-a="opg" data-v="${g.id}">${esc(g.name)}</button>${isMx(g)?' <span class="pill">Mixed</span>':''}</b><span class="gpill${g.points.length&&!g.tend?' gplive':''}" style="background:${col}"${ls&&!ls.ready?` title="Formazione incompleta" aria-label="Formazione incompleta: ${ls.have} su ${ls.need} giocatori"`:ls?' aria-label="Partita pronta"':''}>${lab}</span><button class="mre" data-a="menu" data-v="${g.id}" aria-label="Altre azioni per ${esc(g.name)}" aria-haspopup="menu">${svgI('dots')}</button></div><div class="gsr"><span class="gsc">${u} – ${t}</span></div><div class="mu">${tmName(g)?esc(tmName(g))+' · ':''}${g.day?'Day '+g.day+' · ':''}${esc(g.date||'')}${tOf(g)?' · ore '+tOf(g):''} · ${nPl(g.points.length,'meta','mete')}${g.t0?' · <span class="nw">⏱ '+dur(g)+'</span>':''}</div></div>`;
  return swp('g:'+g.id,'delg',g.id,'Elimina','Elimina partita '+g.name,inner,'','trash','gsw',1)}
 export const livG=()=>S.games.filter(g=>!g.tend&&(g.t0||g.cur||g.points.length)).sort((a,b)=>tsg(b)-tsg(a));
 function pinHtml(){const L=livG();if(!L.length)return '';const g=L[0],[u,t]=score(g),n=g.points.length+1;
