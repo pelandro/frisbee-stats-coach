@@ -128,11 +128,11 @@ html.vt-pop::view-transition-new(root){animation:var(--spr-smooth-d) var(--spr-s
 #app.rise .card,#app.rise .grid,#app.rise h2,#app.rise .lt,#app.rise .big,#app.rise .hero{animation:rise2 var(--spr-smooth-d) var(--spr-smooth) both}
 /* ---- schermi larghi e orizzontali ---- */
 @media (min-width:700px),(orientation:landscape) and (max-height:500px){
- .tabs{width:min(calc(100% - 30px),520px)}.tabs.two{width:min(calc(100% - 30px),380px)}
+ .tabs{width:min(calc(100% - 30px),calc(520px * var(--tz)))}.tabs.two{width:min(calc(100% - 30px),calc(380px * var(--tz)))}   /* le etichette stanno accanto alle icone: la barra cresce col testo (Impostazioni → Dimensione del testo) */
  .tabs button{flex-direction:row;gap:7px;font-size:var(--fs-note);min-height:46px}
  .tabs button span{max-height:20px}
  .tabs svg{width:23px;height:23px}
- .tabs.tbmin{width:min(calc(100% - 30px),360px)}.tabs.tbmin.two{width:min(calc(100% - 30px),260px)}
+ .tabs.tbmin{width:min(calc(100% - 30px),calc(470px * var(--tz)))}.tabs.tbmin.two{width:min(calc(100% - 30px),calc(300px * var(--tz)))}   /* ridotta ma con le etichette intere (sotto 462 px «Impostazioni» veniva tagliata) */
  .tabs.tbmin button{min-height:40px}.tabs.tbmin button span{opacity:1;max-height:20px}
 }
 @media (min-width:700px){.hdr::after{background:var(--bar2)!important;border-bottom:0!important;}.hdr{background:transparent!important;}.modal{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}}

@@ -1,6 +1,6 @@
 import {UI} from './00a-stato.js';
 import {esc, fpm} from './01-util.js';
-import {allPts, dur, evs, fmt, isEnd, nm, pct, sc} from './05-helper-partita.js';
+import {allPts, dur, evs, fmt, isEnd, nm, nPl, pct, sc} from './05-helper-partita.js';
 import {score} from './06-regole-partita.js';
 import {stats, teamNums} from './07-statistiche.js';
 import {lineData, lineSection, lnName} from './16-aggregati-linee.js';
@@ -20,7 +20,7 @@ const CTXN={ao:'attacco vs uomo',az:'attacco vs zona',do:'noi a uomo',dz:'noi a 
 export function teamStats(g){const fa=UI.CTX==='ao'||UI.CTX==='az',fd=UI.CTX==='do'||UI.CTX==='dz',n=teamNums(g),tus=g.tos.filter(x=>x.team==='us').length,tth=g.tos.length-tus;
  const lab=[UI.PER==='h1'?'1° half':UI.PER==='h2'?'2° half':'',CTXN[UI.CTX]||''].filter(Boolean).join(' · ');
  const mi=(l,v,s)=>`<div><span>${l}</span><b>${v}</b>${s?`<span>${s}</span>`:''}</div>`;
- return `<h2 id="sqh">Squadra${lab?' · '+lab:''}</h2><div class="card"><div class="mini nomt">${mi('Mete giocate',fa?n.no:fd?n.nd:n.no+n.nd,fa||fd?'':n.no+' in attacco · '+n.nd+' in difesa')}${fa?'':mi('Break chance',n.bc,'avute su '+n.nd+' mete in difesa')}${mi('Turnover',n.tot,'lancio '+n.l+(n.ix?' · intercetto '+n.ix:'')+' · presa '+n.pr+' · stall '+n.so)}${mi('Difese',n.df,'tuffo '+n.tf+' · stall '+n.sd+' · err. avv. '+n.oe)}${n.gu+n.au+n.tu+n.dun+n.pu?mi('Non ricordo',n.gu+n.au+n.tu+n.dun+n.pu,'non assegnati a un giocatore: goal '+n.gu+' · assist '+n.au+' · turnover '+n.tu+' · difese '+n.dun+' · pull '+n.pu):''}${mi('Durata media meta',n.avg?fmt(n.avg):'–','')}${mi('Timeout noi / loro',tus+' / '+tth,g.gm?'':'max '+g.tmax+' a squadra')}</div></div>`}
+ return `<h2 id="sqh">Squadra${lab?' · '+lab:''}</h2><div class="card"><div class="mini nomt">${mi('Mete giocate',fa?n.no:fd?n.nd:n.no+n.nd,fa||fd?'':n.no+' in attacco · '+n.nd+' in difesa')}${fa?'':mi('Break chance',n.bc,'avute su '+nPl(n.nd,'meta','mete')+' in difesa')}${mi('Turnover',n.tot,'lancio '+n.l+(n.ix?' · intercetto '+n.ix:'')+' · presa '+n.pr+' · stall '+n.so)}${mi('Difese',n.df,'tuffo '+n.tf+' · stall '+n.sd+' · err. avv. '+n.oe)}${n.gu+n.au+n.tu+n.dun+n.pu?mi('Non ricordo',n.gu+n.au+n.tu+n.dun+n.pu,'non assegnati a un giocatore: goal '+n.gu+' · assist '+n.au+' · turnover '+n.tu+' · difese '+n.dun+' · pull '+n.pu):''}${mi('Durata media meta',n.avg?fmt(n.avg):'–','')}${mi('Timeout noi / loro',tus+' / '+tth,g.gm?'':'max '+g.tmax+' a squadra')}</div></div>`}
 export function expCard(id,txt,b){return `<h2 id="exh">Esporta</h2><div class="card"><button class="big pri" data-a="pdf" data-v="${id}">⬇ Scarica PDF</button><div class="row mt8"><button data-a="rep" data-v="${id}">👁 Anteprima e copia</button>${txt?'<button data-a="copy">📋 Copia come testo</button>':''}</div>${txt&&UI.cpy?`<textarea readonly aria-label="Testo da copiare" style="width:100%;height:160px;margin-top:8px;border-radius:var(--r-s);padding:8px;background:var(--card);color:var(--tx);border:1px solid var(--bd)">${esc(UI.cpy)}</textarea>`:''}${b?anExpSection(b):''}</div>`}
 export function statsHtml(g){const A=allPts(g),b=fv(g);
  if(!A.length)return `${empty('chart','Ancora nessuna meta','Le statistiche della partita compaiono appena registri la prima meta.',[['Torna alla partita','tab','game','pri']])}${notesCard(g)}${metaCard(g)}`;

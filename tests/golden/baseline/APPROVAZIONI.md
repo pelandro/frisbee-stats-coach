@@ -2805,3 +2805,64 @@
 **Motivo:** Audit UX blocco 3 (seguito): anche 🗺 🔥 📍 💨 👤 🌐 e ☁ in «Salvataggio» diventano icone
 - istantanee cambiate o nuove: 2/8
 - 06_mappa-efficienza, 07_mappa-prese
+
+## 2026-11-09 · s1-base
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 7/41
+- 10_meta1-goal-assist-sparo, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 16_meta5-goal-non-ricordo, 18_meta5-goal-di-nuovo, 19_conferma-fine
+
+
+## 2026-11-09 · s12-avanzata
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 5/70
+- 24_meta1-goal, 33_meta2-goal, 34_meta3-subita, 37_meta4-goal-semplice, 53_meta5-goal-con-tipo
+
+## 2026-11-09 · s13-cambio-modalita
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 4/16
+- 01_meta1-semplice, 09_meta2-goal, 11_meta4-pronta-semplice, 13_meta5-break-semplice
+
+## 2026-11-09 · s16-formati-partita
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 5/19
+- 03_indoor-goal, 10_personalizzata-goal, 14_evento-regole-personalizzate-form, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-11-09 · s17-ruolo-per-squadra
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 1/8
+- 02_scheda-da-squadra
+
+## 2026-11-09 · s19-filtri-scheda-giocatore
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 2/6
+- 04_senza-squadra, 05_da-squadra-mixed-b
+
+## 2026-11-09 · s2-mixed-live
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 23/86
+- 01_numeri-sistemati, 02_squadra-creata, 03_home-con-giocatori, 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 06_partita-mixed-creata, 07_aiuto, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 36_meta4-goal, 53_modifica-chiusa, 55_meta4-eliminata, 64_stat-ctx-do, 65_stat-ctx-dz, 69_stat-h1, 70_stat-h2
+
+## 2026-11-09 · s20-continuous-play
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 1/8
+- 03_meta2-prossima-continuous
+
+## 2026-11-09 · s4-esporta-importa
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 3/28
+- 24_goal-1-0, 25_pari-1-1, 26_pareggio-non-termina
+
+## 2026-11-09 · s5-casi-limite
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-11-09 · s6-formato-vecchio
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 1/4
+- 01_home-migrata
+
+## 2026-11-09 · s7-half-e-tetto
+**Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
+- istantanee cambiate o nuove: 15/20
+- 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro

@@ -70,6 +70,7 @@ h2::before{display:none}
 .hscore i{color:var(--ink-mu)}
 .hscore .lead{color:var(--lime)}
 .htitle b{font-weight:650;letter-spacing:-.02em}
+.htitle b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere}   /* il nome della partita su due righe invece di tagliarlo */
 .htitle .mu{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}   /* formato e orario su due righe invece di tagliarli */
 .und{font-weight:400;opacity:.78}
 .lvS>button[data-a=undo]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -134,3 +135,22 @@ input,select{border-radius:16px;border:0;background:var(--card2)}
 /* ---- «Disco avversario» in tema scuro: il rosso del testo sul fondo tinto dava 4,42:1 (minimo 4,5); un rosso più chiaro arriva a 5,2:1 ---- */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.them{color:#ff6a60}}
 :root[data-theme="dark"] .pill.them{color:#ff6a60}
+
+/* ---- contrasto negli stati meno frequenti (audit di tutte le schermate, chiaro e scuro) ---- */
+/* testo secondario e chip nelle schede di stato tinte (partita pronta, mancano giocatori, avvisi sul salvataggio): il grigio sul fondo tinto scendeva a 4,26–4,46:1 */
+.card.ok .mu,.card.warn .mu,.card.crit .mu,.card.ok .chip.alt,.card.warn .chip.alt,.card.crit .chip.alt{color:color-mix(in srgb,var(--tx) 74%,transparent)}
+/* spiegazione dentro un pulsante pieno (es. «Unisci» nel conflitto di sincronizzazione): era verde scuro su verde, 1,04:1 */
+.cfa.ok .mu,button.pri .mu{color:inherit;opacity:1}
+/* «· Goal #8 Hugo» nel pulsante Annulla: con l'opacità scendeva a 3,29:1 */
+.und{opacity:1;color:var(--mu)}
+/* giocata per giocata: ora più leggibile (4,03:1, in scuro 3,55:1); nella giocata corrente il numero è verde su bianco (bianco su verde chiaro dava 1,99:1 in scuro) */
+.pbr:not(.pbcur) .pbt.mu{color:color-mix(in srgb,var(--tx) 72%,transparent)}
+.pbr.pbcur .pbn{background:#fff;color:var(--acf)}
+.pbr.pbcur .pbt{opacity:1}   /* era .8: bianco attenuato sul verde, 4,03:1 */
+/* pulsante principale non ancora attivo («Servono 7 giocatori (0/7)»): il testo spiega cosa manca, va letto (4,42:1) */
+button.stick.off,button.stick:disabled,button.big.pri.off,button.big.pri:disabled{color:color-mix(in srgb,var(--tx) 72%,transparent)}
+/* pillola grigia (partita non iniziata, formazione incompleta) in tema scuro: testo scuro sul grigio chiaro (bianco dava 2,65:1) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gpill[style*="var(--mu)"]{color:var(--bg)}}
+:root[data-theme="dark"] .gpill[style*="var(--mu)"]{color:var(--bg)}
+/* foglio «Modalità campo» aperto dalla partita: gli interruttori allineati a sinistra come in Impostazioni (il foglio centra il testo) */
+.sheet .swr,.sheet .swl+.mu{text-align:left}

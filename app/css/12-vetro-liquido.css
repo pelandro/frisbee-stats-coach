@@ -128,8 +128,8 @@ button.pri:not(:disabled):not(.off)::after,button[data-a=goal]:not(:disabled):no
 .tabs.tbmin{width:min(calc(100% - 30px - var(--lg-sax)),236px)}
 .tabs.tbmin.two{width:min(calc(100% - 30px - var(--lg-sax)),168px)}
 @media (min-width:700px),(orientation:landscape) and (max-height:500px){
- .tabs{width:min(calc(100% - 30px - var(--lg-sax)),520px)}.tabs.two{width:min(calc(100% - 30px - var(--lg-sax)),380px)}
- .tabs.tbmin{width:min(calc(100% - 30px - var(--lg-sax)),360px)}.tabs.tbmin.two{width:min(calc(100% - 30px - var(--lg-sax)),260px)}
+ .tabs{width:min(calc(100% - 30px - var(--lg-sax)),calc(520px * var(--tz)))}.tabs.two{width:min(calc(100% - 30px - var(--lg-sax)),calc(380px * var(--tz)))}
+ .tabs.tbmin{width:min(calc(100% - 30px - var(--lg-sax)),calc(470px * var(--tz)))}.tabs.tbmin.two{width:min(calc(100% - 30px - var(--lg-sax)),calc(300px * var(--tz)))}
 }
 
 /* ---- accessibilità ---- */

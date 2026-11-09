@@ -21,6 +21,8 @@ export const bcOf=p=>p.type==='D'?p.events.filter(e=>e.t==='def'||e.t==='opp'||(
 export const bk=p=>!isEnd(p)?'':(p.type==='D'&&sc(p))?'f':(p.type==='O'&&!sc(p))?'s':'';
 export const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
 const pad=n=>String(n).padStart(2,'0');
+/* numero + parola al singolare o al plurale: nPl(1,'meta','mete') → «1 meta» */
+export const nPl=(n,s,p)=>n+' '+(n===1?s:p);
 export const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+pad(m):m)+':'+pad(s%60)};
 export const dur=g=>fmt((g.tend>1?g.tend:Date.now())-g.t0);
 export const KL={l:'errore di lancio',p:'errore di presa',d:'grande difesa avversaria',i:'intercetto avversario',s:'stall out'};

@@ -117,7 +117,7 @@ test('partita non iniziata: «Partita creata» con cosa manca oppure «Partita p
 
 test('Home: la partita non iniziata mostra «PRONTA» oppure «N/M» con il nome accessibile; una partita giocata mostra l\'esito di sempre', APP_ONLY, () => {
   let app = boot(game({ sel: ids.slice(0, 5), t0: null })); app.sb.__g = JSON.parse(JSON.stringify(app.ev('S.games[0]')));
-  let c = app.ev('gameCard(__g)'); assert.match(c, />5\/7</); assert.match(c, /aria-label="Formazione incompleta: 5 giocatori su 7"/);
+  let c = app.ev('gameCard(__g)'); assert.match(c, />5\/7</); assert.match(c, /aria-label="Formazione incompleta: 5 su 7 giocatori"/);
   app = boot(game({ sel: ids.slice(0, 7), t0: null })); app.sb.__g = JSON.parse(JSON.stringify(app.ev('S.games[0]')));
   c = app.ev('gameCard(__g)'); assert.match(c, />PRONTA</); assert.match(c, /aria-label="Partita pronta/);
   app = boot(game({ sel: ids.slice(0, 7), tend: 5, t0: 1000 })); app.sb.__g = JSON.parse(JSON.stringify(app.ev('S.games[0]')));

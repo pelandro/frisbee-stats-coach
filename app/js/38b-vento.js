@@ -7,7 +7,7 @@
    Nelle statistiche generali le partite con il vento si raggruppano per forza (calmo / moderato / forte): hold, break e turnover per meta, sempre con il numero di partite e mete. */
 import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
-import {save} from './05-helper-partita.js';
+import {nPl, save} from './05-helper-partita.js';
 import {windNorm, windOk} from './03-stato-dati.js';
 import {teamNums} from './07-statistiche.js';
 import {inc} from './16-aggregati-linee.js';
@@ -91,9 +91,9 @@ export function windHtmlAll() {
     const gs = W.filter(g => windBand(g.wind.s)[0] === b[0]);
     if (!gs.length) return `<tr><td>${b[1]}<div class="mu fs12">${b[2]}</div></td><td colspan="4" class="mu">nessuna partita</td></tr>`;
     const n = teamNums({points: [].concat(...gs.map(g => g.points)), cur: null, tos: []}), mete = n.no + n.nd, pc = (a, d) => d ? Math.round(a / d * 100) + '%' : '–', low = gs.length < WIND_LOW;
-    return `<tr><td>${b[1]}<div class="mu fs12">${b[2]}</div></td><td>${gs.length}<div class="mu fs12">${mete} mete</div></td><td>${pc(n.hold, n.no)}<div class="mu fs12">${n.hold} su ${n.no}</div></td><td>${pc(n.brk, n.nd)}<div class="mu fs12">${n.brk} su ${n.nd}</div></td><td>${mete ? (n.tot / mete).toFixed(2).replace('.', ',') : '–'}<div class="mu fs12">${n.tot} in ${mete}</div>${low ? '<div class="fs12 wlow">pochi dati</div>' : ''}</td></tr>`;
+    return `<tr><td>${b[1]}<div class="mu fs12">${b[2]}</div></td><td>${gs.length}<div class="mu fs12">${nPl(mete,'meta','mete')}</div></td><td>${pc(n.hold, n.no)}<div class="mu fs12">${n.hold} su ${n.no}</div></td><td>${pc(n.brk, n.nd)}<div class="mu fs12">${n.brk} su ${n.nd}</div></td><td>${mete ? (n.tot / mete).toFixed(2).replace('.', ',') : '–'}<div class="mu fs12">${n.tot} in ${mete}</div>${low ? '<div class="fs12 wlow">pochi dati</div>' : ''}</td></tr>`;
   }).join('');
   const body = OPEN.wnd ? `<div class="wrap mt6"><table class="cmp"><tr><th></th><th>Partite</th><th>Hold</th><th>Break</th><th>TO/meta</th></tr>${rows}</table></div>
    <div class="mu fs12 mt6">${W.length} partite su ${L.length} hanno il vento indicato. Hold = mete segnate partendo in attacco; Break = mete segnate partendo in difesa; TO/meta = turnover per meta giocata. Con meno di ${WIND_LOW} partite per fascia sono «pochi dati»: non sono conclusioni. La direzione è registrata ma non entra nei confronti (non si conosce come è orientato il campo).</div>` : '';
-  return `<h2 id="wndh">💨 Vento</h2><div class="card"><button class="hdb" data-a="open" data-v="wnd" aria-expanded="${!!OPEN.wnd}"><span>Come cambiano le partite con il vento <small class="mu">${W.length} partite</small></span>${CHD}</button>${body}</div>`;
+  return `<h2 id="wndh">💨 Vento</h2><div class="card"><button class="hdb" data-a="open" data-v="wnd" aria-expanded="${!!OPEN.wnd}"><span>Come cambiano le partite con il vento <small class="mu">${nPl(W.length,'partita','partite')}</small></span>${CHD}</button>${body}</div>`;
 }

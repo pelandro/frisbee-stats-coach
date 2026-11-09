@@ -199,7 +199,7 @@ console.log('▸ Dettagli: sezioni e tabelle');
   // tabella scorsa di lato: non torna a sinistra quando la vista si ridisegna (apre la Legenda)
   const sc = await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'); if (!w) return null; w.scrollLeft = 150; return w.scrollWidth > w.clientWidth; });
   ok('Per giocatore: la tabella è più larga dello schermo e scorre di lato', sc === true);
-  await h.tick(200); await p.evaluate(() => { OPEN.leg = true; render(); }); await h.tick(300);
+  await h.settle(); await h.tick(200); await p.evaluate(() => { OPEN.leg = true; render(); }); await h.tick(300);   // settle: l'evento di scorrimento (che mette «scl») arriva al fotogramma successivo, in tempo reale
   ok('Per giocatore: dopo un ridisegno la tabella resta dov\'era (non torna a sinistra)', await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'); return w.scrollLeft > 100 && w.classList.contains('scl'); }));
   ok('Per giocatore: il nome resta fermo mentre la tabella scorre', await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'), c = w.querySelector('td.pname'); return getComputedStyle(c).position === 'sticky' && Math.abs(c.getBoundingClientRect().left - w.getBoundingClientRect().left) < 2; }));
   ok('Per giocatore: le colonne abbreviate hanno il nome esteso (tooltip e nome accessibile)', await p.evaluate(() => { const b = document.querySelector('#app th button[data-v=pa]'); return !!b && /attacco/.test(b.title) && b.getAttribute('aria-label').startsWith('M.Att'); }));

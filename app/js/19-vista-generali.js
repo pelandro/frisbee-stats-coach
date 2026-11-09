@@ -1,7 +1,7 @@
 import {windHtmlAll} from './38b-vento.js';
 import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
-import {fmt, pct} from './05-helper-partita.js';
+import {fmt, nPl, pct} from './05-helper-partita.js';
 import {score} from './06-regole-partita.js';
 import {teamNums} from './07-statistiche.js';
 import {expCard, teamStats} from './12-vista-statistiche.js';
@@ -36,7 +36,7 @@ export function allHtml(){const L=inc(),g=agg();let w=0,l=0,k=0,tm=0;L.forEach(x
  if(!S.games.length)return empty('chart','Qui vedrai le statistiche','Appena registri la prima partita compaiono i dati di squadra e giocatori, divisi per evento e per avversario.',[['Vai alle partite','tab','home','pri']]);
  if(!k)return `${catBar()}${selCard()}${empty('chart',L.length?'Nessuna meta registrata':'Nessuna partita selezionata',L.length?'Registra almeno una meta nelle partite incluse per vedere le statistiche.':'Hai escluso tutte le partite: usa \u201cScegli partite\u201d per includerne qualcuna.',L.length?null:[['Includi tutte le partite','selall',null,'pri']],1)}`;
  const n=teamNums(g);
- const hdr=`<div class='card'><b>${k} ${k===1?'partita':'partite'}</b> · ${w} ${w===1?'vinta':'vinte'} · ${l} ${l===1?'persa':'perse'}${k-w-l?' · '+(k-w-l)+' in corso':''}<div class='mu'>${g.points.length} mete (${n.no} in attacco · ${n.nd} in difesa)${tm?' · ⏱ '+fmt(tm):''}</div></div>`,lv=UI.LV||'r';
+ const hdr=`<div class='card'><b>${k} ${k===1?'partita':'partite'}</b> · ${w} ${w===1?'vinta':'vinte'} · ${l} ${l===1?'persa':'perse'}${k-w-l?' · '+(k-w-l)+' in corso':''}<div class='mu'>${nPl(g.points.length,'meta','mete')} (${n.no} in attacco · ${n.nd} in difesa)${tm?' · ⏱ '+fmt(tm):''}</div></div>`,lv=UI.LV||'r';
  const top=`${catBar()}${selCard()}${lvBar()}${filtBar(null,lv==='d')}`;
  if(lv==='r')return `${top}${hdr}${lvSummary(g,agg(true),true)}`;
  if(lv==='a')return `${top}${lvAnalysis(g,agg(true))}`;

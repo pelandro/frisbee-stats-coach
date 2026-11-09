@@ -106,7 +106,7 @@ document.addEventListener('click',ev=>{
  else if(a==='conall'){if(UI.CONALL)UI.MOREGO='conh';else UI.XPD='con';UI.CONALL=!UI.CONALL}
  else if(a==='lnall'){if(UI.LNALL)UI.MOREGO='lnh';else UI.XPD='ln';UI.LNALL=!UI.LNALL}
  else if(a==='lnv'){UI.LNV=v;UI.LNALL=false}
- else if(a==='fixnums'){const n=fixNums();toast(n?n+' nomi sistemati ✓':'Nessun nome da sistemare')}
+ else if(a==='fixnums'){const n=fixNums();toast(n?(n===1?'1 nome sistemato ✓':n+' nomi sistemati ✓'):'Nessun nome da sistemare')}
  else if(a==='savenow'||a==='svretry'){const m=svSaveNow();if(m)toast(m)}   /* il successo si dichiara solo dopo aver riletto il testo salvato */
  else if(a==='svd'){UI.SHEET={k:'svd'}}
  else if(a==='updchk'){updCheck().then(r=>toast(r==='ready'?'Versione nuova pronta: ricarica l’app quando vuoi':r==='none'?'L’app è già all’ultima versione disponibile':'Non riesco a controllare: sei offline?'))}
