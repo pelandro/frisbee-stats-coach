@@ -47,12 +47,12 @@ export default {
 
     // ---- half e meta 2 (maggioranza donne, ABBA)
     await h.act('half'); await h.snap('half-segnato'); await h.act('half'); await h.snap('half-annullato'); await h.act('half');
-    await h.act('sellast'); await h.snap('stessa-linea-non-valida'); await h.act('start'); await h.snap('rapporto-genere-errato');
+    await h.click('[data-a="sellast"]:not([data-v])'); await h.snap('stessa-linea-non-valida'); await h.act('start'); await h.snap('rapporto-genere-errato');
     await h.act('tog', P(2)); await h.act('tog', P(9)); await h.snap('linea-3-uomini-4-donne');
     await h.act('start'); await h.tick(10000); await h.act('goal'); await pick(P(1)); await pick(P(9)); await h.tick(20000); await h.snap('meta2-hold');
 
     // ---- meta 3: difesa, pull, meta subita
-    await h.act('sellast'); await h.act('start'); await h.act('pull'); await pick(P(9)); await h.act('them'); await h.tick(20000); await h.snap('meta3-subita');
+    await h.click('[data-a="sellast"]:not([data-v])'); await h.act('start'); await h.act('pull'); await pick(P(9)); await h.act('them'); await h.tick(20000); await h.snap('meta3-subita');
     // ---- meta 4: errore, errore avversario, goal "non ricordo", annulla
     await sel([P(2), P(4), P(6), P(8), P(1), P(3), P(5)]); await h.act('start');
     await h.act('to'); await h.act('popt', 'tk:p'); await h.act('popt', 'tw:c'); await pick(P(4)); await h.act('to'); await h.act('goal'); await pick('unk'); await pick('unk'); await h.tick(20000); await h.snap('meta4-goal-non-ricordo');

@@ -154,3 +154,11 @@ button.stick.off,button.stick:disabled,button.big.pri.off,button.big.pri:disable
 :root[data-theme="dark"] .gpill[style*="var(--mu)"]{color:var(--bg)}
 /* foglio «Modalità campo» aperto dalla partita: gli interruttori allineati a sinistra come in Impostazioni (il foglio centra il testo) */
 .sheet .swr,.sheet .swl+.mu{text-align:left}
+/* ---- riga di voci separate da «·» (schede delle partite e degli eventi): ogni voce resta intera («16 mete», «⏱ 56:28») e, andando a capo,
+   il separatore non resta appeso: sta a sinistra di ogni voce e quello a inizio riga finisce fuori dal bordo (margine negativo + overflow) ---- */
+.gmt{display:block;overflow:hidden}
+.gmr{display:flex;flex-wrap:wrap;margin-left:-14px}
+.gmi{position:relative;padding-left:14px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gmi::before{content:"·";position:absolute;left:5px}
+/* tabella «Turnover per tipo»: i turnover sono dischi persi, il numero non va nel verde dei dati positivi */
+table.cmp.neu td b{color:var(--tx)}

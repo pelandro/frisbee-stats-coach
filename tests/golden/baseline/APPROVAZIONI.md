@@ -2866,3 +2866,138 @@
 **Motivo:** Audit UX/QA di tutti gli stati: «Annulla ultima azione» tra una meta e l'altra sopra l'elenco dei giocatori; plurali corretti (1 meta, 1 partita, 1 giocatore, 1 nome sistemato); scheda giocatore senza dati con nome e foto; etichetta accessibile «0 su 7 giocatori»
 - istantanee cambiate o nuove: 15/20
 - 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-11-10 · s1-base
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 20/41
+- 05_partita-creata, 06_linea-scelta, 10_meta1-goal-assist-sparo, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 16_meta5-goal-non-ricordo, 18_meta5-goal-di-nuovo, 19_conferma-fine, 20_partita-finita, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 41_backup
+
+## 2026-11-10 · s10-memoria-piena
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 9/12
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 05_salva-ora-non-riesce, 06_backup-ancora-possibile, 07_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 08_dati-piu-recenti-trovati, 09_tocco-fuori-non-chiude, 10_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 11_di-nuovo-dati-piu-recenti, 12_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-11-10 · s11-sincronizzazione
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 31/33
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-archivio-separato-nessun-foglio-partite-0-giocatori-0-online-luca-0, 21_elenco-account-su-questo-telefono, 22_passa-ad-anna-syin-partite-3-giocatori-11, 23_elenco-dopo-il-cambio, 26_togliere-i-dati-di-luca-dal-telefono, 27_dati-di-luca-tolti-0, 28_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 29_conflitto-avviso-1-roster-in-attesa-1, 30_conflitto-scelta, 31_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 32_unione-arrivata-su-E-giocatori-13, 33_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-11-10 · s12-avanzata
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 20/70
+- 05_partita-creata, 24_meta1-goal, 33_meta2-goal, 34_meta3-subita, 37_meta4-goal-semplice, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 53_meta5-goal-con-tipo, 54_partita-finita, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-11-10 · s13-cambio-modalita
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 9/16
+- 01_meta1-semplice, 02_dati-partita-semplice, 04_dati-partita-avanzata, 09_meta2-goal, 11_meta4-pronta-semplice, 13_meta5-break-semplice, 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-11-10 · s15-archivio-compresso
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 2/4
+- 01_salvato-ora, 02_partite-dopo-il-ricaricamento
+
+## 2026-11-10 · s16-formati-partita
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 12/19
+- 02_indoor-creata, 03_indoor-goal, 06_grass-campo-cambiato-creata, 08_personalizzata-creata, 10_personalizzata-goal, 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 17_evento-partita-creata, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-11-10 · s18-foto-sincronizzazione
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 1/1
+- 01_foto-inviata
+
+## 2026-11-10 · s20-continuous-play
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 3/8
+- 03_meta2-prossima-continuous, 07_dati-continuous, 08_evento-continuous-form
+
+## 2026-11-10 · s21-vento
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 4/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo
+
+## 2026-11-10 · s23-versione-piu-recente
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 4/4
+- 01_foglio-dati-piu-recenti, 02_controllo-aggiornamenti, 03_consultazione-con-avviso, 04_impostazioni-con-avviso
+
+## 2026-11-10 · s3-eventi-squadre-generali
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 23/67
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 20_partita-creata, 21_nuova-partita-annullata, 22_partita-conclusa, 23_partita-in-corso, 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale
+
+## 2026-11-10 · s4-esporta-importa
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 15/28
+- 01_backup-json, 02_partita-conclusa-beach, 03_pdf-dalla-partita, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 17_importa-piu-file, 23_start-senza-linea, 24_goal-1-0, 25_pari-1-1, 26_pareggio-non-termina
+
+## 2026-11-10 · s6-formato-vecchio
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 1/4
+- 01_home-migrata
+
+## 2026-11-10 · s7-half-e-tetto
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 19/20
+- 01_inizio, 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-11-10 · s8-salvataggio-file
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 7/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download, 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-11-10 · s9-copie-automatiche
+**Motivo:** Revisione prodotto: tra una meta e l'altra i timeout stanno sotto l'elenco dei giocatori e compare «Ultima linea in attacco/difesa»; righe dei dati di partite ed eventi a voci separate (niente «16 / mete» né separatori appesi); icona di «Salva» distinta da «Scarica»
+- istantanee cambiate o nuove: 11/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
+
+## 2026-11-10 · s2-mixed-live
+**Motivo:** Revisione prodotto: timeout sotto l'elenco dei giocatori tra una meta e l'altra, nuova proposta «Ultima linea in attacco/difesa» (lo scenario tocca esplicitamente «Stessa linea»), righe dei dati a voci separate, icona di «Salva»
+- istantanee cambiate o nuove: 47/86
+- 06_partita-mixed-creata, 07_aiuto, 08_inizia-meta-non-valido, 09_troppi-giocatori, 10_svuota-linea, 11_donne-al-completo, 12_donna-in-piu-bloccata, 13_linea-mixed-ok, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 36_meta4-goal, 53_modifica-chiusa, 55_meta4-eliminata, 56_partita-finita, 60_stat-base, 61_stat-avanzate, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_stat-linee-aperte, 72_stat-linee-terzetti, 73_vai-ai-recap, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, …
+
+## 2026-11-10 · s1-base
+**Motivo:** Tabella «Turnover per tipo»: numeri in colore neutro (classe neu), non nel verde dei dati positivi
+- istantanee cambiate o nuove: 6/41
+- 21_statistiche-riepilogo, 25_analisi-turnover, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 39_generali-riepilogo, 40_generali-analisi
+
+## 2026-11-10 · s10-memoria-piena
+**Motivo:** Tabella «Turnover per tipo»: numeri in colore neutro (classe neu), non nel verde dei dati positivi
+- istantanee cambiate o nuove: 1/12
+- 08_dati-piu-recenti-trovati
+
+## 2026-11-10 · s12-avanzata
+**Motivo:** Tabella «Turnover per tipo»: numeri in colore neutro (classe neu), non nel verde dei dati positivi
+- istantanee cambiate o nuove: 1/70
+- 55_riepilogo
+
+## 2026-11-10 · s15-archivio-compresso
+**Motivo:** Tabella «Turnover per tipo»: numeri in colore neutro (classe neu), non nel verde dei dati positivi
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-11-10 · s2-mixed-live
+**Motivo:** Tabella «Turnover per tipo»: numeri in colore neutro (classe neu), non nel verde dei dati positivi
+- istantanee cambiate o nuove: 2/86
+- 57_stat-riepilogo, 59_stat-analisi-turnover
+
+## 2026-11-10 · s3-eventi-squadre-generali
+**Motivo:** Tabella «Turnover per tipo»: numeri in colore neutro (classe neu), non nel verde dei dati positivi
+- istantanee cambiate o nuove: 1/67
+- 43_generali-riepilogo
+
+## 2026-11-10 · s4-esporta-importa
+**Motivo:** Tabella «Turnover per tipo»: numeri in colore neutro (classe neu), non nel verde dei dati positivi
+- istantanee cambiate o nuove: 2/28
+- 18_generali-dopo-import, 19_statistiche-dopo-import
+
+## 2026-11-10 · s6-formato-vecchio
+**Motivo:** Tabella «Turnover per tipo»: numeri in colore neutro (classe neu), non nel verde dei dati positivi
+- istantanee cambiate o nuove: 2/4
+- 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-11-10 · s10-memoria-piena
+**Motivo:** Scenario reso stabile: dopo ogni ricaricamento un ridisegno all'ora finta dell'istantanea, così il cronometro non dipende dai millisecondi reali (prima 23 oppure 24 secondi secondo la macchina)
+- istantanee cambiate o nuove: 2/12
+- 08_dati-piu-recenti-trovati, 11_di-nuovo-dati-piu-recenti

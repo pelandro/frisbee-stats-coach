@@ -11,7 +11,7 @@ import {applyEv, defDay, evTarget, livG} from './08-vista-home.js';
 import {textExport} from './12-vista-statistiche.js';
 import {edmInert, menuClose, menuToggle, swClose, swToggle} from './14-scorrimento-menu.js';
 import {cfmRun, mkCfm} from './15-conferme-selettori.js';
-import {curCat, startLine} from './16-aggregati-linee.js';
+import {curCat, pointLine} from './16-aggregati-linee.js';
 import {GRP} from './19-vista-generali.js';
 import {toast, toastHide} from './21-avvisi.js';
 import {copyRep, pdfDownload} from './22-esporta-pdf.js';
@@ -183,7 +183,7 @@ document.addEventListener('click',ev=>{
  else if(g){
   if(a==='tog'){if(g.sel.includes(v))g.sel=g.sel.filter(i=>i!==v);else if(g.sel.length>=(g.maxp||5))UI.msg='Massimo '+(g.maxp||5)+' giocatori in campo';else{const gf=genFull(g),gn=gOf(v);if(gn&&gf[gn]){UI.msg=gn==='M'?'Hai già '+gf.wm+' uomini: toglierne uno per sceglierne un altro':'Hai già '+gf.wf+' donne: toglierne una per sceglierne un’altra';toast(UI.msg,{why:true})}else g.sel.push(v)}}
   else if(a==='zone'){if(g.cur)g.cur.z=(v==='z')}
-  else if(a==='sellast'){const lp=g.points[g.points.length-1];if(lp&&!g.cur){UI.SELFX=true;g.sel=(lp.field&&lp.field.length?lp.field:startLine(lp)).filter(id=>g.roster.some(p=>p.id===id)).slice(0,g.maxp||5)}}
+  else if(a==='sellast'){const lp=g.points[v!=null&&v!==''&&g.points[+v]?+v:g.points.length-1];if(lp&&!g.cur){UI.SELFX=true;g.sel=pointLine(g,lp).slice(0,g.maxp||5)}}   /* senza valore: la meta precedente; con l'indice: quella meta (ultima linea in attacco o in difesa) */
   else if(a==='selclr'){if(!g.cur)g.sel=[]}
   else if(a==='maj'){if(!majLocked(g))g.mj=g.mj===v?null:v}
   else if(a==='typ'){if(!g.points.length)g.ov=v}

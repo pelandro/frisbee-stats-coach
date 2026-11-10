@@ -16,7 +16,9 @@ const idle = async h => {
 };
 const flush = h => h.page.evaluate(async () => { await archFlush(); await archIdle(); });
 const info = h => h.page.evaluate(() => `cur-${ARCH.cur ? ARCH.cur.roster + 'g' + ARCH.cur.games + (ARCH.cur.lok ? '-lok' : '-NOlok') : '-'}-copie-${ARCH.snaps.map(s => s.kind).sort().join('+') || 'nessuna'}`);
-const reload = async h => { await flush(h); await h.harvest(); await h.page.reload(); await h.tick(200); await idle(h); await h.tick(100); };
+// ridisegno finale: il cronometro della partita in corso (arrotondato al secondo) altrimenti resta quello del primo disegno dopo il ricaricamento, che cade a pochi
+// millisecondi reali da un confine (…,5 s) e usciva una volta 24:00:23 e una volta 24:00:24; così vale l'ora finta dell'istantanea, che è sempre la stessa
+const reload = async h => { await flush(h); await h.harvest(); await h.page.reload(); await h.tick(200); await idle(h); await h.tick(100); await h.page.evaluate(() => render()); };
 const fillUp = h => h.page.evaluate(() => { Storage.prototype.setItem = function () { throw new DOMException('QuotaExceededError', 'QuotaExceededError'); }; });
 const addPlayer = async (h, n) => { await h.act('tab', 'team'); await h.set('#np', n); await h.act('add'); };
 
