@@ -1,4 +1,4 @@
 Ramo generato da tools/publish-pages.mjs: non modificarlo a mano.
 Contiene l'app pronta da servire (site/) e la configurazione per Cloudflare Workers (wrangler.jsonc).
 
-Ultima pubblicazione: versione 3bf095d17050 (n. 148), dal commit 74d412a.
+Ultima pubblicazione: versione a0ccad967ee7 (n. 149), dal commit 891391e.

@@ -14,6 +14,8 @@ export const aggP=nc=>agg(nc,incP());
 export function agg(nc,L0){const ids={},roster=[],L=L0||inc();L.forEach(g=>g.roster.forEach(p=>{if(!ids[p.id]){ids[p.id]=1;roster.push({id:p.id,name:p.name,num:p.num,gen:(S.roster.find(x=>x.id===p.id)||p).gen||null})}}));return{name:'Statistiche generali',cat:curCat(),gm:L.map(x=>fv(x)),roster,points:[].concat(...L.map(g=>fv(g,nc).points)),cur:null,tos:[].concat(...L.map(g=>fv(g,nc).tos)),tmax:L.reduce((s,g)=>s+g.tmax,0)}}
 function conns(){const m={};inc().forEach(g=>allPts(fv(g)).forEach(p=>p.events.forEach(e=>{if(e.t==='goal'&&e.a&&e.s&&e.a!=='unk'&&e.s!=='unk'&&e.a!==e.s){const ks=[e.a,e.s].sort(),k=ks.join('|'),o=m[k]||(m[k]={a:ks[0],b:ks[1],ab:0,ba:0});if(e.a===o.a)o.ab++;else o.ba++}})));return Object.values(m).map(o=>(o.n=o.ab+o.ba,o)).sort((x,y)=>y.n-x.n||Math.max(y.ab,y.ba)-Math.max(x.ab,x.ba))}
 export function startLine(p){const sub=new Set(),old=new Set();p.events.forEach(e=>{if(e.t==='inj'){sub.add(e.i);old.add(e.o)}});return p.players.filter(id=>!sub.has(id)||old.has(id))}
+export const pointLine=(g,p)=>(p.field&&p.field.length?p.field:startLine(p)).filter(id=>g.roster.some(x=>x.id===id));
+export function lastLineOf(g,st){for(let k=g.points.length-1;k>=0;k--)if(g.points[k].type===st){const l=pointLine(g,g.points[k]);return l.length?{i:k,line:l}:null}return null}
 const cmb=(a,k)=>k===0?[[]]:a.length<k?[]:cmb(a.slice(1),k-1).map(c=>[a[0]].concat(c)).concat(cmb(a.slice(1),k));
 const lnK=p=>startLine(p).length<=5?3:4;
 export const lnMin=(b,mode)=>Math.max(mode==='t'?3:2,Math.ceil((b.gm?b.gm.filter(x=>x.points.some(isEnd)).length:1)*.6));
