@@ -1,9 +1,13 @@
-// Prova della barra delle schede con gesti veri (Chromium): tocco, «premi e trascina» (js/31a-barra-schede.js), interruzione, movimento ridotto.
-// Il mouse e il tocco passano dagli eventi del puntatore, come su iPhone. Uso: node tests/barra/run.mjs
-import { chromium, devices } from 'playwright';
+// Prova della barra delle schede con gesti veri: tocco, «premi e trascina» (js/31a-barra-schede.js), interruzione, movimento ridotto.
+// Il mouse e il tocco passano dagli eventi del puntatore, come su iPhone. Uso: node tests/barra/run.mjs   (FSC_ENGINE=webkit per il motore di Safari)
+// Tocco: con Chromium tocchi veri via CDP; con WebKit (niente CDP) eventi del puntatore di tipo «touch» sul punto toccato, più il click che il browser
+// manda dopo un tocco semplice: la barra ascolta proprio quegli eventi, quindi si prova la stessa logica (ma non il riconoscimento dei gesti di iOS).
+import { devices } from 'playwright';
+import { engine, ENGINE, isWebKit } from '../helpers/motore.mjs';
 import { startServer } from '../../tools/serve.mjs';
 
-const srv = await startServer(0), browser = await chromium.launch();
+const srv = await startServer(0), browser = await engine.launch();
+console.log(`Motore: ${ENGINE}`);
 let bad = 0, n = 0;
 const ok = (name, cond, detail = '') => { n++; if (cond) console.log(`  ✓ ${name}`); else { bad++; console.log(`  ✗ ${name}${detail ? ' — ' + detail : ''}`); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -18,12 +22,21 @@ async function suite(label, opts) {
   const [c0, c1, c2, c3] = [await center(0), await center(1), await center(2), await center(3)];
   const near = (a, b) => Math.abs(a - b) < 4;
   // gesti: con il mouse o con il tocco (CDP), stessa interfaccia
-  const cdp = opts.touch ? await ctx.newCDPSession(page) : null;
-  const T = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' || type === 'touchCancel' ? [] : [{ x, y, id: 1 }] });
+  const cdp = opts.touch && !isWebKit ? await ctx.newCDPSession(page) : null;
+  const TW = (type, x, y) => page.evaluate(([type, x, y]) => {   // WebKit: tocco come eventi del puntatore (vedi in cima)
+    const P = window.__tp || (window.__tp = {}), name = { touchStart: 'pointerdown', touchMove: 'pointermove', touchEnd: 'pointerup', touchCancel: 'pointercancel' }[type];
+    if (type === 'touchStart') { P.el = document.elementFromPoint(x, y); P.x0 = x; P.y0 = y; P.moved = false; }
+    if (x != null) { P.x = x; P.y = y; if (Math.hypot(x - P.x0, y - P.y0) > 2) P.moved = true; }
+    if (!P.el) return;
+    P.el.dispatchEvent(new PointerEvent(name, { bubbles: true, cancelable: true, composed: true, pointerId: 1, isPrimary: true, pointerType: 'touch', clientX: P.x, clientY: P.y, button: 0, buttons: type === 'touchEnd' || type === 'touchCancel' ? 0 : 1 }));
+    if (type === 'touchEnd') { const t = document.elementFromPoint(P.x, P.y); if (t) t.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: P.x, clientY: P.y })); }
+  }, [type, x, y]);
+  const T = (type, x, y) => isWebKit ? TW(type, x, y) : cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' || type === 'touchCancel' ? [] : [{ x, y, id: 1 }] });
   const down = (p) => opts.touch ? T('touchStart', p.x, p.y) : (page.mouse.move(p.x, p.y).then(() => page.mouse.down()));
   const moveTo = async (p, steps = 8) => { for (let k = 1; k <= steps; k++) { if (opts.touch) await T('touchMove', p.from.x + (p.x - p.from.x) * k / steps, p.y); else await page.mouse.move(p.from.x + (p.x - p.from.x) * k / steps, p.y); await sleep(14); } };
   const up = () => opts.touch ? T('touchEnd') : page.mouse.up();
-  const cancel = () => opts.touch ? T('touchCancel') : page.dispatchEvent('#tabs', 'pointercancel', { pointerId: 1, isPrimary: true });
+  // mouse: dopo l'interruzione il tasto va rilasciato (un mouse vero non può premere di nuovo senza rilasciare; WebKit, come dice la specifica, non manderebbe un secondo pointerdown)
+  const cancel = async () => { if (opts.touch) return T('touchCancel'); await page.dispatchEvent('#tabs', 'pointercancel', { pointerId: 1, isPrimary: true }); await sleep(100); await page.mouse.up(); };
   const drag = async (from, to, steps) => { await down(from); await moveTo({ ...to, from }, steps); };
 
   await drag(c0, c2, 10); await sleep(500);
@@ -60,5 +73,5 @@ await suite('tocco (come iPhone)', { touch: true, ctx: { reducedMotion: 'no-pref
 await suite('tocco con «Riduci movimento»', { touch: true, rm: true, ctx: { reducedMotion: 'reduce' } });
 
 await browser.close(); await new Promise(r => srv.server.close(r));
-console.log(bad ? `\n✗ ${bad} controlli falliti su ${n}` : `\n✓ Barra delle schede: ${n} controlli superati`);
+console.log(bad ? `\n✗ ${bad} controlli falliti su ${n} (${ENGINE})` : `\n✓ Barra delle schede: ${n} controlli superati (${ENGINE})`);
 process.exit(bad ? 1 : 0);

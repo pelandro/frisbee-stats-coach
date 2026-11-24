@@ -15,13 +15,13 @@ const steps = [
   ...(target === 'app' ? [['Stili: classi riusate con significati diversi tra fogli', ['node', 'tools/lint-css.mjs']]] : []),
   ['Test unitari (logica e statistiche)', ['node', '--test', 'tests/unit/**/*.test.mjs']],
   ['Golden master (comportamento dell\'interfaccia)', ['node', 'tests/golden/run.mjs', ...extra]],
-  ...(target === 'app' ? [['Schema SQL dell\'archivio online (Postgres vero in-process)', ['node', 'tests/sql/run.mjs']], ['Sicurezza (iniezione di HTML, Content-Security-Policy)', ['node', 'tests/security/run.mjs']], ['PWA (offline, installabilità, aggiornamento)', ['node', 'tests/pwa/run.mjs']], ['Barra delle schede (tocco e trascinamento, gesti veri)', ['node', 'tests/barra/run.mjs']], ['Vetro liquido (livelli, rifrazione, allineamento della lente)', ['node', 'tests/vetro/run.mjs']], ['Accessibilità (contrasto, testo grande, Modalità campo)', ['node', 'tests/accessibilita/run.mjs']]] : []),
+  ...(target === 'app' ? [['Schema SQL dell\'archivio online (Postgres vero in-process)', ['node', 'tests/sql/run.mjs']], ['Sicurezza (iniezione di HTML, Content-Security-Policy)', ['node', 'tests/security/run.mjs']], ['PWA (offline, installabilità, aggiornamento)', ['node', 'tests/pwa/run.mjs']], ['iPhone su WebKit (vetro, barra, Safe Area, pannelli, scorrimento)', ['node', 'tests/iphone/run.mjs'], { FSC_ENGINE: 'webkit' }], ['Barra delle schede su WebKit (tocco e trascinamento)', ['node', 'tests/barra/run.mjs'], { FSC_ENGINE: 'webkit' }], ['Barra delle schede (tocco e trascinamento, gesti veri)', ['node', 'tests/barra/run.mjs']], ['Vetro liquido (livelli, rifrazione, allineamento della lente)', ['node', 'tests/vetro/run.mjs']], ['Accessibilità (contrasto, testo grande, Modalità campo)', ['node', 'tests/accessibilita/run.mjs']]] : []),
   ...(quick ? [] : [['Test visivi (aspetto)', ['node', 'tests/visual/run.mjs', ...extra]]])
 ];
 let bad = 0; const t0 = Date.now();
-for (const [name, cmd] of steps) {
+for (const [name, cmd, env] of steps) {
   console.log(`\n━━━ ${name} ━━━`);
-  const r = spawnSync(cmd[0], cmd.slice(1), { cwd: ROOT, stdio: 'inherit', env: process.env });
+  const r = spawnSync(cmd[0], cmd.slice(1), { cwd: ROOT, stdio: 'inherit', env: { ...process.env, ...(env || {}) } });   // env: per esempio FSC_ENGINE=webkit (motore di Safari)
   if (r.status !== 0) { bad++; console.log(`✗ FALLITO: ${name}`); }
 }
 console.log(`\n${bad ? `✗ ${bad} gruppo/i di test falliti` : '✓ Tutti i test sono passati'} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);

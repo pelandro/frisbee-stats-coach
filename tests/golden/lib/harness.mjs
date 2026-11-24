@@ -4,7 +4,7 @@
 // - movimento ridotto (nessuna animazione CSS)
 // - cattura dei file che l'app salva (PDF, backup)
 // - registro delle azioni (data-a) toccate, per misurare la copertura
-import { chromium } from 'playwright';
+import { engine } from '../../helpers/motore.mjs';
 import { startServer } from '../../../tools/serve.mjs';
 import { debugTransform } from '../../../tools/instrument.mjs';
 
@@ -15,7 +15,7 @@ let shared = null;
 export async function boot() {
   if (shared) return shared;
   const srv = await startServer(0, undefined, { instrument: debugTransform });   // l'app a moduli espone i suoi nomi alla pagina solo qui (tools/instrument.mjs)
-  const browser = await chromium.launch();
+  const browser = await engine.launch();
   shared = { srv, browser };
   return shared;
 }

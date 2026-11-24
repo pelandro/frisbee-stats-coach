@@ -108,16 +108,16 @@ button.xs{font-weight:500}
 /* ---- campi di testo ---- */
 input,select{border-radius:16px;border:0;background:var(--card2)}
 
-/* ---- barra delle schede: pillola scura in vetro liquido, scheda attiva in verde ----
-   Le variabili del vetro sono ridefinite SOLO dentro .tabs: così anche il vetro solido, «riduci trasparenza» e il contrasto alto
-   (che leggono --lg-solid / --glass / --glass2) restano scuri con testo chiaro, senza regole in più. */
-.tabs{--glass:rgba(18,19,24,.78);--glass2:#16181d;--lg-solid:#16181d;--lg-solid-edge:rgba(255,255,255,.16);--g-sheen:none;
- --lg-spec:.38;--lg-chroma-cool:rgba(120,170,255,.24);--lg-chroma-warm:rgba(255,130,190,.2);   /* riflessi e frange come nel tema scuro: il fondo della barra è scuro anche col tema chiaro */
- --pill:var(--acf);--pill-up:var(--acf);--pill-rim:rgba(255,255,255,.28)}
-.tabs button{color:rgba(255,255,255,.66)}
-.tabs button.act{color:var(--acx)}
-.tabs.tbdrag button.hv{color:var(--acx)}
-#tpill{box-shadow:0 6px 16px rgba(var(--acr),.4)}
+/* ---- barra delle schede: vetro che si adatta al tema, come la tab bar di iOS ----
+   Il materiale è quello di css/05 e css/12 (chiaro col tema chiaro, scuro con lo scuro: niente barra scura fissa).
+   Scheda attiva: capsula di vetro discreta (--pill) e colore d'accento solo su icona ed etichetta (HIG «Tab bars»: «Specify tints for selected and unselected items»);
+   le altre schede in grigio etichetta. Niente alone colorato sotto la capsula. */
+.tabs{--tab-ink:#3a3b41}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs{--tab-ink:rgba(255,255,255,.8)}}
+:root[data-theme="dark"] .tabs{--tab-ink:rgba(255,255,255,.8)}
+.tabs button{color:var(--tab-ink)}
+.tabs button.act,.tabs.tbdrag button.hv{color:var(--ac-tx)}
+.tabs button.act span{font-weight:650}
 
 /* ---- passaggio del puntatore (iPad con trackpad, computer): un leggero cambio di luminosità, solo dove l'hover esiste ---- */
 @media (hover:hover){

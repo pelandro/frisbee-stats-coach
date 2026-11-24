@@ -1,0 +1,35 @@
+# Prove automatiche sulle pull request (e a mano da Actions → «Prove» → Run workflow).
+# WebKit (il motore di Safari) è il riferimento per l'esperienza iPhone; Chromium resta come controllo (golden, PWA, vetro con rifrazione).
+# Attenzione: Playwright WebKit su Linux NON è Safari su iPhone (niente iOS, niente GPU: la sfocatura backdrop-filter non viene disegnata),
+# quindi queste prove verificano geometria, comportamento, Safe Area simulata e regole CSS, non la resa del vetro: quella va vista su un iPhone vero.
+# I test visivi (confronto di immagini) non girano qui: le loro baseline dipendono dalla macchina che le ha generate.
+name: Prove
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prove-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Browser di Playwright (WebKit e Chromium) con le librerie di sistema
+        run: npx playwright install --with-deps webkit chromium
+      - name: iPhone su WebKit (priorità)
+        run: npm run -s test:webkit
+      - name: Suite rapida (lint, unitari, golden, SQL, sicurezza, PWA, barra, vetro, accessibilità, WebKit)
+        run: npm run -s test:quick

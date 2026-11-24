@@ -158,3 +158,12 @@ html[data-lg="solid"] :is(button.back,.row>button.back,.hdr button.back,#nb .nbb
  .tabs,.sheet,#toast,.ctxm,.vbar .segc,.moreb.on,.card .moreb.on,button.stick:disabled,button.stick.off{background:var(--lg-solid);box-shadow:0 0 0 1px var(--lg-solid-edge),var(--g-sh)}
  .tabs::before,.tabs::after,#toast::after,.ctxm::after{display:none}
 }
+
+/* ---- bordo di scorrimento in basso (scroll edge effect) ----
+   La barra delle schede galleggia sul contenuto: dietro di lei il contenuto sfuma verso il fondo della pagina, così barra e contenuto restano separati
+   (HIG «Scroll views»: «Only use a scroll edge effect when a scroll view is behind floating interface elements»). Solo un gradiente, nessuna sfocatura in più:
+   un altro backdrop-filter a tutta larghezza costerebbe a ogni fotogramma di scorrimento. Sta SOTTO i pulsanti fissi (z-index 5–7) e non riceve tocchi. */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:4;pointer-events:none;
+ background:linear-gradient(to top,color-mix(in srgb,var(--bg) 78%,transparent),color-mix(in srgb,var(--bg) 40%,transparent) 45%,transparent)}
+body:has(#tabs[style*="none"])::after,:root[data-hc="1"] body::after{display:none}
+@media print{body::after{display:none}}

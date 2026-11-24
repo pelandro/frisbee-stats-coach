@@ -58,7 +58,7 @@ Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla pri
 - [ ] Con **Riduci movimento** attivo (Impostazioni iOS → Accessibilità → Movimento) niente rimbalzo né allungamento, ma il trascinamento funziona
 
 ## Vetro liquido: barra delle schede, pannelli, avviso, menu, intestazioni, controlli e pulsanti principali (iPhone **e** Android)
-Safari/WebKit e i telefoni veri **non si possono provare dall'ambiente di sviluppo**: il livello «css» (iPhone) è stato solo approssimato in Chromium. Va visto a occhio.
+Il comportamento e la geometria ora si provano con **Playwright WebKit** (`npm run test:iphone`), ma la **resa del vetro no**: WebKit su Linux non disegna la sfocatura, e non è Safari su iPhone. Il livello «css» è stato visto solo in Chromium. Va visto a occhio.
 - [ ] **iPhone:** la barra sembra vetro: il contenuto dietro (liste, tabelle, grafici scorrendo) si vede **sfocato e più saturo**, con un filo di luce sul bordo alto e sulle curve, un leggero bagliore in alto a sinistra e un'ombra morbida; scorrendo la pagina niente scatti né sfarfallii
 - [ ] **iPhone:** nessun alone, bordo spezzato o rettangolo diverso attorno alla barra; le icone e le scritte restano leggibili sia su fondo chiaro sia su fondo scuro dietro la barra
 - [ ] **iPhone:** tema chiaro e scuro (Impostazioni iOS → Schermo) e **slider «Effetto vetro»** in Impostazioni: la barra cambia di conseguenza
@@ -76,6 +76,19 @@ Safari/WebKit e i telefoni veri **non si possono provare dall'ambiente di svilup
 - [ ] **Interruttore «Statistiche avanzate»** in Dettagli (acceso/spento, anche con contrasto alto) e **pulsanti principali** («Crea partita», «Goal», «Pull»): riflesso in alto a sinistra e filo luminoso, stessi colori e stesse misure di prima; i pulsanti disattivati restano come prima
 - [ ] **Tabelle, statistiche, grafici e righe** NON sono cambiati e restano leggibili
 - [ ] **Aiuto per le prove:** aggiungendo all'indirizzo `?vetro=css`, `?vetro=refract` o `?vetro=solid` si forza un livello (in Safari `refract` viene ignorato); la versione dell'app è in Impostazioni → Salvataggio
+
+### Liquid Glass più vicino a iOS (barra adattiva, bordi di scorrimento) — da vedere su iPhone vero
+- [ ] **Barra delle schede in tema chiaro:** è **vetro chiaro** (non più la pillola scura); la scheda attiva ha icona e scritta **verdi** su una capsula grigia trasparente, senza alone verde; le altre sono grigio scuro e si leggono bene, anche sopra carte colorate o foto che scorrono sotto
+- [ ] **Barra in tema scuro:** vetro scuro, scritte bianche attenuate, attiva in verde chiaro; nessun bordo bianco troppo acceso
+- [ ] **Sfocatura vera:** in Safari e nell'app installata, scorrendo una lista il contenuto dietro la barra, il foglio dal basso e l'intestazione si vede **sfocato** (nelle prove automatiche non si può vedere)
+- [ ] **Bordo basso:** scorrendo, il contenuto sfuma prima di arrivare sotto la barra (fascia di circa 90 px più l'indicatore Home); non copre testi utili quando si è in fondo alla pagina e non blocca i tocchi; con contrasto alto non c'è
+- [ ] **Intestazioni ferme in alto** (Statistiche, Squadra…): il contenuto che passa sotto si legge come «sotto», senza testo sovrapposto leggibile a metà
+- [ ] **Safari con barra degli indirizzi visibile e nascosta** (scorrendo): la barra delle schede resta sopra l'indicatore Home e non salta; con la barra di Safari in basso non si sovrappongono
+- [ ] **App installata (Aggiungi a Home):** in alto la barra di stato non copre il titolo (l'app usa lo stile «default»: si suppone che il contenuto parta sotto la barra di stato; se così non fosse, dimmelo); in basso stessa distanza dall'indicatore Home
+- [ ] **Tastiera aperta** (nome giocatore, note): la barra delle schede non resta a metà schermo sopra la tastiera e il campo resta visibile
+- [ ] **Orizzontale** (tacca a sinistra e a destra): barra e contenuto dentro i margini, nessun angolo tagliato; tornando in verticale tutto torna al suo posto
+- [ ] **Riduci trasparenza / Aumenta contrasto / Riduci movimento** di iOS: barra piena e leggibile, niente animazioni di passaggio fra schede
+- [ ] **Fluidità** su un iPhone non recente: scorrimento lungo in Statistiche → Dettagli senza scatti con barra e bordi sfumati
 
 ## Moduli ES (Fase 7) — da fare con la versione nuova (versione `a43ae570`), prima di considerarla definitiva
 Chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Serve un backup recente (**Scarica backup**) prima di cominciare. Non togliere l'icona dalla Home: cancellerebbe i dati.
