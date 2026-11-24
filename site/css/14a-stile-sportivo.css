@@ -78,13 +78,12 @@ button.xs{font-weight:500}
 
 input,select{border-radius:16px;border:0;background:var(--card2)}
 
-.tabs{--glass:rgba(18,19,24,.78);--glass2:#16181d;--lg-solid:#16181d;--lg-solid-edge:rgba(255,255,255,.16);--g-sheen:none;
- --lg-spec:.38;--lg-chroma-cool:rgba(120,170,255,.24);--lg-chroma-warm:rgba(255,130,190,.2);   
- --pill:var(--acf);--pill-up:var(--acf);--pill-rim:rgba(255,255,255,.28)}
-.tabs button{color:rgba(255,255,255,.66)}
-.tabs button.act{color:var(--acx)}
-.tabs.tbdrag button.hv{color:var(--acx)}
-#tpill{box-shadow:0 6px 16px rgba(var(--acr),.4)}
+.tabs{--tab-ink:#3a3b41}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs{--tab-ink:rgba(255,255,255,.8)}}
+:root[data-theme="dark"] .tabs{--tab-ink:rgba(255,255,255,.8)}
+.tabs button{color:var(--tab-ink)}
+.tabs button.act,.tabs.tbdrag button.hv{color:var(--ac-tx)}
+.tabs button.act span{font-weight:650}
 
 @media (hover:hover){
  button:not(:disabled):not(.off):hover,.gc:hover,.pinl:hover,.li:hover,.card[data-a]:hover{filter:brightness(.965)}
