@@ -33,13 +33,13 @@ function check(h, step) {
   }
   if (view.name === 'live' && !view.modal && model.phase !== 'finished') {
     // e al contrario: le azioni di gioco della PWA ci sono tutte nella vista nativa
-    const mine = new Set(actionsOfModel(model).map(key).concat(actionsIn(model.recap).map(key), model.setup ? actionsIn(model.setup.mixed).map(key) : []));
+    const mine = new Set(actionsOfModel(model).map(key).concat(actionsIn(model.recap).map(key), model.setup ? actionsIn(model.setup.mixed).map(key) : [], model.point ? actionsIn(model.point.panel).map(key) : [], actionsIn(view.notices).map(key)));
     const players = model.setup ? model.setup.sections.flatMap(s => s.players.map(p => 'tog|' + p.id + '||')) : [];
     players.forEach(p => mine.add(p));
-    const elsewhere = new Set(['back', 'fldm', 'help', 'tab', 'copy', 'rep', 'zone', 'menu', 'savenow', 'svd', 'ed']);
+    const elsewhere = new Set(['back', 'fldm', 'help', 'tab', 'menu', 'ed']);   // comandi di intestazione e menu: in SwiftUI stanno nella barra
     for (const k of screen.keys()) {
       const a = k.split('|')[0];
-      if (!elsewhere.has(a) && !a.startsWith('av_')) assert.ok(mine.has(k), `${step}: manca nella vista nativa l'azione ${k}`);
+      if (!elsewhere.has(a) && a !== 'av_f') assert.ok(mine.has(k), `${step}: manca nella vista nativa l'azione ${k}`);
     }
   }
   return view;
@@ -90,6 +90,32 @@ for (const mixed of [false, true]) {
     assert.deepEqual(h.errors, []);
   });
 }
+
+test('registrazione avanzata: campo come dati, tocco per frazioni, stesse azioni della PWA', async () => {
+  const h = await createEngine();
+  await h.act('tab', 'team'); for (const n of names) { await h.set('#np', n); await h.act('add'); }
+  await h.act('tab', 'home'); await h.act('newg'); await h.act('nfm', 'grass'); await h.act('nfr', 'a'); await h.act('nfc'); await h.tick(1000);
+  const I = await h.ids();
+  for (const id of I.slice(0, 7)) await h.act('tog', id);
+  await h.act('typ', 'O'); await h.act('start'); await h.tick(1000);
+  let v = check(h, 'campo vuoto');
+  assert.ok(v.live.point.advanced && v.live.point.field, 'c\'è il campo');
+  await h.field(0.3, 0.5); await h.act('av_p', I[0]); v = check(h, 'primo portatore');
+  await h.field(0.6, 0.4); v = check(h, 'mirino');
+  const t = v.live.point.field.target;
+  assert.ok(Math.abs(t.x - 0.6) < 0.002 && Math.abs(t.y - 0.4) < 0.002, 'il mirino torna dove si è toccato: ' + JSON.stringify(t));
+  await h.act('av_p', I[1]); v = check(h, 'dopo il passaggio');
+  assert.equal((await h.state()).games[0].cur.events.filter(e => e.t === 'ps').length, 1);
+  assert.equal(v.live.point.field.passes.length, 1);
+  assert.deepEqual(h.errors, []);
+});
+
+test('avvisi sui dati: compaiono anche sulle viste su misura', async () => {
+  const h = await createEngine({ storageFails: true });
+  await h.act('tab', 'team'); await h.set('#np', 'Anna'); await h.act('add'); await h.act('tab', 'home'); await h.tick(20000);
+  const v = h.call('view');
+  assert.equal(v.name, 'home'); assert.ok(v.notices.length, 'l\'avviso di salvataggio non riuscito deve arrivare');
+});
 
 test('schermate in blocchi: ogni tasto e campo della PWA arriva alla vista nativa', async () => {
   const h = await createEngine();

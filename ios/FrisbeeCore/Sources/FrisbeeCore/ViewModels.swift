@@ -8,6 +8,7 @@ public struct ViewSnapshot: Decodable, Equatable {
     public let form: Bool
     public let modal: Modal?
     public let blocks: [Block]
+    public let notices: [Block]?
     public let home: HomeModel?
     public let live: LiveModel?
 }
@@ -164,14 +165,31 @@ public struct LiveModel: Decodable, Equatable {
         public let turnovers: Int
         public let action: ActionItem
     }
+    public struct Spot: Decodable, Equatable { public let x: Double; public let y: Double }
+    public struct Pass: Decodable, Equatable { public let from: Spot; public let to: Spot }
+    /// Il campo della registrazione avanzata, in frazioni 0…1 dello schermo.
+    public struct Field: Decodable, Equatable {
+        public let orientation: String     // r | l | u | d
+        public let length: Double
+        public let width: Double
+        public let endZone: Double
+        public let passes: [Pass]
+        public let pending: Pass?
+        public let disc: Spot?
+        public let start: Spot?
+        public let target: Spot?
+        public let targetScores: Bool
+    }
     public struct Point: Decodable, Equatable {
         public let number: Int
         public let type: String
         public let possession: String  // pull | us | them
         public let turnovers: Int
         public let advanced: Bool
+        public let field: Field?
+        public let panel: [Block]
         public let zone: String
-        public let zoneOn: Bool
+        public let zoneButtons: [ActionItem]
         public let pull: ActionItem?
         public let main: [ActionItem]
         public let extra: [ActionItem]

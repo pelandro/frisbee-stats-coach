@@ -6,9 +6,12 @@ import { DOMParserShim } from './minidom.js';
 import { screenBlocks } from './views/document.js';
 import { home } from './views/home.js';
 import { live } from './views/live.js';
+import { spaceNote } from '../../../app/js/34-persistenza-cloud.js';
+import { syConfNote } from '../../../app/js/36b-sync-pannelli.js';
+import { svAlerts } from '../../../app/js/34-persistenza-cloud.js';
 import { repDoc } from '../../../app/js/20-report.js';
 import { S, UI, SYS } from '../../../app/js/00a-stato.js';
-import { DRAFT } from '../../../app/js/26-filtri.js';
+import { DRAFT, OPEN } from '../../../app/js/26-filtri.js';
 import { init02a } from '../../../app/js/02a-archivio-base.js';
 import { init02b, archFlush } from '../../../app/js/02b-archivio-copie.js';
 import { init03, IMG_OK } from '../../../app/js/03-stato-dati.js';
@@ -106,10 +109,19 @@ const api = {
   /* ciò che SwiftUI disegna: una vista su misura (home, live) più l'eventuale pannello aperto, oppure la schermata in blocchi */
   view() {
     const g = S.gid ? gameOf() : null;
-    const name = UI.PLY || S.nf || UI.ED !== null ? 'document' : g ? (S.tab === 'stats' || g.tend ? 'document' : 'live') : S.tab === 'home' ? 'home' : 'document';
+    /* le sezioni aperte nella PWA (nuovo evento, modifica evento) non hanno ancora una vista su misura */
+    const homeForm = !g && S.tab === 'home' && (OPEN.evnew || OPEN.evset);
+    const name = UI.PLY || S.nf || UI.ED !== null || homeForm ? 'document' : g ? (S.tab === 'stats' || g.tend ? 'document' : 'live') : S.tab === 'home' ? 'home' : 'document';
     const screen = screenBlocks(screenHtml());
-    return { name, tab: S.tab, inGame: !!g, form: !!S.nf, modal: screen.modal, blocks: name === 'document' ? screen.blocks : [],
-      home: name === 'home' ? home() : null, live: name === 'live' ? live() : null };
+    /* i campi mostrano ciò che è stato scritto e non ancora usato (bozze), come la PWA dopo un ridisegno */
+    const drafts = list => list.forEach(b => { if (b.t === 'field' && Object.prototype.hasOwnProperty.call(DRAFT, b.id)) b.value = DRAFT[b.id]; else if (b.t === 'card') drafts(b.blocks); });
+    drafts(screen.blocks); if (screen.modal) drafts(screen.modal.blocks);
+    return {
+      name, tab: S.tab, inGame: !!g, form: !!S.nf, modal: screen.modal, blocks: name === 'document' ? screen.blocks : [],
+      /* avvisi sui dati (salvataggio non riuscito, spazio, conflitti): nella vista a blocchi ci sono già, qui servono alle viste su misura */
+      notices: name === 'document' ? [] : screenBlocks(svAlerts(false) + spaceNote() + syConfNote()).blocks,
+      home: name === 'home' ? home() : null, live: name === 'live' ? live() : null
+    };
   },
   report({ id }) { return repDoc(id); },   /* il testo del report (stessa funzione del PDF) */
   drain() { return { events: events.splice(0), nextTimer: nextTimer() }; }
