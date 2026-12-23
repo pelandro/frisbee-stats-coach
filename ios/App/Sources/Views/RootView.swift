@@ -91,12 +91,18 @@ private struct ScreenView: View {
                     .frame(maxWidth: 720)
                     .frame(maxWidth: .infinity)
                 }
+                .scrollDismissesKeyboard(.interactively)
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(view.header == nil ? .automatic : .inline)
         .toolbar {
+            // la tastiera si chiude anche con un tasto: copre la barra delle schede
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Fine") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+            }
             if view.header != nil {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button { model.act("back") } label: { Label("Partite", systemImage: "chevron.left") }
@@ -152,6 +158,7 @@ private struct ModalView: View {
                 }
                 .padding(16)
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(model.view?.modal?.title ?? "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

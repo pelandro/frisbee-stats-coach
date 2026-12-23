@@ -27,9 +27,11 @@ struct ActionButton: View {
                 .padding(.horizontal, look == .chip ? 6 : 2)
             }
             .buttonStyle(.bordered)
+            // stessa forma per il tasto e per il fondo colorato, con ogni versione di iOS
+            .buttonBorderShape(.roundedRectangle(radius: Self.corner))
             .tint(tint)
             .background {
-                if filled { RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.accentColor.opacity(0.18)) }
+                if filled { RoundedRectangle(cornerRadius: Self.corner, style: .continuous).fill(Color.accentColor.opacity(0.18)) }
             }
             .opacity(item.isOff ? 0.45 : 1)
             .accessibilityLabel(item.hint ?? item.label)
@@ -38,6 +40,7 @@ struct ActionButton: View {
         }
     }
 
+    static let corner: CGFloat = 12
     private var filled: Bool { item.isOn || item.primary == true }
     private var tint: Color {
         if item.destructive == true { return Color.red }
@@ -50,6 +53,9 @@ struct ActionButton: View {
                 .font(look == .big ? .title3.weight(.semibold) : .body.weight(filled ? .semibold : .regular))
                 .foregroundStyle(item.destructive == true ? Color.red : Color.primary)
                 .multilineTextAlignment(.center)
+                // una parola sola non si spezza a metà: semmai si rimpicciolisce un poco
+                .lineLimit(item.label.contains(" ") ? nil : 1)
+                .minimumScaleFactor(0.7)
             if let detail = item.detail {
                 Text(detail).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading)
             }

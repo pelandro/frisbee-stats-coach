@@ -78,8 +78,8 @@ struct HomeView: View {
                 }
             }
             Section {
-                ActionButton(item: home.newEvent)
-                ActionButton(item: home.importPDF)
+                ActionButton(item: home.newEvent).listRowSeparator(.hidden)
+                ActionButton(item: home.importPDF).listRowSeparator(.hidden)
             }
         }
         .listStyle(.insetGrouped)

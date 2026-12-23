@@ -21,6 +21,7 @@ struct LiveView: View {
             .frame(maxWidth: 720)
             .frame(maxWidth: .infinity)
         }
+        .scrollDismissesKeyboard(.interactively)
     }
 
     private var header: some View {
@@ -171,6 +172,7 @@ private struct PointView: View {
                         .frame(maxWidth: .infinity, minHeight: 34)
                     }
                     .buttonStyle(.bordered)
+                    .buttonBorderShape(.roundedRectangle(radius: ActionButton.corner))
                     .tint(.gray)
                 }
             }

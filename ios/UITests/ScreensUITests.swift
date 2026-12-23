@@ -41,6 +41,8 @@ final class ScreensUITests: XCTestCase {
             tap(button("＋"))
         }
         XCTAssertTrue(app.staticTexts["Rosa · 7 giocatori"].waitForExistence(timeout: 10))
+        tap(button("Fine"))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
         shot("02-squadra")
 
         tap(app.tabBars.buttons["Partite"])
