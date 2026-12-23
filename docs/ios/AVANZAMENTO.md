@@ -11,7 +11,7 @@ Ramo `claude/kind-carson-daixvf`. **Niente è stato unito o pubblicato.**
 | Punteggio sul blocco schermo | attività avviata e presente nella Dynamic Island del simulatore; **aspetto mai visto** |
 | iCloud, Face ID, notifiche | scritti; **mai provati su un dispositivo** |
 | iPad | **non verificato** (l'accensione del simulatore bloccava la macchina di GitHub) |
-| TestFlight | flusso e guida pronti (`TESTFLIGHT.md`); firma e invio mai eseguiti: servono i tuoi segreti |
+| TestFlight | **primo invio riuscito** il 23 dicembre 2026 (firma con permesso iCloud e caricamento); installazione sul dispositivo da verificare |
 
 ## Prove eseguite (23 dicembre 2026)
 | Prova | Risultato |

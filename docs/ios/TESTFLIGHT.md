@@ -12,7 +12,7 @@ Senza non esistono né TestFlight né iCloud. Si attiva dall'app **Apple Develop
 Stessa pagina → **Certificates, Identifiers & Profiles → Identifiers** → tasto **+**.
 
 1. **iCloud Containers** → identificativo `iCloud.it.ultimatestats.app`.
-2. **App IDs → App** → Bundle ID *Explicit* `it.ultimatestats.app` → spunta **iCloud** («Include CloudKit support») → **Configure/Edit** → scegli il contenitore del punto 1 → salva.
+2. **App IDs → App** → Bundle ID *Explicit* `it.ultimatestats.app` → spunta **iCloud** («Include CloudKit support») → **Continue → Register**. Poi riapri l'App ID dall'elenco: accanto a iCloud ora c'è **Edit** → scegli il contenitore del punto 1 → **Save** (il tasto Edit compare solo dopo la registrazione).
 3. **App IDs → App** → `it.ultimatestats.app.widget` (nessuna funzione da spuntare).
 
 Se Apple dice che `it.ultimatestats.app` è già preso, scegline un altro (per esempio `it.tuonome.ultimatestats`), usalo nei tre punti qui sopra e scrivilo su GitHub in **Settings → Secrets and variables → Actions → Variables**, nome `APP_ID`.
@@ -44,7 +44,7 @@ TestFlight usa l'iCloud «di produzione», che va preparato a mano: [icloud.deve
 Poi **Deploy Schema Changes** (verso Production). Se salti questo passo l'app funziona, ma i dati non passano da un dispositivo all'altro.
 
 ## 7. Invio
-GitHub → **Actions → TestFlight → Run workflow** (ramo `main`). Il flusso compila, controlla i permessi, firma e invia. Quando Apple ha finito di elaborare la versione, ti arriva un'email.
+GitHub → **Actions → TestFlight → Run workflow** (ramo `main`, casella «Solo prova» spenta). Il flusso compila, controlla i permessi, firma e invia. Quando Apple ha finito di elaborare la versione, ti arriva un'email.
 
 ## 8. Installazione
 App Store Connect → la tua app → **TestFlight → Test interni → +**: crea un gruppo, aggiungi te stesso, attiva la distribuzione automatica. Sull'iPhone installa l'app **TestFlight**, accetta l'invito e premi **Installa** (vale anche per l'iPad con lo stesso account). I test interni non passano dalla revisione di Apple; ogni versione scade dopo 90 giorni.
