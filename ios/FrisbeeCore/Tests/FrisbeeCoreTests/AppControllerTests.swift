@@ -1,24 +1,25 @@
 import XCTest
 @testable import FrisbeeCore
 
+@MainActor
 private final class FakePlatform: PlatformServices {
     var toasts: [String] = [], logs: [String] = [], copied: [String] = []
     var shared: [[EngineEvent.SharedFile]] = [], requests: [HTTPRequest] = []
-    var timers: [Int: () -> Void] = [:]
+    var timers: [Int: @MainActor () -> Void] = [:]
     private var nextTimer = 0
     var response: (HTTPRequest) -> HTTPResponse? = { _ in nil }
 
     func showToast(_ message: String, canUndo: Bool, isError: Bool) { toasts.append(message) }
     func hideToast() {}
     func haptic(_ kind: String?) {}
-    func share(_ files: [EngineEvent.SharedFile], completion: @escaping (Bool) -> Void) { shared.append(files); completion(true) }
+    func share(_ files: [EngineEvent.SharedFile], completion: @escaping @MainActor (Bool) -> Void) { shared.append(files); completion(true) }
     func copy(_ text: String) { copied.append(text) }
-    func fetch(_ request: HTTPRequest, completion: @escaping (HTTPResponse?) -> Void) { requests.append(request); completion(response(request)) }
-    func locate(completion: @escaping (Double?, Double?) -> Void) { completion(nil, nil) }
+    func fetch(_ request: HTTPRequest, completion: @escaping @MainActor (HTTPResponse?) -> Void) { requests.append(request); completion(response(request)) }
+    func locate(completion: @escaping @MainActor (Double?, Double?) -> Void) { completion(nil, nil) }
     var files: [(name: String, mime: String, data: Data)] = []
-    func pickFiles(completion: @escaping ([(name: String, mime: String, data: Data)]) -> Void) { completion(files) }
-    func pickPhoto(completion: @escaping (String?) -> Void) { completion(nil) }
-    func schedule(after seconds: Double, _ work: @escaping () -> Void) -> () -> Void {
+    func pickFiles(completion: @escaping @MainActor ([(name: String, mime: String, data: Data)]) -> Void) { completion(files) }
+    func pickPhoto(completion: @escaping @MainActor (String?) -> Void) { completion(nil) }
+    func schedule(after seconds: Double, _ work: @escaping @MainActor () -> Void) -> () -> Void {
         nextTimer += 1
         let id = nextTimer
         timers[id] = work
@@ -27,6 +28,7 @@ private final class FakePlatform: PlatformServices {
     func log(_ message: String) { logs.append(message) }
 }
 
+@MainActor
 final class AppControllerTests: XCTestCase {
     private func make(_ platform: FakePlatform, store: KeyValueStore = MemoryStore(), sync: String? = nil, allowed: Set<String> = []) throws -> AppController {
         let controller = try AppController(platform: platform, allowedHosts: allowed) {
@@ -44,7 +46,7 @@ final class AppControllerTests: XCTestCase {
         controller.act("sypw")
     }
 
-    func testPubblicaLaVistaEUnSoloTimerAllaVolta() throws {
+    func testPubblicaLaVistaEUnSoloTimerAllaVolta() async throws {
         let platform = FakePlatform()
         var published: [ViewSnapshot] = []
         let controller = try make(platform)
@@ -58,7 +60,7 @@ final class AppControllerTests: XCTestCase {
         XCTAssertTrue(platform.logs.isEmpty, platform.logs.joined(separator: "\n"))
     }
 
-    func testBackupECopiaDelReport() throws {
+    func testBackupECopiaDelReport() async throws {
         let platform = FakePlatform()
         let controller = try make(platform)
         controller.act("tab", "team")
@@ -71,7 +73,7 @@ final class AppControllerTests: XCTestCase {
         XCTAssertTrue(String(decoding: platform.shared[0][0].data, as: UTF8.self).contains("Anna"))
     }
 
-    func testImportaUnBackupSceltoDalSistema() throws {
+    func testImportaUnBackupSceltoDalSistema() async throws {
         let source = FakePlatform()
         let first = try make(source)
         first.act("tab", "team")
@@ -93,7 +95,7 @@ final class AppControllerTests: XCTestCase {
         XCTAssertEqual(names, ["Anna"], "modale: \(second.snapshot?.modal?.title ?? "nessuna"); avvisi: \(target.toasts)")
     }
 
-    func testRifiutaRichiesteVersoServerNonPrevisti() throws {
+    func testRifiutaRichiesteVersoServerNonPrevisti() async throws {
         let platform = FakePlatform()
         // il motore è configurato verso un server che l'app non ha autorizzato
         let controller = try make(platform, sync: "https://altro.example", allowed: ["previsto.example"])
@@ -102,7 +104,7 @@ final class AppControllerTests: XCTestCase {
         XCTAssertTrue(platform.logs.contains { $0.contains("rifiutata") }, platform.logs.joined(separator: "\n"))
     }
 
-    func testRichiestaConsentitaArrivaAlSistema() throws {
+    func testRichiestaConsentitaArrivaAlSistema() async throws {
         let platform = FakePlatform()
         platform.response = { _ in HTTPResponse(status: 400, body: "{\"error_description\":\"Invalid login credentials\"}") }
         let controller = try make(platform, sync: "https://previsto.example", allowed: ["previsto.example"])

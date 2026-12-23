@@ -14,25 +14,27 @@ public struct HTTPResponse: Equatable {
 
 /// Ciò che solo il sistema operativo sa fare. L'app iOS lo implementa con le API Apple, i test con un finto.
 /// Tutte le chiamate e tutte le risposte avvengono sul thread principale.
+@MainActor
 public protocol PlatformServices: AnyObject {
     func showToast(_ message: String, canUndo: Bool, isError: Bool)
     func hideToast()
     func haptic(_ kind: String?)
-    func share(_ files: [EngineEvent.SharedFile], completion: @escaping (_ completed: Bool) -> Void)
+    func share(_ files: [EngineEvent.SharedFile], completion: @escaping @MainActor (_ completed: Bool) -> Void)
     func copy(_ text: String)
-    func fetch(_ request: HTTPRequest, completion: @escaping (HTTPResponse?) -> Void)
-    func locate(completion: @escaping (_ latitude: Double?, _ longitude: Double?) -> Void)
+    func fetch(_ request: HTTPRequest, completion: @escaping @MainActor (HTTPResponse?) -> Void)
+    func locate(completion: @escaping @MainActor (_ latitude: Double?, _ longitude: Double?) -> Void)
     /// Selettore di file per «Importa» (PDF o backup): lista vuota se si annulla.
-    func pickFiles(completion: @escaping (_ files: [(name: String, mime: String, data: Data)]) -> Void)
+    func pickFiles(completion: @escaping @MainActor (_ files: [(name: String, mime: String, data: Data)]) -> Void)
     /// Foto di un giocatore, già ritagliata quadrata e ridotta: `nil` se si annulla.
-    func pickPhoto(completion: @escaping (_ jpegDataURL: String?) -> Void)
+    func pickPhoto(completion: @escaping @MainActor (_ jpegDataURL: String?) -> Void)
     /// Esegue `work` sul thread principale fra `seconds` secondi; restituisce come annullarlo.
-    func schedule(after seconds: Double, _ work: @escaping () -> Void) -> () -> Void
+    func schedule(after seconds: Double, _ work: @escaping @MainActor () -> Void) -> () -> Void
     func log(_ message: String)
 }
 
 /// Collega il motore al sistema: esegue i comandi dell'interfaccia, smaltisce le richieste del motore
 /// (avvisi, condivisione, rete, posizione, timer) e pubblica la vista aggiornata.
+@MainActor
 public final class AppController {
     public static let weatherHost = "api.open-meteo.com"
 
