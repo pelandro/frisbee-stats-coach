@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import Network
 import FrisbeeCore
 
@@ -13,9 +14,9 @@ final class AppModel: ObservableObject, PlatformServices {
         let isError: Bool
     }
 
-    @Published private(set) var view: ViewSnapshot?
-    @Published private(set) var toast: Toast?
-    @Published private(set) var startError: String?
+    @Published private(set) var view: ViewSnapshot? = nil
+    @Published private(set) var toast: Toast? = nil
+    @Published private(set) var startError: String? = nil
     /// Cresce a ogni tocco: i campi di testo si riallineano a ciò che il motore conserva.
     @Published private(set) var revision = 0
 
