@@ -135,7 +135,7 @@ private struct PointView: View {
     var body: some View {
         Card {
             HStack {
-                Text("Meta \(point.number) · \(point.type == "D" ? "Difesa" : "Attacco")").font(.title3.weight(.bold))
+                Text("Meta \(point.number) · \(point.type)").font(.title3.weight(.bold))
                 Spacer()
                 Text(point.possession == "pull" ? "Pull" : point.possession == "us" ? "Disco nostro" : "Disco avversario")
                     .font(.caption.weight(.bold)).padding(.horizontal, 8).padding(.vertical, 3)

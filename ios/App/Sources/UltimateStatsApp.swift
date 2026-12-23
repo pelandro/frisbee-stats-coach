@@ -9,6 +9,7 @@ struct UltimateStatsApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(model)
+                .onAppear { model.scenePhaseChanged(scenePhase) }
                 .onChange(of: scenePhase) { phase in model.scenePhaseChanged(phase) }
         }
     }

@@ -85,6 +85,7 @@ private struct ScreenView: View {
                         if let header = view.header { ScoreHeader(header: header) }
                         BlocksView(blocks: view.notices ?? [])
                         BlocksView(blocks: view.blocks)
+                        if view.tab == "set" && view.header == nil { DeviceSettingsView() }
                     }
                     .padding(16)
                     .frame(maxWidth: 720)

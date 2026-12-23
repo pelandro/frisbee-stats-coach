@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import Network
+import CloudKit
 import UltimateCore
 
 /// Lo stato dell'interfaccia: la vista pubblicata dal motore più ciò che è solo dello schermo (avviso, errori di avvio).
@@ -19,12 +20,32 @@ final class AppModel: ObservableObject, PlatformServices {
     @Published private(set) var startError: String? = nil
     /// Cresce a ogni tocco: i campi di testo si riallineano a ciò che il motore conserva.
     @Published private(set) var revision = 0
+    /// Stato di iCloud, mostrato nelle impostazioni.
+    @Published private(set) var cloudState: CloudAccount.State = .unknown
+
+    let lock = AppLock()
+    let reminders = Reminders()
 
     private var controller: AppController?
     private let network = NetworkClient()
     private let location = LocationProvider()
     private let haptics = Haptics()
     private let presenter = SystemPresenter()
+    private let liveActivity = LiveActivityController()
+    /// Si crea al primo uso, e solo se c'è un account iCloud.
+    private lazy var cloud: CloudGateway = {
+        let gateway = CloudGateway(store: CloudKitStore())
+        gateway.onFull = { [weak self] in
+            Task { @MainActor in self?.warnCloudFull() }
+        }
+        return gateway
+    }()
+    private var warnedCloudFull = false
+    /// La configurazione del motore: cambia se cambia l'account iCloud.
+    private final class Settings { var configuration = Engine.Configuration() }
+    private let settings = Settings()
+    private var online = true
+    private static let cloudUserKey = "cloudUser"
     private let monitor = NWPathMonitor()
     private var toastTask: Task<Void, Never>?
     /// Testo scritto e non ancora confermato: come nel browser, un tocco altrove lo conferma prima di agire.
@@ -32,6 +53,9 @@ final class AppModel: ObservableObject, PlatformServices {
 
     init() {
         start()
+        NotificationCenter.default.addObserver(forName: .CKAccountChanged, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.refreshCloud() }
+        }
     }
 
     func start() {
@@ -43,24 +67,33 @@ final class AppModel: ObservableObject, PlatformServices {
             if !FileManager.default.fileExists(atPath: folder.path) { secrets.removeAll() }
             let store = SplitStore(main: try FileStore(directory: folder), secrets: secrets)
             let info = Bundle.main.infoDictionary
-            let configuration = Engine.Configuration(
-                useAppSync: true,
+            // l'account iCloud dell'ultima volta: così la sincronizzazione parte subito, anche senza rete
+            let cloudUser = CloudAccount.included ? UserDefaults.standard.string(forKey: Self.cloudUserKey) : nil
+            settings.configuration = Engine.Configuration(
+                cloudUser: cloudUser,
                 reduceMotion: UIAccessibility.isReduceMotionEnabled,
                 version: info?["CFBundleShortVersionString"] as? String,
                 build: info?["CFBundleVersion"] as? String)
-            let host = try Engine(store: MemoryStore(), configuration: configuration).syncHost()
-            let controller = try AppController(platform: self, allowedHosts: host.isEmpty ? [] : [host]) {
-                try Engine(store: store, configuration: configuration)
+            if !CloudAccount.included { cloudState = .notIncluded }
+            else if let cloudUser { cloudState = .ready(cloudUser) }
+            else { cloudState = .unknown }
+            let settings = self.settings
+            let controller = try AppController(platform: self, allowedHosts: [CloudGateway.host]) {
+                try Engine(store: store, configuration: settings.configuration)
             }
             controller.onSnapshot = { [weak self] snapshot in self?.apply(snapshot) }
             self.controller = controller
             controller.start()
             monitor.pathUpdateHandler = { [weak self] path in
                 let online = path.status == .satisfied
-                Task { @MainActor in self?.controller?.perform { try $0.setOnline(online) } }
+                Task { @MainActor in
+                    self?.online = online
+                    self?.controller?.perform { try $0.setOnline(online) }
+                }
             }
             monitor.start(queue: DispatchQueue(label: "rete"))
             startError = nil
+            refreshCloud()
         } catch {
             startError = String(describing: error)
         }
@@ -69,6 +102,36 @@ final class AppModel: ObservableObject, PlatformServices {
     private func apply(_ snapshot: ViewSnapshot) {
         view = snapshot
         UIApplication.shared.isIdleTimerDisabled = snapshot.keepAwake ?? false
+        liveActivity.update(snapshot.activity)
+    }
+
+    // MARK: iCloud
+
+    /// Controlla l'account iCloud; se è cambiato riavvia il motore sugli stessi dati (con o senza sincronizzazione).
+    func refreshCloud() {
+        Task {
+            let state = await CloudAccount.state()
+            cloudState = state
+            let user: String?
+            switch state {
+            case .ready(let id): user = id
+            case .signedOut, .notIncluded: user = nil
+            case .unknown: return
+            }
+            UserDefaults.standard.set(user, forKey: Self.cloudUserKey)
+            guard user != settings.configuration.cloudUser else { return }
+            commitDraft()
+            settings.configuration.cloudUser = user
+            controller?.restart()
+            let online = self.online
+            controller?.perform { try $0.setOnline(online) }
+        }
+    }
+
+    private func warnCloudFull() {
+        guard !warnedCloudFull else { return }
+        warnedCloudFull = true
+        showToast("Spazio iCloud esaurito: i dati restano su questo dispositivo", canUndo: false, isError: true)
     }
 
     // MARK: comandi dell'interfaccia
@@ -107,11 +170,17 @@ final class AppModel: ObservableObject, PlatformServices {
     }
 
     func scenePhaseChanged(_ phase: ScenePhase) {
+        lock.scenePhaseChanged(phase)
         switch phase {
-        case .active: controller?.perform { try $0.setVisible(true); try $0.tick() }
+        case .active:
+            reminders.cancel()
+            controller?.perform { try $0.setVisible(true); try $0.tick() }
+            liveActivity.update(view?.activity, force: true)
+            refreshCloud()
         case .background:
             commitDraft()
             controller?.perform { try $0.setVisible(false); try $0.flush() }
+            reminders.appBackgrounded(game: view?.activity)
         default: break
         }
     }
@@ -141,7 +210,10 @@ final class AppModel: ObservableObject, PlatformServices {
     func copy(_ text: String) { UIPasteboard.general.string = text }
 
     func fetch(_ request: HTTPRequest, completion: @escaping @MainActor (HTTPResponse?) -> Void) {
-        network.send(request, completion: completion)
+        guard request.url.host == CloudGateway.host else { network.send(request, completion: completion); return }
+        guard settings.configuration.cloudUser != nil else { completion(nil); return }
+        let gateway = cloud
+        Task { @MainActor in completion(await gateway.handle(request)) }
     }
 
     func locate(completion: @escaping @MainActor (Double?, Double?) -> Void) { location.request(completion) }
