@@ -10,7 +10,7 @@ Ramo `claude/kind-carson-daixvf`. **Niente è stato unito o pubblicato.**
 | Percorso nelle schermate dopo le correzioni | **bloccato fino al tempo massimo**, registro perso: causa non nota (sospetto: il tasto «Fine» della tastiera) |
 | Schermate viste nel simulatore | solo benvenuto e Squadra (prima delle correzioni) |
 | iCloud, Face ID, notifiche, punteggio sul blocco schermo | scritti; **mai eseguiti su un dispositivo** |
-| iPad | avviato nel simulatore; schermata persa con il registro |
+| iPad | avvio nel simulatore **non confermato**: il passo è durato fino al tempo massimo (senza segnare errore) e il registro è perso |
 | TestFlight / App Store | da fare, servono le tue decisioni |
 
 ## Prove eseguite (dicembre 2026)
