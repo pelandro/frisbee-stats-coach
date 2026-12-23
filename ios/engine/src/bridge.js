@@ -143,6 +143,8 @@ const api = {
       const form = screen.blocks.find(b => b.t === 'card' && actionsIn(b).some(i => i.a === 'evadd'));
       if (form) screen.modal = { title: 'Nuovo evento', kind: 'form', dismiss: 'open', value: 'evnew', blocks: form.blocks.filter(b => !(b.t === 'heading' && b.s === 'Nuovo evento')) };
     }
+    /* i tasti rapidi da computer e il tasto destro sono della PWA: nell'app non ci sono */
+    if (screen.modal && screen.modal.kind === 'help') screen.modal.blocks = screen.modal.blocks.filter(b => b.title !== 'Da computer');
     if (cloudLinking() && UI.SHEET && UI.SHEET.k === 'sylink') screen.modal = null;
     /* i campi mostrano ciò che è stato scritto e non ancora usato (bozze), come la PWA dopo un ridisegno */
     const drafts = x => { if (Array.isArray(x)) x.forEach(drafts); else if (x && typeof x === 'object') { if (x.t === 'field' && Object.prototype.hasOwnProperty.call(DRAFT, x.id)) x.value = DRAFT[x.id]; else Object.values(x).forEach(drafts); } };
