@@ -170,3 +170,41 @@ test('schermate in blocchi: ogni tasto e campo della PWA arriva alla vista nativ
     for (const k of onScreen(h).keys()) if (!['menu', 'swo'].includes(k.split('|')[0])) assert.ok(have.has(k), `${a} ${v || ''}: manca ${k}`);
   }
 });
+
+test('Impostazioni: un interruttore per riga, con la spiegazione, e voci e valori separati', async () => {
+  const h = await createEngine({});
+  h.call('boot', {});
+  h.call('act', { a: 'tab', v: 'set' });
+  await h.drain();
+  const blocks = h.call('view').blocks;
+  const all = [];
+  (function visit(list) { for (const b of list) { all.push(b); if (b.blocks) visit(b.blocks); } })(blocks);
+  const texts = all.filter(b => b.t === 'text').map(b => b.s);
+  const toggles = actionsIn(blocks).filter(a => a.toggle);
+  assert.equal(toggles.length, 3);
+  for (const t of toggles) {
+    assert.ok(t.detail, `«${t.label}» senza spiegazione`);
+    assert.ok(!texts.some(s => s.startsWith(t.label)), `«${t.label}» ripetuto come testo`);
+  }
+  assert.ok(texts.includes('Memoria del telefono: attiva'), texts.join(' | '));
+});
+
+test('Barra nativa della partita: Aiuto, Modalità campo e ritorno alle partite', async () => {
+  const h = await createEngine({});
+  h.call('boot', {});
+  await newGame(h);
+  const open = async a => { h.call('act', { a }); await h.drain(); return h.call('view'); };
+  let view = await open('help');
+  assert.equal(view.modal?.title, 'Come funziona');
+  assert.ok(JSON.stringify(view.modal.blocks).includes('Possesso'));
+  view = await open(view.modal.dismiss);
+  assert.ok(!view.modal);
+  view = await open('fldm');
+  assert.equal(view.modal?.title, 'Modalità campo');
+  assert.ok(actionsIn(view.modal.blocks).some(a => a.toggle && a.label === 'Contrasto alto'));
+  await open(view.modal.dismiss);
+  view = await open('back');
+  assert.equal(view.name, 'home');
+  assert.equal(view.home.games.length, 1, 'la partita resta raggiungibile dalla schermata Partite');
+  assert.deepEqual(h.errors, []);
+});

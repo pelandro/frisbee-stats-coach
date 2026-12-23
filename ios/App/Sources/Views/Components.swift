@@ -8,6 +8,7 @@ struct ActionButton: View {
     @EnvironmentObject private var model: AppModel
     let item: ActionItem
     var look: Look = .standard
+    @Environment(\.fieldHighContrast) private var highContrast
 
     var body: some View {
         if item.toggle == true {
@@ -22,7 +23,7 @@ struct ActionButton: View {
                     }
                     labels
                 }
-                .frame(maxWidth: look == .chip ? nil : .infinity, minHeight: look == .big ? 52 : 34)
+                .frame(maxWidth: look == .chip ? nil : .infinity, minHeight: (look == .big ? 52 : 34) + (highContrast ? 8 : 0))
                 .padding(.horizontal, look == .chip ? 6 : 2)
             }
             .buttonStyle(.bordered)

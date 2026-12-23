@@ -39,7 +39,7 @@ export function action(n) {
 const groupStyle = n => { const c = cls(n); return c.includes('segc') || c.includes('seg2') ? 'segmented' : c.includes('chips') ? 'chips' : c.includes('grid') || c.includes('fmts') ? 'grid' : c.includes('row') ? 'row' : null; };
 
 function walk(node, out) {
-  let inline = [];
+  let inline = [], lastElement = false;
   const flush = () => { const s = squash(inline.join('')); inline = []; if (s) out.push({ t: 'text', s }); };
   for (const n of node.childNodes) {
     if (isDrawing(n)) { flush(); const d = drawing(n); if (d) out.push(d); continue; }
@@ -47,8 +47,26 @@ function walk(node, out) {
     if (n.tag === 'div' && n.find(x => x.attrs.id === 'glassr').length && !cls(n).includes('card')) continue;
     /* l'effetto vetro riguarda solo la pagina web: in SwiftUI i materiali sono quelli di iOS */
     if (cls(n).includes('card') && n.find(x => x.attrs.id === 'glassr').length) continue;
-    if (INLINE.has(n.tag) && !(n.tag !== '#text' && hasControls(n))) { inline.push(n.tag === 'br' ? ' ' : textOf(n)); continue; }
+    if (INLINE.has(n.tag) && !(n.tag !== '#text' && hasControls(n))) {
+      const element = n.tag !== '#text';
+      if (element && lastElement) inline.push(' ');          // due pezzi affiancati solo grazie al CSS
+      inline.push(n.tag === 'br' ? ' ' : textOf(n));
+      lastElement = element;
+      continue;
+    }
     flush();
+    lastElement = false;
+    /* riga «titolo, spiegazione, interruttore»: un solo controllo, senza ripetere il titolo */
+    if (cls(n).includes('swr')) {
+      const b = n.find(x => x.tag === 'button' && x.attrs['data-a'])[0], d = n.find(x => cls(x).includes('mu'))[0];
+      if (b) { const item = action(b); if (d) item.detail = label(d); out.push({ t: 'buttons', style: 'stack', items: [item] }); continue; }
+    }
+    /* riga «voce · valore» */
+    if (cls(n).includes('kvr')) {
+      const s = n.childNodes.map(label).filter(Boolean).join(': ');
+      if (s) out.push({ t: 'text', s });
+      continue;
+    }
     if (n.tag === 'button') { if (n.attrs['data-a'] && n.attrs['data-a'] !== 'swo') out.push({ t: 'buttons', style: 'stack', items: [action(n)] }); }
     else if (n.tag === 'input' || n.tag === 'textarea' || n.tag === 'select') {
       const a = n.attrs;
