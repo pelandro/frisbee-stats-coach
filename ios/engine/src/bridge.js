@@ -138,6 +138,8 @@ const api = {
       keepAwake: !!(g && !g.tend && !S.nwk), reducedEffects: !!S.fxr, highContrast: !!S.hic, textSize: S.tz === 1 || S.tz === 2 ? S.tz : 0
     };
   },
+  /* il server di sincronizzazione configurato: l'app consente collegamenti solo a quello (e al servizio meteo) */
+  syncHost() { const m = /^https:\/\/([^/:?#]+)/.exec((G.FSC_SYNC && G.FSC_SYNC.url) || ''); return m ? m[1] : ''; },
   report({ id }) { return repDoc(id); },   /* il testo del report (stessa funzione del PDF) */
   drain() { return { events: events.splice(0), nextTimer: nextTimer() }; }
 };

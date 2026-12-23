@@ -8,11 +8,13 @@ public final class Engine {
     public struct Configuration {
         public var syncURL: String?
         public var syncKey: String?
+        /// Usa il servizio di sincronizzazione configurato per la PWA (`app/sync-config.js`, incluso nel motore).
+        public var useAppSync = false
         public var reduceMotion = false
         public var version: String?
         public var build: String?
-        public init(syncURL: String? = nil, syncKey: String? = nil, reduceMotion: Bool = false, version: String? = nil, build: String? = nil) {
-            self.syncURL = syncURL; self.syncKey = syncKey; self.reduceMotion = reduceMotion; self.version = version; self.build = build
+        public init(syncURL: String? = nil, syncKey: String? = nil, useAppSync: Bool = false, reduceMotion: Bool = false, version: String? = nil, build: String? = nil) {
+            self.useAppSync = useAppSync; self.syncURL = syncURL; self.syncKey = syncKey; self.reduceMotion = reduceMotion; self.version = version; self.build = build
         }
     }
 
@@ -24,7 +26,8 @@ public final class Engine {
     public init(store: KeyValueStore, configuration: Configuration = Configuration(), script: String? = nil) throws {
         runtime = try JSRuntime(script: try script ?? Self.bundledScript(), store: store)
         var args: [String: Any] = ["reduceMotion": configuration.reduceMotion]
-        if let url = configuration.syncURL, let key = configuration.syncKey { args["sync"] = ["url": url, "key": key] }
+        if configuration.useAppSync { args["sync"] = "app" }
+        else if let url = configuration.syncURL, let key = configuration.syncKey { args["sync"] = ["url": url, "key": key] }
         if let v = configuration.version { args["version"] = v }
         if let b = configuration.build { args["build"] = b }
         try command("boot", args)
@@ -86,6 +89,8 @@ public final class Engine {
         if let latitude, let longitude { args["latitude"] = latitude; args["longitude"] = longitude }
         try command("geoDone", args)
     }
+    /// Nome del server di sincronizzazione configurato (vuoto se spento).
+    public func syncHost() throws -> String { try query("syncHost") }
     public func drain() throws -> DrainResult { try query("drain") }
     /// Ciò che va disegnato adesso.
     public func snapshot() throws -> ViewSnapshot { try query("view") }

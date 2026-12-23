@@ -86,4 +86,10 @@ final class EngineTests: XCTestCase {
         struct Sys: Decodable { struct SYS: Decodable { let localOk: Bool? }; let SYS: SYS }
         XCTAssertEqual(try engine.query("state", as: Sys.self).SYS.localOk, false)
     }
+
+    func testServizioOnlineDellaPWA() throws {
+        XCTAssertEqual(try Engine(store: MemoryStore()).syncHost(), "")
+        let host = try Engine(store: MemoryStore(), configuration: .init(useAppSync: true)).syncHost()
+        XCTAssertTrue(host.hasSuffix(".supabase.co"), host)
+    }
 }

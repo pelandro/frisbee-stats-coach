@@ -154,6 +154,11 @@ test('scelta di file e foto: il motore la chiede al nativo', async () => {
   assert.equal((await h.state()).roster.find(p => p.id === id).img, jpeg);
 });
 
+test('server consentito: quello della PWA se richiesto, nessuno in modo predefinito', async () => {
+  const h = await createEngine();
+  assert.equal(h.call('syncHost'), '');
+});
+
 test('schermate in blocchi: ogni tasto e campo della PWA arriva alla vista nativa', async () => {
   const h = await createEngine();
   await newGame(h);
