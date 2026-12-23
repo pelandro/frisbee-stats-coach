@@ -19,9 +19,9 @@ const only = process.argv[2];
 /* scenari che non si possono rigiocare, col motivo (non contano come superati) */
 const NOT_REPLAYABLE = {
   's10-memoria-piena': 'sostituisce Storage.setItem dentro la pagina',
-  's9-copie-automatiche': 'usa IndexedDB (su iOS le copie le fa il codice nativo)',
-  's22-chiusura-improvvisa': 'usa IndexedDB',
-  's23-versione-piu-recente': 'usa IndexedDB',
+  's9-copie-automatiche': 'modifica stato e IndexedDB dentro la pagina (le copie su iOS: prova in engine.test.mjs)',
+  's22-chiusura-improvvisa': 'controlla lo stato dentro la pagina (riavvio improvviso: prova in engine.test.mjs)',
+  's23-versione-piu-recente': 'controlla lo stato dentro la pagina (versione più recente: prova in engine.test.mjs)',
   's11-sincronizzazione': 'usa più dispositivi insieme (la sincronizzazione del motore è provata in engine.test.mjs)',
   's15-archivio-compresso': 'modifica lo stato direttamente dentro la pagina'
 };
@@ -90,6 +90,7 @@ async function replay(sc, trace) {
     catch (x) { return { status: 0, body: '' }; }
   };
   const opts = { sync: sc.sync ? { url: 'https://fake.supabase.co', key: 'chiave-anon-di-prova' } : null, onFetch, onGeo, storageFails: !!sc.storageFails };
+  opts.idb = !!sc.idb;   // come la PWA di riferimento: IndexedDB solo negli scenari che lo chiedono
   let h = await createEngine(Object.assign({ seed: sc.seed || null, seedRaw: sc.seedRaw ?? null, seedLegacy: sc.seedLegacy || null }, opts));
   h.shareMode = sc.shareMode === 'none' || !sc.shareMode ? 'ok' : sc.shareMode;
   const files = [], errors = [];

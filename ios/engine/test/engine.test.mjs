@@ -92,3 +92,39 @@ test('sincronizzazione fra due dispositivi con il servizio finto', async () => {
   assert.ok(![...a.store.values()].some(v => v.includes(pw)), 'la password non va salvata');
   assert.deepEqual([...a.errors, ...b.errors], []);
 });
+
+test('copie automatiche: esistono, stanno fuori dall’archivio principale e lo salvano se si rovina', async () => {
+  const a = await createEngine();
+  await a.tick(100);
+  await addPlayers(a, ['Anna', 'Bruno']);
+  await a.tick(5000);
+  const keys = () => [...a.store.keys()];
+  assert.ok(keys().some(k => k === 'idb.kv.current'), 'ultimo salvataggio duplicato: ' + keys().join(' '));
+  const b = await createEngine({ store: a.store }); await b.tick(5000);
+  assert.ok(keys().some(k => k.startsWith('idb.snaps.')) && keys().some(k => k.startsWith('idb.snapdata.')), 'copia di inizio sessione');
+  a.store.delete('ult-stats2');                                   // l'archivio principale sparisce
+  const c = await createEngine({ store: a.store }); await c.tick(5000);
+  const view = c.call('view');
+  assert.ok(view.modal, 'propone di recuperare la copia');
+  await c.act('rcvidb', 'current'); await c.tick(1000);
+  if (c.call('view').modal?.title) { await c.act('cfmgo'); await c.tick(5000); }
+  assert.equal((await c.state()).roster.length, 2);
+  assert.deepEqual(c.errors, []);
+});
+
+test('report: «Copia» mette negli appunti il testo, «Riassunto» arriva come pannello', async () => {
+  const h = await createEngine();
+  await addPlayers(h, ['Anna', 'Bruno', 'Carla', 'Dario', 'Elena', 'Fabio', 'Giulia']);
+  await h.act('tab', 'home'); await h.act('newg'); await h.act('nfm', 'grass'); await h.act('nfc');
+  for (const id of await h.ids()) await h.act('tog', id);
+  await h.act('typ', 'O'); await h.act('start'); await h.act('goal');
+  await h.act('pick', (await h.ids())[0]); await h.act('pick', (await h.ids())[1]); await h.tick(1000);
+  await h.act('tab', 'stats'); await h.act('rep', (await h.state()).games[0].id);
+  const view = h.call('view');
+  assert.equal(view.modal && view.modal.title, 'Riassunto');
+  h.call('act', { a: 'copyrep' });
+  await new Promise(r => setTimeout(r, 20));
+  const copied = h.call('drain').events.find(e => e.type === 'clipboard');
+  assert.ok(copied && /Anna/.test(copied.text), 'testo copiato');
+  assert.deepEqual(h.errors, []);
+});

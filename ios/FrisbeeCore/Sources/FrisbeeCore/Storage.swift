@@ -45,6 +45,8 @@ public final class FileStore: KeyValueStore {
         guard name.hasSuffix(".txt") else { return nil }
         return String(name.dropLast(4)).removingPercentEncoding
     }
+    /// Le copie automatiche (`idb.…`) possono essere grandi e si leggono di rado: non restano in memoria.
+    private static func cached(_ key: String) -> Bool { !key.hasPrefix("idb.") }
     private func url(_ key: String) -> URL { directory.appendingPathComponent(Self.fileName(for: key)) }
 
     public func value(forKey key: String) -> String? {
@@ -52,7 +54,7 @@ public final class FileStore: KeyValueStore {
         guard let data = try? Data(contentsOf: url(key)) else { return nil }
         // un file non leggibile come UTF-8 NON deve sembrare assente: il motore lo riconosce come rovinato e non lo sovrascrive
         let v = String(decoding: data, as: UTF8.self)
-        cache[key] = v
+        if Self.cached(key) { cache[key] = v }
         return v
     }
 
@@ -63,7 +65,7 @@ public final class FileStore: KeyValueStore {
             options.insert(.completeFileProtectionUntilFirstUserAuthentication)
             #endif
             try Data(value.utf8).write(to: url(key), options: options)
-            cache[key] = value
+            if Self.cached(key) { cache[key] = value }
             return true
         } catch {
             return false

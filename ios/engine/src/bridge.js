@@ -38,7 +38,9 @@ G.DOMParser = DOMParserShim;
 /* campi di testo: ciò che è stato scritto e non ancora usato; il resto viene dalle bozze (DRAFT), come nella PWA */
 const fields = new Map();
 const fieldElement = (id, value, type) => { const t = element({ id, value, type: type || 'text' }); t.closest = sel => (sel === '#app' ? t : null); return t; };
-fieldHook.lookup = id => (fields.has(id) ? fieldElement(id, fields.get(id).value, fields.get(id).type)
+/* il report che «Copia» legge dalla pagina (copyRep in 22-esporta-pdf.js) */
+const reportElement = () => { const html = repDoc(UI.REP); return element({ id: 'repdoc', outerHTML: html, innerText: parseHtml(html.replace(/<\/(tr|div|h2|h3)>/g, '\n$&')).textContent.replace(/\n{3,}/g, '\n\n').trim() }); };
+fieldHook.lookup = id => (id === 'repdoc' && UI.REP ? reportElement() : fields.has(id) ? fieldElement(id, fields.get(id).value, fields.get(id).type)
   : Object.prototype.hasOwnProperty.call(DRAFT, id) ? fieldElement(id, DRAFT[id]) : null);
 
 /* «scegli un file» e «scegli una foto»: nel browser si apre il selettore di un campo nascosto; qui lo apre il nativo */
@@ -74,8 +76,6 @@ const api = {
     if (off) btn.classList.add('off');
     btn.closest = sel => (sel === '[data-a]' || sel === 'button' || sel === '#app' ? btn : null);
     btn.getBoundingClientRect = () => ({ left: 0, top: 0, right: 1, bottom: 1, width: 1, height: 1 });   /* per il campo: x e y sono frazioni 0…1 */
-    /* «Copia» del report: nel browser copia la pagina; qui si copia il testo */
-    if (a === 'copyrep' && UI.REP) { emit('clipboard', { text: parseHtml(repDoc(UI.REP).replace(/<\/(tr|div|h2|h3)>/g, '\n$&')).textContent.replace(/\n{3,}/g, '\n\n').trim() }); toast('Copiato ✓ Ora incolla dove vuoi.'); return; }
     fire('document', 'click', { target: btn, isTrusted: false, clientX: x, clientY: y, preventDefault() {}, stopPropagation() {} });
     fields.clear();
   },

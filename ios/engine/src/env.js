@@ -15,6 +15,8 @@ export const emit = (type, data) => { events.push(Object.assign({ type }, data))
 
 /* ---- archivio: localStorage sopra il deposito nativo (in memoria se il nativo non c'è) ---- */
 const mem = new Map();
+const IDB = 'idb.';
+const allKeys = () => (host.storageKeys ? JSON.parse(host.storageKeys()) : [...mem.keys()]);
 const storage = {
   getItem(k) { k = String(k); if (host.storageGet) { const v = host.storageGet(k); return v == null ? null : String(v); } return mem.has(k) ? mem.get(k) : null; },
   setItem(k, v) {
@@ -23,10 +25,51 @@ const storage = {
     else mem.set(k, v);
   },
   removeItem(k) { k = String(k); if (host.storageRemove) host.storageRemove(k); else mem.delete(k); },
-  keys() { return host.storageKeys ? JSON.parse(host.storageKeys()) : [...mem.keys()]; },
+  /* le copie automatiche (vedi sotto, «IndexedDB») stanno nello stesso deposito ma non fanno parte di localStorage */
+  keys() { return allKeys().filter(k => !k.startsWith(IDB)); },
   key(i) { const k = this.keys()[i]; return k === undefined ? null : k; },
   get length() { return this.keys().length; },
   clear() { this.keys().forEach(k => this.removeItem(k)); }
+};
+
+/* ---- IndexedDB: quanto ne usa la PWA per le copie automatiche (02b): depositi senza chiave interna, leggi, scrivi, cancella.
+   Ogni voce è un file a sé; una transazione che scrive due voci le scrive tutte e due o nessuna (se una fallisce si torna indietro).
+   Le risposte arrivano dopo, come nel browser. ---- */
+const later = f => Promise.resolve().then(f);
+function idbTransaction(mode) {
+  const ops = [], reads = [];
+  const t = { oncomplete: null, onabort: null, onerror: null, error: null };
+  const key = (store, k) => IDB + store + '.' + k;
+  t.objectStore = store => {
+    const read = fn => { const req = { result: undefined, onsuccess: null }; reads.push(() => { req.result = fn(); if (req.onsuccess) req.onsuccess(); }); return req; };
+    const parse = raw => (raw == null ? undefined : JSON.parse(raw));
+    return {
+      get: k => read(() => parse(storage.getItem(key(store, k)))),
+      getAll: () => read(() => allKeys().filter(k => k.startsWith(key(store, ''))).sort().map(k => parse(storage.getItem(k))).filter(v => v !== undefined)),
+      put(v, k) { if (mode !== 'readwrite') throw new Error('transazione di sola lettura'); ops.push([key(store, k), JSON.stringify(v)]); return {}; },
+      delete(k) { if (mode !== 'readwrite') throw new Error('transazione di sola lettura'); ops.push([key(store, k), null]); return {}; }
+    };
+  };
+  later(() => {
+    const undo = [];
+    try {
+      for (const [k, v] of ops) { undo.push([k, storage.getItem(k)]); if (v === null) storage.removeItem(k); else storage.setItem(k, v); }
+      for (const r of reads) r();
+    } catch (e) {
+      for (const [k, v] of undo.reverse()) { try { if (v === null) storage.removeItem(k); else storage.setItem(k, v); } catch (x) {} }
+      t.error = e; if (t.onabort) t.onabort();
+      return;
+    }
+    if (t.oncomplete) t.oncomplete();
+  });
+  return t;
+}
+const idbShim = {
+  open() {
+    const req = { result: { objectStoreNames: { contains: () => true }, createObjectStore() {}, close() {}, transaction: (stores, mode) => idbTransaction(mode), onversionchange: null }, onupgradeneeded: null, onsuccess: null, onerror: null, onblocked: null };
+    later(() => { if (req.onsuccess) req.onsuccess(); });
+    return req;
+  }
 };
 
 /* ---- timer (JavaScriptCore non li ha): il nativo chiama FS.tick() ---- */
@@ -179,7 +222,10 @@ export const elements = persistent;
 const navigatorShim = {
   userAgent: 'FrisbeeStats-iOS', onLine: true, language: 'it-IT',
   share, canShare: d => !!(d && d.files && d.files.length),
-  clipboard: { writeText: t => { emit('clipboard', { text: String(t) }); return Promise.resolve(); } },
+  clipboard: {
+    writeText: t => { emit('clipboard', { text: String(t) }); return Promise.resolve(); },
+    write: items => items[0].getType('text/plain').then(b => b.text()).then(text => { emit('clipboard', { text }); })
+  },
   geolocation: { getCurrentPosition: (ok, ko) => { request('geolocate', {}).then(c => ok({ coords: c }), ko); } },
   storage: {
     estimate: () => Promise.resolve({ usage: 0, quota: 0 }), persist: () => Promise.resolve(true), persisted: () => Promise.resolve(true)
@@ -191,6 +237,7 @@ const define = (k, v) => { Object.defineProperty(G, k, { value: v, configurable:
 define('window', G);
 define('document', documentShim);
 define('localStorage', storage);
+if (!host.noIndexedDB) define('indexedDB', idbShim);   // le prove di parità la tolgono quando anche la PWA di riferimento ne è priva
 define('navigator', navigatorShim);
 define('location', { protocol: 'app:', hostname: '', search: '', href: 'app://frisbee-stats/', origin: 'app://frisbee-stats', reload: () => emit('reload', {}) });
 define('innerWidth', 390); define('innerHeight', 844); define('scrollY', 0);
@@ -212,5 +259,6 @@ define('btoa', btoaShim);
 define('atob', atobShim);
 define('Blob', BlobShim);
 define('File', FileShim);
+define('ClipboardItem', class { constructor(map) { this.map = map; } getType(t) { return Promise.resolve(this.map[t]); } });
 define('fetch', fetchShim);
 if (typeof G.CSS === 'undefined') define('CSS', { escape: s => String(s).replace(/["\\\]\[]/g, '\\$&') });

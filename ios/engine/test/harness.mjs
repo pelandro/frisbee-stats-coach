@@ -8,7 +8,7 @@ import { parseHtml } from '../src/minidom.js';
 export const T0 = Date.parse('2026-10-20T10:00:00+02:00');
 let code = null;
 
-export async function createEngine({ seed = null, seedRaw = null, seedLegacy = null, storageFails = false, sync = null, onFetch = null, onGeo = null, store: keptStore = null, clock = 10000, fixed = T0 } = {}) {
+export async function createEngine({ seed = null, seedRaw = null, seedLegacy = null, storageFails = false, sync = null, onFetch = null, onGeo = null, store: keptStore = null, clock = 10000, fixed = T0, idb = true } = {}) {
   code = code || await bundle();
   const store = keptStore || new Map();
   if (seed) store.set('ult-stats2', JSON.stringify(seed));
@@ -17,6 +17,7 @@ export async function createEngine({ seed = null, seedRaw = null, seedLegacy = n
   const state = { clock };
   const ctx = vm.createContext({
     __host: {
+      noIndexedDB: !idb,
       storageGet: k => (store.has(k) ? store.get(k) : null),
       storageSet: (k, v) => { if (storageFails) return false; store.set(k, v); return true; },
       storageRemove: k => { store.delete(k); },
