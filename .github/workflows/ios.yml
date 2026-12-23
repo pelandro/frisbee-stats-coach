@@ -17,7 +17,7 @@ concurrency:
 jobs:
   app:
     runs-on: xcode-27    # immagine GitHub con Xcode 27 (macOS 27)
-    timeout-minutes: 30
+    timeout-minutes: 25    # minuti Mac: costano 10 volte
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -38,15 +38,23 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate
-      - name: Simulatore - percorso nelle schermate con foto (iPhone)
+      # Prima le compilazioni (brevi): l'esito si vede anche se il percorso nel simulatore si blocca.
+      - name: Compilazione Release per dispositivo (senza firma)
         working-directory: ios
+        timeout-minutes: 8
+        run: |
+          xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Compilazione per il simulatore (app e prove di interfaccia)
+        working-directory: ios
+        timeout-minutes: 8
         # senza permesso iCloud (ICLOUD_ENABLED=NO): nel simulatore di GitHub non c'è un account Apple
         run: |
-          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
           xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
-            -destination "id=$DEVICE" -derivedDataPath build -parallel-testing-enabled NO ICLOUD_ENABLED=NO test
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ICLOUD_ENABLED=NO build-for-testing
       - name: Simulatore - avvio su iPad
         working-directory: ios
+        timeout-minutes: 5
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPad' | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$DEVICE"
@@ -56,11 +64,19 @@ jobs:
           sleep 12
           mkdir -p /tmp/shots
           xcrun simctl io "$DEVICE" screenshot /tmp/shots/12-ipad.png
-      - name: Compilazione Release per dispositivo (senza firma)
+          xcrun simctl shutdown "$DEVICE"
+      - name: Simulatore - percorso nelle schermate con foto (iPhone)
         working-directory: ios
+        timeout-minutes: 10
+        shell: bash
         run: |
-          xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Release \
-            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
+          xcodebuild -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
+            -destination "id=$DEVICE" -derivedDataPath build ICLOUD_ENABLED=NO \
+            -parallel-testing-enabled NO -collect-test-diagnostics never \
+            -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 \
+            test-without-building 2>&1 |
+            grep --line-buffered -E 't = +[0-9.]+s|Test Case|error:|TEST |Failing|ScreensUITests|idle|Restarting|allowance'
       # Le foto finiscono nel registro (lo spazio «artefatti» dell'account è limitato):
       # fra le righe «FOTO nome» e «FINE nome» c'è il JPEG in base64.
       - name: Foto delle schermate
