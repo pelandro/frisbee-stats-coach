@@ -41,9 +41,9 @@ Fotografia della PWA di partenza (versione pubblicata v150, commit `fb82707`). P
 
 | # | Cosa | Gravità | Stato |
 |---|---|---|---|
-| 1 | Il progetto Supabase configurato non è più raggiungibile (dominio inesistente; il flusso «Tieni attivo Supabase» fallisce dal 4 dicembre 2026). Sincronizzazione e accesso non funzionano, né nella PWA né in iOS | **Alta** | **Da risolvere da parte tua** nel pannello Supabase |
+| 1 | Il progetto Supabase configurato non è più raggiungibile (dominio inesistente; il flusso «Tieni attivo Supabase» fallisce dal 4 dicembre 2026). Sincronizzazione e accesso non funzionano nella PWA (l'app iOS ora usa iCloud e non ne ha bisogno) | **Alta** | **Da risolvere da parte tua** nel pannello Supabase |
 | 2 | L'etichetta «Dio porco» (scheda della meta, tabella, legenda, report) è una bestemmia: probabile rifiuto in revisione (linee guida 1.1) | Alta per l'App Store | Scelta di prodotto tua; non modificata |
-| 3 | «Frisbee» è un marchio registrato (Wham-O): rischio sul nome dell'app (linea guida 5.2.1) | Media | Scelta tua |
+| 3 | «Frisbee» è un marchio registrato (Wham-O) | Media | Risolto: l'app si chiama «Ultimate Stats». Va verificato che il nome sia libero in App Store |
 | 4 | Nella PWA i token di accesso stanno in `localStorage` | Media | In iOS stanno nel Portachiavi |
 | 5 | `npm audit` segnala 1 vulnerabilità critica in `cross-spawn` (solo dipendenza di sviluppo, non finisce nell'app) | Bassa | Non corretta |
 | 6 | Il flusso «Prove» usava `ubuntu-latest`, diventato incompatibile con il WebKit di Playwright | Bassa | Corretto (`ubuntu-24.04`), non ancora eseguito |
@@ -51,5 +51,5 @@ Fotografia della PWA di partenza (versione pubblicata v150, commit `fb82707`). P
 
 ## 4. Sicurezza
 - Positivo: Content-Security-Policy; regole per utente nel database (RLS) e ruolo anonimo senza permessi; importazione ripulita; nel codice solo la chiave pubblica «anon» (verificato anche in `engine.js`: nessuna `service_role`/`secret`).
-- App iOS: rete consentita solo verso il server Supabase configurato e `api.open-meteo.com`, solo HTTPS, senza cookie né cache, reindirizzamenti rifiutati; sessione nel Portachiavi (solo questo dispositivo); file protetti fino al primo sblocco; nessun tracciamento, pubblicità o libreria di terze parti.
+- App iOS: in rete solo `api.open-meteo.com` (HTTPS, senza cookie né cache, reindirizzamenti rifiutati) e iCloud tramite CloudKit; nessun accesso né password; file protetti fino al primo sblocco; nessun tracciamento, pubblicità o libreria di terze parti.
 - Il database in sé non è stato riesaminato dal vivo (servizio non raggiungibile).

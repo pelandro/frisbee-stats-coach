@@ -1,6 +1,6 @@
 # App iOS · Compilare, provare, distribuire
 
-Serve un **Mac con Xcode 26 o successivo** (richiesto da App Store Connect), Node 20+ e Homebrew.
+Serve un **Mac con Xcode 27** (App Store Connect richiede almeno Xcode 26), Node 20+ e Homebrew.
 
 ## 1. Preparare il progetto
 ```bash
@@ -12,11 +12,12 @@ cd .. && xcodegen generate && open UltimateStats.xcodeproj
 ```
 `UltimateStats.xcodeproj` e `App/Info.plist` sono generati da `ios/project.yml`: le modifiche si fanno lì.
 
-## 2. Sul tuo iPhone (basta un Apple ID gratuito)
-1. In `project.yml` cambia `PRODUCT_BUNDLE_IDENTIFIER` in uno tuo (es. `it.tuonome.frisbeestats`), poi `xcodegen generate`.
-2. Xcode → target UltimateStats → *Signing & Capabilities* → spunta *Automatically manage signing* e scegli il tuo team.
-3. Collega l'iPhone, abilita *Modalità sviluppatore* (Impostazioni → Privacy e sicurezza), scegli il telefono e premi ▶.
-Con l'account gratuito l'app scade dopo 7 giorni.
+## 2. Sul tuo iPhone e iPad
+1. In `ios/project.yml` cambia `APP_ID` in un identificativo tuo (es. `it.tuonome.ultimatestats`): app, widget e contenitore iCloud derivano da lì.
+2. **iCloud richiede l'Apple Developer Program** (99 €/anno). Con un Apple ID gratuito metti `ICLOUD_ENABLED: "NO"`: tutto il resto funziona, ma i dati restano sul singolo dispositivo e l'app scade dopo 7 giorni.
+3. `xcodegen generate`, apri il progetto e, per i target *UltimateStats* e *UltimateWidget*, in *Signing & Capabilities* scegli il tuo team (firma automatica: Xcode crea il contenitore iCloud).
+4. Collega il dispositivo, abilita la *Modalità sviluppatore* (Impostazioni → Privacy e sicurezza), sceglilo e premi ▶.
+5. Per iCloud fai lo stesso sul secondo dispositivo, con lo **stesso account Apple**.
 
 ## 3. Portare i dati dalla PWA
 L'app **non può leggere** l'archivio del browser. Nella PWA: Impostazioni → Salvataggio → *Scarica backup* (salvalo in File/iCloud). Nell'app: Impostazioni → *Importa backup / PDF*. La PWA resta com'è.
@@ -29,22 +30,26 @@ L'app **non può leggere** l'archivio del browser. Nella PWA: Impostazioni → S
 - [ ] VoiceOver, testo molto grande, contrasto aumentato, riduci movimento, tema scuro
 - [ ] iPhone SE, un Pro Max, iPad (anche orizzontale e schermo diviso)
 - [ ] Aggiornamento sopra la versione precedente senza perdere dati
+- [ ] iCloud fra iPhone e iPad: rosa e partite passano; modifica della stessa partita su entrambi senza rete → scelta guidata
+- [ ] Punteggio sul blocco schermo: compare, si aggiorna, sparisce a partita chiusa
+- [ ] Blocco con Face ID: richiesta al rientro, codice se il volto non va, dati nascosti nell'elenco delle app
+- [ ] Promemoria dopo 3 ore con partita aperta
 - [ ] Instruments: tempo di avvio e apertura delle statistiche con molte partite
 
 ## 5. TestFlight e App Store (richiede Apple Developer Program, 99 €/anno)
+0. **Prima di TestFlight**: nella [console CloudKit](https://icloud.developer.apple.com/) apri il contenitore `iCloud.<APP_ID>` e usa *Deploy Schema Changes* per portare lo schema (tipo `Doc`) da *Development* a *Production*. Lo schema nasce da solo la prima volta che l'app salva da Xcode. Senza questo passo la sincronizzazione non funziona per chi installa da TestFlight.
 1. Crea l'app in App Store Connect con lo stesso identificativo.
 2. Xcode → *Product* → *Archive* → *Distribute App* → *App Store Connect*.
 3. TestFlight: aggiungi i tester. Per i tester esterni serve una breve revisione.
 4. Prima dell'invio servono:
    - **informativa sulla privacy pubblicata** a un indirizzo (obbligatoria; bozza in [`PRIVACY-BOZZA.md`](PRIVACY-BOZZA.md));
-   - risposte sulla privacy coerenti con `App/Resources/PrivacyInfo.xcprivacy` (email, identificativo utente, contenuti per la sincronizzazione; posizione approssimativa per il vento; nessun tracciamento);
-   - **account di prova** per i revisori, con il server acceso (l'app ha un accesso, anche se facoltativo);
-   - se si aprono le registrazioni nell'app: **cancellazione dell'account** nell'app (oggi le registrazioni sono chiuse e l'app non crea account);
+   - risposte sulla privacy coerenti con `App/Resources/PrivacyInfo.xcprivacy` (solo posizione approssimativa per il vento; nessun tracciamento; i dati su iCloud privato non sono raccolti dallo sviluppatore);
+   - nell'app non ci sono account né accessi: non servono account di prova né cancellazione dell'account;
    - screenshot iPhone e iPad, descrizione, categoria Sport, classificazione per età;
-   - decisione su etichetta «Dio porco» e nome «Frisbee» (vedi `ANALISI.md`);
+   - decisione sull'etichetta «Dio porco» (vedi `ANALISI.md`) e verifica che il nome «Ultimate Stats» sia libero;
    - Open-Meteo gratuito è per uso non commerciale: se l'app diventa a pagamento serve un piano o un altro servizio.
 
 Nessuna pubblicazione parte da sola.
 
 ## 6. Compilazione automatica su GitHub
-`.github/workflows/ios.yml` compila su macOS 26, avvia l'app nel simulatore e salva una schermata. Parte al `push` sui rami `claude/**` che toccano `ios/`, oppure a mano quando il file sarà su `main`. Il repository è privato: i minuti macOS contano 10 volte.
+`.github/workflows/ios.yml` usa un Mac con **Xcode 27**: prove del motore e del nucleo, percorso delle schermate nel simulatore iPhone, avvio su iPad, compilazione Release. Le foto sono nel registro della compilazione (righe `FOTO …`), perché lo spazio artefatti dell'account è esaurito. Parte al `push` sui rami `claude/**` che toccano `ios/`, oppure a mano quando il file sarà su `main`. Il repository è privato: i minuti macOS contano 10 volte.

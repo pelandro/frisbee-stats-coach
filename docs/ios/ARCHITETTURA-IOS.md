@@ -24,8 +24,21 @@
 ## Scelte collegate
 - **iOS 16.0 minimo** (`NavigationStack`, pannelli a due altezze, `Grid`). iPhone e iPad.
 - **Archivio** in `Application Support/data` (entra nel backup del dispositivo), segreti nel Portachiavi.
-- **Sincronizzazione**: la stessa configurazione della PWA (`app/sync-config.js`), solo chiave pubblica.
+- **Sincronizzazione**: iCloud (database privato di CloudKit), senza accesso né server nostri. La web app continua a usare Supabase.
 - **Reversibilità**: la PWA non è stata modificata; l'app iOS vive in `ios/` e si può togliere o riscrivere senza toccarla.
+
+## Sincronizzazione con iCloud
+Il motore della PWA (versioni, conflitti, eliminazioni) non è stato riscritto: crede di parlare con il suo servizio a un indirizzo interno (`icloud.ultimate.invalid`, mai contattato in rete) e a rispondere è `CloudGateway` (Swift), che applica le stesse regole di `docs/supabase/schema.sql`. `CloudKitStore` conserva un record per documento (rosa, o una partita) nella zona `Docs`; la scrittura usa `ifServerRecordUnchanged`, quindi due dispositivi non si sovrascrivono.
+- Il primo collegamento fra i tuoi dispositivi unisce i dati senza chiedere (prima salva una copia). Se cambia l'account Apple, chiede cosa fare.
+- Si aggiorna all'apertura dell'app, dopo ogni modifica e ogni 2 minuti mentre è aperta. Non ci sono notifiche silenziose: un dispositivo chiuso si aggiorna quando lo riapri.
+- Se elimini i dati dell'app dalle impostazioni di iCloud, al prossimo avvio vengono ricaricati dal dispositivo.
+
+## Funzioni di sistema
+| Funzione | Come | Predefinito |
+|---|---|---|
+| Punteggio sul blocco schermo e Dynamic Island | Live Activity (`ios/Widget`), iOS 16.2 o successivo; si aggiorna quando usi l'app | attivo mentre c'è una partita in corso |
+| Blocco dell'app | `LocalAuthentication` (Face ID / Touch ID, con il codice come riserva) | spento |
+| Promemoria partita aperta | notifica **locale** dopo 3 ore | spento |
 
 ## Aggiornare PWA e app insieme
 Si cambia la logica in `app/js` → `cd ios/engine && npm test && npm run build && npm run test:parity` → nuova versione dell'app. Se cambia una schermata disegnata su misura (home, partita) le prove di contratto lo segnalano.

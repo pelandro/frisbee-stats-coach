@@ -1,8 +1,10 @@
 /* iCloud al posto del servizio online della PWA. Il motore di sincronizzazione (versioni, conflitti, eliminazioni) resta
    quello di 34b/34c: crede di parlare con il suo servizio a un indirizzo interno, e a rispondere è il nativo con CloudKit.
    Non c'è accesso con email: l'identità è l'account Apple del dispositivo (un identificativo opaco dato da iCloud). */
+import { UI } from '../../../app/js/00a-stato.js';
 import { SY } from '../../../app/js/34b-sync-rete.js';
-import { syUiLink } from '../../../app/js/36b-sync-pannelli.js';
+import { syLinkMerge, syncNow } from '../../../app/js/34c-sync-motore.js';
+import { syRender } from '../../../app/js/36b-sync-pannelli.js';
 
 export const CLOUD_URL = 'https://icloud.ultimate.invalid';   // mai contattato in rete: lo intercetta il nativo
 let on = false, linking = false;
@@ -21,9 +23,12 @@ export function cloudSetup(user) {
 export function cloudAutoLink() {
   if (!on || linking || !SY.ask || (SY.ask.owner && !SY.ask.own)) return;
   linking = true;
-  syUiLink();
+  /* non riuscito (rete caduta a metà): si toglie la domanda, altrimenti la sincronizzazione resterebbe ferma; si riprova al prossimo giro */
+  const forget = () => { SY.ask = null; if (UI.SHEET && UI.SHEET.k === 'sylink') UI.SHEET = null; };
+  syLinkMerge().then(() => syncNow('full'), forget).then(() => { linking = false; syRender(); }, () => { linking = false; });
 }
-export const cloudAskDone = () => { if (!SY.ask) linking = false; };
+/* mentre si unisce da soli, la domanda non si mostra */
+export const cloudLinking = () => linking;
 
 /* I testi nati per il servizio online, detti per iCloud. Solo frasi intere dell'app (mai la parola «online» da sola):
    così nomi di partite, giocatori e note scritti dall'utente non cambiano. */

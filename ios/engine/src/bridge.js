@@ -31,7 +31,7 @@ import { init39 } from '../../../app/js/39-gestori-input.js';
 import { init40 } from '../../../app/js/40-avvio.js';
 import { save, G as gameOf } from '../../../app/js/05-helper-partita.js';
 import { toast } from './shims/avvisi.js';
-import { cloudSetup, cloudOn, cloudAutoLink, cloudAskDone, cloudView, cloudText } from './cloud.js';
+import { cloudSetup, cloudOn, cloudAutoLink, cloudLinking, cloudView, cloudText } from './cloud.js';
 import { livG } from '../../../app/js/08-vista-home.js';
 import { activity } from './views/live.js';
 
@@ -132,6 +132,7 @@ const api = {
     const inGame = !!(g && !UI.PLY && !S.nf);
     const screen = screenBlocks(screenHtml(false), { dropHeader: inGame, dropAccount: cloudOn() });
     if (UI.REP) screen.modal = { title: 'Riassunto', dismiss: 'repx', blocks: blocksOf(repHtml()) };
+    if (cloudLinking() && UI.SHEET && UI.SHEET.k === 'sylink') screen.modal = null;
     /* i campi mostrano ciò che è stato scritto e non ancora usato (bozze), come la PWA dopo un ridisegno */
     const drafts = list => list.forEach(b => { if (b.t === 'field' && Object.prototype.hasOwnProperty.call(DRAFT, b.id)) b.value = DRAFT[b.id]; else if (b.t === 'card') drafts(b.blocks); });
     drafts(screen.blocks); if (screen.modal) drafts(screen.modal.blocks);
@@ -152,7 +153,6 @@ const api = {
   syncHost() { const m = /^https:\/\/([^/:?#]+)/.exec((G.FSC_SYNC && G.FSC_SYNC.url) || ''); return m ? m[1] : ''; },
   report({ id }) { return repDoc(id); },   /* il testo del report (stessa funzione del PDF) */
   drain() {
-    cloudAskDone();
     cloudAutoLink();
     const out = events.splice(0);
     if (cloudOn()) for (const e of out) if (e.type === 'toast') e.message = cloudText(String(e.message));

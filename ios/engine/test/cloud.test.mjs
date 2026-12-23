@@ -134,3 +134,22 @@ test('in difesa la meta si presenta come difesa (nell\'app e sul blocco schermo)
   assert.equal(v.activity.status, 'Meta 1 · Difesa');
   assert.equal(v.activity.possession, 'Pull');
 });
+
+test('unione non riuscita a metà: nessuna domanda bloccata, si riprova al giro dopo', async () => {
+  const server = icloud();
+  const phone = await device(server);
+  await addPlayers(phone, ['Anna']);
+  await phone.tick(2000);
+  const pad = await createEngine({ fixed: T0 + 60000 });
+  await addPlayers(pad, ['Bruno']);
+  let reads = 0, broken = true;
+  const flaky = async e => (broken && /data&id=in/.test(e.url) && ++reads >= 2 ? { status: 500, body: '{}' } : server.onFetch(e));
+  const b = await createEngine({ store: pad.store, cloud: { user: 'apple-1' }, onFetch: flaky, fixed: T0 + 120000 });
+  await b.tick(4000);
+  assert.ok(reads >= 2, 'il guasto è capitato durante l\'unione');
+  assert.ok(!(await names(b)).includes('Anna'), 'niente unito a metà');
+  assert.equal(b.call('view').modal, null);
+  broken = false;
+  await resync(b);
+  assert.deepEqual(await names(b), ['Anna', 'Bruno']);
+});
