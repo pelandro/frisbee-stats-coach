@@ -1,0 +1,36 @@
+import Foundation
+
+/// Ciò che il motore chiede all'interfaccia o al sistema dopo un comando.
+public struct EngineEvent: Decodable, Equatable {
+    public struct SharedFile: Decodable, Equatable {
+        public let name: String
+        public let mime: String
+        public let b64: String
+        public var data: Data { Data(base64Encoded: b64) ?? Data() }
+    }
+    public enum Kind: String, Decodable {
+        case changed, toast, toastHide, haptic, share, download, clipboard, fetch, geolocate, reload, error
+    }
+    public let type: Kind
+    public let id: Int?
+    public let message: String?
+    public let undo: Bool?
+    public let error: Bool?
+    public let why: Bool?
+    public let kind: String?
+    public let files: [SharedFile]?
+    public let name: String?
+    public let mime: String?
+    public let b64: String?
+    public let text: String?
+    public let url: String?
+    public let method: String?
+    public let headers: [String: String]?
+    public let body: String?
+}
+
+public struct DrainResult: Decodable {
+    public let events: [EngineEvent]
+    /// Millisecondi al prossimo timer del motore (nil = nessuno): l'app programma un `tick`.
+    public let nextTimer: Double?
+}
