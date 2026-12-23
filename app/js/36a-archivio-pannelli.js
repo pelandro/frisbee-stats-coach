@@ -57,7 +57,7 @@ export function sheetHtml(){const sh=UI.SHEET;if(!sh)return '';
 export function recoverNew(){SYS.RECOVER=null;SYS.SAVELOCK=false;UI.SHEET=null;S.tab='home';S.gid=null;persistLocal();archResume();toast('Ho ricominciato da zero: i dati illeggibili restano conservati')}
 /* chiamata dentro al tocco dell'utente (requisito del foglio di condivisione di iOS) */
 export function recoverRaw(){if(!SYS.RECOVER)return;
- saveFile('frisbee-dati-illeggibili-'+new Date().toISOString().slice(0,10)+'.json',new Blob([SYS.RECOVER.raw],{type:'application/json'})).then(r=>toast(r.status==='declined'?'Download annullato':'Copia pronta ✓'),()=>toast('Non sono riuscito a salvare la copia',{err:1}))}
+ saveFile('ultimate-dati-illeggibili-'+new Date().toISOString().slice(0,10)+'.json',new Blob([SYS.RECOVER.raw],{type:'application/json'})).then(r=>toast(r.status==='declined'?'Download annullato':'Copia pronta ✓'),()=>toast('Non sono riuscito a salvare la copia',{err:1}))}
 /* "Parti da zero" (telefono vuoto) o "Tieni quelli del telefono" (dati più recenti nella copia): la copia non si usa ma resta fra le copie
    "di sicurezza", che non scadono con la routine */
 export function recoverSkip(){const o=ARCH.offer,k=ARCH.offerK;UI.SHEET=null;SYS.SAVELOCK=false;

@@ -1,4 +1,4 @@
-# Frisbee Stats Coach
+# Ultimate Stats Coach
 
 App per registrare le partite di **Ultimate Frisbee** meta per meta e ottenere statistiche per giocatore, squadra, evento e avversario.
 È una **PWA**: si installa sulla schermata Home (iPhone prima, Android poi), funziona **senza internet**, salva i dati **sul dispositivo** e, se vuoi, li **sincronizza online** fra più dispositivi.

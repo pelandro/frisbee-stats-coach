@@ -99,7 +99,7 @@ test('backup JSON: contenuto e forma (via Artifacts)', ORIG_ONLY, async () => {
   const app = loadApp({ state: STATE(), claude });
   const msg = await app.ev('backupDl()');
   assert.equal(msg, 'Backup salvato ✓');
-  assert.match(saved.filename, /^frisbee-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  assert.match(saved.filename, /^ultimate-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const j = JSON.parse(await saved.data.text());
   assert.deepEqual(Object.keys(j), ['v', 'roster', 'events', 'teams', 'games']);
   assert.equal(j.v, 1); assert.equal(j.games.length, 1); assert.equal(j.games[0].cur, null); assert.deepEqual(j.games[0].sel, []); assert.equal(j.games[0].ov, null);
@@ -209,7 +209,7 @@ test('backup JSON: contenuto e forma (via saveFile)', APP_ONLY, async () => {
   let saved = null;
   const app = mkApp({ canShare: () => true, share: async d => { saved = d.files[0]; } });
   assert.equal(await app.ev('backupDl()'), 'Backup pronto ✓');
-  assert.match(saved.name, /^frisbee-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  assert.match(saved.name, /^ultimate-backup-\d{4}-\d{2}-\d{2}\.json$/);
   const j = JSON.parse(await saved.text());
   // formato 2 = formato 1 + intestazione: le chiavi di prima ci sono tutte (così l'originale lo legge ancora)
   assert.deepEqual(Object.keys(j), ['v', 'format', 'version', 'app', 'schema', 'exportedAt', 'counts', 'checksum', 'roster', 'events', 'teams', 'games', 'settings']);

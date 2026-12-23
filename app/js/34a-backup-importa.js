@@ -21,10 +21,10 @@ const impSum=o=>h53(JSON.stringify([o.roster,o.events,o.teams,o.pf,o.games,o.set
 function backupBuild(src,sch){src=src||S;sch=sch||SCHEMA;
  const settings={};['glass','cat','tf'].forEach(k=>{if(src[k]!=null)settings[k]=src[k]});settings.exc=(src.exc||[]).slice();
  const body={roster:src.roster||[],events:src.events||[],teams:src.teams||[],games:(src.games||[]).map(g=>Object.assign({},g,{cur:null,sel:[],ov:null})),settings};
- return Object.assign({v:2,format:BK_FORMAT,version:2,app:'Frisbee Stats',schema:sch,exportedAt:new Date().toISOString(),counts:{games:body.games.length,roster:body.roster.length,events:body.events.length,teams:body.teams.length},checksum:impSum(body)},body)}
+ return Object.assign({v:2,format:BK_FORMAT,version:2,app:'Ultimate Stats',schema:sch,exportedAt:new Date().toISOString(),counts:{games:body.games.length,roster:body.roster.length,events:body.events.length,teams:body.teams.length},checksum:impSum(body)},body)}
 /* cosa si salva nel backup: di norma lo stato attuale; con dati di una versione più recente, quelli letti dall'archivio (intatti) col loro schema */
 export function backupSrc(){const nw=SYS.NEWER;if(!nw)return{src:S,sch:SCHEMA,nw:false};const o=stateUnpack(nw.raw);return{src:o,sch:+o.schema||nw.schema,nw:true}}
-export async function backupDl(){try{const b=backupSrc(),blob=new Blob([JSON.stringify(backupBuild(b.src,b.sch))],{type:'application/json'});const r=await saveFile('frisbee-backup-'+(b.nw?'dati-piu-recenti-':'')+new Date().toISOString().slice(0,10)+'.json',blob);if(r.status==='declined')return 'Download annullato';META.lb=Date.now();metaWrite();storPersist().then(storRefresh);return 'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
+export async function backupDl(){try{const b=backupSrc(),blob=new Blob([JSON.stringify(backupBuild(b.src,b.sch))],{type:'application/json'});const r=await saveFile('ultimate-backup-'+(b.nw?'dati-piu-recenti-':'')+new Date().toISOString().slice(0,10)+'.json',blob);if(r.status==='declined')return 'Download annullato';META.lb=Date.now();metaWrite();storPersist().then(storRefresh);return 'Backup pronto ✓'}catch(e){return 'Errore nel backup'}}
 
 /* ---- pulizia dei dati letti da file ----
    Nell'HTML gli identificativi finiscono dentro attributi senza escape: un file costruito ad arte potrebbe inserire elementi nella pagina.

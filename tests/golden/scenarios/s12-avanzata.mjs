@@ -91,7 +91,7 @@ export default {
     await h.snap('analisi-esporta-fatto');
     await h.act('sort', 'p:rc'); await h.snap('statistiche-passaggi-ordinate-per-ricezioni');
     // i file scaricati sono quelli giusti: CSV con BOM e righe CRLF (separatore ';', virgola decimale), JSON leggibile e coerente con i CSV
-    const F = (await h.files()).filter(f => /^frisbee-vs-avanzata-/.test(f.filename)), tx = f => Buffer.from(f.b64, 'base64').toString('utf8'), by = k => F.find(f => f.filename.includes('-' + k + '-'));
+    const F = (await h.files()).filter(f => /^(frisbee|ultimate)-vs-avanzata-/.test(f.filename)), tx = f => Buffer.from(f.b64, 'base64').toString('utf8'), by = k => F.find(f => f.filename.includes('-' + k + '-'));
     assert.equal(F.length, 5);
     const csv = k => { const t = tx(by(k)); assert.equal(t.charCodeAt(0), 0xFEFF); return t.slice(1).split('\r\n').filter(Boolean).map(r => r.split(';')); };
     const sta = csv('statistiche'), pas = csv('passaggi'), pos = csv('possessi'), eve = csv('eventi'), js = JSON.parse(tx(by('dati')));

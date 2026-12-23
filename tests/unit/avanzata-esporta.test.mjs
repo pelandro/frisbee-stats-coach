@@ -148,7 +148,7 @@ const grab = async (a, v) => { app.ev('globalThis.__sv=null;saveFile=function(n,
 test('tasti dell\'app: un file per tocco, nome sicuro, BOM, separatore scelto, solo ciò che si sta guardando (filtri compresi)', APP_ONLY, async () => {
   load([mkG('g1', 'vs Più Forti – è tardi! 2/3', G1.points)]); app.ev('UI.PER="all";UI.CTX="all";UI.AN.sp=";"');
   const f = await grab('an_ex', 'pas');
-  assert.match(f.n, /^frisbee-vs-piu-forti-e-tardi-2-3-passaggi-\d{4}-\d\d-\d\d\.csv$/); assert.equal(f.type, 'text/csv;charset=utf-8'); assert.equal(f.bom, true);   // il file comincia con il BOM UTF-8 (Excel legge gli accenti)
+  assert.match(f.n, /^ultimate-vs-piu-forti-e-tardi-2-3-passaggi-\d{4}-\d\d-\d\d\.csv$/); assert.equal(f.type, 'text/csv;charset=utf-8'); assert.equal(f.bom, true);   // il file comincia con il BOM UTF-8 (Excel legge gli accenti)
   assert.equal(parse(f.t).length, 1 + 10); assert.match(f.t, /;100;500;300;500;20;0;centro/);                                       // separatore «;» e decimali con la virgola
   app.ev('anAct("an_sp",",",G())'); const f2 = await grab('an_ex', 'pas'); assert.match(f2.t.split('\r\n')[0], /^﻿partita,/); assert.match(f2.t, /,100,500,300,500,20,0,centro/);
   load([mkG('g1', 'Prova', G1.points, { half: 1 })]); app.ev('UI.PER="h1"'); const f3 = await grab('an_ex', 'eve'); assert.equal(parse(f3.t).length - 1, 5);   // 1° half = solo la meta 1
@@ -162,7 +162,7 @@ test('esportazione dalle statistiche generali: più partite, una colonna con il 
   const a = mkG('g1', 'Prima', G1.points), b = mkG('g2', 'Seconda', G1.points); load([a, b]); app.ev('UI.PER="all";UI.CTX="all";UI.AN.sp=";"');
   const f = await grab('an_ex', 'GEN'); assert.equal(f, null);                                                  // «GEN» non è un tipo: serve il tipo vero
   app.ev('globalThis.__sv=null;saveFile=function(n,b){globalThis.__sv={n,b};return Promise.resolve({status:"downloaded"})}'); app.ev('anAct("an_ex","pos",null)');
-  const t = await app.sb.__sv.b.text(), r = parse(t); assert.match(app.sb.__sv.n, /^frisbee-generali-possessi-/);
+  const t = await app.sb.__sv.b.text(), r = parse(t); assert.match(app.sb.__sv.n, /^ultimate-generali-possessi-/);
   assert.equal(new Set(r.slice(1).map(x => x[0])).size, 2); assert.equal(r.length - 1, 2 * 7);
 });
 

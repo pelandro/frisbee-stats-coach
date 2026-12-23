@@ -76,7 +76,7 @@ class Doc{
   obj(2,'<< /Type /Pages /Count '+np+' /Kids ['+this.pages.map((_,i)=>(idPg+i*2)+' 0 R').join(' ')+'] >>');
   obj(idF1,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
   obj(idF2,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  const P=this.props;obj(idInfo,'<< /Title ('+esc(P.title||'')+') /Subject ('+esc(P.subject||'')+') /Keywords ('+esc(P.keywords||'')+') /Creator (Frisbee Stats) /Producer (Frisbee Stats) >>');
+  const P=this.props;obj(idInfo,'<< /Title ('+esc(P.title||'')+') /Subject ('+esc(P.subject||'')+') /Keywords ('+esc(P.keywords||'')+') /Creator (Ultimate Stats) /Producer (Ultimate Stats) >>');
   this.imgs.forEach((im,i)=>{off[idIm+i]=len;put((idIm+i)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+im.wpx+' /Height '+im.hpx+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.bytes.length+' >>\nstream\n');put(im.bytes);put('\nendstream\nendobj\n')});
   this.pages.forEach((pg,i)=>{const pid=idPg+i*2,cid=pid+1,xo=Object.keys(pg.im).map(k=>'/'+k+' '+(idIm+pg.im[k])+' 0 R').join(' ');
    obj(pid,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+num(this.W)+' '+num(this.H)+'] /Resources << /Font << /F1 '+idF1+' 0 R /F2 '+idF2+' 0 R >>'+(xo?' /XObject << '+xo+' >>':'')+' >> /Contents '+cid+' 0 R >>');
@@ -112,11 +112,11 @@ export async function pdfDownload(id){
     d.autoTable({startY:y,head:[rows[0]],body:rows.slice(1),theme:'grid',margin:{left:M,right:M,top:50,bottom:46},styles:{fontSize:8.5,cellPadding:4,overflow:'linebreak',lineColor:[214,218,224],lineWidth:.5,textColor:[20,24,30],valign:'middle'},headStyles:{fillColor:sc,textColor:255,fontStyle:'bold',fontSize:8,valign:'middle'},alternateRowStyles:{fillColor:[245,247,249]},columnStyles:{0:{fontStyle:'bold',halign:'left'}},
      didParseCell:h=>{if(al!=='l'&&h.column.index>0)h.cell.styles.halign='center';if(h.section==='body'){const b=bks[h.row.index];if(b)h.cell.styles.fillColor=b==='f'?[217,242,230]:[251,224,221]}}});y=d.lastAutoTable.finalY+6}
   });
-  const pc=d.getNumberOfPages();for(let i=1;i<=pc;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(140);d.setDrawColor(220);d.setLineWidth(.5);d.line(M,Hh-34,W-M,Hh-34);d.text(clean('Frisbee Stats · '+(g?g.name:'Statistiche generali')),M,Hh-22);d.text('Pagina '+i+' di '+pc,W-M,Hh-22,{align:'right'})}
+  const pc=d.getNumberOfPages();for(let i=1;i<=pc;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(140);d.setDrawColor(220);d.setLineWidth(.5);d.line(M,Hh-34,W-M,Hh-34);d.text(clean('Ultimate Stats · '+(g?g.name:'Statistiche generali')),M,Hh-22);d.text('Pagina '+i+' di '+pc,W-M,Hh-22,{align:'right'})}
   const slug=(g?g.name:'generali').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'riassunto';
   const gs=(g?[g]:inc()).map(x=>Object.assign({},x,{cur:null,sel:[],ov:null,evo:S.events.find(e=>e.id===x.ev)||null}));
-  d.setProperties({title:clean('Frisbee Stats - '+(g?g.name:'Generali')),subject:'Riassunto partita',keywords:'FRISBEESTATS1:'+b64e(JSON.stringify({v:1,games:gs}))});
-  const r=await saveFile('frisbee-'+slug+'.pdf',d.output('blob'));
+  d.setProperties({title:clean('Ultimate Stats - '+(g?g.name:'Generali')),subject:'Riassunto partita',keywords:'FRISBEESTATS1:'+b64e(JSON.stringify({v:1,games:gs}))});
+  const r=await saveFile('ultimate-'+slug+'.pdf',d.output('blob'));
   return r.status==='declined'?'Download annullato':'PDF pronto ✓';
  }catch(e){return 'Errore nel creare il PDF'+(e&&e.message?': '+e.message:'')}
 }

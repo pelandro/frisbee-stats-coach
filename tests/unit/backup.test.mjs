@@ -18,7 +18,7 @@ const stub = app => { app.ev('render=()=>{}'); return app; };
 
 test('backup v2: intestazione, conteggi, impostazioni e controllo di integrità', APP_ONLY, () => {
   const app = loadApp({ state: STATE() }), b = JSON.parse(JSON.stringify(app.ev('backupBuild()')));
-  assert.equal(b.format, 'frisbee-stats-backup'); assert.equal(b.version, 2); assert.equal(b.v, 2); assert.equal(b.schema, 3); assert.equal(b.app, 'Frisbee Stats');
+  assert.equal(b.format, 'frisbee-stats-backup'); assert.equal(b.version, 2); assert.equal(b.v, 2); assert.equal(b.schema, 3); assert.equal(b.app, 'Ultimate Stats');
   assert.deepEqual(b.counts, { games: 1, roster: 4, events: 1, teams: 1 });
   assert.deepEqual(b.settings, { glass: 70, cat: 'M', tf: 't1', exc: ['g1'] });
   assert.match(b.exportedAt, /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);

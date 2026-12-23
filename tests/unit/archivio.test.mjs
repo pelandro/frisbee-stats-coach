@@ -78,7 +78,7 @@ test('"Salva copia dei dati illeggibili" condivide il contenuto originale', APP_
   let got = null; const app = loadApp({ raw: RAW });
   Object.assign(app.sb.navigator, { canShare: () => true, share: async d => { got = d.files[0]; } });
   app.ev('recoverRaw()'); await new Promise(r => setTimeout(r, 10));
-  assert.match(got.name, /^frisbee-dati-illeggibili-\d{4}-\d{2}-\d{2}\.json$/); assert.equal(await got.text(), RAW);
+  assert.match(got.name, /^ultimate-dati-illeggibili-\d{4}-\d{2}-\d{2}\.json$/); assert.equal(await got.text(), RAW);
 });
 
 test('Esc e trascinamento chiudono i pannelli normali ma non quello di recupero', APP_ONLY, () => {

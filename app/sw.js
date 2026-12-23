@@ -1,4 +1,4 @@
-/* Service worker di Frisbee Stats: precarica TUTTA l'app per usarla senza rete.
+/* Service worker di Ultimate Stats: precarica TUTTA l'app per usarla senza rete.
    VERSIONE ed ELENCO file vengono inseriti da tools/build-dist.mjs. In sviluppo (app/ servita direttamente) l'elenco è vuoto:
    il service worker non memorizza nulla e lascia passare tutto dalla rete. */
 const VERSION = /*__VERSION__*/ 'dev';

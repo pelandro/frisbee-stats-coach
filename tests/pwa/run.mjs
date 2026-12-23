@@ -44,7 +44,7 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
   // ---- manifest e icone
   const mRes = await page.request.get(base + 'manifest.webmanifest');
   const man = await mRes.json();
-  ok('manifest raggiungibile e valido', mRes.ok() && man.name === 'Frisbee Stats' && man.display === 'standalone' && man.lang === 'it');
+  ok('manifest raggiungibile e valido', mRes.ok() && man.name === 'Ultimate Stats' && man.display === 'standalone' && man.lang === 'it');
   const scope = new URL(man.scope, base + 'manifest.webmanifest').href, start = new URL(man.start_url, base + 'manifest.webmanifest').href;
   ok('start_url dentro lo scope, sotto il sottopercorso', start.startsWith(scope) && scope === base, `${start} / ${scope}`);
   const sizes = {};

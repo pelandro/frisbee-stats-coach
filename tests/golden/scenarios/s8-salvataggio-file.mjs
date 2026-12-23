@@ -41,6 +41,6 @@ export default {
     const j = JSON.parse(Buffer.from(F[1].b64, 'base64').toString('utf8'));
     assert.equal(j.v, h.target === 'app' ? 2 : 1); assert.equal(j.games.length, 1); assert.equal(j.games[0].id, gid(1));
     assert.ok(Buffer.from(F[3].b64, 'base64').subarray(0, 8).toString('latin1').startsWith('%PDF-1.4'));
-    assert.match(F[3].filename, /^frisbee-vs-Torino\.pdf$/);
+    assert.match(F[3].filename, /^(frisbee|ultimate)-vs-Torino\.pdf$/);
   }
 };
