@@ -17,7 +17,7 @@ struct DrawingView: View {
             }
         }
         .aspectRatio(drawing.width / drawing.height, contentMode: .fit)
-        .frame(maxHeight: drawing.tap == nil ? nil : UIScreen.main.bounds.height * 0.6)
+        // il tocco si misura sul disegno esatto: la sovrapposizione va prima di ogni riquadro che lo centra
         .overlay {
             if let action = drawing.tap {
                 GeometryReader { proxy in
@@ -31,6 +31,9 @@ struct DrawingView: View {
                 }
             }
         }
+        // il campo toccabile non supera il 60% dell'altezza: si limita la larghezza, così le proporzioni restano
+        .frame(maxWidth: drawing.tap == nil ? .infinity : UIScreen.main.bounds.height * 0.6 * drawing.width / drawing.height)
+        .frame(maxWidth: .infinity)
         .accessibilityElement()
         .accessibilityLabel(drawing.label)
         .accessibilityAddTraits(drawing.tap == nil ? .isImage : .allowsDirectInteraction)
