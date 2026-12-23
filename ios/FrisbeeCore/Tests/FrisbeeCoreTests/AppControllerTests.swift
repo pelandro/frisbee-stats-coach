@@ -15,6 +15,9 @@ private final class FakePlatform: PlatformServices {
     func copy(_ text: String) { copied.append(text) }
     func fetch(_ request: HTTPRequest, completion: @escaping (HTTPResponse?) -> Void) { requests.append(request); completion(response(request)) }
     func locate(completion: @escaping (Double?, Double?) -> Void) { completion(nil, nil) }
+    var files: [(name: String, mime: String, data: Data)] = []
+    func pickFiles(completion: @escaping ([(name: String, mime: String, data: Data)]) -> Void) { completion(files) }
+    func pickPhoto(completion: @escaping (String?) -> Void) { completion(nil) }
     func schedule(after seconds: Double, _ work: @escaping () -> Void) -> () -> Void {
         nextTimer += 1
         let id = nextTimer
@@ -66,6 +69,28 @@ final class AppControllerTests: XCTestCase {
         XCTAssertEqual(platform.shared.count, 1)
         XCTAssertTrue(platform.shared[0][0].name.hasSuffix(".json"), platform.shared[0][0].name)
         XCTAssertTrue(String(decoding: platform.shared[0][0].data, as: UTF8.self).contains("Anna"))
+    }
+
+    func testImportaUnBackupSceltoDalSistema() throws {
+        let source = FakePlatform()
+        let first = try make(source)
+        first.act("tab", "team")
+        first.perform { try $0.input("np", "Anna") }
+        first.act("add")
+        first.act("tab", "set")
+        first.act("bkdl")
+        let backup = try XCTUnwrap(source.shared.first?.first)
+
+        let target = FakePlatform()
+        target.files = [(backup.name, backup.mime, backup.data)]
+        let store = MemoryStore()
+        let second = try make(target, store: store)
+        second.act("impick")
+        XCTAssertTrue(target.logs.isEmpty, target.logs.joined(separator: "\n"))
+        struct State: Decodable { struct Data_: Decodable { struct Player: Decodable { let name: String }; let roster: [Player] }; let S: Data_ }
+        var names: [String] = []
+        second.perform { names = try $0.query("state", as: State.self).S.roster.map(\.name) }
+        XCTAssertEqual(names, ["Anna"], "modale: \(second.snapshot?.modal?.title ?? "nessuna"); avvisi: \(target.toasts)")
     }
 
     func testRifiutaRichiesteVersoServerNonPrevisti() throws {

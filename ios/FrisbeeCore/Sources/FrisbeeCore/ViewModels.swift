@@ -4,6 +4,7 @@ import Foundation
 public struct ViewSnapshot: Decodable, Equatable {
     public let name: String            // "home" | "live" | "document"
     public let tab: String
+    public let tabs: [ActionItem]
     public let inGame: Bool
     public let form: Bool
     public let modal: Modal?
@@ -96,21 +97,31 @@ public struct GameSummary: Decodable, Equatable, Identifiable {
     public let point: Int?
     public let running: Bool?
     public let others: Int?
+    public let open: ActionItem?
+    public let remove: ActionItem?
 }
 public struct EventSummary: Decodable, Equatable, Identifiable {
     public let id: String
     public let name: String
     public let record: String
     public let games: Int?
+    public let open: ActionItem?
 }
 public struct HomeModel: Decodable, Equatable {
+    public struct Welcome: Decodable, Equatable {
+        public let title: String
+        public let action: ActionItem
+    }
     public let status: String
     public let statusBad: Bool
-    public let createDisabled: String?
+    public let account: String?
     public let live: GameSummary?
-    public let event: EventSummary?
+    public let welcome: Welcome?
+    public let create: ActionItem?
+    public let newEvent: ActionItem
     public let events: [EventSummary]
     public let games: [GameSummary]
+    public let importPDF: ActionItem
     public let empty: Bool
     public let players: Int
 }

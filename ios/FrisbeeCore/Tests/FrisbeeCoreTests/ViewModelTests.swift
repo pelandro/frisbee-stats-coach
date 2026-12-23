@@ -18,7 +18,7 @@ final class ViewModelTests: XCTestCase {
         let engine = try Engine(store: MemoryStore())
         var view = try engine.snapshot()
         XCTAssertEqual(view.name, "home")
-        XCTAssertNotNil(view.home?.createDisabled)
+        XCTAssertEqual(view.home?.welcome?.action.v, "team")
 
         try engine.act("tab", "team")
         view = try engine.snapshot()

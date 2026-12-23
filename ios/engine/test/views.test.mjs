@@ -31,6 +31,11 @@ function check(h, step) {
     assert.ok(screen.has(key(x)), `${step}: la vista offre «${x.label}» (${key(x)}) che la PWA non ha`);
     assert.equal(!!x.off, screen.get(key(x)), `${step}: «${x.label}» acceso/spento diverso dalla PWA`);
   }
+  if (view.name === 'home' && !view.modal) {
+    // ogni azione della schermata «Partite» della PWA è nella vista nativa (menu ⋯ e scorrimento: «open» e «remove»)
+    const mine = new Set(actionsOfModel(model).concat(actionsIn(view.notices)).map(key));
+    for (const k of screen.keys()) if (!['menu', 'swo', 'tab', 'svd'].includes(k.split('|')[0]) || k.startsWith('tab|team')) assert.ok(mine.has(k), `${step}: manca nella schermata Partite nativa l'azione ${k}`);
+  }
   if (view.name === 'live' && !view.modal && model.phase !== 'finished') {
     // e al contrario: le azioni di gioco della PWA ci sono tutte nella vista nativa
     const mine = new Set(actionsOfModel(model).map(key).concat(actionsIn(model.recap).map(key), model.setup ? actionsIn(model.setup.mixed).map(key) : [], model.point ? actionsIn(model.point.panel).map(key) : [], actionsIn(view.notices).map(key)));
@@ -57,7 +62,8 @@ async function newGame(h, { mixed = false } = {}) {
 test('home: vuota, con giocatori, con partita in corso', async () => {
   const h = await createEngine();
   let v = check(h, 'primo avvio');
-  assert.equal(v.name, 'home'); assert.ok(v.home.empty); assert.ok(v.home.createDisabled);
+  assert.equal(v.name, 'home'); assert.ok(v.home.empty); assert.equal(v.home.welcome.action.a, 'tab');
+  assert.deepEqual(v.tabs.map(t => t.label), ['Partite', 'Generali', 'Squadra', 'Impostazioni']);
   const ids = await newGame(h);
   for (const id of ids.slice(0, 7)) await h.act('tog', id);
   await h.act('typ', 'O'); await h.act('start'); await h.act('back'); await h.tick(1000);
@@ -115,6 +121,36 @@ test('avvisi sui dati: compaiono anche sulle viste su misura', async () => {
   await h.act('tab', 'team'); await h.set('#np', 'Anna'); await h.act('add'); await h.act('tab', 'home'); await h.tick(20000);
   const v = h.call('view');
   assert.equal(v.name, 'home'); assert.ok(v.notices.length, 'l\'avviso di salvataggio non riuscito deve arrivare');
+});
+
+test('eventi: scheda in elenco, pagina dell’evento con tutte le sue azioni', async () => {
+  const h = await createEngine();
+  await newGame(h); await h.act('back');
+  await h.act('open', 'evnew'); await h.set('#en', 'Torneo di prova'); await h.act('evadd');
+  let v = check(h, 'dopo il nuovo evento');
+  if (v.name === 'document') await h.act('evx');
+  v = check(h, 'elenco con evento');
+  assert.equal(v.home.events.length, 1);
+  await h.act('evo', v.home.events[0].id);
+  v = check(h, 'pagina evento');
+  assert.equal(v.name, 'document');
+  assert.ok(actionsIn(v.blocks).some(x => x.a === 'egadd'), 'si può aggiungere la partita esistente');
+});
+
+test('scelta di file e foto: il motore la chiede al nativo', async () => {
+  const h = await createEngine();
+  await newGame(h); await h.act('back');
+  const events = [];
+  const spy = (a, v) => { h.call('act', { a, v }); events.push(...h.call('drain').events); };
+  spy('impick');
+  spy('tab', 'team');
+  const id = (await h.ids())[0];
+  spy('pimgt', id);
+  assert.ok(events.some(e => e.type === 'pickFile'), 'selettore file');
+  assert.equal(events.find(e => e.type === 'pickPhoto').player, id);
+  const jpeg = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k=';
+  h.call('setPhoto', { player: id, dataUrl: jpeg });
+  assert.equal((await h.state()).roster.find(p => p.id === id).img, jpeg);
 });
 
 test('schermate in blocchi: ogni tasto e campo della PWA arriva alla vista nativa', async () => {

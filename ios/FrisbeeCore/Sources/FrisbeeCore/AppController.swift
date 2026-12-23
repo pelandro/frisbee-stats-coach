@@ -22,6 +22,10 @@ public protocol PlatformServices: AnyObject {
     func copy(_ text: String)
     func fetch(_ request: HTTPRequest, completion: @escaping (HTTPResponse?) -> Void)
     func locate(completion: @escaping (_ latitude: Double?, _ longitude: Double?) -> Void)
+    /// Selettore di file per «Importa» (PDF o backup): lista vuota se si annulla.
+    func pickFiles(completion: @escaping (_ files: [(name: String, mime: String, data: Data)]) -> Void)
+    /// Foto di un giocatore, già ritagliata quadrata e ridotta: `nil` se si annulla.
+    func pickPhoto(completion: @escaping (_ jpegDataURL: String?) -> Void)
     /// Esegue `work` sul thread principale fra `seconds` secondi; restituisce come annullarlo.
     func schedule(after seconds: Double, _ work: @escaping () -> Void) -> () -> Void
     func log(_ message: String)
@@ -129,6 +133,17 @@ public final class AppController {
         case .geolocate:
             let id = event.id ?? 0
             platform.locate { [weak self] latitude, longitude in self?.perform { try $0.locationDone(id, latitude: latitude, longitude: longitude) } }
+        case .pickFile:
+            platform.pickFiles { [weak self] files in
+                guard !files.isEmpty else { return }
+                self?.perform { try $0.importFiles(files) }
+            }
+        case .pickPhoto:
+            guard let player = event.player else { break }
+            platform.pickPhoto { [weak self] dataURL in
+                guard let dataURL else { return }
+                self?.perform { try $0.setPhoto(player: player, jpegDataURL: dataURL) }
+            }
         case .reload: reloadRequested = true
         case .error: platform.log(event.message ?? "errore del motore")
         }

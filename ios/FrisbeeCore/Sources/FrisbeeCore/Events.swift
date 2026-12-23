@@ -9,7 +9,7 @@ public struct EngineEvent: Decodable, Equatable {
         public var data: Data { Data(base64Encoded: b64) ?? Data() }
     }
     public enum Kind: String, Decodable {
-        case changed, toast, toastHide, haptic, share, download, clipboard, fetch, geolocate, reload, error
+        case changed, toast, toastHide, haptic, share, download, clipboard, fetch, geolocate, pickFile, pickPhoto, reload, error
     }
     public let type: Kind
     public let id: Int?
@@ -27,6 +27,7 @@ public struct EngineEvent: Decodable, Equatable {
     public let method: String?
     public let headers: [String: String]?
     public let body: String?
+    public let player: String?
 }
 
 public struct DrainResult: Decodable {

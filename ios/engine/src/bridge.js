@@ -41,6 +41,14 @@ const fieldElement = (id, value, type) => { const t = element({ id, value, type:
 fieldHook.lookup = id => (fields.has(id) ? fieldElement(id, fields.get(id).value, fields.get(id).type)
   : Object.prototype.hasOwnProperty.call(DRAFT, id) ? fieldElement(id, DRAFT[id]) : null);
 
+/* «scegli un file» e «scegli una foto»: nel browser si apre il selettore di un campo nascosto; qui lo apre il nativo */
+elements.pdfin.click = () => emit('pickFile', {});
+elements.pimgin.click = () => emit('pickPhoto', { player: UI.PIMG || UI.PLY });
+
+/* le stesse schede di 32-render.js (nessuna mentre si crea una partita) */
+const tabsFor = g => (S.nf ? [] : g ? [['game', 'Partita'], ['stats', 'Statistiche']] : [['home', 'Partite'], ['all', 'Generali'], ['team', 'Squadra'], ['set', 'Impostazioni']])
+  .map(([v, label]) => ({ a: 'tab', v, label, on: S.tab === v }));
+
 let booted = false;
 const api = {
   boot({ sync, reduceMotion, width, height, version, build } = {}) {
@@ -113,8 +121,8 @@ const api = {
   /* ciò che SwiftUI disegna: una vista su misura (home, live) più l'eventuale pannello aperto, oppure la schermata in blocchi */
   view() {
     const g = S.gid ? gameOf() : null;
-    /* le sezioni aperte nella PWA (nuovo evento, modifica evento) non hanno ancora una vista su misura */
-    const homeForm = !g && S.tab === 'home' && (OPEN.evnew || OPEN.evset);
+    /* la pagina di un evento e il modulo «nuovo evento» non hanno ancora una vista su misura */
+    const homeForm = !g && S.tab === 'home' && (OPEN.evnew || S.evId);
     const name = UI.PLY || S.nf || UI.ED !== null || homeForm ? 'document' : g ? (S.tab === 'stats' || g.tend ? 'document' : 'live') : S.tab === 'home' ? 'home' : 'document';
     const screen = screenBlocks(screenHtml(false));
     if (UI.REP) screen.modal = { title: 'Riassunto', dismiss: 'repx', blocks: blocksOf(repHtml()) };
@@ -122,7 +130,7 @@ const api = {
     const drafts = list => list.forEach(b => { if (b.t === 'field' && Object.prototype.hasOwnProperty.call(DRAFT, b.id)) b.value = DRAFT[b.id]; else if (b.t === 'card') drafts(b.blocks); });
     drafts(screen.blocks); if (screen.modal) drafts(screen.modal.blocks);
     return {
-      name, tab: S.tab, inGame: !!g, form: !!S.nf, modal: screen.modal, blocks: name === 'document' ? screen.blocks : [],
+      name, tab: S.tab, tabs: tabsFor(g), inGame: !!g, form: !!S.nf, modal: screen.modal, blocks: name === 'document' ? screen.blocks : [],
       /* avvisi sui dati (salvataggio non riuscito, spazio, conflitti): nella vista a blocchi ci sono già, qui servono alle viste su misura */
       notices: name === 'document' ? [] : screenBlocks(svAlerts(false) + spaceNote() + syConfNote()).blocks,
       home: name === 'home' ? home() : null, live: name === 'live' ? live() : null,
