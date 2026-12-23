@@ -17,6 +17,7 @@ struct DrawingView: View {
             }
         }
         .aspectRatio(drawing.width / drawing.height, contentMode: .fit)
+        .clipShape(RoundedRectangle(cornerRadius: drawing.tap == nil ? 0 : 12, style: .continuous))
         // il tocco si misura sul disegno esatto: la sovrapposizione va prima di ogni riquadro che lo centra
         .overlay {
             if let action = drawing.tap {
@@ -70,7 +71,7 @@ struct DrawingView: View {
         context.translateBy(x: op.x ?? 0, y: op.y ?? 0)
         if let angle = op.angle { context.rotate(by: .degrees(angle)) }
         let size = op.size ?? 4
-        let text = Text(string).font(.system(size: size, weight: op.bold == true ? .bold : .regular))
+        let text = Text(string).font(.custom(op.bold == true ? "PlusJakartaSans-Bold" : "PlusJakartaSans-Medium", fixedSize: size))
             .foregroundColor(color.opacity(op.opacity ?? 1))
         let horizontal: CGFloat = op.anchor == "middle" ? 0.5 : op.anchor == "end" ? 1 : 0
         // senza «middle» la coordinata y è la linea di base del testo, come in SVG

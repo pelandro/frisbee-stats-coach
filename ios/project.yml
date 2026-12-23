@@ -37,7 +37,15 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: it
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        # il carattere della PWA (Plus Jakarta Sans, licenza OFL): i pesi usati, ricavati da app/fonts
+        UIAppFonts:
+          - PlusJakartaSans-Regular.ttf
+          - PlusJakartaSans-Medium.ttf
+          - PlusJakartaSans-SemiBold.ttf
+          - PlusJakartaSans-Bold.ttf
+          - PlusJakartaSans-ExtraBold.ttf
         NSLocationWhenInUseUsageDescription: Serve solo quando tocchi il tasto del vento. La posizione, arrotondata a circa 10 km, viene inviata al servizio meteo Open-Meteo.
         ITSAppUsesNonExemptEncryption: false
         NSFaceIDUsageDescription: Serve per sbloccare l'app, se attivi il blocco nelle impostazioni.

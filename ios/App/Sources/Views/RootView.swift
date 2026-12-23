@@ -7,17 +7,26 @@ struct RootView: View {
 
     var body: some View {
         if let error = model.startError {
-            VStack(spacing: 14) {
-                Image(systemName: "exclamationmark.triangle").font(.largeTitle)
-                Text("L’app non riesce ad avviarsi. I tuoi dati non sono stati toccati.").multilineTextAlignment(.center)
-                Text(error).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled)
-                Button("Riprova") { model.start() }.buttonStyle(.borderedProminent)
+            VStack(spacing: 16) {
+                Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 34, weight: .semibold)).foregroundColor(Palette.loss)
+                Text("L’app non riesce ad avviarsi. I tuoi dati non sono stati toccati.").font(.jakarta(18, .bold)).multilineTextAlignment(.center)
+                Text(error).font(.footnote).foregroundColor(Palette.mu).textSelection(.enabled)
+                Button { model.start() } label: {
+                    Text("Riprova").font(.jakarta(17, .semibold)).foregroundColor(.white).padding(.horizontal, 30).frame(minHeight: 52)
+                        .background(AccentFill.gradient, in: Capsule())
+                }
+                .buttonStyle(PressStyle())
             }
             .padding(24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(PageBackground())
         } else if let view = model.view {
             MainView(view: view)
         } else {
-            ProgressView("Carico i dati…")
+            ZStack {
+                PageBackground()
+                ProgressView().accessibilityLabel("Carico i dati…")
+            }
         }
     }
 }
@@ -28,18 +37,22 @@ private struct MainView: View {
 
     var body: some View {
         content
+            .tint(Palette.ac)
             .overlay(alignment: .top) {
-                if view.modal == nil, let toast = model.toast { ToastView(toast: toast).padding(.top, 6) }
+                if view.modal == nil, let toast = model.toast { ToastView(toast: toast).padding(.top, 52) }
             }
-            .animation(.easeInOut(duration: 0.2), value: model.toast)
+            .animation(.spring(response: 0.35, dampingFraction: 0.85), value: model.toast)
             .sheet(isPresented: Binding(
                 get: { model.view?.modal != nil },
-                set: { shown in if !shown, let dismiss = model.view?.modal?.dismiss { model.act(dismiss) } })) {
-                    ModalView().environmentObject(model)
+                set: { shown in if !shown, let modal = model.view?.modal, let dismiss = modal.dismiss { model.act(dismiss, modal.value) } })) {
+                    ModalView().environmentObject(model).modifier(fieldMode)
             }
-            // «Modalità campo» della PWA: testo più grande a scelta (in aggiunta a quello di iOS)
-            .modifier(FieldMode(textSize: view.textSize ?? 0, highContrast: view.highContrast ?? false,
-                                reducedEffects: view.reducedEffects ?? false))
+            .modifier(fieldMode)
+    }
+
+    /// «Modalità campo» della PWA: testo più grande a scelta (in aggiunta a quello di iOS). I fogli non la ereditano.
+    private var fieldMode: FieldMode {
+        FieldMode(textSize: view.textSize ?? 0, highContrast: view.highContrast ?? false, reducedEffects: view.reducedEffects ?? false)
     }
 
     @ViewBuilder private var content: some View {
@@ -49,23 +62,25 @@ private struct MainView: View {
             TabView(selection: Binding(get: { view.tab }, set: { model.act("tab", $0) })) {
                 ForEach(Array(view.tabs.enumerated()), id: \.offset) { _, tab in
                     NavigationStack {
-                        if tab.v == view.tab { ScreenView(view: view) } else { Color.clear }
+                        if tab.v == view.tab { ScreenView(view: view) } else { PageBackground() }
                     }
-                    .tabItem { Label(tab.label, systemImage: Self.symbol(tab.v)) }
+                    .tabItem { Label(IconText.spoken(tab.label), systemImage: Self.symbol(tab.v)) }
                     .tag(tab.v ?? "")
                 }
             }
+            // le schede della partita e quelle generali sono due barre diverse
+            .id(view.inGame)
         }
     }
 
     private static func symbol(_ tab: String?) -> String {
         switch tab {
-        case "home": return "sportscourt"
-        case "all": return "chart.bar"
-        case "team": return "person.3"
-        case "set": return "gearshape"
-        case "game": return "flag.2.crossed"
-        default: return "chart.xyaxis.line"
+        case "home": return "trophy.fill"
+        case "all": return "chart.line.uptrend.xyaxis"
+        case "team": return "person.2.fill"
+        case "set": return "gearshape.fill"
+        case "game": return "opticaldisc.fill"
+        default: return "chart.bar.fill"
         }
     }
 }
@@ -81,97 +96,271 @@ private struct ScreenView: View {
             } else if view.name == "live", let live = view.live {
                 LiveView(live: live, notices: view.notices ?? [])
             } else {
-                ScrollView {
-                    VStack(spacing: 12) {
-                        if let header = view.header { ScoreHeader(header: header) }
-                        BlocksView(blocks: view.notices ?? [])
-                        BlocksView(blocks: view.blocks)
-                        if view.tab == "set" && view.header == nil { DeviceSettingsView() }
-                    }
-                    .padding(16)
-                    .frame(maxWidth: 720)
-                    .frame(maxWidth: .infinity)
-                }
-                .scrollDismissesKeyboard(.interactively)
+                DocumentView(view: view)
             }
         }
-        .background(Color(uiColor: .systemGroupedBackground))
+        .scrollDismissesKeyboard(.interactively)
+        .background(PageBackground())
         .navigationTitle(title)
-        .navigationBarTitleDisplayMode(view.header == nil ? .automatic : .inline)
-        .toolbar {
-            // la tastiera si chiude anche con un tasto: copre la barra delle schede
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Fine") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
-            }
+        .navigationBarTitleDisplayMode(large ? .large : .inline)
+        .toolbar { bar }
+        .modifier(EdgeSwipeBack(action: view.header != nil ? { model.act("back") } : view.back.map { item in { model.tap(item) } }))
+    }
+
+    @ToolbarContentBuilder private var bar: some ToolbarContent {
+        // la tastiera si chiude anche con un tasto: copre la barra delle schede
+        ToolbarItemGroup(placement: .keyboard) {
+            Spacer()
+            Button("Fine") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
+        }
+        ToolbarItem(placement: .navigationBarLeading) {
             if view.header != nil {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button { model.act("back") } label: { Label("Partite", systemImage: "chevron.left") }
-                        .labelStyle(.titleAndIcon)
+                Button { model.act("back") } label: { Image(systemName: "chevron.left").font(.system(size: 17, weight: .semibold)) }
+                    .accessibilityLabel("Partite")
+            } else if let back = view.back {
+                Button { model.tap(back) } label: {
+                    if back.label == "Annulla" { Text("Annulla") }
+                    else { Image(systemName: "chevron.left").font(.system(size: 17, weight: .semibold)) }
                 }
-                ToolbarItemGroup(placement: .navigationBarTrailing) {
-                    Button { model.act("fldm") } label: { Image(systemName: "sun.max") }
-                        .accessibilityLabel("Modalità campo: contrasto e dimensione del testo")
-                    Button { model.act("help") } label: { Image(systemName: "info.circle") }
-                        .accessibilityLabel("Come funziona")
+                .accessibilityLabel(back.spoken)
+            }
+        }
+        ToolbarItem(placement: .principal) {
+            if let header = view.header { ScoreBar(header: header) }
+        }
+        ToolbarItem(placement: .navigationBarTrailing) {
+            if view.header != nil {
+                Menu {
+                    Button { model.act("fldm") } label: { Label("Modalità campo", systemImage: "sun.max") }
+                    Button { model.act("help") } label: { Label("Come funziona", systemImage: "info.circle") }
+                } label: {
+                    Image(systemName: "ellipsis").font(.system(size: 16, weight: .semibold))
                 }
+                .accessibilityLabel("Altro: modalità campo e aiuto")
+            } else if let edit = view.edit {
+                Button(edit.label) { model.tap(edit) }.fontWeight(.semibold)
             }
         }
     }
+
+    /// Titolo grande nelle schede e nel modulo «Nuova partita»; la pagina di un evento e la scheda di un giocatore hanno il loro.
+    private var large: Bool { view.header == nil && (view.back == nil || view.back?.label == "Annulla") }
 
     private var title: String {
         if let header = view.header { return header.name }
-        return view.tabs.first { $0.v == view.tab }?.label ?? ""
+        if let back = view.back { return back.label == "Annulla" ? "Nuova partita" : "" }
+        return view.tabs.first { $0.v == view.tab }.map { IconText.spoken($0.label) } ?? ""
     }
 }
 
-struct ScoreHeader: View {
+/// Una schermata a componenti: i livelli restano fissi in alto, il tasto principale fisso in basso.
+private struct DocumentView: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let view: ViewSnapshot
+
+    var body: some View {
+        let parts = Parts(view.blocks)
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: 14) {
+                    if let header = view.header { GameLine(header: header) }
+                    if let notices = view.notices, !notices.isEmpty { BlocksView(blocks: notices) }
+                    BlocksView(blocks: parts.body)
+                    if view.tab == "set" && view.header == nil { DeviceSettingsView() }
+                }
+                .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 24)
+                .frame(maxWidth: sizeClass == .regular ? 900 : 720)
+                .frame(maxWidth: .infinity)
+            }
+            .environment(\.jump) { target in
+                // la sezione può essere chiusa: il motore la apre, poi ci si arriva
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { proxy.scrollTo(target, anchor: .top) }
+                }
+            }
+        }
+        .pinned(.top) {
+            if !parts.levels.isEmpty {
+                SegmentedBar(items: parts.levels, floating: true, height: 46)
+                    .frame(maxWidth: 460).padding(.horizontal, 24).padding(.vertical, 8)
+            }
+        }
+        .pinned(.bottom) {
+            if !parts.actions.isEmpty {
+                VStack(spacing: 8) {
+                    ForEach(Array(parts.actions.enumerated()), id: \.offset) { ActionButton(item: $0.element, look: .big) }
+                }
+                .frame(maxWidth: 560).padding(.horizontal, 16).padding(.top, 6).padding(.bottom, 10)
+            }
+        }
+    }
+
+    private struct Parts {
+        var levels: [ActionItem] = []
+        var actions: [ActionItem] = []
+        var body: [Block] = []
+
+        init(_ blocks: [Block]) {
+            for block in blocks {
+                if case .buttons(let style, let items) = block {
+                    if style == "levels", levels.isEmpty { levels = items; continue }
+                    if !items.isEmpty, items.allSatisfy({ $0.look == "stick" }) { actions += items; continue }
+                }
+                body.append(block)
+            }
+        }
+    }
+}
+
+/// Nome e contesto della partita sotto la barra, nelle schermate a componenti.
+private struct GameLine: View {
     let header: GameHeader
 
     var body: some View {
-        VStack(spacing: 4) {
-            HStack(alignment: .firstTextBaseline, spacing: 14) {
-                Text("NOI").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                Text("\(header.us)").foregroundStyle(header.us > header.them ? Color.accentColor : Color.primary)
-                Text("–").foregroundStyle(.secondary)
-                Text("\(header.them)").foregroundStyle(header.them > header.us ? Color.accentColor : Color.primary)
-                Text("LORO").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            }
-            .font(.system(.largeTitle, design: .rounded).weight(.heavy).monospacedDigit())
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Punteggio: noi \(header.us), loro \(header.them)")
-            Text((header.info + [header.status]).joined(separator: " · "))
-                .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+        VStack(alignment: .leading, spacing: 4) {
+            Text(header.name).font(.jakarta(24, .bold, relativeTo: .title2)).kerning(-0.6).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+            iconText((header.info + [header.status]).joined(separator: " · ")).font(.jakarta(13.5, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                .accessibilityLabel((header.info + [header.status]).map(IconText.spoken).joined(separator: ", "))
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 2)
     }
 }
 
-/// Il pannello che il motore ha aperto: scelta di un giocatore, conferma, riepilogo, aiuto…
-private struct ModalView: View {
-    @EnvironmentObject private var model: AppModel
+/// Il punteggio nella barra: sempre in vista, chi è avanti in lime.
+struct ScoreBar: View {
+    let header: GameHeader
 
     var body: some View {
+        HStack(spacing: 9) {
+            label("NOI")
+            HStack(spacing: 7) {
+                number(header.us, ahead: header.us > header.them)
+                Text("–").foregroundColor(.white.opacity(0.5))
+                number(header.them, ahead: header.them > header.us)
+            }
+            .font(.jakarta(23, .bold, relativeTo: .headline)).kerning(-0.5).monospacedDigit()
+            label("LORO")
+        }
+        .lineLimit(1).fixedSize()
+        .padding(.horizontal, 16).frame(height: 42)
+        .background(Palette.ink, in: Capsule())
+        .overlay(Capsule().strokeBorder(.white.opacity(0.12), lineWidth: 1))
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .animation(.easeOut(duration: 0.25), value: header.us)
+        .animation(.easeOut(duration: 0.25), value: header.them)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Punteggio: noi \(header.us), loro \(header.them)")
+    }
+
+    private func label(_ text: String) -> some View {
+        Text(text).font(.jakarta(11, .bold, relativeTo: .caption2)).kerning(0.8).foregroundColor(.white.opacity(0.62))
+    }
+    private func number(_ value: Int, ahead: Bool) -> some View {
+        Text("\(value)").foregroundColor(ahead ? Palette.lime : .white).contentTransition(.numericText())
+    }
+}
+
+/// Si torna indietro strisciando dal bordo sinistro, come nelle altre app.
+private struct EdgeSwipeBack: ViewModifier {
+    let action: (() -> Void)?
+
+    func body(content: Content) -> some View {
+        content.simultaneousGesture(DragGesture(minimumDistance: 24, coordinateSpace: .global).onEnded { drag in
+            guard let action, drag.startLocation.x < 22, drag.translation.width > 80, abs(drag.translation.height) < 60 else { return }
+            action()
+        })
+    }
+}
+
+// MARK: fogli
+
+/// Il pannello che il motore ha aperto: scelta di un giocatore, conferma, riepilogo, aiuto…
+/// Le scelte brevi occupano solo lo spazio che serve, così la partita resta visibile dietro.
+private struct ModalView: View {
+    @EnvironmentObject private var model: AppModel
+    @State private var height: CGFloat = 320
+    @State private var last: Modal?
+
+    var body: some View {
+        // mentre il foglio si chiude il motore non ha più nulla da dire: resta l'ultimo contenuto
+        let modal = model.view?.modal ?? last
+        Group {
+            if let modal {
+                if modal.kind == "sheet" || modal.kind == "confirm" { short(modal) } else { full(modal) }
+            }
+        }
+        .environment(\.inSheet, true)
+        .tint(Palette.ac)
+        .overlay(alignment: .top) {
+            if model.view?.modal != nil, let toast = model.toast { ToastView(toast: toast).padding(.top, 14) }
+        }
+        .onAppear { last = model.view?.modal }
+        .onChange(of: model.view?.modal) { value in if let value { last = value } }
+        .interactiveDismissDisabled(modal != nil && modal?.dismiss == nil)
+    }
+
+    private func short(_ modal: Modal) -> some View {
+        ScrollView {
+            VStack(spacing: 14) {
+                Text(IconText.spoken(modal.title)).font(.jakarta(20, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx)
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 12).accessibilityAddTraits(.isHeader)
+                if modal.kind == "confirm" { confirmBody(modal) } else { BlocksView(blocks: modal.blocks) }
+            }
+            .padding(.horizontal, 18).padding(.top, 30).padding(.bottom, 14)
+            .frame(maxWidth: 620).frame(maxWidth: .infinity)
+            .background(GeometryReader { proxy in Color.clear.preference(key: HeightKey.self, value: proxy.size.height) })
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .onPreferenceChange(HeightKey.self) { value in if value > 0 { height = value } }
+        .presentationDetents([.height(height), .large])
+        .presentationDragIndicator(.visible)
+    }
+
+    @ViewBuilder private func confirmBody(_ modal: Modal) -> some View {
+        ForEach(Array(modal.blocks.enumerated()), id: \.offset) { _, block in
+            if case .text(let text) = block {
+                iconText(text.s).font(.jakarta(15.5)).foregroundColor(Palette.mu).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            } else {
+                BlockView(block: block)
+            }
+        }
+    }
+
+    private func full(_ modal: Modal) -> some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 12) {
-                    BlocksView(blocks: model.view?.modal?.blocks ?? [])
-                }
-                .padding(16)
+                BlocksView(blocks: modal.kind == "help" ? modal.blocks.filter { !Self.isCloser($0) } : modal.blocks)
+                    .padding(.horizontal, 18).padding(.vertical, 12)
+                    .frame(maxWidth: 720).frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle(model.view?.modal?.title ?? "")
+            .navigationTitle(IconText.spoken(modal.title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if let dismiss = model.view?.modal?.dismiss {
-                    ToolbarItem(placement: .cancellationAction) { Button("Chiudi") { model.act(dismiss) } }
+                if let dismiss = modal.dismiss {
+                    ToolbarItem(placement: .cancellationAction) { Button("Chiudi") { model.act(dismiss, modal.value) } }
+                }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Fine") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
                 }
             }
         }
-        .overlay(alignment: .top) {
-            if let toast = model.toast { ToastView(toast: toast).padding(.top, 6) }
-        }
-        .presentationDetents([.medium, .large])
-        .interactiveDismissDisabled(model.view?.modal?.dismiss == nil)
+        .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
     }
+
+    /// «Fine» della guida: su iOS c'è già «Chiudi» nella barra.
+    private static func isCloser(_ block: Block) -> Bool {
+        if case .buttons(_, let items) = block { return items.count == 1 && items[0].look == "link" }
+        return false
+    }
+}
+
+private struct HeightKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
 }

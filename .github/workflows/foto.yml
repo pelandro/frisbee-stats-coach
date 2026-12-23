@@ -1,0 +1,68 @@
+# Fotografa tutte le schermate dell'app iOS nel simulatore (chiaro e scuro) con dati inventati.
+# Parte se il messaggio dell'ultimo commit contiene [foto], oppure a mano.
+name: Foto
+
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['ios/**', '.github/workflows/foto.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foto-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foto:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[foto]') }}
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Stati delle schermate
+        working-directory: ios/engine
+        run: |
+          npm ci
+          npm run build
+          node test/stati.mjs /tmp/stati
+      - name: Simulatore - accensione (intanto si compila)
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl list devices available | grep -m1 "$DEVICE"
+          xcrun simctl boot "$DEVICE"
+      - name: Compilazione per il simulatore
+        working-directory: ios
+        timeout-minutes: 12
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ICLOUD_ENABLED=NO ARCHS=arm64 build
+      - name: Foto
+        working-directory: ios
+        timeout-minutes: 22
+        run: |
+          xcrun simctl bootstatus "$DEVICE" -b >/dev/null
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/UltimateStats.app
+          ./foto.sh "$DEVICE" /tmp/stati /tmp/foto scuro chiaro
+      - name: Riduzione
+        if: always()
+        run: ls /tmp/foto/*.jpg | xargs -P 4 -n 20 sips -Z 1311 -s formatOptions 82 >/dev/null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foto
+          path: /tmp/foto
+          retention-days: 3
+      - name: Chiusura dei simulatori
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        run: pkill -9 -f 'CoreSimulator|xcodebuild' || true

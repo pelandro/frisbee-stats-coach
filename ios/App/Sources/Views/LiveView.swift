@@ -2,194 +2,449 @@ import SwiftUI
 import UltimateCore
 
 /// La partita dal vivo. Ogni tasto, il suo stato (acceso/spento) e il motivo arrivano dal motore.
+/// Le azioni che contano (inizia la meta, goal, turnover…) restano in basso, sotto il pollice.
 struct LiveView: View {
-    @EnvironmentObject private var model: AppModel
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let live: LiveModel
     let notices: [Block]
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
-                header
-                BlocksView(blocks: notices)
-                if let setup = live.setup { SetupView(setup: setup) }
-                if let point = live.point { PointView(point: point) }
-                controls
-                BlocksView(blocks: live.recap ?? [])
+            Group {
+                if sizeClass == .regular, let recap = live.recap, !recap.isEmpty {
+                    HStack(alignment: .top, spacing: 20) {
+                        VStack(spacing: 14) { main }.frame(maxWidth: .infinity)
+                        VStack(spacing: 14) { BlocksView(blocks: recap) }.frame(maxWidth: 400)
+                    }
+                    .frame(maxWidth: 1180)
+                } else {
+                    VStack(spacing: 14) {
+                        main
+                        BlocksView(blocks: live.recap ?? [])
+                    }
+                    .frame(maxWidth: 720)
+                }
             }
-            .padding(16)
-            .frame(maxWidth: 720)
+            .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 20)
             .frame(maxWidth: .infinity)
         }
-        .scrollDismissesKeyboard(.interactively)
+        .pinned(.bottom) { dock }
     }
 
-    private var header: some View {
-        VStack(spacing: 4) {
-            ScoreHeader(header: GameHeader(name: live.name ?? "", us: live.us ?? 0, them: live.them ?? 0,
-                                           info: live.info ?? [], status: live.status ?? ""))
-            if let start = live.startedAt, live.finished != true {
-                HStack(spacing: 14) {
-                    Label { Text(Date(timeIntervalSince1970: start / 1000), style: .timer) } icon: { Image(systemName: "stopwatch") }
-                    if let pointStart = live.point?.startedAt {
-                        Label { Text(Date(timeIntervalSince1970: pointStart / 1000), style: .timer) } icon: { Image(systemName: "flag") }
-                            .accessibilityLabel("Durata della meta in corso")
-                    }
-                    Text("a \(live.cap ?? 15)")
-                }
-                .font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
-            }
-        }
+    @ViewBuilder private var main: some View {
+        LiveStatus(live: live)
+        if !notices.isEmpty { BlocksView(blocks: notices) }
+        if let setup = live.setup { SetupView(setup: setup) }
+        if let point = live.point { PointView(point: point) }
+        controls
     }
 
     @ViewBuilder private var controls: some View {
         if let timeouts = live.timeouts {
-            HStack(spacing: 8) {
-                ForEach(Array(timeouts.buttons.enumerated()), id: \.offset) { ActionButton(item: $0.element) }
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    ForEach(Array(timeouts.buttons.enumerated()), id: \.offset) { _, item in
+                        ItemButton(item: item) {
+                            iconText("⏸ " + item.label, tint: Palette.ac).font(.jakarta(15, .semibold)).foregroundColor(Palette.tx)
+                                .lineLimit(1).minimumScaleFactor(0.75)
+                                .padding(.horizontal, 10).frame(maxWidth: .infinity, minHeight: 48)
+                                .background(Palette.card, in: Capsule()).overlay(Capsule().strokeBorder(Palette.edge, lineWidth: 1))
+                        }
+                    }
+                }
+                if !timeouts.taken.isEmpty || timeouts.undo != nil {
+                    HStack {
+                        iconText("⏸ " + timeouts.taken.joined(separator: ", ")).font(.jakarta(13.5, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                        Spacer()
+                        if let undo = timeouts.undo { ActionButton(item: undo, look: .link) }
+                    }
+                    .padding(.horizontal, 6)
+                }
             }
-            if !timeouts.taken.isEmpty {
-                Text("⏸ " + timeouts.taken.joined(separator: ", ")).font(.footnote).foregroundStyle(.secondary)
-            }
-            if let undo = timeouts.undo { ActionButton(item: undo) }
         }
-        if let undo = live.undo { ActionButton(item: undo) }
-        if let edit = live.editLast { ActionButton(item: edit) }
-        if let end = live.end { ActionButton(item: end) }
+        if let edit = live.editLast { ActionButton(item: edit, look: .pill) }
+        if let end = live.end {
+            ItemButton(item: end) {
+                Text(end.label).font(.jakarta(16, .semibold)).foregroundColor(Palette.loss)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(Palette.lossFill.opacity(0.13), in: Capsule())
+                    .overlay(Capsule().strokeBorder(Palette.loss.opacity(0.22), lineWidth: 1))
+            }
+        }
+    }
+
+    // MARK: azioni in basso
+
+    @ViewBuilder private var dock: some View {
+        VStack(spacing: 8) {
+            if let setup = live.setup {
+                ItemButton(item: setup.start, dimmed: 1) {
+                    HStack(spacing: 10) {
+                        if !setup.start.isOff { Image(systemName: "play.fill").font(.system(size: 15, weight: .bold)) }
+                        Text(setup.start.label).font(.jakarta(18, .bold)).lineLimit(2).minimumScaleFactor(0.75).multilineTextAlignment(.center)
+                    }
+                    .foregroundColor(setup.start.isOff ? Palette.mu : .white)
+                    .padding(.horizontal, 16)
+                    .frame(maxWidth: .infinity, minHeight: 58)
+                    .background { if !setup.start.isOff { Capsule().fill(AccentFill.gradient) } }
+                    .floatingGlass(Capsule(), interactive: true)
+                }
+                if let undo = live.undo { undoButton(undo) }
+            }
+            if let point = live.point {
+                VStack(spacing: 8) {
+                    if let pull = point.pull {
+                        ItemButton(item: pull) { GameKey(item: pull, symbol: "opticaldisc.fill", fill: Palette.lime, ink: Palette.limeInk) }
+                    } else {
+                        let keys = shown(point)
+                        EvenGrid(items: keys, columns: 2, stretchLast: false) { item in
+                            let style = GameKey.style(item.a)
+                            ItemButton(item: item, dimmed: 0.3) { GameKey(item: item, symbol: style.symbol, fill: style.fill, ink: style.ink) }
+                        }
+                    }
+                    if let undo = live.undo { undoButton(undo) }
+                }
+                .padding(8)
+                .floatingGlass(RoundedRectangle(cornerRadius: 34, style: .continuous))
+            }
+        }
+        .padding(.horizontal, 12).padding(.top, 6).padding(.bottom, 8)
+        .frame(maxWidth: 560).frame(maxWidth: .infinity)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    }
+
+    /// In registrazione avanzata il campo ha bisogno di spazio: si vedono solo le azioni possibili in quel momento.
+    private func shown(_ point: LiveModel.Point) -> [ActionItem] {
+        let possible = point.main.filter { !$0.isOff }
+        return point.advanced && !possible.isEmpty ? possible : point.main
+    }
+
+    private func undoButton(_ item: ActionItem) -> some View {
+        let parts = item.label.components(separatedBy: " · ")
+        return ItemButton(item: item) {
+            HStack(spacing: 7) {
+                Image(systemName: "arrow.uturn.backward").font(.system(size: 14, weight: .bold)).foregroundColor(Palette.ac)
+                Text(parts[0]).font(.jakarta(15, .semibold)).foregroundColor(Palette.tx)
+                if parts.count > 1 { iconText(parts.dropFirst().joined(separator: " · ")).font(.jakarta(14, .medium)).foregroundColor(Palette.mu).lineLimit(1) }
+            }
+            .padding(.horizontal, 14)
+            .frame(maxWidth: .infinity, minHeight: 42)
+            .background(Palette.fill.opacity(0.75), in: Capsule())
+        }
     }
 }
 
+/// Un tasto di gioco grande e colorato.
+private struct GameKey: View {
+    @ScaledMetric(relativeTo: .body) private var height: CGFloat = 56
+    let item: ActionItem
+    let symbol: String
+    let fill: Color
+    let ink: Color
+
+    var body: some View {
+        HStack(spacing: 9) {
+            Image(systemName: symbol).font(.system(size: 18, weight: .bold))
+            Text(IconText.spoken(item.label)).font(.jakarta(17, .bold)).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .foregroundColor(ink)
+        .padding(.horizontal, 8)
+        .frame(maxWidth: .infinity, minHeight: height)
+        .background {
+            let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+            shape.fill(fill)
+            shape.fill(LinearGradient(colors: [.white.opacity(0.22), .clear], startPoint: .top, endPoint: .center))
+        }
+    }
+
+    static func style(_ action: String) -> (symbol: String, fill: Color, ink: Color) {
+        switch action {
+        case "goal": return ("target", Palette.lime, Palette.limeInk)
+        case "to": return ("arrow.clockwise", Palette.turnover, Palette.turnoverInk)
+        case "def": return ("shield.fill", Palette.defence, .white)
+        default: return ("xmark.circle.fill", Palette.conceded, .white)
+        }
+    }
+}
+
+/// Nome, contesto e tempi: il punteggio sta nella barra in alto, sempre visibile.
+private struct LiveStatus: View {
+    let live: LiveModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(live.name ?? "").font(.jakarta(24, .bold, relativeTo: .title2)).kerning(-0.6).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+            if let info = live.info, !info.isEmpty {
+                iconText(info.joined(separator: " · ")).font(.jakarta(13.5, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                    .accessibilityLabel(info.map(IconText.spoken).joined(separator: ", "))
+            }
+            FlowLayout(spacing: 6) {
+                HStack(spacing: 6) {
+                    if live.startedAt != nil { LiveDot(color: Palette.ac) }
+                    Text(live.status ?? "").foregroundColor(live.startedAt == nil ? Palette.mu : Palette.ac)
+                }
+                .modifier(StatusChip())
+                if let start = live.startedAt {
+                    Clock(symbol: "stopwatch", start: start, fallback: live.duration, label: "Durata della partita")
+                    if let point = live.point?.startedAt { Clock(symbol: "flag.fill", start: point, fallback: live.pointDuration, label: "Durata della meta in corso") }
+                }
+                HStack(spacing: 5) { Text("a \(live.cap ?? 15)") }.modifier(StatusChip()).accessibilityLabel("Si gioca a \(live.cap ?? 15)")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 2)
+    }
+}
+
+private struct StatusChip: ViewModifier {
+    func body(content: Content) -> some View {
+        content.font(.jakarta(13.5, .semibold, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
+            .padding(.horizontal, 11).frame(minHeight: 30)
+            .background(Palette.card, in: Capsule()).overlay(Capsule().strokeBorder(Palette.edge, lineWidth: 1))
+    }
+}
+
+/// Un cronometro che va avanti da solo. Dopo mezza giornata (partita dimenticata aperta) resta il testo del motore.
+private struct Clock: View {
+    let symbol: String
+    let start: Double
+    let fallback: String?
+    let label: String
+
+    var body: some View {
+        let date = Date(timeIntervalSince1970: start / 1000)
+        HStack(spacing: 5) {
+            Image(systemName: symbol).font(.system(size: 11, weight: .bold)).foregroundColor(Palette.ac)
+            if abs(date.timeIntervalSinceNow) < 12 * 3600 { Text(date, style: .timer) } else { Text(fallback ?? "") }
+        }
+        .modifier(StatusChip())
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(label)
+    }
+}
+
+// MARK: prima della meta
+
 private struct SetupView: View {
-    @EnvironmentObject private var model: AppModel
     let setup: LiveModel.Setup
 
     var body: some View {
-        Card {
-            Text("Meta \(setup.number)").font(.title2.weight(.bold)).accessibilityAddTraits(.isHeader)
-            if setup.capReached { Text("Punteggio massimo \(setup.cap) raggiunto").foregroundStyle(.red) }
-            if let note = setup.note { Text(note).font(.subheadline).foregroundStyle(.secondary) }
-            if let ready = setup.ready {
-                Label(ready.title, systemImage: ready.ok ? "checkmark.circle.fill" : "circle.dashed").font(.headline)
-                Text(ready.detail).font(.subheadline).foregroundStyle(.secondary)
-            }
-            HStack(spacing: 8) { ForEach(Array(setup.types.enumerated()), id: \.offset) { ActionButton(item: $0.element) } }
-            if let half = setup.half { ActionButton(item: half) }
-            Text("Linea: \(setup.selected)/\(setup.need)").font(.headline.monospacedDigit())
-            if let message = setup.message { Text(message).font(.footnote).foregroundStyle(.red) }
-            ForEach(Array(setup.quick.enumerated()), id: \.offset) { ActionButton(item: $0.element) }
-        }
-        BlocksView(blocks: setup.mixed)
-        ForEach(Array(setup.sections.enumerated()), id: \.offset) { _, section in
-            VStack(alignment: .leading, spacing: 8) {
-                if !section.title.isEmpty { Text(section.title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary) }
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 8)], spacing: 8) {
-                    ForEach(section.players) { player in PlayerTile(player: player) }
+        if let ready = setup.ready {
+            Card(tone: ready.ok ? .win : .warn, padding: 16, spacing: 0) {
+                HStack(alignment: .top, spacing: 13) {
+                    Image(systemName: ready.ok ? "checkmark" : "person.2.fill").font(.system(size: 15, weight: .bold)).foregroundColor(.white)
+                        .frame(width: 36, height: 36).background(ready.ok ? Palette.winFill : Palette.turnover, in: Circle())
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(ready.title).font(.jakarta(17, .bold)).foregroundColor(Palette.tx)
+                        iconText(ready.detail).font(.jakarta(14, relativeTo: .subheadline)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        ActionButton(item: setup.start, look: .big)
+        Card {
+            Text(setup.number == 1 ? "Inizio partita: si parte in" : "Prossima meta: si parte in").font(.jakarta(17.5, .bold, relativeTo: .headline)).kerning(-0.3)
+                .foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+            HStack(spacing: 8) {
+                ForEach(Array(setup.types.enumerated()), id: \.offset) { _, item in TypeKey(item: item) }
+            }
+            if let note = setup.note { iconText(note).font(.jakarta(14, relativeTo: .subheadline)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true) }
+            if setup.capReached { iconText("⚠ Punteggio massimo \(setup.cap) raggiunto").font(.jakarta(15, .semibold)).foregroundColor(Palette.loss) }
+            if let half = setup.half { ActionButton(item: half, look: .pill) }
+        }
+        if !setup.mixed.isEmpty { BlocksView(blocks: setup.mixed) }
+
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Meta \(setup.number): chi gioca?").font(.jakarta(20, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+                Spacer()
+                Text("\(setup.selected)/\(setup.need)").font(.jakarta(17, .bold)).monospacedDigit().contentTransition(.numericText())
+                    .animation(.easeOut(duration: 0.18), value: setup.selected)
+                    .foregroundColor(setup.selected == setup.need ? .white : Palette.tx)
+                    .padding(.horizontal, 12).padding(.vertical, 5)
+                    .background(setup.selected == setup.need ? Palette.acFill : Palette.fill, in: Capsule())
+                    .accessibilityLabel("\(setup.selected) giocatori scelti su \(setup.need)")
+            }
+            .padding(.horizontal, 4)
+            if let message = setup.message { iconText("⚠ " + message).font(.jakarta(14.5, .semibold)).foregroundColor(Palette.loss) }
+            if !setup.quick.isEmpty {
+                FlowLayout { ForEach(Array(setup.quick.enumerated()), id: \.offset) { ActionButton(item: $0.element, look: .small) } }
+            }
+            ForEach(Array(setup.sections.enumerated()), id: \.offset) { _, section in
+                VStack(alignment: .leading, spacing: 8) {
+                    if !section.title.isEmpty {
+                        Text(section.title).font(.jakarta(14, .semibold, relativeTo: .subheadline)).foregroundColor(Palette.mu).padding(.horizontal, 4)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                    PlayerGrid(players: section.players, total: setup.played ?? 0)
+                }
+            }
+        }
+        .padding(.top, 6)
+    }
+}
+
+private struct TypeKey: View {
+    let item: ActionItem
+
+    var body: some View {
+        let attack = item.v == "O", color = attack ? Palette.acFill : Palette.defence
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        ItemButton(item: item, dimmed: item.isOn ? 1 : 0.4) {
+            HStack(spacing: 9) {
+                Image(systemName: attack ? "arrow.right" : "shield.fill").font(.system(size: 16, weight: .bold)).foregroundColor(item.isOn ? .white : color)
+                Text(IconText.spoken(item.label)).font(.jakarta(16.5, .bold)).foregroundColor(item.isOn ? .white : Palette.tx)
+            }
+            .frame(maxWidth: .infinity, minHeight: 54)
+            .background { if item.isOn { shape.fill(color.gradient) } else { shape.fill(Palette.fill) } }
+            .overlay(shape.strokeBorder(item.isOn ? Color.white.opacity(0.16) : Palette.edge, lineWidth: 1))
+        }
+        .animation(.easeOut(duration: 0.18), value: item.isOn)
+    }
+}
+
+private struct PlayerGrid: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    let players: [LiveModel.Player]
+    let total: Int
+
+    var body: some View {
+        EvenGrid(items: players, columns: sizeClass == .regular ? 3 : 2, stretchLast: false) { PlayerTile(player: $0, total: total) }
     }
 }
 
 private struct PlayerTile: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.fieldHighContrast) private var highContrast
     let player: LiveModel.Player
+    let total: Int
 
-    private var detail: String {
-        if player.role == "H" { return "Handler · \(player.played)" }
-        if player.role == "C" { return "Cutter · \(player.played)" }
-        return "\(player.played)"
+    private var role: (name: String, color: Color)? {
+        player.role == "H" ? ("Handler", Palette.df) : player.role == "C" ? ("Cutter", Palette.to) : nil
     }
     private var spoken: String {
         var text = player.name
         if let number = player.num { text += ", numero \(number)" }
-        return text + ", mete giocate \(player.played)"
+        if let role { text += ", " + role.name }
+        return text + ", \(player.played) su \(total) mete"
     }
 
     var body: some View {
+        let on = player.selected
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
         Button {
             model.act("tog", player.id)
         } label: {
-            VStack(spacing: 2) {
-                Text(player.num.map { "\($0)" } ?? "–").font(.title3.weight(.heavy).monospacedDigit())
-                Text(player.name).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
-                Text(detail)
-                    .font(.caption2).foregroundStyle(.secondary)
+            HStack(spacing: 11) {
+                Text(player.num.map { "\($0)" } ?? String(player.name.prefix(1))).font(.jakarta(16, .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                    .foregroundColor(on ? .white : Palette.tx)
+                    .frame(width: 38, height: 38).background(on ? Color.white.opacity(0.24) : Palette.fill, in: Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(player.name).font(.jakarta(16, .bold)).foregroundColor(on ? .white : Palette.tx).lineLimit(1).minimumScaleFactor(0.7)
+                    detail(on: on).font(.jakarta(12.5, .medium, relativeTo: .caption)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+                }
+                Spacer(minLength: 0)
             }
-            .frame(maxWidth: .infinity, minHeight: 68)
-            .background(player.selected ? Color.accentColor.opacity(0.25) : Color(uiColor: .secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(player.selected ? Color.accentColor : .clear, lineWidth: 2))
+            .padding(.horizontal, 11).padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 60)
+            .background { if on { shape.fill(AccentFill.gradient) } else { shape.fill(Palette.card) } }
+            .overlay(shape.strokeBorder(on ? Color.white.opacity(0.18) : highContrast ? Palette.sep : Palette.edge, lineWidth: 1))
             .opacity(player.dimmed ? 0.4 : 1)
+            .contentShape(shape)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressStyle(scale: 0.96))
+        .animation(.spring(response: 0.28, dampingFraction: 0.75), value: on)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spoken)
-        .accessibilityAddTraits(player.selected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private func detail(on: Bool) -> Text {
+        let count = Text("\(player.played) su \(total) mete").foregroundColor(on ? .white.opacity(0.85) : Palette.mu)
+        guard let role else { return count }
+        return Text(role.name + " · ").foregroundColor(on ? .white : role.color) + count
     }
 }
 
+// MARK: durante la meta
+
 private struct PointView: View {
-    @EnvironmentObject private var model: AppModel
     let point: LiveModel.Point
 
     var body: some View {
-        Card {
-            HStack {
-                Text("Meta \(point.number) · \(point.type)").font(.title3.weight(.bold))
-                Spacer()
-                Text(point.possession == "pull" ? "Pull" : point.possession == "us" ? "Disco nostro" : "Disco avversario")
-                    .font(.caption.weight(.bold)).padding(.horizontal, 8).padding(.vertical, 3)
-                    .background((point.possession == "them" ? Color.orange : Color.accentColor).opacity(0.2), in: Capsule())
+        Card(tone: point.possession == "them" ? .loss : .plain) {
+            HStack(alignment: .center) {
+                (Text("Meta \(point.number)  ") + iconText(point.type, tint: point.type.contains("Difesa") ? Palette.df : Palette.ac))
+                    .font(.jakarta(20, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx)
+                    .accessibilityLabel("Meta \(point.number), \(IconText.spoken(point.type))").accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 6)
+                Pill(text: point.possession == "pull" ? "Pull da fare" : point.possession == "us" ? "🥏 Disco nostro" : "🥏 Disco avversario",
+                     fill: point.possession == "them" ? Palette.lossFill.opacity(0.18) : point.possession == "pull" ? Palette.fill : Palette.acFill.opacity(0.18),
+                     ink: point.possession == "them" ? Palette.loss : point.possession == "pull" ? Palette.tx : Palette.ac)
             }
-            if let pull = point.pull { ActionButton(item: pull, look: .big) }
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
-                ForEach(Array(point.main.enumerated()), id: \.offset) { ActionButton(item: $0.element, look: .big) }
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(point.zone).font(.jakarta(14, .medium, relativeTo: .subheadline)).foregroundColor(Palette.mu)
+                    Text(point.turnovers == 1 ? "1 turnover in questa meta" : "\(point.turnovers) turnover in questa meta")
+                        .font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                }
+                Spacer()
+                SegmentedBar(items: point.zoneButtons, height: 42, fits: true)
+            }
+            HStack(spacing: 8) {
+                ForEach(Array(point.extra.enumerated()), id: \.offset) { _, item in
+                    ItemButton(item: item) {
+                        VStack(spacing: 5) {
+                            Image(systemName: item.a == "inj" ? "cross.case.fill" : item.i == point.number - 1 ? "pencil" : "clock.arrow.circlepath")
+                                .font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
+                            Text(item.label).font(.jakarta(13, .semibold, relativeTo: .footnote)).foregroundColor(Palette.tx).lineLimit(1).minimumScaleFactor(0.7)
+                        }
+                        .padding(.horizontal, 6).padding(.vertical, 9)
+                        .frame(maxWidth: .infinity)
+                        .background(Palette.fill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }
+                }
             }
         }
         // registrazione avanzata: campo toccabile, passaggi e comandi, gli stessi della PWA
-        BlocksView(blocks: point.panel)
+        if !point.panel.isEmpty { BlocksView(blocks: point.panel) }
         if !point.events.isEmpty {
-            Card {
+            Card(padding: 16, spacing: 4) {
                 ForEach(Array(point.events.enumerated()), id: \.offset) { _, event in
-                    HStack {
-                        Text(event.text).font(.subheadline)
-                        Spacer()
-                        if let edit = event.edit { Button(edit.label) { model.tap(edit) }.font(.subheadline) }
+                    HStack(spacing: 8) {
+                        EventLine(text: event.text)
+                        if let edit = event.edit {
+                            ItemButton(item: edit) {
+                                Image(systemName: "pencil").font(.system(size: 14, weight: .semibold)).foregroundColor(Palette.ac)
+                                    .frame(width: 38, height: 38).background(Palette.fill, in: Circle())
+                            }
+                        }
                     }
+                    .frame(minHeight: 40)
                 }
             }
         }
         Card {
-            Text("In campo").font(.headline)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 8)], spacing: 8) {
+            iconText("In campo · tocca un nome per ⭐ / 💀").font(.jakarta(14, .semibold, relativeTo: .subheadline)).foregroundColor(Palette.mu)
+            FlowLayout {
                 ForEach(point.players) { player in
-                    Button { model.tap(player.action) } label: {
-                        VStack(spacing: 2) {
-                            Text(player.name).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
-                            Text(marks(player)).font(.caption2)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 34)
+                    ItemButton(item: player.action) {
+                        iconText(([player.name] + marks(player)).joined(separator: " ")).font(.jakarta(15, .semibold)).foregroundColor(Palette.tx)
+                            .padding(.horizontal, 14).frame(minHeight: 42)
+                            .background(Palette.fill, in: Capsule())
+                            .overlay(Capsule().strokeBorder(player.injured ? Palette.loss.opacity(0.5) : Palette.edge, lineWidth: 1))
                     }
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.roundedRectangle(radius: ActionButton.corner))
-                    .tint(.gray)
                 }
             }
-            Text(point.zone).font(.footnote).foregroundStyle(.secondary)
-            HStack(spacing: 8) { ForEach(Array(point.zoneButtons.enumerated()), id: \.offset) { ActionButton(item: $0.element) } }
-        }
-        HStack(spacing: 8) {
-            ForEach(Array(point.extra.enumerated()), id: \.offset) { ActionButton(item: $0.element) }
         }
     }
 
-    private func marks(_ player: LiveModel.OnField) -> String {
+    private func marks(_ player: LiveModel.OnField) -> [String] {
         var parts: [String] = []
-        if player.injured { parts.append("🚑") }
-        if player.stars > 0 { parts.append("⭐️\(player.stars)") }
+        if player.injured { parts.append("🩹") }
+        if player.stars > 0 { parts.append("⭐\(player.stars)") }
         if player.skulls > 0 { parts.append("💀\(player.skulls)") }
-        if player.turnovers > 0 { parts.append("TO \(player.turnovers)") }
-        return parts.isEmpty ? " " : parts.joined(separator: " ")
+        if player.turnovers > 0 { parts.append("↻\(player.turnovers)") }
+        return parts
     }
 }

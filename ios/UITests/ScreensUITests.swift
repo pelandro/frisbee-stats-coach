@@ -38,7 +38,7 @@ final class ScreensUITests: XCTestCase {
         for player in ["Anna", "Bruno", "Carla", "Dario", "Elena", "Fabio", "Giulia"] {
             tap(name)
             name.typeText(player)
-            tap(button("＋"))
+            tap(button("Aggiungi"))
         }
         XCTAssertTrue(app.staticTexts["Rosa · 7 giocatori"].waitForExistence(timeout: 10))
         tap(button("Fine"))

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createEngine } from './harness.mjs';
 
-const items = blocks => blocks.flatMap(b => (b.t === 'buttons' ? b.items : b.t === 'card' ? items(b.blocks) : []));
+import { actionsIn as items } from '../src/views/document.js';
 
 test('titolo e spiegazione dei tasti restano separati; senza iCloud niente «Riprova online»', async () => {
   const h = await createEngine();

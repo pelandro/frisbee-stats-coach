@@ -130,7 +130,7 @@ test('eventi: scheda in elenco, pagina dell’evento con tutte le sue azioni', a
   await newGame(h); await h.act('back');
   await h.act('open', 'evnew'); await h.set('#en', 'Torneo di prova'); await h.act('evadd');
   let v = check(h, 'dopo il nuovo evento');
-  if (v.name === 'document') await h.act('evx');
+  if (v.back) await h.act('evx');
   v = check(h, 'elenco con evento');
   assert.equal(v.home.events.length, 1);
   await h.act('evo', v.home.events[0].id);
@@ -186,7 +186,7 @@ test('Impostazioni: un interruttore per riga, con la spiegazione, e voci e valor
     assert.ok(t.detail, `«${t.label}» senza spiegazione`);
     assert.ok(!texts.some(s => s.startsWith(t.label)), `«${t.label}» ripetuto come testo`);
   }
-  assert.ok(texts.includes('Memoria del telefono: attiva'), texts.join(' | '));
+  assert.ok(all.some(b => b.t === 'kv' && b.items.some(i => i.label === 'Memoria del telefono' && i.text === 'attiva')));
 });
 
 test('Barra nativa della partita: Aiuto, Modalità campo e ritorno alle partite', async () => {
@@ -207,4 +207,20 @@ test('Barra nativa della partita: Aiuto, Modalità campo e ritorno alle partite'
   assert.equal(view.name, 'home');
   assert.equal(view.home.games.length, 1, 'la partita resta raggiungibile dalla schermata Partite');
   assert.deepEqual(h.errors, []);
+});
+
+/* in ogni schermata preparata per le foto: nessuna azione della PWA va persa e i componenti hanno i loro pezzi */
+test('tutte le schermate: ogni azione resta raggiungibile e ogni componente è completo', async () => {
+  const { states } = await import('./stati.mjs');
+  const kinds = new Set(); let count = 0;
+  await states((name, view, h) => {
+    count++;
+    (function visit(x) { if (Array.isArray(x)) x.forEach(visit); else if (x && typeof x === 'object') { if (x.t) kinds.add(x.t); Object.values(x).forEach(visit); } })([view.blocks, view.modal, view.live]);
+    const nav = new Set(['swo', 'menu', 'back', 'fldm', 'help', 'tab', 'repx', 'av_f', 'nfx', 'edm', 'retrydb']);   // stanno nella barra di iOS, o non servono
+    if (view.name === 'live') return;                          // provata sopra, passo per passo
+    const have = new Set(actionsIn([view.blocks, view.home, view.modal, view.back, view.edit]).map(key));
+    for (const k of onScreen(h).keys()) { const a = k.split('|')[0]; if (!nav.has(a) && !(view.modal && view.modal.dismiss === a)) assert.ok(have.has(k), `${name}: manca ${k}`); }
+  });
+  assert.ok(count > 50, 'schermate: ' + count);
+  for (const t of ['tiles', 'recap', 'player', 'section', 'stepper', 'table', 'banner', 'hero', 'steps', 'zones', 'scale', 'strip', 'lineup', 'list', 'kv', 'help', 'empty', 'game', 'compare', 'entry']) assert.ok(kinds.has(t), 'manca un esempio di ' + t);
 });

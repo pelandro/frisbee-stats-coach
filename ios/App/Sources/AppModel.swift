@@ -47,6 +47,10 @@ final class AppModel: ObservableObject, PlatformServices {
     private var draft: (id: String, value: String)?
 
     init() {
+        Typography.applyToBars()
+        #if DEBUG
+        if let gallery = Gallery() { gallery.run { [weak self] in self?.apply($0) }; return }
+        #endif
         start()
         NotificationCenter.default.addObserver(forName: .CKAccountChanged, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.refreshCloud() }
@@ -95,9 +99,22 @@ final class AppModel: ObservableObject, PlatformServices {
     }
 
     private func apply(_ snapshot: ViewSnapshot) {
+        applyContrast(snapshot.highContrast ?? false)
         view = snapshot
         UIApplication.shared.isIdleTimerDisabled = snapshot.keepAwake ?? false
         liveActivity.update(snapshot.activity)
+    }
+
+    /// «Contrasto alto» dell'app: da iOS 17 la finestra lo dichiara come farebbe iOS, così cambia anche tutto ciò che è di sistema.
+    private func applyContrast(_ on: Bool) {
+        Palette.forceContrast = on
+        guard #available(iOS 17.0, *) else { return }
+        for scene in UIApplication.shared.connectedScenes {
+            for window in (scene as? UIWindowScene)?.windows ?? [] {
+                if on { window.traitOverrides.accessibilityContrast = .high }
+                else if window.traitOverrides.contains(UITraitAccessibilityContrast.self) { window.traitOverrides.remove(UITraitAccessibilityContrast.self) }
+            }
+        }
     }
 
     // MARK: iCloud

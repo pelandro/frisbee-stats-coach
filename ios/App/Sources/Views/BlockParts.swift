@@ -1,0 +1,686 @@
+import SwiftUI
+import UltimateCore
+
+// MARK: numeri
+
+/// Piastrelle dei numeri: «big» il valore domina, «mini» più fitte con il filo verde a sinistra.
+struct TilesView: View {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    let tiles: TilesBlock
+
+    var body: some View {
+        EvenGrid(items: tiles.items, columns: tiles.columns ?? (sizeClass == .regular ? 4 : 2)) { TileView(tile: $0, mini: tiles.style == "mini") }
+    }
+}
+
+private struct TileView: View {
+    @Environment(\.fieldHighContrast) private var highContrast
+    let tile: TileItem
+    let mini: Bool
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        VStack(alignment: .leading, spacing: mini ? 2 : 4) {
+            iconText(tile.label, tint: Palette.ac).font(.jakarta(13, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(tile.value).font(.jakarta(mini ? 21 : 31, .bold, relativeTo: .title)).kerning(mini ? -0.3 : -0.9).monospacedDigit()
+                .foregroundColor(Palette.tx).lineLimit(1).minimumScaleFactor(0.6)
+            if let sub = tile.sub {
+                iconText(sub).font(.jakarta(12.5, relativeTo: .caption)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.horizontal, 14).padding(.vertical, mini ? 11 : 14)
+        .padding(.leading, mini ? 3 : 0)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(tile.on == true ? Palette.acFill.opacity(0.14) : Palette.card2, in: shape)
+        .overlay(alignment: .leading) { if mini { Rectangle().fill(Palette.ac).frame(width: 3) } }
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(highContrast ? Palette.sep : tile.on == true ? Palette.ac.opacity(0.6) : Palette.edge, lineWidth: 1))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(IconText.spoken(tile.label))
+        .accessibilityValue([tile.value, tile.sub.map(IconText.spoken) ?? ""].filter { !$0.isEmpty }.joined(separator: ", "))
+    }
+}
+
+/// Voci e valori, uno per riga.
+struct PairsView: View {
+    let items: [PairItem]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                if index > 0 { Separator() }
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    if let sign = item.sign {
+                        Text(sign).font(.jakarta(13, .bold, relativeTo: .footnote)).monospacedDigit()
+                            .foregroundColor(Tone.color(item.tone) ?? Palette.mu)
+                            .frame(minWidth: 26, alignment: .leading)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        iconText(item.label).font(.jakarta(15.5, item.total == true ? .bold : .medium)).foregroundColor(Palette.tx)
+                        if let detail = item.detail { iconText(detail).font(.jakarta(12.5, relativeTo: .caption)).foregroundColor(Palette.mu) }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(item.text).font(.jakarta(item.total == true ? 20 : 15.5, .bold)).monospacedDigit()
+                        .foregroundColor(Tone.color(item.tone) ?? Palette.tx).multilineTextAlignment(.trailing)
+                }
+                .padding(.vertical, 11)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}
+
+/// Voci di menu: icona, nome, spiegazione.
+struct ListView: View {
+    let items: [ListItem]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                if index > 0 { Separator(inset: item.icon == nil ? 0 : 50) }
+                ItemButton(item: item.action) {
+                    HStack(spacing: 14) {
+                        if let symbol = item.icon.flatMap({ IconText.symbols[$0] }) {
+                            Image(systemName: symbol).font(.system(size: 16, weight: .semibold)).foregroundColor(item.color == nil ? Palette.ac : .white)
+                                .frame(width: 36, height: 36)
+                                .background(Palette.hex(item.color) ?? Palette.acFill.opacity(0.15), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            iconText(item.title).font(.jakarta(16, .semibold)).foregroundColor(item.action.destructive == true ? Palette.loss : Palette.tx)
+                            if let detail = item.detail { iconText(detail).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu) }
+                        }
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        if let trailing = item.trailing { Text(trailing).font(.jakarta(14, .medium)).foregroundColor(Palette.mu) }
+                        Chevron()
+                    }
+                    .padding(.vertical, 11)
+                }
+            }
+        }
+    }
+}
+
+// MARK: tabelle
+
+/// Tabelle con la prima colonna ferma: le altre scorrono di lato.
+struct TableView: View {
+    @EnvironmentObject private var model: AppModel
+    @ScaledMetric(relativeTo: .subheadline) private var rowHeight: CGFloat = 46
+    @ScaledMetric(relativeTo: .subheadline) private var headHeight: CGFloat = 38
+    let table: TableBlock
+
+    var body: some View {
+        if table.style == "compare" {
+            ViewThatFits(in: .horizontal) {
+                compact
+                scrolling
+            }
+        } else {
+            scrolling
+        }
+    }
+
+    /// Poche colonne: tutta la larghezza, voci anche su più righe.
+    private var compact: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(table.rows.enumerated()), id: \.offset) { index, row in
+                if index > 0 { Separator() }
+                HStack(alignment: .center, spacing: 8) {
+                    ForEach(Array(row.cells.enumerated()), id: \.offset) { column, cell in
+                        cellView(cell, head: row.head, first: column == 0, action: column == 0 ? row.action : nil)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .frame(minWidth: column == 0 ? 96 : 52, maxWidth: .infinity, alignment: column == 0 ? .leading : .trailing)
+                            .layoutPriority(column == 0 ? 1 : 0)
+                    }
+                }
+                .padding(.vertical, row.head ? 8 : 11)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    private var scrolling: some View {
+        HStack(alignment: .top, spacing: 0) {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(table.rows.enumerated()), id: \.offset) { _, row in
+                    if let cell = row.cells.first {
+                        cellView(cell, head: row.head, first: true, action: row.action)
+                            .lineLimit(1)
+                            .frame(height: row.head ? headHeight : rowHeight, alignment: .leading)
+                            .overlay(alignment: .bottom) { Separator() }
+                    }
+                }
+            }
+            .frame(maxWidth: 150, alignment: .leading)
+            .fixedSize(horizontal: true, vertical: false)
+            Rectangle().fill(Palette.sep).frame(width: 0.75)
+            ScrollView(.horizontal, showsIndicators: false) {
+                Grid(alignment: .trailing, horizontalSpacing: 0, verticalSpacing: 0) {
+                    ForEach(Array(table.rows.enumerated()), id: \.offset) { _, row in
+                        GridRow {
+                            ForEach(Array(row.cells.dropFirst().enumerated()), id: \.offset) { _, cell in
+                                cellView(cell, head: row.head, first: false, action: nil)
+                                    .lineLimit(1).fixedSize()
+                                    .padding(.horizontal, 11)
+                                    .frame(maxWidth: .infinity, alignment: .trailing)
+                                    .frame(height: row.head ? headHeight : rowHeight)
+                                    .overlay(alignment: .bottom) { Separator() }
+                                    .gridCellColumns(cell.span ?? 1)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func cellView(_ cell: BlockCell, head: Bool, first: Bool, action: ActionItem?) -> some View {
+        if let tap = cell.action ?? action {
+            Button { model.tap(tap) } label: { face(cell, head: head, first: first, link: !head).contentShape(Rectangle()) }
+                .buttonStyle(PressStyle())
+                .accessibilityLabel(tap.spoken)
+                .accessibilityAddTraits(cell.sorted == true ? .isSelected : [])
+        } else {
+            face(cell, head: head, first: first, link: false)
+        }
+    }
+
+    private func face(_ cell: BlockCell, head: Bool, first: Bool, link: Bool) -> some View {
+        VStack(alignment: first ? .leading : .trailing, spacing: 1) {
+            iconText(cell.s)
+                .font(head ? .jakarta(12.5, .bold, relativeTo: .caption) : .jakarta(15, cell.best == true || cell.bold == true || link ? .bold : .medium, relativeTo: .subheadline))
+                .monospacedDigit()
+                .foregroundColor(cell.sorted == true || cell.best == true || link ? Palette.ac : head || cell.mu == true ? Palette.mu : Palette.tx)
+            if let sub = cell.sub { Text(sub).font(.jakarta(12, relativeTo: .caption)).monospacedDigit().foregroundColor(Palette.mu) }
+        }
+        .multilineTextAlignment(first ? .leading : .trailing)
+    }
+}
+
+// MARK: partita
+
+/// Il risultato finale.
+struct BannerView: View {
+    let banner: BannerBlock
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
+        VStack(spacing: 4) {
+            Text(banner.title).font(.jakarta(14, .heavy, relativeTo: .subheadline)).kerning(2.2)
+            Text(banner.score).font(.jakarta(60, .bold, relativeTo: .largeTitle)).kerning(-2).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+            iconText(banner.info).font(.jakarta(13.5, .medium, relativeTo: .footnote)).opacity(0.88).multilineTextAlignment(.center)
+        }
+        .foregroundColor(.white)
+        .padding(.horizontal, 18).padding(.vertical, 20)
+        .frame(maxWidth: .infinity)
+        .background {
+            shape.fill(LinearGradient(colors: banner.won ? [Color(uiColor: UIColor(hex: "#1d9a68")), Color(uiColor: UIColor(hex: "#0c5b40"))]
+                                                      : [Color(uiColor: UIColor(hex: "#d63b2e")), Color(uiColor: UIColor(hex: "#97211a"))],
+                                      startPoint: .topLeading, endPoint: .bottomTrailing))
+            shape.fill(RadialGradient(colors: [.white.opacity(0.22), .clear], center: .topLeading, startRadius: 0, endRadius: 260))
+        }
+        .overlay(shape.strokeBorder(.white.opacity(0.18), lineWidth: 1))
+        .shadow(color: (banner.won ? Palette.acFill : Palette.lossFill).opacity(0.28), radius: 18, y: 8)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Le mete una per una: chi le ha fatte e se partivamo in attacco o in difesa.
+struct StripView: View {
+    let items: [StripItem]
+
+    var body: some View {
+        FlowLayout(spacing: 6) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                let strong = item.kind == "break" || item.kind == "broken"
+                let won = item.kind == "goal" || item.kind == "break"
+                let fill = won ? Palette.winFill : Palette.lossFill
+                VStack(spacing: 0) {
+                    Text(item.n).font(.jakarta(14, .bold, relativeTo: .footnote)).monospacedDigit()
+                    Text(item.s).font(.jakarta(9.5, .bold, relativeTo: .caption2)).opacity(0.85)
+                }
+                .foregroundColor(strong ? .white : won ? Palette.win : Palette.loss)
+                .frame(minWidth: 38, minHeight: 42)
+                .background(fill.opacity(strong ? 1 : 0.18), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Meta \(item.n): \(["goal": "segnata", "break": "break fatto", "broken": "break subito"][item.kind] ?? "subita")")
+            }
+        }
+    }
+}
+
+struct RecapView: View {
+    let recap: RecapBlock
+
+    var body: some View {
+        let color = recap.tone == "win" ? Palette.winFill : recap.tone == "loss" ? Palette.lossFill : Palette.liveFill
+        let ink = Tone.color(recap.tone) ?? Palette.tx
+        Card(tone: .init(recap.tone), padding: 16, spacing: 10) {
+            HStack(spacing: 12) {
+                Text(recap.number).font(.jakarta(16, .bold)).monospacedDigit().foregroundColor(.white)
+                    .frame(width: 38, height: 38).background(color, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(spacing: 6) {
+                        Text(recap.tag).font(.jakarta(14, .heavy, relativeTo: .subheadline)).kerning(0.3)
+                            .foregroundColor(recap.strong ? .white : ink)
+                            .padding(.horizontal, recap.strong ? 9 : 0).padding(.vertical, recap.strong ? 3 : 0)
+                            .background { if recap.strong { Capsule().fill(color) } }
+                        if recap.warning == true { Image(systemName: "exclamationmark.triangle.fill").foregroundColor(Palette.to).font(.system(size: 13)).accessibilityLabel("Dati da controllare") }
+                    }
+                    iconText(recap.info).font(.jakarta(13, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
+                }
+                Spacer(minLength: 4)
+                if let score = recap.score { Text(score).font(.jakarta(20, .bold, relativeTo: .title3)).monospacedDigit().foregroundColor(Palette.tx).fixedSize() }
+                if let edit = recap.edit {
+                    ItemButton(item: edit) {
+                        Image(systemName: "pencil").font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
+                            .frame(width: 38, height: 38).background(Palette.fill, in: Circle())
+                    }
+                }
+            }
+            if !recap.events.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(Array(recap.events.enumerated()), id: \.offset) { _, event in EventLine(text: event) }
+                }
+            }
+            if let extra = recap.extra { iconText(extra).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu) }
+            if !recap.chips.isEmpty {
+                FlowLayout(spacing: 6) {
+                    ForEach(Array(recap.chips.enumerated()), id: \.offset) { _, chip in
+                        ItemButton(item: chip) {
+                            iconText(chip.label).font(.jakarta(13, .semibold, relativeTo: .footnote)).foregroundColor(Palette.tx)
+                                .padding(.horizontal, 11).frame(minHeight: 34).background(Palette.fill, in: Capsule())
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Un evento di gioco: l'icona colorata a sinistra e la frase.
+struct EventLine: View {
+    let text: String
+
+    var body: some View {
+        let parts = IconText.split(text)
+        HStack(alignment: .firstTextBaseline, spacing: 9) {
+            Image(systemName: parts.symbol ?? "circle.fill").font(.system(size: parts.symbol == nil ? 5 : 13, weight: .semibold))
+                .foregroundColor(EventLine.color(parts.symbol)).frame(width: 18)
+                .accessibilityHidden(true)
+            iconText(parts.symbol == nil ? text : parts.text).font(.jakarta(14.5, .medium, relativeTo: .subheadline)).foregroundColor(Palette.tx)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    static func color(_ symbol: String?) -> Color {
+        switch symbol {
+        case IconText.symbols["target"]: return Palette.win
+        case IconText.symbols["turn"]: return Palette.to
+        case IconText.symbols["shield"]: return Palette.df
+        case IconText.symbols["xc"], IconText.symbols["med"]: return Palette.loss
+        default: return Palette.mu
+        }
+    }
+}
+
+struct EntryRow: View {
+    let entry: EntryBlock
+    var first = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if !first { Separator() }
+            HStack(alignment: .center, spacing: 8) {
+                VStack(alignment: .leading, spacing: 2) {
+                    (entry.runs.map { runsText($0, size: 15) } ?? iconText(entry.s, tint: Palette.ac))
+                        .font(.jakarta(15, .medium)).foregroundColor(Palette.tx).fixedSize(horizontal: false, vertical: true)
+                    if let detail = entry.detail { iconText(detail).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                ForEach(Array((entry.actions ?? []).enumerated()), id: \.offset) { _, action in
+                    ItemButton(item: action) {
+                        Group {
+                            if let symbol = arrow(action.label) { Image(systemName: symbol).font(.system(size: 14, weight: .bold)).frame(width: 38) }
+                            else { iconText(action.label).font(.jakarta(14, .semibold)).padding(.horizontal, 13) }
+                        }
+                        .foregroundColor(Palette.ac).frame(minHeight: 38).background(Palette.fill, in: Capsule())
+                    }
+                    .fixedSize()
+                }
+                if let remove = entry.remove { RemoveButton(item: remove) }
+            }
+        }
+    }
+
+    private func arrow(_ label: String) -> String? { label == "↑" ? "arrow.up" : label == "↓" ? "arrow.down" : nil }
+}
+
+struct RemoveButton: View {
+    let item: ActionItem
+    var body: some View {
+        ItemButton(item: item) {
+            Image(systemName: "trash").font(.system(size: 14, weight: .semibold)).foregroundColor(Palette.loss)
+                .frame(width: 38, height: 38).background(Palette.lossFill.opacity(0.12), in: Circle())
+        }
+    }
+}
+
+// MARK: giocatori
+
+struct PlayerRow: View {
+    @EnvironmentObject private var model: AppModel
+    let player: PlayerBlock
+    var first = false
+
+    private var editing: Bool { !player.groups.isEmpty || player.remove != nil || player.field != nil }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if !first { Separator(inset: 54) }
+            HStack(spacing: 14) {
+                if let photo = player.photo, editing {
+                    ItemButton(item: photo) {
+                        Avatar(image: photo.image, text: player.initial).overlay(alignment: .bottomTrailing) {
+                            Image(systemName: "camera.fill").font(.system(size: 8, weight: .bold)).foregroundColor(.white)
+                                .frame(width: 17, height: 17).background(Palette.acFill, in: Circle())
+                        }
+                    }
+                } else {
+                    Avatar(image: player.photo?.image, text: player.initial)
+                }
+                if editing {
+                    if let num = player.num { AnyField(field: num).frame(width: 60) }
+                    if let field = player.field { AnyField(field: field) } else { name }
+                    if let remove = player.remove { RemoveButton(item: remove) }
+                } else if let open = player.open {
+                    Button { model.tap(open) } label: {
+                        HStack(spacing: 12) {
+                            name
+                            if let num = player.num?.value, !num.isEmpty {
+                                Text(num).font(.jakarta(15, .bold)).monospacedDigit()
+                                    .foregroundColor(player.duplicate == true ? Palette.loss : Palette.mu)
+                            }
+                            Chevron()
+                        }
+                        .frame(minHeight: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(PressStyle(scale: 0.99))
+                    .accessibilityLabel(open.spoken)
+                } else {
+                    name
+                }
+            }
+            if editing, !player.groups.isEmpty { GroupsView(groups: player.groups) }
+        }
+    }
+
+    private var name: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(player.name).font(.jakarta(16.5, .semibold)).foregroundColor(Palette.tx)
+            if let summary = player.summary, !summary.isEmpty { iconText(summary).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu) }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct HeroView: View {
+    let hero: HeroBlock
+
+    var body: some View {
+        VStack(spacing: 12) {
+            if let photo = hero.photo {
+                ItemButton(item: photo) {
+                    Avatar(image: photo.image, text: hero.number, size: 104)
+                        .overlay(Circle().strokeBorder(LinearGradient(colors: [Palette.ac, Palette.ac.opacity(0.2)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 2.5))
+                        .overlay(alignment: .bottomTrailing) {
+                            Image(systemName: "camera.fill").font(.system(size: 13, weight: .bold)).foregroundColor(.white)
+                                .frame(width: 32, height: 32).background(Palette.acFill, in: Circle())
+                                .overlay(Circle().strokeBorder(Palette.bg, lineWidth: 3))
+                        }
+                }
+            } else {
+                Avatar(image: nil, text: hero.number, size: 104)
+            }
+            VStack(spacing: 3) {
+                Text(hero.name).font(.jakarta(28, .bold, relativeTo: .title)).kerning(-0.8).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+                iconText(hero.sub).font(.jakarta(14.5, relativeTo: .subheadline)).foregroundColor(Palette.mu)
+            }
+            .multilineTextAlignment(.center)
+            if let remove = hero.remove { ActionButton(item: remove, look: .link) }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 6)
+    }
+}
+
+struct LineupView: View {
+    let lineup: LineupBlock
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            FlowLayout(spacing: 6) {
+                ForEach(Array(lineup.names.enumerated()), id: \.offset) { _, name in
+                    iconText(name).font(.jakarta(13.5, .semibold, relativeTo: .footnote)).foregroundColor(Palette.tx)
+                        .padding(.horizontal, 11).padding(.vertical, 6).background(Palette.fill, in: Capsule())
+                }
+            }
+            TilesView(tiles: lineup.tiles)
+        }
+    }
+}
+
+private extension LineupBlock {
+    var tiles: TilesBlock { TilesBlock(style: "mini", columns: nil, items: items) }
+}
+
+// MARK: analisi
+
+struct CompareView: View {
+    let compare: CompareBlock
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                iconText(compare.title).font(.jakarta(16, .bold)).foregroundColor(Palette.tx)
+                Spacer()
+                Pill(text: compare.delta, fill: (Tone.color(compare.tone) ?? Palette.mu).opacity(0.15), ink: Tone.color(compare.tone) ?? Palette.mu)
+            }
+            HStack(alignment: .top, spacing: 8) {
+                ForEach(Array(compare.items.enumerated()), id: \.offset) { index, side in
+                    TileView(tile: TileItem(label: side.label, value: side.value, sub: side.sub, on: index == compare.items.count - 1), mini: false)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+/// L'azione passo per passo: un filo verticale con il tempo e ciò che è successo.
+struct StepsView: View {
+    let steps: StepsBlock
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            ForEach(Array(steps.groups.enumerated()), id: \.offset) { _, group in
+                VStack(alignment: .leading, spacing: 2) {
+                    iconText(group.title, tint: Palette.ac).font(.jakarta(13, .bold, relativeTo: .footnote)).foregroundColor(Palette.mu).padding(.bottom, 4)
+                    ForEach(Array(group.items.enumerated()), id: \.offset) { _, step in row(step) }
+                }
+            }
+        }
+    }
+
+    private func row(_ step: StepsBlock.Step) -> some View {
+        let now = step.action.state == "now", color = Self.color(step.kind)
+        return ItemButton(item: step.action) {
+            HStack(spacing: 12) {
+                Text(step.n).font(.jakarta(12, .bold, relativeTo: .caption)).monospacedDigit()
+                    .foregroundColor(now ? .white : color)
+                    .frame(width: 27, height: 27)
+                    .background(now ? color : color.opacity(0.15), in: Circle())
+                iconText(step.action.label).font(.jakarta(14.5, now ? .bold : .medium, relativeTo: .subheadline)).foregroundColor(Palette.tx)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Text(step.time).font(.jakarta(12.5, .medium, relativeTo: .caption)).monospacedDigit().foregroundColor(Palette.mu)
+            }
+            .padding(.horizontal, 8).padding(.vertical, 7)
+            .background(now ? Palette.fill : .clear, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+            .opacity(step.action.state == "next" ? 0.55 : 1)
+        }
+    }
+
+    private static func color(_ kind: String?) -> Color {
+        switch kind {
+        case "goal": return Palette.winFill
+        case "to": return Palette.to
+        case "def": return Palette.df
+        default: return Palette.mu
+        }
+    }
+}
+
+struct ZonesView: View {
+    let zones: ZonesBlock
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(Array(zones.items.enumerated()), id: \.offset) { _, zone in
+                VStack(spacing: 2) {
+                    Text(zone.value).font(.jakarta(20, .bold, relativeTo: .title3)).monospacedDigit().foregroundColor(Palette.tx)
+                    Text(zone.label).font(.jakarta(12, .medium, relativeTo: .caption)).foregroundColor(Palette.mu).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                .padding(.vertical, 10).frame(maxWidth: .infinity)
+                .background(color(zone.kind).opacity(0.16), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(zones.label)
+    }
+
+    private func color(_ kind: String) -> Color { kind == "za" ? Palette.winFill : kind == "zd" ? Palette.lossFill : Palette.liveFill }
+}
+
+struct ScaleView: View {
+    let scale: ScaleBlock
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+                Text(scale.from)
+                HStack(spacing: 3) {
+                    ForEach(Array(scale.steps.enumerated()), id: \.offset) { _, step in
+                        RoundedRectangle(cornerRadius: 4).fill(Palette.heat(scale.dot).opacity(step)).frame(width: 26, height: 12)
+                    }
+                }
+                .accessibilityHidden(true)
+                Text(scale.to)
+            }
+            if let note = scale.note { Text(note) }
+        }
+        .font(.jakarta(12.5, relativeTo: .caption)).foregroundColor(Palette.mu)
+    }
+}
+
+struct LegendView: View {
+    let items: [LegendItem]
+
+    var body: some View {
+        FlowLayout(spacing: 12) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                HStack(spacing: 6) {
+                    RoundedRectangle(cornerRadius: 4).fill(color(item.color)).frame(width: 13, height: 13)
+                    iconText(item.label).font(.jakarta(12.5, .medium, relativeTo: .caption)).foregroundColor(Palette.mu)
+                }
+            }
+        }
+    }
+
+    private func color(_ name: String) -> Color {
+        if name.hasPrefix("#") { return Palette.hex(name) ?? Palette.mu }
+        switch name {
+        case "hef3": return Palette.winFill
+        case "hef2": return Palette.color("#8cc63f", "#a4d65e")
+        case "hef1": return Palette.color("#f0a030", "#ffb340")
+        case "hef0": return Palette.lossFill
+        default: return Color.drawing(name) ?? Palette.mu
+        }
+    }
+}
+
+// MARK: aiuto e schermate vuote
+
+struct HelpRow: View {
+    let help: HelpBlock
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: help.icon.flatMap { IconText.symbols[$0] } ?? "info.circle").font(.system(size: 16, weight: .semibold)).foregroundColor(Palette.ac)
+                .frame(width: 36, height: 36).background(Palette.acFill.opacity(0.15), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(help.title).font(.jakarta(16.5, .bold)).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+                iconText(help.text).font(.jakarta(14.5, relativeTo: .subheadline)).foregroundColor(Palette.mu).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 5)
+    }
+}
+
+struct EmptyStateView: View {
+    let empty: EmptyBlock
+
+    var body: some View {
+        if empty.card { Card(padding: 26) { content } } else { content.padding(.vertical, 12) }
+    }
+
+    private var content: some View {
+        VStack(spacing: 14) {
+            if let symbol = empty.icon.flatMap({ IconText.symbols[$0] }) {
+                Image(systemName: symbol).font(.system(size: 30, weight: .semibold)).foregroundColor(Palette.ac)
+                    .frame(width: 76, height: 76).background(Palette.acFill.opacity(0.15), in: Circle()).accessibilityHidden(true)
+            }
+            VStack(spacing: 6) {
+                iconText(empty.title).font(.jakarta(21, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+                iconText(empty.text).font(.jakarta(15, relativeTo: .subheadline)).foregroundColor(Palette.mu).lineSpacing(2)
+            }
+            .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            if !empty.steps.isEmpty { StepList(steps: empty.steps.map { ($0.n, $0.title, $0.text, $0.done == true) }) }
+            ForEach(Array(empty.items.enumerated()), id: \.offset) { _, item in ActionButton(item: item, look: .big) }
+        }
+        .frame(maxWidth: .infinity)
+    }
+}
+
+/// I passi per cominciare, numerati; quelli fatti hanno la spunta.
+struct StepList: View {
+    let steps: [(n: String, title: String, text: String, done: Bool)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            ForEach(Array(steps.enumerated()), id: \.offset) { _, step in
+                HStack(alignment: .top, spacing: 12) {
+                    Group {
+                        if step.done { Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)) }
+                        else { Text(step.n).font(.jakarta(14, .bold)) }
+                    }
+                    .foregroundColor(step.done ? .white : Palette.ac)
+                    .frame(width: 30, height: 30).background(step.done ? Palette.acFill : Palette.acFill.opacity(0.15), in: Circle())
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(step.title).font(.jakarta(16, .semibold)).foregroundColor(Palette.tx)
+                        if !step.text.isEmpty { iconText(step.text).font(.jakarta(13.5, relativeTo: .footnote)).foregroundColor(Palette.mu) }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 4)
+    }
+}

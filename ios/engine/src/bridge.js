@@ -3,10 +3,12 @@
    così le regole, i controlli e il salvataggio sono esattamente quelli della PWA. */
 import { events, emit, runTimers, nextTimer, fieldHook, fire, element, elements, settle, errors, b64ToBytes } from './env.js';
 import { DOMParserShim } from './minidom.js';
-import { screenBlocks, blocksOf } from './views/document.js';
+import { screenBlocks, blocksOf, registerIcons, actionsIn } from './views/document.js';
+import { svgI, ICTROPHY } from '../../../app/js/30-icone-navigazione.js';
+import { empty } from '../../../app/js/17-stati-vuoti.js';
 import { parseHtml } from './minidom.js';
 import { repHtml } from '../../../app/js/20-report.js';
-import { home } from './views/home.js';
+import { home, gameCard, pinnedGame } from './views/home.js';
 import { live, gameHeader } from './views/live.js';
 import { spaceNote } from '../../../app/js/34-persistenza-cloud.js';
 import { syConfNote } from '../../../app/js/36b-sync-pannelli.js';
@@ -37,6 +39,7 @@ import { activity } from './views/live.js';
 
 const G = globalThis;
 G.DOMParser = DOMParserShim;
+registerIcons({ svgI, trophy: ICTROPHY, empty });
 
 /* campi di testo: ciò che è stato scritto e non ancora usato; il resto viene dalle bozze (DRAFT), come nella PWA */
 const fields = new Map();
@@ -126,18 +129,26 @@ const api = {
   /* ciò che SwiftUI disegna: una vista su misura (home, live) più l'eventuale pannello aperto, oppure la schermata in blocchi */
   view() {
     const g = S.gid ? gameOf() : null;
-    /* la pagina di un evento e il modulo «nuovo evento» non hanno ancora una vista su misura */
-    const homeForm = !g && S.tab === 'home' && (OPEN.evnew || S.evId);
+    /* la pagina di un evento è una schermata a blocchi; il modulo «Nuovo evento» si apre come foglio sopra le partite */
+    const homeForm = !g && S.tab === 'home' && S.evId;
     const name = UI.PLY || S.nf || UI.ED !== null || homeForm ? 'document' : g ? (S.tab === 'stats' || g.tend ? 'document' : 'live') : S.tab === 'home' ? 'home' : 'document';
     const inGame = !!(g && !UI.PLY && !S.nf);
-    const screen = screenBlocks(screenHtml(false), { dropHeader: inGame, dropAccount: cloudOn(), dropRetry: !cloudOn() });
-    if (UI.REP) screen.modal = { title: 'Riassunto', dismiss: 'repx', blocks: blocksOf(repHtml()) };
+    const screen = screenBlocks(screenHtml(false), { dropHeader: inGame, dropAccount: cloudOn(), dropRetry: !cloudOn(), games: gameCard, pinned: pinnedGame });
+    /* «indietro» e «Annulla» stanno nella barra di iOS, come il tasto «Modifica» della squadra (in 32-render.js) */
+    const at = screen.blocks.findIndex(b => b.t === 'back');
+    const back = at >= 0 ? screen.blocks.splice(at, 1)[0].action : S.nf && !UI.PLY ? { a: 'nfx', label: 'Annulla' } : null;
+    const edit = !UI.PLY && !S.nf && !g && S.tab === 'team' ? { a: 'edm', label: UI.EDM ? 'Fine' : 'Modifica' } : null;
+    if (UI.REP) screen.modal = { title: 'Riassunto', kind: 'report', dismiss: 'repx', blocks: blocksOf(repHtml()) };
+    if (name === 'home' && OPEN.evnew && !screen.modal) {
+      const form = screen.blocks.find(b => b.t === 'card' && actionsIn(b).some(i => i.a === 'evadd'));
+      if (form) screen.modal = { title: 'Nuovo evento', kind: 'form', dismiss: 'open', value: 'evnew', blocks: form.blocks.filter(b => !(b.t === 'heading' && b.s === 'Nuovo evento')) };
+    }
     if (cloudLinking() && UI.SHEET && UI.SHEET.k === 'sylink') screen.modal = null;
     /* i campi mostrano ciò che è stato scritto e non ancora usato (bozze), come la PWA dopo un ridisegno */
-    const drafts = list => list.forEach(b => { if (b.t === 'field' && Object.prototype.hasOwnProperty.call(DRAFT, b.id)) b.value = DRAFT[b.id]; else if (b.t === 'card') drafts(b.blocks); });
+    const drafts = x => { if (Array.isArray(x)) x.forEach(drafts); else if (x && typeof x === 'object') { if (x.t === 'field' && Object.prototype.hasOwnProperty.call(DRAFT, x.id)) x.value = DRAFT[x.id]; else Object.values(x).forEach(drafts); } };
     drafts(screen.blocks); if (screen.modal) drafts(screen.modal.blocks);
     const view = {
-      name, tab: S.tab, tabs: tabsFor(g), inGame: !!g, form: !!S.nf, modal: screen.modal, blocks: name === 'document' ? screen.blocks : [],
+      name, tab: S.tab, tabs: tabsFor(g), inGame, form: !!S.nf && !UI.PLY, back, edit, editing: !!UI.EDM, modal: screen.modal, blocks: name === 'document' ? screen.blocks : [],
       /* avvisi sui dati (salvataggio non riuscito, spazio, conflitti): nella vista a blocchi ci sono già, qui servono alle viste su misura */
       notices: inGame ? screenBlocks(svAlerts(true)).blocks : name === 'document' ? [] : screenBlocks(svAlerts(false) + spaceNote() + syConfNote()).blocks,
       header: inGame ? gameHeader(g) : null,

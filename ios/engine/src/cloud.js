@@ -67,7 +67,7 @@ const PHRASES = [
 export const cloudText = s => (s === 'Online' || s.startsWith('Online · ') ? 'iCloud' + s.slice(6) : PHRASES.reduce((out, [from, to]) => (out.includes(from) ? out.split(from).join(to) : out), s));
 
 /* nella vista (dati, non HTML) si riscrivono solo le stringhe mostrate */
-const SHOWN = new Set(['s', 'label', 'detail', 'why', 'hint', 'title', 'status', 'message']);
+const SHOWN = new Set(['s', 'label', 'detail', 'why', 'hint', 'title', 'status', 'message', 'text', 'trailing', 'sub', 'note']);
 export function cloudView(value, key) {
   if (typeof value === 'string') return SHOWN.has(key) ? cloudText(value) : value;
   if (Array.isArray(value)) return value.map(x => cloudView(x, key));

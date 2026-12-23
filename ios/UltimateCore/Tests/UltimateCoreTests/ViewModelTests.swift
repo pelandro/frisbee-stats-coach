@@ -7,20 +7,36 @@ final class ViewModelTests: XCTestCase {
         blocks.flatMap { block -> [ActionItem] in
             switch block {
             case .buttons(_, let items): return items
-            case .card(let inner): return self.items(inner)
-            case .table(let rows): return rows.compactMap(\.action) + rows.flatMap { $0.cells.compactMap(\.action) }
-            default: return []
+            case .table(let table): return table.rows.compactMap(\.action) + table.rows.flatMap { $0.cells.compactMap(\.action) }
+            default: return self.items(block.children)
             }
         }
     }
 
     private func drawings(_ blocks: [Block]) -> [Drawing] {
         blocks.flatMap { block -> [Drawing] in
-            switch block {
-            case .drawing(let d): return [d]
-            case .card(let inner): return self.drawings(inner)
-            default: return []
-            }
+            if case .drawing(let drawing) = block { return [drawing] }
+            return self.drawings(block.children)
+        }
+    }
+
+    func testIconeNelleScritte() {
+        XCTAssertEqual(IconText.pieces("🏃 Attacco · ⏱ 2:10"), [.symbol("arrow.right"), .text("Attacco · "), .symbol("stopwatch"), .text("2:10")])
+        XCTAssertEqual(IconText.split("⚙️ Personalizzata").text, "Personalizzata")
+        XCTAssertEqual(IconText.split("⚙️ Personalizzata").symbol, "slider.horizontal.3")
+        XCTAssertNil(IconText.split("Anna 🩹").symbol)
+        XCTAssertEqual(IconText.spoken("＋ Crea partita"), "Crea partita")
+        XCTAssertEqual(IconText.pieces("⭐ 2"), [.text("⭐ 2")])
+    }
+
+    /// Tutte le schermate preparate da `ios/engine/test/stati.mjs`, se la cartella è indicata (sul Mac di GitHub e in locale).
+    func testSchermatePreparate() throws {
+        guard let folder = ProcessInfo.processInfo.environment["STATI"] else { throw XCTSkip("nessuna cartella di stati") }
+        let files = try FileManager.default.contentsOfDirectory(atPath: folder).filter { $0.hasSuffix(".json") }
+        XCTAssertGreaterThan(files.count, 50)
+        for file in files {
+            let data = try Data(contentsOf: URL(fileURLWithPath: folder).appendingPathComponent(file))
+            XCTAssertNoThrow(try JSONDecoder().decode(ViewSnapshot.self, from: data), file)
         }
     }
 

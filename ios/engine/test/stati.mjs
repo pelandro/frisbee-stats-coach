@@ -1,0 +1,141 @@
+// Prepara gli stati delle schermate (con dati inventati) che l'app mostra nella «prova delle foto» sul simulatore:
+// un file JSON per ogni schermata, identico a ciò che il motore manda all'interfaccia.
+//   node test/stati.mjs CARTELLA
+import fs from 'node:fs';
+import path from 'node:path';
+import { createEngine } from './harness.mjs';
+import { actionsIn } from '../src/views/document.js';
+import { makeRoster, makeState, genGame, gid, eid, tid, BASE_TS } from '../../../tests/fixtures/builders.mjs';
+import { toAvanzata } from '../../../tests/fixtures/avanzata.mjs';
+
+process.env.TZ = 'Europe/Rome';
+
+/* una rosa con ruoli e linee, due squadre, due eventi, partite vinte e perse, una con i passaggi */
+export function season() {
+  const roster = makeRoster(12);
+  roster.forEach((p, i) => { p.role = i % 5 === 4 ? null : i % 2 ? 'C' : 'H'; p.line = i % 6 === 5 ? null : i < 6 ? 'O' : 'D'; });
+  const teams = [{ id: tid(1), name: 'Open A', cat: 'O', mode: 'grass', mem: roster.slice(0, 9).map(p => p.id), nums: {} }, { id: tid(2), name: 'Mixed', cat: 'M', mode: 'beach', mem: roster.map(p => p.id), nums: {} }];
+  const events = [{ id: eid(1), name: 'Torneo di primavera', cat: 'O', mode: 'grass', team: tid(1) }, { id: eid(2), name: 'Coppa d’autunno', cat: 'M', mode: 'beach' }];
+  const names = ['vs Torino', 'vs Genova', 'vs Milano', 'vs Napoli', 'vs Roma'];
+  const games = names.map((name, i) => {
+    const g = genGame({ id: gid(i + 2), name, roster, seed: 11 + i * 7, nPoints: 14 + i, date: (18 - i) + '/10/2026' });
+    if (i === 1 || i === 2) { g.ev = eid(1); g.day = i; }
+    if (i < 3) g.team = tid(1);
+    return i === 0 ? toAvanzata(g, { seed: 3, full: true }) : g;
+  });
+  return makeState({ roster, games, events, teams });
+}
+
+export async function states(save) {
+  const start = async seed => {
+    const h = await createEngine(seed ? { seed } : {});
+    const snap = name => save(name, h.call('view'), h);
+    /* apre tutte le sezioni chiuse che la schermata offre */
+    const closed = (x, out = []) => { if (Array.isArray(x)) x.forEach(v => closed(v, out)); else if (x && typeof x === 'object') { if (x.t === 'section' && !x.open && x.action.a === 'open') out.push(x.action.v); Object.values(x).forEach(v => closed(v, out)); } return out; };
+    const openAll = async () => { for (const v of closed(h.call('view').blocks)) await h.act('open', v); };
+    return { h, snap, openAll };
+  };
+
+  /* primo avvio */
+  {
+    const { h, snap } = await start();
+    snap('home-vuota');
+    await h.act('tab', 'team'); snap('squadra-vuota');
+    await h.act('tab', 'all'); snap('generali-vuote');
+  }
+
+  /* una stagione */
+  const { h, snap, openAll } = await start(season());
+  const G = await h.state().then(s => s.games.map(g => g.id));
+  snap('home');
+  await h.act('open', 'evnew'); snap('evento-nuovo'); await h.act('open', 'evnew');
+  await h.act('evo', eid(1)); snap('evento');
+  await h.act('open', 'evset'); snap('evento-impostazioni'); await h.act('open', 'evset'); await h.act('evx');
+  await h.act('delg', G[4]); snap('elimina-partita'); await h.act('cfmx');
+
+  await h.act('tab', 'team'); snap('squadra');
+  await h.act('edm'); snap('squadra-modifica'); await h.act('edm');
+  await h.act('tmsel', tid(1)); snap('squadra-scelta'); await h.act('tmsel', '');
+  const [anna] = await h.ids();
+  await h.act('pl', anna); snap('scheda-giocatore'); await h.act('plx');
+
+  await h.act('tab', 'set'); snap('impostazioni');
+  await h.act('tab', 'all');
+  await h.act('lv', 'r'); snap('generali-riepilogo');
+  await h.act('lv', 'a'); snap('generali-analisi');
+  await h.act('lv', 'd'); snap('generali-dettagli');
+  await h.act('open', 'filt'); snap('generali-filtri'); await h.act('open', 'filt');
+
+  /* una partita finita */
+  await h.act('tab', 'home'); await h.act('opg', G[0]); snap('partita-finita');
+  await h.act('tab', 'stats');
+  await h.act('lv', 'r'); snap('stat-riepilogo');
+  await h.act('lv', 'a');
+  for (const [v, n] of [['at', 'attacco'], ['di', 'difesa'], ['gi', 'giocatori'], ['zo', 'zona'], ['to', 'turnover'], ['pa', 'passaggi']]) {
+    await h.act('lvs', v); if (v === 'pa') await openAll(); snap('stat-' + n);
+  }
+  await h.act('lv', 'd'); snap('stat-dettagli'); await openAll();
+  for (const i of actionsIn(h.call('view').blocks).filter(i => i.a === 'fold' && i.v === 'rch')) await h.act('fold', i.v);
+  snap('stat-dettagli-aperti');
+  await h.act('rep', G[0]); snap('report'); await h.act('repx');
+  await h.act('tab', 'game'); await h.act('back');
+
+  /* nuova partita */
+  await h.act('newg'); snap('nuova-partita-vuota');
+  await h.set('#nn', 'vs Verona'); await h.act('nfm', 'grass'); await h.act('nftm', tid(1)); await h.act('nfr', 's'); await h.act('open', 'nfx'); snap('nuova-partita');
+  await h.act('nfm', 'custom'); snap('nuova-personalizzata'); await h.act('nfm', 'grass');
+  await h.act('nfc'); await h.tick(1000); snap('linea-vuota');
+
+  /* dal vivo, registrazione semplice */
+  const line = (await h.state()).games[0].roster.slice(0, 7).map(p => p.id);
+  for (const id of line.slice(0, 5)) await h.act('tog', id);
+  snap('linea-incompleta');
+  for (const id of line.slice(5)) await h.act('tog', id);
+  await h.act('typ', 'O'); snap('linea-pronta');
+  await h.act('start'); await h.tick(1000); snap('meta-attacco');
+  await h.act('help'); snap('aiuto'); await h.act('close');
+  await h.act('fldm'); snap('modalita-campo'); await h.act('close');
+  await h.act('to'); snap('scelta-turnover'); await h.act('popt', 'tk:p'); await h.act('pick', line[2]); snap('meta-disco-avversario');
+  await h.act('def'); snap('scelta-difesa'); await h.act('pick', line[3]);
+  await h.act('goal'); snap('scelta-goal'); await h.act('pick', line[0]); snap('scelta-assist'); await h.act('pick', line[1]); await h.tick(1000);
+  snap('dopo-la-meta');
+  await h.act('sellast'); await h.act('start'); await h.tick(500); snap('meta-pull');
+  await h.act('pull'); snap('scelta-pull'); await h.act('pick', line[1]); await h.act('inj'); snap('scelta-infortunio'); await h.act('close');
+  await h.act('mk', line[0], { i: 1 }); snap('giocate'); await h.act('mku', 'star'); await h.act('close');
+  await h.act('them'); await h.tick(1000);
+  await h.act('ed', undefined, { i: 0 }); snap('modifica-meta'); await h.act('edx');
+  await h.act('tmo', 'us');
+  await h.act('sellast'); await h.act('start'); await h.tick(300); await h.act('goal'); await h.act('pick', line[4]); await h.act('pick', line[5]); await h.tick(1000);
+  await h.act('back'); snap('home-in-corso');
+  await h.act('opg', (await h.state()).games.find(g => !g.tend).id);
+  await h.act('endg'); snap('conferma-fine'); await h.act('cfmx');
+  await h.act('back');
+
+  /* dal vivo, Mixed con registrazione avanzata */
+  await h.act('newg'); await h.act('nfm', 'beach'); await h.act('nfcat', 'M'); await h.act('nfr', 'a');
+  const missing = actionsIn(h.call('view').blocks).filter(i => i.a === 'nfs' && !i.on); for (const i of missing) await h.act('nfs', i.v);
+  snap('nuova-avanzata');
+  await h.act('nfc'); await h.tick(1000);
+  const m = (await h.state()).games.find(g => !g.tend && g.cat === 'M' && !g.points.length);
+  await h.act('maj', 'M'); snap('linea-mixed');
+  const by = k => m.roster.filter(p => p.gen === k).map(p => p.id), L = by('M').slice(0, 3).concat(by('F').slice(0, 2));
+  for (const id of L) await h.act('tog', id);
+  await h.act('typ', 'O'); await h.act('start'); await h.tick(1000); snap('campo-vuoto');
+  await h.field(0.3, 0.5); await h.act('av_p', L[0]); await h.field(0.5, 0.35); await h.act('av_p', L[1]); await h.field(0.66, 0.6); snap('campo-passaggi');
+  await h.act('av_p', L[2]); await h.act('to'); await h.act('popt', 'tk:l'); await h.act('pick', L[2]); await h.tick(500); snap('campo-avversario');
+  await h.act('back');
+
+  /* contrasto alto e testo grande */
+  await h.act('tab', 'set');
+  for (const i of actionsIn(h.call('view').blocks).filter(i => i.toggle && /Contrasto/.test(i.label))) await h.act(i.a, i.v);
+  await h.act('tab', 'home'); snap('home-contrasto');
+  if (h.errors.length) throw new Error(h.errors.join('\n'));
+}
+
+if (process.argv[2]) {
+  const out = process.argv[2], names = [];
+  fs.mkdirSync(out, { recursive: true });
+  await states((name, view) => { names.push(name); fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify(view)); });
+  fs.writeFileSync(path.join(out, 'elenco.txt'), names.join('\n') + '\n');
+  console.log(names.length + ' schermate');
+}

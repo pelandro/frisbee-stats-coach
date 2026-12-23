@@ -7,6 +7,11 @@ public struct ViewSnapshot: Decodable, Equatable {
     public let tabs: [ActionItem]
     public let inGame: Bool
     public let form: Bool
+    /// «‹ Indietro» o «Annulla» della schermata: sta nella barra di iOS.
+    public let back: ActionItem?
+    /// «Modifica» / «Fine» della squadra.
+    public let edit: ActionItem?
+    public let editing: Bool?
     public let modal: Modal?
     public let blocks: [Block]
     public let notices: [Block]?
@@ -59,6 +64,12 @@ public struct ActionItem: Decodable, Equatable {
     public let detail: String?         // spiegazione sotto il titolo
     public let image: String?          // foto (data URL) dentro il tasto
     public let toggle: Bool?           // è un interruttore
+    /// Come si presenta: big · small · link · alt · stick (sempre a portata di pollice) · tool (icona con nome).
+    public let look: String?
+    public let icon: String?           // nome dell'icona della PWA
+    public let glyph: String?          // il segno mostrato quando l'etichetta è solo una descrizione («−», «✏»)
+    public let dot: String?            // colore del pallino (mappe del campo)
+    public let state: String?          // now · next · dim
 
     public var isOn: Bool { on ?? false }
     public var isOff: Bool { off ?? false }
@@ -66,19 +77,56 @@ public struct ActionItem: Decodable, Equatable {
 
 public struct Modal: Decodable, Equatable {
     public let title: String
+    public let kind: String?           // sheet · confirm · help · form · report
     /// Azione che chiude il pannello toccando fuori (nil = il pannello chiede una scelta).
     public let dismiss: String?
+    public let value: String?
     public let blocks: [Block]
+}
+
+/// Un pezzo di testo in grassetto o colorato (`c`: win · loss · live · mu).
+public struct TextRun: Decodable, Equatable {
+    public let s: String
+    public let b: Bool?
+    public let c: String?
+}
+public struct TextBlock: Decodable, Equatable {
+    public let s: String
+    public let runs: [TextRun]?
+    public let tone: String?           // mu · loss · body · status
+}
+public struct HeadingBlock: Decodable, Equatable {
+    public struct Pill: Decodable, Equatable {
+        public let s: String
+        public let tone: String?       // us · them
+    }
+    public let s: String
+    public let level: Int              // 1 titolo · 2 sezione · 3 titolo di un riquadro · 4 etichetta
+    public let id: String?
+    public let detail: String?
+    public let trailing: String?
+    public let pill: Pill?
+    public let action: ActionItem?
 }
 
 public struct BlockCell: Decodable, Equatable {
     public let s: String
+    public let sub: String?
     public let action: ActionItem?
+    public let bold: Bool?
+    public let best: Bool?
+    public let sorted: Bool?
+    public let mu: Bool?
+    public let span: Int?
 }
 public struct BlockRow: Decodable, Equatable {
     public let head: Bool
     public let cells: [BlockCell]
     public let action: ActionItem?
+}
+public struct TableBlock: Decodable, Equatable {
+    public let style: String           // players · groups · compare
+    public let rows: [BlockRow]
 }
 public struct FieldBlock: Decodable, Equatable {
     public let id: String
@@ -86,30 +134,264 @@ public struct FieldBlock: Decodable, Equatable {
     public let label: String
     public let placeholder: String
     public let value: String
+    public let bad: Bool?
+}
+public struct CardBlock: Decodable, Equatable {
+    public let tone: String?           // win · warn · loss
+    public let blocks: [Block]
+}
+/// Un titolo che si apre e si chiude con dentro il suo contenuto.
+public struct SectionBlock: Decodable, Equatable {
+    public let style: String           // card · plain · legend · fold
+    public let title: String
+    public let detail: String?
+    public let open: Bool
+    public let id: String?
+    public let action: ActionItem
+    public let blocks: [Block]
+}
+public struct TileItem: Decodable, Equatable {
+    public let label: String
+    public let value: String
+    public let sub: String?
+    public let on: Bool?
+    public init(label: String, value: String, sub: String?, on: Bool?) { self.label = label; self.value = value; self.sub = sub; self.on = on }
+}
+public struct TilesBlock: Decodable, Equatable {
+    public let style: String           // big · mini
+    public let columns: Int?
+    public let items: [TileItem]
+    public init(style: String, columns: Int?, items: [TileItem]) { self.style = style; self.columns = columns; self.items = items }
+}
+public struct PairItem: Decodable, Equatable {
+    public let label: String
+    public let text: String
+    public let sign: String?
+    public let tone: String?
+    public let detail: String?
+    public let total: Bool?
+}
+public struct ListItem: Decodable, Equatable {
+    public let title: String
+    public let detail: String?
+    public let icon: String?
+    public let color: String?
+    public let trailing: String?
+    public let action: ActionItem
+}
+public struct StepperBlock: Decodable, Equatable {
+    public let label: String
+    public let value: String
+    public let detail: String?
+    public let minus: ActionItem
+    public let plus: ActionItem
+}
+public struct RecapBlock: Decodable, Equatable {
+    public let number: String
+    public let tag: String
+    public let tone: String            // win · loss · live
+    public let strong: Bool
+    public let info: String
+    public let events: [String]
+    public let extra: String?
+    public let score: String?
+    public let warning: Bool?
+    public let chips: [ActionItem]
+    public let edit: ActionItem?
+}
+public struct BannerBlock: Decodable, Equatable {
+    public let title: String
+    public let score: String
+    public let info: String
+    public let won: Bool
+}
+public struct ChoiceGroup: Decodable, Equatable {
+    public let items: [ActionItem]
+    public let own: Bool?              // diverso dal valore predefinito
+}
+public struct PlayerBlock: Decodable, Equatable {
+    public let name: String
+    public let initial: String
+    public let summary: String?
+    public let duplicate: Bool?
+    public let open: ActionItem?
+    public let photo: ActionItem?
+    public let num: FieldBlock?
+    public let field: FieldBlock?
+    public let groups: [ChoiceGroup]
+    public let remove: ActionItem?
+}
+public struct EntryBlock: Decodable, Equatable {
+    public let s: String
+    public let runs: [TextRun]?
+    public let detail: String?
+    public let actions: [ActionItem]?
+    public let remove: ActionItem?
+}
+public struct EmptyBlock: Decodable, Equatable {
+    public struct Step: Decodable, Equatable {
+        public let n: String
+        public let title: String
+        public let text: String
+        public let done: Bool?
+    }
+    public let title: String
+    public let text: String
+    public let icon: String?
+    public let card: Bool
+    public let steps: [Step]
+    public let items: [ActionItem]
+}
+public struct StepsBlock: Decodable, Equatable {
+    public struct Step: Decodable, Equatable {
+        public let n: String
+        public let time: String
+        public let kind: String?
+        public let action: ActionItem
+    }
+    public struct Group: Decodable, Equatable {
+        public let title: String
+        public let items: [Step]
+    }
+    public let groups: [Group]
+}
+public struct ZonesBlock: Decodable, Equatable {
+    public struct Zone: Decodable, Equatable {
+        public let label: String
+        public let value: String
+        public let kind: String        // zd · zm · za
+        public let weight: Double
+    }
+    public let label: String
+    public let items: [Zone]
+}
+public struct ScaleBlock: Decodable, Equatable {
+    public let from: String
+    public let to: String
+    public let steps: [Double]
+    public let note: String?
+    public let dot: String?
+}
+public struct LegendItem: Decodable, Equatable {
+    public let label: String
+    public let color: String
+}
+public struct CompareBlock: Decodable, Equatable {
+    public struct Side: Decodable, Equatable {
+        public let label: String
+        public let value: String
+        public let sub: String
+    }
+    public let title: String
+    public let delta: String
+    public let tone: String?           // up · down · loss
+    public let items: [Side]
+}
+public struct HelpBlock: Decodable, Equatable {
+    public let title: String
+    public let text: String
+    public let icon: String?
+}
+public struct HeroBlock: Decodable, Equatable {
+    public let name: String
+    public let sub: String
+    public let number: String
+    public let photo: ActionItem?
+    public let remove: ActionItem?
+}
+public struct LineupBlock: Decodable, Equatable {
+    public let names: [String]
+    public let items: [TileItem]
+}
+public struct StripItem: Decodable, Equatable {
+    public let n: String
+    public let s: String
+    public let kind: String            // break · broken · goal · lost
 }
 
+/// I componenti di una schermata, come li descrive `ios/engine/src/views/document.js`.
 public indirect enum Block: Decodable, Equatable {
-    case heading(String)
-    case text(String)
+    case heading(HeadingBlock)
+    case text(TextBlock)
     case buttons(style: String, items: [ActionItem])
+    case groups([ChoiceGroup])
     case field(FieldBlock)
-    case table([BlockRow])
-    case card([Block])
+    case row([Block])
+    case table(TableBlock)
+    case card(CardBlock)
+    case section(SectionBlock)
     case drawing(Drawing)
+    case tiles(TilesBlock)
+    case pairs([PairItem])
+    case list([ListItem])
+    case stepper(StepperBlock)
+    case recap(RecapBlock)
+    case banner(BannerBlock)
+    case player(PlayerBlock)
+    case entry(EntryBlock)
+    case empty(EmptyBlock)
+    case steps(StepsBlock)
+    case zones(ZonesBlock)
+    case scale(ScaleBlock)
+    case legend([LegendItem])
+    case compare(CompareBlock)
+    case help(HelpBlock)
+    case hero(HeroBlock)
+    case lineup(LineupBlock)
+    case strip([StripItem])
+    case game(GameSummary)
+    case pinned(GameSummary)
+    case progress(Double)
+    case divider
 
-    private enum Keys: String, CodingKey { case t, s, style, items, rows, blocks }
+    private enum Keys: String, CodingKey { case t, style, items, groups, blocks, game, value }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
         switch try c.decode(String.self, forKey: .t) {
-        case "heading": self = .heading(try c.decode(String.self, forKey: .s))
-        case "text": self = .text(try c.decode(String.self, forKey: .s))
+        case "heading": self = .heading(try HeadingBlock(from: decoder))
+        case "text": self = .text(try TextBlock(from: decoder))
         case "buttons": self = .buttons(style: try c.decode(String.self, forKey: .style), items: try c.decode([ActionItem].self, forKey: .items))
+        case "groups": self = .groups(try c.decode([ChoiceGroup].self, forKey: .groups))
         case "field": self = .field(try FieldBlock(from: decoder))
-        case "table": self = .table(try c.decode([BlockRow].self, forKey: .rows))
-        case "card": self = .card(try c.decode([Block].self, forKey: .blocks))
+        case "row": self = .row(try c.decode([Block].self, forKey: .blocks))
+        case "table": self = .table(try TableBlock(from: decoder))
+        case "card": self = .card(try CardBlock(from: decoder))
+        case "section": self = .section(try SectionBlock(from: decoder))
         case "drawing": self = .drawing(try Drawing(from: decoder))
+        case "tiles": self = .tiles(try TilesBlock(from: decoder))
+        case "kv": self = .pairs(try c.decode([PairItem].self, forKey: .items))
+        case "list": self = .list(try c.decode([ListItem].self, forKey: .items))
+        case "stepper": self = .stepper(try StepperBlock(from: decoder))
+        case "recap": self = .recap(try RecapBlock(from: decoder))
+        case "banner": self = .banner(try BannerBlock(from: decoder))
+        case "player": self = .player(try PlayerBlock(from: decoder))
+        case "entry": self = .entry(try EntryBlock(from: decoder))
+        case "empty": self = .empty(try EmptyBlock(from: decoder))
+        case "steps": self = .steps(try StepsBlock(from: decoder))
+        case "zones": self = .zones(try ZonesBlock(from: decoder))
+        case "scale": self = .scale(try ScaleBlock(from: decoder))
+        case "legend": self = .legend(try c.decode([LegendItem].self, forKey: .items))
+        case "compare": self = .compare(try CompareBlock(from: decoder))
+        case "help": self = .help(try HelpBlock(from: decoder))
+        case "hero": self = .hero(try HeroBlock(from: decoder))
+        case "lineup": self = .lineup(try LineupBlock(from: decoder))
+        case "strip": self = .strip(try c.decode([StripItem].self, forKey: .items))
+        case "game": self = .game(try c.decode(GameSummary.self, forKey: .game))
+        case "pinned": self = .pinned(try c.decode(GameSummary.self, forKey: .game))
+        case "progress": self = .progress(try c.decode(Double.self, forKey: .value))
+        case "divider": self = .divider
         case let other: throw DecodingError.dataCorruptedError(forKey: .t, in: c, debugDescription: "blocco sconosciuto: \(other)")
+        }
+    }
+
+    /// I blocchi contenuti, a qualunque profondità sotto questo.
+    public var children: [Block] {
+        switch self {
+        case .card(let card): return card.blocks
+        case .section(let section): return section.blocks
+        case .row(let blocks): return blocks
+        default: return []
         }
     }
 }
@@ -123,23 +405,28 @@ public struct GameSummary: Decodable, Equatable, Identifiable {
     public let status: String          // ready | incomplete | empty | live | won | lost
     public let statusLabel: String
     public let meta: [String]
+    public let points: String?         // «14 mete»
     public let duration: String?
     public let point: Int?
     public let running: Bool?
     public let others: Int?
     public let open: ActionItem?
     public let remove: ActionItem?
+    public let detach: ActionItem?     // «Togli dall’evento»
 }
 public struct EventSummary: Decodable, Equatable, Identifiable {
     public let id: String
     public let name: String
     public let record: String
+    public let color: String?
+    public let tags: [String]?
     public let games: Int?
     public let open: ActionItem?
 }
 public struct HomeModel: Decodable, Equatable {
     public struct Welcome: Decodable, Equatable {
         public let title: String
+        public let ready: Bool?
         public let action: ActionItem
     }
     public let status: String
@@ -182,6 +469,7 @@ public struct LiveModel: Decodable, Equatable {
     }
     public struct Setup: Decodable, Equatable {
         public let number: Int
+        public let played: Int?
         public let capReached: Bool
         public let cap: Int
         public let note: String?

@@ -11,6 +11,7 @@ import { undoShort, evText, tOf } from '../../../../app/js/08-vista-home.js';
 import { recapSection } from '../../../../app/js/25-vista-recap.js';
 import { tmName } from '../../../../app/js/03-stato-dati.js';
 import { fmtLabel } from '../../../../app/js/01a-formati.js';
+import { trkMode } from '../../../../app/js/27a-avanzata-modello.js';
 import { trkLive } from '../../../../app/js/05a-avanzata-stato.js';
 import { cnt } from '../../../../app/js/39-gestori-input.js';
 import { trkCard } from '../../../../app/js/33a-avanzata-campo.js';
@@ -48,7 +49,7 @@ function setup(g) {
   if (g.sel.length) quick.push(btn('Svuota', 'selclr'));
   const ls = lineState(g);
   return {
-    number: n + 1, capReached: capHit, cap: g.cap || 15,
+    number: n + 1, played: n, capReached: capHit, cap: g.cap || 15,
     note: !n ? null : hh ? 'Half: possesso cambiato' : sc(g.points[n - 1]) ? (g.cont ? 'Avete segnato: il disco resta a terra e lo raccoglie l’avversario (continuous play), si parte in difesa' : 'Avete segnato: tirate voi il pull, si parte in difesa') : (g.cont ? 'Hanno segnato: raccogliete voi il disco a terra (continuous play), si parte in attacco' : 'Hanno segnato: si parte in attacco'),
     types: [gated('Attacco', 'typ', wTyp, { v: 'O', on: st === 'O' }), gated('Difesa', 'typ', wTyp, { v: 'D', on: st === 'D' })],
     half: n && g.half == null ? btn('Segna half (cambio possesso)', 'half') : hh ? btn('Annulla half', 'half') : null,
@@ -81,7 +82,7 @@ function point(g) {
 export function gameHeader(g) {
   const [us, them] = score(g);
   const evn = g.ev ? (S.events.find(e => e.id === g.ev) || { name: '' }).name : '';
-  return { name: g.name, us, them, info: [evn, tmName(g), g.day ? 'Day ' + g.day : '', tOf(g) ? 'ore ' + tOf(g) : '', isMx(g) ? 'Mixed' : '', fmtLabel(g)].filter(Boolean), status: g.tend ? 'Terminata' : g.t0 ? 'In corso' : 'Non ancora iniziata' };
+  return { name: g.name, us, them, info: [evn, tmName(g), g.day ? 'Day ' + g.day : '', tOf(g) ? 'ore ' + tOf(g) : '', isMx(g) ? 'Mixed' : '', fmtLabel(g), trkMode(g) === 'a' ? '🎯 Avanzata' : ''].filter(Boolean), status: g.tend ? 'Terminata' : g.t0 ? 'In corso' : 'Non ancora iniziata' };
 }
 
 export function live() {
@@ -93,7 +94,7 @@ export function live() {
   const undo = undoShort(g);
   const out = {
     open: true, id: g.id, name: g.name,
-    info: [evn, tmName(g), g.day ? 'Day ' + g.day : '', tOf(g) ? 'ore ' + tOf(g) : '', isMx(g) ? 'Mixed' : '', fmtLabel(g)].filter(Boolean),
+    info: [evn, tmName(g), g.day ? 'Day ' + g.day : '', tOf(g) ? 'ore ' + tOf(g) : '', isMx(g) ? 'Mixed' : '', fmtLabel(g), trkMode(g) === 'a' ? '🎯 Avanzata' : ''].filter(Boolean),
     us, them, cap: g.cap || 15,
     status: g.tend ? 'Terminata' : g.t0 ? 'In corso' : 'Non ancora iniziata',
     startedAt: g.t0 || null, duration: g.t0 ? dur(g) : null, pointDuration: g.cur ? fmt(Date.now() - g.cur.t0) : null,

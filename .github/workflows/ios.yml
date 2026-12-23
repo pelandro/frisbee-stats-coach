@@ -1,4 +1,4 @@
-# Compila e prova l'app iOS con Xcode 27 su un Mac di GitHub. Il repository è privato: i minuti macOS contano 10 volte.
+# Compila e prova l'app iOS con Xcode 27 su un Mac di GitHub.
 name: iOS
 
 on:
@@ -32,7 +32,9 @@ jobs:
           npm test
       - name: Nucleo Swift - prove
         working-directory: ios/UltimateCore
-        run: swift test
+        run: |
+          (cd ../engine && node test/stati.mjs /tmp/stati)
+          STATI=/tmp/stati swift test
       - name: Progetto Xcode
         working-directory: ios
         run: |
