@@ -46,9 +46,44 @@ extension UIColor {
     }
 }
 
+/// «Modalità campo» della PWA: contrasto alto ed effetti ridotti, scelti nell'app oltre a quelli di iOS.
+private struct HighContrastKey: EnvironmentKey { static let defaultValue = false }
+private struct ReducedEffectsKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    var fieldHighContrast: Bool {
+        get { self[HighContrastKey.self] }
+        set { self[HighContrastKey.self] = newValue }
+    }
+    var fieldReducedEffects: Bool {
+        get { self[ReducedEffectsKey.self] }
+        set { self[ReducedEffectsKey.self] = newValue }
+    }
+}
+
+struct FieldMode: ViewModifier {
+    let textSize: Int
+    let highContrast: Bool
+    let reducedEffects: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .dynamicTypeSize(smallest...)
+            // testi secondari quasi pieni quando serve più contrasto
+            .foregroundStyle(Color.primary, Color.primary.opacity(highContrast ? 0.9 : 0.6), Color.primary.opacity(highContrast ? 0.75 : 0.3))
+            .transaction { if reducedEffects { $0.animation = nil } }
+            .environment(\.fieldHighContrast, highContrast)
+            .environment(\.fieldReducedEffects, reducedEffects)
+    }
+
+    private var smallest: DynamicTypeSize {
+        textSize == 2 ? .xxxLarge : textSize == 1 ? .xLarge : .xSmall
+    }
+}
+
 /// Riquadro come le schede della PWA.
 struct Card<Content: View>: View {
     @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.fieldHighContrast) private var fieldContrast
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -57,7 +92,7 @@ struct Card<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(Color.primary.opacity(contrast == .increased ? 0.6 : 0)))
+                .strokeBorder(Color.primary.opacity(contrast == .increased || fieldContrast ? 0.6 : 0)))
     }
 }
 

@@ -59,6 +59,7 @@ struct ActionButton: View {
 /// Avvisi in alto, con «Annulla» quando il motore lo offre.
 struct ToastView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.fieldReducedEffects) private var reducedEffects
     let toast: AppModel.Toast
 
     var body: some View {
@@ -71,7 +72,8 @@ struct ToastView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(reducedEffects ? AnyShapeStyle(Color(uiColor: .secondarySystemBackground)) : AnyShapeStyle(.regularMaterial),
+                    in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .shadow(radius: 8, y: 3)
         .padding(.horizontal, 16)
     }

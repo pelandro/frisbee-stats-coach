@@ -30,14 +30,15 @@ private struct MainView: View {
             .overlay(alignment: .top) {
                 if view.modal == nil, let toast = model.toast { ToastView(toast: toast).padding(.top, 6) }
             }
-            .animation((view.reducedEffects ?? false) ? nil : .easeInOut(duration: 0.2), value: model.toast)
+            .animation(.easeInOut(duration: 0.2), value: model.toast)
             .sheet(isPresented: Binding(
                 get: { model.view?.modal != nil },
                 set: { shown in if !shown, let dismiss = model.view?.modal?.dismiss { model.act(dismiss) } })) {
                     ModalView().environmentObject(model)
             }
             // «Modalità campo» della PWA: testo più grande a scelta (in aggiunta a quello di iOS)
-            .modifier(FieldModeText(size: view.textSize ?? 0))
+            .modifier(FieldMode(textSize: view.textSize ?? 0, highContrast: view.highContrast ?? false,
+                                reducedEffects: view.reducedEffects ?? false))
     }
 
     @ViewBuilder private var content: some View {
@@ -64,17 +65,6 @@ private struct MainView: View {
         case "set": return "gearshape"
         case "game": return "flag.2.crossed"
         default: return "chart.xyaxis.line"
-        }
-    }
-}
-
-private struct FieldModeText: ViewModifier {
-    let size: Int
-    func body(content: Content) -> some View {
-        switch size {
-        case 1: content.dynamicTypeSize(DynamicTypeSize.xLarge...)
-        case 2: content.dynamicTypeSize(DynamicTypeSize.xxxLarge...)
-        default: content
         }
     }
 }
