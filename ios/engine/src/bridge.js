@@ -3,6 +3,9 @@
    così le regole, i controlli e il salvataggio sono esattamente quelli della PWA. */
 import { events, emit, runTimers, nextTimer, fieldHook, fire, element, elements, settle, errors, b64ToBytes } from './env.js';
 import { DOMParserShim } from './minidom.js';
+import { screenBlocks } from './views/document.js';
+import { home } from './views/home.js';
+import { live } from './views/live.js';
 import { repDoc } from '../../../app/js/20-report.js';
 import { S, UI, SYS } from '../../../app/js/00a-stato.js';
 import { DRAFT } from '../../../app/js/26-filtri.js';
@@ -21,7 +24,7 @@ import { init34d } from '../../../app/js/34d-account-multipli.js';
 import { init36b } from '../../../app/js/36b-sync-pannelli.js';
 import { init39 } from '../../../app/js/39-gestori-input.js';
 import { init40 } from '../../../app/js/40-avvio.js';
-import { save } from '../../../app/js/05-helper-partita.js';
+import { save, G as gameOf } from '../../../app/js/05-helper-partita.js';
 import { toast } from './shims/avvisi.js';
 
 const G = globalThis;
@@ -100,6 +103,14 @@ const api = {
     return { S, UI: ui, SYS: { SAVELOCK: SYS.SAVELOCK, BOOTST: SYS.BOOTST, localOk: SYS.localOk, stored: SYS.stored, cloud: SYS.cloud, cloudErr: SYS.cloudErr, newer: !!SYS.NEWER } };
   },
   screenHtml() { return screenHtml(); },
+  /* ciò che SwiftUI disegna: una vista su misura (home, live) più l'eventuale pannello aperto, oppure la schermata in blocchi */
+  view() {
+    const g = S.gid ? gameOf() : null;
+    const name = UI.PLY || S.nf || UI.ED !== null ? 'document' : g ? (S.tab === 'stats' || g.tend ? 'document' : 'live') : S.tab === 'home' ? 'home' : 'document';
+    const screen = screenBlocks(screenHtml());
+    return { name, tab: S.tab, inGame: !!g, form: !!S.nf, modal: screen.modal, blocks: name === 'document' ? screen.blocks : [],
+      home: name === 'home' ? home() : null, live: name === 'live' ? live() : null };
+  },
   report({ id }) { return repDoc(id); },   /* il testo del report (stessa funzione del PDF) */
   drain() { return { events: events.splice(0), nextTimer: nextTimer() }; }
 };

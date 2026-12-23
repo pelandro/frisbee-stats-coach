@@ -1,0 +1,103 @@
+// Contratto fra le viste su misura di iOS e la PWA: ogni azione che la vista nativa offre deve esistere nella schermata
+// generata dall'app, con lo stesso stato (accesa o spenta). Se la PWA cambia e la vista no, questo test fallisce.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createEngine } from './harness.mjs';
+import { parseHtml } from '../src/minidom.js';
+import { actionsIn, screenBlocks } from '../src/views/document.js';
+
+process.env.TZ = 'Europe/Rome';
+const key = x => [x.a, x.v ?? '', x.i ?? '', x.r ?? ''].join('|');
+function onScreen(h) {
+  const m = new Map();
+  for (const n of parseHtml(h.call('screenHtml')).find(n => n.attrs['data-a'] !== undefined)) {
+    let hidden = false; for (let p = n; p; p = p.parent) if (p.attrs && p.attrs.hidden !== undefined) hidden = true;
+    if (hidden) continue;                                     // sezioni chiuse: non sono a schermo nemmeno nella PWA
+    const a = n.attrs;
+    m.set(key({ a: a['data-a'], v: a['data-v'], i: a['data-i'], r: a['data-r'] }), /(^|\s)off(\s|$)/.test(a.class || ''));
+  }
+  return m;
+}
+/* tutti gli oggetti {a: …} dentro la vista */
+function actionsOfModel(x, out = []) {
+  if (Array.isArray(x)) x.forEach(v => actionsOfModel(v, out));
+  else if (x && typeof x === 'object') { if (typeof x.a === 'string' && typeof x.label === 'string') out.push(x); Object.values(x).forEach(v => actionsOfModel(v, out)); }
+  return out;
+}
+function check(h, step) {
+  const view = h.call('view'), screen = onScreen(h);
+  const model = view.live || view.home;
+  for (const x of actionsOfModel(model)) {
+    assert.ok(screen.has(key(x)), `${step}: la vista offre «${x.label}» (${key(x)}) che la PWA non ha`);
+    assert.equal(!!x.off, screen.get(key(x)), `${step}: «${x.label}» acceso/spento diverso dalla PWA`);
+  }
+  if (view.name === 'live' && !view.modal && model.phase !== 'finished') {
+    // e al contrario: le azioni di gioco della PWA ci sono tutte nella vista nativa
+    const mine = new Set(actionsOfModel(model).map(key).concat(actionsIn(model.recap).map(key), model.setup ? actionsIn(model.setup.mixed).map(key) : []));
+    const players = model.setup ? model.setup.sections.flatMap(s => s.players.map(p => 'tog|' + p.id + '||')) : [];
+    players.forEach(p => mine.add(p));
+    const elsewhere = new Set(['back', 'fldm', 'help', 'tab', 'copy', 'rep', 'zone', 'menu', 'savenow', 'svd', 'ed']);
+    for (const k of screen.keys()) {
+      const a = k.split('|')[0];
+      if (!elsewhere.has(a) && !a.startsWith('av_')) assert.ok(mine.has(k), `${step}: manca nella vista nativa l'azione ${k}`);
+    }
+  }
+  return view;
+}
+const names = ['Anna', 'Bruno', 'Carla', 'Dario', 'Elena', 'Fabio', 'Giulia', 'Hugo'];
+
+async function newGame(h, { mixed = false } = {}) {
+  await h.act('tab', 'team');
+  for (const [i, n] of names.entries()) { await h.set('#np', n); await h.set('#npn', String(i + 1)); if (mixed) await h.act('ngen', i % 2 ? 'F' : 'M'); await h.act('add'); }
+  await h.act('tab', 'home'); check(h, 'home con giocatori');
+  await h.act('newg'); await h.act('nfm', 'grass'); if (mixed) await h.act('nfcat', 'M'); await h.act('nfc'); await h.tick(1000);
+  return h.ids();
+}
+
+test('home: vuota, con giocatori, con partita in corso', async () => {
+  const h = await createEngine();
+  let v = check(h, 'primo avvio');
+  assert.equal(v.name, 'home'); assert.ok(v.home.empty); assert.ok(v.home.createDisabled);
+  const ids = await newGame(h);
+  for (const id of ids.slice(0, 7)) await h.act('tog', id);
+  await h.act('typ', 'O'); await h.act('start'); await h.act('back'); await h.tick(1000);
+  v = check(h, 'home con partita');
+  assert.equal(v.home.live.running, true); assert.equal(v.home.live.statusLabel, '—');   // come la PWA con la prima meta in corso
+  assert.equal(v.home.games.length, 1);
+});
+
+for (const mixed of [false, true]) {
+  test(`partita dal vivo (${mixed ? 'Mixed' : 'Open'}): linea, meta, selettori, timeout, fine`, async () => {
+    const h = await createEngine();
+    const I = await newGame(h, { mixed });
+    check(h, 'linea vuota');
+    if (mixed) { await h.act('maj', 'M'); check(h, 'maggioranza scelta'); }
+    const state = async () => (await h.state()).games[0];
+    const line = mixed ? [I[0], I[2], I[4], I[6], I[1], I[3], I[5]] : I.slice(0, 7);
+    for (const id of line) await h.act('tog', id);
+    await h.act('typ', 'O'); let v = check(h, 'linea completa');
+    assert.ok(!v.live.setup.start.off, 'si deve poter iniziare: ' + v.live.setup.start.why);
+    await h.act('start'); await h.tick(1000); check(h, 'meta in attacco');
+    await h.act('to'); v = check(h, 'selettore turnover'); assert.ok(v.modal && actionsIn(v.modal.blocks).some(x => x.a === 'pick'), 'il pannello ha i tasti dei giocatori');
+    await h.act('popt', 'tk:p'); await h.act('pick', line[0]); v = check(h, 'disco avversario'); assert.equal(v.live.point.possession, 'them');
+    await h.act('def'); await h.act('pick', line[1]); await h.act('goal'); v = check(h, 'chi ha segnato');
+    await h.act('pick', line[0]); await h.act('pick', line[1]); await h.tick(1000);
+    v = check(h, 'dopo la meta'); assert.equal(v.live.us, 1); assert.equal(v.live.phase, 'setup'); assert.equal((await state()).points.length, 1);
+    await h.act('tmo', 'us'); check(h, 'timeout');
+    await h.act('endg'); v = check(h, 'conferma fine'); assert.ok(v.modal.title.includes('Terminare'));
+    await h.tick(500); await h.act('cfmgo'); await h.tick(500);
+    v = check(h, 'finita'); assert.equal(v.name, 'document'); assert.ok((await state()).tend);
+    assert.deepEqual(h.errors, []);
+  });
+}
+
+test('schermate in blocchi: ogni tasto e campo della PWA arriva alla vista nativa', async () => {
+  const h = await createEngine();
+  await newGame(h);
+  for (const [a, v] of [['back'], ['tab', 'all'], ['tab', 'team'], ['tab', 'set'], ['tab', 'home'], ['newg'], ['open', 'nfx']]) {
+    await h.act(a, v);
+    const html = h.call('screenHtml'), s = screenBlocks(html);
+    const have = new Set(actionsIn(s.blocks).concat(s.modal ? actionsIn(s.modal.blocks) : []).map(key));
+    for (const k of onScreen(h).keys()) if (!['menu', 'swo'].includes(k.split('|')[0])) assert.ok(have.has(k), `${a} ${v || ''}: manca ${k}`);
+  }
+});
