@@ -1,0 +1,152 @@
+import Foundation
+
+public struct HTTPRequest: Equatable {
+    public let url: URL
+    public let method: String
+    public let headers: [String: String]
+    public let body: Data?
+}
+public struct HTTPResponse: Equatable {
+    public let status: Int
+    public let body: String
+    public init(status: Int, body: String) { self.status = status; self.body = body }
+}
+
+/// Ciò che solo il sistema operativo sa fare. L'app iOS lo implementa con le API Apple, i test con un finto.
+/// Tutte le chiamate e tutte le risposte avvengono sul thread principale.
+public protocol PlatformServices: AnyObject {
+    func showToast(_ message: String, canUndo: Bool, isError: Bool)
+    func hideToast()
+    func haptic(_ kind: String?)
+    func share(_ files: [EngineEvent.SharedFile], completion: @escaping (_ completed: Bool) -> Void)
+    func copy(_ text: String)
+    func fetch(_ request: HTTPRequest, completion: @escaping (HTTPResponse?) -> Void)
+    func locate(completion: @escaping (_ latitude: Double?, _ longitude: Double?) -> Void)
+    /// Esegue `work` sul thread principale fra `seconds` secondi; restituisce come annullarlo.
+    func schedule(after seconds: Double, _ work: @escaping () -> Void) -> () -> Void
+    func log(_ message: String)
+}
+
+/// Collega il motore al sistema: esegue i comandi dell'interfaccia, smaltisce le richieste del motore
+/// (avvisi, condivisione, rete, posizione, timer) e pubblica la vista aggiornata.
+public final class AppController {
+    public static let weatherHost = "api.open-meteo.com"
+
+    public private(set) var snapshot: ViewSnapshot?
+    public var onSnapshot: ((ViewSnapshot) -> Void)?
+
+    private let makeEngine: () throws -> Engine
+    private var engine: Engine
+    private weak var platform: PlatformServices?
+    private let allowedHosts: Set<String>
+    private var queue: [(Engine) throws -> Void] = []
+    private var running = false
+    private var cancelTimer: (() -> Void)?
+    private var reloadRequested = false
+
+    /// - Parameter allowedHosts: oltre al servizio meteo, il solo server a cui l'app può collegarsi (quello di sincronizzazione).
+    public init(platform: PlatformServices, allowedHosts: Set<String>, makeEngine: @escaping () throws -> Engine) throws {
+        self.platform = platform
+        self.allowedHosts = allowedHosts.union([Self.weatherHost])
+        self.makeEngine = makeEngine
+        self.engine = try makeEngine()
+    }
+
+    public func start() { perform { _ in } }
+
+    /// Esegue un comando sul motore. Se arriva mentre se ne sta gestendo un altro, si mette in coda.
+    public func perform(_ command: @escaping (Engine) throws -> Void) {
+        queue.append(command)
+        guard !running else { return }
+        running = true
+        defer { running = false }
+        var redraw = false
+        while !queue.isEmpty {
+            let next = queue.removeFirst()
+            do { try next(engine) } catch { platform?.log("comando non riuscito: \(error)") }
+            redraw = true
+            handleEvents()
+            if reloadRequested { reload() }
+        }
+        if redraw { publish() }
+    }
+
+    public func tap(_ item: ActionItem) { perform { try $0.perform(item) } }
+    public func act(_ action: String, _ value: String? = nil, index: Int? = nil) { perform { try $0.act(action, value, index: index) } }
+
+    private func publish() {
+        do {
+            let view = try engine.snapshot()
+            handleEvents()
+            guard view != snapshot else { return }
+            snapshot = view
+            onSnapshot?(view)
+        } catch { platform?.log("vista non leggibile: \(error)") }
+    }
+
+    /// La PWA «ricarica la pagina» (per esempio dopo aver cambiato account): qui si riavvia il motore sugli stessi dati.
+    private func reload() {
+        reloadRequested = false
+        do {
+            try engine.flush()
+            engine = try makeEngine()
+            handleEvents()
+        } catch { platform?.log("riavvio del motore non riuscito: \(error)") }
+    }
+
+    private func handleEvents() {
+        let drained: DrainResult
+        do { drained = try engine.drain() } catch { platform?.log("eventi non leggibili: \(error)"); return }
+        schedule(drained.nextTimer)
+        for event in drained.events { handle(event) }
+    }
+
+    private func schedule(_ milliseconds: Double?) {
+        cancelTimer?()
+        cancelTimer = nil
+        guard let milliseconds, let platform else { return }
+        cancelTimer = platform.schedule(after: max(0.05, milliseconds / 1000)) { [weak self] in
+            self?.perform { try $0.tick() }
+        }
+    }
+
+    private func handle(_ event: EngineEvent) {
+        guard let platform else { return }
+        switch event.type {
+        case .changed: break
+        case .toast: platform.showToast(event.message ?? "", canUndo: event.undo ?? false, isError: event.error ?? false)
+        case .toastHide: platform.hideToast()
+        case .haptic: platform.haptic(event.kind)
+        case .share:
+            let id = event.id ?? 0
+            platform.share(event.files ?? []) { [weak self] completed in self?.perform { try $0.shareDone(id, completed: completed) } }
+        case .download:
+            if let name = event.name, let b64 = event.b64 {
+                platform.share([EngineEvent.SharedFile(name: name, mime: event.mime ?? "application/octet-stream", b64: b64)]) { _ in }
+            }
+        case .clipboard: platform.copy(event.text ?? "")
+        case .fetch: fetch(event)
+        case .geolocate:
+            let id = event.id ?? 0
+            platform.locate { [weak self] latitude, longitude in self?.perform { try $0.locationDone(id, latitude: latitude, longitude: longitude) } }
+        case .reload: reloadRequested = true
+        case .error: platform.log(event.message ?? "errore del motore")
+        }
+    }
+
+    private func fetch(_ event: EngineEvent) {
+        let id = event.id ?? 0
+        guard let url = event.url.flatMap(URL.init(string:)), url.scheme == "https", let host = url.host, allowedHosts.contains(host) else {
+            platform?.log("richiesta di rete rifiutata: \(event.url ?? "senza indirizzo")")
+            queue.append { try $0.fetchFailed(id) }
+            return
+        }
+        let request = HTTPRequest(url: url, method: event.method ?? "GET", headers: event.headers ?? [:], body: event.body.map { Data($0.utf8) })
+        platform?.fetch(request) { [weak self] response in
+            self?.perform { engine in
+                if let response { try engine.fetchDone(id, status: response.status, body: response.body) }
+                else { try engine.fetchFailed(id) }
+            }
+        }
+    }
+}

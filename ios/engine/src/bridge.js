@@ -3,7 +3,9 @@
    così le regole, i controlli e il salvataggio sono esattamente quelli della PWA. */
 import { events, emit, runTimers, nextTimer, fieldHook, fire, element, elements, settle, errors, b64ToBytes } from './env.js';
 import { DOMParserShim } from './minidom.js';
-import { screenBlocks } from './views/document.js';
+import { screenBlocks, blocksOf } from './views/document.js';
+import { parseHtml } from './minidom.js';
+import { repHtml } from '../../../app/js/20-report.js';
 import { home } from './views/home.js';
 import { live } from './views/live.js';
 import { spaceNote } from '../../../app/js/34-persistenza-cloud.js';
@@ -47,7 +49,7 @@ const api = {
     G.__prefs = { reduceMotion: !!reduceMotion };
     if (width) G.innerWidth = width;
     if (height) G.innerHeight = height;
-    G.FSC_SYNC = sync && sync.url && sync.key ? { url: sync.url, key: sync.key } : { url: '', key: '' };
+    if (sync !== 'app') G.FSC_SYNC = sync && sync.url && sync.key ? { url: sync.url, key: sync.key } : { url: '', key: '' };
     if (version) SYS.APPVER = String(version);
     if (build) SYS.BUILD = String(build);
     init02a(); init02b(); init03(); init32(); init33(); init33c(); init34(); init34a(); init34b(); init34c(); init34d(); init36b(); init39(); init40();
@@ -64,6 +66,8 @@ const api = {
     if (off) btn.classList.add('off');
     btn.closest = sel => (sel === '[data-a]' || sel === 'button' || sel === '#app' ? btn : null);
     btn.getBoundingClientRect = () => ({ left: 0, top: 0, right: 1, bottom: 1, width: 1, height: 1 });   /* per il campo: x e y sono frazioni 0…1 */
+    /* «Copia» del report: nel browser copia la pagina; qui si copia il testo */
+    if (a === 'copyrep' && UI.REP) { emit('clipboard', { text: parseHtml(repDoc(UI.REP).replace(/<\/(tr|div|h2|h3)>/g, '\n$&')).textContent.replace(/\n{3,}/g, '\n\n').trim() }); toast('Copiato ✓ Ora incolla dove vuoi.'); return; }
     fire('document', 'click', { target: btn, isTrusted: false, clientX: x, clientY: y, preventDefault() {}, stopPropagation() {} });
     fields.clear();
   },
@@ -112,7 +116,8 @@ const api = {
     /* le sezioni aperte nella PWA (nuovo evento, modifica evento) non hanno ancora una vista su misura */
     const homeForm = !g && S.tab === 'home' && (OPEN.evnew || OPEN.evset);
     const name = UI.PLY || S.nf || UI.ED !== null || homeForm ? 'document' : g ? (S.tab === 'stats' || g.tend ? 'document' : 'live') : S.tab === 'home' ? 'home' : 'document';
-    const screen = screenBlocks(screenHtml());
+    const screen = screenBlocks(screenHtml(false));
+    if (UI.REP) screen.modal = { title: 'Riassunto', dismiss: 'repx', blocks: blocksOf(repHtml()) };
     /* i campi mostrano ciò che è stato scritto e non ancora usato (bozze), come la PWA dopo un ridisegno */
     const drafts = list => list.forEach(b => { if (b.t === 'field' && Object.prototype.hasOwnProperty.call(DRAFT, b.id)) b.value = DRAFT[b.id]; else if (b.t === 'card') drafts(b.blocks); });
     drafts(screen.blocks); if (screen.modal) drafts(screen.modal.blocks);
@@ -120,7 +125,9 @@ const api = {
       name, tab: S.tab, inGame: !!g, form: !!S.nf, modal: screen.modal, blocks: name === 'document' ? screen.blocks : [],
       /* avvisi sui dati (salvataggio non riuscito, spazio, conflitti): nella vista a blocchi ci sono già, qui servono alle viste su misura */
       notices: name === 'document' ? [] : screenBlocks(svAlerts(false) + spaceNote() + syConfNote()).blocks,
-      home: name === 'home' ? home() : null, live: name === 'live' ? live() : null
+      home: name === 'home' ? home() : null, live: name === 'live' ? live() : null,
+      /* preferenze di questo dispositivo che l'interfaccia nativa deve rispettare (stessa regola di 31c per lo schermo acceso) */
+      keepAwake: !!(g && !g.tend && !S.nwk), reducedEffects: !!S.fxr, highContrast: !!S.hic, textSize: S.tz === 1 || S.tz === 2 ? S.tz : 0
     };
   },
   report({ id }) { return repDoc(id); },   /* il testo del report (stessa funzione del PDF) */

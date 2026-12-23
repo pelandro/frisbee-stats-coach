@@ -11,6 +11,10 @@ public struct ViewSnapshot: Decodable, Equatable {
     public let notices: [Block]?
     public let home: HomeModel?
     public let live: LiveModel?
+    public let keepAwake: Bool?
+    public let reducedEffects: Bool?
+    public let highContrast: Bool?
+    public let textSize: Int?          // 0 normale · 1 grande · 2 molto grande
 }
 
 /// Un'azione della PWA, pronta per diventare un tasto.

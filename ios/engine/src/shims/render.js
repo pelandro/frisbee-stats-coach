@@ -21,12 +21,12 @@ import { toast } from './avvisi.js';
 import { emit } from '../env.js';
 
 /* con `strict` un errore nella costruzione della schermata viene segnalato al nativo (nella PWA comparirebbe in console) */
-export function screenHtml() {
+export function screenHtml(withReport = true) {
   const g = S.gid ? G() : null;
   let h = UI.PLY ? playerHtml() : S.nf ? newHtml() : g ? (hdr(g) + (UI.ED !== null ? editHtml(g) : S.tab === 'stats' ? statsHtml(g) : gameHtml(g))) : S.tab === 'team' ? teamHtml() : S.tab === 'set' ? lookCard() + saveCard() : S.tab === 'all' ? allHtml() : homeX();
   if (!(g && !UI.PLY && !S.nf)) h = svAlerts(false) + h;
   if (UI.P && g) h += pickerHtml(g); else if (UI.CFM) h += cfmHtml(); else if (UI.SHEET) h += sheetHtml();
-  if (UI.REP) h += repHtml();
+  if (UI.REP && withReport) h += repHtml();
   return h;
 }
 export function render() {
