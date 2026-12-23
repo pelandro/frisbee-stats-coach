@@ -26,7 +26,7 @@ struct ActionButton: View {
                 .padding(.horizontal, look == .chip ? 6 : 2)
             }
             .buttonStyle(.bordered)
-            .tint(item.destructive == true ? .red : (filled ? .accentColor : .gray))
+            .tint(tint)
             .background {
                 if filled { RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.accentColor.opacity(0.18)) }
             }
@@ -38,6 +38,10 @@ struct ActionButton: View {
     }
 
     private var filled: Bool { item.isOn || item.primary == true }
+    private var tint: Color {
+        if item.destructive == true { return Color.red }
+        return filled ? Color.accentColor : Color.gray
+    }
 
     private var labels: some View {
         VStack(alignment: look == .chip ? .center : .leading, spacing: 2) {

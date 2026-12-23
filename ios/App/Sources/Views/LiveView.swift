@@ -94,6 +94,17 @@ private struct PlayerTile: View {
     @EnvironmentObject private var model: AppModel
     let player: LiveModel.Player
 
+    private var detail: String {
+        if player.role == "H" { return "Handler · \(player.played)" }
+        if player.role == "C" { return "Cutter · \(player.played)" }
+        return "\(player.played)"
+    }
+    private var spoken: String {
+        var text = player.name
+        if let number = player.num { text += ", numero \(number)" }
+        return text + ", mete giocate \(player.played)"
+    }
+
     var body: some View {
         Button {
             model.act("tog", player.id)
@@ -101,7 +112,7 @@ private struct PlayerTile: View {
             VStack(spacing: 2) {
                 Text(player.num.map { "\($0)" } ?? "–").font(.title3.weight(.heavy).monospacedDigit())
                 Text(player.name).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
-                Text([player.role == "H" ? "Handler" : player.role == "C" ? "Cutter" : nil, "\(player.played)"].compactMap { $0 }.joined(separator: " · "))
+                Text(detail)
                     .font(.caption2).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, minHeight: 68)
@@ -112,7 +123,7 @@ private struct PlayerTile: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(player.name)\(player.num.map { ", numero \($0)" } ?? ""), mete giocate \(player.played)")
+        .accessibilityLabel(spoken)
         .accessibilityAddTraits(player.selected ? [.isButton, .isSelected] : .isButton)
     }
 }
