@@ -1,5 +1,5 @@
 import SwiftUI
-import FrisbeeCore
+import UltimateCore
 
 /// Schermata «Partite».
 struct HomeView: View {

@@ -31,7 +31,7 @@ jobs:
           npm ci
           npm test
       - name: Nucleo Swift - prove
-        working-directory: ios/FrisbeeCore
+        working-directory: ios/UltimateCore
         run: swift test
       - name: Progetto Xcode
         working-directory: ios
@@ -41,7 +41,7 @@ jobs:
       - name: Compilazione per il simulatore
         working-directory: ios
         run: |
-          xcodebuild -quiet -project FrisbeeStats.xcodeproj -scheme FrisbeeStats -configuration Debug \
+          xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
       - name: Avvio nel simulatore e schermata
         working-directory: ios
@@ -49,8 +49,8 @@ jobs:
           DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [^(]+\([0-9A-F-]{36}\)' | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b
-          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/FrisbeeStats.app
-          xcrun simctl launch "$DEVICE" it.frisbeestats.app
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/UltimateStats.app
+          xcrun simctl launch "$DEVICE" it.ultimatestats.app
           sleep 15
           xcrun simctl io "$DEVICE" screenshot schermata.png
       - uses: actions/upload-artifact@v4
@@ -60,5 +60,5 @@ jobs:
       - name: Compilazione Release per dispositivo (senza firma)
         working-directory: ios
         run: |
-          xcodebuild -quiet -project FrisbeeStats.xcodeproj -scheme FrisbeeStats -configuration Release \
+          xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build

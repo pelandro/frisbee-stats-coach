@@ -1,5 +1,5 @@
 import SwiftUI
-import FrisbeeCore
+import UltimateCore
 
 /// Disegna con controlli di iOS una schermata che il motore descrive a blocchi (titoli, testi, tasti, campi, tabelle, grafici).
 struct BlocksView: View {

@@ -1,5 +1,5 @@
 import XCTest
-@testable import FrisbeeCore
+@testable import UltimateCore
 
 /// Le viste che il motore produce si devono leggere con i tipi che usa l'interfaccia, in tutte le schermate.
 final class ViewModelTests: XCTestCase {

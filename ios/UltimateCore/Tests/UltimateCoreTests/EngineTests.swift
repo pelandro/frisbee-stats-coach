@@ -1,5 +1,5 @@
 import XCTest
-@testable import FrisbeeCore
+@testable import UltimateCore
 
 /// Gli stessi passi della PWA, eseguiti dal codice Swift che gira sul telefono. Solo dati inventati.
 final class EngineTests: XCTestCase {

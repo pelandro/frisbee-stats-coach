@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 import Network
-import FrisbeeCore
+import UltimateCore
 
 /// Lo stato dell'interfaccia: la vista pubblicata dal motore più ciò che è solo dello schermo (avviso, errori di avvio).
 /// Nessuna regola di gioco qui: ogni tocco diventa un'azione del motore.

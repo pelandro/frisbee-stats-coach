@@ -7,7 +7,7 @@ import Security
 public final class KeychainStore: KeyValueStore {
     private let service: String
 
-    public init(service: String = "it.frisbeestats.session") { self.service = service }
+    public init(service: String = "it.ultimatestats.session") { self.service = service }
 
     private func query(_ key: String? = nil) -> [String: Any] {
         var q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service]

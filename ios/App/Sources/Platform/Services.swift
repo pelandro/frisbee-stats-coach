@@ -1,6 +1,6 @@
 import UIKit
 import CoreLocation
-import FrisbeeCore
+import UltimateCore
 
 /// Rete: sessione senza cookie né cache; i reindirizzamenti sono rifiutati, così i dati vanno solo ai server consentiti.
 final class NetworkClient: NSObject, URLSessionTaskDelegate {

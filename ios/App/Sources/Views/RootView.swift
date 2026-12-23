@@ -1,5 +1,5 @@
 import SwiftUI
-import FrisbeeCore
+import UltimateCore
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel

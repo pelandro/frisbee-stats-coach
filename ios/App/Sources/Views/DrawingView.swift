@@ -1,5 +1,5 @@
 import SwiftUI
-import FrisbeeCore
+import UltimateCore
 
 /// Disegna un grafico o il campo con le forme calcolate dal motore. Se il disegno è toccabile (il campo dal vivo),
 /// rimanda il punto come frazioni 0…1.

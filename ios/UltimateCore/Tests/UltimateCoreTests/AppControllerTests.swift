@@ -1,5 +1,5 @@
 import XCTest
-@testable import FrisbeeCore
+@testable import UltimateCore
 
 @MainActor
 private final class FakePlatform: PlatformServices {

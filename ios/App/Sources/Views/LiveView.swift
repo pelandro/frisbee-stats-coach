@@ -1,5 +1,5 @@
 import SwiftUI
-import FrisbeeCore
+import UltimateCore
 
 /// La partita dal vivo. Ogni tasto, il suo stato (acceso/spento) e il motivo arrivano dal motore.
 struct LiveView: View {

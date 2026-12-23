@@ -1,5 +1,5 @@
 import SwiftUI
-import FrisbeeCore
+import UltimateCore
 
 extension Color {
     /// Colore chiaro/scuro, come le variabili CSS della PWA.

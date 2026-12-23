@@ -18,7 +18,7 @@
 - `ios/engine/` impacchetta i moduli della PWA (`npm run build` → `engine.js`). Solo tre moduli che disegnano nella pagina (`32-render`, `21-avvisi`, `31-effetti`) sono sostituiti; `41-pwa` e la barra «vetro» non servono.
 - **Niente WebView.** Home e partita dal vivo hanno viste su misura; le altre schermate vengono tradotte in **blocchi** (titoli, testi, tasti, campi, tabelle, riquadri) e i grafici in **forme da disegnare** con `Canvas`.
 - Le azioni sono quelle della PWA: le prove di contratto falliscono se la vista nativa offre un'azione che la PWA non ha, o perde un'azione di gioco.
-- `ios/FrisbeeCore/` è il pacchetto Swift (motore, archivio su file, Portachiavi, controllore): si prova anche su Linux.
+- `ios/UltimateCore/` è il pacchetto Swift (motore, archivio su file, Portachiavi, controllore): si prova anche su Linux.
 - **Nessun codice scaricato**: `engine.js` è dentro l'app e si aggiorna solo con una nuova versione (linea guida 2.5.2).
 
 ## Scelte collegate

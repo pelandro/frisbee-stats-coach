@@ -220,7 +220,7 @@ const documentShim = {
 export const elements = persistent;
 
 const navigatorShim = {
-  userAgent: 'FrisbeeStats-iOS', onLine: true, language: 'it-IT',
+  userAgent: 'UltimateStats-iOS', onLine: true, language: 'it-IT',
   share, canShare: d => !!(d && d.files && d.files.length),
   clipboard: {
     writeText: t => { emit('clipboard', { text: String(t) }); return Promise.resolve(); },
@@ -239,7 +239,7 @@ define('document', documentShim);
 define('localStorage', storage);
 if (!host.noIndexedDB) define('indexedDB', idbShim);   // le prove di parità la tolgono quando anche la PWA di riferimento ne è priva
 define('navigator', navigatorShim);
-define('location', { protocol: 'app:', hostname: '', search: '', href: 'app://frisbee-stats/', origin: 'app://frisbee-stats', reload: () => emit('reload', {}) });
+define('location', { protocol: 'app:', hostname: '', search: '', href: 'app://ultimate-stats/', origin: 'app://ultimate-stats', reload: () => emit('reload', {}) });
 define('innerWidth', 390); define('innerHeight', 844); define('scrollY', 0);
 define('scrollTo', () => {}); define('getComputedStyle', () => ({ position: 'static', getPropertyValue: () => '' }));
 define('matchMedia', q => ({ matches: !!(G.__prefs && G.__prefs.reduceMotion && /reduced-motion/.test(q)), addEventListener() {}, removeEventListener() {} }));

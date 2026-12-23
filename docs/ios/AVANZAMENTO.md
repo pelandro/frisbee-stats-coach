@@ -19,7 +19,7 @@ Ramo `claude/kind-carson-daixvf`. **Niente è stato unito o pubblicato.**
 |---|---|
 | `ios/engine`: `npm test` | 22 su 22 |
 | `ios/engine`: `npm run test:parity` (contro la PWA in Chromium) | 16 identici, 0 diversi, 6 non rigiocabili |
-| `ios/FrisbeeCore`: `swift test` (Linux) | 15 su 15 |
+| `ios/UltimateCore`: `swift test` (Linux) | 15 su 15 |
 | `swiftc -parse` sui file dell'app | sintassi corretta (i tipi **non** sono verificati) |
 
 ### Tempi del motore (Node senza JIT, come un'app iOS; processore del server, **non un iPhone**)

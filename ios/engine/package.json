@@ -1,5 +1,5 @@
 {
-  "name": "frisbee-stats-engine",
+  "name": "ultimate-stats-engine",
   "private": true,
   "type": "module",
   "description": "La logica della PWA impacchettata per JavaScriptCore (app iOS)",

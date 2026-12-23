@@ -1,5 +1,5 @@
 import XCTest
-@testable import FrisbeeCore
+@testable import UltimateCore
 
 final class StorageTests: XCTestCase {
     func testNomiDeiFileSenzaPercorsi() {

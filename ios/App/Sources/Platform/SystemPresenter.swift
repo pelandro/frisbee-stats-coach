@@ -1,7 +1,7 @@
 import UIKit
 import PhotosUI
 import UniformTypeIdentifiers
-import FrisbeeCore
+import UltimateCore
 
 /// Le finestre di sistema (condivisione, scelta di file e foto) si presentano dal controller in primo piano:
 /// funzionano anche quando è già aperto un pannello dell'app.

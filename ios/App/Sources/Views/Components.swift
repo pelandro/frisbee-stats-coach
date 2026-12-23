@@ -1,5 +1,5 @@
 import SwiftUI
-import FrisbeeCore
+import UltimateCore
 
 /// Un'azione del motore come tasto. Un tasto «spento» resta toccabile: spiega perché (come nella PWA).
 struct ActionButton: View {

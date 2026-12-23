@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const OUT = path.join(HERE, '../FrisbeeCore/Sources/FrisbeeCore/Resources/engine.js');
+export const OUT = path.join(HERE, '../UltimateCore/Sources/UltimateCore/Resources/engine.js');
 /* i tre moduli che disegnano nella pagina sono sostituiti; tutto il resto è il codice della PWA, identico */
 const SHIMS = { '32-render.js': 'render.js', '21-avvisi.js': 'avvisi.js', '31-effetti.js': 'effetti.js' };
 const shim = {

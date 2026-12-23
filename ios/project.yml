@@ -1,5 +1,5 @@
 # Il progetto Xcode si genera da questo file con XcodeGen (`brew install xcodegen && xcodegen generate`): vedi docs/ios/COMPILARE.md.
-name: FrisbeeStats
+name: UltimateStats
 options:
   deploymentTarget:
     iOS: "16.0"
@@ -10,22 +10,22 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
 packages:
-  FrisbeeCore:
-    path: FrisbeeCore
+  UltimateCore:
+    path: UltimateCore
 targets:
-  FrisbeeStats:
+  UltimateStats:
     type: application
     platform: iOS
     sources:
       - App/Sources
       - App/Resources
     dependencies:
-      - package: FrisbeeCore
+      - package: UltimateCore
     scheme: {}
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Frisbee Stats
+        CFBundleDisplayName: Ultimate Stats
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: it
@@ -43,7 +43,7 @@ targets:
           - UIInterfaceOrientationLandscapeRight
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: it.frisbeestats.app   # da sostituire con il tuo identificativo
+        PRODUCT_BUNDLE_IDENTIFIER: it.ultimatestats.app   # da sostituire con il tuo identificativo
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

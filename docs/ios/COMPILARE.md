@@ -7,14 +7,14 @@ Serve un **Mac con Xcode 26 o successivo** (richiesto da App Store Connect), Nod
 git checkout claude/kind-carson-daixvf
 brew install xcodegen
 cd ios/engine && npm ci && npm test        # motore: deve essere tutto verde
-cd ../FrisbeeCore && swift test            # nucleo Swift (il Portachiavi non ha prove automatiche)
-cd .. && xcodegen generate && open FrisbeeStats.xcodeproj
+cd ../UltimateCore && swift test            # nucleo Swift (il Portachiavi non ha prove automatiche)
+cd .. && xcodegen generate && open UltimateStats.xcodeproj
 ```
-`FrisbeeStats.xcodeproj` e `App/Info.plist` sono generati da `ios/project.yml`: le modifiche si fanno lì.
+`UltimateStats.xcodeproj` e `App/Info.plist` sono generati da `ios/project.yml`: le modifiche si fanno lì.
 
 ## 2. Sul tuo iPhone (basta un Apple ID gratuito)
 1. In `project.yml` cambia `PRODUCT_BUNDLE_IDENTIFIER` in uno tuo (es. `it.tuonome.frisbeestats`), poi `xcodegen generate`.
-2. Xcode → target FrisbeeStats → *Signing & Capabilities* → spunta *Automatically manage signing* e scegli il tuo team.
+2. Xcode → target UltimateStats → *Signing & Capabilities* → spunta *Automatically manage signing* e scegli il tuo team.
 3. Collega l'iPhone, abilita *Modalità sviluppatore* (Impostazioni → Privacy e sicurezza), scegli il telefono e premi ▶.
 Con l'account gratuito l'app scade dopo 7 giorni.
 

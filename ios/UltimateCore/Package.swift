@@ -4,16 +4,16 @@
 import PackageDescription
 
 let package = Package(
-    name: "FrisbeeCore",
+    name: "UltimateCore",
     platforms: [.iOS(.v16), .macOS(.v13)],
-    products: [.library(name: "FrisbeeCore", targets: ["FrisbeeCore"])],
+    products: [.library(name: "UltimateCore", targets: ["UltimateCore"])],
     targets: [
         .systemLibrary(name: "CJavaScriptCore", pkgConfig: "javascriptcoregtk-4.1"),
         .target(
-            name: "FrisbeeCore",
+            name: "UltimateCore",
             dependencies: [.target(name: "CJavaScriptCore", condition: .when(platforms: [.linux]))],
             resources: [.copy("Resources/engine.js")]
         ),
-        .testTarget(name: "FrisbeeCoreTests", dependencies: ["FrisbeeCore"])
+        .testTarget(name: "UltimateCoreTests", dependencies: ["UltimateCore"])
     ]
 )
