@@ -5,7 +5,7 @@
   "description": "La logica della PWA impacchettata per JavaScriptCore (app iOS)",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs --check && node --test test/engine.test.mjs test/views.test.mjs test/drawing.test.mjs",
+    "test": "node build.mjs --check && node --test test/engine.test.mjs test/views.test.mjs test/drawing.test.mjs test/cloud.test.mjs",
     "test:parity": "node test/trace-parity.mjs"
   },
   "devDependencies": {

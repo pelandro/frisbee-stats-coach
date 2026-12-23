@@ -17,6 +17,19 @@ public struct ViewSnapshot: Decodable, Equatable {
     public let reducedEffects: Bool?
     public let highContrast: Bool?
     public let textSize: Int?          // 0 normale · 1 grande · 2 molto grande
+    public let activity: GameActivity?
+}
+
+/// La partita in corso ridotta a ciò che va sul blocco schermo e nel promemoria.
+public struct GameActivity: Decodable, Equatable {
+    public let id: String
+    public let name: String
+    public let us: Int
+    public let them: Int
+    public let status: String          // «Meta 7 · Attacco»
+    public let possession: String      // «Disco nostro», «Pull»…
+    public let startedAt: Double?      // millisecondi dal 1970
+    public let pointStartedAt: Double?
 }
 
 public struct GameHeader: Decodable, Equatable {

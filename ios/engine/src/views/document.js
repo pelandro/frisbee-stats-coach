@@ -100,8 +100,13 @@ function walk(node, out) {
 export const blocksOf = html => walk(parseHtml(html), []);
 
 /* schermata intera: la pagina, più il pannello aperto (selettore, conferma, foglio, report) se c'è */
-export function screenBlocks(html, { dropHeader = false } = {}) {
+export function screenBlocks(html, { dropHeader = false, dropAccount = false } = {}) {
   const root = parseHtml(html);
+  /* con iCloud non ci sono account da gestire: via accesso, uscita ed elenco degli account */
+  if (dropAccount) {
+    for (const n of root.find(n => /^(syin|syout)$/.test(n.attrs['data-a'] || ''))) n.parent.childNodes.splice(n.parent.childNodes.indexOf(n), 1);
+    for (const n of root.find(n => n.tag === 'b' && label(n) === 'Account su questo telefono')) { const box = n.parent; if (box.parent) box.parent.childNodes.splice(box.parent.childNodes.indexOf(box), 1); }
+  }
   /* l'intestazione della partita diventa la barra nativa (punteggio, «Partite», aiuto, modalità campo) */
   if (dropHeader) for (const h of root.find(n => cls(n).includes('hdr'))) h.parent.childNodes.splice(h.parent.childNodes.indexOf(h), 1);
   const modals = root.find(n => cls(n).includes('modal'));

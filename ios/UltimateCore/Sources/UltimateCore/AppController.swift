@@ -49,6 +49,8 @@ public final class AppController {
     private var running = false
     private var cancelTimer: (() -> Void)?
     private var reloadRequested = false
+    /// Cambia a ogni riavvio del motore: le risposte chieste da quello di prima non vanno date a quello nuovo.
+    private var generation = 0
 
     /// - Parameter allowedHosts: oltre al servizio meteo, il solo server a cui l'app può collegarsi (quello di sincronizzazione).
     public init(platform: PlatformServices, allowedHosts: Set<String>, makeEngine: @escaping () throws -> Engine) throws {
@@ -59,6 +61,18 @@ public final class AppController {
     }
 
     public func start() { perform { _ in } }
+
+    /// Riavvia il motore sugli stessi dati (per esempio quando cambia l'account iCloud).
+    public func restart() {
+        reloadRequested = true
+        perform { _ in }
+    }
+
+    /// Consegna una risposta al motore che l'ha chiesta, se è ancora quello.
+    private func reply(_ asked: Int, _ command: @escaping (Engine) throws -> Void) {
+        guard asked == generation else { return }
+        perform(command)
+    }
 
     /// Esegue un comando sul motore. Se arriva mentre se ne sta gestendo un altro, si mette in coda.
     public func perform(_ command: @escaping (Engine) throws -> Void) {
@@ -96,6 +110,7 @@ public final class AppController {
         do {
             try engine.flush()
             engine = try makeEngine()
+            generation += 1
             handleEvents()
         } catch { platform?.log("riavvio del motore non riuscito: \(error)") }
     }
@@ -118,6 +133,7 @@ public final class AppController {
 
     private func handle(_ event: EngineEvent) {
         guard let platform else { return }
+        let asked = generation
         switch event.type {
         case .changed: break
         case .toast: platform.showToast(event.message ?? "", canUndo: event.undo ?? false, isError: event.error ?? false)
@@ -125,7 +141,7 @@ public final class AppController {
         case .haptic: platform.haptic(event.kind)
         case .share:
             let id = event.id ?? 0
-            platform.share(event.files ?? []) { [weak self] completed in self?.perform { try $0.shareDone(id, completed: completed) } }
+            platform.share(event.files ?? []) { [weak self] completed in self?.reply(asked) { try $0.shareDone(id, completed: completed) } }
         case .download:
             if let name = event.name, let b64 = event.b64 {
                 platform.share([EngineEvent.SharedFile(name: name, mime: event.mime ?? "application/octet-stream", b64: b64)]) { _ in }
@@ -134,17 +150,17 @@ public final class AppController {
         case .fetch: fetch(event)
         case .geolocate:
             let id = event.id ?? 0
-            platform.locate { [weak self] latitude, longitude in self?.perform { try $0.locationDone(id, latitude: latitude, longitude: longitude) } }
+            platform.locate { [weak self] latitude, longitude in self?.reply(asked) { try $0.locationDone(id, latitude: latitude, longitude: longitude) } }
         case .pickFile:
             platform.pickFiles { [weak self] files in
                 guard !files.isEmpty else { return }
-                self?.perform { try $0.importFiles(files) }
+                self?.reply(asked) { try $0.importFiles(files) }
             }
         case .pickPhoto:
             guard let player = event.player else { break }
             platform.pickPhoto { [weak self] dataURL in
                 guard let dataURL else { return }
-                self?.perform { try $0.setPhoto(player: player, jpegDataURL: dataURL) }
+                self?.reply(asked) { try $0.setPhoto(player: player, jpegDataURL: dataURL) }
             }
         case .reload: reloadRequested = true
         case .error: platform.log(event.message ?? "errore del motore")
@@ -159,8 +175,9 @@ public final class AppController {
             return
         }
         let request = HTTPRequest(url: url, method: event.method ?? "GET", headers: event.headers ?? [:], body: event.body.map { Data($0.utf8) })
+        let asked = generation
         platform?.fetch(request) { [weak self] response in
-            self?.perform { engine in
+            self?.reply(asked) { engine in
                 if let response { try engine.fetchDone(id, status: response.status, body: response.body) }
                 else { try engine.fetchFailed(id) }
             }

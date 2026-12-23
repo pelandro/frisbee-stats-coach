@@ -2,7 +2,10 @@ import XCTest
 @testable import UltimateCore
 
 @MainActor
-private final class FakePlatform: PlatformServices {
+final class FakePlatform: PlatformServices {
+    /// Se c'è, le richieste all'indirizzo iCloud vanno al ponte, come nell'app.
+    var cloud: CloudGateway?
+    var pending = 0
     var toasts: [String] = [], logs: [String] = [], copied: [String] = []
     var shared: [[EngineEvent.SharedFile]] = [], requests: [HTTPRequest] = []
     var timers: [Int: @MainActor () -> Void] = [:]
@@ -14,7 +17,16 @@ private final class FakePlatform: PlatformServices {
     func haptic(_ kind: String?) {}
     func share(_ files: [EngineEvent.SharedFile], completion: @escaping @MainActor (Bool) -> Void) { shared.append(files); completion(true) }
     func copy(_ text: String) { copied.append(text) }
-    func fetch(_ request: HTTPRequest, completion: @escaping @MainActor (HTTPResponse?) -> Void) { requests.append(request); completion(response(request)) }
+    func fetch(_ request: HTTPRequest, completion: @escaping @MainActor (HTTPResponse?) -> Void) {
+        requests.append(request)
+        guard let cloud, request.url.host == CloudGateway.host else { completion(response(request)); return }
+        pending += 1
+        Task { @MainActor in
+            let result = await cloud.handle(request)
+            self.pending -= 1
+            completion(result)
+        }
+    }
     func locate(completion: @escaping @MainActor (Double?, Double?) -> Void) { completion(nil, nil) }
     var files: [(name: String, mime: String, data: Data)] = []
     func pickFiles(completion: @escaping @MainActor ([(name: String, mime: String, data: Data)]) -> Void) { completion(files) }

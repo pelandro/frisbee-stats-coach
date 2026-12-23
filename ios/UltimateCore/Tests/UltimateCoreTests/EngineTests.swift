@@ -87,9 +87,8 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(try engine.query("state", as: Sys.self).SYS.localOk, false)
     }
 
-    func testServizioOnlineDellaPWA() throws {
+    func testSenzaICloudNessunServizioOnline() throws {
         XCTAssertEqual(try Engine(store: MemoryStore()).syncHost(), "")
-        let host = try Engine(store: MemoryStore(), configuration: .init(useAppSync: true)).syncHost()
-        XCTAssertTrue(host.hasSuffix(".supabase.co"), host)
+        XCTAssertEqual(try Engine(store: MemoryStore(), configuration: .init(cloudUser: "apple-1")).syncHost(), CloudGateway.host)
     }
 }

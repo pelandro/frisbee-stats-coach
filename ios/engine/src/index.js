@@ -1,7 +1,6 @@
 /* Punto di ingresso del motore iOS: la logica della PWA (app/js, unica fonte) + l'ambiente minimo (env.js) + l'interfaccia per il nativo (bridge.js).
    L'ordine degli import dei moduli dell'app è quello di app/js/main.js (lo controlla test/engine.test.mjs). */
 import './env.js';
-import '../../../app/sync-config.js';   // stesso servizio online della PWA (si usa solo se l'app iOS lo chiede)
 import '../../../app/js/00a-stato.js';
 import '../../../app/js/00-piattaforma-file.js';
 import '../../../app/js/01-util.js';

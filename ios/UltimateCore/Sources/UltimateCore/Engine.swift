@@ -6,15 +6,16 @@ public final class Engine {
     private let runtime: JSRuntime
 
     public struct Configuration {
+        /// L'identificativo dell'account iCloud: se c'è, i dati si sincronizzano fra i dispositivi (vedi `CloudGateway`).
+        public var cloudUser: String?
+        /// Un servizio online diverso, solo per le prove.
         public var syncURL: String?
         public var syncKey: String?
-        /// Usa il servizio di sincronizzazione configurato per la PWA (`app/sync-config.js`, incluso nel motore).
-        public var useAppSync = false
         public var reduceMotion = false
         public var version: String?
         public var build: String?
-        public init(syncURL: String? = nil, syncKey: String? = nil, useAppSync: Bool = false, reduceMotion: Bool = false, version: String? = nil, build: String? = nil) {
-            self.useAppSync = useAppSync; self.syncURL = syncURL; self.syncKey = syncKey; self.reduceMotion = reduceMotion; self.version = version; self.build = build
+        public init(cloudUser: String? = nil, syncURL: String? = nil, syncKey: String? = nil, reduceMotion: Bool = false, version: String? = nil, build: String? = nil) {
+            self.cloudUser = cloudUser; self.syncURL = syncURL; self.syncKey = syncKey; self.reduceMotion = reduceMotion; self.version = version; self.build = build
         }
     }
 
@@ -26,7 +27,7 @@ public final class Engine {
     public init(store: KeyValueStore, configuration: Configuration = Configuration(), script: String? = nil) throws {
         runtime = try JSRuntime(script: try script ?? Self.bundledScript(), store: store)
         var args: [String: Any] = ["reduceMotion": configuration.reduceMotion]
-        if configuration.useAppSync { args["sync"] = "app" }
+        if let user = configuration.cloudUser { args["cloud"] = ["user": user] }
         else if let url = configuration.syncURL, let key = configuration.syncKey { args["sync"] = ["url": url, "key": key] }
         if let v = configuration.version { args["version"] = v }
         if let b = configuration.build { args["build"] = b }

@@ -114,3 +114,14 @@ export function live() {
   }
   return out;
 }
+
+/* la partita in corso ridotta a ciò che sta sul blocco schermo (punteggio, meta, disco). null se non ce n'è
+   una toccata nelle ultime 8 ore: una partita lasciata aperta da giorni non riappare. */
+export function activity(g) {
+  if (!g || g.tend || Date.now() - Math.max(g.u || 0, g.t0 || 0, (g.cur && g.cur.t0) || 0) > 8 * 3600e3) return null;
+  const [us, them] = score(g), c = g.cur;
+  const where = !c ? 'Scegli la linea' : locked(c) ? 'Pull' : poss(c) ? 'Disco nostro' : 'Disco avversario';
+  return { id: g.id, name: g.name, us, them,
+    status: 'Meta ' + (g.points.length + 1) + (c ? ' · ' + (c.type === 'D' ? 'Difesa' : 'Attacco') : ''),
+    possession: where, startedAt: g.t0 || null, pointStartedAt: c && c.t0 ? c.t0 : null };
+}

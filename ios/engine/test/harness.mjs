@@ -8,7 +8,7 @@ import { parseHtml } from '../src/minidom.js';
 export const T0 = Date.parse('2026-10-20T10:00:00+02:00');
 let code = null;
 
-export async function createEngine({ seed = null, seedRaw = null, seedLegacy = null, storageFails = false, sync = null, onFetch = null, onGeo = null, store: keptStore = null, clock = 10000, fixed = T0, idb = true } = {}) {
+export async function createEngine({ seed = null, seedRaw = null, seedLegacy = null, storageFails = false, sync = null, cloud = null, onFetch = null, onGeo = null, store: keptStore = null, clock = 10000, fixed = T0, idb = true } = {}) {
   code = code || await bundle();
   const store = keptStore || new Map();
   if (seed) store.set('ult-stats2', JSON.stringify(seed));
@@ -87,7 +87,7 @@ export async function createEngine({ seed = null, seedRaw = null, seedLegacy = n
   h.setTime = t => ctx.__setNow(t);
   h.snap = async () => {};                                       // non c'è una pagina da fotografare
   h.quiet = async () => h.drain();
-  h.call('boot', { sync, width: 390, height: 844 });
+  h.call('boot', { sync, cloud, width: 390, height: 844 });
   await h.drain();
   await h.tick(200);
   return h;
