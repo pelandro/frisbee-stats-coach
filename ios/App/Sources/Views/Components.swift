@@ -48,7 +48,7 @@ struct ActionButton: View {
     }
 
     private var labels: some View {
-        VStack(alignment: look == .chip ? .center : .leading, spacing: 2) {
+        VStack(alignment: .center, spacing: 2) {
             Text(item.label)
                 .font(look == .big ? .title3.weight(.semibold) : .body.weight(filled ? .semibold : .regular))
                 .foregroundStyle(item.destructive == true ? Color.red : Color.primary)
@@ -57,7 +57,7 @@ struct ActionButton: View {
                 .lineLimit(item.label.contains(" ") ? nil : 1)
                 .minimumScaleFactor(0.7)
             if let detail = item.detail {
-                Text(detail).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                Text(detail).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
         }
     }

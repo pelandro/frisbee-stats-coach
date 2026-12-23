@@ -1,6 +1,6 @@
 # App iOS · Matrice di parità
 
-**Legenda.** *Logica*: provata eseguendo il motore dell'app (JavaScript) o il nucleo Swift. *Schermo*: l'interfaccia compila con Xcode 27, ma nel simulatore sono state viste solo la schermata di benvenuto e Squadra; il resto è «da verificare».
+**Legenda.** *Logica*: provata eseguendo il motore dell'app (JavaScript) o il nucleo Swift. *Schermo*: nel simulatore iPhone sono stati percorsi e fotografati benvenuto, Squadra, nuova partita, linea, meta, marcatore, Impostazioni e statistiche generali; le funzioni non toccate da quel percorso restano «da verificare».
 
 | Funzione (PWA: presente) | In iOS | Differenze | Prova della logica | Schermo | Aperto |
 |---|---|---|---|---|---|
@@ -33,7 +33,7 @@
 ## Solo nell'app iOS
 | Funzione | Stato |
 |---|---|
-| Punteggio sul blocco schermo e Dynamic Island | compilata, mai vista |
+| Punteggio sul blocco schermo e Dynamic Island | avviata nel simulatore, aspetto mai visto |
 | Blocco con Face ID / Touch ID | compilato, mai provato |
 | Promemoria «partita aperta» | compilato, mai provato |
 
