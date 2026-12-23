@@ -145,7 +145,7 @@ const api = {
       /* preferenze di questo dispositivo che l'interfaccia nativa deve rispettare (stessa regola di 31c per lo schermo acceso) */
       keepAwake: !!(g && !g.tend && !S.nwk), reducedEffects: !!S.fxr, highContrast: !!S.hic, textSize: S.tz === 1 || S.tz === 2 ? S.tz : 0,
       /* la partita in corso, ovunque si sia: serve al punteggio sul blocco schermo e al promemoria */
-      activity: activity(livG()[0] || null)
+      activity: activity(g, livG())
     };
     return cloudOn() ? cloudView(view) : view;
   },

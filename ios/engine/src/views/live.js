@@ -117,8 +117,12 @@ export function live() {
 
 /* la partita in corso ridotta a ciò che sta sul blocco schermo (punteggio, meta, disco). null se non ce n'è
    una toccata nelle ultime 8 ore: una partita lasciata aperta da giorni non riappare. */
-export function activity(g) {
-  if (!g || g.tend || Date.now() - Math.max(g.u || 0, g.t0 || 0, (g.cur && g.cur.t0) || 0) > 8 * 3600e3) return null;
+export function activity(open, others) {
+  /* la partita aperta, se è iniziata; altrimenti quella toccata per ultima (non la creata per ultima) */
+  const touched = x => Math.max(x.u || 0, x.t0 || 0, (x.cur && x.cur.t0) || 0);
+  const started = x => x && !x.tend && (x.t0 || x.cur || x.points.length);
+  const g = started(open) ? open : [...others].sort((a, b) => touched(b) - touched(a))[0];
+  if (!g || Date.now() - touched(g) > 8 * 3600e3) return null;
   const [us, them] = score(g), c = g.cur;
   const where = !c ? 'Scegli la linea' : locked(c) ? 'Pull' : poss(c) ? 'Disco nostro' : 'Disco avversario';
   return { id: g.id, name: g.name, us, them,

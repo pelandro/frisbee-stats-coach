@@ -153,3 +153,26 @@ test('unione non riuscita a metà: nessuna domanda bloccata, si riprova al giro 
   await resync(b);
   assert.deepEqual(await names(b), ['Anna', 'Bruno']);
 });
+
+test('con due partite in corso il blocco schermo segue quella che si sta usando', async () => {
+  const h = await createEngine();
+  await addPlayers(h, ['Anna', 'Bruno', 'Carla', 'Dario', 'Elena', 'Fabio', 'Giulia']);
+  const play = async () => {
+    await h.act('tab', 'home'); await h.act('newg'); await h.act('nfm', 'grass'); await h.act('nfc'); await h.act('typ', 'O');
+    for (const id of await h.ids()) await h.act('tog', id);
+    await h.act('start');
+    return (await h.state()).gid;
+  };
+  const first = await play();
+  await h.act('back');
+  h.setTime(T0 + 3600e3);
+  const second = await play();
+  await h.act('back');
+  assert.equal(h.call('view').activity.id, second);
+  await h.act('opg', first);
+  assert.equal(h.call('view').activity.id, first, 'quella aperta');
+  h.setTime(T0 + 2 * 3600e3);
+  await h.act('tmo', 'us');   // un'azione che si salva subito
+  await h.act('back');
+  assert.equal(h.call('view').activity.id, first, 'quella toccata per ultima');
+});

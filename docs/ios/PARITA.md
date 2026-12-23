@@ -1,6 +1,6 @@
 # App iOS · Matrice di parità
 
-**Legenda.** *Logica*: provata eseguendo il motore dell'app (JavaScript) o il nucleo Swift. *Schermo*: l'interfaccia SwiftUI **non è mai stata compilata né vista**: in questa colonna è tutto «da verificare».
+**Legenda.** *Logica*: provata eseguendo il motore dell'app (JavaScript) o il nucleo Swift. *Schermo*: l'interfaccia compila con Xcode 27, ma nel simulatore sono state viste solo la schermata di benvenuto e Squadra; il resto è «da verificare».
 
 | Funzione (PWA: presente) | In iOS | Differenze | Prova della logica | Schermo | Aperto |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@
 | Salvataggio, riavvio, archivio rovinato, spazio pieno | file | | prove del motore e Swift | su dispositivo da verificare | |
 | Copie automatiche e recupero | file al posto di IndexedDB | | prova del motore (in PWA: s9) | da verificare | |
 | Archivio compresso, formato vecchio, versione più recente | invariati | | parità s6; prove del motore (in PWA: s15, s23) | — | s15 non rigiocata in iOS |
-| Sincronizzazione e conflitti | invariata | niente in background | prova del motore con servizio finto (in PWA: s11, s18) | da verificare | **servizio reale non raggiungibile** |
+| Sincronizzazione e conflitti | **iCloud** al posto di Supabase, senza accesso | più account sullo stesso telefono: non serve; niente in background | prove con iCloud finto (motore e Swift) | da verificare | **CloudKit vero mai provato** |
 | Vento dal meteo | posizione di iOS | permesso di sistema | parità s21 | da verificare | |
 | Vibrazioni | Haptic Engine | | eventi emessi | da verificare | |
 | Schermo sempre acceso | `isIdleTimerDisabled` | | dato dalla vista | da verificare | |
@@ -29,5 +29,12 @@
 | Effetto vetro regolabile | **assente** | materiali di iOS (Liquid Glass automatico con SDK 26) | — | — | scelta voluta |
 | Barra «premi e trascina», scorciatoie da tastiera | **assenti** | barra di schede di iOS | — | — | |
 | Installazione/aggiornamento PWA | **assente** | App Store / TestFlight | — | — | |
+
+## Solo nell'app iOS
+| Funzione | Stato |
+|---|---|
+| Punteggio sul blocco schermo e Dynamic Island | compilata, mai vista |
+| Blocco con Face ID / Touch ID | compilato, mai provato |
+| Promemoria «partita aperta» | compilato, mai provato |
 
 **Parità con la PWA in Chromium:** 16 scenari identici, 0 diversi, 6 non rigiocabili (s9, s10, s11, s15, s22, s23: manipolano la pagina dall'interno).

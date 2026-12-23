@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UltimateCore
 
 struct RootView: View {
