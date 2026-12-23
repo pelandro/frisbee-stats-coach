@@ -1,0 +1,49 @@
+# Il progetto Xcode si genera da questo file con XcodeGen (`brew install xcodegen && xcodegen generate`): vedi docs/ios/COMPILARE.md.
+name: FrisbeeStats
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: it
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+packages:
+  FrisbeeCore:
+    path: FrisbeeCore
+targets:
+  FrisbeeStats:
+    type: application
+    platform: iOS
+    sources:
+      - App/Sources
+      - App/Resources
+    dependencies:
+      - package: FrisbeeCore
+    scheme: {}
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Frisbee Stats
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: it
+        UILaunchScreen: {}
+        NSLocationWhenInUseUsageDescription: Serve solo quando tocchi il tasto del vento. La posizione, arrotondata a circa 10 km, viene inviata al servizio meteo Open-Meteo.
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: it.frisbeestats.app   # da sostituire con il tuo identificativo
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

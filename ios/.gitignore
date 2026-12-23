@@ -4,3 +4,4 @@ node_modules/
 *.xcodeproj/
 DerivedData/
 build/
+App/Info.plist

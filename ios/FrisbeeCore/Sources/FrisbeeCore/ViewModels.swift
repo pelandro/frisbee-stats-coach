@@ -25,6 +25,9 @@ public struct GameHeader: Decodable, Equatable {
     public let them: Int
     public let info: [String]
     public let status: String
+    public init(name: String, us: Int, them: Int, info: [String], status: String) {
+        self.name = name; self.us = us; self.them = them; self.info = info; self.status = status
+    }
 }
 
 /// Un'azione della PWA, pronta per diventare un tasto.
@@ -55,13 +58,13 @@ public struct Modal: Decodable, Equatable {
     public let blocks: [Block]
 }
 
-public struct TableCell: Decodable, Equatable {
+public struct BlockCell: Decodable, Equatable {
     public let s: String
     public let action: ActionItem?
 }
-public struct TableRow: Decodable, Equatable {
+public struct BlockRow: Decodable, Equatable {
     public let head: Bool
-    public let cells: [TableCell]
+    public let cells: [BlockCell]
     public let action: ActionItem?
 }
 public struct FieldBlock: Decodable, Equatable {
@@ -77,7 +80,7 @@ public indirect enum Block: Decodable, Equatable {
     case text(String)
     case buttons(style: String, items: [ActionItem])
     case field(FieldBlock)
-    case table([TableRow])
+    case table([BlockRow])
     case card([Block])
     case drawing(Drawing)
 
@@ -90,7 +93,7 @@ public indirect enum Block: Decodable, Equatable {
         case "text": self = .text(try c.decode(String.self, forKey: .s))
         case "buttons": self = .buttons(style: try c.decode(String.self, forKey: .style), items: try c.decode([ActionItem].self, forKey: .items))
         case "field": self = .field(try FieldBlock(from: decoder))
-        case "table": self = .table(try c.decode([TableRow].self, forKey: .rows))
+        case "table": self = .table(try c.decode([BlockRow].self, forKey: .rows))
         case "card": self = .card(try c.decode([Block].self, forKey: .blocks))
         case "drawing": self = .drawing(try Drawing(from: decoder))
         case let other: throw DecodingError.dataCorruptedError(forKey: .t, in: c, debugDescription: "blocco sconosciuto: \(other)")
