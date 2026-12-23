@@ -14,7 +14,6 @@ import { fmtLabel } from '../../../../app/js/01a-formati.js';
 import { trkLive } from '../../../../app/js/05a-avanzata-stato.js';
 import { cnt } from '../../../../app/js/39-gestori-input.js';
 import { trkCard } from '../../../../app/js/33a-avanzata-campo.js';
-import { liveField } from './field.js';
 import { parseHtml } from '../minidom.js';
 import { blocksOf } from './document.js';
 
@@ -67,7 +66,7 @@ function point(g) {
   const inj = evs(c, 'inj').map(e => e.o);
   return {
     number: i + 1, type: typ(c), possession: lock ? 'pull' : hp ? 'us' : 'them', turnovers: evs(c, 'to').length,
-    advanced: !!trkLive(g), field: trkLive(g) ? liveField(g) : null, panel: trkLive(g) ? blocksOf(trkCard(g)) : [],
+    advanced: !!trkLive(g), panel: trkLive(g) ? blocksOf(trkCard(g)) : [],
     zone: c.type === 'O' ? 'Difesa avversaria' : 'La nostra difesa', zoneButtons: [btn('Uomo', 'zone', { v: 'm', on: !c.z }), btn('Zona', 'zone', { v: 'z', on: !!c.z })],
     pull: lock ? btn('Registra pull', 'pull', { primary: true }) : null,
     main: [gated('Goal', 'goal', wP, { primary: true }), gated('Turnover', 'to', wP), gated('Difesa', 'def', wDef), gated('Meta subita', 'them', wDef)],

@@ -14,6 +14,22 @@ final class ViewModelTests: XCTestCase {
         }
     }
 
+    private func drawings(_ blocks: [Block]) -> [Drawing] {
+        blocks.flatMap { block -> [Drawing] in
+            switch block {
+            case .drawing(let d): return [d]
+            case .card(let inner): return self.drawings(inner)
+            default: return []
+            }
+        }
+    }
+
+    func testLetturaDeiTracciati() {
+        XCTAssertEqual(PathCommand.parse("M 1 2 L 3 4 Z"), [.move(1, 2), .line(3, 4), .close])
+        XCTAssertEqual(PathCommand.parse("M 0 0 C 1 1 2 2 3 3 Q 4 4 5 5"), [.move(0, 0), .curve(1, 1, 2, 2, 3, 3), .quad(4, 4, 5, 5)])
+        XCTAssertEqual(PathCommand.parse("M 1"), [])
+    }
+
     func testDallaPrimaAperturaAllaFineDellaPartita() throws {
         let engine = try Engine(store: MemoryStore())
         var view = try engine.snapshot()
@@ -63,7 +79,11 @@ final class ViewModelTests: XCTestCase {
         XCTAssertEqual(view.live?.us, 1)
         XCTAssertFalse(try XCTUnwrap(view.live?.recap).isEmpty)
         try engine.act("tab", "stats")
-        XCTAssertFalse(try engine.snapshot().blocks.isEmpty)
+        let drawings = drawings(try engine.snapshot().blocks)
+        XCTAssertFalse(drawings.isEmpty, "il grafico dell'andamento deve arrivare come disegno")
+        for op in drawings.flatMap(\.ops) where op.k == "shape" {
+            XCTAssertFalse(PathCommand.parse(op.d ?? "").isEmpty, op.d ?? "")
+        }
         try engine.act("tab", "game")
         try engine.act("endg")
         XCTAssertNotNil(try engine.snapshot().modal)

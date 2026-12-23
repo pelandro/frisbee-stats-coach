@@ -105,14 +105,15 @@ test('registrazione avanzata: campo come dati, tocco per frazioni, stesse azioni
   for (const id of I.slice(0, 7)) await h.act('tog', id);
   await h.act('typ', 'O'); await h.act('start'); await h.tick(1000);
   let v = check(h, 'campo vuoto');
-  assert.ok(v.live.point.advanced && v.live.point.field, 'c\'è il campo');
+  const pitch = () => v.live.point.panel.flatMap(b => (b.t === 'card' ? b.blocks : [b])).find(b => b.t === 'drawing');
+  assert.ok(v.live.point.advanced && pitch().tap === 'av_f', 'c\'è il campo, toccabile');
   await h.field(0.3, 0.5); await h.act('av_p', I[0]); v = check(h, 'primo portatore');
+  const before = pitch().ops.length;
   await h.field(0.6, 0.4); v = check(h, 'mirino');
-  const t = v.live.point.field.target;
-  assert.ok(Math.abs(t.x - 0.6) < 0.002 && Math.abs(t.y - 0.4) < 0.002, 'il mirino torna dove si è toccato: ' + JSON.stringify(t));
+  assert.ok(pitch().ops.length > before, 'compare il mirino');
   await h.act('av_p', I[1]); v = check(h, 'dopo il passaggio');
   assert.equal((await h.state()).games[0].cur.events.filter(e => e.t === 'ps').length, 1);
-  assert.equal(v.live.point.field.passes.length, 1);
+  assert.ok(pitch().ops.some(o => o.stroke === '#ffffff' && o.width === 0.6), 'il passaggio è disegnato');
   assert.deepEqual(h.errors, []);
 });
 

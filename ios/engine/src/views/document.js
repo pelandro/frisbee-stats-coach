@@ -3,18 +3,28 @@
    È usata per le schermate che non hanno ancora una vista nativa su misura: così ogni funzione resta raggiungibile
    e le azioni (data-a / data-v) sono per costruzione le stesse della PWA. */
 import { parseHtml } from '../minidom.js';
+import { drawing, isDrawing } from './drawing.js';
 
 const INLINE = new Set(['#text', 'b', 'span', 'small', 'i', 'strong', 'em', 'br', 'sup', 'sub', 'u', 'a']);
 const cls = n => (n.attrs && n.attrs.class ? n.attrs.class.split(/\s+/) : []);
 const squash = s => s.replace(/\s+/g, ' ').trim();
 /* il testo di un nodo, con uno spazio fra i pezzi che a schermo stanno su righe o colonne diverse */
-const textOf = n => (n.tag === '#text' ? n.text : n.tag === 'br' ? '\n' : n.tag === 'svg' ? '' : n.childNodes.map(textOf).join(n.childNodes.some(c => c.tag === 'div') ? ' ' : ''));
+const textOf = n => (n.tag === '#text' ? n.text : n.tag === 'br' ? '\n' : n.tag === 'svg' ? '' : n.childNodes.map((c, i) => (i && c.tag !== '#text' && n.childNodes[i - 1].tag !== '#text' ? ' ' : '') + textOf(c)).join(''));
 const label = n => squash(textOf(n));
 const hasControls = n => n.childNodes.some(c => c.tag === 'button' || c.tag === 'input' || c.tag === 'textarea' || c.tag === 'table' || (c.tag !== '#text' && hasControls(c)));
 
 export function action(n) {
   const a = n.attrs, c = cls(n);
   const out = { a: a['data-a'], label: label(n) || a['aria-label'] || '' };
+  /* titolo e spiegazione sotto, come nei tasti grandi della PWA */
+  const parts = n.childNodes.filter(x => !(x.tag === '#text' && !x.text.trim()) && x.tag !== 'br' && x.tag !== 'svg');
+  if (parts.length > 1 && parts[0].tag === 'b' && parts.slice(1).every(x => cls(x).includes('mu') || x.tag === 'small' || x.tag === 'span')) { out.label = label(parts[0]); out.detail = squash(parts.slice(1).map(textOf).join(' ')); }
+  /* la foto del giocatore dentro il tasto */
+  const img = n.find(x => x.tag === 'img' && /^data:image\//.test(x.attrs.src || ''))[0];
+  if (img) out.image = img.attrs.src;
+  /* un tasto che è solo un'icona o un'iniziale prende la sua descrizione */
+  if (a['aria-label'] && (out.label.length <= 1 || /^(swpa)$/.test(a.class || ''))) out.label = a['aria-label'];
+  if (a.role === 'switch') { out.toggle = true; out.on = a['aria-checked'] === 'true'; out.label = a['aria-label'] || out.label; }
   if (a['data-v'] !== undefined) out.v = a['data-v'];
   if (a['data-i'] !== undefined) out.i = +a['data-i'];
   if (a['data-r'] !== undefined) out.r = a['data-r'];
@@ -32,10 +42,14 @@ function walk(node, out) {
   let inline = [];
   const flush = () => { const s = squash(inline.join('')); inline = []; if (s) out.push({ t: 'text', s }); };
   for (const n of node.childNodes) {
+    if (isDrawing(n)) { flush(); const d = drawing(n); if (d) out.push(d); continue; }
     if (n.tag === 'svg' || n.tag === 'script' || n.tag === 'style' || (n.attrs && n.attrs.hidden !== undefined)) continue;
+    if (n.tag === 'div' && n.find(x => x.attrs.id === 'glassr').length && !cls(n).includes('card')) continue;
+    /* l'effetto vetro riguarda solo la pagina web: in SwiftUI i materiali sono quelli di iOS */
+    if (cls(n).includes('card') && n.find(x => x.attrs.id === 'glassr').length) continue;
     if (INLINE.has(n.tag) && !(n.tag !== '#text' && hasControls(n))) { inline.push(n.tag === 'br' ? ' ' : textOf(n)); continue; }
     flush();
-    if (n.tag === 'button') { if (n.attrs['data-a']) out.push({ t: 'buttons', style: 'stack', items: [action(n)] }); }
+    if (n.tag === 'button') { if (n.attrs['data-a'] && n.attrs['data-a'] !== 'swo') out.push({ t: 'buttons', style: 'stack', items: [action(n)] }); }
     else if (n.tag === 'input' || n.tag === 'textarea' || n.tag === 'select') {
       const a = n.attrs;
       if (a.type === 'file' || a.type === 'hidden') continue;
