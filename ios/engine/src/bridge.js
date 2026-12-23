@@ -130,7 +130,7 @@ const api = {
     const homeForm = !g && S.tab === 'home' && (OPEN.evnew || S.evId);
     const name = UI.PLY || S.nf || UI.ED !== null || homeForm ? 'document' : g ? (S.tab === 'stats' || g.tend ? 'document' : 'live') : S.tab === 'home' ? 'home' : 'document';
     const inGame = !!(g && !UI.PLY && !S.nf);
-    const screen = screenBlocks(screenHtml(false), { dropHeader: inGame, dropAccount: cloudOn() });
+    const screen = screenBlocks(screenHtml(false), { dropHeader: inGame, dropAccount: cloudOn(), dropRetry: !cloudOn() });
     if (UI.REP) screen.modal = { title: 'Riassunto', dismiss: 'repx', blocks: blocksOf(repHtml()) };
     if (cloudLinking() && UI.SHEET && UI.SHEET.k === 'sylink') screen.modal = null;
     /* i campi mostrano ciò che è stato scritto e non ancora usato (bozze), come la PWA dopo un ridisegno */

@@ -17,8 +17,15 @@ export function action(n) {
   const a = n.attrs, c = cls(n);
   const out = { a: a['data-a'], label: label(n) || a['aria-label'] || '' };
   /* titolo e spiegazione sotto, come nei tasti grandi della PWA */
-  const parts = n.childNodes.filter(x => !(x.tag === '#text' && !x.text.trim()) && x.tag !== 'br' && x.tag !== 'svg');
-  if (parts.length > 1 && parts[0].tag === 'b' && parts.slice(1).every(x => cls(x).includes('mu') || x.tag === 'small' || x.tag === 'span')) { out.label = label(parts[0]); out.detail = squash(parts.slice(1).map(textOf).join(' ')); }
+  const meaningful = node => node.childNodes.filter(x => !(x.tag === '#text' && !x.text.trim()) && x.tag !== 'br' && x.tag !== 'svg');
+  let parts = meaningful(n);
+  /* le righe d'elenco (icona, `.lic`, freccia) e i titoli che si aprono hanno il testo dentro un contenitore */
+  const inner = parts.find(x => x.tag !== '#text' && cls(x).includes('lic')) || (parts.length === 1 && parts[0].tag === 'span' ? parts[0] : null);
+  if (inner) parts = meaningful(inner);
+  const titled = parts.length > 1 && (
+    (parts[0].tag === 'b' && parts.slice(1).every(x => cls(x).includes('mu') || x.tag === 'small' || x.tag === 'span')) ||
+    (parts[0].tag === '#text' && parts.slice(1).every(x => x.tag === 'small')));
+  if (titled) { out.label = label(parts[0]); out.detail = squash(parts.slice(1).map(textOf).join(' ')); }
   /* la foto del giocatore dentro il tasto */
   const img = n.find(x => x.tag === 'img' && /^data:image\//.test(x.attrs.src || ''))[0];
   if (img) out.image = img.attrs.src;
@@ -100,13 +107,15 @@ function walk(node, out) {
 export const blocksOf = html => walk(parseHtml(html), []);
 
 /* schermata intera: la pagina, più il pannello aperto (selettore, conferma, foglio, report) se c'è */
-export function screenBlocks(html, { dropHeader = false, dropAccount = false } = {}) {
+export function screenBlocks(html, { dropHeader = false, dropAccount = false, dropRetry = false } = {}) {
   const root = parseHtml(html);
   /* con iCloud non ci sono account da gestire: via accesso, uscita ed elenco degli account */
   if (dropAccount) {
     for (const n of root.find(n => /^(syin|syout)$/.test(n.attrs['data-a'] || ''))) n.parent.childNodes.splice(n.parent.childNodes.indexOf(n), 1);
     for (const n of root.find(n => n.tag === 'b' && label(n) === 'Account su questo telefono')) { const box = n.parent; if (box.parent) box.parent.childNodes.splice(box.parent.childNodes.indexOf(box), 1); }
   }
+  /* senza iCloud non c'è nessun servizio online da riprovare */
+  if (dropRetry) for (const n of root.find(n => n.attrs['data-a'] === 'retrydb')) n.parent.childNodes.splice(n.parent.childNodes.indexOf(n), 1);
   /* l'intestazione della partita diventa la barra nativa (punteggio, «Partite», aiuto, modalità campo) */
   if (dropHeader) for (const h of root.find(n => cls(n).includes('hdr'))) h.parent.childNodes.splice(h.parent.childNodes.indexOf(h), 1);
   const modals = root.find(n => cls(n).includes('modal'));

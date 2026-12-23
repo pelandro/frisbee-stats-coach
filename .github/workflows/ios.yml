@@ -80,6 +80,8 @@ jobs:
             tee /tmp/shots/percorso.log |
             grep --line-buffered -E 't = +[0-9.]+s|Test Case|error:|TEST |Failing|ScreensUITests'
           rc=${PIPESTATUS[0]}
+          perl -e 'alarm shift; exec @ARGV' 90 xcrun simctl spawn "$DEVICE" log show --last 20m --style compact \
+            --predicate 'subsystem == "it.ultimatestats"' > /tmp/shots/registro-app.txt 2>&1
           if [ "$rc" != 0 ]; then
             report=$( { echo "uscita $rc"
                         grep -E 'error:|XCTAssert|Test Case|TEST ' /tmp/shots/percorso.log | head -12

@@ -72,6 +72,9 @@ final class ScreensUITests: XCTestCase {
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 2)
         shot("08-fuori-dall-app")
+        // che cosa c'è sulla schermata Home (compresa l'eventuale Dynamic Island), per la diagnosi
+        let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        try? home.debugDescription.write(to: folder.appendingPathComponent("schermata-home.txt"), atomically: true, encoding: .utf8)
         app.activate()
 
         tap(button("Partite"))

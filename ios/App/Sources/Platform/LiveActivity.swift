@@ -1,5 +1,6 @@
 import ActivityKit
 import Foundation
+import os
 import UltimateCore
 
 /// Il punteggio sul blocco schermo (e nella Dynamic Island) mentre una partita è in corso.
@@ -10,6 +11,8 @@ final class LiveActivityController {
     /// La partita per cui l'attività è già stata avviata: se l'utente la toglie dal blocco schermo non ricompare.
     private var startedFor: String?
     private var work: Task<Void, Never>?
+    /// Nel registro di sistema: solo l'esito, mai nomi o punteggi.
+    private static let log = Logger(subsystem: "it.ultimatestats", category: "liveactivity")
 
     func update(_ game: GameActivity?, force: Bool = false) {
         guard force || game != last else { return }
@@ -36,9 +39,19 @@ final class LiveActivityController {
         if let activity = running.first(where: { $0.attributes.gameID == game.id }) {
             startedFor = game.id
             await activity.update(content)
-        } else if startedFor != game.id, ActivityAuthorizationInfo().areActivitiesEnabled {
+        } else if startedFor != game.id {
+            guard ActivityAuthorizationInfo().areActivitiesEnabled else {
+                Self.log.notice("attività in tempo reale disattivate")
+                return
+            }
             let attributes = GameActivityAttributes(gameID: game.id, gameName: game.name)
-            if (try? Activity.request(attributes: attributes, content: content, pushType: nil)) != nil { startedFor = game.id }
+            do {
+                _ = try Activity.request(attributes: attributes, content: content, pushType: nil)
+                startedFor = game.id
+                Self.log.notice("attività avviata")
+            } catch {
+                Self.log.error("attività non avviata: \(String(describing: error), privacy: .public)")
+            }
         }
     }
 }
