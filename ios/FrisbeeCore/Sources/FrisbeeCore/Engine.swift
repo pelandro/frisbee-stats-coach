@@ -87,4 +87,15 @@ public final class Engine {
         try command("geoDone", args)
     }
     public func drain() throws -> DrainResult { try query("drain") }
+    /// Ciò che va disegnato adesso.
+    public func snapshot() throws -> ViewSnapshot { try query("view") }
+    /// Tocca il tasto descritto dalla vista (rispettando il fatto che sia spento).
+    public func perform(_ item: ActionItem) throws {
+        var args: [String: Any] = ["a": item.a, "off": item.isOff]
+        if let v = item.v { args["v"] = v }
+        if let i = item.i { args["i"] = i }
+        if let r = item.r { args["r"] = r }
+        if let why = item.why { args["why"] = why }
+        try command("act", args)
+    }
 }
