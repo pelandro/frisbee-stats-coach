@@ -7,7 +7,7 @@ import { screenBlocks, blocksOf } from './views/document.js';
 import { parseHtml } from './minidom.js';
 import { repHtml } from '../../../app/js/20-report.js';
 import { home } from './views/home.js';
-import { live } from './views/live.js';
+import { live, gameHeader } from './views/live.js';
 import { spaceNote } from '../../../app/js/34-persistenza-cloud.js';
 import { syConfNote } from '../../../app/js/36b-sync-pannelli.js';
 import { svAlerts } from '../../../app/js/34-persistenza-cloud.js';
@@ -124,7 +124,8 @@ const api = {
     /* la pagina di un evento e il modulo «nuovo evento» non hanno ancora una vista su misura */
     const homeForm = !g && S.tab === 'home' && (OPEN.evnew || S.evId);
     const name = UI.PLY || S.nf || UI.ED !== null || homeForm ? 'document' : g ? (S.tab === 'stats' || g.tend ? 'document' : 'live') : S.tab === 'home' ? 'home' : 'document';
-    const screen = screenBlocks(screenHtml(false));
+    const inGame = !!(g && !UI.PLY && !S.nf);
+    const screen = screenBlocks(screenHtml(false), { dropHeader: inGame });
     if (UI.REP) screen.modal = { title: 'Riassunto', dismiss: 'repx', blocks: blocksOf(repHtml()) };
     /* i campi mostrano ciò che è stato scritto e non ancora usato (bozze), come la PWA dopo un ridisegno */
     const drafts = list => list.forEach(b => { if (b.t === 'field' && Object.prototype.hasOwnProperty.call(DRAFT, b.id)) b.value = DRAFT[b.id]; else if (b.t === 'card') drafts(b.blocks); });
@@ -132,7 +133,8 @@ const api = {
     return {
       name, tab: S.tab, tabs: tabsFor(g), inGame: !!g, form: !!S.nf, modal: screen.modal, blocks: name === 'document' ? screen.blocks : [],
       /* avvisi sui dati (salvataggio non riuscito, spazio, conflitti): nella vista a blocchi ci sono già, qui servono alle viste su misura */
-      notices: name === 'document' ? [] : screenBlocks(svAlerts(false) + spaceNote() + syConfNote()).blocks,
+      notices: inGame ? screenBlocks(svAlerts(true)).blocks : name === 'document' ? [] : screenBlocks(svAlerts(false) + spaceNote() + syConfNote()).blocks,
+      header: inGame ? gameHeader(g) : null,
       home: name === 'home' ? home() : null, live: name === 'live' ? live() : null,
       /* preferenze di questo dispositivo che l'interfaccia nativa deve rispettare (stessa regola di 31c per lo schermo acceso) */
       keepAwake: !!(g && !g.tend && !S.nwk), reducedEffects: !!S.fxr, highContrast: !!S.hic, textSize: S.tz === 1 || S.tz === 2 ? S.tz : 0

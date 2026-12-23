@@ -41,7 +41,8 @@ function check(h, step) {
     const mine = new Set(actionsOfModel(model).map(key).concat(actionsIn(model.recap).map(key), model.setup ? actionsIn(model.setup.mixed).map(key) : [], model.point ? actionsIn(model.point.panel).map(key) : [], actionsIn(view.notices).map(key)));
     const players = model.setup ? model.setup.sections.flatMap(s => s.players.map(p => 'tog|' + p.id + '||')) : [];
     players.forEach(p => mine.add(p));
-    const elsewhere = new Set(['back', 'fldm', 'help', 'tab', 'menu', 'ed']);   // comandi di intestazione e menu: in SwiftUI stanno nella barra
+    const elsewhere = new Set(['back', 'fldm', 'help', 'tab', 'menu', 'ed']);
+    assert.ok(view.header && view.header.name, step + ': intestazione della partita');   // comandi di intestazione e menu: in SwiftUI stanno nella barra
     for (const k of screen.keys()) {
       const a = k.split('|')[0];
       if (!elsewhere.has(a) && a !== 'av_f') assert.ok(mine.has(k), `${step}: manca nella vista nativa l'azione ${k}`);

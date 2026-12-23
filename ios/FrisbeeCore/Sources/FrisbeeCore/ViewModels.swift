@@ -10,12 +10,21 @@ public struct ViewSnapshot: Decodable, Equatable {
     public let modal: Modal?
     public let blocks: [Block]
     public let notices: [Block]?
+    public let header: GameHeader?
     public let home: HomeModel?
     public let live: LiveModel?
     public let keepAwake: Bool?
     public let reducedEffects: Bool?
     public let highContrast: Bool?
     public let textSize: Int?          // 0 normale · 1 grande · 2 molto grande
+}
+
+public struct GameHeader: Decodable, Equatable {
+    public let name: String
+    public let us: Int
+    public let them: Int
+    public let info: [String]
+    public let status: String
 }
 
 /// Un'azione della PWA, pronta per diventare un tasto.

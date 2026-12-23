@@ -82,8 +82,10 @@ function walk(node, out) {
 export const blocksOf = html => walk(parseHtml(html), []);
 
 /* schermata intera: la pagina, più il pannello aperto (selettore, conferma, foglio, report) se c'è */
-export function screenBlocks(html) {
+export function screenBlocks(html, { dropHeader = false } = {}) {
   const root = parseHtml(html);
+  /* l'intestazione della partita diventa la barra nativa (punteggio, «Partite», aiuto, modalità campo) */
+  if (dropHeader) for (const h of root.find(n => cls(n).includes('hdr'))) h.parent.childNodes.splice(h.parent.childNodes.indexOf(h), 1);
   const modals = root.find(n => cls(n).includes('modal'));
   let modal = null;
   if (modals.length) {

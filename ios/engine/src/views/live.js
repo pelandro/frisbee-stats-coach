@@ -77,6 +77,13 @@ function point(g) {
   };
 }
 
+/* ciò che l'intestazione della partita mostra (08, hdr) */
+export function gameHeader(g) {
+  const [us, them] = score(g);
+  const evn = g.ev ? (S.events.find(e => e.id === g.ev) || { name: '' }).name : '';
+  return { name: g.name, us, them, info: [evn, tmName(g), g.day ? 'Day ' + g.day : '', tOf(g) ? 'ore ' + tOf(g) : '', isMx(g) ? 'Mixed' : '', fmtLabel(g)].filter(Boolean), status: g.tend ? 'Terminata' : g.t0 ? 'In corso' : 'Non ancora iniziata' };
+}
+
 export function live() {
   const g = S.gid ? G() : null;
   if (!g) return { open: false };
