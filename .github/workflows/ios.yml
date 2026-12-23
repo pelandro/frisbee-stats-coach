@@ -52,53 +52,52 @@ jobs:
         run: |
           xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build ICLOUD_ENABLED=NO build-for-testing
-      # Il simulatore è lento e si è già bloccato due volte: parte solo se il messaggio
-      # dell'ultimo commit contiene [schermate], oppure avviando il flusso a mano.
+      # Il simulatore è lento e si è già bloccato: parte solo se il messaggio dell'ultimo commit
+      # contiene [schermate], oppure avviando il flusso a mano.
+      # (L'avvio su iPad è stato tolto: l'accensione di quel simulatore bloccava la macchina e il registro andava perso.)
+      - name: Simulatore - accensione
+        if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]') }}
+        timeout-minutes: 10
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b >/dev/null
       - name: Simulatore - percorso nelle schermate con foto (iPhone)
         if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]') }}
         working-directory: ios
         timeout-minutes: 14
         shell: bash
         run: |
-          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
-          # se dopo 7 minuti l'app è ancora lì, scrive dove è ferma
-          ( sleep 420; if pgrep -x UltimateStats >/dev/null; then echo '=== CAMPIONE APP ==='; sample UltimateStats 3 2>/dev/null | head -120; fi ) &
-          xcodebuild -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
-            -destination "id=$DEVICE" -derivedDataPath build ICLOUD_ENABLED=NO \
-            -parallel-testing-enabled NO -collect-test-diagnostics never \
-            -test-timeouts-enabled YES -maximum-test-execution-time-allowance 420 \
-            test-without-building 2>&1 |
-            grep --line-buffered -E 't = +[0-9.]+s|Test Case|error:|TEST |Failing|ScreensUITests|idle|Restarting|allowance'
-      # il primo avvio di un iPad simulato è lento: in fondo, e se non riesce non ferma il resto
-      - name: Simulatore - avvio su iPad
-        if: ${{ always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]')) }}
-        continue-on-error: true
-        working-directory: ios
-        timeout-minutes: 8
-        run: |
-          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPad (' | grep -oE '[0-9A-F-]{36}')
-          xcrun simctl shutdown all || true
-          xcrun simctl boot "$DEVICE"
-          xcrun simctl bootstatus "$DEVICE" -b >/dev/null
-          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/UltimateStats.app
-          xcrun simctl launch "$DEVICE" it.ultimatestats.app
-          sleep 12
+          set +e +o pipefail
           mkdir -p /tmp/shots
-          xcrun simctl io "$DEVICE" screenshot /tmp/shots/12-ipad.png
-      # Le foto finiscono nel registro (lo spazio «artefatti» dell'account è limitato):
-      # fra le righe «FOTO nome» e «FINE nome» c'è il JPEG in base64.
-      - name: Foto delle schermate
-        if: always()
-        run: |
-          for f in /tmp/shots/*.png; do
-            [ -f "$f" ] || continue
-            n=$(basename "$f" .png)
-            sips -Z 900 -s format jpeg -s formatOptions 55 "$f" --out "/tmp/shots/$n.jpg" >/dev/null
-            echo "FOTO $n"
-            base64 -i "/tmp/shots/$n.jpg" | fold -w 400
-            echo "FINE $n"
-          done
-      # un simulatore rimasto acceso blocca la chiusura del lavoro fino al tempo massimo, e il registro si perde
+          # se dopo 8 minuti l'app è ancora lì, annota dove è ferma
+          ( sleep 480; pgrep -x UltimateStats >/dev/null && sample UltimateStats 3 -file /tmp/shots/campione-app.txt >/dev/null 2>&1 ) >/dev/null 2>&1 &
+          perl -e 'alarm shift; exec @ARGV' 660 xcodebuild -project UltimateStats.xcodeproj -scheme UltimateStats \
+            -configuration Debug -destination "id=$DEVICE" -derivedDataPath build ICLOUD_ENABLED=NO \
+            -parallel-testing-enabled NO -collect-test-diagnostics never \
+            test-without-building 2>&1 |
+            tee /tmp/shots/percorso.log |
+            grep --line-buffered -E 't = +[0-9.]+s|Test Case|error:|TEST |Failing|ScreensUITests'
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" != 0 ]; then
+            report=$( { echo "uscita $rc"
+                        grep -E 'error:|XCTAssert|Test Case|TEST ' /tmp/shots/percorso.log | head -12
+                        echo '--- ultime azioni'; grep -E 't = +[0-9.]+s' /tmp/shots/percorso.log | tail -30
+                        [ -f /tmp/shots/campione-app.txt ] && { echo '--- app ferma qui'; grep -m60 -E 'UltimateStats|SwiftUI' /tmp/shots/campione-app.txt; }
+                      } | cut -c1-220 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' )
+            echo "::error title=Percorso nelle schermate::$report"
+          fi
+          exit $rc
+      - name: Foto e registro
+        if: ${{ always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]')) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: schermate
+          path: /tmp/shots
+          retention-days: 3
+          if-no-files-found: warn
+      # un simulatore rimasto acceso blocca la chiusura del lavoro, e il registro si perde
       - name: Chiusura dei simulatori
         if: always()
         timeout-minutes: 2
