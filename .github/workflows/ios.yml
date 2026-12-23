@@ -52,7 +52,10 @@ jobs:
         run: |
           xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build ICLOUD_ENABLED=NO build-for-testing
+      # Il simulatore costa molti minuti e si è già bloccato due volte: parte solo se il messaggio
+      # dell'ultimo commit contiene [schermate], oppure avviando il flusso a mano.
       - name: Simulatore - percorso nelle schermate con foto (iPhone)
+        if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]') }}
         working-directory: ios
         timeout-minutes: 14
         shell: bash
@@ -66,7 +69,7 @@ jobs:
             grep --line-buffered -E 't = +[0-9.]+s|Test Case|error:|TEST |Failing|ScreensUITests|idle|Restarting|allowance'
       # il primo avvio di un iPad simulato è lento: in fondo, e se non riesce non ferma il resto
       - name: Simulatore - avvio su iPad
-        if: always()
+        if: ${{ always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]')) }}
         continue-on-error: true
         working-directory: ios
         timeout-minutes: 8
@@ -93,3 +96,10 @@ jobs:
             base64 -i "/tmp/shots/$n.jpg" | fold -w 400
             echo "FINE $n"
           done
+      # un simulatore rimasto acceso blocca la chiusura del lavoro fino al tempo massimo, e il registro si perde
+      - name: Chiusura dei simulatori
+        if: always()
+        timeout-minutes: 2
+        run: |
+          xcrun simctl shutdown all || true
+          pkill -9 -f 'CoreSimulator|xcodebuild' || true

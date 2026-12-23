@@ -6,11 +6,11 @@ Ramo `claude/kind-carson-daixvf`. **Niente è stato unito o pubblicato.**
 | Fase | Stato |
 |---|---|
 | Analisi, architettura, motore, nucleo Swift | fatti e provati |
-| Interfaccia SwiftUI, widget, prove di interfaccia | **compilati con Xcode 27** su GitHub (commit `c2c0b52`) |
-| Correzioni successive (tasti, tastiera, schermo di blocco) | **non ancora compilate**: GitHub non avvia più le compilazioni (fatturazione o limite di spesa dell'account) |
+| Interfaccia SwiftUI, widget, prove di interfaccia | **compilati con Xcode 27** su GitHub, versione per dispositivi e per simulatore (commit `77d55af`) |
+| Percorso nelle schermate dopo le correzioni | **bloccato fino al tempo massimo**, registro perso: causa non nota (sospetto: il tasto «Fine» della tastiera) |
 | Schermate viste nel simulatore | solo benvenuto e Squadra (prima delle correzioni) |
 | iCloud, Face ID, notifiche, punteggio sul blocco schermo | scritti; **mai eseguiti su un dispositivo** |
-| Compilazione Release, iPad | mai arrivati in fondo |
+| iPad | avviato nel simulatore; schermata persa con il registro |
 | TestFlight / App Store | da fare, servono le tue decisioni |
 
 ## Prove eseguite (dicembre 2026)
@@ -20,7 +20,7 @@ Ramo `claude/kind-carson-daixvf`. **Niente è stato unito o pubblicato.**
 | `ios/engine`: `npm run test:parity` (contro la PWA in Chromium) | 16 identici, 0 diversi, 6 non rigiocabili |
 | `ios/UltimateCore`: `swift test` | 20 su 20 (Linux; anche su macOS in CI) |
 | Xcode 27: app, widget e prove di interfaccia per il simulatore | compilano (`c2c0b52`) |
-| Percorso nelle schermate (XCUITest) | fermato al terzo passo dalla tastiera che copriva la barra; corretto, da rieseguire |
+| Percorso nelle schermate (XCUITest) | prima corsa fermata dalla tastiera che copriva la barra; dopo la correzione si blocca, da capire |
 
 ### Tempi del motore (Node senza JIT, come un'app iOS; processore del server, **non un iPhone**)
 | Partite sintetiche (24 mete) | 50 | 150 | 300 |
@@ -30,7 +30,7 @@ Ramo `claude/kind-carson-daixvf`. **Niente è stato unito o pubblicato.**
 | Tocco con salvataggio | 20 ms | 26 ms | 40–47 ms |
 
 ## Limiti noti e lavori successivi
-1. Rieseguire la compilazione su Mac (GitHub sbloccato, oppure il tuo Mac) e finire il percorso nelle schermate.
+1. Capire perché il percorso nelle schermate si blocca (l'app si ferma con la tastiera aperta? Si verifica subito su un Mac).
 2. Provare su iPhone e iPad veri: iCloud, Face ID, notifiche, blocco schermo (vedi `COMPILARE.md` §4).
 3. Il motore gira sul filo principale: con molte partite spostarlo in secondo piano.
 4. VoiceOver: i grafici hanno solo un'etichetta, senza i valori; le celle toccabili delle tabelle sono piccole.
