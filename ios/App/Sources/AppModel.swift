@@ -32,14 +32,9 @@ final class AppModel: ObservableObject, PlatformServices {
     private let haptics = Haptics()
     private let presenter = SystemPresenter()
     private let liveActivity = LiveActivityController()
-    /// Si crea al primo uso, e solo se c'è un account iCloud.
-    private lazy var cloud: CloudGateway = {
-        let gateway = CloudGateway(store: CloudKitStore())
-        gateway.onFull = { [weak self] in
-            Task { @MainActor in self?.warnCloudFull() }
-        }
-        return gateway
-    }()
+    /// Si crea al primo uso, e solo se c'è un account iCloud. Cambiando account si butta: il deposito
+    /// tiene in memoria l'elenco dei documenti di quello di prima.
+    private var cloudGateway: CloudGateway?
     private var warnedCloudFull = false
     /// La configurazione del motore: cambia se cambia l'account iCloud.
     private final class Settings { var configuration = Engine.Configuration() }
@@ -122,10 +117,22 @@ final class AppModel: ObservableObject, PlatformServices {
             guard user != settings.configuration.cloudUser else { return }
             commitDraft()
             settings.configuration.cloudUser = user
+            cloudGateway = nil
+            warnedCloudFull = false
             controller?.restart()
             let online = self.online
             controller?.perform { try $0.setOnline(online) }
         }
+    }
+
+    private func cloud() -> CloudGateway {
+        if let cloudGateway { return cloudGateway }
+        let gateway = CloudGateway(store: CloudKitStore())
+        gateway.onFull = { [weak self] in
+            Task { @MainActor in self?.warnCloudFull() }
+        }
+        cloudGateway = gateway
+        return gateway
     }
 
     private func warnCloudFull() {
@@ -212,7 +219,7 @@ final class AppModel: ObservableObject, PlatformServices {
     func fetch(_ request: HTTPRequest, completion: @escaping @MainActor (HTTPResponse?) -> Void) {
         guard request.url.host == CloudGateway.host else { network.send(request, completion: completion); return }
         guard settings.configuration.cloudUser != nil else { completion(nil); return }
-        let gateway = cloud
+        let gateway = cloud()
         Task { @MainActor in completion(await gateway.handle(request)) }
     }
 

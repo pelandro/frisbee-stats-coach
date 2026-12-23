@@ -1,0 +1,39 @@
+name: Pulizia rami
+
+# Si avvia a mano. Senza scrivere nulla mostra soltanto l'elenco; scrivendo ELIMINA cancella i rami
+# già interamente contenuti in main. Non tocca mai main, sviluppo e gh-pages (quello che pubblica il sito).
+on:
+  workflow_dispatch:
+    inputs:
+      conferma:
+        description: 'Scrivi ELIMINA per cancellare (vuoto = solo elenco)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  rami:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Rami già uniti in main
+        env:
+          CONFERMA: ${{ inputs.conferma }}
+        run: |
+          git fetch -q --prune origin
+          for b in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin); do
+            case "$b" in HEAD|main|sviluppo|gh-pages) continue ;; esac
+            if ! git merge-base --is-ancestor "origin/$b" origin/main; then
+              echo "tenuto (ha lavoro non unito): $b"
+            elif [ "$CONFERMA" = "ELIMINA" ]; then
+              git push -q origin --delete "$b"
+              echo "eliminato: $b"
+            else
+              echo "da eliminare: $b"
+            fi
+          done

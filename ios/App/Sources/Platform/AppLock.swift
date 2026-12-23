@@ -19,7 +19,8 @@ final class AppLock: ObservableObject {
         locked = on
     }
 
-    static var biometryName: String {
+    /// Si chiede a iOS una volta sola: la domanda passa da un servizio di sistema e la vista la rilegge spesso.
+    static let biometryName: String = {
         let context = LAContext()
         _ = context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
         switch context.biometryType {
@@ -27,7 +28,7 @@ final class AppLock: ObservableObject {
         case .touchID: return "Touch ID"
         default: return "codice del dispositivo"
         }
-    }
+    }()
 
     /// Attiva o disattiva, solo dopo essersi fatti riconoscere. `false` se non è stato possibile.
     func setEnabled(_ on: Bool) async -> Bool {
@@ -81,6 +82,8 @@ final class AppLock: ObservableObject {
             let cover = UIWindow(windowScene: scene)
             cover.windowLevel = .alert + 1
             cover.rootViewController = UIHostingController(rootView: LockView(lock: self))
+            // VoiceOver non deve raggiungere ciò che sta sotto
+            cover.rootViewController?.view.accessibilityViewIsModal = true
             window = cover
         }
         window?.isHidden = false

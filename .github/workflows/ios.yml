@@ -98,9 +98,10 @@ jobs:
           retention-days: 3
           if-no-files-found: warn
       # un simulatore rimasto acceso blocca la chiusura del lavoro, e il registro si perde
+      # «simctl shutdown» si è piantato: si chiudono i processi, e un intoppo qui non fa fallire il lavoro
       - name: Chiusura dei simulatori
         if: always()
+        continue-on-error: true
         timeout-minutes: 2
         run: |
-          xcrun simctl shutdown all || true
           pkill -9 -f 'CoreSimulator|xcodebuild' || true
