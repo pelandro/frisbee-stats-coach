@@ -78,6 +78,18 @@ final class ViewModelTests: XCTestCase {
         XCTAssertNil(view.modal)
         XCTAssertEqual(view.live?.us, 1)
         XCTAssertFalse(try XCTUnwrap(view.live?.recap).isEmpty)
+        // seconda meta (in difesa): pull e subito dopo meta subita, chiudendo i pannelli che si aprono
+        try engine.act("sellast")
+        try engine.perform(try XCTUnwrap(try engine.snapshot().live?.setup?.start))
+        for action in ["pull", "them"] {
+            try engine.act(action)
+            for _ in 0..<4 {
+                guard let modal = try engine.snapshot().modal else { break }
+                let choices = items(modal.blocks)
+                try engine.perform(try XCTUnwrap(choices.first { $0.a == "pick" } ?? choices.first))
+            }
+        }
+        XCTAssertEqual(try engine.snapshot().live?.them, 1)
         try engine.act("tab", "stats")
         let drawings = drawings(try engine.snapshot().blocks)
         XCTAssertFalse(drawings.isEmpty, "il grafico dell'andamento deve arrivare come disegno")
@@ -85,8 +97,12 @@ final class ViewModelTests: XCTestCase {
             XCTAssertFalse(PathCommand.parse(op.d ?? "").isEmpty, op.d ?? "")
         }
         try engine.act("tab", "game")
-        try engine.act("endg")
-        XCTAssertNotNil(try engine.snapshot().modal)
+        // in parità la partita non si può chiudere: il tasto è spento e dice perché
+        let end = try XCTUnwrap(try engine.snapshot().live?.end)
+        XCTAssertTrue(end.isOff)
+        XCTAssertNotNil(end.why)
+        try engine.perform(end)
+        XCTAssertNil(try engine.snapshot().modal)
         XCTAssertEqual(try engine.drain().events.filter { $0.type == .error }.count, 0)
     }
 }
