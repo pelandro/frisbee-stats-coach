@@ -52,4 +52,6 @@ L'app **non può leggere** l'archivio del browser. Nella PWA: Impostazioni → S
 Nessuna pubblicazione parte da sola.
 
 ## 6. Compilazione automatica su GitHub
-`.github/workflows/ios.yml` usa un Mac con **Xcode 27**: prove del motore e del nucleo, compilazione Release e per il simulatore. Il percorso delle schermate (iPhone) e l'avvio su iPad partono solo se il messaggio dell'ultimo commit contiene `[schermate]`. Le foto sono nel registro della compilazione (righe `FOTO …`), perché lo spazio artefatti dell'account è esaurito. Parte al `push` sui rami `claude/**` che toccano `ios/`, oppure a mano quando il file sarà su `main`. Il repository è privato: i minuti macOS contano 10 volte.
+`.github/workflows/ios.yml` usa un Mac con **Xcode 27**: prove del motore e del nucleo, compilazione Release e per il simulatore. Il percorso delle schermate (iPhone) e l'avvio su iPad partono solo se il messaggio dell'ultimo commit contiene `[schermate]`.
+
+**Senza Mac:** per installare l'app sull'iPhone con TestFlight vedi [`TESTFLIGHT.md`](TESTFLIGHT.md). Le foto sono nel registro della compilazione (righe `FOTO …`), perché lo spazio artefatti dell'account è esaurito. Parte al `push` sui rami `claude/**` che toccano `ios/`, oppure a mano quando il file sarà su `main`. Il repository è privato: i minuti macOS contano 10 volte.

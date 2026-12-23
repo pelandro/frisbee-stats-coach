@@ -17,7 +17,7 @@ concurrency:
 jobs:
   app:
     runs-on: xcode-27    # immagine GitHub con Xcode 27 (macOS 27)
-    timeout-minutes: 30    # minuti Mac: costano 10 volte
+    timeout-minutes: 55    # più della somma dei limiti dei passi: se il lavoro scade, il registro si perde
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -52,7 +52,7 @@ jobs:
         run: |
           xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build ICLOUD_ENABLED=NO build-for-testing
-      # Il simulatore costa molti minuti e si è già bloccato due volte: parte solo se il messaggio
+      # Il simulatore è lento e si è già bloccato due volte: parte solo se il messaggio
       # dell'ultimo commit contiene [schermate], oppure avviando il flusso a mano.
       - name: Simulatore - percorso nelle schermate con foto (iPhone)
         if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]') }}
@@ -61,6 +61,8 @@ jobs:
         shell: bash
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
+          # se dopo 7 minuti l'app è ancora lì, scrive dove è ferma
+          ( sleep 420; if pgrep -x UltimateStats >/dev/null; then echo '=== CAMPIONE APP ==='; sample UltimateStats 3 2>/dev/null | head -120; fi ) &
           xcodebuild -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
             -destination "id=$DEVICE" -derivedDataPath build ICLOUD_ENABLED=NO \
             -parallel-testing-enabled NO -collect-test-diagnostics never \

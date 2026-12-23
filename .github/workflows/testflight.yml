@@ -1,0 +1,119 @@
+name: TestFlight
+
+# Si avvia solo a mano (Actions → TestFlight → Run workflow). Guida: docs/ios/TESTFLIGHT.md
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  invio:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      APP_ID: ${{ vars.APP_ID || 'it.ultimatestats.app' }}
+      ICLOUD_ENABLED: ${{ vars.ICLOUD_ENABLED || 'YES' }}
+      BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Motore e prove
+        working-directory: ios/engine
+        run: |
+          npm ci
+          npm test
+      - name: Progetto Xcode
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      # Senza Mac non ci sono dispositivi registrati, e la firma «di sviluppo» durante l'archivio fallirebbe.
+      # Quindi: archivio senza firma, firma provvisoria con i permessi, firma vera (nel cloud di Apple) all'esportazione.
+      - name: Archivio
+        working-directory: ios
+        run: |
+          xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/UltimateStats.xcarchive \
+            APP_ID="$APP_ID" ICLOUD_ENABLED="$ICLOUD_ENABLED" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO archive
+      - name: Permessi dell'app (iCloud)
+        working-directory: ios
+        run: |
+          APP=build/UltimateStats.xcarchive/Products/Applications/UltimateStats.app
+          ENT="$RUNNER_TEMP/app.entitlements"
+          /usr/libexec/PlistBuddy -c 'Clear dict' "$ENT" >/dev/null
+          if [ "$ICLOUD_ENABLED" = "YES" ]; then
+            /usr/libexec/PlistBuddy \
+              -c 'Add :com.apple.developer.icloud-container-identifiers array' \
+              -c "Add :com.apple.developer.icloud-container-identifiers:0 string iCloud.$APP_ID" \
+              -c 'Add :com.apple.developer.icloud-services array' \
+              -c 'Add :com.apple.developer.icloud-services:0 string CloudKit' \
+              -c 'Add :com.apple.developer.icloud-container-environment string Production' "$ENT"
+          fi
+          for ext in "$APP"/PlugIns/*.appex; do codesign --force --sign - "$ext"; done
+          codesign --force --sign - --entitlements "$ENT" "$APP"
+          codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - || true
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' -c 'Print :CFBundleShortVersionString' \
+            -c 'Print :CFBundleVersion' "$APP/Info.plist"
+      - name: Controllo dei segreti
+        env:
+          APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          APPSTORE_KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          missing=""
+          for n in APPSTORE_KEY_ID APPSTORE_ISSUER_ID APPSTORE_KEY_P8 APPLE_TEAM_ID; do
+            [ -n "${!n}" ] || missing="$missing $n"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::L'archivio è pronto, ma mancano i segreti:$missing (vedi docs/ios/TESTFLIGHT.md)"
+            exit 1
+          fi
+      - name: Firma e invio a TestFlight
+        working-directory: ios
+        env:
+          APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          APPSTORE_KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s\n' "$APPSTORE_KEY_P8" > "$KEY"
+          chmod 600 "$KEY"
+          grep -q 'BEGIN PRIVATE KEY' "$KEY" || { echo "::error::APPSTORE_KEY_P8 deve contenere tutto il file .p8, righe BEGIN e END comprese"; exit 1; }
+          options() {   # $1 = export | upload
+            plist="$RUNNER_TEMP/$1.plist"
+            /usr/libexec/PlistBuddy -c 'Clear dict' \
+              -c 'Add :method string app-store-connect' \
+              -c "Add :destination string $1" \
+              -c "Add :teamID string $APPLE_TEAM_ID" \
+              -c 'Add :signingStyle string automatic' \
+              -c 'Add :uploadSymbols bool true' \
+              -c 'Add :manageAppVersionAndBuildNumber bool false' "$plist" >/dev/null
+            [ "$ICLOUD_ENABLED" = "YES" ] && /usr/libexec/PlistBuddy -c 'Add :iCloudContainerEnvironment string Production' "$plist"
+            echo "$plist"
+          }
+          export_archive() {
+            xcodebuild -exportArchive -archivePath build/UltimateStats.xcarchive -exportOptionsPlist "$(options "$1")" \
+              -exportPath "build/$1" -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+              -authenticationKeyID "$APPSTORE_KEY_ID" -authenticationKeyIssuerID "$APPSTORE_ISSUER_ID"
+          }
+          # prima un pacchetto da controllare, poi l'invio
+          export_archive export
+          mkdir -p build/check && unzip -q build/export/*.ipa -d build/check
+          if [ "$ICLOUD_ENABLED" = "YES" ]; then
+            codesign -d --entitlements - --xml build/check/Payload/*.app 2>/dev/null | grep -q "iCloud.$APP_ID" ||
+              { echo "::error::Il pacchetto firmato non ha il permesso iCloud: controlla l'identificativo dell'app (TESTFLIGHT.md, punto 2)"; exit 1; }
+          fi
+          export_archive upload
+      - name: Pulizia della chiave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
