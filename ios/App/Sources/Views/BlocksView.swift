@@ -26,7 +26,8 @@ struct BlockView: View {
         case .buttons(let style, let items):
             ButtonsView(style: style, items: items)
         case .field(let field):
-            FieldView(field: field).id(field.id)
+            if field.kind == "date" || field.kind == "time" { DateTimeField(field: field) }
+            else { FieldView(field: field).id(field.id) }
         case .table(let rows):
             TableView(rows: rows)
         case .card(let inner):
@@ -70,8 +71,6 @@ struct FieldView: View {
                 SecureField(prompt, text: $text).textContentType(.password)
             case "multiline":
                 TextField(prompt, text: $text, axis: .vertical).lineLimit(3...8)
-            case "date", "time":
-                TextField(field.kind == "date" ? "AAAA-MM-GG" : "HH:MM", text: $text).keyboardType(.numbersAndPunctuation)
             default:
                 TextField(prompt, text: $text)
                     .keyboardType(field.kind == "number" ? .numbersAndPunctuation : field.kind == "email" ? .emailAddress : .default)
@@ -83,8 +82,11 @@ struct FieldView: View {
         .focused($focused)
         .accessibilityLabel(field.label)
         .onAppear { reset() }
-        .onChange(of: model.revision) { _ in reset() }
-        .onChange(of: field.value) { _ in if !focused { reset() } }
+        // il valore nuovo si legge dal parametro: su iOS 16 la chiusura vede ancora le proprietà di prima
+        .onChange(of: Echo(revision: model.revision, value: field.value)) { echo in
+            text = echo.value
+            committed = echo.value
+        }
         .onChange(of: text) { value in
             if focused { model.input(field.id, value, secure: field.kind == "password") }
         }
@@ -104,6 +106,37 @@ struct FieldView: View {
         guard field.kind != "password", text != committed else { return }
         committed = text
         model.commit(field.id, text)
+    }
+}
+
+private struct Echo: Equatable {
+    let revision: Int
+    let value: String
+}
+
+/// Data e ora con i selettori di iOS, nel formato che il motore si aspetta (come i campi del browser).
+private struct DateTimeField: View {
+    @EnvironmentObject private var model: AppModel
+    let field: FieldBlock
+
+    var body: some View {
+        if let date = formatter.date(from: field.value) {
+            DatePicker(field.label, selection: Binding(get: { date }, set: { model.commit(field.id, formatter.string(from: $0)) }),
+                       displayedComponents: field.kind == "date" ? .date : .hourAndMinute)
+        } else {
+            HStack {
+                Text(field.label)
+                Spacer()
+                Button("Imposta") { model.commit(field.id, formatter.string(from: Date())) }.buttonStyle(.bordered)
+            }
+        }
+    }
+
+    private var formatter: DateFormatter {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = field.kind == "date" ? "yyyy-MM-dd" : "HH:mm"
+        return formatter
     }
 }
 

@@ -26,6 +26,8 @@ final class AppModel: ObservableObject, PlatformServices {
     private let presenter = SystemPresenter()
     private let monitor = NWPathMonitor()
     private var toastTask: Task<Void, Never>?
+    /// Testo scritto e non ancora confermato: come nel browser, un tocco altrove lo conferma prima di agire.
+    private var draft: (id: String, value: String)?
 
     init() {
         start()
@@ -71,33 +73,44 @@ final class AppModel: ObservableObject, PlatformServices {
     // MARK: comandi dell'interfaccia
 
     func tap(_ item: ActionItem) {
+        commitDraft()
         controller?.tap(item)
         revision += 1
     }
 
     func act(_ action: String, _ value: String? = nil) {
+        commitDraft()
         controller?.act(action, value)
         revision += 1
     }
 
     /// Tocco sul campo: coordinate come frazioni 0…1, le stesse che la PWA ricava dal tocco sull'immagine.
     func tapField(_ action: String, x: Double, y: Double) {
+        commitDraft()
         controller?.perform { try $0.act(action, x: x, y: y) }
         revision += 1
     }
 
     func input(_ id: String, _ value: String, secure: Bool) {
+        if !secure { draft = (id, value) }
         controller?.perform { try $0.input(id, value, secure: secure) }
     }
 
     func commit(_ id: String, _ value: String) {
+        if draft?.id == id { draft = nil }
         controller?.perform { try $0.change(id, value) }
+    }
+
+    private func commitDraft() {
+        if let pending = draft { commit(pending.id, pending.value) }
     }
 
     func scenePhaseChanged(_ phase: ScenePhase) {
         switch phase {
         case .active: controller?.perform { try $0.setVisible(true); try $0.tick() }
-        case .background: controller?.perform { try $0.setVisible(false); try $0.flush() }
+        case .background:
+            commitDraft()
+            controller?.perform { try $0.setVisible(false); try $0.flush() }
         default: break
         }
     }
