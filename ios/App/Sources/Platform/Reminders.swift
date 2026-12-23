@@ -7,6 +7,9 @@ import UltimateCore
 final class Reminders: ObservableObject {
     private static let key = "gameReminder"
     private static let id = "game-open"
+    /// Le chiamate al servizio notifiche di iOS possono restare in attesa: mai sul filo principale.
+    /// Una coda in serie, così «togli» e «programma» restano nell'ordine.
+    private static let queue = DispatchQueue(label: "reminders", qos: .utility)
     static let hours = 3.0
     @Published private(set) var enabled = UserDefaults.standard.bool(forKey: Reminders.key)
 
@@ -18,7 +21,7 @@ final class Reminders: ObservableObject {
         }
         enabled = on
         UserDefaults.standard.set(on, forKey: Self.key)
-        if !on { cancel() }
+        if !on { remove() }
         return true
     }
 
@@ -30,12 +33,21 @@ final class Reminders: ObservableObject {
         content.body = "\(game.name): \(game.us)–\(game.them). Se è finita, chiudila: entra nelle statistiche."
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: Self.hours * 3600, repeats: false)
-        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: Self.id, content: content, trigger: trigger))
+        let request = UNNotificationRequest(identifier: Self.id, content: content, trigger: trigger)
+        Self.queue.async { UNUserNotificationCenter.current().add(request) }
     }
 
+    /// Toglie il promemoria. A funzione spenta non si tocca il servizio notifiche.
     func cancel() {
-        let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [Self.id])
-        center.removeDeliveredNotifications(withIdentifiers: [Self.id])
+        if enabled { remove() }
+    }
+
+    private func remove() {
+        let id = Self.id
+        Self.queue.async {
+            let center = UNUserNotificationCenter.current()
+            center.removePendingNotificationRequests(withIdentifiers: [id])
+            center.removeDeliveredNotifications(withIdentifiers: [id])
+        }
     }
 }
