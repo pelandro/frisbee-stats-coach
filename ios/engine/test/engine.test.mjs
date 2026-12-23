@@ -1,0 +1,94 @@
+// Prove del motore iOS per ciò che la parità con la PWA non copre: avvio, chiusura improvvisa, archivio rovinato,
+// memoria piena, versione più recente, sincronizzazione fra due dispositivi. Tutto con dati inventati.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createEngine, T0 } from './harness.mjs';
+import { FakeSupabase } from '../../../tests/helpers/fake-supabase.mjs';
+
+process.env.TZ = 'Europe/Rome';
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const imports = file => [...fs.readFileSync(file, 'utf8').matchAll(/^import .*?'(?:[./]*\/)?(?:app\/js\/)?(\d\d[a-z]?-[\w-]+\.js)';/gm)].map(m => m[1]);
+/* solo disegno ed effetti della pagina: su iOS li fa SwiftUI */
+const WEB_ONLY = ['31a-barra-schede.js', '31b-vetro.js', '31c-schermo-acceso.js', '31d-scorri-livelli.js', '41-pwa.js'];
+
+const addPlayers = async (h, names) => { await h.act('tab', 'team'); for (const n of names) { await h.set('#np', n); await h.act('add'); } };
+
+test('il motore importa tutti i moduli della PWA, nello stesso ordine (salvo quelli solo web)', () => {
+  const app = imports(path.join(HERE, '../../../app/js/main.js')).filter(m => !WEB_ONLY.includes(m));
+  assert.deepEqual(imports(path.join(HERE, '../src/index.js')), app);
+});
+
+test('primo avvio: archivio vuoto, nessun errore, nessuna richiesta di rete', async () => {
+  const h = await createEngine();
+  assert.deepEqual((await h.state()).roster, []);
+  assert.deepEqual(h.errors, []);
+  assert.deepEqual(h.requests, []);
+});
+
+test('chiusura improvvisa e riavvio: tutto ciò che era stato toccato c\'è ancora', async () => {
+  const a = await createEngine();
+  await addPlayers(a, ['Anna', 'Bruno', 'Carla', 'Dario', 'Elena', 'Fabio', 'Giulia']);
+  await a.act('tab', 'home'); await a.act('newg'); await a.act('nfm', 'grass'); await a.act('nff', 'O'); await a.act('nfc');
+  for (const id of await a.ids()) await a.act('tog', id);
+  await a.act('start');
+  const b = await createEngine({ store: a.store });          // nessuna chiusura ordinata: si riparte dall'archivio
+  const s = await b.state();
+  assert.equal(s.games.length, 1);
+  assert.equal(s.games[0].cur.players.length, 7);
+  assert.deepEqual(b.errors, []);
+});
+
+test('archivio rovinato: non viene sovrascritto, ne resta una copia', async () => {
+  const raw = '{"roster":[{"id":';
+  const h = await createEngine({ seedRaw: raw });
+  assert.equal(h.call('state').SYS.SAVELOCK, true);
+  await addPlayers(h, ['Anna']);
+  assert.equal(h.store.get('ult-stats2'), raw);
+  assert.ok([...h.store.keys()].some(k => k.startsWith('ult-stats2.corrupt-') && h.store.get(k) === raw));
+});
+
+test('dati di una versione più recente: si leggono ma non si riscrivono', async () => {
+  const raw = JSON.stringify({ schema: 99, roster: [], games: [], events: [], teams: [] });
+  const h = await createEngine({ seedRaw: raw });
+  await addPlayers(h, ['Anna']);
+  assert.equal(h.store.get('ult-stats2'), raw);
+  assert.equal(h.call('state').SYS.newer, true);
+});
+
+test('scrittura che fallisce: il salvataggio risulta non riuscito (non si finge che vada bene)', async () => {
+  const h = await createEngine({ storageFails: true });
+  await addPlayers(h, ['Anna']);
+  await h.tick(20000);
+  assert.equal(h.call('state').SYS.localOk, false);
+  assert.equal((await h.state()).roster.length, 1);          // in memoria i dati restano
+});
+
+test('sincronizzazione fra due dispositivi con il servizio finto', async () => {
+  const fake = new FakeSupabase(); fake.t = T0;
+  const email = 'prova@esempio.it', pw = 'una-password-lunga';
+  fake.addUser(email, pw);
+  const onFetch = async e => {
+    const u = new URL(e.url);
+    const r = await fake.handle(e.method, u.pathname + u.search, { token: (e.headers.Authorization || '').replace(/^Bearer /, ''), body: e.body ? JSON.parse(e.body) : undefined });
+    return { status: r.status, body: r.json == null ? '' : JSON.stringify(r.json) };
+  };
+  const sync = { url: 'https://fake.supabase.co', key: 'chiave-anon-di-prova' };
+  const login = async h => { await h.act('tab', 'set'); await h.act('syin'); await h.set('#syem', email); h.call('input', { id: 'sypwd', value: pw, type: 'password' }); await h.act('sypw'); await h.tick(1000); };
+  const a = await createEngine({ sync, onFetch });
+  await addPlayers(a, ['Anna', 'Bruno']);
+  await login(a);
+  await a.act('sylink'); await a.tick(3000);
+  const b = await createEngine({ sync, onFetch, fixed: T0 + 60000 });
+  await login(b); await b.tick(3000);
+  assert.deepEqual((await b.state()).roster.map(p => p.name), ['Anna', 'Bruno']);
+  b.setTime(T0 + 120000); fake.t = T0 + 120000;
+  await addPlayers(b, ['Carla']); await b.tick(3000);
+  a.setTime(T0 + 180000); fake.t = T0 + 180000;
+  await a.act('tab', 'set'); await a.act('retrydb'); await a.tick(3000);
+  assert.deepEqual((await a.state()).roster.map(p => p.name), ['Anna', 'Bruno', 'Carla']);
+  assert.ok(![...a.store.values()].some(v => v.includes(pw)), 'la password non va salvata');
+  assert.deepEqual([...a.errors, ...b.errors], []);
+});

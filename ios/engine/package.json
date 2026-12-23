@@ -1,0 +1,13 @@
+{
+  "name": "frisbee-stats-engine",
+  "private": true,
+  "type": "module",
+  "description": "La logica della PWA impacchettata per JavaScriptCore (app iOS)",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test test/*.test.mjs && node test/parity.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}

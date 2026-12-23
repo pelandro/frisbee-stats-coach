@@ -1,0 +1,118 @@
+/* L'unica porta tra il codice Swift e la logica: FS_call(metodo, argomenti JSON) → risposta JSON.
+   I comandi passano dagli stessi punti della PWA (tocco su un tasto `data-a`/`data-v`, scrittura in un campo, scelta di un file),
+   così le regole, i controlli e il salvataggio sono esattamente quelli della PWA. */
+import { events, emit, runTimers, nextTimer, fieldHook, fire, element, elements, settle, errors, b64ToBytes } from './env.js';
+import { DOMParserShim } from './minidom.js';
+import { repDoc } from '../../../app/js/20-report.js';
+import { S, UI, SYS } from '../../../app/js/00a-stato.js';
+import { DRAFT } from '../../../app/js/26-filtri.js';
+import { init02a } from '../../../app/js/02a-archivio-base.js';
+import { init02b, archFlush } from '../../../app/js/02b-archivio-copie.js';
+import { init03, IMG_OK } from '../../../app/js/03-stato-dati.js';
+import { init32 } from './shims/render.js';
+import { screenHtml, render } from './shims/render.js';
+import { init33 } from '../../../app/js/33-gestore-click.js';
+import { init33c } from '../../../app/js/33c-analisi-azioni.js';
+import { init34 } from '../../../app/js/34-persistenza-cloud.js';
+import { init34a } from '../../../app/js/34a-backup-importa.js';
+import { init34b } from '../../../app/js/34b-sync-rete.js';
+import { init34c } from '../../../app/js/34c-sync-motore.js';
+import { init34d } from '../../../app/js/34d-account-multipli.js';
+import { init36b } from '../../../app/js/36b-sync-pannelli.js';
+import { init39 } from '../../../app/js/39-gestori-input.js';
+import { init40 } from '../../../app/js/40-avvio.js';
+import { save } from '../../../app/js/05-helper-partita.js';
+import { toast } from './shims/avvisi.js';
+
+const G = globalThis;
+G.DOMParser = DOMParserShim;
+
+/* campi di testo: ciò che è stato scritto e non ancora usato; il resto viene dalle bozze (DRAFT), come nella PWA */
+const fields = new Map();
+const fieldElement = (id, value, type) => { const t = element({ id, value, type: type || 'text' }); t.closest = sel => (sel === '#app' ? t : null); return t; };
+fieldHook.lookup = id => (fields.has(id) ? fieldElement(id, fields.get(id).value, fields.get(id).type)
+  : Object.prototype.hasOwnProperty.call(DRAFT, id) ? fieldElement(id, DRAFT[id]) : null);
+
+let booted = false;
+const api = {
+  boot({ sync, reduceMotion, width, height, version, build } = {}) {
+    if (booted) return false;
+    booted = true;
+    G.__prefs = { reduceMotion: !!reduceMotion };
+    if (width) G.innerWidth = width;
+    if (height) G.innerHeight = height;
+    G.FSC_SYNC = sync && sync.url && sync.key ? { url: sync.url, key: sync.key } : { url: '', key: '' };
+    if (version) SYS.APPVER = String(version);
+    if (build) SYS.BUILD = String(build);
+    init02a(); init02b(); init03(); init32(); init33(); init33c(); init34(); init34a(); init34b(); init34c(); init34d(); init36b(); init39(); init40();
+    return true;
+  },
+  /* `off`/`why`: il tasto è spento e dice perché (classe «off» e data-why nella PWA) */
+  act({ a, v, i, r, x, y, off, why }) {
+    const ds = { a: String(a) };
+    if (v !== undefined && v !== null) ds.v = String(v);
+    if (i !== undefined && i !== null) ds.i = String(i);
+    if (r !== undefined && r !== null) ds.r = String(r);
+    if (why != null) ds.why = String(why);
+    const btn = element({ dataset: ds, parentElement: null });
+    if (off) btn.classList.add('off');
+    btn.closest = sel => (sel === '[data-a]' || sel === 'button' || sel === '#app' ? btn : null);
+    btn.getBoundingClientRect = () => ({ left: 0, top: 0, right: 1, bottom: 1, width: 1, height: 1 });   /* per il campo: x e y sono frazioni 0…1 */
+    fire('document', 'click', { target: btn, isTrusted: false, clientX: x, clientY: y, preventDefault() {}, stopPropagation() {} });
+    fields.clear();
+  },
+  input({ id, value, type }) {
+    fields.set(String(id), { value: String(value), type: type || 'text' });
+    fire('document', 'input', { target: fieldElement(String(id), String(value), type) });
+  },
+  change({ id, value, type }) {
+    api.input({ id, value, type });
+    fire('document', 'change', { target: fieldElement(String(id), String(value), type) });
+  },
+  key({ key }) { fire('document', 'keydown', { key, target: element(), preventDefault() {} }); },
+  importFiles({ files }) {
+    const list = (files || []).map(f => new G.File([b64ToBytes(f.b64)], f.name, { type: f.mime || 'application/octet-stream' }));
+    elements.pdfin.dispatch('change', { target: { files: list, value: '' } });
+  },
+  /* la foto arriva già ritagliata e ridotta dal nativo (128 px, JPEG): si applica lo stesso controllo della PWA */
+  setPhoto({ player, dataUrl }) {
+    const p = S.roster.find(x => x.id === player);
+    if (!p || !IMG_OK.test(String(dataUrl))) { toast('Non riesco a leggere questa foto: prova con un\'altra', { err: 1 }); return false; }
+    p.img = String(dataUrl); save(); toast('Foto salvata ✓'); render(); return true;
+  },
+  tick() { runTimers(); },
+  visibility({ state }) {
+    const hidden = state === 'hidden';
+    G.document.visibilityState = hidden ? 'hidden' : 'visible'; G.document.hidden = hidden;
+    fire('document', 'visibilitychange', {});
+    if (hidden) fire('window', 'pagehide', {});
+    else render();
+  },
+  online({ value }) { G.navigator.onLine = !!value; fire('window', value ? 'online' : 'offline', {}); },
+  flush() { archFlush(); },
+  shareDone({ id, outcome }) { return settle(id, undefined, outcome === 'ok' ? null : errors.named(outcome === 'cancel' ? 'AbortError' : 'NotAllowedError')); },
+  fetchDone({ id, status, body }) { return settle(id, { status, body: String(body == null ? '' : body) }); },
+  fetchFail({ id }) { return settle(id, undefined, errors.named('TypeError', 'rete non raggiungibile')); },
+  geoDone({ id, latitude, longitude }) { return latitude == null ? settle(id, undefined, errors.named('Error', 'posizione non disponibile')) : settle(id, { latitude, longitude }); },
+  state() {
+    const ui = {};
+    for (const [k, v] of Object.entries(UI)) if (typeof v !== 'function') ui[k] = v;
+    return { S, UI: ui, SYS: { SAVELOCK: SYS.SAVELOCK, BOOTST: SYS.BOOTST, localOk: SYS.localOk, stored: SYS.stored, cloud: SYS.cloud, cloudErr: SYS.cloudErr, newer: !!SYS.NEWER } };
+  },
+  screenHtml() { return screenHtml(); },
+  report({ id }) { return repDoc(id); },   /* il testo del report (stessa funzione del PDF) */
+  drain() { return { events: events.splice(0), nextTimer: nextTimer() }; }
+};
+
+G.FS_register = (name, fn) => { api[name] = fn; };
+G.FS_call = function (method, json) {
+  try {
+    const fn = api[method];
+    if (!fn) throw new Error('metodo sconosciuto: ' + method);
+    const result = fn(json ? JSON.parse(json) : {});
+    return JSON.stringify({ ok: true, result: result === undefined ? null : result });
+  } catch (e) {
+    emit('error', { message: method + ': ' + (e && e.message) });
+    return JSON.stringify({ ok: false, error: String(e && e.message || e), stack: String(e && e.stack || '') });
+  }
+};
