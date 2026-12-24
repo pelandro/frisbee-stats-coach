@@ -275,6 +275,15 @@ struct Surface: ViewModifier {
 /// Il vetro di iOS 26 per ciò che galleggia sopra il contenuto; prima di iOS 26 il materiale di sistema,
 /// e con «effetti ridotti» una superficie piena.
 struct FloatingGlass<S: InsettableShape>: ViewModifier {
+    /// Solo nelle prove: senza vetro, per capire se è la scheda grafica virtuale del simulatore a bloccarsi.
+    private static var off: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.environment["SENZA_VETRO"] == "1"
+        #else
+        return false
+        #endif
+    }
+
     @Environment(\.fieldReducedEffects) private var reducedEffects
     @Environment(\.fieldHighContrast) private var highContrast
     let shape: S
@@ -282,7 +291,7 @@ struct FloatingGlass<S: InsettableShape>: ViewModifier {
     var interactive = false
 
     func body(content: Content) -> some View {
-        if reducedEffects || highContrast {
+        if reducedEffects || highContrast || Self.off {
             content.background(tint ?? Palette.card, in: shape).overlay(shape.strokeBorder(Palette.sep, lineWidth: 1))
         } else if #available(iOS 26.0, *) {
             content.glassEffect(Glass.regular.tint(tint).interactive(interactive), in: shape)

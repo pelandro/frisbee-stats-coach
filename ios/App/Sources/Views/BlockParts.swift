@@ -175,7 +175,6 @@ struct TableView: View {
                             .lineLimit(1)
                             .padding(.trailing, 10)
                             .frame(height: row.head ? headHeight : rowHeight, alignment: .leading)
-                            .overlay(alignment: .bottom) { Separator() }
                     }
                 }
             }
@@ -188,21 +187,27 @@ struct TableView: View {
                 ScrollView(.horizontal, showsIndicators: false) { values }
             }
         }
+        // le righe che separano vanno da un bordo all'altro
+        .overlay(alignment: .top) {
+            VStack(spacing: 0) {
+                ForEach(Array(table.rows.enumerated()), id: \.offset) { index, row in
+                    Color.clear.frame(height: row.head ? headHeight : rowHeight)
+                        .overlay(alignment: .bottom) { if index < table.rows.count - 1 { Separator() } }
+                }
+            }
+            .allowsHitTesting(false).accessibilityHidden(true)
+        }
     }
 
     private var values: some View {
-        Grid(alignment: .trailing, horizontalSpacing: 0, verticalSpacing: 0) {
+        ColumnsLayout(spans: table.rows.map { $0.cells.dropFirst().map { $0.span ?? 1 } }) {
             ForEach(Array(table.rows.enumerated()), id: \.offset) { _, row in
-                GridRow {
-                    ForEach(Array(row.cells.dropFirst().enumerated()), id: \.offset) { _, cell in
-                        cellView(cell, head: row.head, first: false, action: nil)
-                            .lineLimit(1).fixedSize()
-                            .padding(.horizontal, 11)
-                            .frame(maxWidth: .infinity, alignment: .trailing)
-                            .frame(height: row.head ? headHeight : rowHeight)
-                            .overlay(alignment: .bottom) { Separator() }
-                            .gridCellColumns(cell.span ?? 1)
-                    }
+                ForEach(Array(row.cells.dropFirst().enumerated()), id: \.offset) { _, cell in
+                    cellView(cell, head: row.head, first: false, action: nil)
+                        .lineLimit(1).fixedSize()
+                        .padding(.horizontal, 11)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .frame(height: row.head ? headHeight : rowHeight)
                 }
             }
         }
@@ -228,6 +233,63 @@ struct TableView: View {
             if let sub = cell.sub { Text(sub).font(.jakarta(12, relativeTo: .caption)).monospacedDigit().foregroundColor(Palette.mu) }
         }
         .multilineTextAlignment(first ? .leading : .trailing)
+    }
+}
+
+/// Celle in colonne larghe quanto serve; lo spazio che avanza si divide in parti uguali, così nessuna colonna esce dal riquadro
+/// (la griglia di iOS dà a tutte la stessa larghezza, e una colonna più larga delle altre sbordava).
+private struct ColumnsLayout: Layout {
+    /// Riga per riga, quante colonne occupa ogni cella.
+    let spans: [[Int]]
+
+    struct Measure { var widths: [CGFloat] = []; var heights: [CGFloat] = [] }
+
+    func makeCache(subviews: Subviews) -> Measure {
+        var result = Measure(widths: Array(repeating: 0, count: spans.map { $0.reduce(0, +) }.max() ?? 0), heights: [])
+        var wide: [(from: Int, span: Int, width: CGFloat)] = []
+        var index = 0
+        for row in spans {
+            var column = 0, height: CGFloat = 0
+            for span in row where index < subviews.count {
+                let size = subviews[index].sizeThatFits(.unspecified)
+                if span == 1 { result.widths[column] = max(result.widths[column], size.width) } else { wide.append((column, span, size.width)) }
+                height = max(height, size.height)
+                column += span
+                index += 1
+            }
+            result.heights.append(height)
+        }
+        for cell in wide where cell.span > 0 {
+            let range = cell.from..<min(cell.from + cell.span, result.widths.count)
+            let missing = cell.width - result.widths[range].reduce(0, +)
+            if missing > 0 { for column in range { result.widths[column] += missing / CGFloat(range.count) } }
+        }
+        return result
+    }
+
+    func updateCache(_ cache: inout Measure, subviews: Subviews) { cache = makeCache(subviews: subviews) }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Measure) -> CGSize {
+        let natural = cache.widths.reduce(0, +)
+        let offered = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? natural
+        return CGSize(width: max(natural, offered), height: cache.heights.reduce(0, +))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Measure) {
+        guard !cache.widths.isEmpty else { return }
+        let extra = max(0, bounds.width - cache.widths.reduce(0, +)) / CGFloat(cache.widths.count)
+        var index = 0, y = bounds.minY
+        for (row, height) in zip(spans, cache.heights) {
+            var column = 0, x = bounds.minX
+            for span in row where index < subviews.count {
+                let width = cache.widths[column..<min(column + span, cache.widths.count)].reduce(0, +) + extra * CGFloat(span)
+                subviews[index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(width: width, height: height))
+                x += width
+                column += span
+                index += 1
+            }
+            y += height
+        }
     }
 }
 

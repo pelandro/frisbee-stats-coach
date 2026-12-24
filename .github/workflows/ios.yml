@@ -16,14 +16,8 @@ concurrency:
 
 jobs:
   app:
-    # xcode-27: immagine GitHub con Xcode 27 (macOS 27), la compilazione ufficiale.
-    # Con [schermate] il percorso si fa anche sulla versione di iOS precedente (Xcode 26).
-    strategy:
-      fail-fast: false
-      matrix:
-        macchina: ${{ fromJSON((github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]')) && '["xcode-27", "macos-26"]' || '["xcode-27"]') }}
-    runs-on: ${{ matrix.macchina }}
-    timeout-minutes: 45
+    runs-on: xcode-27    # immagine GitHub con Xcode 27 (macOS 27): la compilazione ufficiale
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -56,28 +50,53 @@ jobs:
       - name: Compilazione per il simulatore (app e prove di interfaccia)
         working-directory: ios
         timeout-minutes: 8
-        # senza permesso iCloud (ICLOUD_ENABLED=NO): nel simulatore di GitHub non c'è un account Apple
         run: |
           xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ICLOUD_ENABLED=NO build-for-testing
-      # Il simulatore è lento e si è già bloccato: parte solo se il messaggio dell'ultimo commit
-      # contiene [schermate], oppure avviando il flusso a mano.
-      # (L'avvio su iPad è stato tolto: l'accensione di quel simulatore bloccava la macchina e il registro andava perso.)
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ICLOUD_ENABLED=NO ARCHS=arm64 build-for-testing
+
+  # Il percorso nelle schermate, separato dalla compilazione: il simulatore può bloccare tutta la macchina.
+  # Parte solo se il messaggio dell'ultimo commit contiene [schermate], oppure avviando il flusso a mano.
+  percorso:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: iOS 26, macchina: macos-26, senza_vetro: '' }
+          - { nome: iOS 27 senza vetro, macchina: xcode-27, senza_vetro: '1' }
+    name: percorso (${{ matrix.nome }})
+    runs-on: ${{ matrix.macchina }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Compilazione per il simulatore
+        working-directory: ios
+        timeout-minutes: 12
+        # senza permesso iCloud (ICLOUD_ENABLED=NO): nel simulatore di GitHub non c'è un account Apple
+        run: |
+          (cd engine && npm ci && npm run build)
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+          xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ICLOUD_ENABLED=NO ARCHS=arm64 build-for-testing
       - name: Simulatore - accensione
-        if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]') }}
         timeout-minutes: 10
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
           echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b >/dev/null
-      - name: Simulatore - percorso nelle schermate con foto (iPhone)
-        if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]') }}
+      - name: Percorso con foto (iPhone)
         working-directory: ios
         timeout-minutes: 14
+        env:
+          TEST_RUNNER_SENZA_VETRO: ${{ matrix.senza_vetro }}    # il prefisso porta la variabile dentro la prova
         run: ../.github/percorso.sh "$DEVICE" /tmp/shots
       - name: Foto e registro
-        if: ${{ always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]')) }}
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: schermate-${{ matrix.macchina }}
@@ -90,5 +109,4 @@ jobs:
         if: always()
         continue-on-error: true
         timeout-minutes: 2
-        run: |
-          pkill -9 -f 'CoreSimulator|xcodebuild' || true
+        run: pkill -9 -f 'CoreSimulator|xcodebuild' || true

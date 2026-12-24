@@ -4,7 +4,7 @@
 # La prova gira staccata da questo script: qualunque cosa si blocchi, lo script finisce e il registro si salva.
 # Se il percorso resta fermo con l'app aperta, l'app viene interrotta: iOS scrive un rapporto con ciò che stava eseguendo.
 set -u
-DEVICE=$1; OUT=$2; LIMIT=${LIMIT:-660}; STILL=${STILL:-50}
+DEVICE=$1; OUT=$2; LIMIT=${LIMIT:-660}; STILL=${STILL:-60}
 REPORTS=~/Library/Logs/DiagnosticReports
 mkdir -p "$OUT"; LOG=$OUT/percorso.log; STATE=$OUT/stato-app.txt; : > "$LOG"; : > "$STATE"
 rm -f "$OUT/uscita"
