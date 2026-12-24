@@ -6,7 +6,7 @@
 | Riscrittura completa in Swift | tutto nativo, prestazioni migliori | statistiche, regole, salvataggio e sincronizzazione da riscrivere e tenere allineati a mano: alto rischio di numeri diversi | scartata |
 | Capacitor (PWA in una WebView) | rapida, riuso totale | resta un sito in un guscio (linea guida 4.2) | scartata (richiesta esplicita) |
 | React Native | interfaccia nativa | riscrittura comunque dell'interfaccia, nuova dipendenza pesante | scartata |
-| **Interfaccia SwiftUI + logica della PWA eseguita in JavaScriptCore** | interfaccia davvero nativa; **un'unica fonte** per regole, statistiche, dati e sincronizzazione; nessuna dipendenza nell'app | la logica resta JavaScript; alcune schermate hanno un aspetto «a elenco» | **scelta** |
+| **Interfaccia SwiftUI + logica della PWA eseguita in JavaScriptCore** | interfaccia davvero nativa; **un'unica fonte** per regole, statistiche, dati e sincronizzazione; nessuna dipendenza nell'app | la logica resta JavaScript | **scelta** |
 
 ## Come funziona
 ```
@@ -16,7 +16,8 @@
  Il motore chiede al nativo: salvare, condividere, scegliere file/foto, rete, posizione, vibrare, avvisare.
 ```
 - `ios/engine/` impacchetta i moduli della PWA (`npm run build` → `engine.js`). Solo tre moduli che disegnano nella pagina (`32-render`, `21-avvisi`, `31-effetti`) sono sostituiti; `41-pwa` e la barra «vetro» non servono.
-- **Niente WebView.** Home e partita dal vivo hanno viste su misura; le altre schermate vengono tradotte in **blocchi** (titoli, testi, tasti, campi, tabelle, riquadri) e i grafici in **forme da disegnare** con `Canvas`.
+- **Niente WebView.** Home e partita dal vivo hanno viste su misura; le altre schermate vengono tradotte in **componenti con un nome** (piastrelle, recap di una meta, riga di un giocatore, sezioni che si aprono, tasti, campi, tabelle) riconosciuti dalle classi della PWA (`ios/engine/src/views/document.js`), e i grafici in **forme da disegnare** con `Canvas`. Ciò che non ha un componente suo diventa titoli, testi e tasti: nessuna funzione resta fuori.
+- **Aspetto** (`Views/Theme.swift`, `Components.swift`): colori della PWA in chiaro e scuro, carattere Plus Jakarta Sans incluso nell'app (cresce con il testo di iOS), simboli di iOS al posto delle emoji-icona, vetro di iOS 26 solo su ciò che galleggia; prima di iOS 26 il materiale di sistema.
 - Le azioni sono quelle della PWA: le prove di contratto falliscono se la vista nativa offre un'azione che la PWA non ha, o perde un'azione di gioco.
 - `ios/UltimateCore/` è il pacchetto Swift (motore, archivio su file, Portachiavi, controllore): si prova anche su Linux.
 - **Nessun codice scaricato**: `engine.js` è dentro l'app e si aggiorna solo con una nuova versione (linea guida 2.5.2).

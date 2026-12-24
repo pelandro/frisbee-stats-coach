@@ -54,4 +54,8 @@ Nessuna pubblicazione parte da sola.
 ## 6. Compilazione automatica su GitHub
 `.github/workflows/ios.yml` usa un Mac con **Xcode 27**: prove del motore e del nucleo, compilazione Release e per il simulatore. Il percorso delle schermate (iPhone) parte solo se il messaggio dell'ultimo commit contiene `[schermate]`.
 
-**Senza Mac:** per installare l'app sull'iPhone con TestFlight vedi [`TESTFLIGHT.md`](TESTFLIGHT.md). Le foto sono nel registro della compilazione (righe `FOTO …`), perché lo spazio artefatti dell'account è esaurito. Parte al `push` sui rami `claude/**` che toccano `ios/`, oppure a mano quando il file sarà su `main`. Il repository è privato: i minuti macOS contano 10 volte.
+**Senza Mac:** per installare l'app sull'iPhone con TestFlight vedi [`TESTFLIGHT.md`](TESTFLIGHT.md). Foto e registro del percorso sono nell'allegato `schermate` della run (3 giorni); se il percorso si ferma, il flusso annota che cosa stava eseguendo l'app e la chiude.
+
+`.github/workflows/foto.yml` fotografa **ogni** schermata su iPhone e iPad, chiara e scura, con dati inventati (`ios/foto.sh`, `Gallery.swift`, solo in Debug). Parte se il messaggio dell'ultimo commit contiene `[foto]`; le foto sono negli allegati `foto-…`.
+
+Entrambi partono al `push` sui rami `claude/**` che toccano `ios/`, oppure a mano. Il repository è pubblico: i minuti non si pagano, ma i Mac sono pochi e una run può restare in coda; se GitHub non ne assegna uno, si rilancia.
