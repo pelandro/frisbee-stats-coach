@@ -8,7 +8,7 @@ La versione su TestFlight e in `main` è quella del 23 dicembre 2026. La **nuova
 | Analisi, architettura, motore, nucleo Swift | fatti e provati |
 | App, widget e prove di interfaccia con Xcode 27 | **compilano** (per dispositivi e per simulatore) |
 | Nuova grafica di tutte le schermate | fatta; 56 stati fotografati su iPhone e iPad, chiari e scuri, con dati inventati |
-| Percorso nelle schermate (iPhone, simulatore) | superato con la grafica precedente; con la nuova **non ancora**: su iOS 27 si ferma dopo il settimo giocatore della linea e si congela tutta la macchina di GitHub (causa in corso di ricerca; senza il vetro succede lo stesso) |
+| Percorso nelle schermate (iPhone, simulatore) | superato con la grafica precedente. Con la nuova: su iOS 26 l'app non si blocca (la prova toccava il tasto fisso in basso invece dei giocatori sotto: corretta, da rifare); su iOS 27 il Mac di GitHub era sommerso dal simulatore e l'app non partiva |
 | Punteggio sul blocco schermo | attività avviata e presente nella Dynamic Island del simulatore; **aspetto mai visto** |
 | iCloud, Face ID, notifiche | scritti; **mai provati su un dispositivo** |
 | iPad | aspetto visto nelle foto (iOS 26); gesti **non provati** |
