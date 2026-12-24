@@ -138,6 +138,8 @@ private struct EventRow: View {
     @EnvironmentObject private var model: AppModel
     let event: EventSummary
 
+    private var detail: String { ((event.tags ?? []) + [event.record]).filter { !$0.isEmpty }.joined(separator: " · ") }
+
     var body: some View {
         Button {
             if let open = event.open { model.tap(open) }
@@ -149,11 +151,11 @@ private struct EventRow: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(event.name).font(.jakarta(16.5, .semibold)).foregroundColor(Palette.tx)
-                    Text(((event.tags ?? []) + [event.record]).joined(separator: " · ")).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                    if !detail.isEmpty { Text(detail).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu) }
                 }
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                if let games = event.games { Text(games == 1 ? "1 partita" : "\(games) partite").font(.jakarta(13.5, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu).fixedSize() }
+                if let games = event.games { Text(games == 0 ? "Nessuna partita" : games == 1 ? "1 partita" : "\(games) partite").font(.jakarta(13.5, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu).fixedSize() }
                 Chevron()
             }
             .padding(.horizontal, 16).padding(.vertical, 14)
@@ -188,7 +190,7 @@ struct PinnedGame: View {
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     ScoreText(us: game.us, them: game.them, size: 34)
-                    Chevron()
+                    if game.remove != nil { Color.clear.frame(width: 38, height: 38) } else { Chevron() }
                 }
             }
         }
@@ -197,6 +199,17 @@ struct PinnedGame: View {
         .accessibilityLabel("Partita in corso: \(game.name), noi \(game.us), loro \(game.them). \(IconText.spoken(detail))")
         .accessibilityHint("Riprende la partita")
         .accessibilityAddTraits(.isButton)
+        .contextMenu { GameMenu(game: game) }
+        .overlay(alignment: .trailing) {
+            if game.remove != nil {
+                Menu { GameMenu(game: game) } label: {
+                    Image(systemName: "ellipsis").font(.system(size: 15, weight: .bold)).foregroundColor(Palette.mu)
+                        .frame(width: 38, height: 38).background(Palette.fill, in: Circle())
+                }
+                .padding(.trailing, 14)
+                .accessibilityLabel("Altre azioni per \(game.name)")
+            }
+        }
     }
 
     private var detail: String {
@@ -255,16 +268,19 @@ struct GameCard: View {
         Button {
             if let open = game.open { model.tap(open) }
         } label: {
-            Card(tone: tone, spacing: 8) {
+            Card(tone: tone, padding: 14, spacing: 6) {
                 HStack(spacing: 8) {
                     Text(game.name).font(.jakarta(17, .semibold)).kerning(-0.2).foregroundColor(Palette.tx).lineLimit(2).multilineTextAlignment(.leading)
                     Spacer(minLength: 8)
-                    Pill(text: game.statusLabel, fill: pill.0, ink: pill.1, dot: game.status == "live")
+                    ScoreText(us: game.us, them: game.them, size: 25)
                     if game.remove != nil || game.detach != nil { Color.clear.frame(width: 38, height: 38) }
                 }
-                ScoreText(us: game.us, them: game.them, size: 42)
-                clock.font(.jakarta(13.5, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
-                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .center, spacing: 8) {
+                    clock.font(.jakarta(13.5, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 4)
+                    Pill(text: game.statusLabel, fill: pill.0, ink: pill.1, dot: game.status == "live")
+                }
             }
         }
         .buttonStyle(PressStyle(scale: 0.985))
@@ -280,7 +296,7 @@ struct GameCard: View {
                     Image(systemName: "ellipsis").font(.system(size: 15, weight: .bold)).foregroundColor(Palette.mu)
                         .frame(width: 38, height: 38).background(Palette.fill, in: Circle())
                 }
-                .padding(14)
+                .padding(11)
                 .accessibilityLabel("Altre azioni per \(game.name)")
             }
         }

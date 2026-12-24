@@ -12,10 +12,27 @@ struct LiveView: View {
     private var phase: String { live.point.map { "meta \($0.number)" } ?? "linea \(live.setup?.number ?? 0)" }
 
     var body: some View {
+        if sizeClass == .regular {
+            GeometryReader { space in
+                // iPad in orizzontale: i tasti stanno di lato, sotto il pollice destro, e la pagina resta tutta visibile
+                if space.size.width > space.size.height && space.size.width >= 1000 {
+                    HStack(spacing: 0) {
+                        scrolling
+                        VStack(spacing: 0) { Spacer(minLength: 0); dock(side: true); Spacer(minLength: 0).frame(maxHeight: 60) }.frame(width: 264)
+                    }
+                } else {
+                    scrolling.pinned(.bottom) { dock(side: false) }
+                }
+            }
+        } else {
+            scrolling.pinned(.bottom) { dock(side: false) }
+        }
+    }
+
+    private var scrolling: some View {
         ScrollViewReader { proxy in
             page.onChange(of: phase) { _ in proxy.scrollTo("cima", anchor: .top) }
         }
-        .pinned(.bottom) { dock }
     }
 
     private var page: some View {
@@ -53,6 +70,7 @@ struct LiveView: View {
         if let quick = live.quick { QuickNumbersView(quick: quick) }
         if let timeouts = live.timeouts {
             VStack(spacing: 8) {
+                if let countdown = timeouts.countdown { CountdownRow(countdown: countdown) }   // prende il posto del tasto appena toccato: si vede subito
                 HStack(spacing: 8) {
                     ForEach(Array(timeouts.buttons.enumerated()), id: \.offset) { _, item in
                         ItemButton(item: item) {
@@ -94,9 +112,9 @@ struct LiveView: View {
         }
     }
 
-    // MARK: azioni in basso
+    // MARK: azioni in basso (o di lato)
 
-    @ViewBuilder private var dock: some View {
+    private func dock(side: Bool) -> some View {
         VStack(spacing: 8) {
             if let setup = live.setup {
                 ItemButton(item: setup.start, dimmed: 1) {
@@ -129,9 +147,9 @@ struct LiveView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     } else {
                         let keys = shown(point)
-                        EvenGrid(items: keys, columns: 2, stretchLast: false) { item in
+                        EvenGrid(items: keys, columns: side ? 1 : 2, stretchLast: false) { item in
                             let style = GameKey.style(item.a)
-                            ItemButton(item: item, dimmed: 0.3) { GameKey(item: item, symbol: style.symbol, fill: style.fill, ink: style.ink) }
+                            ItemButton(item: item, dimmed: 0.3) { GameKey(item: item, symbol: style.symbol, fill: style.fill, ink: style.ink, tall: side) }
                         }
                     }
                     if let undo = live.undo { UndoButton(item: undo) }
@@ -169,6 +187,55 @@ private struct UndoButton: View {
             .frame(maxWidth: .infinity, minHeight: 42)
             .background(Palette.fill.opacity(0.75), in: Capsule())
         }
+    }
+}
+
+/// Il conto dopo un timeout: scorre da solo e alla fine vibra una volta.
+private struct CountdownRow: View {
+    @EnvironmentObject private var model: AppModel
+    let countdown: LiveModel.Countdown
+    @State private var over = false
+
+    private var start: Date { Date(timeIntervalSince1970: countdown.start / 1000) }
+    private var end: Date { Date(timeIntervalSince1970: countdown.end / 1000) }
+
+    var body: some View {
+        HStack(spacing: 6) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(countdown.label).font(.jakarta(13, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                if over { Text("Tempo finito").font(.jakarta(17, .bold)).foregroundColor(Palette.loss) }
+                else { Text(timerInterval: start...max(start, end), countsDown: true).font(.jakarta(26, .bold, relativeTo: .title2)).monospacedDigit().foregroundColor(Palette.tx) }
+            }
+            .accessibilityElement(children: .combine)
+            Spacer(minLength: 4)
+            step(countdown.less, "−15")
+            step(countdown.more, "+15")
+            ItemButton(item: countdown.close) {
+                Image(systemName: "xmark").font(.system(size: 14, weight: .bold)).foregroundColor(Palette.mu).frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(countdown.close.label)
+        }
+        .padding(.leading, 16).padding(.trailing, 6).padding(.vertical, 7)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Palette.edge, lineWidth: 1))
+        .task(id: countdown.end) {
+            let left = end.timeIntervalSinceNow
+            over = left <= 0
+            guard left > 0 else { return }
+            try? await Task.sleep(nanoseconds: UInt64(left * 1_000_000_000))
+            guard !Task.isCancelled else { return }
+            over = true
+            model.haptic("warning")
+            UIAccessibility.post(notification: .announcement, argument: "Tempo del timeout finito")
+        }
+    }
+
+    private func step(_ item: ActionItem, _ text: String) -> some View {
+        ItemButton(item: item) {
+            Text(text).font(.jakarta(15, .semibold)).monospacedDigit().foregroundColor(Palette.ac)
+                .frame(width: 50, height: 44).background(Palette.fill, in: Capsule())
+        }
+        .accessibilityLabel(item.label)
     }
 }
 
@@ -259,6 +326,7 @@ private struct GameKey: View {
     let symbol: String
     let fill: Color
     let ink: Color
+    var tall = false
 
     var body: some View {
         HStack(spacing: 9) {
@@ -267,7 +335,7 @@ private struct GameKey: View {
         }
         .foregroundColor(ink)
         .padding(.horizontal, 8)
-        .frame(maxWidth: .infinity, minHeight: height)
+        .frame(maxWidth: .infinity, minHeight: tall ? height * 1.5 : height)
         .background {
             let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
             shape.fill(fill)

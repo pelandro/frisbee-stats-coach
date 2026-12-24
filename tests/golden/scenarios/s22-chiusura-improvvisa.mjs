@@ -19,7 +19,7 @@ export default {
       return prima;
     };
 
-    await h.act('newg'); await h.set('#nn', 'vs Crash'); await h.act('nfm', 'grass'); await h.act('nff', 'D'); await h.act('nfc'); await h.tick(15000);
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'vs Crash'); await h.act('nfm', 'grass'); await h.act('nff', 'D'); await h.act('nfc'); await h.tick(15000);
     await crash('partita appena creata'); assert.equal((await h.state()).games.length, 1);
     await open((await G()).id); for (const i of I.slice(0, 7)) await h.act('tog', i); await h.act('start'); await h.tick(3000);
     await crash('meta iniziata'); let g = await G(); assert.ok(g.cur && g.cur.players.length === 7 || g.cur, 'la meta in corso c\'è ancora');

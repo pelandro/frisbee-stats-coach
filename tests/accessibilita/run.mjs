@@ -122,7 +122,7 @@ const audit = () => ({ fn: () => {
   const aud = () => h.page.evaluate(audit().fn);
   const backHome = () => h.page.evaluate(() => { S.gid = null; S.tab = 'home'; S.nf = null; UI.PLY = null; UI.SHEET = null; UI.P = null; render(); });
   const SC = {
-    'Partite': async () => {}, 'Nuova partita': async () => { await h.act('newg'); }, 'Nuova partita (altre impostazioni)': async () => { await h.act('newg'); await h.act('open', 'nfx'); },
+    'Partite': async () => {}, 'Nuova partita': async () => { await h.act('newg'); }, 'Nuova partita (regole aperte)': async () => { await h.act('newg'); await h.act('open', 'nfo'); await h.act('open', 'nfx'); },
     'Squadra': async () => { await h.act('tab', 'team'); }, 'Squadra (Modifica)': async () => { await h.act('tab', 'team'); await h.act('edm'); },
     'Generali': async () => { await h.act('tab', 'all'); }, 'Generali (Dettagli)': async () => { await h.act('tab', 'all'); await h.act('lv', 'd'); },
     'Impostazioni': async () => { await h.act('tab', 'set'); }, 'Nuovo evento': async () => { await h.act('open', 'evnew'); },

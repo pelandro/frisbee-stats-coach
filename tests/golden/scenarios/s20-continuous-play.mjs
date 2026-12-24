@@ -16,7 +16,7 @@ export default {
     const step = async (a, v, k) => { for (let i = 0; i < k; i++) await h.page.evaluate(([aa, vv]) => document.querySelector(`[data-a="${aa}"][data-v="${vv}"]`).click(), [a, v]); await h.tick(40); };
 
     // la personalizzata ha la scelta «Pull ogni meta» / «Continuous play»; gli altri formati no
-    await h.act('newg'); await h.set('#nn', 'Continuous 3v3'); await h.act('nfm', 'grass');
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'Continuous 3v3'); await h.act('nfm', 'grass');
     assert.equal(await h.page.evaluate(() => !!document.querySelector('[data-a="nfcp"]')), false);
     await h.act('nfm', 'custom'); await step('nfn', '-', 4); await h.act('nff', 'D');   // da grass (7) a 3 giocatori
     assert.equal(await h.page.evaluate(() => S.nf.cont), undefined);        // di partenza: pull ogni meta
@@ -90,7 +90,7 @@ export default {
     // senza continuous play cambia a ogni meta, come sempre
     const lato = () => h.page.evaluate(() => UI.T.o || 'r');
     const giro = async (cont, n) => {
-      await h.act('newg'); await h.set('#nn', cont ? 'Avanzata continuous' : 'Avanzata normale'); await h.act('nfm', 'custom'); await step('nfn', '-', 4);
+      await h.act('newg'); await h.regole(); await h.set('#nn', cont ? 'Avanzata continuous' : 'Avanzata normale'); await h.act('nfm', 'custom'); await step('nfn', '-', 4);
       if (cont) await h.act('nfcp', '1'); await h.act('nfr', 'a'); await h.act('nff', 'D'); await h.act('nfc'); await h.tick(15000);
       const out = [];
       for (let k = 0; k < n; k++) {

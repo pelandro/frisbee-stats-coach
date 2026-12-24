@@ -99,3 +99,20 @@ button[data-a=tmo].off{opacity:.62}
 @media (max-width:349px){.grid.lng{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:700px){.grid.lng{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.lng>button.ptile{min-height:56px;padding:8px 12px}}
 @media (min-width:1000px){.grid.lng{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* conto alla rovescia dopo un timeout */
+.tmc{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 8px;padding:8px 8px 8px 14px;border-radius:var(--r-m,18px);background:var(--card);box-shadow:var(--sh)}
+.tmcl{flex:1;min-width:0;display:flex;flex-direction:column}.tmcl span{font-size:var(--fs-cap);color:var(--mu)}
+.tmcl b{font-size:var(--fs-t2);line-height:1.1;font-variant-numeric:tabular-nums}
+.tmc.over .tmcl b{color:var(--losT);font-size:var(--fs-body)}
+.tmc .stp button{min-width:52px;font-size:var(--fs-sub)}
+.tmc .tmcx{flex:none;width:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%}
+/* partita in evidenza: il menu ⋯ accanto, con un tocco suo */
+.pinw .pinl{padding-right:62px}
+.pinw>.mre{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:40px;height:40px;min-width:0;min-height:40px;padding:0;border:0;border-radius:50%;background:var(--fill);color:var(--mu);display:inline-flex;align-items:center;justify-content:center}
+.pinw>.mre .ic{width:20px;height:20px;margin:0}
+/* scheda di una partita su due righe: nome e risultato, poi data ed esito */
+.gh .gsc{flex:none;font-size:calc(24px * var(--tz));margin:0;letter-spacing:-.02em;line-height:1.1}
+.gsr{gap:var(--sp-2);margin:6px 0 0}.gsr .gmt{flex:1;min-width:0}.gsr .gpill{flex:none}
+/* nuova partita: le regole in una riga */
+.nfr .flb{padding-bottom:var(--sp-4)}
+.nwr{white-space:nowrap}

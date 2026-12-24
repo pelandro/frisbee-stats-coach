@@ -53,6 +53,9 @@ final class AppModel: ObservableObject, PlatformServices {
         if let gallery = Gallery() { gallery.run { [weak self] in self?.apply($0) }; return }
         #endif
         start()
+        NotificationCenter.default.addObserver(forName: ShortcutRequest.posted, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.serveShortcut() }
+        }
         NotificationCenter.default.addObserver(forName: .CKAccountChanged, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.refreshCloud() }
         }
@@ -194,6 +197,20 @@ final class AppModel: ObservableObject, PlatformServices {
         if let pending = draft { commit(pending.id, pending.value) }
     }
 
+    /// «Apri la partita in corso» e «Nuova partita» da Siri, Spotlight o tasto Azione. Passa dalle stesse azioni dei tasti dell'app.
+    private func serveShortcut() {
+        guard controller != nil, let view, let request = ShortcutRequest.pending else { return }
+        ShortcutRequest.pending = nil
+        switch request {
+        case .resume:
+            if let game = view.activity { if view.live?.id == game.id { act("tab", "game") } else { act("opg", game.id) } }
+            else { showToast("Nessuna partita in corso", button: nil, isError: false) }
+        case .create:
+            if view.live != nil { act("back") }
+            act("newg")
+        }
+    }
+
     func scenePhaseChanged(_ phase: ScenePhase) {
         lock.scenePhaseChanged(phase)
         switch phase {
@@ -202,6 +219,7 @@ final class AppModel: ObservableObject, PlatformServices {
             controller?.perform { try $0.setVisible(true); try $0.tick() }
             liveActivity.update(view?.activity, force: true)
             refreshCloud()
+            serveShortcut()
         case .background:
             commitDraft()
             controller?.perform { try $0.setVisible(false); try $0.flush() }
@@ -229,7 +247,14 @@ final class AppModel: ObservableObject, PlatformServices {
     func haptic(_ kind: String?) { haptics.play(kind) }
 
     func share(_ files: [EngineEvent.SharedFile], completion: @escaping @MainActor (Bool) -> Void) {
-        presenter.share(files, completion: completion)
+        // l'immagine per la chat arriva come dati: la disegna SwiftUI, poi è un file come gli altri
+        var ready: [EngineEvent.SharedFile] = []
+        for file in files {
+            guard file.mime == StaffCard.mime else { ready.append(file); continue }
+            guard let png = StaffCardView.png(from: file.data) else { showToast("Immagine non riuscita", button: nil, isError: true); completion(false); return }
+            ready.append(EngineEvent.SharedFile(name: file.name, mime: "image/png", b64: png.base64EncodedString()))
+        }
+        presenter.share(ready, completion: completion)
     }
 
     func copy(_ text: String) { UIPasteboard.general.string = text }

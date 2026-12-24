@@ -15,6 +15,7 @@ function onScreen(h) {
     if (hidden) continue;                                     // sezioni chiuse: non sono a schermo nemmeno nella PWA
     const a = n.attrs;
     m.set(key({ a: a['data-a'], v: a['data-v'], i: a['data-i'], r: a['data-r'] }), /(^|\s)off(\s|$)/.test(a.class || ''));
+    if (a['data-a'] === 'menu') m.set(key({ a: 'delg', v: a['data-v'] }), false);   // «Elimina partita» sta nel menu ⋯ (14, menuItems)
   }
   return m;
 }
@@ -70,7 +71,7 @@ test('home: vuota, con giocatori, con partita in corso', async () => {
   await h.act('typ', 'O'); await h.act('start'); await h.act('back'); await h.tick(1000);
   v = check(h, 'home con partita');
   assert.equal(v.home.live.running, true); assert.equal(v.home.live.statusLabel, '—');   // come la PWA con la prima meta in corso
-  assert.equal(v.home.games.length, 1);
+  assert.equal(v.home.live.name, (await h.state()).games[0].name); assert.equal(v.home.games.length, 0, 'la partita in evidenza non si ripete');
 });
 
 for (const mixed of [false, true]) {
@@ -163,7 +164,7 @@ test('server consentito: quello della PWA se richiesto, nessuno in modo predefin
 test('schermate in blocchi: ogni tasto e campo della PWA arriva alla vista nativa', async () => {
   const h = await createEngine();
   await newGame(h);
-  for (const [a, v] of [['back'], ['tab', 'all'], ['tab', 'team'], ['tab', 'set'], ['tab', 'home'], ['newg'], ['open', 'nfx']]) {
+  for (const [a, v] of [['back'], ['tab', 'all'], ['tab', 'team'], ['tab', 'set'], ['tab', 'home'], ['newg'], ['open', 'nfo'], ['open', 'nfx']]) {
     await h.act(a, v);
     const html = h.call('screenHtml'), s = screenBlocks(html);
     const have = new Set(actionsIn(s.blocks).concat(s.modal ? actionsIn(s.modal.blocks) : []).map(key));

@@ -44,11 +44,11 @@ export default {
     await chip('prole', 'H'); assert.equal((await p1()).role, 'H');
 
     // una partita nuova di Open A parte con Cutter e Difesa per Anna, una di Open B con i predefiniti
-    await h.act('edm'); await h.act('tab', 'home'); await h.act('newg'); await h.set('#nn', 'Partita Open A'); await h.act('nftm', T1); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
+    await h.act('edm'); await h.act('tab', 'home'); await h.act('newg'); await h.regole(); await h.set('#nn', 'Partita Open A'); await h.act('nftm', T1); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
     let g = (await st()).games[0];
     assert.equal(g.team, T1); assert.deepEqual([g.roster.find(x => x.id === a).role, g.roster.find(x => x.id === a).line], ['C', 'D']);
     await h.act('back'); await h.tick(300);
-    await h.act('newg'); await h.set('#nn', 'Partita Open B'); await h.act('nftm', T2); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'Partita Open B'); await h.act('nftm', T2); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
     g = (await st()).games[0];
     assert.equal(g.team, T2); assert.deepEqual([g.roster.find(x => x.id === a).role, g.roster.find(x => x.id === a).line], ['H', 'O']);
     await h.act('back'); await h.tick(300);

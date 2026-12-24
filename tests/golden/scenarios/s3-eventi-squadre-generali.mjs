@@ -52,7 +52,7 @@ export default {
     await h.act('delg', gid(8), { root: '#app' }); await cfm(h, true); await h.snap('partita-eliminata');
     // ---- nuova partita con evento/squadra/giorno
     // (app) la sezione Evento compare solo dopo la scelta della squadra e mostra solo i suoi eventi; cambiando squadra l'evento dell'altra non resta
-    await h.act('newg'); await h.snap('nuova-partita-senza-squadra');
+    await h.act('newg'); await h.snap('nuova-partita-senza-squadra'); await h.regole();
     if (h.target === 'app') {
       assert.equal(await h.has('[data-a="nfe"]'), false);
       await h.act('nftm', tid(1)); await h.snap('nuova-partita-eventi-della-squadra');
@@ -64,7 +64,7 @@ export default {
     } else { await h.act('nfe', eid(1)); await h.act('nfd', '+'); await h.act('nftm', tid(2)); await h.act('nfcat', 'M'); await h.snap('nuova-partita-evento'); }
     await h.act('nfm', 'beach'); await h.act('nft', '-'); await h.act('nfs', 'p1'); await h.act('nff', 'D'); await h.set('#nn', 'vs Ancona'); await h.snap('nuova-partita-beach');
     await h.act('nfc'); await h.snap('partita-creata'); await h.act('back');
-    await h.act('newg'); await h.act('nfx'); await h.snap('nuova-partita-annullata');
+    await h.act('newg'); await h.regole(); await h.act('nfx'); await h.snap('nuova-partita-annullata');
     // partita conclusa
     await h.act('opg', gid(7)); await h.snap('partita-conclusa');
     await h.act('back');

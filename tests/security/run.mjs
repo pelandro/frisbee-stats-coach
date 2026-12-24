@@ -107,7 +107,7 @@ async function inspect(h, label, hits) {
 
 // ---- Parte B: la Content-Security-Policy ferma gli script anche se un testo pericoloso arrivasse nella pagina
 {
-  const raw = makeState({ roster, games: [Object.assign(genGame({ id: gid(1), name: 'vs Torino', roster, date: '20/10/2026', seed: 11, nPoints: 6 }), { time: C('csp') })], events: [], teams: [] });
+  const raw = makeState({ roster, games: [Object.assign(genGame({ id: gid(1), name: 'vs Torino', roster, date: '20/10/2026', seed: 11, nPoints: 6 }), { time: C('csp'), tend: 1 })], events: [], teams: [] });
   const h = await createHarness({ target: 'app', seed: raw });
   await h.page.addInitScript?.(() => {});
   await h.page.evaluate(() => { window.__csp = 0; document.addEventListener('securitypolicyviolation', () => { window.__csp++; }); });

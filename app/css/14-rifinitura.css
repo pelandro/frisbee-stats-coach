@@ -104,7 +104,6 @@ button.endb:disabled,button.endb.off{background:var(--fill);color:var(--mu);opac
 .nfrdy{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-s);border-left:4px solid var(--bd);background:var(--card2)}
 .nfrdy.ok{border-left-color:var(--ok);background:var(--ok-b)}.nfrdy.warn{border-left-color:var(--warn);background:var(--warn-b)}
 .card.nfrdy{margin-top:0;border-radius:var(--r-m)}
-.nfpre{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);background:var(--info-b)}
 
 /* M3 · accessibilità: ciò che si tocca è un vero pulsante (tastiera, VoiceOver); l'area di tocco resta quella di prima */
 button.li,.card button.li{width:100%;margin:0;border-radius:0;border-top:0;border-left:0;border-right:0;background:none;font:inherit;letter-spacing:inherit;word-spacing:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-user-select:auto;user-select:auto}

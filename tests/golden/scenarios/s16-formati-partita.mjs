@@ -14,7 +14,7 @@ export default {
     const sel = async n => { for (const i of I.slice(0, n)) await h.act('tog', i); };
 
     // INDOOR: valori di partenza del formato; nessun campo personalizzato salvato (vale quello del formato)
-    await h.act('newg'); await h.set('#nn', 'Indoor Roma'); await h.act('nfm', 'indoor'); await h.act('nff', 'O'); await h.snap('form-indoor');
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'Indoor Roma'); await h.act('nfm', 'indoor'); await h.act('nff', 'O'); await h.snap('form-indoor');
     await h.act('nfc'); await h.tick(15000);
     let g = (await games())[0];
     assert.equal(g.mode, 'indoor'); assert.equal(g.maxp, 5); assert.equal(g.cap, 13); assert.equal(g.tmax, 1); assert.equal(g.fld, undefined);
@@ -23,14 +23,14 @@ export default {
     await h.act('back'); await h.tick(300);
 
     // INDOOR con registrazione avanzata: il campo ha le misure indoor (36 × 18 m)
-    await h.act('newg'); await h.set('#nn', 'Indoor avanzata'); await h.act('nfm', 'indoor'); await h.act('nfr', 'a'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'Indoor avanzata'); await h.act('nfm', 'indoor'); await h.act('nfr', 'a'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
     await sel(5); await h.act('start'); await h.tick(5000); await h.snap('indoor-avanzata-campo');
     const vb = await h.page.evaluate(() => document.querySelector('svg.fld').getAttribute('viewBox'));
     assert.equal(vb, '0 0 36 18');   // il campo si disegna in metri: 36 × 18
     await h.act('back'); await h.tick(300);
 
     // GRASS con il campo di un'altra misura (campi non standard): dal modulo si cambiano lunghezza, larghezza e mete; si salva solo se diverso dallo standard
-    await h.act('newg'); await h.set('#nn', 'Grass campo piccolo'); await h.act('nfm', 'grass'); await h.act('nff', 'O');
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'Grass campo piccolo'); await h.act('nfm', 'grass'); await h.act('nff', 'O');
     const stepM = async (a2, v2, k) => { for (let i = 0; i < k; i++) await h.page.evaluate(([aa, vv]) => document.querySelector(`[data-a="${aa}"][data-v="${vv}"]`).click(), [a2, v2]); await h.tick(40); };
     await stepM('nfl', 'L-', 2); await stepM('nfl', 'W-', 3); await stepM('nfl', 'Z-', 2); await h.snap('form-grass-campo-cambiato');
     await h.act('nfc'); await h.tick(15000);
@@ -39,13 +39,13 @@ export default {
     await h.snap('grass-campo-cambiato-creata');
     await h.act('back'); await h.tick(300);
     // grass con le misure standard: nessun campo salvato (anche dopo averlo toccato e riportato com'era)
-    await h.act('newg'); await h.set('#nn', 'Grass standard'); await h.act('nfm', 'grass'); await h.act('nff', 'O');
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'Grass standard'); await h.act('nfm', 'grass'); await h.act('nff', 'O');
     await stepM('nfl', 'L+', 1); await stepM('nfl', 'L-', 1); await h.act('nfc'); await h.tick(15000);
     assert.equal((await games())[0].fld, undefined);
     await h.act('back'); await h.tick(300);
 
     // PERSONALIZZATA: 4 giocatori, a 11, campo 41 × 20 m con mete da 5 m (parte dai valori del formato usato prima: indoor 36 × 18, mete 4)
-    await h.act('newg'); await h.set('#nn', 'Personalizzata 4v4'); await h.act('nfm', 'custom'); await h.act('nff', 'O');
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'Personalizzata 4v4'); await h.act('nfm', 'custom'); await h.act('nff', 'O');
     const step = async (a, v, k) => { for (let i = 0; i < k; i++) await h.page.evaluate(([aa, vv]) => document.querySelector(`[data-a="${aa}"][data-v="${vv}"]`).click(), [a, v]); await h.tick(40); };
     await step('nfn', '-', 1); await step('nfk', '-', 2); await step('nfl', 'L+', 1); await step('nfl', 'W+', 2); await step('nfl', 'Z+', 1);
     await h.snap('form-personalizzata');
@@ -69,7 +69,7 @@ export default {
     await h.act('back'); await h.tick(300);
 
     // misure del campo anche dai dati di una partita registrata in modo semplice (beach): si cambiano e si riportano allo standard
-    await h.act('newg'); await h.set('#nn', 'Beach semplice'); await h.act('nfm', 'beach'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'Beach semplice'); await h.act('nfm', 'beach'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
     const gb = (await games())[0];
     await sel(5); await h.act('start'); await h.tick(5000); await h.act('goal'); await pick(I[0]); await pick(I[1]); await h.tick(5000);
     await h.act('back'); await h.act('opg', gb.id); await h.act('tab', 'stats'); await h.act('lv', 'd'); if (!(await h.page.evaluate(() => !!document.querySelector('[data-a="av_fld"]')))) await h.act('open', 'meta'); await h.snap('dati-beach-semplice-campo');

@@ -264,7 +264,7 @@ function table(n) {
   return rows.length ? { t: 'table', style: c.includes('ptab') ? 'players' : c.includes('grp') ? 'groups' : 'compare', rows } : null;
 }
 
-const SMALL = /^(mu|fs12|fs13|legend|hint|tmnote|nfpre|wlow|sbt|cm)$/;
+const SMALL = /^(mu|fs12|fs13|legend|hint|tmnote|wlow|sbt|cm)$/;
 const isLabel = n => has(n, 'lb') || has(n, 'lbm');
 /* il riquadro di avviso */
 const cardTone = n => { const c = cls(n); return c.includes('crit') ? 'loss' : c.includes('ok') ? 'win' : c.includes('warn') || c.includes('warnc') ? 'warn' : null; };

@@ -8,6 +8,7 @@ import { needN, isMx, lineState, mxOk, genFull, mixCard, mixLine } from '../../.
 import { pointLine, lastLineOf } from '../../../../app/js/16-aggregati-linee.js';
 import { fresh, lineGroups, objInfo, quickNums } from '../../../../app/js/28-vista-linea.js';
 import { canSaveLine, linesFor } from '../../../../app/js/28a-linee-salvate.js';
+import { tmcNow } from '../../../../app/js/28b-conto-timeout.js';
 import { OPEN } from '../../../../app/js/26-filtri.js';
 import { undoShort, evText, tOf } from '../../../../app/js/08-vista-home.js';
 import { recapSection } from '../../../../app/js/25-vista-recap.js';
@@ -33,6 +34,12 @@ function sections(g, st) {
 
 /* righe chiuse che dicono già l'essenziale: numeri della partita e punteggio a cui si gioca (28, quickRow e objRow) */
 function quick(g) { const q = quickNums(g); return q && { summary: q.sum, open: !!OPEN.qn, toggle: btn('Numeri della partita', 'open', { v: 'qn' }), rows: !OPEN.qn ? [] : q.rows.map(([label, value, note]) => ({ label, value: String(value), note })) }; }
+/* il conto dopo un timeout: gli estremi in millisecondi; il tempo lo fa scorrere iOS */
+function countdown(g) {
+  const c = tmcNow(g); if (!c) return null;
+  const say = 'Durata del timeout: ', now = ' (ora ' + fmt(c.len * 1000) + ')';
+  return { label: c.who, start: c.start, end: c.end, less: btn(say + 'meno 15 secondi' + now, 'tmcd', { v: '-' }), more: btn(say + 'più 15 secondi' + now, 'tmcd', { v: '+' }), close: btn('Chiudi il conto alla rovescia', 'tmcx') };
+}
 function target(g) {
   const o = objInfo(g), step = (label, a) => ({ label, less: btn(label + ': meno', a, { v: '-' }), more: btn(label + ': più', a, { v: '+' }) });
   return { summary: o.sum, open: !!OPEN.ob, toggle: btn('Punteggio a cui si gioca', 'open', { v: 'ob' }),
@@ -109,6 +116,7 @@ export function live() {
     timeouts: g.tend ? null : {
       buttons: [btn('Timeout noi ' + tos('us') + '/' + g.tmax, 'tmo', { v: 'us' }), btn('Timeout loro ' + tos('them') + '/' + g.tmax, 'tmo', { v: 'them' })],
       taken: g.tos.map(x => (x.team === 'us' ? 'noi' : 'loro') + ' (meta ' + (x.pt + 1) + ')'), undo: g.tos.length ? btn('Togli ultimo', 'tmundo') : null,
+      countdown: countdown(g),
       limit: { label: 'Timeout per squadra · ' + g.tmax, less: btn('Timeout per squadra: meno', 'gtmax', { v: '-' }), more: btn('Timeout per squadra: più', 'gtmax', { v: '+' }) }
     },
     undo: g.tend || !canUndo(g) ? null : btn(undo ? 'Annulla · ' + undo : 'Annulla', 'undo'),

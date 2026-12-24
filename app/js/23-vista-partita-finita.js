@@ -17,4 +17,4 @@ export function finishedHtml(g){
  return `<div class="banner" style="background:linear-gradient(135deg,${col},${col2})"><div class="bt">${res}</div><div class="bs">${u} – ${t}</div><div class="bi">${sub}</div></div>
  <div class="card"><div class="kts">${tiles}</div></div>
  <h2>Andamento gara</h2><div class="card">${trendHtml(g)}</div>
- ${notesCard(g)}<button class="big pri" data-a="pdf" data-v="${g.id}">⬇ Scarica PDF</button><button class="big mt8" data-a="tab" data-v="stats">📊 Statistiche complete e modifica</button><button class="big mt8" data-a="reopen">Riapri partita</button>`}
+ ${notesCard(g)}<button class="big pri" data-a="pdf" data-v="${g.id}">⬇ Scarica PDF</button><button class="big mt8" data-a="img" data-v="${g.id}">🖼 Immagine per la chat</button><button class="big mt8" data-a="tab" data-v="stats">📊 Statistiche complete e modifica</button><button class="big mt8" data-a="reopen">Riapri partita</button>`}

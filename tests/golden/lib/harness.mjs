@@ -136,6 +136,8 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       if (o.r) sel += `[data-r="${o.r}"]`;
       await h.click(o.root ? `${o.root} ${sel}` : sel);
     },
+    // in «Nuova partita» le regole partono chiuse quando ci sono già quelle dell'ultima volta: si aprono come farebbe una persona
+    async regole() { if (await h.has('[data-a="open"][data-v="nfo"][aria-expanded="false"]')) await h.act('open', 'nfo'); },
     fake: syncFake,
     // aspetta (tempo reale) che una condizione nella pagina diventi vera, ad es. la fine di una sincronizzazione
     async until(expr, ms = 5000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await page.evaluate(expr)) { await h.tick(60); return true; } await new Promise(r => setTimeout(r, 25)); } throw new Error('condizione non raggiunta: ' + expr); },

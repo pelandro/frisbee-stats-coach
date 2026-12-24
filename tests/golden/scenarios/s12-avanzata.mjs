@@ -12,7 +12,7 @@ export default {
     const I = await h.ids(), line1 = I.slice(0, 7), line2 = [I[7], ...I.slice(0, 6)];
     const sel = async list => { for (const i of list) await h.act('tog', i); };
     const pick = v => h.act('pick', v);
-    await h.act('newg'); await h.set('#nn', 'vs Avanzata'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.snap('nuova-partita-semplice');
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'vs Avanzata'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.snap('nuova-partita-semplice');
     await h.act('nfr', 'a'); await h.snap('nuova-partita-avanzata'); await h.act('nfsl', 'l'); await h.snap('nuova-partita-lato-sinistra'); await h.act('nfsl', 'r');
     await h.act('nfr', 's'); await h.snap('nuova-partita-di-nuovo-semplice');
     await h.act('nfr', 'a'); await h.act('nfc'); await h.tick(15000); await h.snap('partita-creata');

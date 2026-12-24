@@ -5,21 +5,6 @@
 </path>
 </svg>
 </button>
-<div class="card pfb">
-<div class="mu fs12 mb4">Categoria</div>
-<div class="chips pfc">
-<button class="chip alt sm" data-a="pfc" data-v="all" aria-pressed="false">Tutte</button>
-<button class="chip on sm" data-a="pfc" data-v="O" aria-pressed="true">Open · 2</button>
-<button class="chip alt sm" data-a="pfc" data-v="M" aria-pressed="false">Mixed · 2</button>
-</div>
-<div class="mu fs12 mb4 mt8">Squadra</div>
-<div class="chips pfc">
-<button class="chip on sm" data-a="pft" data-v="all" aria-pressed="true">Tutte</button>
-<button class="chip alt sm" data-a="pft" data-v="t1792396800000" aria-pressed="false">Open A · 2</button>
-<button class="chip alt sm" data-a="pft" data-v="t1792310400000" aria-pressed="false">Mixed B · 1</button>
-<button class="chip alt sm" data-a="pft" data-v="none" aria-pressed="false">Senza squadra · 1</button>
-</div>
-</div>
 <div class="hero">
 <button class="pav" data-a="pimg" aria-label="Aggiungi una foto del giocatore">
 <span class="pn">1</span>
@@ -35,6 +20,102 @@
 <div class="fx1">
 <div class="hn">Anna</div>
 <div class="mu">Open</div>
+</div>
+</div>
+<div class="card pfb">
+<div class="mu fs12 mb4">Categoria</div>
+<div class="chips pfc">
+<button class="chip alt sm" data-a="pfc" data-v="all" aria-pressed="false">Tutte</button>
+<button class="chip on sm" data-a="pfc" data-v="O" aria-pressed="true">Open · 2</button>
+<button class="chip alt sm" data-a="pfc" data-v="M" aria-pressed="false">Mixed · 2</button>
+</div>
+<div class="mu fs12 mb4 mt8">Squadra</div>
+<div class="chips pfc">
+<button class="chip on sm" data-a="pft" data-v="all" aria-pressed="true">Tutte</button>
+<button class="chip alt sm" data-a="pft" data-v="t1792396800000" aria-pressed="false">Open A · 2</button>
+<button class="chip alt sm" data-a="pft" data-v="t1792310400000" aria-pressed="false">Mixed B · 1</button>
+<button class="chip alt sm" data-a="pft" data-v="none" aria-pressed="false">Senza squadra · 1</button>
+</div>
+</div>
+<h2>Per meta</h2>
+<div class="card">
+<div class="mu">2 partite · 15 mete (8 in attacco · 7 in difesa)</div>
+<div class="kts mt12">
+<div class="kt">
+<div class="kl">Goal</div>
+<div class="kv">
+<b>3</b>
+</div>
+<div class="ks">0,20 a meta</div>
+</div>
+<div class="kt">
+<div class="kl">Assist</div>
+<div class="kv">
+<b>0</b>
+</div>
+<div class="ks">0,00 a meta</div>
+</div>
+<div class="kt">
+<div class="kl">Goal + assist</div>
+<div class="kv">
+<b>3</b>
+</div>
+<div class="ks">0,20 a meta</div>
+</div>
+<div class="kt">
+<div class="kl">G+A per partita</div>
+<div class="kv">
+<b>1,50</b>
+</div>
+<div class="ks">in 2 partite</div>
+</div>
+<div class="kt">
+<div class="kl">Mete per partita</div>
+<div class="kv">
+<b>7,5</b>
+</div>
+<div class="ks">in 2 partite</div>
+</div>
+<div class="kt">
+<div class="kl">Difese</div>
+<div class="kv">
+<b>1</b>
+</div>
+<div class="ks">0,07 a meta</div>
+</div>
+<div class="kt">
+<div class="kl">Turnover</div>
+<div class="kv">
+<b>1</b>
+</div>
+<div class="ks">0,07 a meta · centro 1 · meta 0</div>
+</div>
+<div class="kt">
+<div class="kl">Pull dentro</div>
+<div class="kv">
+<b>1/1</b>
+</div>
+</div>
+<div class="kt">
+<div class="kl">⭐ / 💀</div>
+<div class="kv">
+<b>0 / 0</b>
+</div>
+</div>
+<div class="kt">
+<div class="kl">Hold in campo</div>
+<div class="kv">
+<b>88%</b>
+</div>
+<div class="ks">7 su 8 · squadra 88%</div>
+</div>
+<div class="kt">
+<div class="kl">Break in campo</div>
+<div class="kv">
+<b>29%</b>
+</div>
+<div class="ks">2 su 7 · squadra 38%</div>
+</div>
 </div>
 </div>
 <div class="pcols two">
@@ -171,72 +252,37 @@
 </div>
 </div>
 </div>
-<h2>Per meta</h2>
+<h2>Andamento</h2>
 <div class="card">
-<div class="mu">2 partite · 15 mete (8 in attacco · 7 in difesa)</div>
-<div class="kts mt12">
-<div class="kt">
-<div class="kl">Goal</div>
-<div class="kv">
-<b>3</b>
+<b>Plus/minus</b>
+<svg class="chart mt4" role="img" aria-label="Plus/minus, partita per partita dalla più vecchia. 1: +2, 2: +1." viewBox="0 0 328 86">
+<line x1="10" x2="318" y1="72" y2="72" stroke="currentColor" opacity=".3">
+</line>
+<rect x="73" y="18" width="28" height="54" rx="4" fill="var(--ch-pos)">
+</rect>
+<text x="87" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+2</text>
+<rect x="227" y="45" width="28" height="27" rx="4" fill="var(--ch-pos)">
+</rect>
+<text x="241" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+1</text>
+<text x="87" y="82" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
+<text x="241" y="82" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
+</svg>
+<div class="mt12">
+<b>Turnover</b>
 </div>
-<div class="ks">0,20 a meta</div>
-</div>
-<div class="kt">
-<div class="kl">Assist</div>
-<div class="kv">
-<b>0</b>
-</div>
-<div class="ks">0,00 a meta</div>
-</div>
-<div class="kt">
-<div class="kl">Goal + assist</div>
-<div class="kv">
-<b>3</b>
-</div>
-<div class="ks">0,20 a meta</div>
-</div>
-<div class="kt">
-<div class="kl">G+A per partita</div>
-<div class="kv">
-<b>1,50</b>
-</div>
-<div class="ks">in 2 partite</div>
-</div>
-<div class="kt">
-<div class="kl">Mete per partita</div>
-<div class="kv">
-<b>7,5</b>
-</div>
-<div class="ks">in 2 partite</div>
-</div>
-<div class="kt">
-<div class="kl">Difese</div>
-<div class="kv">
-<b>1</b>
-</div>
-<div class="ks">0,07 a meta</div>
-</div>
-<div class="kt">
-<div class="kl">Turnover</div>
-<div class="kv">
-<b>1</b>
-</div>
-<div class="ks">0,07 a meta · centro 1 · meta 0</div>
-</div>
-<div class="kt">
-<div class="kl">Pull dentro</div>
-<div class="kv">
-<b>1/1</b>
-</div>
-</div>
-<div class="kt">
-<div class="kl">⭐ / 💀</div>
-<div class="kv">
-<b>0 / 0</b>
-</div>
-</div>
-</div>
+<svg class="chart mt4" role="img" aria-label="Turnover, partita per partita dalla più vecchia. 1: 0, 2: +1." viewBox="0 0 328 72">
+<line x1="10" x2="318" y1="58" y2="58" stroke="currentColor" opacity=".3">
+</line>
+<rect x="73" y="56" width="28" height="2" rx="4" fill="var(--ch-neu)">
+</rect>
+<text x="87" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">0</text>
+<rect x="227" y="18" width="28" height="40" rx="4" fill="var(--ch-neg)">
+</rect>
+<text x="241" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">1</text>
+<text x="87" y="68" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
+<text x="241" y="68" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
+</svg>
+<div class="mu fs12 mt6">Le partite in ordine cronologico.</div>
 </div>
  <h2>Per partita</h2>
 <div class="card wrap">

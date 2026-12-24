@@ -1,12 +1,13 @@
 import {S, UI} from './00a-stato.js';
 import {dec, esc, fpm, offA} from './01-util.js';
 import {pimg, TM, tv} from './03-stato-dati.js';
-import {allPts, byNum, evs, G, isEnd, nPl, sc} from './05-helper-partita.js';
-import {stats, toKinds} from './07-statistiche.js';
+import {allPts, byNum, evs, G, isEnd, nPl, pct, sc} from './05-helper-partita.js';
+import {ONF, stats, teamNums, toKinds} from './07-statistiche.js';
 import {chips, evText, tOf} from './08-vista-home.js';
 import {edmBtn, swp} from './14-scorrimento-menu.js';
 import {aggP, incP} from './16-aggregati-linee.js';
 import {empty} from './17-stati-vuoti.js';
+import {playerTrend} from './18-vista-andamento.js';
 import {catOf, dn, isMx} from './24-regole-mixed.js';
 import {fv, OPEN} from './26-filtri.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
@@ -46,7 +47,7 @@ function heroH(pr,name,num,sub){const ph=pimg(pr),nu=num==null||num===''?'·':es
  return `<div class='hero'><button class='pav${ph?' has':''}' data-a='pimg' aria-label='${ph?'Cambia la foto del giocatore':'Aggiungi una foto del giocatore'}'>${ph?`<img src="${ph}" alt="">`:`<span class='pn'>${nu}</span>`}<i class='pcam'>${svgI('camera')}</i>${ph?`<span class='pnb'>${nu}</span>`:''}</button><div class='fx1'><div class='hn'>${esc(name)}</div><div class='mu'>${sub}</div>${ph?`<button class='lnk pimx' data-a='pimgx'>Rimuovi foto</button>`:''}</div></div>`}
 export function playerHtml(){const id=UI.PLY,gm=S.gid?G():null,bb=gm?fv(gm):aggP(),r=stats(bb).find(x=>x.id===id),fl=UI.PER!=='all'||UI.CTX!=='all',fb=gm?'':pfBar(id);
  const sub=`${gm?'In questa partita · '+esc(gm.name):pfLabel(id)}${fl?' · con i filtri attivi':''}`,pr=S.roster.find(x=>x.id===id);
- if(!r||!r.pt)return `<button class='back' data-a='plx'>‹ Indietro</button>${fb}${pr?heroH(pr,pr.name,pr.num,sub):''}${empty('team','Nessun dato',(gm?'Questo giocatore non ha giocato mete in questa partita':'Questo giocatore non ha giocato mete nelle partite scelte')+(fl?' con i filtri scelti':'')+'.',null,1)}`;
+ if(!r||!r.pt)return `<button class='back' data-a='plx'>‹ Indietro</button>${pr?heroH(pr,pr.name,pr.num,sub):''}${fb}${empty('team','Nessun dato',(gm?'Questo giocatore non ha giocato mete in questa partita':'Questo giocatore non ha giocato mete nelle partite scelte')+(fl?' con i filtri scelti':'')+'.',null,1)}`;
  const rows=gm?[]:incP().map(g=>{const x=stats(fv(g)).find(y=>y.id===id);return x&&x.pt?[g,x]:null}).filter(Boolean);
  const pf=r.pl?r.pin+'/'+r.pl:'–',pg=x=>r.pt?dec(x/r.pt,2):'–',sb=x=>`${pg(x)} a meta`;   /* le mete giocate sono già in testa alla scheda: qui solo il dato per meta */
  const T2=trkStatAll(bb.gm||[bb]),x2=T2.P[id],trk=!!(T2.T.cov.tr&&x2&&x2.mp),tk=toKinds(bb,id);
@@ -55,8 +56,10 @@ export function playerHtml(){const id=UI.PLY,gm=S.gid?G():null,bb=gm?fv(gm):aggP
  const cnt=`<h2>Plus/minus</h2><div class='card pcc'>${gm?'':pi('Partite',rows.length)}${pi('Mete giocate',r.pt)}${pi('In attacco',r.pa)}${pi('In difesa',r.pd)}${trk?pi('Tocchi',x2.tc):''}<div class='pcs'></div>${pw('+1','Goal',r.g,'up')}${pw('+1','Assist',r.a,'up')}${pw('+1','Difese',r.df,'up')}${pw('−1','Turnover per errore di lancio',tk.l,'dn')}${pw('−1','Turnover per errore di presa',tk.p,'dn')}${tk.o?pw('−1','Altri turnover <small class="mu">grande difesa avversaria, intercetto, stall</small>',tk.o,'dn'):''}<div class='pcr pct'><span class='pcw'>=</span><span class='pcl'>Plus/minus</span><b>${fpm(r.pm)}</b></div>${trk?`<div class='pcs'></div><div class='pcr pcx'><span class='pcw'>·</span><span class='pcl'>Assist secondari <small class='mu'>il passaggio prima dell'assist · non contano nel plus/minus · solo in ${x2.mp} ${x2.mp===1?'meta':'mete'} con passaggi registrati</small></span><b>${x2.sa}</b></div>`:''}</div>`;
  const rad=anPlayerRadar(id,bb);
  const tiles=[['Goal',r.g,sb(r.g)+(r.cal?` · di cui Callahan ${r.cal}`:'')],['Assist',r.a,sb(r.a)+(r.sp?` · di sparo ${r.sp}`:'')+(r.cal?` · Callahan ${r.cal}`:'')],['Goal + assist',r.ga,sb(r.ga)],...(gm?[]:[['G+A per partita',rows.length?dec(r.ga/rows.length,2):'–',`in ${nPl(rows.length,'partita','partite')}`],['Mete per partita',rows.length?dec(r.pt/rows.length,1):'–',`in ${nPl(rows.length,'partita','partite')}`]]),['Difese',r.df,sb(r.df)+(r.tf?` · in tuffo ${r.tf}`:'')+(r.sd?` · stall ${r.sd}`:'')],['Turnover',r.to,sb(r.to)+(r.toc||r.tom?` · centro ${r.toc} · meta ${r.tom}`:'')],['Pull dentro',pf,''],['⭐ / 💀',r.st+' / '+r.sk,'']];
+ const tn=teamNums(bb),on=(l,a,b,x,y)=>b<ONF?[]:[[l,pct(a,b),`${a} su ${b} · squadra ${pct(x,y)}`]];
+ tiles.push(...on('Hold in campo',r.ho,r.no,tn.hold,tn.no),...on('Break in campo',r.bd,r.nd,tn.brk,tn.nd));   /* la squadra quando gioca, accanto alla media: da ONF mete in su */
  if(trk&&(x2.cn||x2.rn))tiles.push(['Avanzamento totale',vMt(x2.cf+x2.rf)+' m',`lanci ${vMt(x2.cf)} m · ricezioni ${vMt(x2.rf)} m`+(x2.cn<x2.lc?` · solo i lanci con posizione (${x2.cn} su ${x2.lc})`:'')]);   /* le «yards»: metri guadagnati verso la meta lanciando e ricevendo */
- return `<button class='back' data-a='plx'>‹ Indietro</button>${fb}${heroH(pr,r.name.replace(/^#\S+\s/,''),r.num,sub)}<div class='pcols${rad?' two':''}'><div>${cnt}</div>${rad?`<div>${rad}</div>`:''}</div><h2>Per meta</h2><div class='card'><div class='mu'>${gm?'':rows.length+(rows.length===1?' partita · ':' partite · ')}${r.pt} mete (${r.pa} in attacco · ${r.pd} in difesa)</div><div class='kts mt12'>${tiles.map(([l,v,sb],i)=>`<div class='kt'><div class='kl'>${l}</div><div class='kv'><b>${v}</b></div>${sb?`<div class='ks'>${sb}</div>`:''}</div>`).join('')}</div></div>${gm?'':`
+ return `<button class='back' data-a='plx'>‹ Indietro</button>${heroH(pr,r.name.replace(/^#\S+\s/,''),r.num,sub)}${fb}<h2>Per meta</h2><div class='card'><div class='mu'>${gm?'':rows.length+(rows.length===1?' partita · ':' partite · ')}${r.pt} mete (${r.pa} in attacco · ${r.pd} in difesa)</div><div class='kts mt12'>${tiles.map(([l,v,sb],i)=>`<div class='kt'><div class='kl'>${l}</div><div class='kv'><b>${v}</b></div>${sb?`<div class='ks'>${sb}</div>`:''}</div>`).join('')}</div></div><div class='pcols${rad?' two':''}'><div>${cnt}</div>${rad?`<div>${rad}</div>`:''}</div>${gm?'':`${playerTrend(rows)}
  <h2>Per partita</h2><div class='card wrap'><table><tr><th>Partita</th><th>Mete</th><th>Goal</th><th>Ass</th><th>G+A</th><th>TO</th><th>Dif</th><th>+/−</th></tr>${rows.map(([g,x])=>`<tr><td>${esc(g.name)}</td><td>${x.pt}</td><td>${x.g}</td><td>${x.a}</td><td>${x.ga}</td><td>${x.to}</td><td>${x.df}</td><td>${fpm(x.pm)}</td></tr>`).join('')}</table></div>`}`}
 export function notesCard(g){return `<h2 id="noh">Note sulla partita</h2><div class="card"><textarea id="gnote" rows="4" aria-label="Note sulla partita" placeholder="Scrivi qui le note (cosa ha funzionato, da migliorare, avversari…)" style="width:100%;border-radius:var(--r-s);padding:12px;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd)">${esc(g.notes||'')}</textarea><button class="big mt8" data-a="savenote">💾 Salva note</button></div>`}
 export function metaCard(g){return `<div class='card swc'><button class='hdb' data-a='open' data-v='meta' aria-expanded="${!!OPEN.meta}"><span>✏ Modifica dati partita</span>${CHD}</button>${OPEN.meta?metaInner(g):''}</div>`}

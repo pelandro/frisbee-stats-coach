@@ -31,6 +31,9 @@ import {fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak, tmoStep} from './01a-f
 import {TRK_RV} from './27a-avanzata-modello.js';
 import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
 import {anAct} from './33c-analisi-azioni.js';
+import {cfAct} from './19a-confronto.js';
+import {shareCard} from './20a-immagine.js';
+import {tmcAct, tmcStart, tmcStop, tmcTick} from './28b-conto-timeout.js';
 import {act2, editPicker} from './38-azioni-modifica.js';
 
 
@@ -99,7 +102,7 @@ document.addEventListener('click',ev=>{
  else if(a==='del'){if(S.roster.some(p=>p.id===v))UI.CFM=mkCfm('del',v)}
  else if(a==='fold')foldToggle(v);
  else if(a==='open'){OPEN[v]=!OPEN[v];if(OPEN[v])UI.OPA=v;else if(v==='evnew'){UI.EVF={cat:null,mode:null,tmax:null,team:null};delete DRAFT.en}}
- else if(a==='newg'){const lg=S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{},lm=lg.mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='custom'&&lg.tmax!=null?lg.tmax:fmtTmax(lm),team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};if(lm==='custom'){S.nf.n=lg.maxp||5;S.nf.cap=lg.cap0||lg.cap||13;S.nf.fld=Object.assign({},fmtSpec(lg).fld);if(lg.cont)S.nf.cont=1}{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
+ else if(a==='newg'){const lg=S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{},lm=lg.mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='custom'&&lg.tmax!=null?lg.tmax:fmtTmax(lm),team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};if(lm==='custom'){S.nf.n=lg.maxp||5;S.nf.cap=lg.cap0||lg.cap||13;S.nf.fld=Object.assign({},fmtSpec(lg).fld);if(lg.cont)S.nf.cont=1}{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}OPEN.nfo=!S.nf.mode}
  else if(a==='per'){UI.PER=v}
  else if(a==='ctx'){UI.CTX=v}
  else if(a==='savenote'){const el=document.getElementById('gnote');if(g&&el){g.notes=el.value;toast('Note salvate ✓')}}
@@ -153,7 +156,7 @@ document.addEventListener('click',ev=>{
  else if(a==='syres'){syUiRes(v)}
  else if(a==='syresall'){syUiResAll()}
  else if(a==='sybk'){}
- else if(a==='bkdl'){backupDl().then(m=>{toast(m);if(m==='Backup pronto ✓')render()})}
+ else if(a==='bkdl'){backupDl().then(m=>{toast(m);if(m.startsWith('Backup pronto ✓'))render()})}
  else if(a==='nfe'){S.nf.ev=v||null;S.nf.day=v?defDay(v):1;{const e1=S.events.find(e=>e.id===v);if(e1&&e1.team&&TM(e1.team)){S.nf.team=e1.team;applyTm(S.nf,TM(e1.team))}applyEv(S.nf,e1)}}
  else if(a==='nfd')S.nf.day=Math.max(1,Math.min(30,(S.nf.day||1)+(v==='+'?1:-1)));
  else if(a==='evo'){S.evId=v}
@@ -187,6 +190,8 @@ document.addEventListener('click',ev=>{
  else if(a==='impick'){document.getElementById('pdfin').click()}
  else if(a==='pimg'||a==='pimgt'){UI.PIMG=a==='pimgt'?v:null;document.getElementById('pimgin').click();return}
  else if(a==='pimgx'){const p=S.roster.find(x=>x.id===UI.PLY);if(p){p.img=null;save();toast('Foto rimossa ✓')}   /* null e non «assente»: così la rimozione arriva anche agli altri dispositivi (una rosa senza il campo non toglie la foto) */}
+ else if(a==='cfo'||a==='cfv')cfAct(a,v);
+ else if(a==='img'){const x=S.games.find(q=>q.id===v);if(x)shareCard(x).then(r=>toast(r.status==='declined'?'Condivisione annullata':'Immagine pronta ✓'),()=>toast('Immagine non riuscita',{err:1}))}
  else if(a==='rep'){UI.REP=v;UI.repMsg=''}
  else if(a==='repx'){UI.REP=null;UI.repMsg=''}
  else if(a==='copyrep'){copyRep().then(r=>{UI.repMsg=r==='ok'?'Copiato ✓ Ora incolla dove vuoi.':'Copia non riuscita: tieni premuto sul testo per selezionarlo.';render()})}
@@ -218,8 +223,9 @@ document.addEventListener('click',ev=>{
   else if(a==='pick')pick(g,v);
   else if(a==='popt'){const q=String(v).split(':');if(UI.P&&['dk','ak','po','tk','tw'].includes(q[0])){UI.P[q[0]]=q[0]==='tw'&&UI.P.tw===q[1]?'':q[1];delete UI.P.hint}}   /* opzione dello stesso foglio (tipo, dove, sparo, dentro/fuori): non registra niente */
   else if(a==='mk')UI.P={k:'mk',i:+b.dataset.i,s:v};
-  else if(a==='tmo'){const w=tmoWhy(g,v,g.points.length);g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length),e:g.cur?g.cur.events.length:-1});if(w)toast('Timeout registrato lo stesso. '+w,{undo:()=>{const i=lastTmo(g);if(i<0)return 'Usa «togli ultimo»';g.tos.splice(i,1);return 'Timeout tolto'}})}   /* le regole non lo prevedono: si avverte, non si blocca (regolamenti diversi, conteggio sbagliato) */
-  else if(a==='tmundo')g.tos.pop();
+  else if(a==='tmo'){const w=tmoWhy(g,v,g.points.length);g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length),e:g.cur?g.cur.events.length:-1});tmcStart(g,v);if(w)toast('Timeout registrato lo stesso. '+w,{undo:()=>{const i=lastTmo(g);if(i<0)return 'Usa «togli ultimo»';g.tos.splice(i,1);tmcStop();return 'Timeout tolto'}})}   /* le regole non lo prevedono: si avverte, non si blocca (regolamenti diversi, conteggio sbagliato) */
+  else if(a==='tmundo'){g.tos.pop();tmcStop()}
+  else if(a==='tmcx'||a==='tmcd')tmcAct(a,v);
   else if(a==='endg'){if(!g.tend&&!endWhy(g))UI.CFM=mkCfm('endg',g.id)}
   else if(a.charAt(0)==='a'&&a.charAt(1)==='v'&&a.charAt(2)==='_')trkAct(a,v,b,ev,g);
   else if(a==='copy'){UI.cpy=textExport(g);const no=()=>toast('Copia automatica non riuscita: tieni premuto sul testo qui sotto per copiarlo',{err:1});try{navigator.clipboard.writeText(UI.cpy).then(()=>toast('Testo copiato ✓'),no)}catch(e){no()}}
@@ -236,5 +242,5 @@ document.addEventListener('click',ev=>{
  fxAfter(fx0);
  {const g1=S.gid?G():null;if(g&&g1===g&&S.tab==='game'&&UI.ED===null&&!UI.PLY&&!UI.P&&(st0!==(g.cur?1:0)+'|'+g.points.length||scrt==='reopen'||(scrt==='endg'&&g.tend))&&window.scrollY>4)window.scrollTo({top:0,behavior:RM()?'auto':'smooth'})}
 });
-if(!SYS.NATIVE)setInterval(()=>{const pn=document.getElementById('pint');if(pn&&!S.gid){const L=livG();if(L[0]&&L[0].t0)pn.textContent=fmt(Date.now()-L[0].t0)}const g=S.gid&&G();if(!g||g.tend)return;const a=document.getElementById('gt'),b=document.getElementById('pt');if(a&&g.t0)a.textContent=fmt(Date.now()-g.t0);if(b&&g.cur)b.textContent=fmt(Date.now()-g.cur.t0)},1000);
+if(!SYS.NATIVE)setInterval(()=>{const pn=document.getElementById('pint');if(pn&&!S.gid){const L=livG();if(L[0]&&L[0].t0)pn.textContent=fmt(Date.now()-L[0].t0)}const g=S.gid&&G();if(!g||g.tend)return;tmcTick(g);const a=document.getElementById('gt'),b=document.getElementById('pt');if(a&&g.t0)a.textContent=fmt(Date.now()-g.t0);if(b&&g.cur)b.textContent=fmt(Date.now()-g.cur.t0)},1000);
 }

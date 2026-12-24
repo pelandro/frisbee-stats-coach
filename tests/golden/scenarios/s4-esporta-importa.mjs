@@ -50,7 +50,7 @@ export default {
     await h.reset();
     await h.act('tab', 'team'); for (const [n, i] of [['Anna', 1], ['Bruno', 2]]) { await h.set('#np', n); await h.set('#npn', String(i)); await h.act('add'); }
     await h.act('add'); await h.snap('nome-mancante');
-    await h.act('tab', 'home'); await h.act('newg'); await h.act('nfc'); await h.snap('nfc-senza-tipo');
+    await h.act('tab', 'home'); await h.act('newg'); await h.regole(); await h.act('nfc'); await h.snap('nfc-senza-tipo');
     await h.act('nfm', 'grass'); await h.act('nfs', (await h.ids())[0]); await h.act('nfs', (await h.ids())[1]); await h.act('nfc'); await h.snap('nfc-senza-giocatori');   // senza giocatori non si crea (il possesso iniziale non è più obbligatorio)
     await h.act('nff', 'O'); await h.act('nfs', (await h.ids())[0]); await h.act('nfs', (await h.ids())[1]); await h.act('nfc');
     const I = await h.ids();

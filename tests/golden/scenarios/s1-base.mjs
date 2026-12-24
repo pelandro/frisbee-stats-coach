@@ -8,7 +8,7 @@ export default {
     for (let i = 0; i < names.length; i++) { await h.set('#np', names[i]); await h.set('#npn', String(i + 1)); await h.act('add'); }
     await h.snap('squadra-8-giocatori');
 
-    await h.act('tab', 'home'); await h.act('newg'); await h.set('#nn', 'vs Torino');
+    await h.act('tab', 'home'); await h.act('newg'); await h.regole(); await h.set('#nn', 'vs Torino');
     await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.snap('nuova-partita');
     await h.act('nfc'); await h.tick(15000); await h.snap('partita-creata');
 

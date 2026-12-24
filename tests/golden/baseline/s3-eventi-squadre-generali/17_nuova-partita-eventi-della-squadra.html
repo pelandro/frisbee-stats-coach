@@ -17,16 +17,44 @@
 <button data-a="nfe" data-v="e1792396800000" class="" aria-pressed="false">Torneo di Roma</button>
 </div>
 </div>
- <b class="lb">Categoria</b>
+ <b class="lb">Si parte in <small class="mu">(si può scegliere anche dopo)</small>
+</b>
+<div class="row segc" role="group" aria-label="Possesso iniziale">
+<button data-a="nff" data-v="O" class="" aria-pressed="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>Attacco</button>
+<button data-a="nff" data-v="D" class="" aria-pressed="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
+</path>
+</svg>Difesa</button>
+</div>
+</div>
+ <h2>Regole</h2>
+<div class="card flt nfr">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="nfo" aria-expanded="true">
+<span class="fl2">
+<span>Grass 7v7 · a 15 · Open · 2 timeout · semplice</span>
+<small class="mu">Dalla squadra «Open A»</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+<div class="flb">
+<b class="lb lb0">Categoria</b>
 <div class="row segc" role="group" aria-label="Categoria">
 <button data-a="nfcat" data-v="O" class="on" aria-pressed="true">Open</button>
 <button data-a="nfcat" data-v="M" class="" aria-pressed="false">Mixed</button>
 </div>
-<div class="mu fs12 mt8 nfpre">Preso da la squadra «Open A»: Grass · Open · timeout 2. Puoi cambiarlo qui sotto.</div>
-</div>
- <h2>Formato</h2>
-<div class="card">
-<b class="lb lb0">Tipo di partita</b>
+ <b class="lb">Tipo di partita</b>
 <div class="fmts" role="group" aria-label="Tipo di partita">
 <button data-a="nfm" data-v="grass" class="on" aria-pressed="true">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -91,34 +119,7 @@
 <span class="fs12">passaggi e posizioni</span>
 </button>
 </div>
- <div class="nfmore">
-<button class="hdb" data-a="open" data-v="nfx" aria-expanded="false" aria-controls="nfmx">
-<span>Altre impostazioni <small class="mu">inizio da scegliere · timeout 2</small>
-</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-<div id="nfmx" class="nfmx" hidden="">
-  <b class="lb lb0">Si inizia in <small class="mu">(facoltativo: si può scegliere anche prima della prima meta)</small>
-</b>
-<div class="row segc" role="group" aria-label="Possesso iniziale">
-<button data-a="nff" data-v="O" class="" aria-pressed="false">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M4.5 12h14">
-</path>
-<path d="M13 6l6 6-6 6">
-</path>
-</svg>Attacco</button>
-<button data-a="nff" data-v="D" class="" aria-pressed="false">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
-</path>
-</svg>Difesa</button>
-</div>
-  
-  <div class="stpr mt12">
+ <div class="stpr mt12">
 <b>Timeout per squadra · 2</b>
 <div class="stp">
 <button data-a="nft" data-v="-" aria-label="Timeout: meno">−</button>
@@ -128,6 +129,17 @@
 </div>
 </div>
 <div class="mu fs12 mt4">Con 2 a squadra, al massimo 1 per tempo.</div>
+ <div class="nfmore">
+<button class="hdb" data-a="open" data-v="nfx" aria-expanded="false" aria-controls="nfmx">
+<span>Altre impostazioni <small class="mu">campo 100×37 m</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<div id="nfmx" class="nfmx" hidden="">
+  
   <div class="mu fs12 mt12">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>
 <div class="stpr">
 <b>Lunghezza · 100 m</b>
@@ -154,6 +166,7 @@
 <i>
 </i>
 <button data-a="nfl" data-v="Z+" aria-label="Profondità mete: più">+</button>
+</div>
 </div>
 </div>
 </div>

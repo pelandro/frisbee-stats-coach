@@ -6,6 +6,7 @@ public struct EngineEvent: Decodable, Equatable {
         public let name: String
         public let mime: String
         public let b64: String
+        public init(name: String, mime: String, b64: String) { self.name = name; self.mime = mime; self.b64 = b64 }
         public var data: Data { Data(base64Encoded: b64) ?? Data() }
     }
     public enum Kind: String, Decodable {

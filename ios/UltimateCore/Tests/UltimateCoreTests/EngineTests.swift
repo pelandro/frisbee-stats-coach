@@ -78,6 +78,35 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(pdf.data.prefix(4), Data("%PDF".utf8))
     }
 
+    func testContoDelTimeoutENumeroModificabile() throws {
+        let engine = try Engine(store: MemoryStore())
+        try playOnePoint(engine)
+        XCTAssertNil(try engine.snapshot().live?.timeouts?.countdown)
+        try engine.act("tmo", "us")
+        let count = try XCTUnwrap(try engine.snapshot().live?.timeouts?.countdown)
+        XCTAssertEqual(count.end - count.start, 75_000, accuracy: 1)
+        try engine.act(count.more.a, count.more.v)
+        let longer = try XCTUnwrap(try engine.snapshot().live?.timeouts?.countdown)
+        XCTAssertEqual(longer.end - longer.start, 90_000, accuracy: 1)
+        try engine.act(longer.close.a, longer.close.v)
+        XCTAssertNil(try engine.snapshot().live?.timeouts?.countdown)
+    }
+
+    func testImmagineDellaPartitaArrivaComeDati() throws {
+        let engine = try Engine(store: MemoryStore())
+        try playOnePoint(engine)
+        let id = try XCTUnwrap(try engine.query("state", as: State.self).S.games.first?.id)
+        _ = try engine.drain()
+        try engine.act("img", id)
+        let file = try XCTUnwrap(try engine.drain().events.first { $0.type == .share }?.files?.first)
+        XCTAssertEqual(file.mime, StaffCard.mime)
+        XCTAssertTrue(file.name.hasSuffix(".png"))
+        let card = try JSONDecoder().decode(StaffCard.self, from: file.data)
+        XCTAssertEqual([card.us, card.them], [1, 0])
+        XCTAssertEqual(card.tiles.count, 4)
+        XCTAssertFalse(card.top.isEmpty)
+    }
+
     func testScritturaNonRiuscitaSegnalata() throws {
         let store = MemoryStore()
         store.failWrites = true

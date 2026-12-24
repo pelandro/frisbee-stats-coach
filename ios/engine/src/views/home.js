@@ -39,12 +39,12 @@ const eventTag = e => [tmName({ team: e.team }), e.cat === 'M' ? 'Mixed' : e.cat
 /* la partita in corso, in evidenza in cima alle partite e alla pagina di un evento */
 export function pinnedGame() {
   const g = livG()[0];
-  return g ? Object.assign(gameSummary(g), { open: act('opg', 'Riprendi', { v: g.id }), point: g.points.length + 1, running: !!g.cur, others: livG().length - 1 }) : null;
+  return g ? Object.assign(card(g), { open: act('opg', 'Riprendi', { v: g.id }), point: g.points.length + 1, running: !!g.cur, others: livG().length - 1 }) : null;
 }
 
 export function home() {
   const noPlayers = S.roster.length ? null : 'Prima aggiungi i giocatori in Squadra';
-  const free = S.games.filter(g => !g.ev || !S.events.some(e => e.id === g.ev));
+  const pin = livG()[0], free = S.games.filter(g => g !== pin && (!g.ev || !S.events.some(e => e.id === g.ev)));
   return {
     status: cloudShort().replace(/<[^>]*>/g, '').trim(), statusBad: SYS.cloud === 'err' || SYS.localOk === false,
     account: acctOthers().length ? (SY.owner ? SY.owner.email || 'Account' : 'Dati senza account') : null,
@@ -56,7 +56,7 @@ export function home() {
     },
     create: S.games.length ? act('newg', 'Crea partita', Object.assign({ primary: true }, noPlayers ? { off: true, why: noPlayers } : {})) : null,
     newEvent: act('open', S.games.length || S.events.length ? 'Nuovo evento' : 'Crea un evento (facoltativo)', { v: 'evnew' }),
-    events: S.events.map((e, i) => { const gs = S.games.filter(g => g.ev === e.id); return { id: e.id, name: e.name, color: EVENT_COLORS[i % 6], tags: eventTag(e), record: record(gs), games: gs.length, open: act('evo', e.name, { v: e.id }) }; }),
+    events: S.events.map((e, i) => { const gs = S.games.filter(g => g.ev === e.id); return { id: e.id, name: e.name, color: EVENT_COLORS[i % 6], tags: eventTag(e), record: gs.length ? record(gs) : '', games: gs.length, open: act('evo', e.name, { v: e.id }) }; }),
     games: free.map(card),
     importPDF: act('impick', 'Importa PDF'),
     empty: !S.games.length && !S.events.length, players: S.roster.length

@@ -30,7 +30,7 @@ export default {
     const after = await names(); assert.equal(after.length, 48); assert.ok(after.some(n => n.startsWith('Rinominata|')) && !after.some(n => n.startsWith('vs Squadra 3|')));
     assert.equal((await raw()).slice(0, 5), 'FSZ1:');
     // una partita nuova in corso resta in chiaro dentro l'archivio compresso, e sopravvive al ricaricamento (la meta in corso si ritrova)
-    await h.act('back'); await h.act('newg'); await h.set('#nn', 'vs Nuova'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfr', 'a'); await h.act('nfc'); await h.tick(400);
+    await h.act('back'); await h.act('newg'); await h.regole(); await h.set('#nn', 'vs Nuova'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfr', 'a'); await h.act('nfc'); await h.tick(400);
     const I = (await h.ids()).slice(0, 7); for (const i of I) await h.act('tog', i); await h.act('start'); await h.tick(300);
     await h.act('av_p', I[0]); await h.act('av_p', I[1]); await h.tick(300); await h.snap('partita-nuova-con-meta-in-corso');
     const live = JSON.parse((await raw()).slice(5)).games.find(g => g.name === 'vs Nuova'); assert.ok(live && live.fsz === undefined && live.cur && live.cur.events.length >= 1, 'la partita con la meta in corso è in chiaro');

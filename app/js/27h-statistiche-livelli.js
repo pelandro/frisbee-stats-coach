@@ -11,18 +11,20 @@ import {isEnd, pct, sc} from './05-helper-partita.js';
 import {possNums, teamNums} from './07-statistiche.js';
 import {chW, tsg} from './08-vista-home.js';
 import {seasonHtml} from './18-vista-andamento.js';
+import {cfHtml} from './19a-confronto.js';
 import {cmpHtml, cvDen, genCard, locData, locHtml} from './27-statistiche-avanzate.js';
 import {anCmpHtml} from './27e-avanzata-vista-analisi.js';
 import {trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
 import {trkStatAll} from './27b-avanzata-statistiche.js';
+import {briefHtml, saidDiff} from './27i-in-breve.js';
 import {CHD} from './30-icone-navigazione.js';
 
 export const LOW = 5;   /* sotto questo numero di mete il confronto uomo/zona porta un avviso */
 export const LV_NAMES = [['r', 'Riepilogo'], ['a', 'Analisi'], ['d', 'Dettagli']];
-export const AN_SECS = [['at', 'Attacco'], ['di', 'Difesa'], ['gi', 'Giocatori'], ['zo', 'Zona'], ['to', 'Turnover'], ['pa', 'Passaggi']];
+export const AN_SECS = [['at', 'Attacco'], ['di', 'Difesa'], ['gi', 'Giocatori'], ['zo', 'Zona'], ['to', 'Turnover'], ['pa', 'Passaggi'], ['cf', 'Confronto']];
 /* Passaggi e confronto giocatori esistono solo con possessi registrati in modo avanzato: nelle partite semplici le due voci non compaiono (in Mixed «Giocatori» resta per il confronto uomini/donne) */
 const hasTrk = b => trkStatAll(b.gm || [b]).T.cov.tr > 0;
-export const anSecs = b => { const t = hasTrk(b); return AN_SECS.filter(([k]) => k === 'pa' ? t : true); };   /* «Giocatori» c'è sempre: il confronto vale anche per le partite in semplice (goal, assist, difese, turnover) */
+export const anSecs = b => { const t = hasTrk(b); return AN_SECS.filter(([k]) => k === 'pa' ? t : k === 'cf' ? !!b.gm && b.gm.filter(g => g.points.length).length > 1 : true); };   /* «Giocatori» c'è sempre: il confronto vale anche per le partite in semplice (goal, assist, difese, turnover) */
 const mete = n => n + (n === 1 ? ' meta' : ' mete');
 const cell = (a, b) => b ? a + '/' + b + ' (' + pct(a, b) + ')' : '–';
 const sign = d => (d > 0 ? '+' : d < 0 ? '−' : '') + dec(Math.abs(d), 2);
@@ -60,7 +62,7 @@ function lvTrend(g) {
   const hx = T.half ? L0 + (T.half.u1 + T.half.t1) * (W - L0 - R0) / N : null;
   const hl = hx == null ? '' : `<line x1="${hx}" x2="${hx}" y1="8" y2="${H - 20}" stroke="currentColor" stroke-dasharray="3 4" opacity=".35"/>`;
   const ser = [T.win && T.win.len >= 2 ? `${T.win.len} mete segnate di fila (dalla ${T.win.a}ª alla ${T.win.b}ª)` : '', T.lose && T.lose.len >= 2 ? `${T.lose.len} subite di fila (dalla ${T.lose.a}ª alla ${T.lose.b}ª)` : ''].filter(Boolean);
-  return `<h2>Andamento della partita</h2><div class="card"><b>Differenza punti dopo ogni meta</b><svg class="chart mt4" viewBox="0 0 ${W} ${H}"><line x1="${L0}" x2="${W - R0}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".3"/>${hl}<polyline points="${pts}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xl}${yl}</svg>
+  return `<h2>Andamento della partita</h2><div class="card"><b>Differenza punti dopo ogni meta</b><svg class="chart mt4" role="img" aria-label="Differenza punti dopo ogni meta. ${saidDiff(T.D.map(x => x.d))}." viewBox="0 0 ${W} ${H}"><line x1="${L0}" x2="${W - R0}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".3"/>${hl}<polyline points="${pts}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xl}${yl}</svg>
   <div class="mu fs13 mt6">Noi ${T.u} · Loro ${T.t} dopo ${mete(N)}${T.half ? ` · 1° half ${T.half.u1}–${T.half.t1} · 2° half ${T.half.u2}–${T.half.t2}` : ''}${ser.length ? '<br>Serie più lunghe: ' + ser.join(' · ') : ''}</div><div class="mu fs12 mt4">Sopra lo zero siamo in vantaggio · verde = meta segnata, rosso = subita${T.half ? ' · tratteggio = half' : ''}.</div></div>`;
 }
 
@@ -135,7 +137,7 @@ export function lvSummary(b, nc, agg) {
   const att = `<section class="rsq"><h2 id="rsa">Come abbiamo attaccato?</h2><div class="card">${tiles(kpi('Hold', n.hold, n.no) + kpi('Clean hold', n.cl, n.hold) + kpi('Efficienza offensiva', q.go, q.np))}<div class="mu fs12 mt8">${mete(n.no)} in attacco · ${q.np} ${q.np === 1 ? 'possesso nostro' : 'possessi nostri'}, ${q.go} chiusi in goal.</div>${lowNote(n.no, 'in attacco')}${zoneBlock(Z, 'a', 'rsA')}${legend('lgk', 'Hold = mete segnate partendo in attacco · Clean hold = hold chiusi senza turnover · Efficienza offensiva = possessi nostri chiusi in goal sul totale dei possessi (un possesso comincia con il disco a inizio meta in attacco o quando lo recuperiamo, e finisce con un nostro goal o un nostro turnover): è il rovescio dei turnover per possesso.')}</div></section>`;
   const def = `<section class="rsq"><h2 id="rsd">Come abbiamo difeso?</h2><div class="card">${tiles(kpi('Break', n.brk, n.nd) + kpi('Break chance convertite', n.brk, n.bc) + kpi('Recuperi trasformati in goal', q.recG, q.rec))}<div class="mu fs12 mt8">${mete(n.nd)} in difesa · ${q.rec} ${q.rec === 1 ? 'recupero' : 'recuperi'} del disco (${q.recDf} per difesa, ${q.recOe} per errore avversario). Difese ${n.df}.</div>${lowNote(n.nd, 'in difesa')}${zoneBlock(Z, 'd', 'rsD')}${legend('lgd', 'Break = mete segnate partendo in difesa · Break chance convertite = occasioni di break (dischi recuperati in una meta partita in difesa) trasformate in goal · Recuperi trasformati in goal = di tutti i dischi recuperati (anche dopo un nostro turnover in una meta partita in attacco), quelli che sono finiti in goal.')}</div></section>`;
   const lose = `<h2 id="rsl">Dove abbiamo perso efficienza?</h2><div class="card">${tiles(tile('Possessi non convertiti', q.np ? q.np - q.go : '–', q.np ? 'su ' + q.np + ' possessi nostri' : 'nessun dato') + tile('Mete con recupero non segnate', n.bcp ? n.bcp - n.brk : '–', n.bcp ? 'su ' + n.bcp + ' mete in difesa con un recupero' : 'nessun dato'))}${n.tot ? `<b style="display:block;margin:12px 0 4px">Turnover per tipo</b><div class="wrap"><table class="cmp neu"><tr><th></th><th>Turnover</th><th>Sul totale (${n.tot})</th></tr>${turnRows(n)}</table></div>` : '<div class="mu fs13 mt8">Nessun turnover registrato.</div>'}${n.tot ? `<b style="display:block;margin:12px 0 4px">Dove perdiamo il disco</b>${locBlock(b)}` : ''}${legend('lgl', 'Possessi non convertiti = possessi nostri finiti in turnover · Mete con recupero non segnate = mete partite in difesa in cui abbiamo recuperato il disco almeno una volta ma non abbiamo segnato (si contano mete, non singole occasioni) · Per tipo: errore di lancio, intercetto avversario, errore di presa, stall out.')}</div>`;
-  return `<div class="rsg">${att}${def}</div>${lose}`
+  return `${briefHtml(b, agg)}<div class="rsg">${att}${def}</div>${lose}`
     + changesHtml(b, agg)
     + (agg ? seasonHtml() : lvTrend(b))
     + `<div class="grid g1 mt8"><button data-a="lv" data-v="a">Apri l’Analisi</button></div>`;
@@ -181,6 +183,6 @@ function secPasses(b) {
 export function lvAnalysis(b, nc) {
   const secs = anSecs(b), cur = secs.some(s => s[0] === UI.LVS) ? UI.LVS : 'at';
   const chips = `<nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">${secs.map(([k, l]) => `<button class="chip${cur === k ? ' on' : ' alt'} sm" role="tab" aria-selected="${cur === k}" data-a="lvs" data-v="${k}">${l}</button>`).join('')}</nav>`;
-  const body = cur === 'at' ? secAttack(b) : cur === 'di' ? secDefence(b) : cur === 'gi' ? secPlayers(b) : cur === 'zo' ? secZone(nc) : cur === 'to' ? secTurnover(b) : secPasses(b);
+  const body = cur === 'at' ? secAttack(b) : cur === 'di' ? secDefence(b) : cur === 'gi' ? secPlayers(b) : cur === 'zo' ? secZone(nc) : cur === 'to' ? secTurnover(b) : cur === 'cf' ? cfHtml() : secPasses(b);
   return `${chips}<div class="lvb">${body}</div>`;
 }

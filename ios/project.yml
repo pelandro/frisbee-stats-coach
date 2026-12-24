@@ -51,10 +51,9 @@ targets:
         NSFaceIDUsageDescription: Serve per sbloccare l'app, se attivi il blocco nelle impostazioni.
         NSSupportsLiveActivities: true
         UltimateICloud: $(ICLOUD_ENABLED)
+        # iPhone solo in verticale: di lato i tasti di gioco coprirebbero metà schermo. iPad in tutte le direzioni.
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-          - UIInterfaceOrientationLandscapeLeft
-          - UIInterfaceOrientationLandscapeRight
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown

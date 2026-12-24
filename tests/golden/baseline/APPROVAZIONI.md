@@ -3171,3 +3171,98 @@
 **Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
 - istantanee cambiate o nuove: 20/20
 - 01_inizio, 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-12-24 · s11-sincronizzazione
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 1/33
+- 22_passa-ad-anna-syin-partite-3-giocatori-11
+
+## 2026-12-24 · s1-base
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 23/41
+- 03_squadra-8-giocatori, 04_nuova-partita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 20_partita-finita, 21_statistiche-riepilogo, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate
+
+## 2026-12-24 · s10-memoria-piena
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 9/12
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 02_avviso-nessun-salvataggio, 03_avviso-persistente-con-copie, 04_dettagli-salvataggio, 08_dati-piu-recenti-trovati, 09_tocco-fuori-non-chiude, 10_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 11_di-nuovo-dati-piu-recenti, 12_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-12-24 · s12-avanzata
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 19/70
+- 01_nuova-partita-semplice, 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 04_nuova-partita-di-nuovo-semplice, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 54_partita-finita, 55_riepilogo, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-12-24 · s13-cambio-modalita
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 5/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-12-24 · s17-ruolo-per-squadra
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 7/8
+- 01_tutti-elenco, 03_tutti-modifica, 04_squadra-a-modifica, 05_squadra-a-eccezioni, 06_squadra-b-predefiniti, 07_tutti-cambiato, 08_fine
+
+## 2026-12-24 · s15-archivio-compresso
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 2/4
+- 02_partite-dopo-il-ricaricamento, 03_statistiche-di-una-partita
+
+## 2026-12-24 · s19-filtri-scheda-giocatore
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 6/6
+- 01_da-squadra-tutte, 02_radar-solo-ruolo, 03_mixed, 04_senza-squadra, 05_da-squadra-mixed-b, 06_dai-generali
+
+## 2026-12-24 · s16-formati-partita
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 11/19
+- 01_form-indoor, 05_form-grass-campo-cambiato, 07_form-personalizzata, 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 15_evento-creato, 16_evento-nuova-partita, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-12-24 · s21-vento
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 5/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 05_generali-vento
+
+## 2026-12-24 · s20-continuous-play
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 3/8
+- 01_form-continuous, 07_dati-continuous, 08_evento-continuous-form
+
+## 2026-12-24 · s23-versione-piu-recente
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 3/4
+- 01_foglio-dati-piu-recenti, 02_controllo-aggiornamenti, 03_consultazione-con-avviso
+
+## 2026-12-24 · s6-formato-vecchio
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 4/4
+- 01_home-migrata, 02_squadra-migrata, 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-12-24 · s4-esporta-importa
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 17/28
+- 02_partita-conclusa-beach, 03_pdf-dalla-partita, 04_pdf-generali, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 17_importa-piu-file, 18_generali-dopo-import, 19_statistiche-dopo-import, 20_nome-mancante, 21_nfc-senza-tipo, 22_nfc-senza-giocatori, 28_timeout-finiti
+
+## 2026-12-24 · s8-salvataggio-file
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-12-24 · s2-mixed-live
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 50/86
+- 01_numeri-sistemati, 02_squadra-creata, 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 07_aiuto, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 53_modifica-chiusa, 55_meta4-eliminata, 56_partita-finita, 57_stat-riepilogo, 60_stat-base, 61_stat-avanzate, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_stat-linee-aperte, 72_stat-linee-terzetti, 73_vai-ai-recap, 74_scheda-giocatore, 75_stella-da-recap, 76_note-salvate, …
+
+## 2026-12-24 · s3-eventi-squadre-generali
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 57/67
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 19_nuova-partita-beach, 21_nuova-partita-annullata, 22_partita-conclusa, 24_squadra, 25_squadra-open-a, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti, 43_generali-riepilogo, 44_generali-analisi, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, …
+
+## 2026-12-24 · s7-half-e-tetto
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 3/20
+- 14_partita-finita, 15_stat-1-half, 16_stat-2-half
+
+## 2026-12-24 · s9-copie-automatiche
+**Motivo:** Giri 3b e 4 della revisione: home e Nuova partita compatte, In breve, confronto, conto dei timeout, immagine per la chat, hold e break in campo; dati salvati invariati
+- istantanee cambiate o nuove: 4/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8

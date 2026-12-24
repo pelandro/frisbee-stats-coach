@@ -54,23 +54,24 @@ test('lineState Mixed: squilibrio uomini/donne e giocatori senza genere sono seg
   s = LS(app, game({ cat: 'M', mj: 'M', roster: noG, sel: noG.slice(0, 7).map(p => p.id) })); assert.equal(s.ready, false); assert.match(s.items.join('|'), /senza genere/);
 });
 
-test('form nuova partita: sezioni Partita / Formato / Giocatori presenti, «Altre impostazioni» chiuse ma nel DOM, «Si inizia in» facoltativo', APP_ONLY, () => {
-  const { h } = form(nfBase({ sel: ids.slice(0, 3) }));
-  const t = txt(h);
-  assert.ok(t.indexOf('Partita') < t.indexOf('Formato') && t.indexOf('Formato') < t.indexOf('Giocatori presenti (3)'));
+test('form nuova partita: in alto avversario e «Si parte in», poi le regole in una riga da aprire, poi i giocatori', APP_ONLY, () => {
+  const chiuso = form(nfBase({ sel: ids.slice(0, 3) })).h;
+  assert.match(txt(chiuso), /Si parte in.*Regole Grass 7v7 · a 15 · Open · 2 timeout · semplice.*Giocatori presenti \(3\)/s);
+  for (const a of ['nfm', 'nfcat', 'nfr', 'nft', 'nfl']) assert.ok(!chiuso.includes('data-a="' + a + '"'), a + ' solo a regole aperte');
+  assert.match(form(nfBase({ mode: null, sel: ids.slice(0, 3) })).h, /data-a="nfm"/, 'senza tipo di partita le regole sono già aperte');
+  const app = boot(null, nfBase({ sel: ids.slice(0, 3) })); app.ev('OPEN.nfo=true'); const h = app.ev('newHtml()');
   assert.match(h, /<button class="hdb" data-a="open" data-v="nfx" aria-expanded="false" aria-controls="nfmx">/);
   assert.match(h, /<div id="nfmx" class="nfmx" hidden>/);
   for (const a of ['nff', 'nfsl', 'nft', 'nfl']) if (a !== 'nfsl') assert.ok(h.includes('data-a="' + a + '"'), a + ' resta nel DOM');   // possesso, timeout, campo non spariscono
-  assert.match(t, /inizio da scegliere/);   // riassunto delle impostazioni chiuse
   assert.match(h, /aria-label="Possesso iniziale"/);
 });
 
 test('form nuova partita: «Altre impostazioni» si apre da OPEN.nfx e il riassunto segue le scelte', APP_ONLY, () => {
   const app = boot(null, nfBase({ first: 'D', rec: 'a', sl: 'l', tmax: 1, sel: ids.slice(0, 7) }));
-  app.ev('OPEN.nfx=1'); const h = app.ev('newHtml()');
+  app.ev('OPEN.nfo=true;OPEN.nfx=1'); const h = app.ev('newHtml()');
   assert.match(h, /aria-expanded="true"/); assert.doesNotMatch(h, /<div id="nfmx" class="nfmx" hidden>/);
   assert.match(h, /data-a="nfsl"/);                                  // orientamento (solo avanzata)
-  assert.match(txt(h), /si inizia in difesa · segniamo a sinistra · timeout 1 · campo \d+×\d+ m/);
+  assert.match(txt(h), /· 1 timeout · avanzata.*segniamo a sinistra · campo \d+×\d+ m/);
 });
 
 test('form nuova partita: si può creare senza «Si inizia in» (non è obbligatorio) e il pulsante dice cosa manca solo se manca davvero', APP_ONLY, () => {
@@ -103,8 +104,8 @@ test('form nuova partita Mixed: composizione dei presenti controllata prima di c
 test('form nuova partita: evento/squadra scelti dicono da dove vengono le impostazioni preimpostate', APP_ONLY, () => {
   const app = boot(null, nfBase({ ev: 'e1', mode: 'beach', cat: 'M', tmax: 1, sel: [] }));
   app.setS({ roster: ros, games: [], events: [{ id: 'e1', name: 'Coppa Roma', team: null, mode: 'beach', cat: 'M', tmax: 1 }], teams: [], nf: nfBase({ ev: 'e1', mode: 'beach', cat: 'M', tmax: 1 }) });
-  assert.match(txt(app.ev('newHtml()')), /Preso da l’evento «Coppa Roma»: Beach · Mixed · timeout 1\. Puoi cambiarlo qui sotto/);
-  app.setS({ events: [], nf: nfBase() }); assert.doesNotMatch(app.ev('newHtml()'), /nfpre/);
+  assert.match(txt(app.ev('newHtml()')), /Regole Beach 5v5 · a 13 · Mixed · 1 timeout · semplice Dall’evento «Coppa Roma»/);
+  app.setS({ events: [], nf: nfBase() }); assert.doesNotMatch(app.ev('newHtml()'), /Dall’evento|Dalla squadra/);
 });
 
 test('partita non iniziata: «Partita creata» con cosa manca oppure «Partita pronta»; sparisce quando la meta è iniziata', APP_ONLY, () => {

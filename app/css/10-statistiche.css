@@ -146,3 +146,10 @@ body:not(.edm) .rost .prt::after{content:"";flex:none;width:8px;height:8px;margi
 .flh .hdb .fl2 small{margin-left:0;overflow-wrap:anywhere}
 .flc{margin-bottom:var(--sp-3)}.flc .chips,.fls .chips{margin-top:4px}
 .fls{padding-bottom:var(--sp-3);margin-bottom:var(--sp-3);border-bottom:.5px solid var(--sep)}
+/* «In breve» in cima al Riepilogo: una frase per riga */
+.brv .brl{padding:7px 0 0;line-height:1.4}.brv .brl+.brl{margin-top:7px;border-top:.5px solid var(--sep)}
+/* confronto fra due partite o due eventi */
+.cfr{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+.cfs{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;min-width:0;padding:10px 12px}
+.cfs b{overflow-wrap:anywhere;line-height:1.2}.cfs small{color:var(--mu);font-size:var(--fs-cap)}.cfs.on small{color:inherit}
+.cfl .chips{max-height:260px;overflow-y:auto;flex-wrap:wrap}

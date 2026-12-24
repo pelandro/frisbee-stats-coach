@@ -164,10 +164,7 @@
 <button class="stx tdb" data-a="sort" data-v="pt" title="Mete giocate" aria-label="Mete: Mete giocate">Mete</button>
 </th>
 <th class="thc">
-<button class="stx tdb" data-a="sort" data-v="pa" title="Mete giocate partendo in attacco" aria-label="M.Att: Mete giocate partendo in attacco">M.Att</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="pd" title="Mete giocate partendo in difesa" aria-label="M.Dif: Mete giocate partendo in difesa">M.Dif</button>
+<button class="stx tdb" data-a="sort" data-v="pm" title="Goal + assist + difese − turnover" aria-label="+/−: Goal + assist + difese − turnover">+/−</button>
 </th>
 <th class="thc">
 <button class="stx tdb" data-a="sort" data-v="g">Goal</button>
@@ -176,19 +173,28 @@
 <button class="stx tdb" data-a="sort" data-v="a" title="Assist" aria-label="Ass: Assist">Ass</button>
 </th>
 <th class="thc">
+<button class="stx tdb" data-a="sort" data-v="to" title="Turnover" aria-label="TO: Turnover">TO</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="df" title="Difese" aria-label="Dif: Difese">Dif</button>
+</th>
+<th class="thc">
 <button class="stx tdb" data-a="sort" data-v="ga" title="Goal più assist" aria-label="G+A: Goal più assist">G+A</button>
 </th>
 <th class="thc">
 <button class="stx tdb" data-a="sort" data-v="gam" title="Goal più assist per meta giocata" aria-label="G+A/meta: Goal più assist per meta giocata">G+A/meta</button>
 </th>
 <th class="thc">
-<button class="stx tdb" data-a="sort" data-v="pm" title="Goal + assist + difese − turnover" aria-label="+/−: Goal + assist + difese − turnover">+/−</button>
+<button class="stx tdb" data-a="sort" data-v="pa" title="Mete giocate partendo in attacco" aria-label="M.Att: Mete giocate partendo in attacco">M.Att</button>
 </th>
 <th class="thc">
-<button class="stx tdb" data-a="sort" data-v="to" title="Turnover" aria-label="TO: Turnover">TO</button>
+<button class="stx tdb" data-a="sort" data-v="pd" title="Mete giocate partendo in difesa" aria-label="M.Dif: Mete giocate partendo in difesa">M.Dif</button>
 </th>
 <th class="thc">
-<button class="stx tdb" data-a="sort" data-v="df" title="Difese" aria-label="Dif: Difese">Dif</button>
+<button class="stx tdb" data-a="sort" data-v="hp" title="Hold della squadra con il giocatore in campo" aria-label="Hold: Hold della squadra con il giocatore in campo">Hold</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="bp" title="Break della squadra con il giocatore in campo" aria-label="Break: Break della squadra con il giocatore in campo">Break</button>
 </th>
 <th class="thc">
 <button class="stx tdb" data-a="sort" data-v="st" title="Giocate spettacolari" aria-label="⭐: Giocate spettacolari">⭐</button>
@@ -205,15 +211,17 @@
 <button class="stx tdb" data-a="pl" data-v="p1">#1 Anna</button>
 </td>
 <td>5</td>
-<td>3</td>
-<td>2</td>
+<td>0</td>
 <td class="best">2</td>
+<td>0</td>
+<td>2</td>
 <td>0</td>
 <td class="best">2</td>
 <td class="best">0,40</td>
-<td>0</td>
+<td>3</td>
 <td>2</td>
-<td>0</td>
+<td>–</td>
+<td>–</td>
 <td>0</td>
 <td>0</td>
 <td>2/2</td>
@@ -223,15 +231,17 @@
 <button class="stx tdb" data-a="pl" data-v="p2">#2 Bruno</button>
 </td>
 <td>5</td>
-<td>3</td>
-<td>2</td>
-<td>0</td>
-<td class="best">2</td>
-<td class="best">2</td>
-<td class="best">0,40</td>
 <td class="best">+3</td>
 <td>0</td>
+<td class="best">2</td>
+<td>0</td>
 <td class="best">1</td>
+<td class="best">2</td>
+<td class="best">0,40</td>
+<td>3</td>
+<td>2</td>
+<td>–</td>
+<td>–</td>
 <td>0</td>
 <td>0</td>
 <td>–</td>
@@ -317,6 +327,7 @@
 <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
 </path>
 </svg>Scarica PDF</button>
+<button class="big mt8" data-a="img" data-v="g1792396800000">🖼 Immagine per la chat</button>
 <div class="row mt8">
 <button data-a="rep" data-v="g1792396800000">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

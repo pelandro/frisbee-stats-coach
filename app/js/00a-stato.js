@@ -26,7 +26,7 @@ export const UI = {
   LPS: null,
   SWY: 0,
   SW: null,
-  TSORT: 'ins',
+  TSORT: 'num',
   EVF: {cat:null,mode:null,tmax:null,team:null},
   LNV: 'l',
   LNALL: false,

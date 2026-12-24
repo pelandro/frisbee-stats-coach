@@ -10,7 +10,7 @@ export default {
     const I = await h.ids(), line1 = I.slice(0, 7);
     const sel = async list => { for (const i of list) await h.act('tog', i); };
     const pick = v => h.act('pick', v);
-    await h.act('newg'); await h.set('#nn', 'vs Cambio'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
+    await h.act('newg'); await h.regole(); await h.set('#nn', 'vs Cambio'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
     // meta 1 (attacco, semplice): turnover e meta subita
     await sel(line1); await h.act('start'); await h.tick(5000);
     await h.act('to'); await h.act('popt', 'tk:l'); await pick(I[2]); await h.act('them'); await h.tick(15000); await h.snap('meta1-semplice');

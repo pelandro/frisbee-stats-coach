@@ -1,6 +1,7 @@
 import {bcOf, bk, fmt, isEnd, sc} from './05-helper-partita.js';
 import {chips, chW, evText} from './08-vista-home.js';
 import {issues} from './36-regole-modifica.js';
+import {saidList} from './27i-in-breve.js';
 export function recapCard(g,p,i){
  const end=isEnd(p),win=end&&sc(p),b=bk(p);
  let u=0,t=0;g.points.slice(0,i+1).forEach(q=>{if(isEnd(q)){sc(q)?u++:t++}});
@@ -21,6 +22,6 @@ export function trendHtml(g){const A=g.points.filter(isEnd),n=A.length;if(!n)ret
  const half=(g.half!=null&&g.half>0&&g.half<=n)?`<line x1="${X(g.half)}" x2="${X(g.half)}" y1="${T}" y2="${H-B}" stroke="currentColor" opacity=".45" stroke-dasharray="4 4"/><text x="${X(g.half)+4}" y="${T+9}" font-size="10" fill="currentColor" opacity=".7">half</text>`:'';
  const mk=A.map((p,i)=>bk(p)==='f'?`<text x="${X(i+1)}" y="${Y(cu[i+1])-9}" text-anchor="middle" font-size="14" fill="var(--ch-pos)">★</text>`:bk(p)==='s'?`<text x="${X(i+1)}" y="${Y(ct[i+1])-9}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ch-neg)">✕</text>`:'').join('');
  const dots=A.map((p,i)=>sc(p)?`<circle cx="${X(i+1)}" cy="${Y(cu[i+1])}" r="4.5" fill="var(--ch-pos)" stroke="var(--card)" stroke-width="2"/>`:`<circle cx="${X(i+1)}" cy="${Y(ct[i+1])}" r="4.5" fill="var(--ch-neg)" stroke="var(--card)" stroke-width="2"/>`).join('');
- const svg=`<svg class="chart" viewBox="0 0 ${W} ${H}">${grid}${half}<polygon points="${X(0)},${Y(0)} ${pl(cu)} ${X(n)},${Y(0)}" fill="var(--ch-pos)" opacity=".13"/><polyline points="${pl(ct)}" fill="none" stroke="var(--ch-neg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pl(cu)}" fill="none" stroke="var(--ch-pos)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${mk}${xl}</svg>`;
+ const svg=`<svg class="chart" role="img" aria-label="Punteggio dopo ogni meta. ${saidList(A,(p)=>{const i=A.indexOf(p)+1;return cu[i]+' a '+ct[i]})}." viewBox="0 0 ${W} ${H}">${grid}${half}<polygon points="${X(0)},${Y(0)} ${pl(cu)} ${X(n)},${Y(0)}" fill="var(--ch-pos)" opacity=".13"/><polyline points="${pl(ct)}" fill="none" stroke="var(--ch-neg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pl(cu)}" fill="none" stroke="var(--ch-pos)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${mk}${xl}</svg>`;
  const strip=A.map((p,i)=>`<span class="tl ${bk(p)==='f'?'bf':bk(p)==='s'?'bs2':sc(p)?'gl':'ls'}">${i+1}<small>${p.type==='D'?'DIF':'ATT'}</small></span>`).join('');
  return `<div style="display:flex;gap:14px;font-weight:700;margin-bottom:6px"><span style="color:var(--winT)">● Noi ${cu[n]}</span><span style="color:var(--losT)">● Loro ${ct[n]}</span></div>${svg}<div class="mt12">${strip}</div><div class="mu mt8">★ break fatto · ✕ break subito · tratteggio: half.</div>`}

@@ -456,6 +456,16 @@ public struct LiveModel: Decodable, Equatable {
         public let buttons: [ActionItem]
         public let taken: [String]
         public let undo: ActionItem?
+        public let countdown: Countdown? // il conto dopo un timeout (nil = nessuno)
+    }
+    /// Gli estremi in millisecondi: il tempo lo fa scorrere iOS.
+    public struct Countdown: Decodable, Equatable {
+        public let label: String
+        public let start: Double
+        public let end: Double
+        public let less: ActionItem
+        public let more: ActionItem
+        public let close: ActionItem
     }
     public struct Player: Decodable, Equatable, Identifiable {
         public let id: String
