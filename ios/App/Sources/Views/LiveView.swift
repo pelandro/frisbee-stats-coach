@@ -8,7 +8,17 @@ struct LiveView: View {
     let live: LiveModel
     let notices: [Block]
 
+    /// Che cosa si sta facendo: scegliere la linea di una meta o giocarla. Quando cambia si riparte dalla cima della pagina.
+    private var phase: String { live.point.map { "meta \($0.number)" } ?? "linea \(live.setup?.number ?? 0)" }
+
     var body: some View {
+        ScrollViewReader { proxy in
+            page.onChange(of: phase) { _ in proxy.scrollTo("cima", anchor: .top) }
+        }
+        .pinned(.bottom) { dock }
+    }
+
+    private var page: some View {
         ScrollView {
             Group {
                 if sizeClass == .regular, let recap = live.recap, !recap.isEmpty {
@@ -27,8 +37,8 @@ struct LiveView: View {
             }
             .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 20)
             .frame(maxWidth: .infinity)
+            .id("cima")
         }
-        .pinned(.bottom) { dock }
     }
 
     @ViewBuilder private var main: some View {

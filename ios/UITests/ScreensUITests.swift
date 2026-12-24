@@ -88,11 +88,16 @@ final class ScreensUITests: XCTestCase {
 
         // blocco schermo: il punteggio della partita in corso
         XCUIDevice.shared.press(.home)
-        Thread.sleep(forTimeInterval: 2)
+        Thread.sleep(forTimeInterval: 8)
         shot("08-fuori-dall-app")
         // che cosa c'è sulla schermata Home (compresa l'eventuale Dynamic Island), per la diagnosi
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         try? home.debugDescription.write(to: folder.appendingPathComponent("schermata-home.txt"), atomically: true, encoding: .utf8)
+        // tenendo premuta la Dynamic Island il punteggio si apre
+        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.037)).press(forDuration: 1.5)
+        Thread.sleep(forTimeInterval: 2)
+        shot("08-punteggio-aperto")
+        XCUIDevice.shared.press(.home)
         app.activate()
 
         tap(button("Partite"))
