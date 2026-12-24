@@ -31,6 +31,7 @@ L'app **non può leggere** l'archivio del browser. Nella PWA: Impostazioni → S
 - [ ] iPhone SE, un Pro Max, iPad (anche orizzontale e schermo diviso)
 - [ ] Aggiornamento sopra la versione precedente senza perdere dati
 - [ ] iCloud fra iPhone e iPad: rosa e partite passano; modifica della stessa partita su entrambi senza rete → scelta guidata
+- [ ] iPhone di lato: statistiche con più colonne, scelta della linea e tasti di gioco a destra, niente sotto la Dynamic Island; tornando in verticale tutto torna al suo posto
 - [ ] Punteggio sul blocco schermo: compare, si aggiorna, sparisce a partita chiusa
 - [ ] Blocco con Face ID: richiesta al rientro, codice se il volto non va, dati nascosti nell'elenco delle app
 - [ ] Promemoria dopo 3 ore con partita aperta

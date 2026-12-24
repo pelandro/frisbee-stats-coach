@@ -3481,3 +3481,38 @@
 **Motivo:** revisione dicembre: colori con il significato giusto, guida della linea, tabellone e stagione in Home, testi dei tasti
 - istantanee cambiate o nuove: 4/15
 - 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 14_richiamata-la-copia-giocatori-8
+
+## 2026-12-24 · s13-cambio-modalita
+**Motivo:** tasti della stessa misura, il tempo non va a capo
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate
+
+## 2026-12-24 · s1-base
+**Motivo:** tasti della stessa misura, il tempo non va a capo
+- istantanee cambiate o nuove: 10/41
+- 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half
+
+## 2026-12-24 · s21-vento
+**Motivo:** tasti della stessa misura, il tempo non va a capo
+- istantanee cambiate o nuove: 1/8
+- 05_generali-vento
+
+## 2026-12-24 · s12-avanzata
+**Motivo:** tasti della stessa misura, il tempo non va a capo
+- istantanee cambiate o nuove: 2/70
+- 58_statistiche-avanzate, 59_statistiche-avanzate-legenda
+
+## 2026-12-24 · s2-mixed-live
+**Motivo:** tasti della stessa misura, il tempo non va a capo
+- istantanee cambiate o nuove: 41/86
+- 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 53_modifica-chiusa, 55_meta4-eliminata, 61_stat-avanzate, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_stat-linee-aperte, 72_stat-linee-terzetti, 73_vai-ai-recap, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, …
+
+## 2026-12-24 · s4-esporta-importa
+**Motivo:** tasti della stessa misura, il tempo non va a capo
+- istantanee cambiate o nuove: 3/28
+- 04_pdf-generali, 18_generali-dopo-import, 28_timeout-finiti
+
+## 2026-12-24 · s3-eventi-squadre-generali
+**Motivo:** tasti della stessa misura, il tempo non va a capo
+- istantanee cambiate o nuove: 23/67
+- 43_generali-riepilogo, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 58_nessuna-partita, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali

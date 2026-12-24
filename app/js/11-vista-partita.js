@@ -19,7 +19,7 @@ export function gameHtml(g){
  let h='',tm='';
  const us=g.tos.filter(x=>x.team==='us').length,th=g.tos.length-us;
  tm+=tmcRow(g)+`<div class="row mb8"><button data-a="tmo" data-v="us">⏸ Timeout noi ${us}/${g.tmax}</button><button data-a="tmo" data-v="them">⏸ Timeout loro ${th}/${g.tmax}</button></div>`;
- if(g.tos.length)tm+=`<div class="mu" style="margin:0 0 8px">Timeout presi: ${g.tos.map(x=>(x.team==='us'?'noi':'loro')+' (meta '+(x.pt+1)+')').join(' · ')} <button data-a="tmundo" style="min-height:30px;padding:2px 8px">↩ togli ultimo</button></div>`;
+ if(g.tos.length)tm+=`<div class="mu" style="margin:0 0 8px">Timeout presi: ${g.tos.map(x=>(x.team==='us'?'noi':'loro')+' (meta '+(x.pt+1)+')').join(' · ')} <button data-a="tmundo" style="padding:2px 14px">↩ togli ultimo</button></div>`;
  tm+=`<div class="stpr tmx"><b>Timeout per squadra · ${g.tmax}</b><div class="stp"><button data-a="gtmax" data-v="-" aria-label="Timeout per squadra: meno">−</button><i></i><button data-a="gtmax" data-v="+" aria-label="Timeout per squadra: più">+</button></div></div>`;
  if(!g.cur){
   const st=selType(g),n=g.points.length,hh=n>0&&g.half===n,capHit=score(g).some(x=>x>=(g.cap||15)),

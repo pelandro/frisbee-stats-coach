@@ -172,3 +172,11 @@ button.stick.off,button.stick:disabled,button.big.pri.off,button.big.pri:disable
 .pinw .mre{background:rgba(255,255,255,.16);color:#fff}
 .frm{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4)}
 .frs{display:flex;gap:5px}.frs i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#6b7280}.frs i.w{background:var(--winF,#19855c)}.frs i.l{background:var(--losF,#d63323)}
+/* ---- le misure dei tasti, uguali ovunque e uguali all'app iPhone: 56 le azioni della partita e il tasto principale, 46 i tasti normali, 40 le scelte brevi; sempre a capsula.
+   Restano rettangoli solo le caselle con un disegno o più righe (giocatori, tipo di partita, numeri). ---- */
+:root{--h-main:56px;--h-reg:46px;--h-sm:40px}
+:root:root :is(button:is(.big,.pri,.xs,.sm,.rce,.lgb,.chip,.w100),button:is([data-a=pick],[data-a=lv],[data-a=lvs],[data-a=zone],[data-a=savenow],[data-a=retrydb],[data-a=rep],[data-a=tmo],[data-a=tmundo],[data-a=edm],[data-a=half])){border-radius:999px}
+:root:root button:is(.big:not([data-a=undo]):not(.lvB .big),[data-a=pick]){min-height:var(--h-main)}
+:root:root button:is([data-a=undo],[data-a=half],[data-a=rep],[data-a=savenow],[data-a=retrydb],[data-a=fld]:not(.swi),[data-a=add],[data-a=tmo],[data-a=zone],[data-a=inj],.xs[data-a=ed],.w100),:root:root .lvE .chips .chip{min-height:var(--h-reg)}
+:root:root button:is(.sm,.rce,.lgb,[data-a=tmundo],[data-a=edm],[data-a=nfx],.xs:not([data-a=inj]):not([data-a=ed])){min-height:var(--h-sm)}
+:root:root .gdg button{min-height:36px}

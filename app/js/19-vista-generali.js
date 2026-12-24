@@ -45,7 +45,7 @@ export function allHtml(){const L=inc(),g=agg();let k=0,tm=0;const bl=bilancio(L
  if(!S.games.length)return empty('chart','Qui vedrai le statistiche','Appena registri la prima partita compaiono i dati di squadra e giocatori, divisi per evento e per avversario.',[['Vai alle partite','tab','home','pri']]);
  if(!k)return `${allBar(false)}${empty('chart',L.length?'Nessuna meta registrata':'Nessuna partita selezionata',L.length?'Registra almeno una meta nelle partite incluse per vedere le statistiche.':'Hai escluso tutte le partite: usa \u201cScegli partite\u201d per includerne qualcuna.',L.length?null:[['Includi tutte le partite','selall',null,'pri']],1)}`;
  const n=teamNums(g);
- const hdr=`<div class='card'><b>${k} ${k===1?'partita':'partite'}</b> · ${bilTxt(bl)}${op(k)?' · '+op(k)+' in corso':''}<div class='mu'>${nPl(g.points.length,'meta','mete')} (${n.no} in attacco · ${n.nd} in difesa)${tm?' · ⏱ '+fmt(tm):''}</div></div>`,lv=UI.LV||'r';
+ const hdr=`<div class='card'><b>${k} ${k===1?'partita':'partite'}</b> · ${bilTxt(bl)}${op(k)?' · '+op(k)+' in corso':''}<div class='mu'>${nPl(g.points.length,'meta','mete')} (${n.no} in attacco · ${n.nd} in difesa)${tm?' · <span class="nwr">⏱ '+fmt(tm)+'</span>':''}</div></div>`,lv=UI.LV||'r';
  const top=`${lvBar()}${allBar(lv==='d')}`;
  if(lv==='r')return `${top}${hdr}${lvSummary(g,agg(true),true)}`;
  if(lv==='a')return `${top}${lvAnalysis(g,agg(true))}`;
