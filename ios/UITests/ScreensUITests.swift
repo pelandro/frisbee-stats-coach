@@ -27,6 +27,23 @@ final class ScreensUITests: XCTestCase {
         target.tap()
     }
 
+    /// Come `tap`, ma prima porta l'elemento sopra il tasto fisso in basso: lì sotto il tocco andrebbe al tasto.
+    private func tap(_ target: XCUIElement, above dock: XCUIElement) {
+        XCTAssertTrue(target.waitForExistence(timeout: 20), "manca: \(target)")
+        var tries = 0
+        while target.frame.maxY > dock.frame.minY - 8 && tries < 6 {
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+            from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)))
+            tries += 1
+        }
+        target.tap()
+    }
+
+    override func tearDown() {
+        if (testRun?.failureCount ?? 0) > 0 { shot("99-dove-si-e-fermata") }
+        super.tearDown()
+    }
+
     private func button(_ label: String) -> XCUIElement { app.buttons[label].firstMatch }
 
     func testPercorsoPrincipale() throws {
@@ -53,8 +70,9 @@ final class ScreensUITests: XCTestCase {
 
         tap(button("Attacco"))
         for player in ["Anna", "Bruno", "Carla", "Dario", "Elena", "Fabio", "Giulia"] {
-            tap(element(app.buttons, "label BEGINSWITH %@", "\(player),"))
+            tap(element(app.buttons, "label BEGINSWITH %@", "\(player),"), above: element(app.buttons, "label MATCHES %@", "Servono 7 giocatori.*|Inizia meta"))
         }
+        XCTAssertTrue(button("Inizia meta").waitForExistence(timeout: 10), "la linea non è completa")
         shot("04-linea")
         tap(element(app.buttons, "label CONTAINS %@", "Inizia"))
         XCTAssertTrue(element(app.staticTexts, "label CONTAINS %@", "Disco nostro").waitForExistence(timeout: 10))

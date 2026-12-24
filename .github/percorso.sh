@@ -1,5 +1,6 @@
 #!/bin/bash
 # Percorso nelle schermate nel simulatore (prova di interfaccia), da eseguire in ios/ dopo «build-for-testing».
+#   percorso.sh calma SECONDI               aspetta che il carico della macchina scenda, al massimo per quei secondi
 #   percorso.sh avvia SIMULATORE CARTELLA   comincia in sottofondo e torna subito
 #   percorso.sh attendi CARTELLA SECONDI    aspetta la fine, al massimo per quei secondi
 #   percorso.sh esito CARTELLA              stampa il rapporto; riesce solo se il percorso è riuscito
@@ -7,6 +8,8 @@
 # Se il percorso resta fermo con l'app aperta, l'app viene interrotta: iOS scrive un rapporto con ciò che stava eseguendo.
 set -u
 case $1 in
+# appena acceso il simulatore avvia centinaia di processi: con la macchina sommersa la prova si blocca
+calma) end=$((SECONDS + $2)); while load=$(uptime | sed 's/.*averages*: *//; s/[ ,].*//'); echo "carico $load"; [ "${load%%.*}" -ge 25 ] && [ $SECONDS -lt $end ]; do sleep 15; done; exit 0;;
 avvia) mkdir -p "$3"; rm -f "$3/finito"; nohup "$0" guida "$2" "$3" > "$3/guida.txt" 2>&1 < /dev/null & exit 0;;
 attendi) end=$((SECONDS + $3)); while [ ! -e "$2/finito" ] && [ $SECONDS -lt $end ]; do sleep 2; done; tail -3 "$2/stato-app.txt" 2>/dev/null; exit 0;;
 esito) cat "$2/guida.txt"; [ "$(cat "$2/finito" 2>/dev/null)" = 0 ]; exit $?;;
@@ -29,7 +32,7 @@ while [ ! -s "$OUT/uscita" ] && [ $SECONDS -lt "$LIMIT" ]; do
   app=$(ps -axo pid=,pcpu=,rss=,comm= | grep '/UltimateStats$' | head -1)
   # la macchina: carico, memoria libera, i due processi più grandi
   free=$(vm_stat 2>/dev/null | awk '/Pages (free|inactive)/ { n += $NF } END { print int(n * 16 / 1024) }')
-  big=$(ps -axo rss=,comm= | sort -rn | head -2 | awk '{ n = split($2, p, "/"); printf "%s %dMB  ", p[n], $1 / 1024 }')
+  big=$(ps -axo rss=,comm= | sort -rn 2>/dev/null | head -2 | awk '{ n = split($2, p, "/"); printf "%s %dMB  ", p[n], $1 / 1024 }')
   echo "$(date -u +%T) fermo ${still}s ${app:-assente} | $(uptime | sed 's/.*averages*: *//') | liberi ${free}MB | $big" >> "$STATE"
   if [ -n "$app" ] && [ "$still" -ge "$STILL" ] && [ $stopped = 0 ]; then
     stopped=1; set -- $app

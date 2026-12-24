@@ -66,7 +66,7 @@ jobs:
           - { nome: iOS 27, macchina: xcode-27 }
     name: percorso (${{ matrix.nome }})
     runs-on: ${{ matrix.macchina }}
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -89,6 +89,9 @@ jobs:
           echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b >/dev/null
+      - name: Attesa che il simulatore si calmi
+        timeout-minutes: 8
+        run: .github/percorso.sh calma 360
       - name: Percorso con foto (iPhone) - avvio
         working-directory: ios
         run: ../.github/percorso.sh avvia "$DEVICE" /tmp/shots
