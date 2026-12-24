@@ -1,6 +1,6 @@
 # App iOS · Avanzamento
 
-La **nuova grafica** è unita in `main`. I **28 punti della revisione** sono sul ramo di lavoro, non uniti. Su TestFlight c’è ancora la versione del 23 dicembre 2026, con la grafica precedente.
+La **nuova grafica** e i **28 punti della revisione** (tranne prova in partita e widget) sono in `main`. Su TestFlight c’è la versione **1.0.0 (6.1)**, inviata il 24 dicembre 2026 da `main` (commit `91c869c`).
 
 ## Stato
 | Fase | Stato |
@@ -12,7 +12,7 @@ La **nuova grafica** è unita in `main`. I **28 punti della revisione** sono sul
 | Punteggio sul blocco schermo | visto nel simulatore nella Dynamic Island, chiusa e aperta; **sulla schermata di blocco mai visto** |
 | iCloud, Face ID, notifiche | scritti; **mai provati su un dispositivo** |
 | iPad | aspetto visto nelle foto (iOS 26); gesti **non provati** |
-| TestFlight | **primo invio riuscito** il 23 dicembre 2026 (firma con permesso iCloud e caricamento); app installata e aperta su un iPhone |
+| TestFlight | ultimo invio riuscito il 24 dicembre 2026, versione 1.0.0 (6.1), con Xcode 27; la nuova versione **non è ancora stata provata** su un dispositivo |
 
 ## Prove eseguite (24 dicembre 2026)
 | Prova | Risultato |
