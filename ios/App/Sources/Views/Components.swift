@@ -16,7 +16,7 @@ func iconText(_ string: String, tint: Color? = nil) -> Text {
             var symbol = Text(Image(systemName: name))
             if let tint { symbol = symbol.foregroundColor(tint) }
             out = out + symbol
-            if index < pieces.count - 1 { out = out + Text(verbatim: "\u{00A0}") }
+            if index < pieces.count - 1 { out = out + Text(verbatim: "\u{00A0}\u{202F}") }
         }
     }
     return out

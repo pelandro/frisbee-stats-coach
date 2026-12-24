@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UltimateCore
 
 /// Disegna un grafico o il campo con le forme calcolate dal motore. Se il disegno è toccabile (il campo dal vivo),
@@ -68,7 +69,15 @@ struct DrawingView: View {
     private func draw(text op: Drawing.Op, in context: GraphicsContext) {
         guard let string = op.s, let color = Color.drawing(op.fill) else { return }
         var context = context
-        context.translateBy(x: op.x ?? 0, y: op.y ?? 0)
+        var x = op.x ?? 0
+        if op.angle == nil, op.anchor != "end" {
+            // una scritta sull'orlo non si taglia: rientra quanto basta
+            let points = CGFloat(op.size ?? 4)
+            let font = UIFont(name: "PlusJakartaSans-Bold", size: points) ?? UIFont.systemFont(ofSize: points)
+            let width = Double((string as NSString).size(withAttributes: [.font: font]).width)
+            x = min(x, (drawing.minX ?? 0) + drawing.width - (op.anchor == "middle" ? width / 2 : width))
+        }
+        context.translateBy(x: x, y: op.y ?? 0)
         if let angle = op.angle { context.rotate(by: .degrees(angle)) }
         let size = op.size ?? 4
         let text = Text(string).font(.custom(op.bold == true ? "PlusJakartaSans-Bold" : "PlusJakartaSans-Medium", fixedSize: size))

@@ -126,7 +126,10 @@ struct TableView: View {
         for row in table.rows where column < row.cells.count {
             let cell = row.cells[column]
             if row.head {
-                for word in IconText.spoken(cell.s).split(separator: " ") { width = max(width, measure(String(word), 12.5, "PlusJakartaSans-Bold")) }
+                let title = IconText.spoken(cell.s)
+                for word in title.split(separator: " ") { width = max(width, measure(String(word), 12.5, "PlusJakartaSans-Bold")) }
+                // un titolo di più parole sta su due righe, non tre
+                if title.contains(" ") { width = max(width, measure(title, 12.5, "PlusJakartaSans-Bold") * 0.66) }
             } else {
                 width = max(width, measure(cell.s, 15, "PlusJakartaSans-Bold"), measure(cell.sub ?? "", 12, "PlusJakartaSans-Medium"))
             }

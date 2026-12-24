@@ -64,6 +64,7 @@ struct BlockView: View {
 // MARK: testi
 
 struct HeadingView: View {
+    @Environment(\.inSheet) private var inSheet
     let heading: HeadingBlock
     var first = false
 
@@ -90,7 +91,7 @@ struct HeadingView: View {
             }
             if let action = heading.action { ActionButton(item: action, look: action.look == "link" ? .link : .small) }
         }
-        .padding(.horizontal, heading.level == 2 ? 4 : 0)
+        .padding(.horizontal, heading.level == 2 && !inSheet ? 4 : 0)
         .padding(.top, first ? 0 : heading.level < 3 ? 18 : heading.level == 4 ? 4 : 0)
         .id(heading.id ?? "titolo-" + heading.s)
     }
@@ -202,8 +203,14 @@ private struct TransportBar: View {
         }
     }
 
+    /// Un passo alla volta ha il suo segno: il triangolo pieno resta a «Riproduci».
     private func symbol(_ item: ActionItem) -> String {
-        IconText.split(item.glyph ?? item.label).symbol ?? "play.fill"
+        switch IconText.split(item.glyph ?? item.label).symbol {
+        case "backward.fill"?: return "backward.frame.fill"
+        case "play.fill"? where item.glyph != nil: return "forward.frame.fill"
+        case let symbol?: return symbol
+        case nil: return "play.fill"
+        }
     }
 }
 

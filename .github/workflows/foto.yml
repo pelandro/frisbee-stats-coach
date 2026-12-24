@@ -23,6 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        dispositivo: [iPhone, iPad]
         tema: [scuro, chiaro]
     steps:
       - uses: actions/checkout@v6
@@ -48,7 +49,7 @@ jobs:
       - name: Simulatore - accensione
         timeout-minutes: 8
         run: |
-          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
+          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *${{ matrix.dispositivo }}' | grep -oE '[0-9A-F-]{36}')
           echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
           xcrun simctl list devices available | grep -m1 "$DEVICE"
           xcrun simctl boot "$DEVICE"
@@ -61,11 +62,11 @@ jobs:
           ./foto.sh "$DEVICE" /tmp/stati /tmp/foto ${{ matrix.tema }}
       - name: Riduzione
         if: always()
-        run: ls /tmp/foto/*.jpg | xargs -P 4 -n 20 sips -Z 1311 -s formatOptions 82 >/dev/null
+        run: ls /tmp/foto/*.jpg | xargs -P 4 -n 20 sips -Z ${{ matrix.dispositivo == 'iPad' && 1376 || 1311 }} -s formatOptions 82 >/dev/null
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: foto-${{ matrix.tema }}
+          name: foto-${{ matrix.dispositivo }}-${{ matrix.tema }}
           path: /tmp/foto
           retention-days: 3
       - name: Chiusura dei simulatori
