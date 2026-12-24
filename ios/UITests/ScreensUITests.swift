@@ -30,7 +30,6 @@ final class ScreensUITests: XCTestCase {
     private func button(_ label: String) -> XCUIElement { app.buttons[label].firstMatch }
 
     func testPercorsoPrincipale() throws {
-        app.launchEnvironment["SENZA_VETRO"] = ProcessInfo.processInfo.environment["SENZA_VETRO"] ?? ""
         app.launch()
         shot("01-benvenuto")
 

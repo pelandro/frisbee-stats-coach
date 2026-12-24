@@ -1,9 +1,17 @@
 #!/bin/bash
 # Percorso nelle schermate nel simulatore (prova di interfaccia), da eseguire in ios/ dopo «build-for-testing».
-#   percorso.sh SIMULATORE CARTELLA
-# La prova gira staccata da questo script: qualunque cosa si blocchi, lo script finisce e il registro si salva.
+#   percorso.sh avvia SIMULATORE CARTELLA   comincia in sottofondo e torna subito
+#   percorso.sh attendi CARTELLA SECONDI    aspetta la fine, al massimo per quei secondi
+#   percorso.sh esito CARTELLA              stampa il rapporto; riesce solo se il percorso è riuscito
+# Il flusso alterna «attendi» e un caricamento: se si congela tutta la macchina (succede con iOS 27) resta ciò che si era già visto.
 # Se il percorso resta fermo con l'app aperta, l'app viene interrotta: iOS scrive un rapporto con ciò che stava eseguendo.
 set -u
+case $1 in
+avvia) mkdir -p "$3"; rm -f "$3/finito"; nohup "$0" guida "$2" "$3" > "$3/guida.txt" 2>&1 < /dev/null & exit 0;;
+attendi) end=$((SECONDS + $3)); while [ ! -e "$2/finito" ] && [ $SECONDS -lt $end ]; do sleep 2; done; tail -3 "$2/stato-app.txt" 2>/dev/null; exit 0;;
+esito) cat "$2/guida.txt"; [ "$(cat "$2/finito" 2>/dev/null)" = 0 ]; exit $?;;
+esac
+shift
 DEVICE=$1; OUT=$2; LIMIT=${LIMIT:-660}; STILL=${STILL:-60}
 REPORTS=~/Library/Logs/DiagnosticReports
 mkdir -p "$OUT"; LOG=$OUT/percorso.log; STATE=$OUT/stato-app.txt; : > "$LOG"; : > "$STATE"
@@ -19,7 +27,10 @@ while [ ! -s "$OUT/uscita" ] && [ $SECONDS -lt "$LIMIT" ]; do
   shown=$lines
   now=$(wc -c < "$LOG"); if [ "$now" = "$size" ]; then still=$((still + 5)); else still=0; size=$now; fi
   app=$(ps -axo pid=,pcpu=,rss=,comm= | grep '/UltimateStats$' | head -1)
-  echo "$(date -u +%T) fermo ${still}s ${app:-assente}" >> "$STATE"
+  # la macchina: carico, memoria libera, i due processi più grandi
+  free=$(vm_stat 2>/dev/null | awk '/Pages (free|inactive)/ { n += $NF } END { print int(n * 16 / 1024) }')
+  big=$(ps -axo rss=,comm= | sort -rn | head -2 | awk '{ n = split($2, p, "/"); printf "%s %dMB  ", p[n], $1 / 1024 }')
+  echo "$(date -u +%T) fermo ${still}s ${app:-assente} | $(uptime | sed 's/.*averages*: *//') | liberi ${free}MB | $big" >> "$STATE"
   if [ -n "$app" ] && [ "$still" -ge "$STILL" ] && [ $stopped = 0 ]; then
     stopped=1; set -- $app
     echo "$(date -u +%T) percorso fermo: app interrotta" | tee -a "$STATE"
@@ -49,4 +60,4 @@ P
   echo "$report" | tee "$OUT/esito.txt"
   echo "::error title=Percorso nelle schermate::$(echo "$report" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
 fi
-[ "$rc" = 0 ]
+echo "$rc" > "$OUT/finito"

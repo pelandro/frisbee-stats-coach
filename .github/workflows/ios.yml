@@ -62,8 +62,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { nome: iOS 26, macchina: macos-26, senza_vetro: '' }
-          - { nome: iOS 27 senza vetro, macchina: xcode-27, senza_vetro: '1' }
+          - { nome: iOS 26, macchina: macos-26 }
+          - { nome: iOS 27, macchina: xcode-27 }
     name: percorso (${{ matrix.nome }})
     runs-on: ${{ matrix.macchina }}
     timeout-minutes: 35
@@ -89,12 +89,37 @@ jobs:
           echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b >/dev/null
-      - name: Percorso con foto (iPhone)
+      - name: Percorso con foto (iPhone) - avvio
         working-directory: ios
-        timeout-minutes: 14
-        env:
-          TEST_RUNNER_SENZA_VETRO: ${{ matrix.senza_vetro }}    # il prefisso porta la variabile dentro la prova
-        run: ../.github/percorso.sh "$DEVICE" /tmp/shots
+        run: ../.github/percorso.sh avvia "$DEVICE" /tmp/shots
+      - run: .github/percorso.sh attendi /tmp/shots 120
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        timeout-minutes: 2
+        continue-on-error: true
+        with: { name: 'in-corso-1-${{ matrix.macchina }}', path: /tmp/shots, retention-days: 1 }
+      - run: .github/percorso.sh attendi /tmp/shots 120
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        timeout-minutes: 2
+        continue-on-error: true
+        with: { name: 'in-corso-2-${{ matrix.macchina }}', path: /tmp/shots, retention-days: 1 }
+      - run: .github/percorso.sh attendi /tmp/shots 120
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        timeout-minutes: 2
+        continue-on-error: true
+        with: { name: 'in-corso-3-${{ matrix.macchina }}', path: /tmp/shots, retention-days: 1 }
+      - run: .github/percorso.sh attendi /tmp/shots 60
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        timeout-minutes: 2
+        continue-on-error: true
+        with: { name: 'in-corso-4-${{ matrix.macchina }}', path: /tmp/shots, retention-days: 1 }
+      - run: .github/percorso.sh attendi /tmp/shots 420
+        timeout-minutes: 8
+      - name: Percorso con foto (iPhone) - esito
+        run: .github/percorso.sh esito /tmp/shots
       - name: Foto e registro
         if: always()
         uses: actions/upload-artifact@v4
