@@ -4,7 +4,7 @@ name: iOS
 on:
   push:
     branches: ['claude/**']
-    paths: ['ios/**', '.github/workflows/ios.yml']
+    paths: ['ios/**', '.github/workflows/ios.yml', '.github/percorso.sh']
   workflow_dispatch:
 
 permissions:
@@ -16,8 +16,14 @@ concurrency:
 
 jobs:
   app:
-    runs-on: xcode-27    # immagine GitHub con Xcode 27 (macOS 27)
-    timeout-minutes: 55    # più della somma dei limiti dei passi: se il lavoro scade, il registro si perde
+    # xcode-27: immagine GitHub con Xcode 27 (macOS 27), la compilazione ufficiale.
+    # Con [schermate] il percorso si fa anche sulla versione di iOS precedente (Xcode 26).
+    strategy:
+      fail-fast: false
+      matrix:
+        macchina: ${{ fromJSON((github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]')) && '["xcode-27", "macos-26"]' || '["xcode-27"]') }}
+    runs-on: ${{ matrix.macchina }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -38,7 +44,7 @@ jobs:
       - name: Progetto Xcode
         working-directory: ios
         run: |
-          brew install xcodegen
+          which xcodegen || brew install xcodegen
           xcodegen generate
       # Prima le compilazioni (brevi): l'esito si vede anche se il percorso nel simulatore si blocca.
       - name: Compilazione Release per dispositivo (senza firma)
@@ -69,56 +75,12 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]') }}
         working-directory: ios
         timeout-minutes: 14
-        shell: bash
-        run: |
-          set +e +o pipefail
-          mkdir -p /tmp/shots
-          # ogni 5 secondi: l'app è viva? quanta CPU e memoria usa? Se il percorso resta fermo con l'app aperta si annota
-          # che cosa sta eseguendo; poi l'app si chiude, prima che blocchi tutta la macchina (è già successo: registro perso)
-          ( n=0; samples=0; still=0; size=0
-            while sleep 5; do
-              n=$((n + 1)); line=$(ps -axo pid=,pcpu=,rss=,comm= | grep '/UltimateStats$' | head -1)
-              now=$(wc -c < /tmp/shots/percorso.log 2>/dev/null || echo 0); now=$((now))
-              if [ "$now" = "$size" ]; then still=$((still + 5)); else still=0; size=$now; fi
-              echo "$(date -u +%T) fermo ${still}s ${line:-assente}" >> /tmp/shots/stato-app.txt
-              set -- $line; [ -n "${1:-}" ] || continue
-              [ "$still" -ge 50 ] || [ "$3" -ge 1500000 ] || continue
-              samples=$((samples + 1))
-              perl -e 'alarm shift; exec @ARGV' 25 sample "$1" 1 -mayDie -file "/tmp/shots/campione-$samples.txt" >/dev/null 2>&1
-              if [ "$samples" -ge 3 ] || [ "$3" -ge 1500000 ]; then
-                echo "$(date -u +%T) app chiusa dal controllo" >> /tmp/shots/stato-app.txt; kill -9 "$1"; samples=0; still=0
-              fi
-            done ) >/dev/null 2>&1 &
-          watcher=$!
-          perl -e 'alarm shift; exec @ARGV' 660 xcodebuild -project UltimateStats.xcodeproj -scheme UltimateStats \
-            -configuration Debug -destination "id=$DEVICE" -derivedDataPath build ICLOUD_ENABLED=NO \
-            -parallel-testing-enabled NO -collect-test-diagnostics never \
-            test-without-building 2>&1 |
-            tee /tmp/shots/percorso.log |
-            grep --line-buffered -E 't = +[0-9.]+s|Test Case|error:|TEST |Failing|ScreensUITests'
-          rc=${PIPESTATUS[0]}
-          kill "$watcher" 2>/dev/null
-          cp ~/Library/Logs/DiagnosticReports/UltimateStats* /tmp/shots 2>/dev/null
-          tail -40 /tmp/shots/stato-app.txt
-          perl -e 'alarm shift; exec @ARGV' 90 xcrun simctl spawn "$DEVICE" log show --last 20m --style compact \
-            --predicate 'subsystem == "it.ultimatestats"' > /tmp/shots/registro-app.txt 2>&1
-          if [ "$rc" != 0 ]; then
-            report=$( { echo "uscita $rc"
-                        grep -E 'error:|XCTAssert|Test Case|TEST ' /tmp/shots/percorso.log | head -12
-                        echo '--- ultime azioni'; grep -E 't = +[0-9.]+s' /tmp/shots/percorso.log | tail -30
-                        echo '--- app'; tail -12 /tmp/shots/stato-app.txt
-                        echo '--- che cosa eseguiva'
-                        cat /tmp/shots/campione-*.txt 2>/dev/null | sed -n '/Call graph/,/Total number/p' | grep -E 'UltimateStats|SwiftUI|JavaScriptCore' |
-                          sed 's/^[ +!:|]*//; s/  *\[0x.*//' | awk '!seen[$0]++' | head -60
-                      } | cut -c1-220 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' )
-            echo "::error title=Percorso nelle schermate::$report"
-          fi
-          exit $rc
+        run: ../.github/percorso.sh "$DEVICE" /tmp/shots
       - name: Foto e registro
         if: ${{ always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[schermate]')) }}
         uses: actions/upload-artifact@v4
         with:
-          name: schermate
+          name: schermate-${{ matrix.macchina }}
           path: /tmp/shots
           retention-days: 3
           if-no-files-found: warn
