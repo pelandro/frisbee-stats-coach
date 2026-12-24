@@ -8,8 +8,8 @@ La versione su TestFlight e in `main` è quella del 23 dicembre 2026. La **nuova
 | Analisi, architettura, motore, nucleo Swift | fatti e provati |
 | App, widget e prove di interfaccia con Xcode 27 | **compilano** (per dispositivi e per simulatore) |
 | Nuova grafica di tutte le schermate | fatta; 56 stati fotografati su iPhone e iPad, chiari e scuri, con dati inventati |
-| Percorso nelle schermate (iPhone, simulatore) | superato con la grafica precedente. Con la nuova: su iOS 26 l'app non si blocca (la prova toccava il tasto fisso in basso invece dei giocatori sotto: corretta, da rifare); su iOS 27 il Mac di GitHub era sommerso dal simulatore e l'app non partiva |
-| Punteggio sul blocco schermo | attività avviata e presente nella Dynamic Island del simulatore; **aspetto mai visto** |
+| Percorso nelle schermate (iPhone, simulatore) | **superato** con la nuova grafica su iOS 26: squadra, partita, linea, meta, goal, impostazioni, statistiche. Su iOS 27 **non verificato**: quel simulatore sommerge i Mac di GitHub e l'app non riesce ad aprirsi |
+| Punteggio sul blocco schermo | visto nel simulatore nella Dynamic Island, chiusa e aperta; **sulla schermata di blocco mai visto** |
 | iCloud, Face ID, notifiche | scritti; **mai provati su un dispositivo** |
 | iPad | aspetto visto nelle foto (iOS 26); gesti **non provati** |
 | TestFlight | **primo invio riuscito** il 23 dicembre 2026 (firma con permesso iCloud e caricamento); app installata e aperta su un iPhone |

@@ -16,15 +16,15 @@ struct GameLiveActivity: Widget {
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { context in
             DynamicIsland {
-                DynamicIslandExpandedRegion(.leading) { Score(label: "NOI", value: context.state.us, ahead: context.state.us > context.state.them) }
-                DynamicIslandExpandedRegion(.trailing) { Score(label: "LORO", value: context.state.them, ahead: context.state.them > context.state.us) }
+                DynamicIslandExpandedRegion(.leading) { Score(label: "NOI", value: context.state.us, ahead: context.state.us > context.state.them).padding(.leading, 14).padding(.top, 6) }
+                DynamicIslandExpandedRegion(.trailing) { Score(label: "LORO", value: context.state.them, ahead: context.state.them > context.state.us).padding(.trailing, 14).padding(.top, 6) }
                 DynamicIslandExpandedRegion(.bottom) {
                     Text("\(context.state.status) · \(context.state.possession)").font(Look.font(14, "SemiBold")).lineLimit(1)
                 }
             } compactLeading: {
-                Text("\(context.state.us)").font(Look.font(17, "Bold")).monospacedDigit().foregroundColor(Look.lime)
+                Text("\(context.state.us)").font(Look.font(17, "Bold")).monospacedDigit().foregroundColor(Look.lime).padding(.leading, 5)
             } compactTrailing: {
-                Text("\(context.state.them)").font(Look.font(17, "Bold")).monospacedDigit()
+                Text("\(context.state.them)").font(Look.font(17, "Bold")).monospacedDigit().padding(.trailing, 5)
             } minimal: {
                 Text("\(context.state.us)-\(context.state.them)").font(.caption2.monospacedDigit()).minimumScaleFactor(0.6)
             }

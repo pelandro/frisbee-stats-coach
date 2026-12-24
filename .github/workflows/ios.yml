@@ -62,8 +62,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # non su iOS 27: quel simulatore sommerge i Mac di GitHub e l'app non riesce ad aprirsi
           - { nome: iOS 26, macchina: macos-26 }
-          - { nome: iOS 27, macchina: xcode-27 }
     name: percorso (${{ matrix.nome }})
     runs-on: ${{ matrix.macchina }}
     timeout-minutes: 45

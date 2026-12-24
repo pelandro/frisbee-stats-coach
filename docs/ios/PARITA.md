@@ -33,7 +33,7 @@
 ## Solo nell'app iOS
 | Funzione | Stato |
 |---|---|
-| Punteggio sul blocco schermo e Dynamic Island | avviata nel simulatore, aspetto mai visto |
+| Punteggio sul blocco schermo e Dynamic Island | vista nel simulatore nella Dynamic Island; schermata di blocco mai vista |
 | Blocco con Face ID / Touch ID | compilato, mai provato |
 | Promemoria «partita aperta» | compilato, mai provato |
 
