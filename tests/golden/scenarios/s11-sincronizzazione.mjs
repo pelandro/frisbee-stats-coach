@@ -78,7 +78,7 @@ export default {
     await c.act('acsw', annaUid); await sc('passa-ad-anna-' + await c.page.evaluate(() => `${SHEET ? SHEET.k : 'nessun-foglio'}-partite-${S.games.length}-giocatori-${S.roster.length}`));   // Anna era uscita: i suoi dati tornano, si chiede la password
     await c.act('shx'); await c.act('tab', 'set'); await sc('elenco-dopo-il-cambio');
     // «Passa a» verso un account con la sessione ancora valida: un foglio da chiudere dice chiaramente in quale account si è, e si torna alle Partite (con la riga «Account in uso»)
-    { const lu = await c.page.evaluate(() => acctOthers()[0].uid); await c.act('acsw', lu); await sc('passa-a-luca-' + await c.page.evaluate(() => `${SHEET ? SHEET.k : 'nessun-foglio'}-${S.tab}`));
+    { const lu = await c.page.evaluate(() => acctOthers()[0].uid); await c.act('acsw', lu); await c.until("cloud==='ok'"); await idle(c); await sc('passa-a-luca-' + await c.page.evaluate(() => `${SHEET ? SHEET.k : 'nessun-foglio'}-${S.tab}`));
       assert.match(await c.page.evaluate(() => document.querySelector('.sheet').innerText), /Hai cambiato account[\s\S]*luca@esempio\.it/);
       await c.act('shx'); assert.match(await c.page.evaluate(() => document.querySelector('.acw').innerText), /Account in uso: luca@esempio\.it/); await sc('home-con-account-in-uso');
       await c.act('tab', 'set'); await c.act('acsw', annaUid); await c.act('shx'); await c.act('tab', 'set'); }
