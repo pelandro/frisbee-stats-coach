@@ -15,6 +15,7 @@ public struct EngineEvent: Decodable, Equatable {
     public let id: Int?
     public let message: String?
     public let undo: Bool?
+    public let label: String?          // il nome del tasto dell'avviso: «Annulla», «Ripristina», «Correggi»
     public let error: Bool?
     public let why: Bool?
     public let kind: String?

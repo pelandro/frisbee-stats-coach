@@ -4,7 +4,7 @@ import {esc} from './01-util.js';
 import {TM} from './03-stato-dati.js';
 import {allPts, byNum, evs, G, nm, poss} from './05-helper-partita.js';
 import {trkLoc} from './05a-avanzata-stato.js';
-import {score} from './06-regole-partita.js';
+import {endWhy, score} from './06-regole-partita.js';
 import {helpHtml} from './13-aiuto.js';
 import {toast} from './21-avvisi.js';
 import {gOf} from './24-regole-mixed.js';
@@ -15,7 +15,7 @@ import {retype} from './36-regole-modifica.js';
 import {cnt} from './39-gestori-input.js';
 
 export function mkCfm(k,id){const g=S.gid?G():null,q=x=>esc(String(x==null?'':x));let c=null;
- if(k==='endg'&&g){const sc2=score(g);c={title:'Terminare la partita?',msg:'Risultato finale '+sc2[0]+'\u2013'+sc2[1]+'. Potrai riaprirla quando vuoi.',warn:g.cur?'La meta in corso verrà scartata.':'',label:'Termina partita',danger:!!g.cur}}
+ if(k==='endg'&&g){const sc2=score(g);c={title:'Terminare la partita?',msg:'Risultato finale '+sc2[0]+'\u2013'+sc2[1]+(sc2[0]===sc2[1]?', pareggio':'')+'. Potrai riaprirla quando vuoi.',warn:g.cur?'La meta in corso verrà scartata.':'',label:'Termina partita',danger:!!g.cur}}
  else if(k==='reopen'&&g)c={title:'Riaprire la partita?',msg:'Potrai continuare a registrare mete.',label:'Riapri partita',danger:false}
  else if(k==='delg'){const x=S.games.find(y=>y.id===id);if(x)c={title:'Eliminare \u00ab'+q(x.name)+'\u00bb?',msg:'Verranno eliminate tutte le mete e le statistiche di questa partita. Non si può annullare.',label:'Elimina partita',danger:true}}
  else if(k==='evdel'){const x=S.events.find(y=>y.id===id);if(x)c={title:'Eliminare \u00ab'+q(x.name)+'\u00bb?',msg:'Le partite restano, senza evento.',label:'Elimina evento',danger:true}}
@@ -28,7 +28,7 @@ export function cfmOk(){const c=UI.CFM,g=S.gid?G():null;
  return c.k==='endg'?!!g&&!g.tend:c.k==='reopen'?!!g&&!!g.tend:c.k==='delg'?S.games.some(x=>x.id===c.id):c.k==='evdel'?S.events.some(x=>x.id===c.id):c.k==='del'?S.roster.some(x=>x.id===c.id):c.k==='tmdel'?!!TM(c.id):c.k==='epdel'?!!g&&UI.ED===c.id:false}
 export function cfmHtml(){const c=UI.CFM;return `<div class="modal" data-a="cfmx"><div class="sheet cfm" data-stop="1" role="alertdialog" aria-modal="true" aria-labelledby="sht" aria-describedby="cfmm"><h3 id="sht">${c.title}</h3><p class="cm" id="cfmm">${c.msg}</p>${c.warn?`<p class="cw">${svgI('warn')}<span>${c.warn}</span></p>`:''}<button class="big cfa ${c.danger?'dng':'ok'}" data-a="cfmgo">${c.label}</button><button class="big cfc" data-a="cfmx">Annulla</button></div></div>`}
 export function cfmRun(c){const g=S.gid?G():null,v=c.id;
- if(c.k==='endg'){if(g&&!g.tend&&score(g)[0]!==score(g)[1]){g.cur=null;g.tend=Date.now();if(!g.t0)g.t0=g.tend;UI.P=null;UI.ENDFX=true}}
+ if(c.k==='endg'){if(g&&!g.tend&&!endWhy(g)){g.cur=null;g.tend=Date.now();if(!g.t0)g.t0=g.tend;UI.P=null;UI.ENDFX=true}}
  else if(c.k==='reopen'){if(g&&g.tend){g.tend=null;haptic(1);toast('Partita riaperta')}}
  else if(c.k==='delg'){S.games=S.games.filter(x=>x.id!==v);S.exc=(S.exc||[]).filter(x=>x!==v);(S.dels=S.dels||[]).push(v);haptic(2);toast('Partita eliminata')}
  else if(c.k==='evdel'){S.events=S.events.filter(e=>e.id!==v);S.games.forEach(x=>{if(x.ev===v){x.ev=null;x.day=null}});S.evId=null;haptic(2);toast('Evento eliminato')}

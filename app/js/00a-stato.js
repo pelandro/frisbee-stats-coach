@@ -31,6 +31,8 @@ export const UI = {
   LNV: 'l',
   LNALL: false,
   TOASTUNDO: null,
+  REDO: null,   /* ultimo passo annullato, per «Ripristina» (06, undoStep) */
+  GSEL: null,   /* evento o avversario toccato in Generali (16, inc) */
   PER: 'all',
   CTX: 'all',
   GEN: 'all',

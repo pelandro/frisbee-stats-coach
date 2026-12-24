@@ -12,7 +12,7 @@ final class FakePlatform: PlatformServices {
     private var nextTimer = 0
     var response: (HTTPRequest) -> HTTPResponse? = { _ in nil }
 
-    func showToast(_ message: String, canUndo: Bool, isError: Bool) { toasts.append(message) }
+    func showToast(_ message: String, button: String?, isError: Bool) { toasts.append(message) }
     func hideToast() {}
     func haptic(_ kind: String?) {}
     func share(_ files: [EngineEvent.SharedFile], completion: @escaping @MainActor (Bool) -> Void) { shared.append(files); completion(true) }

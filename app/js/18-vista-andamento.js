@@ -4,8 +4,9 @@ import {score} from './06-regole-partita.js';
 import {teamNums} from './07-statistiche.js';
 import {chW, tsg} from './08-vista-home.js';
 import {inc} from './16-aggregati-linee.js';
+import {fv} from './26-filtri.js';
 
-export function seasonHtml(){const sa=UI.CTX==='ao'||UI.CTX==='az',sd=UI.CTX==='do'||UI.CTX==='dz',L=inc().filter(x=>x.points.length).sort((a,b)=>tsg(a)-tsg(b));if(L.length<2)return '';
+export function seasonHtml(){const sa=UI.CTX==='ao'||UI.CTX==='az',sd=UI.CTX==='do'||UI.CTX==='dz',L=inc().map(x=>fv(x)).filter(x=>x.points.length).sort((a,b)=>tsg(a)-tsg(b));if(L.length<2)return '';
  const cut=L.length>14,A=L.slice(-14),N=A.length,W=chW(150).W,L0=36,R0=12,bw=Math.min(28,(W-L0-R0)/N*.62),X=i=>L0+(i+.5)*(W-L0-R0)/N;
  const D=A.map(x=>{const[u,t]=score(x),n=teamNums(x);return{d:u-t,h:n.no?Math.round(n.hold/n.no*100):null,b:n.nd?Math.round(n.brk/n.nd*100):null}});
  const tp=Math.max(1,...D.map(x=>x.d)),bt=Math.max(0,...D.map(x=>-x.d)),H1=Math.round(46+Math.min(5,tp+bt)*20),Y1=v=>18+(tp-v)*(H1-18-18*(bt?1:0))/(tp+bt);

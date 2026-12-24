@@ -13,6 +13,9 @@ export const FORMATI = {
 export const FMT_ORD = ['grass', 'beach', 'indoor', 'custom'];
 /* limiti dei valori personalizzati (il campo è lo stesso intervallo accettato da trkFld) */
 export const FMT_LIM = {n: [3, 9], cap: [3, 25], L: [20, 200, 5], W: [10, 100, 1], Z: [0, 30, 1]};   // [minimo, massimo, passo]
+/* timeout per squadra: di più o di meno (da 0 a TMO_MAX), per la partita, la partita nuova e l'evento */
+export const TMO_MAX = 9;
+export const tmoStep = (n, v) => Math.max(0, Math.min(TMO_MAX, n + (v === '+' ? 1 : -1)));
 export const fmtTmax = mode => (FORMATI[mode] || FORMATI.grass).tmax;
 /* valori della partita (o del modulo «nuova partita») in base al formato; per la personalizzata contano i valori scelti */
 export function fmtSpec(o) {

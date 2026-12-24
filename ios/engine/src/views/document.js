@@ -153,7 +153,7 @@ const MAKERS = {
   mini(n, out) { out.push({ t: 'tiles', style: 'mini', items: minis(n) }); },
   lnr(n, out) { const m = kid(n, 'mini'); out.push({ t: 'lineup', names: label(kid(n, 'lnn')).split(' · '), items: m ? minis(m) : [] }); },
   lnh(n, out) { out.push({ t: 'heading', level: 3, s: label(n) }); },
-  banner(n, out) { out.push({ t: 'banner', title: label(kid(n, 'bt')), score: label(kid(n, 'bs')), info: label(kid(n, 'bi')), won: /vittoria/i.test(label(kid(n, 'bt'))) }); },
+  banner(n, out) { out.push({ t: 'banner', title: label(kid(n, 'bt')), score: label(kid(n, 'bs')), info: label(kid(n, 'bi')), won: /vittoria/i.test(label(kid(n, 'bt'))), drawn: /pareggio/i.test(label(kid(n, 'bt'))) || undefined }); },
   rc(n, out) {
     const edit = kid(n, 'rce'), chips = kid(n, 'chips'), rev = kid(n, 'rev'), score = kid(n, 'rsc'), rcm = kid(n, 'rcm');
     const extra = n.children.filter(x => x.tag === 'div' && has(x, 'mu') && has(x, 'mt6')).map(label).join(' · ');

@@ -310,13 +310,14 @@ struct BannerView: View {
         .padding(.horizontal, 18).padding(.vertical, 20)
         .frame(maxWidth: .infinity)
         .background {
-            shape.fill(LinearGradient(colors: banner.won ? [Color(uiColor: UIColor(hex: "#1d9a68")), Color(uiColor: UIColor(hex: "#0c5b40"))]
-                                                      : [Color(uiColor: UIColor(hex: "#d63b2e")), Color(uiColor: UIColor(hex: "#97211a"))],
+            shape.fill(LinearGradient(colors: banner.drawn == true ? [Color(uiColor: UIColor(hex: "#52677a")), Color(uiColor: UIColor(hex: "#33404d"))]
+                                      : banner.won ? [Color(uiColor: UIColor(hex: "#1d9a68")), Color(uiColor: UIColor(hex: "#0c5b40"))]
+                                                   : [Color(uiColor: UIColor(hex: "#d63b2e")), Color(uiColor: UIColor(hex: "#97211a"))],
                                       startPoint: .topLeading, endPoint: .bottomTrailing))
             shape.fill(RadialGradient(colors: [.white.opacity(0.22), .clear], center: .topLeading, startRadius: 0, endRadius: 260))
         }
         .overlay(shape.strokeBorder(.white.opacity(0.18), lineWidth: 1))
-        .shadow(color: (banner.won ? Palette.acFill : Palette.lossFill).opacity(0.28), radius: 18, y: 8)
+        .shadow(color: (banner.drawn == true ? .black : banner.won ? Palette.acFill : Palette.lossFill).opacity(0.28), radius: 18, y: 8)
         .accessibilityElement(children: .combine)
     }
 }

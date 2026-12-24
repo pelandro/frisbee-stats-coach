@@ -63,9 +63,10 @@ test('fixNums: "#7 Mario" → numero 7, nome "Mario"', () => {
   assert.deepEqual(app.S().roster.map(p => [p.name, p.num]), [['Mario', 7], ['Luca', 12], ['Anna', undefined]]);
 });
 
-test('fixTies: una partita conclusa in pareggio viene riaperta', () => {
+test('una partita conclusa in pareggio resta conclusa, anche riaprendo l\'app', () => {
   const st = STATE(); st.games[0].points = [mkPoint('O', [E.goal('a', 'b', 'n')]), mkPoint('D', [E.pull('a'), E.them()])]; st.games[0].tend = 5;
-  assert.equal(loadApp({ state: st }).S().games[0].tend, null);
+  const app = loadApp({ state: st });
+  assert.equal(app.S().games[0].tend, 5); assert.equal(app.ev('esito(S.games[0])'), 'd');
 });
 
 test('save(): scrive tutto lo stato sotto "ult-stats2" e marca le partite modificate', () => {
@@ -126,10 +127,10 @@ test('import: file senza partite → errore "nodata"', async () => {
   await assert.rejects(readPdf(app, fakeFile('x.pdf', 'application/pdf', '%PDF-1.4\nniente')), /nodata/);
 });
 
-test('import: il tetto timeout viene riportato a 2 al massimo', async () => {
-  const g = REF(); g.tmax = 9;
-  const gs = await readPdf(loadApp(), fakeFile('b.json', 'application/json', JSON.stringify({ games: [g] })));
-  assert.equal(gs[0].tmax, 2);
+test('import: il numero di timeout resta quello scelto, fino a 9', async () => {
+  const g = REF(); g.tmax = 4; const h = REF(); h.id = 'g9'; h.tmax = 40;
+  const gs = await readPdf(loadApp(), fakeFile('b.json', 'application/json', JSON.stringify({ games: [g, h] })));
+  assert.deepEqual(gs.map(x => x.tmax), [4, 9]);
 });
 
 test('PDF: il backup incorporato (Keywords "FRISBEESTATS1:") sopravvive all\'andata e ritorno', async () => {

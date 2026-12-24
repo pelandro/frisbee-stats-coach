@@ -11,7 +11,8 @@ final class AppModel: ObservableObject, PlatformServices {
     struct Toast: Identifiable, Equatable {
         let id = UUID()
         let message: String
-        let canUndo: Bool
+        /// Il tasto dell'avviso, se c'è: «Annulla», «Ripristina», «Correggi».
+        let button: String?
         let isError: Bool
     }
 
@@ -155,7 +156,7 @@ final class AppModel: ObservableObject, PlatformServices {
     private func warnCloudFull() {
         guard !warnedCloudFull else { return }
         warnedCloudFull = true
-        showToast("Spazio iCloud esaurito: i dati restano su questo dispositivo", canUndo: false, isError: true)
+        showToast("Spazio iCloud esaurito: i dati restano su questo dispositivo", button: nil, isError: true)
     }
 
     // MARK: comandi dell'interfaccia
@@ -211,13 +212,13 @@ final class AppModel: ObservableObject, PlatformServices {
 
     // MARK: PlatformServices
 
-    func showToast(_ message: String, canUndo: Bool, isError: Bool) {
-        let shown = Toast(message: message, canUndo: canUndo, isError: isError)
+    func showToast(_ message: String, button: String?, isError: Bool) {
+        let shown = Toast(message: message, button: button, isError: isError)
         toast = shown
         UIAccessibility.post(notification: .announcement, argument: message)
         toastTask?.cancel()
-        // stesse durate della PWA: con «Annulla» o errore 5 s, altrimenti 3,6 s
-        let seconds = canUndo || isError ? 5.0 : 3.6
+        // stesse durate della PWA: con un tasto o errore 5 s, altrimenti 3,6 s
+        let seconds = button != nil || isError ? 5.0 : 3.6
         toastTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
             if !Task.isCancelled, self?.toast == shown { self?.toast = nil }
@@ -244,7 +245,7 @@ final class AppModel: ObservableObject, PlatformServices {
 
     func pickFiles(completion: @escaping @MainActor ([(name: String, mime: String, data: Data)]) -> Void) {
         presenter.pickFiles { [weak self] files, skipped in
-            if skipped { self?.showToast("Un file è troppo grande o non si riesce a leggere", canUndo: false, isError: true) }
+            if skipped { self?.showToast("Un file è troppo grande o non si riesce a leggere", button: nil, isError: true) }
             completion(files)
         }
     }

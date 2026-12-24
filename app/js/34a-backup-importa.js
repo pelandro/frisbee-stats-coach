@@ -3,6 +3,7 @@
    Formato 2 = formato 1 + un'intestazione e un controllo di integrità: le chiavi di prima sono rimaste dov'erano,
    quindi anche le versioni precedenti dell'app (e l'originale) lo leggono. */
 import {S, SYS, UI} from './00a-stato.js';
+import {TMO_MAX} from './01a-formati.js';
 import {saveFile} from './00-piattaforma-file.js';
 import {h53, META, metaWrite, SCHEMA, stateUnpack, storedSafetyCopy} from './02a-archivio-base.js';
 import {ARCH, archEmpty, archSnapshot, storPersist, storRefresh} from './02b-archivio-copie.js';
@@ -12,7 +13,6 @@ import {save} from './05-helper-partita.js';
 import {toast} from './21-avvisi.js';
 import {fixNums} from './29-regole-varie.js';
 import {render} from './32-render.js';
-import {fixTies} from './37-vista-modifica.js';
 
 const BK_FORMAT='frisbee-stats-backup';
    /* importazione che aspetta una scelta (Unisci / Ripristina tutto): {c: dati ripuliti, bad: file non validi, sum: file danneggiati} */
@@ -55,7 +55,7 @@ function impPrepare(p){const st={fields:0},disc={games:0,roster:0,events:0,teams
  const roster=p.pdf?[]:pick(o.roster,IMP_CAP.roster,impOkId,'roster');
  const events=p.pdf?[]:pick(o.events,IMP_CAP.events,impOkId,'events');
  const teams=p.pdf?[]:pick(o.teams,IMP_CAP.teams,t=>impOkId(t)&&Array.isArray(t.mem),'teams');
- const games=pick(o.games,IMP_CAP.games,g=>impOkId(g)&&Array.isArray(g.points)&&Array.isArray(g.roster),'games').map(g=>Object.assign({},g,{cur:null,sel:[],ov:null,tos:g.tos||[],tmax:g.tmax==null?2:Math.min(2,g.tmax)}));
+ const games=pick(o.games,IMP_CAP.games,g=>impOkId(g)&&Array.isArray(g.points)&&Array.isArray(g.roster),'games').map(g=>Object.assign({},g,{cur:null,sel:[],ov:null,tos:g.tos||[],tmax:g.tmax==null?2:Math.max(0,Math.min(TMO_MAX,g.tmax))}));
  games.forEach(g=>{if(g.evo&&!impOkId(g.evo))delete g.evo});
  const sx=impObj(o.settings)?impClean(o.settings,'settings',0,st):{},settings={};
  if(typeof sx.glass==='number')settings.glass=Math.max(0,Math.min(100,sx.glass));
@@ -108,7 +108,7 @@ const impMsg=(add,dup,k,drop,fields,mrg)=>{let m;k=k||{};const bad=(k.pdf||0)+(k
   m='Il backup non contiene partite'+(p.length?': aggiunti '+p.join(', '):': non c’è nulla da aggiungere')}
  else m='PDF non valido: servono i PDF scaricati da questa app (dopo questo aggiornamento).';
  return m+(drop?' · '+drop+(drop===1?' scartata':' scartate'):'')+(fields?' · '+fields+(fields===1?' valore non valido rimosso':' valori non validi rimossi'):'')};
-const impAfter=()=>{S.tab='home';S.gid=null;normS();fixNums();fixTies();save()};
+const impAfter=()=>{S.tab='home';S.gid=null;normS();fixNums();save()};
 /* prima di cambiare i dati con un'importazione se ne conserva una copia: nelle copie automatiche, o (se non ci sono) nella memoria del telefono */
 async function impBackupFirst(){if(archEmpty())return;
  if(ARCH.ok)try{await Promise.race([archSnapshot('prima-import','Prima di un’importazione',JSON.stringify(S)),new Promise(r=>setTimeout(r,2500))])}catch(e){}   /* se il browser si blocca non si resta in attesa */

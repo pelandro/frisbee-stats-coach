@@ -4,11 +4,11 @@ import {dec, esc, fpm} from './01-util.js';
 import {TM} from './03-stato-dati.js';
 import {accCol, mixc} from './04-tema.js';
 import {allPts, bk, dur, fmt, isEnd, nm, nPl, pct, sc} from './05-helper-partita.js';
-import {score} from './06-regole-partita.js';
+import {bilancio, bilTxt, esito, score} from './06-regole-partita.js';
 import {stats, teamNums} from './07-statistiche.js';
 import {evText, tOf} from './08-vista-home.js';
 import {agg, inc, lineData, lnMin, lnName} from './16-aggregati-linee.js';
-import {grpRows} from './19-vista-generali.js';
+import {grpRows, vpTxt} from './19-vista-generali.js';
 import {isMx} from './24-regole-mixed.js';
 import {trkFld} from './27a-avanzata-modello.js';
 import {trkHeat} from './27d-avanzata-analisi.js';
@@ -22,8 +22,8 @@ function hmSec(g,H,k,label){
  const cells=h.cells.map((r,iy)=>r.map((v,ix)=>v?`<rect x='${(ix*cw).toFixed(2)}' y='${(iy*ch).toFixed(2)}' width='${cw.toFixed(2)}' height='${ch.toFixed(2)}' fill='rgb(${c})' fill-opacity='${(.25+.75*v/h.max).toFixed(2)}'/>`:'').join('')).join('');
  return H(label+' · heat map')+`<div data-k='hm' data-d="${esc(d)}"><svg viewBox='0 0 ${fw} ${fh.toFixed(1)}' style='width:100%;max-width:520px;display:block'><rect width='${fw}' height='${fh.toFixed(1)}' fill='#d2e8dc'/><rect width='${z.toFixed(1)}' height='${fh.toFixed(1)}' fill='#c3d6ea'/><rect x='${(fw-z).toFixed(1)}' width='${z.toFixed(1)}' height='${fh.toFixed(1)}' fill='#a9dcc0'/>${cells}</svg><div style='font-size:11px;color:#555;margin-top:3px'>${nPl(h.n,'evento','eventi')} con posizione su ${h.tot} · attacco verso destra · più scuro = più eventi</div></div>`}
 export function repDoc(id){const sp=UI.PER,sx=UI.CTX;UI.PER='all';UI.CTX='all';try{return repDoc0(id)}finally{UI.PER=sp;UI.CTX=sx}}
-function grpPdf(H,T,N){const mk=(t,rows)=>rows.length?H(t)+T(['','Partite','V-P','Mete','Hold','Break','Clean'],rows.map(r=>[esc(r.name)+(t==='Per avversario'&&r.sc?' ('+r.sc+')':''),r.np,r.w+'-'+r.l,r.gf+'-'+r.ga,r.hold,r.brk,r.cl])):'';
- return mk('Per evento',S.events.length?grpRows('e'):[])+mk('Per avversario',grpRows('o'))+(grpRows('o').length||S.events.length?N('Mete = segnate-subite · Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean = hold senza turnover.'):'')}
+function grpPdf(H,T,N){const E=S.events.length?grpRows('e',inc()):[],O=grpRows('o',inc()),mk=(t,rows)=>rows.length?H(t)+T(['','Partite','V-P','Mete','Hold','Break','Clean'],rows.map(r=>[esc(r.name)+(t==='Per avversario'&&r.sc?' ('+r.sc+')':''),r.np,vpTxt(r,'-'),r.gf+'-'+r.ga,r.hold,r.brk,r.cl])):'';
+ return mk('Per evento',E)+mk('Per avversario',O)+(O.length||E.length?N('Mete = segnate-subite · Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean = hold senza turnover.'):'')}
 function repDoc0(id){
  const all=id==='all',g=all?agg():S.games.find(x=>x.id===id);if(!g)return '';
  const n=teamNums(g),R=srt(stats(g).filter(r=>r.pt));
@@ -32,9 +32,9 @@ function repDoc0(id){
  const T=(hd,rows,o)=>{o=o||{};const al=o.al||'c',ta=j=>j&&al!=='l'?'center':'left';return `<table data-al='${al}' style='border-collapse:collapse;width:100%;font-size:12px'><tr>${hd.map((x,j)=>`<th style='border:1px solid #bbb;padding:5px;background:${PA};color:#fff;text-align:${ta(j)}'>${x}</th>`).join('')}</tr>${rows.map((r,i)=>{const b=o.bk&&o.bk[i];return `<tr${b?` data-bk='${b}'`:''} style='background:${b==='f'?'#d9f2e6':b==='s'?'#fbe0dd':i%2?'#f4f6f8':'#fff'}'>${r.map((x,j)=>`<td style='border:1px solid #ccc;padding:5px;vertical-align:top;text-align:${ta(j)}${j?'':';font-weight:600'}'>${x}</td>`).join('')}</tr>`}).join('')}</table>`};
  const N=x=>`<div data-k='n' style='font-size:11px;color:#555;margin-top:5px;line-height:1.5'>${x}</div>`;
  let title,sub;
- if(all){let w=0,l=0,k=0,tm=0;inc().forEach(x=>{if(!x.points.length)return;k++;if(!x.tend)return;const[u,t]=score(x);u>t?w++:u<t&&l++;if(x.t0)tm+=(x.tend>1?x.tend:Date.now())-x.t0});
-  title='Statistiche generali'+(S.games.some(x=>x.cat==='M')?(g.cat==='M'?' · Mixed':' · Open'):'')+(TM(S.tf)?' · '+esc(TM(S.tf).name):'');sub=`${k} ${k===1?'partita':'partite'} · ${w} ${w===1?'vinta':'vinte'} · ${l} ${l===1?'persa':'perse'} · ${g.points.length} mete${tm?' · durata totale '+fmt(tm):''}`}
- else{const[u,t]=score(g);title=`${esc(g.name)} · ${u}-${t}${g.tend?(u>t?' · vittoria':' · sconfitta'):' · in corso'}`;
+ if(all){let k=0,tm=0;inc().forEach(x=>{if(!x.points.length)return;k++;if(!x.tend)return;if(x.t0)tm+=(x.tend>1?x.tend:Date.now())-x.t0});
+  title='Statistiche generali'+(S.games.some(x=>x.cat==='M')?(g.cat==='M'?' · Mixed':' · Open'):'')+(TM(S.tf)?' · '+esc(TM(S.tf).name):'');sub=`${k} ${k===1?'partita':'partite'} · ${bilTxt(bilancio(inc()))} · ${g.points.length} mete${tm?' · durata totale '+fmt(tm):''}${UI.GSEL?' · solo '+esc(UI.GSEL.name):''}`}
+ else{const[u,t]=score(g);title=`${esc(g.name)} · ${u}-${t}${g.tend?{w:' · vittoria',l:' · sconfitta',d:' · pareggio','':''}[esito(g)]:' · in corso'}`;
   sub=[isMx(g)?'Mixed':'',fmtLabel(g).replace(/^\S+\s/,''),g.ev?esc((S.events.find(e=>e.id===g.ev)||{name:''}).name):'',g.day?'Day '+g.day:'',esc(g.date||''),tOf(g)?'ore '+tOf(g):'',allPts(g).length+' mete',g.t0?'durata '+dur(g):''].filter(Boolean).join(' · ')}
  const P=(a,b)=>`${a}/${b} (${pct(a,b)})`,tus=g.tos.filter(x=>x.team==='us').length,tth=g.tos.length-tus;
  const team=T(['Indicatore','Valore'],[['Break (su mete partite in difesa)',P(n.brk,n.nd)],['Break chance',n.bc+' avute · convertite '+P(n.brk,n.bc)],['Mete con almeno una break chance → segnata (conta una per meta)',P(n.brk,n.bcp)],['Hold (su mete partite in attacco)',P(n.hold,n.no)],['Clean hold (senza turnover, sugli hold)',P(n.cl,n.hold)],['Pull dentro il campo',P(n.pin,n.pl)],['Mete giocate',`${n.no+n.nd} (in attacco ${n.no} · in difesa ${n.nd})`],['Turnover',`${n.tot} (lancio ${n.l}${n.ix?` · intercetto ${n.ix}`:''} · presa ${n.pr} · stall out ${n.so})`],['Difese',`${n.df} (in tuffo ${n.tf} · stall out ${n.sd} · errori avversari ${n.oe})`],...(n.gu+n.au+n.tu+n.dun+n.pu?[['Non ricordo (non assegnati a un giocatore)',`goal ${n.gu} · assist ${n.au} · turnover ${n.tu} · difese ${n.dun} · pull ${n.pu}`]]:[]),['Durata media meta',n.avg?fmt(n.avg):'–'],['Timeout usati',`noi ${tus} · loro ${tth}`]],{al:'l'});

@@ -3,7 +3,7 @@ import {svgI} from './30-icone-navigazione.js';
 const HELP=[['disc','Possesso','La capsula accanto al titolo dice chi ha il disco. Con il disco registri Goal o Turnover. Senza disco registri Difesa, Meta subita, Loro errore (se lo perdono da soli) o Callahan.'],
  ['run','Pull','Ogni meta in difesa inizia con il vostro pull: registralo per sbloccare gli altri tasti. Nel Mixed il pull lo fa chi appartiene alla maggioranza della meta. Nelle partite personalizzate con «Continuous play» il pull c\u2019è solo alla prima meta: poi chi segna lascia il disco a terra e lo raccoglie l\u2019altra squadra, quindi le mete in difesa partono senza pull.'],
  ['bolt','Callahan','Il tasto compare al posto di Goal quando il disco è degli avversari: un goal segnato lì vale solo come Callahan, senza assist. Conta come goal e come assist.'],
- ['timer','Timeout','Si chiama quando avete il disco, oppure tra una meta e l\u2019altra. Con 2 timeout a squadra, al massimo 1 per tempo.'],
+ ['timer','Timeout','Si chiama quando avete il disco, oppure tra una meta e l\u2019altra. Il numero di timeout per squadra si cambia lì sotto, anche a partita iniziata. Con 2 a squadra ne \u00e8 previsto 1 per tempo; se ne chiami uno fuori regola l\u2019app lo registra e ti avvisa.'],
  ['sync','Half','Segna l\u2019half tra due mete: il possesso della meta successiva si inverte. Si può annullare finché non inizia la meta.'],
  ['people','Mixed','L\u2019app propone la maggioranza A-B-B-A. Il tasto Inizia meta si accende solo con il rapporto giusto.'],
  ['hash','Mete giocate','\u201c3 su 8\u201d sotto un nome vuol dire 3 mete giocate sulle 8 della partita.'],

@@ -12,7 +12,7 @@ export function fxAfter(f0) {
   let k = null;
   if (f1.t > f0.t) k = 'tmo';
   else if (f1.e > f0.e) { const e = g.cur && g.cur.events.length ? last(g.cur) : g.points.length ? last(g.points[g.points.length - 1]) : null; if (e) k = { goal: 'goal', to: 'to', opp: 'to', def: 'def', them: 'them', pull: 'pull', inj: 'inj' }[e.t] || null; }
-  else if (f1.e < f0.e) k = 'undo';
+  else if (f1.e < f0.e || f1.t < f0.t) k = 'undo';
   if (!k) return;
   emit('haptic', { kind: k === 'goal' ? 'strong' : k === 'them' ? 'warning' : 'light', event: k });
 }

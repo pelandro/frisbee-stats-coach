@@ -1,14 +1,14 @@
 import {S} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {allPts, dur, pct} from './05-helper-partita.js';
-import {score} from './06-regole-partita.js';
+import {esito, score} from './06-regole-partita.js';
 import {teamNums} from './07-statistiche.js';
 import {tOf} from './08-vista-home.js';
 import {trendHtml} from './25-vista-recap.js';
 import {notesCard} from './37-vista-modifica.js';
 export function finishedHtml(g){
  const[u,t]=score(g),n=teamNums(g),A=allPts(g);
- const res=u>t?'VITTORIA':'SCONFITTA',col=u>t?'#17845b':'#d0362a',col2=u>t?'#0e6545':'#a8261b';
+ const[res,col,col2]={l:['SCONFITTA','#d0362a','#a8261b'],d:['PAREGGIO','#4a5a6a','#33404d']}[esito(g)]||['VITTORIA','#17845b','#0e6545'];
  const evn=g.ev?(S.events.find(e=>e.id===g.ev)||{name:''}).name:'';
  const sub=[evn,g.day?'Day '+g.day:'',g.date||'',tOf(g)?'ore '+tOf(g):'',g.t0?'durata '+dur(g):'',A.length+' mete'].filter(Boolean).map(esc).join(' · ');
  const tile=(l,v,sb)=>`<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div>${sb?`<div class="ks">${sb}</div>`:''}</div>`;

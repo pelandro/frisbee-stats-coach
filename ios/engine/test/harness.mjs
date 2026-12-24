@@ -44,7 +44,7 @@ export async function createEngine({ seed = null, seedRaw = null, seedLegacy = n
       if (!events.length) return;
       for (const e of events) {
         if (e.type === 'error') h.errors.push(e.message);
-        else if (e.type === 'toast') h.toasts.push(e.message);
+        else if (e.type === 'toast') { h.toasts.push(e.message); h.lastToast = e; }
         else if (e.type === 'haptic') h.haptics.push(e.kind);
         else if (e.type === 'download') h.files.push({ filename: e.name, type: e.mime, buf: Buffer.from(e.b64, 'base64') });
         else if (e.type === 'geolocate') { const p = onGeo ? onGeo(e) : {}; h.call('geoDone', Object.assign({ id: e.id }, p.latitude == null ? {} : { latitude: p.latitude, longitude: p.longitude })); }

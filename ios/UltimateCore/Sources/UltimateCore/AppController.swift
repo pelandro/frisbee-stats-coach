@@ -16,7 +16,7 @@ public struct HTTPResponse: Equatable {
 /// Tutte le chiamate e tutte le risposte avvengono sul thread principale.
 @MainActor
 public protocol PlatformServices: AnyObject {
-    func showToast(_ message: String, canUndo: Bool, isError: Bool)
+    func showToast(_ message: String, button: String?, isError: Bool)
     func hideToast()
     func haptic(_ kind: String?)
     func share(_ files: [EngineEvent.SharedFile], completion: @escaping @MainActor (_ completed: Bool) -> Void)
@@ -153,7 +153,7 @@ public final class AppController {
         let asked = generation
         switch event.type {
         case .changed: break
-        case .toast: platform.showToast(event.message ?? "", canUndo: event.undo ?? false, isError: event.error ?? false)
+        case .toast: platform.showToast(event.message ?? "", button: event.undo == true ? event.label ?? "Annulla" : nil, isError: event.error ?? false)
         case .toastHide: platform.hideToast()
         case .haptic: platform.haptic(event.kind)
         case .share:

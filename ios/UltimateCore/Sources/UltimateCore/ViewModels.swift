@@ -204,6 +204,7 @@ public struct BannerBlock: Decodable, Equatable {
     public let score: String
     public let info: String
     public let won: Bool
+    public let drawn: Bool?
 }
 public struct ChoiceGroup: Decodable, Equatable {
     public let items: [ActionItem]
@@ -402,7 +403,7 @@ public struct GameSummary: Decodable, Equatable, Identifiable {
     public let mixed: Bool
     public let us: Int
     public let them: Int
-    public let status: String          // ready | incomplete | empty | live | won | lost
+    public let status: String          // ready | incomplete | empty | live | won | lost | drawn
     public let statusLabel: String
     public let meta: [String]
     public let points: String?         // «14 mete»
@@ -445,7 +446,13 @@ public struct HomeModel: Decodable, Equatable {
 }
 
 public struct LiveModel: Decodable, Equatable {
+    public struct Limit: Decodable, Equatable {
+        public let label: String
+        public let less: ActionItem
+        public let more: ActionItem
+    }
     public struct Timeouts: Decodable, Equatable {
+        public let limit: Limit?         // quanti ne ha ogni squadra: si cambia anche a partita iniziata
         public let buttons: [ActionItem]
         public let taken: [String]
         public let undo: ActionItem?

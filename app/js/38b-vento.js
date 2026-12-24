@@ -11,7 +11,7 @@ import {nPl, save} from './05-helper-partita.js';
 import {windNorm, windOk} from './03-stato-dati.js';
 import {teamNums} from './07-statistiche.js';
 import {inc} from './16-aggregati-linee.js';
-import {OPEN} from './26-filtri.js';
+import {fv, OPEN} from './26-filtri.js';
 import {CHD} from './30-icone-navigazione.js';
 import {toast} from './21-avvisi.js';
 import {render} from './32-render.js';
@@ -85,7 +85,7 @@ async function windRead(g) {
 
 /* ---- statistiche generali: le partite con il vento, per fascia di forza ---- */
 export function windHtmlAll() {
-  const L = inc(), W = L.filter(g => windOk(g.wind) && g.points.length);
+  const L = inc().map(g => fv(g)), W = L.filter(g => windOk(g.wind) && g.points.length);
   if (!W.length) return '';
   const rows = WIND_BANDS.map(b => {
     const gs = W.filter(g => windBand(g.wind.s)[0] === b[0]);

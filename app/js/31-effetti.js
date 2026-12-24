@@ -14,7 +14,7 @@ export function haptic(n){try{if(navigator.vibrate){navigator.vibrate(n>1?[14,60
 export function fxAfter(f0){if(!f0)return;const g=S.gid&&G(),f1=fxN(g);if(!f1)return;let k=null,v=null;
  if(f1.t>f0.t){k='tmo';v=g.tos[g.tos.length-1].team}
  else if(f1.e>f0.e){const e=g.cur&&g.cur.events.length?last(g.cur):g.points.length?last(g.points[g.points.length-1]):null;if(e)k={goal:'goal',to:'to',opp:'to',def:'def',them:'them',pull:'pull',inj:'inj'}[e.t]||null}
- else if(f1.e<f0.e)k='undo';   /* Annulla: un anello grigio sul tasto e la targhetta del possesso, come per gli altri eventi */
+ else if(f1.e<f0.e||f1.t<f0.t)k='undo';   /* Annulla: un anello grigio sul tasto e la targhetta del possesso, come per gli altri eventi */
  if(!k)return;
  const rgb=FXC[k],strong=k==='goal'||k==='them';
  let el=null;try{el=document.querySelector('#app [data-a="'+k+'"]'+(k==='tmo'?'[data-v="'+v+'"]':''))}catch(e){}

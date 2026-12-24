@@ -479,7 +479,7 @@ struct Separator: View {
     var body: some View { Rectangle().fill(Palette.sep).frame(height: 0.75).padding(.leading, inset).accessibilityHidden(true) }
 }
 
-/// Avvisi in alto, con «Annulla» quando il motore lo offre.
+/// Avvisi in alto, con un tasto («Annulla», «Ripristina», «Correggi») quando il motore lo offre.
 struct ToastView: View {
     @EnvironmentObject private var model: AppModel
     let toast: AppModel.Toast
@@ -490,8 +490,8 @@ struct ToastView: View {
                 .foregroundColor(toast.isError ? Palette.loss : Palette.ac)
                 .accessibilityHidden(true)
             iconText(toast.message).font(.jakarta(15, .medium)).foregroundColor(Palette.tx).fixedSize(horizontal: false, vertical: true)
-            if toast.canUndo {
-                Button("Annulla") { model.act("tundo") }.font(.jakarta(15, .bold)).foregroundColor(Palette.ac).buttonStyle(PressStyle())
+            if let button = toast.button {
+                Button(button) { model.act("tundo") }.font(.jakarta(15, .bold)).foregroundColor(Palette.ac).buttonStyle(PressStyle())
             }
         }
         .padding(.horizontal, 18)

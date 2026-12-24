@@ -70,6 +70,15 @@ struct LiveView: View {
                     }
                     .padding(.horizontal, 6)
                 }
+                if let limit = timeouts.limit {
+                    HStack(spacing: 2) {
+                        Text(limit.label).font(.jakarta(15, .semibold)).foregroundColor(Palette.tx).monospacedDigit()
+                        Spacer()
+                        step(limit.less, "minus")
+                        step(limit.more, "plus")
+                    }
+                    .padding(.horizontal, 6)
+                }
             }
         }
         if let edit = live.editLast { ActionButton(item: edit, look: .pill) }
@@ -81,6 +90,14 @@ struct LiveView: View {
                     .overlay(Capsule().strokeBorder(Palette.loss.opacity(0.22), lineWidth: 1))
             }
         }
+    }
+
+    private func step(_ item: ActionItem, _ symbol: String) -> some View {
+        ItemButton(item: item) {
+            Image(systemName: symbol).font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
+                .frame(width: 48, height: 44).background(Palette.fill, in: Capsule())
+        }
+        .accessibilityLabel(item.label)
     }
 
     // MARK: azioni in basso

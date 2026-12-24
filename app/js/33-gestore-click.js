@@ -4,20 +4,20 @@ import {ARCH, archResume} from './02b-archivio-copie.js';
 import {svSaveNow} from './34-persistenza-cloud.js';
 import {updCheck, updGo} from './41-pwa.js';
 import {applyTm, dupMsg, rosDup, tattr, TM, tnum} from './03-stato-dati.js';
-import {fmt, G, locked, npSet, poss, save} from './05-helper-partita.js';
+import {fmt, G, last, locked, npSet, poss, save} from './05-helper-partita.js';
 import {trkSideStart, trkToP} from './05a-avanzata-stato.js';
-import {endCheck, pick, score, selType, undo, undoLabel} from './06-regole-partita.js';
-import {applyEv, defDay, evTarget, livG} from './08-vista-home.js';
+import {endCheck, endWhy, lastTmo, pick, score, selType, undoPrev, undoStep} from './06-regole-partita.js';
+import {applyEv, defDay, evTarget, goalShort, livG, undoShort} from './08-vista-home.js';
 import {textExport} from './12-vista-statistiche.js';
 import {edmInert, menuClose, menuToggle, swClose, swToggle} from './14-scorrimento-menu.js';
 import {cfmRun, mkCfm} from './15-conferme-selettori.js';
-import {curCat, pointLine} from './16-aggregati-linee.js';
+import {pointLine} from './16-aggregati-linee.js';
 import {GRP} from './19-vista-generali.js';
 import {toast, toastHide} from './21-avvisi.js';
 import {copyRep, pdfDownload} from './22-esporta-pdf.js';
-import {catOf, effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mixed.js';
+import {effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mixed.js';
 import {DRAFT, OPEN} from './26-filtri.js';
-import {fixNums, tmoCan, tmoH, tmoOk} from './29-regole-varie.js';
+import {fixNums, tmoH, tmoWhy} from './29-regole-varie.js';
 import {foldOpen, foldToggle, goSec} from './30-icone-navigazione.js';
 import {fxAfter, fxN, preTap, RM} from './31-effetti.js';
 import {render, shakeEl} from './32-render.js';
@@ -26,12 +26,21 @@ import {SYUI} from './34b-sync-rete.js';
 import {skey} from './35-vista-tabella-giocatori.js';
 import {archRestore, archWhen, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
 import {syUiConf, syUiLink, syUiNew, syUiNoLink, syUiOut, syUiPw, syUiRemove, syUiRemoveAsk, syUiRes, syUiResAll, syUiRetry, syUiSwitch} from './36b-sync-pannelli.js';
-import {fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak} from './01a-formati.js';
+import {fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak, tmoStep} from './01a-formati.js';
 import {TRK_RV} from './27a-avanzata-modello.js';
 import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
 import {anAct} from './33c-analisi-azioni.js';
-import {act2} from './38-azioni-modifica.js';
+import {act2, editPicker} from './38-azioni-modifica.js';
 
+
+/* «Annulla»: toglie l'ultima azione e per qualche secondo offre di rimetterla */
+function undoTap(g){const s=undoStep(g,UI.REDO&&undoPrev(g,{prev:UI.REDO}));UI.REDO=s;if(s.m)redoToast(g,s.m,s)}
+function redoToast(g,m,s){toast(m,{label:'Ripristina',undo:()=>{const e=s.redo();if(e)return e;const p=undoPrev(g,s);UI.REDO=p;if(!p)return 'Ripristinato';redoToast(g,'Ripristinato: '+undoShort(g),p);return null}})}
+/* una meta appena chiusa: che cosa è stato registrato, con il tasto per rimediare subito (goal → si riscelgono marcatore e assist; meta subita → si toglie) */
+function pointToast(g){const pi=g.points.length-1,p=g.points[pi],e=last(p),[u,t]=score(g),id=g.id,same=()=>S.gid===id&&!g.tend&&g.points.length===pi+1&&last(g.points[pi])===e&&!g.cur;
+ const gone='Nel frattempo la partita è cambiata: usa «Modifica ultima meta»';
+ if(e.t==='them')toast('Meta subita · '+u+'–'+t,{label:'Annulla',undo:()=>{if(!same())return gone;undoTap(g);return null}});
+ else toast(goalShort(e)+' · '+u+'–'+t,{label:'Correggi',undo:()=>{if(!same())return gone;UI.P=editPicker(e,pi,p.events.length-1);return null}})}
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init33(){
@@ -41,7 +50,7 @@ document.addEventListener('click',ev=>{
  if(b.dataset.ne&&UI.EDM)return;   /* data-ne: tocco che vale solo fuori da «Modifica» (la riga di un giocatore in Squadra apre la sua scheda) */
  if(ev.isTrusted&&performance.now()<UI.LOCKT)return;
  if(b.classList.contains('off')){shakeEl(b);if(b.dataset.why)toast(b.dataset.why,{why:true});return}
- if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){f();save();render();toast('Ripristinato')}return}
+ if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){const r=f();save();render();if(r!==null)toast(r||'Ripristinato')}return}
  if(b.dataset.a==='swo'){swToggle(b.dataset.v);return}
  if(b.dataset.a==='go'){const id=b.dataset.v;if(document.getElementById('fb-'+id)&&!foldOpen(id)){foldToggle(id);render()}goSec(id);return}   /* una sezione chiusa si apre prima di andarci */
  if(b.dataset.a==='edm'){UI.EDM=!UI.EDM;document.body.classList.toggle('edm',UI.EDM);edmInert();document.querySelectorAll('#app [data-a=edm],#nb [data-a=edm]').forEach(x=>{x.textContent=UI.EDM?'Fine':'Modifica'});if(!UI.EDM)swClose();return}
@@ -63,6 +72,7 @@ document.addEventListener('click',ev=>{
  const C0=UI.CFM;UI.CFM=null;if(mnuId)UI.LASTB={a:'menu',v:mnuId};else if(!b.closest('.modal'))UI.LASTB={a,v,i:b.dataset.i};let scrt=null;if(['tab','back','opg','ed','edx','pl','plx','evo','evx','newg','nfx','nfc'].includes(a))UI.EDM=false;
  if(a!=='tog')UI.msg='';
  const tsn=trkSnap(g);
+ if(['cat','tf','selall','selnone','exct','exev','fclr'].includes(a)||(a==='tab'&&v!=='all'))UI.GSEL=null;   /* la scelta di un evento o avversario vale solo in Generali e solo finché non se ne fa un'altra */
  if(a==='tab'){S.tab=v;UI.P=null;UI.cpy=''}
  else if(a==='back'){S.gid=null;S.tab='home';UI.P=null;UI.cpy=''}
  else if(a==='add'){const n=((document.getElementById('np')||{}).value||'').trim(),nu=((document.getElementById('npn')||{}).value||'').trim();if(n){{const q={id:'p'+Date.now()+Math.floor(Math.random()*999),name:n,num:nu===''?null:+nu,role:UI.NR,line:UI.NL,gen:UI.NG};S.roster.push(q);const T=TM(S.tm);if(T){T.mem.push(q.id);if(nu!=='')T.nums[q.id]=+nu}const dm=nu===''?'':dupMsg(rosDup().filter(([k])=>+k===+nu));if(dm)setTimeout(()=>toast(dm),0)}UI.NR=null;UI.NL=null;UI.NG=null;delete DRAFT.np;delete DRAFT.npn}else toast('Scrivi prima il nome del giocatore')}
@@ -102,7 +112,7 @@ document.addEventListener('click',ev=>{
  else if(a==='lvs'){const ix=k=>['at','di','gi','zo','to','pa'].indexOf(k);UI.LVDIR=ix(v)>ix(UI.LVS)?1:-1;UI.LVS=v}
  else if(a==='fclr'){UI.PER='all';UI.CTX='all';UI.GEN='all'}
  else if(a==='view'){const nv=v==='t'?!UI.SHOWX:v==='a';if(nv!==UI.SHOWX){if(!nv){const w=document.querySelector('#app .advwrap');if(w&&w.getBoundingClientRect().top<innerHeight*.5)UI.BASEGO=true}UI.SHOWX=nv;if(UI.SHOWX)UI.ADVGO=true}}
- else if(a==='grp'){const ids=GRP[+v]||[],c=curCat(),cg=S.games.filter(x=>catOf(x)===c).map(x=>x.id);S.exc=(S.exc||[]).filter(id=>!cg.includes(id)).concat(cg.filter(id=>!ids.includes(id)))}
+ else if(a==='grp'){const r=GRP[+v],o=UI.GSEL;UI.GSEL=!r||(o&&o.ids.join()===r.ids.join())?null:r}
  else if(a==='conall'){if(UI.CONALL)UI.MOREGO='conh';else UI.XPD='con';UI.CONALL=!UI.CONALL}
  else if(a==='lnall'){if(UI.LNALL)UI.MOREGO='lnh';else UI.XPD='ln';UI.LNALL=!UI.LNALL}
  else if(a==='lnv'){UI.LNV=v;UI.LNALL=false}
@@ -145,7 +155,7 @@ document.addEventListener('click',ev=>{
  else if(a==='evx'){S.evId=null}
  else if(a==='egadd'){const x=S.games.find(y=>y.id===v);if(x&&S.evId){const d=defDay(S.evId);x.ev=S.evId;x.day=d}}
  else if(a==='egx'){const x=S.games.find(y=>y.id===v);if(x){const e0=x.ev,d0=x.day;x.ev=null;x.day=null;toast(x.name+' tolta dall\u2019evento',{undo:()=>{x.ev=e0;x.day=d0}})}}
- else if(a==='evcat'||a==='evmode'||a==='evtmo'){const o=evTarget();if(a==='evtmo')o.tmax=Math.max(0,Math.min(2,(o.tmax==null?2:o.tmax)+(v==='+'?1:-1)));else if(a==='evcat')o.cat=o.cat===v?null:v;else{if(o.mode===v){o.mode=null;delete o.n;delete o.cap;delete o.fld}else{fmtSwitch(o,v);if(v!=='custom'||o.tmax==null)o.tmax=fmtTmax(v)}}}
+ else if(a==='evcat'||a==='evmode'||a==='evtmo'){const o=evTarget();if(a==='evtmo')o.tmax=tmoStep(o.tmax==null?2:o.tmax,v);else if(a==='evcat')o.cat=o.cat===v?null:v;else{if(o.mode===v){o.mode=null;delete o.n;delete o.cap;delete o.fld}else{fmtSwitch(o,v);if(v!=='custom'||o.tmax==null)o.tmax=fmtTmax(v)}}}
  else if(a==='evn'||a==='evk'||a==='evl')fmtTweak(evTarget(),a==='evn'?'n':a==='evk'?'cap':v.charAt(0),(a==='evl'?v.charAt(1):v)==='+'?1:-1);
  else if(a==='evtm'){const o=evTarget();o.team=v||null;const T=TM(v);if(T){if(T.cat)o.cat=T.cat;if(T.mode){fmtSwitch(o,T.mode);o.tmax=fmtTmax(T.mode)}}if(!o.team&&o!==UI.EVF)delete o.team}
  else if(a==='evcp'){const o=evTarget();if(o.mode==='custom'){if(v==='1')o.cont=1;else delete o.cont}}
@@ -160,7 +170,7 @@ document.addEventListener('click',ev=>{
  else if(a==='nfcp'){const f=S.nf;if(f.mode==='custom'){if(v==='1')f.cont=1;else delete f.cont}}
  else if(a==='nfr'){if(v==='a')S.nf.rec='a';else delete S.nf.rec}
  else if(a==='nfsl')S.nf.sl=v==='l'?'l':'r';
- else if(a==='nft')S.nf.tmax=Math.max(0,Math.min(2,S.nf.tmax+(v==='+'?1:-1)));
+ else if(a==='nft')S.nf.tmax=tmoStep(S.nf.tmax,v);
  else if(a==='nfs')S.nf.sel=S.nf.sel.includes(v)?S.nf.sel.filter(i=>i!==v):S.nf.sel.concat([v]);
  else if(a==='nfx')S.nf=null;
  else if(a==='nfc'){const f=S.nf;let dt='';try{dt=new Date().toLocaleDateString('it-IT')}catch(e){}
@@ -195,19 +205,20 @@ document.addEventListener('click',ev=>{
   else if(a==='inj')UI.P={k:'in1'};
   else if(a==='def'){if(g.cur&&!locked(g.cur)&&!poss(g.cur))UI.P={k:'d1'}}
   else if(a==='them'){if(g.cur&&!locked(g.cur)&&!poss(g.cur)){g.cur.events.push({t:'them'});endCheck(g)}}
-  else if(a==='undo'){const m=undoLabel(g);undo(g);if(m)toast(m)}
+  else if(a==='undo')undoTap(g)
   else if(a==='close')UI.P=null;
   else if(a==='help')UI.P={k:'help'};
   else if(a==='pick')pick(g,v);
   else if(a==='popt'){const q=String(v).split(':');if(UI.P&&['dk','ak','po','tk','tw'].includes(q[0])){UI.P[q[0]]=q[0]==='tw'&&UI.P.tw===q[1]?'':q[1];delete UI.P.hint}}   /* opzione dello stesso foglio (tipo, dove, sparo, dentro/fuori): non registra niente */
   else if(a==='mk')UI.P={k:'mk',i:+b.dataset.i,s:v};
-  else if(a==='tmo'){if(tmoCan(g,v,g.points.length)&&tmoOk(g,v))g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length)})}
+  else if(a==='tmo'){const w=tmoWhy(g,v,g.points.length);g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length),e:g.cur?g.cur.events.length:-1});if(w)toast('Timeout registrato lo stesso. '+w,{undo:()=>{const i=lastTmo(g);if(i<0)return 'Usa «togli ultimo»';g.tos.splice(i,1);return 'Timeout tolto'}})}   /* le regole non lo prevedono: si avverte, non si blocca (regolamenti diversi, conteggio sbagliato) */
   else if(a==='tmundo')g.tos.pop();
-  else if(a==='endg'){if(!g.tend&&score(g)[0]!==score(g)[1])UI.CFM=mkCfm('endg',g.id)}
+  else if(a==='endg'){if(!g.tend&&!endWhy(g))UI.CFM=mkCfm('endg',g.id)}
   else if(a.charAt(0)==='a'&&a.charAt(1)==='v'&&a.charAt(2)==='_')trkAct(a,v,b,ev,g);
   else if(a==='copy'){UI.cpy=textExport(g);const no=()=>toast('Copia automatica non riuscita: tieni premuto sul testo qui sotto per copiarlo',{err:1});try{navigator.clipboard.writeText(UI.cpy).then(()=>toast('Testo copiato ✓'),no)}catch(e){no()}}
  }
  act2(b);
+ if(g&&!g.tend&&S.gid===g.id&&UI.ED===null&&g.points.length>+st0.split('|')[1])pointToast(g);
  trkAfter(g,tsn);
  save();
  if((UI.NAV==='push'||UI.NAV==='pop')&&document.startViewTransition&&!window.__noVT&&!RM()&&!document.querySelector('#app .modal')){const dir=UI.NAV,de=document.documentElement;UI.NAV='vt';de.classList.add('vt-'+dir);UI.LOCKT=performance.now()+420;

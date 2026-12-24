@@ -7,12 +7,12 @@ export function fixNums(){let c=0;
  S.games.forEach(g=>g.roster.forEach(r=>{const p=S.roster.find(x=>x.id===r.id);if(p&&gnum(g,p)!=null&&(r.num==null||r.num===''))r.num=gnum(g,p)}));
  return c}
 export const tmoH=(g,pt)=>g.half!=null&&pt>=g.half?2:1;
-export function tmoCan(g,t,pt){const hx=x=>g.half==null||x.pt<g.half?1:x.pt>g.half?2:(x.h||1),m=g.tos.filter(x=>x.team===t);return m.length<g.tmax&&!(g.tmax>=2&&m.some(x=>hx(x)===tmoH(g,pt)))}
-export function tmoWhy(g,t,pt){
+/* perché questo timeout non sarebbe previsto dalle regole ('' = tutto regolare). È un avviso, non un divieto. ed = si aggiunge da «Modifica meta»: chi aveva il disco non si controlla */
+export function tmoWhy(g,t,pt,ed){
  const m=g.tos.filter(x=>x.team===t),hx=x=>g.half==null||x.pt<g.half?1:x.pt>g.half?2:(x.h||1);
  if(m.length>=g.tmax)return g.tmax?'Timeout finiti ('+m.length+'/'+g.tmax+')':'Timeout non previsti in questa partita';
- if(g.tmax>=2&&m.some(x=>hx(x)===tmoH(g,pt)))return 'Timeout già usato in questo tempo';
- if(!tmoOk(g,t))return t==='us'?'Il timeout si chiama solo quando avete il disco':'Il timeout avversario si chiama solo quando hanno il disco';
+ if(g.tmax===2&&m.some(x=>hx(x)===tmoH(g,pt)))return 'Timeout già usato in questo tempo';
+ if(!ed&&!tmoOk(g,t))return t==='us'?'Il timeout si chiama solo quando avete il disco':'Il timeout avversario si chiama solo quando hanno il disco';
  return ''}
-export function tmoOk(g,t){const c=g.cur;return !c||locked(c)||(c.type==='O'&&!c.events.length)||(t==='us'?poss(c):!poss(c))}
+function tmoOk(g,t){const c=g.cur;return !c||locked(c)||(c.type==='O'&&!c.events.length)||(t==='us'?poss(c):!poss(c))}
 export function fixP(g){if(!UI.P)return;if(!g){UI.P=null;return}const ok=UI.P.k==='help'?true:UI.P.ed?!!allPts(g)[UI.P.ed.pi]:UI.P.k==='mk'?!!allPts(g)[UI.P.i]:!!g.cur;if(!ok)UI.P=null}

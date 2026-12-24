@@ -90,18 +90,17 @@ test('esito della meta: break fatto (D segnata) · break subito (O non segnata)'
 const TOS = (...a) => a.map(([team, pt, h]) => ({ team, pt, h }));
 test('timeout con 2 a squadra: al massimo 1 per tempo', () => {
   const g = mkGame({ tmax: 2, tos: TOS(['us', 0, 1]) });
-  assert.equal(app.call('tmoCan', g, 'us', 1), false);
   assert.equal(app.call('tmoWhy', g, 'us', 1), 'Timeout già usato in questo tempo');
-  assert.equal(app.call('tmoCan', g, 'them', 1), true);
+  assert.equal(app.call('tmoWhy', g, 'them', 1), '');
   const g2 = mkGame({ tmax: 2, half: 3, tos: TOS(['us', 0, 1]) });      // dopo l'half si può richiamarlo
-  assert.equal(app.call('tmoCan', g2, 'us', 3), true);
+  assert.equal(app.call('tmoWhy', g2, 'us', 3), '');
   const g3 = mkGame({ tmax: 2, half: 3, tos: TOS(['us', 0, 1], ['us', 4, 2]) });
   assert.equal(app.call('tmoWhy', g3, 'us', 5), 'Timeout finiti (2/2)');
 });
 
 test('timeout con tetto 1 o 0', () => {
   assert.equal(app.call('tmoWhy', mkGame({ tmax: 1, tos: TOS(['us', 2, 1]) }), 'us', 6), 'Timeout finiti (1/1)');
-  assert.equal(app.call('tmoCan', mkGame({ tmax: 1, tos: [] }), 'us', 0), true);
+  assert.equal(app.call('tmoWhy', mkGame({ tmax: 1, tos: [] }), 'us', 0), '');
   assert.equal(app.call('tmoWhy', mkGame({ tmax: 0 }), 'us', 0), 'Timeout non previsti in questa partita');
 });
 

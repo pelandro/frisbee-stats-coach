@@ -3,7 +3,7 @@ import {S, SYS, UI} from './00a-stato.js';
 import {esc, offA} from './01-util.js';
 import {TM, tmName} from './03-stato-dati.js';
 import {byNum, dur, evs, fmt, KL, last, nm, nPl} from './05-helper-partita.js';
-import {score} from './06-regole-partita.js';
+import {bilancio, bilTxt, esito, lastTmo, score} from './06-regole-partita.js';
 import {swp} from './14-scorrimento-menu.js';
 import {empty, onbHtml} from './17-stati-vuoti.js';
 import {isMx, lineState} from './24-regole-mixed.js';
@@ -16,9 +16,11 @@ import {syConfNote} from './36b-sync-pannelli.js';
 import {SY} from './34b-sync-rete.js';
 import {acctOthers} from './34d-account-multipli.js';
 /* cosa toglierebbe «Annulla» adesso, in breve (per il pulsante): «Goal #8 Hugo», «Turnover #3 Carla», «Meta subita»; vuoto se non c'è nulla da annullare */
-export function undoShort(g){const c=g.cur||(g.points.length?g.points[g.points.length-1]:null);if(!c)return '';const e=last(c);if(!e)return g.cur?'inizio meta':'';
+export function undoShort(g){const tm=lastTmo(g);if(tm>=0)return g.tos[tm].team==='us'?'timeout noi':'timeout loro';const c=g.cur||(g.points.length?g.points[g.points.length-1]:null);if(!c)return '';const e=last(c);if(!e)return g.cur?'inizio meta':'';
  const W={goal:'Goal',to:'Turnover',def:'Difesa',pull:'Pull',inj:'Infortunio',opp:'Errore avversario',them:'Meta subita',ps:'Passaggio'},who=e.t==='goal'?e.s:e.t==='ps'?e.r:e.t==='inj'||e.t==='opp'||e.t==='them'?null:e.p;
  return (W[e.t]||'Azione')+(who&&who!=='team'&&who!=='unk'?' '+nm(who):'')}
+/* un goal in breve, per l'avviso: «Goal #1, assist #5»; chi non ha numero si riconosce dal nome */
+export const goalShort=e=>{const w=id=>id==='unk'?'non ricordato':(nm(id).match(/^#\S+/)||[nm(id)])[0];return e.a?'Goal '+w(e.s)+', assist '+w(e.a):'Callahan '+w(e.s)};
 export function evText(e){return evTextB(e)+(e&&e.y&&TRK_YL[e.y]?' · '+TRK_YL[e.y].toLowerCase():'')+(e&&e.c?' 📍':'')}   /* 📍 = l'evento ha una posizione sul campo (solo registrazione avanzata) */
 function evTextB(e){
  if(e.t==='ps')return '🥏 Passaggio '+(e.f?esc(nm(e.f))+' → ':'→ ')+esc(nm(e.r));
@@ -42,11 +44,13 @@ export const defDay=id=>Math.max(1,...S.games.filter(x=>x.ev===id).map(x=>x.day|
 export const tsg=g=>parseInt(String(g.id).replace(/\D/g,'').slice(0,13))||0;
 /* riga di voci separate da «·»: ogni voce resta intera e il separatore non resta mai appeso a fine o a inizio riga (css: .gmt) */
 const dotRow=a=>`<span class="gmr">${a.filter(Boolean).map(x=>`<span class="gmi">${x}</span>`).join('')}</span>`;
-const recOf=gs=>{let w=0,l=0;gs.forEach(g=>{if(!g.points.length||!g.tend)return;const[u,t]=score(g);u>t?w++:u<t&&l++});return w+' '+(w===1?'vinta':'vinte')+' · '+l+' '+(l===1?'persa':'perse')};
-function gameCard(g){const[u,t]=score(g);
+const recOf=gs=>bilTxt(bilancio(gs));
+/* scheda di una partita conclusa: parola, colore della targhetta, tinta e bordo della scheda */
+const ESI={w:['VINTA','var(--winF)','rgba(40,180,120,.16)','rgba(40,180,120,.2)'],l:['PERSA','var(--losF)','rgba(239,90,75,.15)','rgba(239,90,75,.19)'],d:['PARI','var(--mu)','transparent','transparent']};
+function gameCard(g){const[u,t]=score(g),es=ESI[esito(g)];
  const pre=!g.points.length&&!g.cur&&!g.t0,ls=pre?lineState(g):null;   /* non ancora iniziata: «Pronta» (formazione valida) oppure quanti giocatori ci sono su quanti servono */
- const lab=ls?(ls.ready?'PRONTA':ls.have+'/'+ls.need):!g.points.length?'—':!g.tend?'IN CORSO':u>t?'VINTA':'PERSA',col=ls?(ls.ready?'var(--winF)':'var(--mu)'):!g.points.length?'var(--mu)':!g.tend?'var(--livF)':u>t?'var(--winF)':'var(--losF)';
- const inner=`<div class="card gc" data-v="${g.id}" style="--gt:${!g.points.length?'transparent':!g.tend?'rgba(10,132,255,.11)':u>t?'rgba(40,180,120,.16)':'rgba(239,90,75,.15)'};--gb:${!g.points.length?'transparent':!g.tend?'rgba(10,132,255,.14)':u>t?'rgba(40,180,120,.2)':'rgba(239,90,75,.19)'}"><div class="gh"><b><button class="stx gcb" data-a="opg" data-v="${g.id}">${esc(g.name)}</button>${isMx(g)?' <span class="pill">Mixed</span>':''}</b><span class="gpill${g.points.length&&!g.tend?' gplive':''}" style="background:${col}"${ls&&!ls.ready?` title="Formazione incompleta" aria-label="Formazione incompleta: ${ls.have} su ${ls.need} giocatori"`:ls?' aria-label="Partita pronta"':''}>${lab}</span><button class="mre" data-a="menu" data-v="${g.id}" aria-label="Altre azioni per ${esc(g.name)}" aria-haspopup="menu">${svgI('dots')}</button></div><div class="gsr"><span class="gsc">${u} – ${t}</span></div><div class="mu gmt">${dotRow([tmName(g)?esc(tmName(g)):'',g.day?'Day '+g.day:'',esc(g.date||''),tOf(g)?'ore '+tOf(g):'',nPl(g.points.length,'meta','mete'),g.t0?'⏱ '+dur(g):''])}</div></div>`;
+ const lab=ls?(ls.ready?'PRONTA':ls.have+'/'+ls.need):!g.points.length?'—':!g.tend?'IN CORSO':es[0],col=ls?(ls.ready?'var(--winF)':'var(--mu)'):!g.points.length?'var(--mu)':!g.tend?'var(--livF)':es[1];
+ const inner=`<div class="card gc" data-v="${g.id}" style="--gt:${!g.points.length?'transparent':!g.tend?'rgba(10,132,255,.11)':es[2]};--gb:${!g.points.length?'transparent':!g.tend?'rgba(10,132,255,.14)':es[3]}"><div class="gh"><b><button class="stx gcb" data-a="opg" data-v="${g.id}">${esc(g.name)}</button>${isMx(g)?' <span class="pill">Mixed</span>':''}</b><span class="gpill${g.points.length&&!g.tend?' gplive':''}" style="background:${col}"${ls&&!ls.ready?` title="Formazione incompleta" aria-label="Formazione incompleta: ${ls.have} su ${ls.need} giocatori"`:ls?' aria-label="Partita pronta"':''}>${lab}</span><button class="mre" data-a="menu" data-v="${g.id}" aria-label="Altre azioni per ${esc(g.name)}" aria-haspopup="menu">${svgI('dots')}</button></div><div class="gsr"><span class="gsc">${u} – ${t}</span></div><div class="mu gmt">${dotRow([tmName(g)?esc(tmName(g)):'',g.day?'Day '+g.day:'',esc(g.date||''),tOf(g)?'ore '+tOf(g):'',nPl(g.points.length,'meta','mete'),g.t0?'⏱ '+dur(g):''])}</div></div>`;
  return swp('g:'+g.id,'delg',g.id,'Elimina','Elimina partita '+g.name,inner,'','trash','gsw',1)}
 export const livG=()=>S.games.filter(g=>!g.tend&&(g.t0||g.cur||g.points.length)).sort((a,b)=>tsg(b)-tsg(a));
 function pinHtml(){const L=livG();if(!L.length)return '';const g=L[0],[u,t]=score(g),n=g.points.length+1;

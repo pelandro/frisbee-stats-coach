@@ -2,11 +2,10 @@
    (chi può fare cosa, perché un tasto è spento, quali giocatori mostrare). Il test di contratto confronta le azioni. */
 import { S, UI } from '../../../../app/js/00a-stato.js';
 import { G, byNum, nm, np, sc, locked, poss, evs, typ, fmt, dur, allPts, KL } from '../../../../app/js/05-helper-partita.js';
-import { score, selType } from '../../../../app/js/06-regole-partita.js';
+import { canUndo, endWhy, score, selType } from '../../../../app/js/06-regole-partita.js';
 import { issues } from '../../../../app/js/36-regole-modifica.js';
 import { needN, isMx, lineState, mxOk, genFull, mixCard } from '../../../../app/js/24-regole-mixed.js';
 import { pointLine, lastLineOf } from '../../../../app/js/16-aggregati-linee.js';
-import { tmoWhy } from '../../../../app/js/29-regole-varie.js';
 import { undoShort, evText, tOf } from '../../../../app/js/08-vista-home.js';
 import { recapSection } from '../../../../app/js/25-vista-recap.js';
 import { tmName } from '../../../../app/js/03-stato-dati.js';
@@ -100,10 +99,11 @@ export function live() {
     startedAt: g.t0 || null, duration: g.t0 ? dur(g) : null, pointDuration: g.cur ? fmt(Date.now() - g.cur.t0) : null,
     finished: !!g.tend, phase: g.tend ? 'finished' : g.cur ? 'point' : 'setup',
     timeouts: g.tend ? null : {
-      buttons: [gated('Timeout noi ' + tos('us') + '/' + g.tmax, 'tmo', tmoWhy(g, 'us', g.points.length) || null, { v: 'us' }), gated('Timeout loro ' + tos('them') + '/' + g.tmax, 'tmo', tmoWhy(g, 'them', g.points.length) || null, { v: 'them' })],
-      taken: g.tos.map(x => (x.team === 'us' ? 'noi' : 'loro') + ' (meta ' + (x.pt + 1) + ')'), undo: g.tos.length ? btn('Togli ultimo', 'tmundo') : null
+      buttons: [btn('Timeout noi ' + tos('us') + '/' + g.tmax, 'tmo', { v: 'us' }), btn('Timeout loro ' + tos('them') + '/' + g.tmax, 'tmo', { v: 'them' })],
+      taken: g.tos.map(x => (x.team === 'us' ? 'noi' : 'loro') + ' (meta ' + (x.pt + 1) + ')'), undo: g.tos.length ? btn('Togli ultimo', 'tmundo') : null,
+      limit: { label: 'Timeout per squadra · ' + g.tmax, less: btn('Timeout per squadra: meno', 'gtmax', { v: '-' }), more: btn('Timeout per squadra: più', 'gtmax', { v: '+' }) }
     },
-    undo: g.tend || (!g.cur && !g.points.length) ? null : btn(undo ? 'Annulla · ' + undo : 'Annulla', 'undo'),
+    undo: g.tend || !canUndo(g) ? null : btn(undo ? 'Annulla · ' + undo : 'Annulla', 'undo'),
     setup: null, point: null, recap: [], end: null,
     editLast: !g.cur && g.points.length && !g.tend ? btn('Modifica ultima meta', 'ed', { i: g.points.length - 1 }) : null,
     issues: allPts(g).reduce((n, p) => n + (issues(p).length ? 1 : 0), 0)
@@ -111,7 +111,7 @@ export function live() {
   if (!g.tend) {
     if (g.cur) out.point = point(g); else out.setup = setup(g);
     out.recap = blocksOf(recapSection(g));
-    out.end = gated('Termina partita', 'endg', us === them ? 'Il pareggio non esiste: serve una squadra in vantaggio' : null);
+    out.end = gated('Termina partita', 'endg', endWhy(g) || null);
   }
   return out;
 }

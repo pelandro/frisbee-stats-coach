@@ -11,7 +11,6 @@ import {fixNums} from './29-regole-varie.js';
 import {fromISO} from './30-icone-navigazione.js';
 import {RM} from './31-effetti.js';
 import {render, renderKeep, typing} from './32-render.js';
-import {fixTies} from './37-vista-modifica.js';
 export const cnt=(l,k)=>l.filter(x=>x===k).length;
 let GLT=0;
 /* luce al tocco: il vetro si illumina dove appoggi il dito */
@@ -32,7 +31,7 @@ function sdEnd(){const d=SDR;sdStop();if(!d||!d.on)return;d.sh.classList.remove(
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init39(){
-if(fixNums()+fixTies())save();
+if(fixNums())save();
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&UI.MENU){const o=UI.MENU.id;menuClose();try{const el=document.querySelector('#app [data-a="menu"][data-v="'+o+'"]');if(el)el.focus({preventScroll:true})}catch(x){}return}
  if(UI.MENU&&e.key==='Tab'){menuClose();return}

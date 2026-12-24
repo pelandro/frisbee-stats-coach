@@ -1,21 +1,40 @@
-import {UI} from './00a-stato.js';
+import {S, UI} from './00a-stato.js';
 import {allPts, isEnd, last, poss, sc} from './05-helper-partita.js';
 import {trkAssist, trkClamp, trkLoc, trkSparo} from './05a-avanzata-stato.js';
 import {trkId} from './27a-avanzata-modello.js';
 import {putEv, retype} from './36-regole-modifica.js';
 export function score(g){const u=g.points.filter(sc).length;return[u,g.points.filter(p=>isEnd(p)&&!sc(p)).length]}
+/* esito di una partita TERMINATA: 'w' vinta · 'l' persa · 'd' finita pari (per tempo, per accordo) · '' se è ancora aperta o senza mete */
+export const esito=g=>{if(!g.tend||!g.points.length)return '';const[u,t]=score(g);return u>t?'w':u<t?'l':'d'};
+/* bilancio di più partite: {w,l,d} e in parole. I pareggi compaiono solo se ce ne sono */
+export const bilancio=gs=>{const b={w:0,l:0,d:0};gs.forEach(g=>{const e=esito(g);if(e)b[e]++});return b};
+export const bilTxt=b=>[b.w+(b.w===1?' vinta':' vinte'),b.d?b.d+' pari':'',b.l+(b.l===1?' persa':' perse')].filter(Boolean).join(' · ');
+/* perché non si può ancora terminare ('' = si può): serve almeno una meta conclusa. Il pareggio va bene */
+export const endWhy=g=>g.points.length?'':'Registra almeno una meta: senza mete non c\u2019è un risultato';
 function startType(g){const n=g.points.length;if(n===0)return g.first||null;if(g.half===n)return g.first==='O'?'D':'O';return sc(g.points[n-1])?'D':'O'}
 export const selType=g=>g.ov||startType(g);
 export function endCheck(g){if(isEnd(g.cur)){g.cur.t1=Date.now();g.points.push(g.cur);g.cur=null;g.sel=[];const[u,t]=score(g);if(g.half==null&&(u>=Math.ceil((g.cap||15)/2)||t>=Math.ceil((g.cap||15)/2)))g.half=g.points.length}}
-export function undoLabel(g){const L={goal:'Goal annullato',to:'Turnover annullato',def:'Difesa annullata',pull:'Pull annullato',inj:'Cambio per infortunio annullato',opp:'Errore avversario annullato',them:'Meta subita annullata',ps:'Passaggio annullato'};
+/* timeout chiamato DOPO l'ultima azione registrata: x.e = quanti eventi aveva la meta in quel momento (−1 = meta non ancora iniziata). È l'ultima cosa fatta, quindi «Annulla» toglie quello. −1 se non c'è (o se è di una versione che non lo segnava) */
+export const lastTmo=g=>{const n=g.cur?g.cur.events.length:-1;for(let i=g.tos.length-1;i>=0;i--)if(g.tos[i].pt===g.points.length&&g.tos[i].e===n)return i;return -1};
+export const canUndo=g=>!!g.cur||g.points.length>0||lastTmo(g)>=0;
+export function undoLabel(g){const tm=lastTmo(g);if(tm>=0)return 'Timeout '+(g.tos[tm].team==='us'?'nostro':'loro')+' annullato';const L={goal:'Goal annullato',to:'Turnover annullato',def:'Difesa annullata',pull:'Pull annullato',inj:'Cambio per infortunio annullato',opp:'Errore avversario annullato',them:'Meta subita annullata',ps:'Passaggio annullato'};
  if(g.cur){const e=last(g.cur);return e?L[e.t]||'Azione annullata':'Inizio meta annullato: puoi cambiare la linea'}
  if(g.points.length){const e=last(g.points[g.points.length-1]);return (e&&L[e.t]||'Azione annullata')+': la meta '+g.points.length+' riprende'}return ''}
-export function undo(g){
- if(g.cur){const e=g.cur.events.pop();if(!e){g.cur=null;return}
+export function undo(g){const tm=lastTmo(g);
+ if(tm>=0)g.tos.splice(tm,1);
+ else if(g.cur){const e=g.cur.events.pop();if(!e){g.cur=null;return}
   if(e.t==='inj'){g.cur.field=g.cur.field.map(x=>x===e.i?e.o:x);if(e.n)g.cur.players=g.cur.players.filter(x=>x!==e.i)}}
  else if(g.points.length){g.cur=g.points.pop();delete g.cur.t1;g.cur.events.pop();if(g.half!=null&&g.half>g.points.length)g.half=null}
  if(g.cur)trkClamp(g.cur)
 }
+/* «Annulla» con il ritorno: m = cosa è stato tolto, redo = lo rimette com'era. Il ritorno vale solo se nel frattempo la partita non è cambiata (altrimenti cancellerebbe quello che è stato fatto dopo): in quel caso dice perché non si può.
+   Si può tornare indietro più volte: chi ha annullato tre azioni le ripristina una alla volta */
+const foto=g=>{const o=Object.assign({},g);delete o.u;return JSON.stringify(o)};
+export function undoStep(g,prev){const id=g.id,prima=foto(g),m=undoLabel(g);undo(g);const dopo=foto(g);
+ return{m,dopo,prev,redo(){const x=S.games.find(y=>y.id===id);if(!x||foto(x)!==dopo)return 'Nel frattempo la partita è cambiata: non si può ripristinare';
+  const o=JSON.parse(prima);Object.keys(x).forEach(k=>{if(k!=='u'&&!(k in o))delete x[k]});Object.assign(x,o);return ''}}}
+/* il passo annullato prima di questo, se dopo il ripristino la partita è di nuovo com'era allora */
+export const undoPrev=(g,s)=>s.prev&&foto(g)===s.prev.dopo?s.prev:null;
 export function pick(g,v){if(!UI.P||UI.P.k==='mk'||UI.P.k==='help')return;const k=UI.P.k,ed=UI.P.ed,c=ed?allPts(g)[ed.pi]:g.cur;if(!c){UI.P=null;return}
  const nx=o=>{UI.P=Object.assign({ed},o)};
  /* turnover: il «dove» viene dal punto toccato sul campo (avanzata) oppure dalla scelta facoltativa sullo stesso foglio (tw); mai chiesto in un passo a parte */

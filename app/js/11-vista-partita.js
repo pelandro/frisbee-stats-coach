@@ -1,7 +1,7 @@
 import {UI} from './00a-stato.js';
 import {esc, offA} from './01-util.js';
 import {evs, locked, poss, sc, typ} from './05-helper-partita.js';
-import {score, selType} from './06-regole-partita.js';
+import {canUndo, endWhy, score, selType} from './06-regole-partita.js';
 import {chips, evText, undoShort} from './08-vista-home.js';
 import {lastLineOf, pointLine} from './16-aggregati-linee.js';
 import {finishedHtml} from './23-vista-partita-finita.js';
@@ -9,7 +9,6 @@ import {lineState, mixCard, mxOk, needN} from './24-regole-mixed.js';
 import {recapSection} from './25-vista-recap.js';
 import {zoneBar} from './26-filtri.js';
 import {lineup} from './28-vista-linea.js';
-import {tmoWhy} from './29-regole-varie.js';
 import {trkLive} from './05a-avanzata-stato.js';
 import {trkCard} from './33a-avanzata-campo.js';
 
@@ -17,8 +16,9 @@ export function gameHtml(g){
  if(g.tend)return finishedHtml(g);
  let h='',tm='';
  const us=g.tos.filter(x=>x.team==='us').length,th=g.tos.length-us;
- tm+=`<div class="row mb8"><button data-a="tmo" data-v="us"${offA(tmoWhy(g,'us',g.points.length))}>⏸ Timeout noi ${us}/${g.tmax}</button><button data-a="tmo" data-v="them"${offA(tmoWhy(g,'them',g.points.length))}>⏸ Timeout loro ${th}/${g.tmax}</button></div>`;
+ tm+=`<div class="row mb8"><button data-a="tmo" data-v="us">⏸ Timeout noi ${us}/${g.tmax}</button><button data-a="tmo" data-v="them">⏸ Timeout loro ${th}/${g.tmax}</button></div>`;
  if(g.tos.length)tm+=`<div class="mu" style="margin:0 0 8px">Timeout presi: ${g.tos.map(x=>(x.team==='us'?'noi':'loro')+' (meta '+(x.pt+1)+')').join(' · ')} <button data-a="tmundo" style="min-height:30px;padding:2px 8px">↩ togli ultimo</button></div>`;
+ tm+=`<div class="stpr tmx"><b>Timeout per squadra · ${g.tmax}</b><div class="stp"><button data-a="gtmax" data-v="-" aria-label="Timeout per squadra: meno">−</button><i></i><button data-a="gtmax" data-v="+" aria-label="Timeout per squadra: più">+</button></div></div>`;
  if(!g.cur){
   const st=selType(g),n=g.points.length,hh=n>0&&g.half===n,capHit=score(g).some(x=>x>=(g.cap||15)),wTyp='Il tipo della meta si calcola dal risultato precedente',
    stOk=g.sel.length===needN(g)&&st&&!capHit&&mxOk(g).ok,
@@ -29,7 +29,7 @@ export function gameHtml(g){
   const lq=(lastL.length&&!same)||tlOk||g.sel.length?`<div class="chips lnq">${tlOk?`<button class="chip" data-a="sellast" data-v="${tl.i}">🔄 Ultima linea in ${st==='O'?'attacco':'difesa'} · meta ${tl.i+1}</button>`:''}${lastL.length&&!same?`<button class="chip" data-a="sellast">🔄 Stessa linea della meta ${n}</button>`:''}${g.sel.length?`<button class="chip alt" data-a="selclr">✕ Svuota</button>`:''}</div>`:'';
   const ls=lineState(g),rdy=!n&&!g.t0?`<div class="card nfrdy ${ls.ready?'ok':'warn'}" role="status"><b>${ls.ready?'✓ Partita pronta':'Partita creata'}</b><div class="mu fs13 mt4">${ls.ready?'Formazione '+ls.have+'/'+ls.need+' · si parte in '+(st==='O'?'attacco':'difesa')+'. Tocca «Inizia meta».':esc(ls.items.length?ls.items.join(' · ').replace(/^./,c=>c.toUpperCase())+'.':'Scegli la linea della prima meta.')}</div></div>`:'';   /* creata = configurazione salvata · pronta = formazione valida per iniziare (stesse regole di «Inizia meta») */
   h+=`${rdy}${capHit?`<div class="card"><b>Punteggio massimo raggiunto (${g.cap||15})</b><div class="mu">La partita è finita. Se hai sbagliato qualcosa, usa Annulla qui sotto.</div><button class="big pri mt12" data-a="endg">Termina partita</button></div>`:''}<div class="card"><b>${n?'Prossima meta':'Inizio partita'}: si parte in</b>${n?`<div class="mu">${hh?'Half: possesso cambiato':sc(g.points[n-1])?(g.cont?'Avete segnato: il disco resta a terra e lo raccoglie l\u2019avversario (continuous play), si parte in difesa':'Avete segnato: tirate voi il pull, si parte in difesa'):(g.cont?'Hanno segnato: raccogliete voi il disco a terra (continuous play), si parte in attacco':'Hanno segnato: si parte in attacco')}</div>`:''}<div class="row segc mt8"><button data-a="typ" data-v="O" aria-pressed="${st==='O'}"${offA(n&&wTyp,st==='O'?'on':'')}>🏃 Attacco</button><button data-a="typ" data-v="D" aria-pressed="${st==='D'}"${offA(n&&wTyp,st==='D'?'on':'')}>🛡 Difesa</button></div>${n&&g.half==null?'<button data-a="half" class="mt8 w100">Segna half (cambio possesso)</button>':''}${hh?'<button data-a="half" class="mt8 w100">Annulla half</button>':''}</div>
-  ${n?`<button class="big mt8" data-a="undo">↩ Annulla ultima azione${undoShort(g)?`<span class="und"> · ${esc(undoShort(g))}</span>`:''}</button>`:''}<h2>Meta ${n+1}: chi gioca? (${g.sel.length}/${needN(g)})</h2>${lq}${UI.msg?`<p class="red">${UI.msg}</p>`:''}${mixCard(g)}${lineup(g,st)}
+  ${canUndo(g)?`<button class="big mt8" data-a="undo">↩ Annulla ultima azione${undoShort(g)?`<span class="und"> · ${esc(undoShort(g))}</span>`:''}</button>`:''}<h2>Meta ${n+1}: chi gioca? (${g.sel.length}/${needN(g)})</h2>${lq}${UI.msg?`<p class="red">${UI.msg}</p>`:''}${mixCard(g)}${lineup(g,st)}
   <div style="height:12px"></div>${tm}<div style="height:10px"></div><button data-a="start"${offA(stOk?'':stL,'big pri stick')}>${stL}</button>`;
  }else{
   const c=g.cur,i=g.points.length;
@@ -55,5 +55,5 @@ export function gameHtml(g){
  }
  if(!g.cur&&g.points.length)h+=`<button class="big mt8" data-a="ed" data-i="${g.points.length-1}">✏ Modifica ultima meta</button>`;   /* «Annulla ultima azione» sta in alto, sotto «Prossima meta»: subito dopo un goal sbagliato è lì, senza scorrere l'elenco dei giocatori */
  h+=recapSection(g);
- h+=`<button data-a="endg"${offA(score(g)[0]===score(g)[1]?'Il pareggio non esiste: serve una squadra in vantaggio':'','big mt16 endb')}>Termina partita</button>`   /* le classi vanno dentro offA: un secondo class="" sarebbe ignorato (il margine non c'era) */;
+ h+=`<button data-a="endg"${offA(endWhy(g),'big mt16 endb')}>Termina partita</button>`   /* le classi vanno dentro offA: un secondo class="" sarebbe ignorato (il margine non c'era) */;
  return h}

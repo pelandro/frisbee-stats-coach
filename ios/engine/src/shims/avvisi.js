@@ -6,5 +6,5 @@ export function toastHide() { emit('toastHide', {}); }
 export function toast(m, o) {
   o = o || {};
   UI.TOASTUNDO = o.undo || null;
-  emit('toast', { message: String(m), undo: !!o.undo, error: !!o.err, why: !!o.why });
+  emit('toast', { message: String(m), undo: !!o.undo, label: o.undo ? o.label || 'Annulla' : undefined, error: !!o.err, why: !!o.why });
 }

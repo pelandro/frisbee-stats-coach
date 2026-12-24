@@ -143,3 +143,24 @@ test('conns: coppie assist⇄goal, senza Callahan, "non ricordo" e auto-assist',
   assert.equal(c[0].ab, 1);   // b→a (assist di a, goal di b) = 1
   assert.equal(c[0].ba, 3);   // a→b (assist di b, goal di a) = 3
 });
+
+// ---- filtri ed esclusioni coerenti (revisione, punto 5)
+const APP_ONLY = { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda l\'app, non l\'originale' };
+test('evento/avversario toccato: restringe Generali e scheda giocatore senza cambiare «Partite incluse»', APP_ONLY, () => {
+  const app = loadApp({ state: world() });
+  app.ev("UI.GSEL={ids:['g2'],name:'Torino'}");
+  assert.deepEqual(app.call('inc').map(g => g.id), ['g2']); assert.deepEqual(app.call('incAll').map(g => g.id), ['g1', 'g2', 'g4']);
+  assert.deepEqual(app.call('incP').map(g => g.id), ['g2']); assert.deepEqual(app.S().exc, []);
+  assert.equal(app.call('grpRows', 'o').length, 1, 'le righe da toccare restano tutte');
+});
+test('grpRows segue filtri ed esclusioni; vittorie e risultati restano della partita intera', APP_ONLY, () => {
+  const w = world(); w.games = [mkGame({ id: 'x1', name: 'Roma', half: 1, points: [mkPoint('O', [E.goal('a', 'b', 'n')]), mkPoint('D', [E.pull('a'), E.them()]), mkPoint('O', [E.goal('a', 'b', 'n')])], tend: 9 }), mkGame({ id: 'x2', name: 'Roma', points: [mkPoint('O', [E.goal('a', 'b', 'n')]), mkPoint('D', [E.pull('a'), E.them()])], tend: 9 })];
+  const app = loadApp({ state: w }), row = () => { const r = app.call('grpRows', 'o')[0]; return [r.w, r.l, r.d, r.gf, r.ga, r.sc]; };
+  assert.deepEqual(row(), [1, 0, 1, 3, 2, '2-1 · 1-1']);
+  app.ev("UI.PER='h2'"); assert.deepEqual(row(), [1, 0, 1, 1, 1, '2-1 · 1-1']); app.ev("UI.PER='all'");
+  app.ev("S.exc=['x2']"); assert.deepEqual(row(), [1, 0, 0, 2, 1, '2-1']);
+});
+test('la scheda del giocatore dice quante partite restano escluse', APP_ONLY, () => {
+  const app = loadApp({ state: world() }); app.ev("S.exc=['g2','g4'];S.tab='all';UI.PLY='a'");
+  assert.match(app.ev('playerHtml()'), /Tutte le partite · 2 partite escluse in Generali/);
+});

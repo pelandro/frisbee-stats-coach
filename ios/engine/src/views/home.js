@@ -1,6 +1,6 @@
 /* Schermata «Partite» su misura: stessi dati e stesse etichette di 08-vista-home.js, calcolati con le sue funzioni. */
 import { S, SYS } from '../../../../app/js/00a-stato.js';
-import { score } from '../../../../app/js/06-regole-partita.js';
+import { bilancio, bilTxt, esito, score } from '../../../../app/js/06-regole-partita.js';
 import { lineState } from '../../../../app/js/24-regole-mixed.js';
 import { livG, tOf } from '../../../../app/js/08-vista-home.js';
 import { tmName } from '../../../../app/js/03-stato-dati.js';
@@ -10,13 +10,13 @@ import { cloudShort } from '../../../../app/js/30-icone-navigazione.js';
 import { SY } from '../../../../app/js/34b-sync-rete.js';
 import { acctOthers } from '../../../../app/js/34d-account-multipli.js';
 
-const record = gs => { let w = 0, l = 0; for (const g of gs) { if (!g.points.length || !g.tend) continue; const [u, t] = score(g); if (u > t) w++; else if (u < t) l++; } return w + ' ' + (w === 1 ? 'vinta' : 'vinte') + ' · ' + l + ' ' + (l === 1 ? 'persa' : 'perse'); };
+const record = gs => bilTxt(bilancio(gs));
 
 export function gameSummary(g) {
   const [us, them] = score(g);
   const pre = !g.points.length && !g.cur && !g.t0, ls = pre ? lineState(g) : null;
-  const status = ls ? (ls.ready ? 'ready' : 'incomplete') : !g.points.length ? 'empty' : !g.tend ? 'live' : us > them ? 'won' : 'lost';
-  const statusLabel = ls ? (ls.ready ? 'PRONTA' : ls.have + '/' + ls.need) : { empty: '—', live: 'IN CORSO', won: 'VINTA', lost: 'PERSA' }[status];
+  const status = ls ? (ls.ready ? 'ready' : 'incomplete') : !g.points.length ? 'empty' : !g.tend ? 'live' : { w: 'won', l: 'lost', d: 'drawn' }[esito(g)];
+  const statusLabel = ls ? (ls.ready ? 'PRONTA' : ls.have + '/' + ls.need) : { empty: '—', live: 'IN CORSO', won: 'VINTA', lost: 'PERSA', drawn: 'PARI' }[status];
   const ev = g.ev ? S.events.find(e => e.id === g.ev) : null;
   return { id: g.id, name: g.name, mixed: g.cat === 'M', us, them, status, statusLabel,
     meta: [ev ? ev.name : '', g.day ? 'Day ' + g.day : '', g.date || '', tOf(g) ? 'ore ' + tOf(g) : '', tmName(g), fmtLabel(g, true)].filter(Boolean),
