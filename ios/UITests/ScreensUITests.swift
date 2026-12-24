@@ -70,7 +70,8 @@ final class ScreensUITests: XCTestCase {
 
         tap(button("Attacco"))
         for player in ["Anna", "Bruno", "Carla", "Dario", "Elena", "Fabio", "Giulia"] {
-            tap(element(app.buttons, "label BEGINSWITH %@", "\(player),"), above: element(app.buttons, "label MATCHES %@", "Servono 7 giocatori.*|Inizia meta"))
+            // «Anna» se non ha numero né ruolo, altrimenti «Anna, numero 1, …»
+            tap(app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", player, player + ",")).firstMatch, above: element(app.buttons, "label MATCHES %@", "Servono 7 giocatori.*|Inizia meta"))
         }
         XCTAssertTrue(button("Inizia meta").waitForExistence(timeout: 10), "la linea non è completa")
         shot("04-linea")

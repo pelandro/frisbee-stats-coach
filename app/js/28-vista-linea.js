@@ -22,7 +22,7 @@ export function lineGroups(g,st){const ord=p=>p.role==='H'?0:p.role==='C'?1:2,nu
 export function lineup(g,st){const DU=dupNums(g.roster,p=>p.num),n=g.points.length,gf=isMx(g)?genFull(g):{};
  const tile=p=>{const on=g.sel.includes(p.id),dim=!on&&gf[p.gen],f=fresh(g,p.id),R=p.role==='H'?'Handler':p.role==='C'?'Cutter':'',num=p.num==null||p.num===''?'':String(p.num),k=np(g,p.id);
   const say=[p.name,num&&'numero '+num,R,f&&f.t,n&&k+' su '+nPl(n,'meta','mete')].filter(Boolean).join(', ');
-  return `<button data-a="tog" data-v="${p.id}" class="ptile${on?' on':''}${dim?' dim':''}" aria-pressed="${on}" aria-label="${esc(say)}"${dim?' aria-disabled="true"':''}><b>${esc(p.name)}</b><span>${num?`<i class="${p.role==='H'?'rH':p.role==='C'?'rC':''}">#${esc(num)}</i>`:''}${f?`<em${f.hot?' class="hot"':''}>${f.t}</em>`:`<em>${R||(num?'':'–')}</em>`}</span></button>`};
+  return `<button data-a="tog" data-v="${p.id}" class="ptile${on?' on':''}${dim?' dim':''}" aria-pressed="${on}" aria-label="${esc(say)}"${dim?' aria-disabled="true"':''}><b>${esc(p.name)}</b>${num||f||R?`<span>${num?`<i class="${p.role==='H'?'rH':p.role==='C'?'rC':''}">#${esc(num)}</i>`:''}${f?`<em${f.hot?' class="hot"':''}>${f.t}</em>`:`<em>${R}</em>`}</span>`:''}</button>`};
  return dupBox(DU)+lineGroups(g,st).map(x=>{const on=x.count?x.players.filter(p=>g.sel.includes(p.id)).length:0;
   return `${x.title?`<div class="mu lb lnt">${x.title}${on?` · ${on} scelt${on===1?'o':'i'}`:''}</div>`:''}<div class="grid lng${x.count?' mx':''}">${x.players.map(tile).join('')}</div>`}).join('')}
 /* i numeri della partita senza uscirne: una riga chiusa che già dice i tre più utili; toccandola si apre */

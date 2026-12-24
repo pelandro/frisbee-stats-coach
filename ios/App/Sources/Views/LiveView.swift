@@ -571,7 +571,7 @@ private struct PlayerTile: View {
         } label: {
             VStack(alignment: .leading, spacing: 2) {
                 Text(player.name).font(.jakarta(15.5, .bold)).foregroundColor(on ? .white : Palette.tx).lineLimit(1).minimumScaleFactor(0.75)
-                detail(on: on).font(.jakarta(13, .medium, relativeTo: .caption)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.75)
+                if hasDetail { detail(on: on).font(.jakarta(13, .medium, relativeTo: .caption)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.75) }
             }
             .padding(.horizontal, 9).padding(.vertical, 5)
             .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
@@ -586,6 +586,9 @@ private struct PlayerTile: View {
         .accessibilityLabel(spoken)
         .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
     }
+
+    /// Senza numero, ruolo e mete giocate c'è solo il nome, al centro della casella.
+    private var hasDetail: Bool { player.num != nil || player.fresh != nil || role != nil }
 
     private func detail(on: Bool) -> Text {
         let number = player.num.map { "#\($0)  " } ?? ""
