@@ -102,6 +102,8 @@ export function trkStatMerge(list) {
   return out;
 }
 export const trkStatAll = games => trkStatMerge(games.map(trkStatG));
+/* c'è almeno un nostro possesso registrato passo per passo? Come trkStatAll(…).T.cov.tr > 0, ma senza calcolare tutto: si ferma alla prima partita che ne ha uno */
+export const trkAny = games => games.some(g => trkCover(g.points.concat(g.cur ? [g.cur] : [])).tr > 0);
 
 /* rapporti: sempre con denominatore esplicito; null se il denominatore è 0 (mai 0 % per «nessun dato») */
 export const trkPct = (a, b) => b > 0 ? a / b : null;      // frazione 0…1

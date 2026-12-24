@@ -10,7 +10,7 @@ import {stats} from './07-statistiche.js';
 import {OPEN} from './26-filtri.js';
 import {CHD} from './30-icone-navigazione.js';
 import {trkGeom, trkZoneLabels} from './33a-avanzata-campo.js';
-import {trkStatAll} from './27b-avanzata-statistiche.js';
+import {trkAny, trkStatAll} from './27b-avanzata-statistiche.js';
 import {TRK_EFFMIN, TRK_HF, TRK_HKA, TRK_HKF, TRK_HKD, TRK_HKP, TRK_HKL, trkCmp, trkHeat, trkHkFix, trkHkFor, trkPlay, trkSoft} from './27d-avanzata-analisi.js';
 import {TRK_EXP, TRK_EXPL} from './27g-avanzata-esporta.js';
 
@@ -210,16 +210,16 @@ export function anExpHtml() {
 }
 /* i file con i dati delle analisi stanno nella sezione «Esporta» (vedi expCard in 12-vista-statistiche.js); b come per anMapsHtml; '' se non c'è nessun possesso tracciato */
 export function anExpSection(b) {
-  if (!b || !trkStatAll((b.gm || [b]).filter(g => g.points.length || g.cur)).T.cov.tr) return '';
+  if (!b || !trkAny(b.gm || [b])) return '';
   return `<div class="mt12"><b>Dati per analisi (Excel, JSON)</b></div>${anExpHtml()}`;
 }
 /* mappe e sequenze: servono i passaggi registrati */
 export function anMapsHtml(b) {
-  const gl = (b.gm || [b]).filter(g => g.points.length || g.cur), R = trkStatAll(gl);
-  if (!R.T.cov.tr) return '';
-  const rows = stats(b), single = !b.gm && S.gid && b.id === S.gid;
+  const gl = (b.gm || [b]).filter(g => g.points.length || g.cur);
+  if (!trkAny(gl)) return '';
+  const single = !b.gm && S.gid && b.id === S.gid;
   return `<h2 class="advh">🗺 Analisi sul campo</h2>
-  <div class="card swc">${aHd('anhm', '🔥 Heat map')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, R.P, rows)}</div>` : ''}</div>
+  <div class="card swc">${aHd('anhm', '🔥 Heat map')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, trkStatAll(gl).P, stats(b))}</div>` : ''}</div>
   ${single ? `<div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${anPlayHtml(b)}</div>` : ''}</div>` : ''}`;
 }
 /* confronto fra giocatori: funziona con ogni partita (i tocchi compaiono solo dove ci sono passaggi registrati) */

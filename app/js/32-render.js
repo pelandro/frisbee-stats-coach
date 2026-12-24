@@ -20,7 +20,7 @@ import {ICN, iconize} from './30-icone-navigazione.js';
 import {animUi, gelMove, haptic, numFx, RM} from './31-effetti.js';
 import {lookCard, saveCard, svAlerts} from './34-persistenza-cloud.js';
 import {SV} from './02a-archivio-base.js';
-import {toast} from './21-avvisi.js';
+import {toast, toastFit} from './21-avvisi.js';
 import {sheetHtml} from './36a-archivio-pannelli.js';
 import {editHtml, playerHtml} from './37-vista-modifica.js';
 export const typing=()=>{const ae=document.activeElement;return !!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='file'&&ae.closest&&ae.closest('#app'))};
@@ -78,7 +78,7 @@ export function render(){
  if(md&&ob&&pk===UI.PKEY)md.querySelectorAll('.sheet .row>b').forEach((b,i)=>{if(ob[i]!=null&&ob[i]!==b.textContent)numFx(b,+ob[i],+b.textContent)});
  UI.MODAL=!!md;UI.PKEY=pk;focusSync(md,om);swRestore();if(!md)focusBack(app,fk);
  if(UI.NAV){app.classList.remove('push','pop','fade','enter','rise');void app.offsetWidth;if(UI.NAV!=='vt')app.classList.add(UI.NAV);app.classList.add('enter');if(UI.NAV==='fade')app.classList.add('rise');UI.NAV=null;UI.ENTNEW=true;clearTimeout(UI.ENT);UI.ENT=setTimeout(()=>app.classList.remove('enter','rise'),500)}else app.classList.remove('enter','rise');
- iconize(app);
+ iconize(app);toastFit();
  animUi(app,g);
  if(UI.XPD)UI.XPD=null;
  if(UI.LVDIR){const d=UI.LVDIR;UI.LVDIR=0;const lb=app.querySelector('.lvb');if(lb&&!RM())lb.animate([{opacity:0,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}   /* nell'Analisi la sezione nuova arriva dal lato verso cui si è scelta */

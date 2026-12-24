@@ -112,3 +112,39 @@ test('numero di timeout per squadra: si cambia dalla partita, anche con la meta 
   for (let i = 0; i < 6; i++) await h.act('gtmax', '-'); assert.equal((await G(h)).tmax, 0);
   for (let i = 0; i < 12; i++) await h.act('gtmax', '+'); assert.equal((await G(h)).tmax, 9);
 });
+
+test('meta scartata (fine partita e «Riapri») o eliminata: nella meta nuova «Annulla» toglie l\'ultima azione, non il vecchio timeout', APP_ONLY, async () => {
+  for (const via of ['fine', 'elimina']) {
+    const { h, ids } = await game();
+    await h.act('to'); await h.act('popt', 'tk:l'); await h.act('pick', ids[0]); await h.act('def'); await h.act('pick', ids[1]);
+    await h.act('goal'); await h.act('pick', ids[0]); await h.act('pick', ids[1]);                                    // 1–0: la partita si può terminare
+    await start(h, ids); await h.act('tmo', 'us');                                                                     // timeout a meta iniziata, senza eventi (e = 0)
+    if (via === 'fine') { await h.act('endg'); await h.tick(400); await h.act('cfmgo'); await h.act('reopen'); await h.tick(400); await h.act('cfmgo'); }
+    else { await h.act('ed', undefined, { i: 1 }); await h.act('epdel'); await h.tick(400); await h.act('cfmgo'); }
+    let g = await G(h); assert.equal(g.cur, null, via); assert.equal(g.tos.length, 1); assert.ok(!g.tend, via);
+    if (g.sel.length === 7) await h.act('start'); else await start(h, ids);                                            // la linea scelta per la meta scartata è ancora pronta
+    assert.ok((await G(h)).cur, via);
+    await h.act('undo'); g = await G(h);
+    assert.equal(g.tos.length, 1, via + ': il timeout chiamato prima resta'); assert.equal(g.cur, null, via + ': è l\'inizio della meta a essere annullato');
+  }
+});
+
+test('evento eliminato e ripristinato dall\'avviso: anche il timeout chiamato dopo torna al suo posto', APP_ONLY, async () => {
+  const { h, ids: [a, b] } = await game();
+  await h.act('to'); await h.act('popt', 'tk:l'); await h.act('pick', a); await h.act('def'); await h.act('pick', b); await h.act('tmo', 'us');
+  const prima = plain(await G(h)); assert.equal(prima.tos[0].e, 2);
+  await h.act('ed', undefined, { i: 0 }); await h.act('edel', undefined, { i: 0 }); assert.equal((await G(h)).tos[0].e, 1);
+  await h.act('tundo'); assert.deepEqual(plain(await G(h)), prima);
+  // meta chiusa: togliendo un evento il timeout segue, così se la meta riprende «Annulla» lo trova
+  await h.act('edx'); await h.act('goal'); await h.act('pick', a); await h.act('pick', b); assert.equal((await G(h)).points.length, 1);
+  await h.act('ed', undefined, { i: 0 }); await h.act('edel', undefined, { i: 0 }); await h.act('edx');
+  assert.equal((await G(h)).tos[0].e, 1); await h.act('undo'); await h.act('undo');
+  const g = await G(h); assert.equal(g.tos.length, 0, 'prima si toglie il timeout'); assert.equal(g.cur.events.length, 1, 'l\'evento resta');
+});
+
+test('partita già salvata con un timeout rimasto legato a una meta scartata: alla riapertura «Annulla» funziona', APP_ONLY, async () => {
+  const { h, ids } = await game(); await h.act('goal'); await h.act('pick', ids[0]); await h.act('pick', ids[1]);
+  const s = JSON.parse(JSON.stringify(await h.state())); s.games[0].tos = [{ team: 'us', pt: 0, h: 1, e: 0 }, { team: 'them', pt: 1, h: 1, e: 0 }];
+  const k = await createEngine({ seed: s }), g = (await k.state()).games[0];
+  assert.deepEqual(JSON.parse(JSON.stringify(g.tos.map(x => x.e))), [0, -1], 'si corregge solo quello della meta che non c\'è più');
+});

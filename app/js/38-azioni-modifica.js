@@ -37,7 +37,7 @@ export function act2(b){
   else if(p&&a==='etyp'){p.type=v;if(UI.ED===0){g.first=v;retype(g)}}
   else if(p&&a==='ezone')p.z=(v==='z');
   else if(p&&a==='epl'){if(p.players.includes(v)){p.players=p.players.filter(x=>x!==v);if(p===g.cur)p.field=p.field.filter(x=>x!==v)}else{p.players.push(v);if(p===g.cur&&p.field.length<(g.maxp||5))p.field.push(v)}}
-  else if(p&&a==='edel'){const e=p.events[i];if(e&&!(isEnd(p)&&i===p.events.length-1)){const ps=JSON.stringify(p),nm0=EVN[e.t]||['Evento',0];if(e.t==='inj'&&p===g.cur){p.field=p.field.map(x=>x===e.i?e.o:x);if(e.n)p.players=p.players.filter(x=>x!==e.i)}p.events.splice(i,1);if(p===g.cur)g.tos.forEach(x=>{if(x.pt===g.points.length&&x.e>i)x.e--});trkShift(p,i,-1);haptic(1);toast(nm0[0]+(nm0[1]?' eliminata':' eliminato'),{undo:()=>{const o=JSON.parse(ps);Object.keys(p).forEach(k=>delete p[k]);Object.assign(p,o)}})}}
+  else if(p&&a==='edel'){const e=p.events[i];if(e&&!(isEnd(p)&&i===p.events.length-1)){const ps=JSON.stringify(p),nm0=EVN[e.t]||['Evento',0];if(e.t==='inj'&&p===g.cur){p.field=p.field.map(x=>x===e.i?e.o:x);if(e.n)p.players=p.players.filter(x=>x!==e.i)}const tl=g.tos.filter(x=>x.pt===UI.ED&&x.e>i);p.events.splice(i,1);tl.forEach(x=>{x.e--});trkShift(p,i,-1);haptic(1);toast(nm0[0]+(nm0[1]?' eliminata':' eliminato'),{undo:()=>{const o=JSON.parse(ps);Object.keys(p).forEach(k=>delete p[k]);Object.assign(p,o);tl.forEach(x=>{x.e++})}})}}
   else if(p&&a==='eup'){if(i>0){const t=p.events[i-1];p.events[i-1]=p.events[i];p.events[i]=t}}
   else if(p&&a==='edown'){const lim=isEnd(p)?p.events.length-2:p.events.length-1;if(i<lim){const t=p.events[i+1];p.events[i+1]=p.events[i];p.events[i]=t}}
   else if(p&&a==='eedit')UI.P=editPicker(p.events[i],UI.ED,i);

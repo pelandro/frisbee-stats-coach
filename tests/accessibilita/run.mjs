@@ -230,6 +230,29 @@ console.log('▸ Mappa di calore: frecce degli errori di lancio');
     ok(`Mappa di calore «${hk}»: gli errori di lancio sono frecce arancioni (${r.n})`, r.n > 0 && r.colori.length === 1 && r.colori[0] === 'rgb(255, 149, 0)', JSON.stringify(r));
     ok(`Mappa di calore «${hk}»: la punta della freccia dell'errore di lancio è arancione, le altre restano bianche`, r.punte.length === 1 && r.punte[0] === 'url(#fao)' && r.fao === 'rgb(255, 149, 0)' && r.fah === 'rgb(255, 255, 255)', JSON.stringify(r)); }
   await h.close(); }
+console.log('▸ Avviso in alto: non copre i tasti, segue la pagina, si chiude con un tocco');
+{ const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g, gLive], teams: [team] }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 }), p = h.page;
+  const covers = () => p.evaluate(() => { const t = document.getElementById('toast').getBoundingClientRect(); return [...document.querySelectorAll('#app button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.bottom > t.top && r.top < t.bottom && r.right > t.left && r.left < t.right; }).map(e => e.innerText.trim().slice(0, 20)); });
+  await h.act('opg', gLive.id); await h.tick(400);
+  await p.evaluate(() => toast('Meta subita · 1–1', { undo() { return null; }, label: 'Correggi' })); await h.tick(500);
+  await h.act('ed', undefined, { i: 0 }); await p.evaluate(() => scrollTo(0, 0)); await h.tick(500);
+  const c = await covers(); ok('nella modifica di una meta l\'avviso con il tasto non copre nessun comando («Fatto» resta libero)', c.length === 0, c.join(' · '));
+  const shown = () => p.evaluate(() => document.getElementById('toast').classList.contains('in'));
+  ok('…ed è ancora visibile', await shown());
+  await p.locator('#toast .tt').click(); await h.tick(400);
+  ok('un tocco sul testo dell\'avviso lo chiude', !(await shown()));
+  await h.close(); }
+console.log('▸ Aree di tocco: almeno 44 punti in altezza anche per i comandi secondari');
+{ const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g], teams: [team] }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
+  // altezza che risponde davvero al tocco, misurata punto per punto dal centro del comando
+  const low = sel => h.page.evaluate(sel => [...document.querySelectorAll(sel)].map(e => { e.scrollIntoView({ block: 'center', inline: 'center' }); const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const own = y => { const q = document.elementFromPoint(x, y); return !!q && (q === e || e.contains(q)); }, run = d => { let k = 0; while (k < 40 && own(y + d * (k + .5))) k += .5; return k; };
+    return [e.innerText.trim() || e.getAttribute('aria-label'), run(-1) + run(1)]; }), sel);
+  const check = async (name, sel) => { const L = await low(sel), B = L.filter(x => x[1] < 43); ok(`${name} (${L.length})`, L.length > 0 && !B.length, B.slice(0, 4).join(' · ')); };
+  await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.tick(400); await check('sezioni dell\'analisi', '[data-a=lvs]');
+  await h.act('lv', 'd'); await h.tick(400); await check('scorciatoie di Dettagli', '[data-a=go]'); await check('intestazioni che ordinano la tabella', 'table.ptab [data-a=sort]'); await check('nomi nella tabella', 'table.ptab [data-a=pl]');
+  await h.act('back'); await h.act('tab', 'team'); await h.act('edm'); await h.tick(400); await check('foto dei giocatori', '[data-a=pimgt]'); await check('ruolo, linea e genere', '.rost .seg2 button');
+  await h.close(); }
 await shutdown();
 console.log(bad ? `\n✗ ${bad} controllo/i su ${n} falliti` : `\n✓ Accessibilità: ${n} controlli superati`);
 process.exit(bad ? 1 : 0);

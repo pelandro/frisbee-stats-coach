@@ -112,6 +112,13 @@ test('somma fra partite: statistiche(partita A + partita B) = somma dei contator
   assert.deepEqual(S.trkStatMerge([]).T.cov, { pt: 0, pk: 0, poss: 0, tr: 0, gm: 0, gk: 0 });
 });
 
+test('trkAny (c\'è almeno un possesso registrato passo per passo) dice sempre la stessa cosa delle statistiche complete, anche con la meta in corso', { skip: process.env.APP_TARGET === 'app' ? false : 'solo app' }, () => {
+  const bare = Object.assign({}, G1, { points: G1.points.map(p => Object.assign({}, p, { events: p.events.filter(e => e.t !== 'ps'), trk: undefined, rz: 0 })) });
+  const live = Object.assign({}, G1, { points: [], cur: G1.points[0] }), empty = Object.assign({}, G1, { points: [], cur: null });
+  for (const L of [[], [G1], [bare], [bare, G1], [live], [empty], [empty, live]]) assert.equal(S.trkAny(L), S.trkStatAll(L).T.cov.tr > 0);
+  assert.equal(S.trkAny([G1]), true); assert.equal(S.trkAny([empty]), false);
+});
+
 test('soglia huck e misure del campo: stessi dati, altre misure → altre distanze e altri huck; il resto non cambia', () => {
   const base = S.trkStatG(G1).T, hk50 = S.trkStatG(Object.assign({}, G1, { hk: 50 })).T, corto = S.trkStatG(Object.assign({}, G1, { fld: { L: 60, W: 37, Z: 12 } })).T;
   assert.equal(base.hn, 1); assert.equal(hk50.hn, 0); assert.equal(hk50.lt, base.lt);          // con soglia 50 m il lancio da 40 m non è un huck

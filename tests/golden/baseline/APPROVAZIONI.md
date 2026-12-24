@@ -3366,3 +3366,28 @@
 **Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
 - istantanee cambiate o nuove: 8/15
 - 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8
+
+## 2026-12-24 · s13-cambio-modalita
+**Motivo:** Righe delle tabelle alte 44-45 punti: cambia solo la posizione di scorrimento
+- istantanee cambiate o nuove: 1/16
+- 16_statistiche-avanzate
+
+## 2026-12-24 · s1-base
+**Motivo:** Righe delle tabelle alte 44-45 punti: cambia solo la posizione di scorrimento
+- istantanee cambiate o nuove: 4/41
+- 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half
+
+## 2026-12-24 · s3-eventi-squadre-generali
+**Motivo:** Righe delle tabelle alte 44-45 punti: cambia solo la posizione di scorrimento
+- istantanee cambiate o nuove: 1/67
+- 46_generali-avanzate
+
+## 2026-12-24 · s12-avanzata
+**Motivo:** Righe delle tabelle alte 44-45 punti: cambia solo la posizione di scorrimento
+- istantanee cambiate o nuove: 2/70
+- 58_statistiche-avanzate, 59_statistiche-avanzate-legenda
+
+## 2026-12-24 · s2-mixed-live
+**Motivo:** Righe delle tabelle alte 44-45 punti: cambia solo la posizione di scorrimento
+- istantanee cambiate o nuove: 25/86
+- 61_stat-avanzate, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_stat-linee-aperte, 72_stat-linee-terzetti, 73_vai-ai-recap, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta

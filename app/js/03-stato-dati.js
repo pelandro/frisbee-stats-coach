@@ -18,6 +18,7 @@ export function windNorm(w){if(!windOk(w))return null;const o={s:Math.round(w.s)
 function normG(g){if(!g||typeof g!=='object'||!g.id)return null;
  g.roster=Array.isArray(g.roster)?g.roster.filter(p=>p&&p.id):[];g.points=(Array.isArray(g.points)?g.points:[]).filter(p=>p&&typeof p==='object').map(normP);
  g.cur=g.cur&&typeof g.cur==='object'?normP(g.cur):null;g.tos=Array.isArray(g.tos)?g.tos.filter(x=>x&&(x.team==='us'||x.team==='them')&&typeof x.pt==='number'):[];
+ if(!g.cur)g.tos.forEach(x=>{if(x.pt>=g.points.length&&x.e>=0)x.e=-1});   /* timeout rimasti legati a una meta scartata (partite salvate prima della correzione, copie importate): vedi tmoFree in 06 */
  g.sel=Array.isArray(g.sel)?g.sel.filter(id=>g.roster.some(p=>p.id===id)):[];if(g.tmax==null||isNaN(+g.tmax))g.tmax=2;if(!g.name)g.name='Partita';
  if(g.half!=null&&(typeof g.half!=='number'||g.half<1))g.half=null;
  if(g.wind!=null){const w=windNorm(g.wind);if(w)g.wind=w;else delete g.wind}return trkNormG(g)}

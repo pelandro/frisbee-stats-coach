@@ -293,16 +293,16 @@ const M = [
   ["esporta: nome del file con accenti", "js/33c-analisi-azioni.js", ".normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')", ""],
   ["compresso: il carattere di base non evita i caratteri di controllo","js/02c-archivio-compresso.js","const ZOFF = 32,","const ZOFF = 0,"],
   ["compresso: 16 bit per carattere invece di 15","js/02c-archivio-compresso.js","ZBITS = 15,","ZBITS = 16,"],
-  ["compresso: tetto sul testo da comprimere ignorato","js/02c-archivio-compresso.js","if (b.length > ZMAXIN) return null;",""],
+  ["compresso: tetto sul testo da comprimere ignorato","js/02c-archivio-compresso.js","if (N > ZMAXIN) return null;",""],
   ["compresso: la fine non viene scritta","js/02c-archivio-compresso.js","  emit(256);\n  if (nb > 0)","  if (nb > 0)"],
-  ["compresso: l'ultimo carattere parziale non viene scritto","js/02c-archivio-compresso.js","if (nb > 0) out.push(String.fromCharCode(ZOFF + Math.floor(acc * 2 ** (ZBITS - nb))));",""],
-  ["compresso: l'ultima frase non viene scritta","js/02c-archivio-compresso.js","    emit(w);\n  }\n  emit(256);","  }\n  emit(256);"],
+  ["compresso: l'ultimo carattere parziale non viene scritto","js/02c-archivio-compresso.js","if (nb > 0) out.push(ZOFF + (acc << (ZBITS - nb)));",""],
+  ["compresso: l'ultima frase non viene scritta","js/02c-archivio-compresso.js","    emit(p);\n  }\n  emit(256);","  }\n  emit(256);"],
   ["compresso: la frase appena creata non si riconosce","js/02c-archivio-compresso.js","else if (idx === starts.length && prevS >= 0)","else if (idx > starts.length && prevS >= 0)"],
   ["compresso: la nuova frase è più corta di uno","js/02c-archivio-compresso.js","lens.push(prevL + 1);","lens.push(prevL);"],
   ["compresso: la nuova frase parte dal posto sbagliato","js/02c-archivio-compresso.js","starts.push(prevS);","starts.push(s);"],
   ["compresso: tetto sull'uscita ignorato","js/02c-archivio-compresso.js","if (m > ZMAXIN) throw new Error('troppo lungo');",""],
   ["compresso: tetto sull'uscita sbagliato di uno","js/02c-archivio-compresso.js","if (m > ZMAXIN) throw new Error('troppo lungo');","if (m >= ZMAXIN) throw new Error('troppo lungo');"],
-  ["compresso: tetto sull'ingresso sbagliato di uno","js/02c-archivio-compresso.js","if (b.length > ZMAXIN) return null;","if (b.length >= ZMAXIN) return null;"],
+  ["compresso: tetto sull'ingresso sbagliato di uno","js/02c-archivio-compresso.js","if (N > ZMAXIN) return null;","if (N >= ZMAXIN) return null;"],
   ["compresso: un carattere fuori intervallo viene accettato","js/02c-archivio-compresso.js","if (c < 0 || c >= ZBASE) return -2;",""],
   ["compresso: la fine anticipata non si segnala","js/02c-archivio-compresso.js","if (pos >= N) return -1;","if (pos >= N) return 256;"],
   ["compresso: un codice mai definito viene accettato","js/02c-archivio-compresso.js","        else return null;\n      }","        else { l = 1; ensure(len + 1); out[len] = 63; s = len; len++; }\n      }"],
@@ -367,7 +367,13 @@ const M = [
   ['revisione: le copie di un archivio grande si preparano di continuo', 'js/02b-archivio-copie.js', 'Math.min(15000,40*(ARCH.ms||0))', '0'],
   ['revisione: un ripristino senza spazio non lo dice', 'js/36a-archivio-pannelli.js', "catch(e){return 'space'}", 'catch(e){}'],
   ['revisione: un ripristino non arriva agli altri dispositivi', 'js/36a-archivio-pannelli.js', 'restamp(was)}', '}'],
-  ['revisione: due schede aperte si coprono a vicenda', 'js/02a-archivio-base.js', 'if(other!=null&&PAGE.meet(other)===false)return false', '']
+  ['revisione: due schede aperte si coprono a vicenda', 'js/02a-archivio-base.js', 'if(other!=null&&PAGE.meet(other)===false)return false', ''],
+  ['revisione: dopo una meta scartata «Annulla» toglie il vecchio timeout', 'js/15-conferme-selettori.js', 'if(g.cur){g.cur=null;tmoFree(g,g.points.length)}', 'g.cur=null;'],
+  ['revisione: dopo una meta in corso eliminata «Annulla» toglie il vecchio timeout', 'js/15-conferme-selettori.js', 'const n=v;tmoFree(g,n);', 'const n=v;'],
+  ['revisione: un evento ripristinato non rimette a posto il timeout', 'js/38-azioni-modifica.js', 'tl.forEach(x=>{x.e++})', ''],
+  ['revisione: timeout orfani nelle partite già salvate', 'js/03-stato-dati.js', 'if(!g.cur)g.tos.forEach(x=>{if(x.pt>=g.points.length&&x.e>=0)x.e=-1});', ''],
+  ['revisione: trkAny ignora la meta in corso', 'js/27b-avanzata-statistiche.js', 'g.points.concat(g.cur ? [g.cur] : [])).tr > 0', 'g.points).tr > 0'],
+  ['compresso: il formato cambia', 'js/02c-archivio-compresso.js', 'while (256 + n >= lim)', 'while (257 + n >= lim)']
 ];
 // Prova di controllo: l'app non modificata deve passare, altrimenti i risultati non valgono.
 const ALL = fs.readdirSync(path.join(ROOT, 'tests/unit')).filter(f => f.endsWith('.test.mjs')).map(f => 'tests/unit/' + f);

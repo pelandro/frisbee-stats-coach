@@ -43,3 +43,4 @@ All'avvio l'app chiedeva al servizio notifiche di iOS, sul filo principale, di t
 
 ## Revisione rigorosa (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
 Corretti nell'app: legenda «Hold/Break» con i colori, testi a capo, mappe di calore nel riassunto, sezione scelta sempre visibile nelle righe che scorrono, aree di tocco da 44 punti, file illeggibile che ferma l'avvio (`UnreadableFile`), conto del timeout che si chiude con «Annulla» o alla ripresa, copie automatiche più leggere con archivi grandi. Dettagli in `docs/REGISTRO-PASSI.md`.
+Poi: nei fogli larghi dell'iPad i nomi stanno su tre colonne (così «Annulla» si vede senza scorrere); un tocco sull'avviso in alto lo chiude; «Annulla» corretto dopo una meta scartata con un timeout.

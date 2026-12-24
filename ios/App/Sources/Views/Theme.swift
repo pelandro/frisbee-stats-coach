@@ -137,6 +137,7 @@ private struct ReducedEffectsKey: EnvironmentKey { static let defaultValue = fal
 /// Quanto è annidata una superficie: 0 sulla pagina, 1 dentro un riquadro.
 private struct DepthKey: EnvironmentKey { static let defaultValue = 0 }
 private struct InSheetKey: EnvironmentKey { static let defaultValue = false }
+private struct WideSheetKey: EnvironmentKey { static let defaultValue = false }
 /// Porta la pagina a una sezione (le scorciatoie «Squadra · Giocatori · Linee…»).
 private struct JumpKey: EnvironmentKey { static let defaultValue: (String) -> Void = { _ in } }
 /// Il titolo che la pagina mostra da sé (iPad); nullo quando sta nella barra di iOS.
@@ -158,6 +159,11 @@ extension EnvironmentValues {
     var inSheet: Bool {
         get { self[InSheetKey.self] }
         set { self[InSheetKey.self] = newValue }
+    }
+    /// foglio largo (iPad): i nomi stanno su tre colonne
+    var wideSheet: Bool {
+        get { self[WideSheetKey.self] }
+        set { self[WideSheetKey.self] = newValue }
     }
     var pageTitle: String? {
         get { self[PageTitleKey.self] }

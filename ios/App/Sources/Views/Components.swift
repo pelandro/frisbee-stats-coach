@@ -502,6 +502,7 @@ struct ToastView: View {
         .padding(.horizontal, 18)
         .padding(.vertical, 13)
         .floatingGlass(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .onTapGesture { model.hideToast() }   // un tocco lo chiude: ciò che copre torna subito raggiungibile
         .padding(.horizontal, 16)
         .transition(.move(edge: .top).combined(with: .opacity))
     }

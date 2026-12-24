@@ -24,6 +24,8 @@ export const selType=g=>g.ov||startType(g);
 export function endCheck(g){if(isEnd(g.cur)){g.cur.t1=Date.now();g.points.push(g.cur);g.cur=null;g.sel=[];const[u,t]=score(g);if(g.half==null&&Math.max(u,t)>=halfAt(g))g.half=g.points.length}}
 /* timeout chiamato DOPO l'ultima azione registrata: x.e = quanti eventi aveva la meta in quel momento (−1 = meta non ancora iniziata). È l'ultima cosa fatta, quindi «Annulla» toglie quello. −1 se non c'è (o se è di una versione che non lo segnava) */
 export const lastTmo=g=>{const n=g.cur?g.cur.events.length:-1;for(let i=g.tos.length-1;i>=0;i--)if(g.tos[i].pt===g.points.length&&g.tos[i].e===n)return i;return -1};
+/* la meta numero pt sparisce (scartata terminando la partita, o eliminata): i timeout chiamati mentre si giocava valgono ancora, ma non stanno più «dopo l'evento n» di una meta che non c'è. Senza, nella meta nuova «Annulla» avrebbe tolto il vecchio timeout al posto dell'ultima azione */
+export const tmoFree=(g,pt)=>g.tos.forEach(x=>{if(x.pt===pt&&x.e>=0)x.e=-1});
 export const canUndo=g=>!!g.cur||g.points.length>0||lastTmo(g)>=0;
 export function undoLabel(g){const tm=lastTmo(g);if(tm>=0)return 'Timeout '+(g.tos[tm].team==='us'?'nostro':'loro')+' annullato';const L={goal:'Goal annullato',to:'Turnover annullato',def:'Difesa annullata',pull:'Pull annullato',inj:'Cambio per infortunio annullato',opp:'Errore avversario annullato',them:'Meta subita annullata',ps:'Passaggio annullato'};
  if(g.cur){const e=last(g.cur);return e?L[e.t]||'Azione annullata':'Inizio meta annullato: puoi cambiare la linea'}

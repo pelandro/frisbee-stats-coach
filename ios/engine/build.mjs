@@ -17,9 +17,18 @@ const shim = {
   }
 };
 
-export async function bundle() {
+/* un'altra copia dell'app al posto di app/ (solo per le prove: tools/mutation-check-app.mjs ci mette un difetto alla volta) */
+const APP = path.join(HERE, '../../app') + path.sep;
+const from = dir => ({
+  name: 'from',
+  setup(b) {
+    b.onResolve({ filter: /\.js$/ }, a => { const f = path.resolve(a.resolveDir, a.path); return f.startsWith(APP) ? { path: path.join(dir, f.slice(APP.length)) } : undefined; });
+  }
+});
+
+export async function bundle({ app = null } = {}) {
   const r = await esbuild.build({
-    entryPoints: [path.join(HERE, 'src/index.js')], bundle: true, format: 'iife', target: 'es2020', write: false, plugins: [shim],
+    entryPoints: [path.join(HERE, 'src/index.js')], bundle: true, format: 'iife', target: 'es2020', write: false, plugins: app ? [shim, from(path.resolve(app))] : [shim],
     charset: 'utf8', legalComments: 'none', minifyWhitespace: true, minifySyntax: false, minifyIdentifiers: false, absWorkingDir: HERE,
     banner: { js: '/* FILE GENERATO da ios/engine/build.mjs: non modificare a mano (i sorgenti sono app/js e ios/engine/src). */' }
   });

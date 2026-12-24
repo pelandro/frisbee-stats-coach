@@ -117,6 +117,7 @@ button.li:focus-visible,button.pinl:focus-visible{outline:2px solid var(--ac);ou
 .stx:focus-visible{outline:none}.stx:focus-visible::after{outline:2px solid var(--ac);outline-offset:-2px;border-radius:inherit}
 .gc,.pr,th.thc:not(:first-child){position:relative}
 th.thc{min-width:24px}   /* la cella è l'area di tocco dell'ordinamento (.stx::after): almeno 24 px anche per le colonne ⭐ e 💀 */
+#app table.ptab th{height:44px}#app table.ptab td.pname{height:45px}   /* intestazioni (ordina) e nomi (apri la scheda): alti quanto un dito */
 .gcb{display:inline;font-weight:inherit}
 .tdb{display:inline;font-weight:inherit;text-transform:inherit;letter-spacing:inherit}
 td.pname .tdb{color:var(--ac);font-weight:700;text-align:left}
@@ -147,6 +148,11 @@ h2.fh{display:flex;align-items:center;margin-bottom:0}h2.fh .fhb{flex:1;width:au
 
 /* area di tocco: almeno 44 px in altezza anche per i comandi disegnati più bassi (il disegno non cambia) */
 [data-a=edm],[data-a=nfx]{position:relative}
+/* voci a scorrimento e righe che si aprono: 32 px disegnati, 44 da toccare (il bordo toglieva 2 px) */
+.secx .chip::after{top:-7px;bottom:-7px}
+.card .stp button::after,.lgb::after{top:-7px;bottom:-7px}
+.edmb{z-index:1}   /* la riga sotto le copriva l'area di tocco */
+.pav2{position:relative;overflow:visible}.pav2 img{border-radius:50%}.pav2::after{content:"";position:absolute;inset:-3px;border-radius:50%}
 [data-a=edm]::after,[data-a=nfx]::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
 .lvX .xs,.nxt button[data-a=undo]{min-height:44px}
 .secx{padding-top:7px;padding-bottom:7px}

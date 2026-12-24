@@ -37,6 +37,16 @@ test('compressore: l\'uscita usa solo caratteri validi (32…32799), è sempre u
   assert.equal(Z.zEnc('x'.repeat(Z.ZMAXIN + 1)), null);                                                         // troppo lungo: non si comprime (chi chiama tiene il testo in chiaro)
 });
 
+test('compressore: il risultato è, carattere per carattere, quello del formato di sempre (riscritto qui in modo semplice): gli archivi già salvati restano uguali', () => {
+  const ref = s => { const b = new TextEncoder().encode(s), codes = [], d = new Map(); let next = 257, w = b[0];
+    for (let k = 1; k < b.length; k++) { const key = w + ',' + b[k]; if (d.has(key)) w = d.get(key); else { codes.push(w); d.set(key, next++); w = b[k]; } }
+    if (b.length) codes.push(w); codes.push(256);
+    const bit = codes.map((c, n) => c.toString(2).padStart(Math.max(9, (256 + n).toString(2).length), '0')).join('');
+    return bit.match(/.{1,15}/g).map(x => String.fromCharCode(32 + parseInt(x.padEnd(15, '0'), 2))).join(''); };
+  for (let i = 0; i < 400; i++) { const n = i < 40 ? i : Math.floor(rnd() * (i % 20 === 0 ? 30000 : 600)), al = [2, 4, 12, 95, 60000][i % 5]; let s = ''; for (let k = 0; k < n; k++) s += String.fromCharCode(32 + Math.floor(rnd() * al) % 55000); assert.equal(Z.zEnc(s), ref(s), 'testo ' + i); }
+  const g = genGame({ id: 'g1', name: 'vs Prova', roster: makeRoster(20), seed: 5, nPoints: 27 }), j = JSON.stringify(toAvanzata(g, { seed: 2, full: true })); assert.equal(Z.zEnc(j), ref(j));
+});
+
 test('compressore: testi rovinati (a caso, troncati, con un carattere cambiato, di tipo sbagliato) non lanciano mai eccezioni e non restituiscono mai il testo vero', () => {
   const s = JSON.stringify(Array.from({ length: 80 }, (_, i) => ({ t: 'ps', r: 'p' + (i % 9), c: 'cd' + i }))), z = Z.zEnc(s);
   for (const bad of [undefined, null, 12, {}, [], '', ' ', 'x', '\u0000\u0001', 'é'.repeat(50)]) assert.doesNotThrow(() => Z.zDec(bad));

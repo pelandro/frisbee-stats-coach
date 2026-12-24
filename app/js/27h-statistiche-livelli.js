@@ -15,7 +15,7 @@ import {cfHtml} from './19a-confronto.js';
 import {cmpHtml, cvDen, genCard, locData, locHtml} from './27-statistiche-avanzate.js';
 import {anCmpHtml} from './27e-avanzata-vista-analisi.js';
 import {trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
-import {trkStatAll} from './27b-avanzata-statistiche.js';
+import {trkAny} from './27b-avanzata-statistiche.js';
 import {briefHtml, saidDiff} from './27i-in-breve.js';
 import {CHD} from './30-icone-navigazione.js';
 
@@ -23,7 +23,7 @@ export const LOW = 5;   /* sotto questo numero di mete il confronto uomo/zona po
 export const LV_NAMES = [['r', 'Riepilogo'], ['a', 'Analisi'], ['d', 'Dettagli']];
 export const AN_SECS = [['at', 'Attacco'], ['di', 'Difesa'], ['gi', 'Giocatori'], ['zo', 'Zona'], ['to', 'Turnover'], ['pa', 'Passaggi'], ['cf', 'Confronto']];
 /* Passaggi e confronto giocatori esistono solo con possessi registrati in modo avanzato: nelle partite semplici le due voci non compaiono (in Mixed «Giocatori» resta per il confronto uomini/donne) */
-const hasTrk = b => trkStatAll(b.gm || [b]).T.cov.tr > 0;
+const hasTrk = b => trkAny(b.gm || [b]);
 export const anSecs = b => { const t = hasTrk(b); return AN_SECS.filter(([k]) => k === 'pa' ? t : k === 'cf' ? !!b.gm && b.gm.filter(g => g.points.length).length > 1 : true); };   /* «Giocatori» c'è sempre: il confronto vale anche per le partite in semplice (goal, assist, difese, turnover) */
 const mete = n => n + (n === 1 ? ' meta' : ' mete');
 const cell = (a, b) => b ? a + '/' + b + ' (' + pct(a, b) + ')' : '–';

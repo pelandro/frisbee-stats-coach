@@ -305,6 +305,7 @@ private struct ModalView: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.fieldReducedEffects) private var reducedEffects
     @State private var height: CGFloat = 320
+    @State private var wide = false
     @State private var last: Modal?
 
     var body: some View {
@@ -316,6 +317,7 @@ private struct ModalView: View {
             }
         }
         .environment(\.inSheet, true)
+        .environment(\.wideSheet, wide)
         .tint(Palette.ac)
         .overlay(alignment: .top) {
             if model.view?.modal != nil, let toast = model.toast { ToastView(toast: toast).padding(.top, 14) }
@@ -335,12 +337,16 @@ private struct ModalView: View {
             }
             .padding(.horizontal, 18).padding(.top, 30).padding(.bottom, 14)
             .frame(maxWidth: 620).frame(maxWidth: .infinity)
-            .background(GeometryReader { proxy in Color.clear.preference(key: HeightKey.self, value: proxy.size.height) })
+            .background(GeometryReader { proxy in Color.clear.preference(key: ContentSizeKey.self, value: proxy.size) })
         }
         // il vetro del foglio lascia passare i colori di dietro: un velo li calma, i nomi si leggono meglio
         .background(Palette.bg.opacity(reducedEffects ? 1 : 0.62).ignoresSafeArea())
         .scrollDismissesKeyboard(.interactively)
-        .onPreferenceChange(HeightKey.self) { value in if value > 0 { height = value } }
+        .onPreferenceChange(ContentSizeKey.self) { size in
+            guard size.height > 0 else { return }
+            height = size.height
+            wide = size.width >= 500
+        }
         .presentationDetents([.height(height), .large])
         .presentationDragIndicator(.visible)
     }
@@ -394,7 +400,10 @@ private struct ModalView: View {
     }
 }
 
-private struct HeightKey: PreferenceKey {
-    static let defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+private struct ContentSizeKey: PreferenceKey {
+    static let defaultValue: CGSize = .zero
+    static func reduce(value: inout CGSize, nextValue: () -> CGSize) {
+        let next = nextValue()
+        value = CGSize(width: max(value.width, next.width), height: max(value.height, next.height))
+    }
 }

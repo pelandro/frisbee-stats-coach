@@ -4,7 +4,7 @@ import {esc} from './01-util.js';
 import {TM} from './03-stato-dati.js';
 import {allPts, byNum, evs, G, nm, poss} from './05-helper-partita.js';
 import {trkLoc} from './05a-avanzata-stato.js';
-import {endWhy, score} from './06-regole-partita.js';
+import {endWhy, score, tmoFree} from './06-regole-partita.js';
 import {helpHtml} from './13-aiuto.js';
 import {toast} from './21-avvisi.js';
 import {gOf} from './24-regole-mixed.js';
@@ -29,13 +29,13 @@ export function cfmOk(){const c=UI.CFM,g=S.gid?G():null;
  return c.k==='endg'?!!g&&!g.tend:c.k==='reopen'?!!g&&!!g.tend:c.k==='delg'?S.games.some(x=>x.id===c.id):c.k==='evdel'?S.events.some(x=>x.id===c.id):c.k==='del'?S.roster.some(x=>x.id===c.id):c.k==='tmdel'?!!TM(c.id):c.k==='epdel'?!!g&&UI.ED===c.id:false}
 export function cfmHtml(){const c=UI.CFM;return `<div class="modal" data-a="cfmx"><div class="sheet cfm" data-stop="1" role="alertdialog" aria-modal="true" aria-labelledby="sht" aria-describedby="cfmm"><h3 id="sht">${c.title}</h3><p class="cm" id="cfmm">${c.msg}</p>${c.warn?`<p class="cw">${svgI('warn')}<span>${c.warn}</span></p>`:''}<button class="big cfa ${c.danger?'dng':'ok'}" data-a="cfmgo">${c.label}</button><button class="big cfc" data-a="cfmx">Annulla</button></div></div>`}
 export function cfmRun(c){const g=S.gid?G():null,v=c.id;
- if(c.k==='endg'){if(g&&!g.tend&&!endWhy(g)){g.cur=null;g.tend=Date.now();if(!g.t0)g.t0=g.tend;UI.P=null;UI.ENDFX=true}}
+ if(c.k==='endg'){if(g&&!g.tend&&!endWhy(g)){if(g.cur){g.cur=null;tmoFree(g,g.points.length)}g.tend=Date.now();if(!g.t0)g.t0=g.tend;UI.P=null;UI.ENDFX=true}}
  else if(c.k==='reopen'){if(g&&g.tend){g.tend=null;haptic(1);toast('Partita riaperta')}}
  else if(c.k==='delg'){S.games=S.games.filter(x=>x.id!==v);S.exc=(S.exc||[]).filter(x=>x!==v);(S.dels=S.dels||[]).push(v);haptic(2);toast('Partita eliminata')}
  else if(c.k==='evdel'){S.events=S.events.filter(e=>e.id!==v);S.games.forEach(x=>{if(x.ev===v){x.ev=null;x.day=null}});S.evId=null;haptic(2);toast('Evento eliminato')}
  else if(c.k==='del'){S.roster=S.roster.filter(p=>p.id!==v);linesDrop(v);S.teams.forEach(t=>{t.mem=t.mem.filter(i=>i!==v);delete t.nums[v];if(t.ov)delete t.ov[v]});haptic(2);toast('Giocatore eliminato')}
  else if(c.k==='tmdel'){const t=TM(v);if(t){S.teams=S.teams.filter(x=>x.id!==t.id);S.games.forEach(g=>{if(g.team===t.id)g.team=null});S.events.forEach(e=>{if(e.team===t.id)delete e.team});if(S.tf===t.id)S.tf=null;S.tm=null;haptic(2);toast('Squadra eliminata')}}
- else if(c.k==='epdel'){if(g){const n=v;if(g.cur&&n===g.points.length)g.cur=null;else if(n<g.points.length){g.points.splice(n,1);g.tos.forEach(x=>{if(x.pt>n)x.pt--});if(g.half!=null&&g.half>n)g.half--;if(g.half!=null&&(g.half<1||g.half>g.points.length))g.half=null;retype(g)}UI.ED=null;haptic(2);toast('Meta eliminata')}}}
+ else if(c.k==='epdel'){if(g){const n=v;tmoFree(g,n);if(g.cur&&n===g.points.length)g.cur=null;else if(n<g.points.length){g.points.splice(n,1);g.tos.forEach(x=>{if(x.pt>n)x.pt--});if(g.half!=null&&g.half>n)g.half--;if(g.half!=null&&(g.half<1||g.half>g.points.length))g.half=null;retype(g)}UI.ED=null;haptic(2);toast('Meta eliminata')}}}
 /* fuoco: entra nel pannello (in una conferma su Annulla), resta dentro, torna al tasto di partenza */
 export function focusSync(md,om){
  if(md){if(!om)UI.FOCO=UI.LASTB;const sh=md.querySelector('.sheet');

@@ -9,7 +9,7 @@ export const T0 = Date.parse('2026-10-20T10:00:00+02:00');
 let code = null;
 
 export async function createEngine({ seed = null, seedRaw = null, seedLegacy = null, storageFails = false, sync = null, cloud = null, onFetch = null, onGeo = null, store: keptStore = null, clock = 10000, fixed = T0, idb = true } = {}) {
-  code = code || await bundle();
+  code = code || await bundle({ app: process.env.APP_DIR || null });
   const store = keptStore || new Map();
   if (seed) store.set('ult-stats2', JSON.stringify(seed));
   if (seedRaw != null) store.set('ult-stats2', seedRaw);

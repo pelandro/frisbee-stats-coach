@@ -125,6 +125,7 @@ struct TextView: View {
 // MARK: tasti
 
 struct ButtonsView: View {
+    @Environment(\.wideSheet) private var wideSheet
     @Environment(\.inSheet) private var inSheet
     @Environment(\.depth) private var depth
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -180,12 +181,13 @@ struct ButtonsView: View {
         }
     }
 
-    /// Nomi corti: tre o quattro per riga; nei fogli due, grandi, perché lì si sceglie in fretta.
+    /// Nomi corti: tre o quattro per riga; nei fogli due, grandi, perché lì si sceglie in fretta
+    /// (tre nei fogli larghi dell'iPad, così anche «Annulla» si vede senza scorrere).
     private var columns: Int {
         let longest = items.map { IconText.spoken($0.label).count }.max() ?? 0
         if items.count == 1 { return 1 }
         if sizeClass == .regular { return min(items.count, longest > 22 ? 2 : longest > 14 ? 3 : 5) }
-        if inSheet && depth == 0 { return 2 }
+        if inSheet && depth == 0 { return wideSheet && items.count > 4 && longest <= 18 ? 3 : 2 }
         return longest > 12 ? 2 : items.count >= 6 && longest <= 11 ? 3 : 2
     }
 }
