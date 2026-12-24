@@ -73,15 +73,20 @@ jobs:
         run: |
           set +e +o pipefail
           mkdir -p /tmp/shots
-          # ogni 15 secondi: l'app è viva? quanta CPU e memoria usa? se la CPU resta alta, che cosa sta eseguendo
-          ( n=0
-            while sleep 15; do
+          # ogni 5 secondi: l'app è viva? quanta CPU e memoria usa? Se il percorso resta fermo con l'app aperta si annota
+          # che cosa sta eseguendo; poi l'app si chiude, prima che blocchi tutta la macchina (è già successo: registro perso)
+          ( n=0; samples=0; still=0; size=0
+            while sleep 5; do
               n=$((n + 1)); line=$(ps -axo pid=,pcpu=,rss=,comm= | grep '/UltimateStats$' | head -1)
-              echo "$(date -u +%T) ${line:-assente}" >> /tmp/shots/stato-app.txt
+              now=$(wc -c < /tmp/shots/percorso.log 2>/dev/null || echo 0); now=$((now))
+              if [ "$now" = "$size" ]; then still=$((still + 5)); else still=0; size=$now; fi
+              echo "$(date -u +%T) fermo ${still}s ${line:-assente}" >> /tmp/shots/stato-app.txt
               set -- $line; [ -n "${1:-}" ] || continue
-              if [ "${2%%.*}" -ge 60 ] || [ $((n % 8)) = 0 ]; then
-                perl -e 'alarm shift; exec @ARGV' 12 sample "$1" 1 -mayDie -file "/tmp/shots/campione-$(printf %03d $n).txt" >/dev/null 2>&1
-                perl -e 'alarm shift; exec @ARGV' 8 xcrun simctl io "$DEVICE" screenshot --type=jpeg "/tmp/shots/vista-$(printf %03d $n).jpg" >/dev/null 2>&1
+              [ "$still" -ge 50 ] || [ "$3" -ge 1500000 ] || continue
+              samples=$((samples + 1))
+              perl -e 'alarm shift; exec @ARGV' 25 sample "$1" 1 -mayDie -file "/tmp/shots/campione-$samples.txt" >/dev/null 2>&1
+              if [ "$samples" -ge 3 ] || [ "$3" -ge 1500000 ]; then
+                echo "$(date -u +%T) app chiusa dal controllo" >> /tmp/shots/stato-app.txt; kill -9 "$1"; samples=0; still=0
               fi
             done ) >/dev/null 2>&1 &
           watcher=$!
@@ -102,6 +107,9 @@ jobs:
                         grep -E 'error:|XCTAssert|Test Case|TEST ' /tmp/shots/percorso.log | head -12
                         echo '--- ultime azioni'; grep -E 't = +[0-9.]+s' /tmp/shots/percorso.log | tail -30
                         echo '--- app'; tail -12 /tmp/shots/stato-app.txt
+                        echo '--- che cosa eseguiva'
+                        cat /tmp/shots/campione-*.txt 2>/dev/null | sed -n '/Call graph/,/Total number/p' | grep -E 'UltimateStats|SwiftUI|JavaScriptCore' |
+                          sed 's/^[ +!:|]*//; s/  *\[0x.*//' | awk '!seen[$0]++' | head -60
                       } | cut -c1-220 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' )
             echo "::error title=Percorso nelle schermate::$report"
           fi
