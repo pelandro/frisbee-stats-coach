@@ -31,12 +31,6 @@ jobs:
           npm ci
           npm run build
           node test/stati.mjs /tmp/stati
-      - name: Simulatore - accensione (intanto si compila)
-        run: |
-          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
-          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
-          xcrun simctl list devices available | grep -m1 "$DEVICE"
-          xcrun simctl boot "$DEVICE"
       - name: Compilazione per il simulatore
         working-directory: ios
         timeout-minutes: 12
@@ -45,11 +39,19 @@ jobs:
           xcodegen generate
           xcodebuild -quiet -project UltimateStats.xcodeproj -scheme UltimateStats -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build ICLOUD_ENABLED=NO ARCHS=arm64 build
+      # dopo la compilazione: insieme, la macchina si bloccava
+      - name: Simulatore - accensione
+        timeout-minutes: 8
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
+          echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
+          xcrun simctl list devices available | grep -m1 "$DEVICE"
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b >/dev/null
       - name: Foto
         working-directory: ios
         timeout-minutes: 22
         run: |
-          xcrun simctl bootstatus "$DEVICE" -b >/dev/null
           xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/UltimateStats.app
           ./foto.sh "$DEVICE" /tmp/stati /tmp/foto scuro chiaro
       - name: Riduzione
