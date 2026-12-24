@@ -119,6 +119,15 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
     await click('[data-a=tab][data-v=stats]'); await click('[data-a=lv][data-v=d]'); await click('[data-a=view][data-v=t]');
     return page.evaluate(() => /Dati per analisi/.test(document.getElementById('app').innerText) && /Passaggi/.test(document.getElementById('app').innerText));
   });
+  await safe('DUE SCHEDE: quella rimasta indietro non cancella ciò che si è scritto nell\'altra', async () => {
+    const other = await ctx.newPage(); other.on('pageerror', e => errs.push(e.message)); await other.goto(base); await other.waitForLoadState('load');
+    const add = async (p, name) => { await p.evaluate(() => { const b = document.querySelector('[data-a=back]'); if (b) b.click(); }); await sleep(700); await p.evaluate(() => document.querySelector('[data-a=tab][data-v=team]').click()); await sleep(600); await p.fill('#np', name); await p.evaluate(() => document.querySelector('[data-a=add]').click()); await sleep(200); };
+    await add(other, 'Seconda Sara'); await add(page, 'Prima Pia');
+    const has = await page.evaluate(() => JSON.parse(localStorage.getItem('ult-stats2')).roster.map(x => x.name));
+    await other.evaluate(() => document.activeElement.blur()); await sleep(800);   // finché si scrive in un campo la pagina non si ridisegna
+    const seen = await other.evaluate(() => [...document.querySelectorAll('#app input')].map(i => i.value).join(' '));   // in Squadra i nomi sono campi
+    await other.close(); return has.includes('Seconda Sara') && has.includes('Prima Pia') && /Prima Pia/.test(seen);
+  });
   ok('nessun errore nella pagina e nessuna richiesta fallita (offline)', !errs.length && !failed.length, [...errs, ...failed].slice(0, 2).join(' | '));
 
   // ---- aggiornamento: nuova versione pubblicata → arriva senza perdere i dati

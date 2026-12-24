@@ -25,7 +25,7 @@ const syHas=()=>S.games.length>0||S.roster.length>0;
 /* documenti di questo dispositivo, senza i dati: {id:{u, del}} */
 function syLocal(){const L={};
  if(S.ru||S.roster.length||S.events.length||S.teams.length)L.roster={u:S.ru||0,del:false};
- S.games.forEach(g=>{const k=syGid(g.id);if(syIdOk(k))L[k]={u:g.u||0,del:false}});
+ S.games.forEach(g=>{const k=syGid(g.id);if(syIdOk(k)){L[k]={u:g.u||0,del:false};delete SY.del[k]}});   /* c'è: un'eventuale eliminazione di prima non vale più, la prossima avrà una versione nuova */
  (S.dels||[]).forEach(id=>{const k=syGid(id);if(!syIdOk(k)||L[k])return;if(!SY.del[k])SY.del[k]=syNextU(0,k);L[k]={u:SY.del[k],del:true}});
  return L}
 /* cosa fare: pull = scaricare, push = inviare, same = già allineati, conf = cambiati da entrambe le parti (da confrontare).
@@ -39,6 +39,8 @@ function syPlan(L,R,K){K=K||{};const pull=[],push=[],same=[],conf=[];
   if(!lc&&!rc)same.push(id);else if(lc&&!rc)push.push(id);else if(!lc&&rc)pull.push(id);
   else if(l.del&&r.del)same.push(id);else conf.push(id)});
  return{pull,push,same,conf}}
+/* i dati di qui sono stati rimessi da una copia più vecchia dell'ultimo allineamento: per quei documenti l'allineamento non vale più, il prossimo giro confronta le versioni e tiene la più recente */
+export function syForget(){const L=syLocal();Object.keys(L).forEach(id=>{if(SY.known[id]>L[id].u)delete SY.known[id]});sySave()}
 export const syPending=()=>{const L=syLocal();return Object.keys(L).filter(id=>L[id].u>(SY.known[id]||0))};
 /* in attesa e NON in conflitto: solo queste partono da sole */
 const syFree=()=>{const c=new Set(SY.conf.map(x=>x.id));return syPending().filter(id=>!c.has(id))};
@@ -84,32 +86,36 @@ async function syApply(rows,force){if(!rows.length)return 0;
  rows.forEach(r=>{
   if(!r.deleted&&docNewer(r.data)){SY.newer[r.id]=+r.u;return}   /* scritto da una versione più recente dell'app: non si scarica (la riscriverei perdendo ciò che questa versione non conosce) */
   const lu=r.id==='roster'?S.ru||0:(S.games.find(x=>syGid(x.id)===r.id)||{u:SY.del[r.id]||0}).u||0;
-  if(!force&&lu>r.u)return;   /* è stato modificato qui mentre si scaricava: resta com'è e verrà inviato */
+  if(!force&&(lu>r.u||(SY.known[r.id]!=null&&lu>SY.known[r.id])))return;   /* è stato modificato qui mentre si scaricava: resta com'è; il prossimo invio trova online una versione diversa e la confronta (vale anche se l'orologio di qui è indietro) */
   if(r.id==='roster'){if(r.deleted||!r.data)return;const d=syCleanRoster(r.data);if(syKeepPhotos(d.list,S.roster))photosKept=true;S.roster=d.list;S.events=d.ev;S.teams=d.tm;if(d.ln)S.lines=d.ln;S.ru=r.u;SY.known.roster=r.u;n++;return}
   const gid=r.id.slice(2),i=S.games.findIndex(g=>g.id===gid);
-  if(r.deleted){if(i>=0){S.games.splice(i,1);if(S.gid===gid){S.gid=null;S.tab='home'}}
+  if(r.deleted){if(i>=0){S.games.splice(i,1);if(S.gid===gid){S.gid=null;S.tab='home';UI.P=null;UI.ED=null;SY.redraw=true}}
    if(!(S.dels||[]).includes(gid))(S.dels=S.dels||[]).push(gid);SY.del[r.id]=r.u;SY.known[r.id]=r.u;gamesTouched=true;n++;return}
   const g=syCleanGame(r.data,r.id);if(!g)return;g.u=r.u;
-  if(i>=0)S.games[i]=g;else S.games.push(g);S.dels=(S.dels||[]).filter(x=>x!==gid);delete SY.del[r.id];SY.known[r.id]=r.u;gamesTouched=true;n++});
+  if(i>=0)S.games[i]=g;else S.games.push(g);if(S.gid===gid){SY.redraw=true;UI.P=null;UI.ED=null}   /* è la partita aperta: la schermata si rifà, e una modifica a metà (che contava su posizioni di prima) si chiude */
+  S.dels=(S.dels||[]).filter(x=>x!==gid);delete SY.del[r.id];SY.known[r.id]=r.u;gamesTouched=true;n++});
  if(gamesTouched)S.games.sort((a,b)=>syTs(b)-syTs(a));
  normS();if(S.tm&&!TM(S.tm))S.tm=null;if(S.tf&&!TM(S.tf))S.tf=null;if(S.evId&&!S.events.some(e=>e.id===S.evId))S.evId=null;
  lsRebuild();if(photosKept)S.ru=syNextU(S.ru,'roster');   /* le foto tenute qui mancavano online: la rosa torna in invio, così le ritrovano tutti */
  persistLocal();archSched();return n}
 
 /* ---- inviare ---- */
+/* online c'è proprio la versione che questo dispositivo stava inviando quando ha perso la risposta: è la nostra, da lì si riparte (altrimenti sembrerebbe una modifica fatta altrove) */
+function syOwn(R){Object.keys(SY.sent).forEach(id=>{if(R[id]&&R[id].u===SY.sent[id]){SY.known[id]=R[id].u;delete SY.sent[id]}})}
 /* checked = l'elenco online è appena stato letto (giro completo): niente controllo in più.
    Altrimenti, prima di scrivere, si guardano le versioni online dei soli documenti da inviare: se qualcuno le ha cambiate dopo l'ultimo allineamento
    non si sovrascrive niente e si passa dal giro completo, che confronta i contenuti. Il servizio fa lo stesso controllo (`base`) nel momento della scrittura. */
 async function syPush(ids,checked){let conflict=false;
- if(!checked&&ids.length){const V=await syVers(ids);
+ if(!checked&&ids.length){const V=await syVers(ids);syOwn(V);
   ids=ids.filter(id=>{const r=V[id];if(!r||r.u===(SY.known[id]||0))return true;conflict=true;return false})}
  const docs=ids.map(syDoc).filter(Boolean).map(d=>Object.assign(d,{base:SY.known[d.id]||0}));
  for(let i=0,chunk=[],size=0;i<=docs.length;i++){
   const d=docs[i],len=d?JSON.stringify(d).length:0;
   if(chunk.length&&(!d||chunk.length>=20||size+len>1500000)){
+   chunk.forEach(c=>{SY.sent[c.id]=c.u});sySave();   /* si segna PRIMA di inviare: se la risposta si perde si sa che cosa era partito */
    const res=await syAuthed('POST','/rest/v1/rpc/put_docs',{p_docs:chunk});
    if(!Array.isArray(res))throw syErr(0,{msg:'risposta inattesa'});
-   res.forEach(x=>{if(!x||typeof x.id!=='string')return;const mine=chunk.find(c=>c.id===x.id);
+   res.forEach(x=>{if(!x||typeof x.id!=='string')return;const mine=chunk.find(c=>c.id===x.id);delete SY.sent[x.id];
     if(mine&&(x.ok===true||+x.u===mine.u))SY.known[x.id]=mine.u;     /* scritto, o online c'era già la stessa versione */
     else if(mine)conflict=true});   /* online c'è altro (cambiato da un altro dispositivo): la nostra resta "in attesa" e il giro completo la confronta */
    chunk=[];size=0}
@@ -177,7 +183,7 @@ export async function syResolve(id,choice){
 
 /* ---- un giro completo: elenco online → scarica ciò che è più nuovo → invia ciò che è più nuovo qui ---- */
 async function syFull(){
- const R=await syList(),L=syLocal();
+ const R=await syList(),L=syLocal();syOwn(R);
  if(!SY.linked){
   const rIds=Object.keys(R).filter(id=>!R[id].del),own=!!SY.owner&&SY.owner.uid===SY.uid;
   /* dati su questo telefono e (l'archivio è di un altro account, o mai collegato, oppure online c'è già qualcosa): niente parte prima della scelta */
@@ -221,13 +227,13 @@ export async function syLinkNew(){
  const keep={};Object.keys(S).forEach(k=>{if(!SYDATA.includes(k))keep[k]=S[k]});
  setS(Object.assign(keep,{roster:[],games:[],events:[],teams:[],exc:[],dels:[],evId:null,gid:null,nf:null,tab:'home'}));
  normS();UI.P=null;UI.CFM=null;UI.MENU=null;
- SY.linked=true;SY.ask=null;SY.known={};SY.newer={};SY.del={};SY.conf=[];syOwnerSet();if(UI.SHEET&&UI.SHEET.k==='sylink')UI.SHEET=null;
+ SY.linked=true;SY.ask=null;SY.known={};SY.newer={};SY.del={};SY.sent={};SY.conf=[];syOwnerSet();if(UI.SHEET&&UI.SHEET.k==='sylink')UI.SHEET=null;
  lsRebuild();persistLocal();archSched();sySave();return true}
 
 /* ---- quando e come ---- */
 const syVisible=()=>typeof document==='undefined'||!document.visibilityState||document.visibilityState==='visible';
 const syOnline=()=>typeof navigator==='undefined'||navigator.onLine!==false;
-function syRedraw(force){try{if(force||(!S.gid&&!S.nf&&(S.tab==='home'||S.tab==='team'||S.tab==='set')&&!UI.P&&!UI.CFM&&!UI.SHEET))renderKeep()}catch(e){}}
+function syRedraw(force){if(SY.redraw){SY.redraw=false;force=true}try{if(force||(!S.gid&&!S.nf&&(S.tab==='home'||S.tab==='team'||S.tab==='set')&&!UI.P&&!UI.CFM&&!UI.SHEET))renderKeep()}catch(e){}}
 function syStatus(){if(syOn()&&!syIn()){SYS.cloud='off';SYS.cloudErr=SY.expired?'accesso scaduto: accedi di nuovo':'accedi per attivarlo'}}   /* testi di stato già esistenti (cloud/cloudErr) */
 export async function syncNow(mode){
  if(!syIn()||SYS.SAVELOCK||SY.ask)return;

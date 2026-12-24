@@ -54,11 +54,20 @@ export const saveCard=()=>`<h2>Salvataggio</h2><div class="card"><div class="sst
 const sig=x=>JSON.stringify(Object.assign({},x,{u:0}));
 /* a ogni modifica la partita (o la rosa) riceve una versione nuova, sempre più alta della precedente e di quella online già nota (syNextU in 34b) */
 const rosSig=()=>JSON.stringify([S.roster,S.events,S.teams].concat(S.lines?[S.lines]:[]));
-export function stamp(){S.games.forEach(g=>{const s=sig(g);if(LS[g.id]!==s){LS[g.id]=s;g.u=syNextU(g.u,'g_'+g.id)}});const r=rosSig();if(LS._r!==r){LS._r=r;S.ru=syNextU(S.ru,'roster')}}
+export function stamp(){const here=new Set(S.games.map(g=>g.id));Object.keys(LS).forEach(k=>{if(k!=='_r'&&!here.has(k))delete LS[k]});   /* una partita eliminata e poi rimessa (importata, ripristinata) è una modifica, anche se è identica a prima */
+ S.games.forEach(g=>{const s=sig(g);if(LS[g.id]!==s){LS[g.id]=s;g.u=syNextU(g.u,'g_'+g.id)}});const r=rosSig();if(LS._r!==r){LS._r=r;S.ru=syNextU(S.ru,'roster')}}
 /* La sincronizzazione online è in 34b-sync-rete.js e 34c-sync-motore.js (schedSync() viene chiamata a ogni salvataggio). */
 export const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)};
 /* firme di partite e rosa: servono a capire cosa è cambiato a ogni salvataggio. Si rifanno quando i dati vengono sostituiti (ripristino di una copia). */
 export function lsRebuild(){Object.keys(LS).forEach(k=>delete LS[k]);S.games.forEach(g=>{LS[g.id]=sig(g)});LS._r=rosSig()}
+
+/* DOPO un ripristino chiesto dall'utente (copia automatica o file): i documenti rimessi portano la versione vecchia che avevano allora, che la sincronizzazione prenderebbe per «già a posto»
+   (non li manderebbe mai, e al primo cambiamento online li sostituirebbe). Chi è davvero diverso da com'era un momento prima riceve quindi una versione nuova; chi è uguale tiene la sua.
+   was = versionsOf() preso prima di sostituire i dati */
+export const versionsOf=()=>({games:S.games,ru:S.ru,ros:rosSig()});
+export function restamp(was){const by={};was.games.forEach(g=>{by[g.id]=g});
+ S.games.forEach(g=>{const o=by[g.id];if(o&&sig(o)===sig(g)){if(o.u)g.u=o.u}else g.u=syNextU(Math.max(g.u||0,o&&o.u||0),'g_'+g.id)});
+ if(was.ros===rosSig()){if(was.ru)S.ru=was.ru}else S.ru=syNextU(Math.max(S.ru||0,was.ru||0),'roster');lsRebuild()}
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init34(){

@@ -661,3 +661,80 @@ test('linee salvate: arrivano all\'altro dispositivo, si uniscono, e una rosa sc
   b.ev("S.lines=undefined"); b.edit("S.roster.push({id:'xo',name:'Vecchia'})"); await b.sync('push'); assert.equal('ln' in ros(), false);
   await a.sync(); assert.equal(a.S().roster.some(p => p.id === 'xo'), true); assert.deepEqual(nomi(a), ['Attacco', 'Uomo', 'Zona']);
 });
+
+const setNet = (d, f) => { d.app.sb.__net = f; d.ev('SYNET=__net'); };
+
+test('risposta dell\'invio persa: con un solo dispositivo non nasce nessun conflitto, nemmeno dopo aver riaperto l\'app', APP_ONLY, async () => {
+  for (const reopen of [false, true]) {
+    const fake = new FakeSupabase(); let a = device(fake, { state: mkState(1) }); await a.join();
+    const net = a.app.sb.__net;
+    setNet(a, async (m, p, o) => { const r = await net(m, p, o); if (/put_docs/.test(p)) throw a.ev('syErr(0,null,true)'); return r; });   // il servizio ha scritto, la risposta non arriva
+    a.edit(`${G(1)}.notes='uno'`); await a.sync('push'); assert.equal(a.pending(), 1);
+    if (reopen) {   // app chiusa e riaperta: vale ciò che è rimasto sul dispositivo
+      const old = a, store = Object.fromEntries(old.app.store); a = device(fake); Object.entries(store).forEach(([k, v]) => a.app.store.set(k, v));
+      a.ev('init03(); lsRebuild(); syLoad()');
+    } else setNet(a, net);
+    a.edit(`${G(1)}.notes='due'`); await a.sync('full');
+    assert.deepEqual(conf(a), []); assert.equal(a.pending(), 0);
+    const b = device(fake); await b.join(); assert.equal(b.S().games[0].notes, 'due');
+  }
+});
+
+test('una vera modifica su un altro dispositivo dopo una risposta persa resta un conflitto', APP_ONLY, async () => {
+  const { a, b } = await pair(1);
+  const net = a.app.sb.__net;
+  setNet(a, async (m, p, o) => { const r = await net(m, p, o); if (/put_docs/.test(p)) throw a.ev('syErr(0,null,true)'); return r; });
+  a.edit(`${G(1)}.notes='uno'`); await a.sync('push'); setNet(a, net);
+  await b.sync(); b.edit(`${G(1)}.notes='da B'`); await b.sync();
+  a.edit(`${G(1)}.notes='due'`); await a.sync();
+  assert.equal(conf(a).length, 1); assert.equal(a.S().games[0].notes, 'due');
+});
+
+test('partita modificata qui mentre si scaricava, con l\'orologio indietro: non viene sostituita in silenzio', APP_ONLY, async () => {
+  const { fake, a, b } = await pair(1);
+  a.edit(`${G(1)}.notes='da A'`); await a.sync();
+  const net = b.app.sb.__net; let done = false;
+  b.app.sb.__now = () => 1; b.ev('Date.now=__now');   // orologio molto indietro
+  setNet(b, async (m, p, o) => { const r = await net(m, p, o); if (!done && /select=id,u,deleted,data/.test(p)) { done = true; b.ev(`${G(1)}.notes='da B'; save()`); } return r; });
+  await b.sync(); assert.equal(done, true); assert.equal(b.S().games[0].notes, 'da B');
+  await b.sync(); assert.equal(conf(b).length, 1, 'le due versioni si confrontano: decide l\'utente');
+});
+
+test('la partita aperta aggiornata da un altro dispositivo si ridisegna subito', APP_ONLY, async () => {
+  const { a, b } = await pair(1);
+  b.ev(`__dis=0; renderKeep=()=>{__dis++}; S.gid='${gid(1)}'; S.tab='game'; ED=0`);
+  await b.sync(); assert.equal(b.ev('__dis'), 0, 'niente di nuovo: non si disturba chi sta registrando');
+  a.edit(`${G(1)}.notes='nuova'`); await a.sync(); await b.sync();
+  assert.ok(b.ev('__dis') > 0); assert.equal(b.ev('ED'), null);
+});
+
+// ---- ripristini ed eliminazioni con l'account attivo ----
+const restore = async (d, j) => { d.app.sb.__j = j; d.ev('archLoadJson=async()=>__j'); await d.ev("archRestore('x')"); await d.flush(); };
+
+test('ripristinare una copia vecchia: ciò che si è ripristinato arriva anche sugli altri dispositivi, partite eliminate comprese', APP_ONLY, async () => {
+  const { fake, a, b } = await pair(3); const copy = JSON.stringify(a.S()), same = a.S().games.find(g => g.id === gid(3)).u;
+  a.edit(`S.dels=['${gid(1)}'];S.games=S.games.filter(g=>g.id!=='${gid(1)}');${G(2)}.notes='sbagliata';S.roster[0].name='Sbagliato'`); await a.sync(); await b.sync();
+  assert.deepEqual(b.ids().sort(), [gid(2), gid(3)].sort()); assert.equal(b.S().games.find(g => g.id === gid(2)).notes, 'sbagliata');
+  fake.advance(1000); await restore(a, copy); await a.sync(); await b.sync();
+  for (const d of [a, b]) { assert.deepEqual(d.ids().sort(), [gid(1), gid(2), gid(3)].sort()); assert.notEqual(d.S().games.find(g => g.id === gid(2)).notes, 'sbagliata'); assert.notEqual(d.S().roster[0].name, 'Sbagliato'); assert.equal(conf(d).length, 0); }
+  assert.equal(a.S().games.find(g => g.id === gid(3)).u, same, 'chi non è cambiato non si rimanda');
+  // e la partita ripristinata si può eliminare di nuovo, dappertutto
+  a.edit(`S.dels.push('${gid(1)}');S.games=S.games.filter(g=>g.id!=='${gid(1)}')`); await a.sync(); await b.sync();
+  assert.deepEqual(b.ids().sort(), [gid(2), gid(3)].sort());
+});
+
+test('dati del dispositivo persi e copia vecchia: se online c\'è di più recente, vince quello', APP_ONLY, async () => {
+  const { a, b } = await pair(2); const copy = JSON.stringify(a.S());
+  a.edit(`${G(1)}.notes='più recente'`); await a.sync();
+  a.ev('SAVELOCK=true;S.games=[];S.roster=[]'); await restore(a, copy);
+  assert.notEqual(a.S().games.find(g => g.id === gid(1)).notes, 'più recente');
+  await a.sync(); await b.sync();
+  for (const d of [a, b]) assert.equal(d.S().games.find(g => g.id === gid(1)).notes, 'più recente');
+});
+
+test('partita eliminata e poi reimportata identica: torna anche sugli altri dispositivi', APP_ONLY, async () => {
+  const { a, b } = await pair(2); const g = JSON.stringify(a.S().games.find(x => x.id === gid(1)));
+  a.edit(`S.dels=['${gid(1)}'];S.games=S.games.filter(x=>x.id!=='${gid(1)}')`); await a.sync(); await b.sync(); assert.deepEqual(b.ids(), [gid(2)]);
+  a.app.sb.__g = JSON.parse(g); a.edit(`S.dels=[];S.games.push(__g)`); await a.sync(); await b.sync();
+  assert.deepEqual(b.ids().sort(), [gid(1), gid(2)].sort());
+});

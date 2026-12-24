@@ -20,6 +20,13 @@ public final class MemoryStore: KeyValueStore {
     public func keys() -> [String] { values.keys.sorted() }
 }
 
+/// Un file dei dati c'è ma il sistema non lo lascia leggere (telefono mai sbloccato dopo l'accensione, errore del disco).
+public struct UnreadableFile: LocalizedError, CustomStringConvertible {
+    public let name: String
+    public var description: String { "Il file «\(name)» non si può leggere adesso. Sblocca il dispositivo e riprova." }
+    public var errorDescription: String? { description }
+}
+
 /// Un file per chiave, scritto in modo atomico (o tutto o niente: una chiusura a metà scrittura lascia il file di prima).
 /// Su iOS i file restano cifrati finché il telefono non è stato sbloccato almeno una volta dopo l'accensione.
 public final class FileStore: KeyValueStore {
@@ -29,6 +36,12 @@ public final class FileStore: KeyValueStore {
     public init(directory: URL) throws {
         self.directory = directory
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        // Un file che esiste ma non si legge NON deve sembrare assente: il motore partirebbe vuoto e, al primo salvataggio, lo coprirebbe.
+        for name in try FileManager.default.contentsOfDirectory(atPath: directory.path) {
+            guard let key = Self.key(forFileName: name), Self.cached(key) else { continue }
+            guard let data = try? Data(contentsOf: directory.appendingPathComponent(name)) else { throw UnreadableFile(name: name) }
+            cache[key] = String(decoding: data, as: UTF8.self)
+        }
     }
 
     /// Il nome del file è la chiave con i soli caratteri sicuri; gli altri diventano «%XX» (reversibile, niente percorsi).

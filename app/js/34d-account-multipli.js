@@ -36,7 +36,7 @@ export function acctSave(keepSess,force,metaOnly){
  const o=SY.owner,uid=o?o.uid:LOCAL;
  if(!o&&!(force&&hasData()))return true;
  const live=!!o&&SY.uid===uid,prev=slotRead(uid);
- const sync=live?{linked:SY.linked,last:SY.last,known:SY.known,del:SY.del}:(prev&&prev.sync)||null;
+ const sync=live?{linked:SY.linked,last:SY.last,known:SY.known,del:SY.del,sent:SY.sent}:(prev&&prev.sync)||null;
  return slotWrite(uid,{v:1,uid,email:o?o.email:'',t:Date.now(),games:metaOnly?0:S.games.length,roster:metaOnly?0:S.roster.length,sync,sess:live&&keepSess&&SY.sess?SY.sess:null,state:metaOnly?'':statePack(S)})}
 
 /* l'archivio attivo diventa quello del cassetto `rec` (o un archivio vuoto, se rec è null). Le impostazioni del telefono (tema, ecc.) restano; ciò che dipende dai dati si azzera. */
@@ -52,8 +52,8 @@ function activate(uid,email,rec){
  SY.conf=[];SY.ask=null;
  lsRebuild();persistLocal();archSched()}
 /* l'allineamento online ricordato nel cassetto */
-function restoreSync(m){if(m&&typeof m==='object'){SY.linked=!!m.linked;SY.last=+m.last||0;SY.known=m.known&&typeof m.known==='object'?m.known:{};SY.del=m.del&&typeof m.del==='object'?m.del:{}}
- else{SY.linked=false;SY.last=0;SY.known={};SY.newer={};SY.del={}}}
+function restoreSync(m){if(m&&typeof m==='object'){SY.linked=!!m.linked;SY.last=+m.last||0;SY.known=m.known&&typeof m.known==='object'?m.known:{};SY.del=m.del&&typeof m.del==='object'?m.del:{};SY.sent=m.sent&&typeof m.sent==='object'?m.sent:{}}
+ else{SY.linked=false;SY.last=0;SY.known={};SY.newer={};SY.del={};SY.sent={}}}
 
 /* cambia account senza digitare la password (l'account ha un cassetto). Risposte: 'ok' · 'same' (è già quello attivo) · 'none' (nessun cassetto) · 'bad' (cassetto illeggibile) ·
    'space' (non riesco a mettere da parte l'archivio attuale: non cambia niente) · 'busy'. */

@@ -103,6 +103,7 @@ test('copie automatiche: esistono, stanno fuori dall’archivio principale e lo 
   const b = await createEngine({ store: a.store }); await b.tick(5000);
   assert.ok(keys().some(k => k.startsWith('idb.snaps.')) && keys().some(k => k.startsWith('idb.snapdata.')), 'copia di inizio sessione');
   a.store.delete('ult-stats2');                                   // l'archivio principale sparisce
+  a.store.set('idb.snaps.rotta', '{a met');                       // una copia rovinata non deve nascondere quelle buone
   const c = await createEngine({ store: a.store }); await c.tick(5000);
   const view = c.call('view');
   assert.ok(view.modal, 'propone di recuperare la copia');

@@ -22,6 +22,19 @@ final class StorageTests: XCTestCase {
         XCTAssertNil(store.value(forKey: "a"))
     }
 
+    /// Un file dei dati che c'è ma non si legge non deve sembrare «nessun dato»: l'app partirebbe vuota e lo coprirebbe.
+    func testFileIllegibileFermaLAvvio() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("fsc-" + UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        // una cartella al posto del file: esiste, ma leggerla fallisce anche per l'amministratore
+        try FileManager.default.createDirectory(at: directory.appendingPathComponent(FileStore.fileName(for: "ult-stats2")), withIntermediateDirectories: true)
+        XCTAssertThrowsError(try FileStore(directory: directory)) { XCTAssertTrue(String(describing: $0).contains("ult-stats2")) }
+        // le copie automatiche non bloccano: l'archivio principale basta
+        try FileManager.default.removeItem(at: directory.appendingPathComponent(FileStore.fileName(for: "ult-stats2")))
+        try FileManager.default.createDirectory(at: directory.appendingPathComponent(FileStore.fileName(for: "idb.snaps.x")), withIntermediateDirectories: true)
+        XCTAssertNoThrow(try FileStore(directory: directory))
+    }
+
     func testISegretiNonFinisconoNeiFile() {
         let main = MemoryStore(), secrets = MemoryStore()
         let store = SplitStore(main: main, secrets: secrets)

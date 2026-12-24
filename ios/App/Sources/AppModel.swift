@@ -215,6 +215,8 @@ final class AppModel: ObservableObject, PlatformServices {
         lock.scenePhaseChanged(phase)
         switch phase {
         case .active:
+            // avvio fallito perché i dati non erano ancora leggibili (per esempio prima dello sblocco): si riprova da soli
+            if startError != nil { start() }
             reminders.cancel()
             controller?.perform { try $0.setVisible(true); try $0.tick() }
             liveActivity.update(view?.activity, force: true)

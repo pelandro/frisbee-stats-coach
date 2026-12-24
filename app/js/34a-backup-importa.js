@@ -13,6 +13,7 @@ import {save} from './05-helper-partita.js';
 import {toast} from './21-avvisi.js';
 import {fixNums} from './29-regole-varie.js';
 import {render} from './32-render.js';
+import {restamp, versionsOf} from './34-persistenza-cloud.js';
 
 const BK_FORMAT='frisbee-stats-backup';
    /* importazione che aspetta una scelta (Unisci / Ripristina tutto): {c: dati ripuliti, bad: file non validi, sum: file danneggiati} */
@@ -97,14 +98,14 @@ function impMerge(c){let add=0,dup=0;
  c.games.forEach(g0=>{const g=Object.assign({},g0);if(S.games.some(x=>x.id===g.id))dup++;else{S.dels=(S.dels||[]).filter(x=>x!==g.id);if(g.evo&&!S.events.some(e=>e.id===g.evo.id))S.events.push(g.evo);delete g.evo;S.games.unshift(g);add++}});
  return{add,dup}}
 /* Ripristina tutto: i dati diventano quelli del file. Le partite che c'erano e non sono nel file risultano eliminate (S.dels). */
-function impRestore(c){const was=S.games.map(g=>g.id),now=c.games.map(g=>g.id);
+function impRestore(c){const ver=versionsOf(),was=S.games.map(g=>g.id),now=c.games.map(g=>g.id);
  S.roster=c.roster.slice();S.events=c.events.slice();S.teams=c.teams.map(t=>Object.assign({nums:{}},t));
  if(c.lines)S.lines=c.lines.slice();else delete S.lines;
  S.games=c.games.map(g=>{const x=Object.assign({},g);delete x.evo;return x});
  S.dels=(S.dels||[]).filter(x=>!now.includes(x)).concat(was.filter(x=>!now.includes(x)&&!(S.dels||[]).includes(x)));
  S.tm=null;S.evId=null;S.nf=null;S.tf=null;S.exc=[];
  const st=c.settings;if(st.glass!=null)S.glass=st.glass;if(st.cat)S.cat=st.cat;if(st.tf&&S.teams.some(t=>t.id===st.tf))S.tf=st.tf;if(st.exc)S.exc=st.exc.filter(id=>now.includes(id));
- return{games:S.games.length,roster:S.roster.length}}
+ restamp(ver);return{games:S.games.length,roster:S.roster.length}}
 /* k = file non importati per motivo: {pdf, json, sum, nogames, big}; mrg = cosa è stato unito senza partite {roster, events, teams} */
 const impMsg=(add,dup,k,drop,fields,mrg)=>{let m;k=k||{};const bad=(k.pdf||0)+(k.json||0)+(k.sum||0)+(k.nogames||0)+(k.big||0)+(k.newer||0);
  if(add)m='Importate '+add+(add===1?' partita':' partite')+(dup?' ('+dup+' già presenti)':'')+(bad?' · '+bad+(bad===1?' file non valido':' file non validi'):'');

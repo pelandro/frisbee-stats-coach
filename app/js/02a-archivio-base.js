@@ -11,12 +11,18 @@ export const sheetClosable=()=>!!UI.SHEET&&!UI.SHEET.lock;   /* i pannelli con l
 /* hash veloce non crittografico (cyrb53): controllo di integrità e identificativi, non sicurezza */
 export const h53=(s,seed=0)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)};
+/* PIÙ SCHEDE APERTE sullo stesso sito: ognuna tiene i dati in memoria e, salvando, riscrive tutto l'archivio. PAGE.raw = il testo che questa scheda sa essere nell'archivio (letto o scritto da lei):
+   se lì c'è altro, l'ha scritto un'altra scheda e non si copre. PAGE.meet(testo) = che cosa fare (lo imposta 34e-altre-schede.js); risponde false se non si deve scrivere. */
+export const PAGE={raw:null,meet:null};
+export function storedForeign(){try{const r=localStorage.getItem(KEY_STATE);return r!=null&&r!==PAGE.raw?r:null}catch(e){return null}}
 export function storedRead(){let raw=null;try{raw=localStorage.getItem(KEY_STATE)}catch(e){return{status:'unavailable'}}
  if(raw==null)return{status:'none'};
- try{const o=stateUnpack(raw);if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('forma inattesa');SYS.stored=raw.length;return{status:'ok',state:o,raw}}
+ try{const o=stateUnpack(raw);if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('forma inattesa');SYS.stored=raw.length;PAGE.raw=raw;return{status:'ok',state:o,raw}}
  catch(e){return{status:'corrupt',raw,err:String(e&&e.message||e)}}}
-/* copia del valore illeggibile sotto una chiave che dipende dal contenuto: ripetere l'operazione non crea duplicati */
+/* copia del valore illeggibile sotto una chiave che dipende dal contenuto: ripetere l'operazione non crea duplicati.
+   Con la memoria quasi piena la copia può non riuscire: storedKept dice se c'è davvero (senza, l'originale non si sostituisce) */
 export function storedQuarantine(raw){const k=KEY_STATE+'.corrupt-'+h53(raw).toString(36);try{if(localStorage.getItem(k)==null)localStorage.setItem(k,raw)}catch(e){}return k}
+export const storedKept=r=>{try{return !!r&&localStorage.getItem(r.key)===r.raw}catch(e){return false}};
 /* una sola copia per etichetta (sovrascritta): ultima copia prima di una migrazione, di un'importazione, ecc. */
 export function storedSafetyCopy(tag,raw){if(!raw)return;try{localStorage.setItem(KEY_STATE+'.'+tag,raw)}catch(e){}}
 /* ---- formato dell'archivio principale ----
@@ -57,8 +63,9 @@ const svRetry=()=>{if(SV.tm||SV.retries>=SV_MAXRETRY)return;
  SV.tm=setTimeout(()=>{SV.tm=0;SV.retries++;persistLocal(true);if(SV.hook)SV.hook('retry')},1500*Math.pow(2,SV.retries))};   /* dopo 1,5 s, 3 s, 6 s */
 /* verify = dopo la scrittura si rilegge: il successo si dichiara solo se il testo salvato è proprio quello (Riprova, Salva ora, primo salvataggio dopo un errore) */
 export function persistLocal(verify){if(SYS.SAVELOCK)return false;
+ if(PAGE.meet){const other=storedForeign();if(other!=null&&PAGE.meet(other)===false)return false}
  let ok=false;
- try{const v=statePack(S);localStorage.setItem(KEY_STATE,v);if((verify||SV.fails)&&localStorage.getItem(KEY_STATE)!==v)throw new Error('verifica non riuscita: il testo letto è diverso');SYS.stored=v.length;ok=true}
+ try{const v=statePack(S);localStorage.setItem(KEY_STATE,v);if((verify||SV.fails)&&localStorage.getItem(KEY_STATE)!==v)throw new Error('verifica non riuscita: il testo letto è diverso');SYS.stored=v.length;PAGE.raw=v;ok=true}
  catch(e){SV.err=svErrTxt(e)}
  const was=SYS.localOk;SYS.localOk=ok;
  if(ok){if(SV.fails||SV.tm){clearTimeout(SV.tm);SV.tm=0;SV.fails=0;SV.retries=0;SV.since=0;SV.err='';if(was===false&&SV.hook)SV.hook('recovered')}SV.okAt=Date.now()}

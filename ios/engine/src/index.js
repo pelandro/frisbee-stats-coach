@@ -61,6 +61,7 @@ import '../../../app/js/34a-backup-importa.js';
 import '../../../app/js/34b-sync-rete.js';
 import '../../../app/js/34c-sync-motore.js';
 import '../../../app/js/34d-account-multipli.js';
+import '../../../app/js/34e-altre-schede.js';
 import '../../../app/js/35-vista-tabella-giocatori.js';
 import '../../../app/js/36-regole-modifica.js';
 import '../../../app/js/36a-archivio-pannelli.js';

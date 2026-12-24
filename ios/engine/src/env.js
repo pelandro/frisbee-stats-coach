@@ -45,7 +45,8 @@ function idbTransaction(mode) {
     const parse = raw => (raw == null ? undefined : JSON.parse(raw));
     return {
       get: k => read(() => parse(storage.getItem(key(store, k)))),
-      getAll: () => read(() => allKeys().filter(k => k.startsWith(key(store, ''))).sort().map(k => parse(storage.getItem(k))).filter(v => v !== undefined)),
+      /* una copia rovinata non deve nascondere le altre: si salta */
+      getAll: () => read(() => allKeys().filter(k => k.startsWith(key(store, ''))).sort().map(k => { try { return parse(storage.getItem(k)); } catch (e) { return undefined; } }).filter(v => v !== undefined)),
       put(v, k) { if (mode !== 'readwrite') throw new Error('transazione di sola lettura'); ops.push([key(store, k), JSON.stringify(v)]); return {}; },
       delete(k) { if (mode !== 'readwrite') throw new Error('transazione di sola lettura'); ops.push([key(store, k), null]); return {}; }
     };

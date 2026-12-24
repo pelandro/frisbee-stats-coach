@@ -3271,3 +3271,8 @@
 **Motivo:** Tocchi sul campo con coordinate esatte: prima il banco di prova perdeva i decimali di pixel e il risultato dipendeva dal computer
 - istantanee cambiate o nuove: 37/70
 - 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 32_meta2-errore-avversario, 51_meta5-punto-in-end-zone-avversaria, 52_meta5-meta-con-un-tocco, 56_analisi-passaggi, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 60_analisi-mappa, 61_analisi-play-passo-2, 62_analisi-play-fine, 63_analisi-play-passo-da-elenco, 64_analisi-play-riproduzione, 65_analisi-play-meta-2, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-12-24 · s9-copie-automatiche
+**Motivo:** ripristino: versione nuova per i documenti rimessi
+- istantanee cambiate o nuove: 4/15 · rimosse: 3
+- 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripartenza+prima-ripristino, 15_copia-alterata-non-ripristinata

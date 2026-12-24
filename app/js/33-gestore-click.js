@@ -25,7 +25,7 @@ import {render, shakeEl} from './32-render.js';
 import {backupDl, impApply} from './34a-backup-importa.js';
 import {SYUI} from './34b-sync-rete.js';
 import {skey} from './35-vista-tabella-giocatori.js';
-import {archRestore, archWhen, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
+import {archRestore, archWhen, rawGuard, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
 import {syUiConf, syUiLink, syUiNew, syUiNoLink, syUiOut, syUiPw, syUiRemove, syUiRemoveAsk, syUiRes, syUiResAll, syUiRetry, syUiSwitch} from './36b-sync-pannelli.js';
 import {fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak, tmoStep} from './01a-formati.js';
 import {TRK_RV} from './27a-avanzata-modello.js';
@@ -135,7 +135,7 @@ document.addEventListener('click',ev=>{
  else if(a==='rcvnew'){recoverNew()}
  else if(a==='rcvraw'){recoverRaw()}
  else if(a==='rcvskip'){recoverSkip()}
- else if(a==='rcvidb'){const o=ARCH.offer;if(o)archRestore(o.id).then(ok=>{if(ok)toast('Dati ripristinati dalla copia del '+archWhen(o.t)+' ✓');else{ARCH.offer=null;if(SYS.RECOVER){delete SYS.RECOVER.copy;UI.SHEET={k:'rcv',lock:1}}else{SYS.SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia',{err:1})}render()})}
+ else if(a==='rcvidb'){const o=ARCH.offer;if(o&&!rawGuard())archRestore(o.id).then(ok=>{if(ok)toast('Dati ripristinati dalla copia del '+archWhen(o.t)+' ✓');else{ARCH.offer=null;if(SYS.RECOVER){delete SYS.RECOVER.copy;UI.SHEET={k:'rcv',lock:1}}else{SYS.SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia',{err:1})}render()})}
  else if(a==='snaplist'){UI.SHEET={k:'snaps'}}
  else if(a==='impmerge'){impApply('merge')}
  else if(a==='impall'){impApply('restore')}
