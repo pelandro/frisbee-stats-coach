@@ -4,8 +4,11 @@ import { S, UI } from '../../../../app/js/00a-stato.js';
 import { G, byNum, nm, np, sc, locked, poss, evs, typ, fmt, dur, allPts, KL } from '../../../../app/js/05-helper-partita.js';
 import { canUndo, endWhy, score, selType } from '../../../../app/js/06-regole-partita.js';
 import { issues } from '../../../../app/js/36-regole-modifica.js';
-import { needN, isMx, lineState, mxOk, genFull, mixCard } from '../../../../app/js/24-regole-mixed.js';
+import { needN, isMx, lineState, mxOk, genFull, mixCard, mixLine } from '../../../../app/js/24-regole-mixed.js';
 import { pointLine, lastLineOf } from '../../../../app/js/16-aggregati-linee.js';
+import { fresh, lineGroups, objInfo, quickNums } from '../../../../app/js/28-vista-linea.js';
+import { canSaveLine, linesFor } from '../../../../app/js/28a-linee-salvate.js';
+import { OPEN } from '../../../../app/js/26-filtri.js';
 import { undoShort, evText, tOf } from '../../../../app/js/08-vista-home.js';
 import { recapSection } from '../../../../app/js/25-vista-recap.js';
 import { tmName } from '../../../../app/js/03-stato-dati.js';
@@ -23,38 +26,43 @@ const gated = (label, a, why, extra) => btn(label, a, Object.assign(why ? { off:
 const POINT_EVENTS = ['pull', 'to', 'opp', 'def', 'inj'];
 
 function sections(g, st) {
-  const ord = p => (p.role === 'H' ? 0 : p.role === 'C' ? 1 : 2), nu = p => (p.num == null || p.num === '' ? 999 : +p.num);
-  const grp = l => g.roster.filter(p => (l === 'N' ? !p.line : p.line === l)).sort((a, b) => ord(a) - ord(b) || nu(a) - nu(b));
-  const order = st === 'D' ? ['D', 'O', 'N'] : ['O', 'D', 'N'], names = { O: 'Linea attacco', D: 'Linea difesa', N: 'Senza linea' }, any = g.roster.some(p => p.line);
   const gf = isMx(g) ? genFull(g) : {};
-  const tile = p => ({ id: p.id, name: p.name, num: p.num == null || p.num === '' ? null : +p.num, role: p.role || null, played: np(g, p.id), selected: g.sel.includes(p.id), dimmed: !g.sel.includes(p.id) && !!gf[p.gen] });
-  if (isMx(g)) {
-    const GL = { M: 'uomini', F: 'donne', X: 'senza genere' }, LN = { O: 'Attacco', D: 'Difesa', N: 'Senza linea' };
-    return order.flatMap(l => ['M', 'F', 'X'].map(k => [l, k])).map(([l, k]) => ({ title: (any ? LN[l] + ' ' + GL[k] : GL[k][0].toUpperCase() + GL[k].slice(1)) + (any && l === st ? ' · consigliata' : ''), players: grp(l).filter(p => (p.gen || 'X') === k).map(tile) })).filter(s => s.players.length);
-  }
-  return order.map(l => ({ title: any ? names[l] + (l === st ? ' · consigliata' : '') : '', players: grp(l).map(tile) })).filter(s => s.players.length);
+  const tile = p => { const f = fresh(g, p.id); return { id: p.id, name: p.name, num: p.num == null || p.num === '' ? null : +p.num, role: p.role || null, played: np(g, p.id), fresh: f ? f.t : null, tired: !!(f && f.hot), selected: g.sel.includes(p.id), dimmed: !g.sel.includes(p.id) && !!gf[p.gen] }; };
+  return lineGroups(g, st).map(x => ({ title: x.title, players: x.players.map(tile) }));
+}
+
+/* righe chiuse che dicono già l'essenziale: numeri della partita e punteggio a cui si gioca (28, quickRow e objRow) */
+function quick(g) { const q = quickNums(g); return q && { summary: q.sum, open: !!OPEN.qn, toggle: btn('Numeri della partita', 'open', { v: 'qn' }), rows: !OPEN.qn ? [] : q.rows.map(([label, value, note]) => ({ label, value: String(value), note })) }; }
+function target(g) {
+  const o = objInfo(g), step = (label, a) => ({ label, less: btn(label + ': meno', a, { v: '-' }), more: btn(label + ': più', a, { v: '+' }) });
+  return { summary: o.sum, open: !!OPEN.ob, toggle: btn('Punteggio a cui si gioca', 'open', { v: 'ob' }),
+    steps: !OPEN.ob ? [] : [step('Si gioca a · ' + o.cap, 'gtcap')].concat(o.canHalf ? [step(o.half ? 'Half a · ' + o.half : 'Half: non previsto', 'ghcap')] : []),
+    caps: !OPEN.ob ? [] : (o.tc ? [gated('Time cap: a ' + o.next, 'gtcap', o.why, { v: 't' })] : []).concat(o.hc ? [gated('Half cap: a ' + o.next, 'ghcap', o.why, { v: 't' })] : []),
+    note: 'Il time cap porta l’obiettivo al punteggio più alto + 1. Se il tuo torneo usa un’altra regola, correggilo con − e +.' };
 }
 
 function setup(g) {
   const st = selType(g), n = g.points.length, hh = n > 0 && g.half === n, capHit = score(g).some(x => x >= (g.cap || 15));
   const stOk = g.sel.length === needN(g) && st && !capHit && mxOk(g).ok;
   const stL = g.sel.length !== needN(g) ? 'Servono ' + needN(g) + ' giocatori (' + g.sel.length + '/' + needN(g) + ')' : !mxOk(g).ok ? 'Rapporto di genere non valido' : capHit ? 'Punteggio massimo raggiunto' : !st ? 'Scegli se si inizia in attacco o in difesa' : 'Inizia meta';
-  const wTyp = n ? 'Il tipo della meta si calcola dal risultato precedente' : null;
   const lp = n ? g.points[n - 1] : null, eqL = (a, b) => a.length === b.length && a.every(id => b.includes(id)), lastL = lp ? pointLine(g, lp) : [];
   const same = eqL(lastL, g.sel), tl = lp && st && lp.type !== st ? lastLineOf(g, st) : null, tlOk = !!tl && !eqL(tl.line, g.sel) && !eqL(tl.line, lastL);
-  const quick = [];
+  const quick = linesFor(g).map(l => btn(l.name, 'lnuse', { v: l.id, on: l.on }));
   if (tlOk) quick.push(btn('Ultima linea in ' + (st === 'O' ? 'attacco' : 'difesa') + ' · meta ' + (tl.i + 1), 'sellast', { v: String(tl.i) }));
   if (lastL.length && !same) quick.push(btn('Stessa linea della meta ' + n, 'sellast'));
   if (g.sel.length) quick.push(btn('Svuota', 'selclr'));
-  const ls = lineState(g);
+  if (canSaveLine(g)) quick.push(btn('Salva linea', 'lnsave'));
+  const ls = lineState(g), ml = mixLine(g);
   return {
     number: n + 1, played: n, capReached: capHit, cap: g.cap || 15,
-    note: !n ? null : hh ? 'Half: possesso cambiato' : sc(g.points[n - 1]) ? (g.cont ? 'Avete segnato: il disco resta a terra e lo raccoglie l’avversario (continuous play), si parte in difesa' : 'Avete segnato: tirate voi il pull, si parte in difesa') : (g.cont ? 'Hanno segnato: raccogliete voi il disco a terra (continuous play), si parte in attacco' : 'Hanno segnato: si parte in attacco'),
-    types: [gated('Attacco', 'typ', wTyp, { v: 'O', on: st === 'O' }), gated('Difesa', 'typ', wTyp, { v: 'D', on: st === 'D' })],
-    half: n && g.half == null ? btn('Segna half (cambio possesso)', 'half') : hh ? btn('Annulla half', 'half') : null,
+    title: n ? 'Meta ' + (n + 1) + ' · ' + (st === 'D' ? 'Difesa' : 'Attacco') : null,
+    note: !n ? null : hh ? 'Half: possesso cambiato' : ml ? null : sc(lp) ? (g.cont ? 'Avete segnato: il disco resta a terra, lo raccoglie l’avversario' : 'Avete segnato: tirate voi il pull') : (g.cont ? 'Hanno segnato: raccogliete voi il disco a terra' : 'Hanno segnato: tirano loro il pull'),
+    ratio: ml ? { majority: ml.maj + ' (ABBA)', parts: [{ label: 'Uomini ' + ml.m + '/' + ml.wm, ok: ml.m === ml.wm }, { label: 'Donne ' + ml.f + '/' + ml.wf, ok: ml.f === ml.wf }] } : null,
+    types: n ? [] : [btn('Attacco', 'typ', { v: 'O', on: st === 'O' }), btn('Difesa', 'typ', { v: 'D', on: st === 'D' })],
+    half: n && g.half == null ? btn('Segna half', 'half') : hh ? btn('Annulla half', 'half') : null,
     ready: !n && !g.t0 ? { ok: ls.ready, title: ls.ready ? 'Partita pronta' : 'Partita creata', detail: ls.ready ? 'Formazione ' + ls.have + '/' + ls.need + ' · si parte in ' + (st === 'O' ? 'attacco' : 'difesa') + '. Tocca «Inizia meta».' : ls.items.length ? ls.items.join(' · ').replace(/^./, c => c.toUpperCase()) + '.' : 'Scegli la linea della prima meta.' } : null,
     selected: g.sel.length, need: needN(g), message: UI.msg || null, quick,
-    mixed: isMx(g) ? blocksOf(mixCard(g)) : [],
+    mixed: isMx(g) && !ml ? blocksOf(mixCard(g)) : [],
     sections: sections(g, st),
     start: gated(stL, 'start', stOk ? null : stL, { primary: true })
   };
@@ -68,7 +76,7 @@ function point(g) {
     number: i + 1, type: typ(c), possession: lock ? 'pull' : hp ? 'us' : 'them', turnovers: evs(c, 'to').length,
     advanced: !!trkLive(g), panel: trkLive(g) ? blocksOf(trkCard(g)) : [],
     zone: c.type === 'O' ? 'Difesa avversaria' : 'La nostra difesa', zoneButtons: [btn('Uomo', 'zone', { v: 'm', on: !c.z }), btn('Zona', 'zone', { v: 'z', on: !!c.z })],
-    pull: lock ? btn('Registra pull', 'pull', { primary: true }) : null,
+    pull: lock ? btn('Registra pull', 'pull', { primary: true }) : null, skip: lock ? btn('Salta', 'pskip') : null,
     main: [gated(av ? 'Callahan' : 'Goal', 'goal', wP, av ? null : { primary: true }), gated(av ? 'Loro errore' : 'Turnover', 'to', wP), gated('Difesa', 'def', wDef), gated('Meta subita', 'them', wDef)],
     extra: [btn('Infortunio', 'inj'), btn('Questa meta', 'ed', { i })].concat(i ? [btn('Meta precedente', 'ed', { i: i - 1 })] : []),
     events: c.events.map((e, ix) => ({ e, ix })).filter(x => POINT_EVENTS.includes(x.e.t)).map(({ e, ix }) => ({ index: ix, text: plain(evText(e)), edit: e.t === 'opp' ? null : btn('Correggi', 'lve', { i: ix }) })),
@@ -104,6 +112,7 @@ export function live() {
       limit: { label: 'Timeout per squadra · ' + g.tmax, less: btn('Timeout per squadra: meno', 'gtmax', { v: '-' }), more: btn('Timeout per squadra: più', 'gtmax', { v: '+' }) }
     },
     undo: g.tend || !canUndo(g) ? null : btn(undo ? 'Annulla · ' + undo : 'Annulla', 'undo'),
+    quick: g.tend ? null : quick(g), target: g.tend ? null : target(g),
     setup: null, point: null, recap: [], end: null,
     editLast: !g.cur && g.points.length && !g.tend ? btn('Modifica ultima meta', 'ed', { i: g.points.length - 1 }) : null,
     issues: allPts(g).reduce((n, p) => n + (issues(p).length ? 1 : 0), 0)

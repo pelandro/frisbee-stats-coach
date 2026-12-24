@@ -42,6 +42,7 @@ import './27e-avanzata-vista-analisi.js';
 import './27g-avanzata-esporta.js';
 import './27h-statistiche-livelli.js';
 import './28-vista-linea.js';
+import './28a-linee-salvate.js';
 import './29-regole-varie.js';
 import './30-icone-navigazione.js';
 import './31-effetti.js';

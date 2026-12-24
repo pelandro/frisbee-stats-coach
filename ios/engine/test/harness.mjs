@@ -73,6 +73,7 @@ export async function createEngine({ seed = null, seedRaw = null, seedLegacy = n
       off: !!el && /(^|\s)off(\s|$)/.test(d.class || ''), why: d['data-why'] });
     await h.drain(); await h.tick(40);
   };
+  h.view = () => h.call('view');
   h.field = async (fx, fy) => h.act('av_f', undefined, { x: fx, y: fy });
   h.set = async (sel, value, { change = false } = {}) => {
     const m = /^#([\w-]+)$/.exec(sel); if (!m) throw new Error('selettore non supportato: ' + sel);

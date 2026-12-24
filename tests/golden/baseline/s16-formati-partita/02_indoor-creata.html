@@ -73,71 +73,72 @@
 </svg>Difesa</button>
 </div>
 </div>
-  <h2>Meta 1: chi gioca? (0/5)</h2>
-<div class="mu lb">Linea attacco · consigliata</div>
-<div class="grid">
-<button data-a="tog" data-v="p1" class="ptile " aria-pressed="false">
-<span class="pn rH">1</span>
-<span class="pi">
+  <h2>Chi gioca nella prima meta? (0/5)</h2>
+<div class="mu lb lnt">Linea attacco · consigliata</div>
+<div class="grid lng">
+<button data-a="tog" data-v="p1" class="ptile" aria-pressed="false" aria-label="Anna, numero 1, Handler">
 <b>Anna</b>
-<span>Handler · 0 su 0</span>
+<span>
+<i class="rH">#1</i>
+<em>Handler</em>
 </span>
 </button>
-<button data-a="tog" data-v="p5" class="ptile " aria-pressed="false">
-<span class="pn rH">5</span>
-<span class="pi">
+<button data-a="tog" data-v="p5" class="ptile" aria-pressed="false" aria-label="Elena, numero 5, Handler">
 <b>Elena</b>
-<span>Handler · 0 su 0</span>
+<span>
+<i class="rH">#5</i>
+<em>Handler</em>
 </span>
 </button>
-<button data-a="tog" data-v="p2" class="ptile " aria-pressed="false">
-<span class="pn rC">2</span>
-<span class="pi">
+<button data-a="tog" data-v="p2" class="ptile" aria-pressed="false" aria-label="Bruno, numero 2, Cutter">
 <b>Bruno</b>
-<span>Cutter · 0 su 0</span>
+<span>
+<i class="rC">#2</i>
+<em>Cutter</em>
 </span>
 </button>
-<button data-a="tog" data-v="p6" class="ptile " aria-pressed="false">
-<span class="pn ">6</span>
-<span class="pi">
+<button data-a="tog" data-v="p6" class="ptile" aria-pressed="false" aria-label="Fabio, numero 6">
 <b>Fabio</b>
-<span>0 su 0 mete</span>
+<span>
+<i class="">#6</i>
+<em>
+</em>
 </span>
 </button>
 </div>
-<div class="mu lb">Linea difesa</div>
-<div class="grid">
-<button data-a="tog" data-v="p7" class="ptile " aria-pressed="false">
-<span class="pn rH">7</span>
-<span class="pi">
+<div class="mu lb lnt">Linea difesa</div>
+<div class="grid lng">
+<button data-a="tog" data-v="p7" class="ptile" aria-pressed="false" aria-label="Giulia, numero 7, Handler">
 <b>Giulia</b>
-<span>Handler · 0 su 0</span>
+<span>
+<i class="rH">#7</i>
+<em>Handler</em>
 </span>
 </button>
-<button data-a="tog" data-v="p4" class="ptile " aria-pressed="false">
-<span class="pn rC">4</span>
-<span class="pi">
+<button data-a="tog" data-v="p4" class="ptile" aria-pressed="false" aria-label="Dario, numero 4, Cutter">
 <b>Dario</b>
-<span>Cutter · 0 su 0</span>
+<span>
+<i class="rC">#4</i>
+<em>Cutter</em>
 </span>
 </button>
-<button data-a="tog" data-v="p8" class="ptile " aria-pressed="false">
-<span class="pn rC">8</span>
-<span class="pi">
+<button data-a="tog" data-v="p8" class="ptile" aria-pressed="false" aria-label="Hugo, numero 8, Cutter">
 <b>Hugo</b>
-<span>Cutter · 0 su 0</span>
+<span>
+<i class="rC">#8</i>
+<em>Cutter</em>
 </span>
 </button>
-<button data-a="tog" data-v="p3" class="ptile " aria-pressed="false">
-<span class="pn ">3</span>
-<span class="pi">
+<button data-a="tog" data-v="p3" class="ptile" aria-pressed="false" aria-label="Carla, numero 3">
 <b>Carla</b>
-<span>0 su 0 mete</span>
+<span>
+<i class="">#3</i>
+<em>
+</em>
 </span>
 </button>
 </div>
-  <div style="height:12px">
-</div>
+  <div class="nxs">
 <div class="row mb8">
 <button data-a="tmo" data-v="us">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -150,10 +151,29 @@
 </path>
 </svg>Timeout loro 0/1</button>
 </div>
-<div style="height:10px">
+<div class="stpr tmx">
+<b>Timeout per squadra · 1</b>
+<div class="stp">
+<button data-a="gtmax" data-v="-" aria-label="Timeout per squadra: meno">−</button>
+<i>
+</i>
+<button data-a="gtmax" data-v="+" aria-label="Timeout per squadra: più">+</button>
+</div>
+</div>
+<div class="card flt qn">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="ob" aria-expanded="false">
+<span>Si gioca a 13 · half a 7</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+</div>
 </div>
 <button data-a="start" class="big pri stick off" aria-disabled="true" aria-description="Servono 5 giocatori (0/5)" data-why="Servono 5 giocatori (0/5)">Servono 5 giocatori (0/5)</button>
-<button data-a="endg" class="big mt16 endb off" aria-disabled="true" aria-description="Il pareggio non esiste: serve una squadra in vantaggio" data-why="Il pareggio non esiste: serve una squadra in vantaggio">Termina partita</button>
+<button data-a="endg" class="big mt16 endb off" aria-disabled="true" aria-description="Registra almeno una meta: senza mete non c’è un risultato" data-why="Registra almeno una meta: senza mete non c’è un risultato">Termina partita</button>
 [tabs]
 <div class="tb">
 <i id="tpill" style="left:0%;width:50%">

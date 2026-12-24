@@ -63,7 +63,7 @@ test('Pulsanti a stato nelle altre viste: scelta giocatori in linea, categoria n
   const g = mkGame({ id: 'g3', name: 'Live', roster: ros, tend: null, t0: 1000, sel: ['p1', 'p2'], first: 'O', maxp: 7 });
   const app = boot([g], { gid: 'g3', tab: 'game' });
   const h = app.ev('gameHtml(G())');
-  assert.match(h, /data-a="tog" data-v="p1" class="ptile on" aria-pressed="true"/); assert.match(h, /data-a="tog" data-v="p3" class="ptile " aria-pressed="false"/);
+  assert.match(h, /data-a="tog" data-v="p1" class="ptile on" aria-pressed="true"/); assert.match(h, /data-a="tog" data-v="p3" class="ptile" aria-pressed="false"/);
   assert.match(h, /data-a="typ" data-v="O" aria-pressed="true"/); assert.match(h, /data-a="typ" data-v="D" aria-pressed="false"/);
 });
 

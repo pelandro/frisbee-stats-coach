@@ -322,14 +322,21 @@
    "tmax": 1,
    "tos": [
     {
+     "team": "them",
+     "pt": 0,
+     "h": 1,
+     "e": 3
+    },
+    {
      "team": "us",
      "pt": 0,
-     "h": 1
+     "h": 1,
+     "e": 3
     }
    ],
    "t0": 1792483200000,
    "tend": null,
-   "u": 1792483200102,
+   "u": 1792483200103,
    "mj": null,
    "A": "M",
    "notes": "Buona difesa a zona.\nDa migliorare i pull."

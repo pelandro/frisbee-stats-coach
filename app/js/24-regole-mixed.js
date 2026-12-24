@@ -17,9 +17,12 @@ export function mxOk(g){if(!isMx(g)||needN(g)<(g.maxp||5))return{ok:true};
 export const genFull=g=>{const r=mxOk(g);return r.c&&!r.c.x?{M:r.c.m>=r.wm,F:r.c.f>=r.wf,wm:r.wm,wf:r.wf}:{}};
 /* ABBA: la maggioranza si sceglie liberamente fino alla fine della prima meta; poi la sequenza è fissa */
 export const majLocked=g=>isMx(g)&&!!g.A&&g.points.length>0;
+/* dalla seconda meta la maggioranza è decisa dall'ABBA: basta una riga dentro «Meta N» (null = serve la scheda intera: maggioranza da scegliere o giocatori senza genere) */
+export function mixLine(g){if(!majLocked(g))return null;const r=mxOk(g);if(!r.c||r.c.x)return null;return{maj:r.mj==='M'?'Più uomini':'Più donne',m:r.c.m,wm:r.wm,f:r.c.f,wf:r.wf}}
 export function mixCard(g){if(!isMx(g))return '';const r=mxOk(g),sg=suggMaj(g),[b,sm]=ratio(g),mj=effMaj(g),lk=majLocked(g);
  const bt=(v,l)=>`<button data-a="maj" data-v="${v}" class="${mj===v?'on':''}" aria-pressed="${!!(mj===v)}">${l}</button>`;
  const cnt=r.c?`<div class="mu mt12">In campo: <b style="color:${r.c.m===r.wm?'var(--ac)':'var(--rd)'}">Uomini ${r.c.m}/${r.wm}</b> · <b style="color:${r.c.f===r.wf?'var(--ac)':'var(--rd)'}">Donne ${r.c.f}/${r.wf}</b></div>`:'';
+ if(mixLine(g))return '';
  const head=`<div class="pch"><b>Mixed · rapporto ${b}-${sm}</b>${sg?`<span class="pill">ABBA · ${lk?'fissa':'suggerita'}: ${sg==='M'?'uomini':'donne'}</span>`:''}</div>`;
  const pick=lk?`<div class="mu" style="margin:4px 0 8px">Maggioranza in campo in questa meta: <b>${sg==='M'?'più uomini':'più donne'}</b> (${b}-${sm}). L’ABBA si può cambiare solo durante la prima meta.</div>`
   :`<div class="mu" style="margin:4px 0 8px">${g.points.length||g.A?'Maggioranza in campo in questa meta':'Prima meta: scegli la maggioranza (poi l’app propone A-B-B-A). Si può cambiare solo fino alla fine della prima meta.'}</div><div class="row segc">${bt('M','Più uomini ('+b+'-'+sm+')')}${bt('F','Più donne ('+b+'-'+sm+')')}</div>`;

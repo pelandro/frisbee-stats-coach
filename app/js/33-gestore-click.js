@@ -4,9 +4,9 @@ import {ARCH, archResume} from './02b-archivio-copie.js';
 import {svSaveNow} from './34-persistenza-cloud.js';
 import {updCheck, updGo} from './41-pwa.js';
 import {applyTm, dupMsg, rosDup, tattr, TM, tnum} from './03-stato-dati.js';
-import {fmt, G, last, locked, npSet, poss, save} from './05-helper-partita.js';
+import {fmt, G, last, locked, nm, npSet, poss, save, toOpen} from './05-helper-partita.js';
 import {trkSideStart, trkToP} from './05a-avanzata-stato.js';
-import {endCheck, endWhy, lastTmo, pick, score, selType, undoPrev, undoStep} from './06-regole-partita.js';
+import {capSet, endCheck, endWhy, halfSet, lastTmo, pick, score, selType, undoPrev, undoStep} from './06-regole-partita.js';
 import {applyEv, defDay, evTarget, goalShort, livG, undoShort} from './08-vista-home.js';
 import {textExport} from './12-vista-statistiche.js';
 import {edmInert, menuClose, menuToggle, swClose, swToggle} from './14-scorrimento-menu.js';
@@ -16,6 +16,7 @@ import {GRP} from './19-vista-generali.js';
 import {toast, toastHide} from './21-avvisi.js';
 import {copyRep, pdfDownload} from './22-esporta-pdf.js';
 import {effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mixed.js';
+import {linesAct} from './28a-linee-salvate.js';
 import {DRAFT, OPEN} from './26-filtri.js';
 import {fixNums, tmoH, tmoWhy} from './29-regole-varie.js';
 import {foldOpen, foldToggle, goSec} from './30-icone-navigazione.js';
@@ -42,6 +43,9 @@ function pointToast(g){const pi=g.points.length-1,p=g.points[pi],e=last(p),[u,t]
  if(e.t==='them')toast('Meta subita · '+u+'–'+t,{label:'Annulla',undo:()=>{if(!same())return gone;undoTap(g);return null}});
  else toast(goalShort(e)+' · '+u+'–'+t,{label:'Correggi',undo:()=>{if(!same())return gone;UI.P=editPicker(e,pi,p.events.length-1);return null}})}
 
+/* turnover registrato con il solo nome: il tipo si aggiunge adesso con due tocchi, oppure più tardi con ✏ */
+function typeToast(g){const c=g.cur,i=c.events.length-1,e=c.events[i];toast('Turnover '+nm(e.p)+' registrato',{label:'Aggiungi il tipo',undo:()=>{if(g.cur!==c||c.events[i]!==e||S.gid!==g.id)return 'Usa «Modifica» per aggiungere il tipo';UI.P={k:'to2',p:e.p,tw:e.loc||'',ed:{pi:g.points.length,ei:i}};return null}})}
+
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init33(){
 document.addEventListener('click',ev=>{
@@ -62,7 +66,7 @@ document.addEventListener('click',ev=>{
  UI.SWP=null;
  const k0=skey();
  const a=b.dataset.a,v=b.dataset.v,g=S.gid?G():null,st0=g?(g.cur?1:0)+'|'+g.points.length:null;
- const fx0=fxN(g);
+ const fx0=fxN(g),nev=g&&g.cur?g.cur.events.length:0;
  preTap(b);
  UI.NAV=['opg','evo','newg','pl','ed','nfc'].includes(a)?'push':['back','evx','nfx','plx','edx'].includes(a)?'pop':a==='tab'&&v!==S.tab?'fade':null;if(a==='tab'&&v===S.tab)UI.NAVSM=true;
  if(UI.P&&!['pick','popt','close','mku','mkd'].includes(a))UI.P=null;
@@ -77,6 +81,7 @@ document.addEventListener('click',ev=>{
  else if(a==='back'){S.gid=null;S.tab='home';UI.P=null;UI.cpy=''}
  else if(a==='add'){const n=((document.getElementById('np')||{}).value||'').trim(),nu=((document.getElementById('npn')||{}).value||'').trim();if(n){{const q={id:'p'+Date.now()+Math.floor(Math.random()*999),name:n,num:nu===''?null:+nu,role:UI.NR,line:UI.NL,gen:UI.NG};S.roster.push(q);const T=TM(S.tm);if(T){T.mem.push(q.id);if(nu!=='')T.nums[q.id]=+nu}const dm=nu===''?'':dupMsg(rosDup().filter(([k])=>+k===+nu));if(dm)setTimeout(()=>toast(dm),0)}UI.NR=null;UI.NL=null;UI.NG=null;delete DRAFT.np;delete DRAFT.npn}else toast('Scrivi prima il nome del giocatore')}
  else if(a==='tsort'){UI.TSORT=v}
+ else if(a.charAt(0)==='l'&&['lnnew','lned','lntog','lndel','lnuse','lnsave'].includes(a))linesAct(a,v,g);
  else if(a==='tmsel'){S.tm=v||null}
  else if(a==='tmnew'){const t={id:'t'+Date.now(),name:'Squadra '+(S.teams.length+1),cat:'O',mode:null,mem:[],nums:{},ov:{}};S.teams.push(t);S.tm=t.id}
  else if(a==='tmcat'){const t=TM(S.tm);if(t)t.cat=v}
@@ -94,7 +99,7 @@ document.addEventListener('click',ev=>{
  else if(a==='del'){if(S.roster.some(p=>p.id===v))UI.CFM=mkCfm('del',v)}
  else if(a==='fold')foldToggle(v);
  else if(a==='open'){OPEN[v]=!OPEN[v];if(OPEN[v])UI.OPA=v;else if(v==='evnew'){UI.EVF={cat:null,mode:null,tmax:null,team:null};delete DRAFT.en}}
- else if(a==='newg'){const lg=S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{},lm=lg.mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='custom'&&lg.tmax!=null?lg.tmax:fmtTmax(lm),team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};if(lm==='custom'){S.nf.n=lg.maxp||5;S.nf.cap=lg.cap||13;S.nf.fld=Object.assign({},fmtSpec(lg).fld);if(lg.cont)S.nf.cont=1}{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
+ else if(a==='newg'){const lg=S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{},lm=lg.mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='custom'&&lg.tmax!=null?lg.tmax:fmtTmax(lm),team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};if(lm==='custom'){S.nf.n=lg.maxp||5;S.nf.cap=lg.cap0||lg.cap||13;S.nf.fld=Object.assign({},fmtSpec(lg).fld);if(lg.cont)S.nf.cont=1}{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
  else if(a==='per'){UI.PER=v}
  else if(a==='ctx'){UI.CTX=v}
  else if(a==='savenote'){const el=document.getElementById('gnote');if(g&&el){g.notes=el.value;toast('Note salvate ✓')}}
@@ -202,6 +207,8 @@ document.addEventListener('click',ev=>{
   else if(a==='to'){if(g.cur&&!locked(g.cur)){if(poss(g.cur))UI.P=trkToP(g);else{g.cur.events.push({t:'opp'});toast('Errore avversario registrato ✓')}}}
   else if(a==='goal'){if(g.cur&&!locked(g.cur))UI.P={k:'g1'}}
   else if(a==='pull')UI.P={k:'pl1'};
+  else if(a==='pskip'){if(g.cur&&locked(g.cur)){g.cur.events.push({t:'pull',p:'unk',out:false,x:1});toast('Pull saltato: non entra nelle statistiche')}}   /* il gioco è già ripartito: si va avanti senza sapere chi e dove */
+  else if(a==='gtcap'||a==='ghcap'){const c0=g.cap,h0=g.hc,k0=g.cap0;(a==='gtcap'?capSet:halfSet)(g,v);if(v==='t')toast(a==='gtcap'?'Time cap: si gioca a '+g.cap:'Half a '+g.hc,{label:'Annulla',undo:()=>{g.cap=c0;[['hc',h0],['cap0',k0]].forEach(([k,x])=>{if(x==null)delete g[k];else g[k]=x});return 'Obiettivo di prima: a '+g.cap}})}
   else if(a==='inj')UI.P={k:'in1'};
   else if(a==='def'){if(g.cur&&!locked(g.cur)&&!poss(g.cur))UI.P={k:'d1'}}
   else if(a==='them'){if(g.cur&&!locked(g.cur)&&!poss(g.cur)){g.cur.events.push({t:'them'});endCheck(g)}}
@@ -219,6 +226,7 @@ document.addEventListener('click',ev=>{
  }
  act2(b);
  if(g&&!g.tend&&S.gid===g.id&&UI.ED===null&&g.points.length>+st0.split('|')[1])pointToast(g);
+ if(a==='pick'&&g&&g.cur&&UI.ED===null&&!UI.P&&g.cur.events.length>nev&&toOpen(last(g.cur)))typeToast(g);
  trkAfter(g,tsn);
  save();
  if((UI.NAV==='push'||UI.NAV==='pop')&&document.startViewTransition&&!window.__noVT&&!RM()&&!document.querySelector('#app .modal')){const dir=UI.NAV,de=document.documentElement;UI.NAV='vt';de.classList.add('vt-'+dir);UI.LOCKT=performance.now()+420;

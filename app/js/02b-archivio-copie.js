@@ -45,7 +45,8 @@ export const archEmpty=()=>!((S.games&&S.games.length)||(S.roster&&S.roster.leng
 const archClass=k=>k==='avvio'?'avvio':k==='giorno'?'giorno':'prima';
 const archDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 /* impronta dei soli dati (rosa, partite, eventi, squadre): serve a capire se il telefono e la copia hanno gli stessi dati */
-const archData=()=>h53(JSON.stringify([S.roster,S.games,S.events,S.teams]));
+const archSig=o=>h53(JSON.stringify([o.roster,o.games,o.events,o.teams].concat(o.lines?[o.lines]:[])));   /* le linee salvate contano solo se ce ne sono: le copie fatte prima restano confrontabili */
+const archData=()=>archSig(S);
 /* ultimo salvataggio: si riscrive solo se il contenuto è cambiato; uno stato vuoto non sostituisce mai uno con dati.
    lok = la memoria del telefono funzionava quando si è scritto (se no, la copia è più recente di ciò che il telefono ha). */
 async function archPutCur(){if(archEmpty())return false;const json=JSON.stringify(S),h=h53(json),lok=SYS.localOk!==false;if(h===ARCH.lastH&&ARCH.cur&&ARCH.cur.lok===lok)return false;
@@ -55,7 +56,7 @@ async function archSnapNow(kind,why,json){if(!ARCH.ok)return null;
  const j=json!=null?json:JSON.stringify(S),h=h53(j),last=ARCH.snaps.find(s=>s.kind===kind);if(last&&last.h===h)return last.id;
  let o;try{o=JSON.parse(j)}catch(e){return null}
  const t=Date.now(),id=t.toString(36)+'-'+kind+'-'+h.toString(36).slice(0,6);
- const meta={id,t,kind,why:why||'',h,hd:h53(JSON.stringify([o.roster,o.games,o.events,o.teams])),games:(o.games||[]).length,roster:(o.roster||[]).length,size:j.length,day:archDay(t)};
+ const meta={id,t,kind,why:why||'',h,hd:archSig(o),games:(o.games||[]).length,roster:(o.roster||[]).length,size:j.length,day:archDay(t)};
  try{await ARCHDB.putSnap(id,meta,j)}
  catch(e){const old=ARCH.snaps.filter(s=>archClass(s.kind)!=='prima').slice(-1)[0];if(!old)throw e;   /* spazio pieno: si libera la copia automatica più vecchia e si riprova una volta */
   await ARCHDB.delSnap(old.id);ARCH.snaps=ARCH.snaps.filter(x=>x.id!==old.id);await ARCHDB.putSnap(id,meta,j)}

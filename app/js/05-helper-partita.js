@@ -28,5 +28,7 @@ const pad=n=>String(n).padStart(2,'0');
 export const nPl=(n,s,p)=>n+' '+(n===1?s:p);
 export const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+pad(m):m)+':'+pad(s%60)};
 export const dur=g=>fmt((g.tend>1?g.tend:Date.now())-g.t0);
+/* di un turnover si sa chi ma non ancora come (registrato in due tocchi) */
+export const toOpen=e=>!!e&&e.t==='to'&&!e.k&&e.p!=='unk'&&e.p!=='team';
 export const KL={l:'errore di lancio',p:'errore di presa',d:'grande difesa avversaria',i:'intercetto avversario',s:'stall out'};
 export const typ=p=>p.type==='D'?'🛡 Difesa':p.type==='O'?'🏃 Attacco':'';

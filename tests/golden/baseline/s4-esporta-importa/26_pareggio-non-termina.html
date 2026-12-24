@@ -20,7 +20,7 @@
 <small>NOI</small>
 <span class="">1</span>
 <i>–</i>
-<span class="bump">1</span>
+<span class="">1</span>
 <small>LORO</small>
 </div>
 </div>
@@ -62,35 +62,25 @@
 </span>
 </div>
 </div>
-<div class="card">
-<b>Prossima meta: si parte in</b>
-<div class="mu">Hanno segnato: si parte in attacco</div>
-<div class="row segc mt8">
-<button data-a="typ" data-v="O" aria-pressed="true" class="on off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M4.5 12h14">
-</path>
-<path d="M13 6l6 6-6 6">
-</path>
-</svg>Attacco</button>
-<button data-a="typ" data-v="D" aria-pressed="false" class="off" aria-disabled="true" aria-description="Il tipo della meta si calcola dal risultato precedente" data-why="Il tipo della meta si calcola dal risultato precedente">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
-</path>
-</svg>Difesa</button>
+<div class="card nxt">
+<div class="pch">
+<h2 class="nxh">Meta 3 · 🏃 Attacco</h2>
+<span class="pill " aria-label="0 giocatori scelti su 2">0/2</span>
 </div>
-<button data-a="half" class="mt8 w100">Segna half (cambio possesso)</button>
-</div>
-  <button class="big mt8" data-a="undo">
+<div class="mu fs13">Hanno segnato: tirano loro il pull</div>
+<div class="row nxr">
+<button data-a="undo" class="nxu">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 14L4 9l5-5">
 </path>
 <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H10">
 </path>
-</svg>Annulla ultima azione<span class="und"> · Meta subita</span>
+</svg>Annulla<span class="und"> · Meta subita</span>
 </button>
-<h2>Meta 3: chi gioca? (0/2)</h2>
-<div class="chips lnq">
+<button data-a="half" class="nxf">Segna half</button>
+</div>
+</div>
+  <div class="chips lnq" role="group" aria-label="Linee pronte">
 <button class="chip" data-a="sellast">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M20 11.5A8 8 0 0 0 6 6.5L4 8.5">
@@ -103,23 +93,33 @@
 </path>
 </svg>Stessa linea della meta 2</button>
 </div>
-<div class="grid">
-<button data-a="tog" data-v="p1792483218540600" class="ptile " aria-pressed="false">
-<span class="pn ">1</span>
-<span class="pi">
+<div class="grid lng">
+<button data-a="tog" data-v="p1792483218540600" class="ptile" aria-pressed="false" aria-label="Anna, numero 1, 2 di fila, 2 su 2 mete">
 <b>Anna</b>
-<span>2 su 2 mete</span>
+<span>
+<i class="">#1</i>
+<em>2 di fila</em>
 </span>
 </button>
-<button data-a="tog" data-v="p1792483218660447" class="ptile " aria-pressed="false">
-<span class="pn ">2</span>
-<span class="pi">
+<button data-a="tog" data-v="p1792483218660447" class="ptile" aria-pressed="false" aria-label="Bruno, numero 2, 2 di fila, 2 su 2 mete">
 <b>Bruno</b>
-<span>2 su 2 mete</span>
+<span>
+<i class="">#2</i>
+<em>2 di fila</em>
 </span>
 </button>
 </div>
-  <div style="height:12px">
+  <div class="nxs">
+<div class="card flt qn">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="qn" aria-expanded="false">
+<span>Hold 1/1 · Break 0/1 · Turnover 0</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
 </div>
 <div class="row mb8">
 <button data-a="tmo" data-v="us">
@@ -133,7 +133,26 @@
 </path>
 </svg>Timeout loro 0/2</button>
 </div>
-<div style="height:10px">
+<div class="stpr tmx">
+<b>Timeout per squadra · 2</b>
+<div class="stp">
+<button data-a="gtmax" data-v="-" aria-label="Timeout per squadra: meno">−</button>
+<i>
+</i>
+<button data-a="gtmax" data-v="+" aria-label="Timeout per squadra: più">+</button>
+</div>
+</div>
+<div class="card flt qn">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="ob" aria-expanded="false">
+<span>Si gioca a 15 · half a 8</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+</div>
 </div>
 <button data-a="start" class="big pri stick off" aria-disabled="true" aria-description="Servono 2 giocatori (0/2)" data-why="Servono 2 giocatori (0/2)">Servono 2 giocatori (0/2)</button>
 <button class="big mt8" data-a="ed" data-i="1">
@@ -232,7 +251,15 @@
 </svg>Modifica meta</button>
 </div>
 </div>
-<button data-a="endg" class="big mt16 endb off" aria-disabled="true" aria-description="Il pareggio non esiste: serve una squadra in vantaggio" data-why="Il pareggio non esiste: serve una squadra in vantaggio">Termina partita</button>
+<button data-a="endg" class="big mt16 endb">Termina partita</button>
+<div class="modal in" data-a="cfmx">
+<div class="sheet cfm" data-stop="1" role="alertdialog" aria-modal="true" aria-labelledby="sht" aria-describedby="cfmm" tabindex="-1">
+<h3 id="sht">Terminare la partita?</h3>
+<p class="cm" id="cfmm">Risultato finale 1–1, pareggio. Potrai riaprirla quando vuoi.</p>
+<button class="big cfa ok" data-a="cfmgo">Termina partita</button>
+<button class="big cfc" data-a="cfmx">Annulla</button>
+</div>
+</div>
 [tabs]
 <div class="tb">
 <i id="tpill" style="left:0%;width:50%">
@@ -264,7 +291,7 @@
 
 [rep]
 
-[toast] Il pareggio non esiste: serve una squadra in vantaggio
+[toast] Meta subita · 1–1Annulla
 [menu] 
 [body] 
 [html] 

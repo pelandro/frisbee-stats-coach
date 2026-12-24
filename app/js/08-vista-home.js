@@ -2,7 +2,7 @@ import {FMT_ORD, FORMATI, fmtContHtml, fmtFldStd, fmtLabel, fmtSpec} from './01a
 import {S, SYS, UI} from './00a-stato.js';
 import {esc, offA} from './01-util.js';
 import {TM, tmName} from './03-stato-dati.js';
-import {byNum, dur, evs, fmt, KL, last, nm, nPl} from './05-helper-partita.js';
+import {byNum, dur, evs, fmt, KL, last, nm, nPl, toOpen} from './05-helper-partita.js';
 import {bilancio, bilTxt, esito, lastTmo, score} from './06-regole-partita.js';
 import {swp} from './14-scorrimento-menu.js';
 import {empty, onbHtml} from './17-stati-vuoti.js';
@@ -24,9 +24,9 @@ export const goalShort=e=>{const w=id=>id==='unk'?'non ricordato':(nm(id).match(
 export function evText(e){return evTextB(e)+(e&&e.y&&TRK_YL[e.y]?' · '+TRK_YL[e.y].toLowerCase():'')+(e&&e.c?' 📍':'')}   /* 📍 = l'evento ha una posizione sul campo (solo registrazione avanzata) */
 function evTextB(e){
  if(e.t==='ps')return '🥏 Passaggio '+(e.f?esc(nm(e.f))+' → ':'→ ')+esc(nm(e.r));
- if(e.t==='to')return '↻ '+esc(nm(e.p))+' – '+(KL[e.k]||'turnover')+(e.loc==='c'?' · centro campo':e.loc==='m'?' · zona di meta':'');
+ if(e.t==='to')return '↻ '+esc(nm(e.p))+' – '+(KL[e.k]||(toOpen(e)?'tipo da precisare':'turnover'))+(e.loc==='c'?' · centro campo':e.loc==='m'?' · zona di meta':'');
  if(e.t==='opp')return '🔄 Errore avversario';
- if(e.t==='pull')return '🥏 Pull: '+esc(nm(e.p))+' ('+(e.out?'fuori':'dentro')+')';
+ if(e.t==='pull')return e.x?'🥏 Pull non registrato':'🥏 Pull: '+esc(nm(e.p))+' ('+(e.out?'fuori':'dentro')+')';
  if(e.t==='def')return '🛡 '+esc(nm(e.p))+' – '+(e.k==='t'?'difesa in tuffo':e.k==='s'?'stall out':e.p==='unk'?'difesa':'difesa normale');
  if(e.t==='inj')return '🩹 '+esc(nm(e.o))+' → '+esc(nm(e.i));
  if(e.t==='goal')return '🎯 Goal '+(e.s==='unk'?'(marcatore non ricordato)':esc(nm(e.s)))+(e.a?' (assist '+(e.a==='unk'?'non ricordato':esc(nm(e.a)))+(e.k==='s'?', sparo':'')+')':' (Callahan)');

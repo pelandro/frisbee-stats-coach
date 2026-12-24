@@ -463,12 +463,44 @@ public struct LiveModel: Decodable, Equatable {
         public let num: Int?
         public let role: String?
         public let played: Int
+        public let fresh: String?        // «3 di fila», «fuori da 2» (assente prima della seconda meta)
+        public let tired: Bool?          // da tre mete di fila in campo
         public let selected: Bool
         public let dimmed: Bool
     }
     public struct LineSection: Decodable, Equatable {
         public let title: String
         public let players: [Player]
+    }
+    /// Le quote del Mixed in una riga, quando la maggioranza è già decisa.
+    public struct Ratio: Decodable, Equatable {
+        public struct Part: Decodable, Equatable {
+            public let label: String
+            public let ok: Bool
+        }
+        public let majority: String
+        public let parts: [Part]
+    }
+    /// Riga chiusa con i numeri della partita: `rows` c'è solo quando è aperta.
+    public struct QuickNumbers: Decodable, Equatable {
+        public struct Row: Decodable, Equatable {
+            public let label: String
+            public let value: String
+            public let note: String?
+        }
+        public let summary: String
+        public let open: Bool
+        public let toggle: ActionItem
+        public let rows: [Row]
+    }
+    /// A quanto si gioca (e quando scatta l'half): si cambia durante la partita, anche con il time cap.
+    public struct Target: Decodable, Equatable {
+        public let summary: String
+        public let open: Bool
+        public let toggle: ActionItem
+        public let steps: [Limit]
+        public let caps: [ActionItem]
+        public let note: String
     }
     public struct Ready: Decodable, Equatable {
         public let ok: Bool
@@ -480,7 +512,9 @@ public struct LiveModel: Decodable, Equatable {
         public let played: Int?
         public let capReached: Bool
         public let cap: Int
+        public let title: String?        // «Meta 9 · Difesa»; assente alla prima meta, dove si sceglie come partire
         public let note: String?
+        public let ratio: Ratio?
         public let types: [ActionItem]
         public let half: ActionItem?
         public let ready: Ready?
@@ -516,6 +550,7 @@ public struct LiveModel: Decodable, Equatable {
         public let zone: String
         public let zoneButtons: [ActionItem]
         public let pull: ActionItem?
+        public let skip: ActionItem?     // il gioco è ripartito prima di segnare il pull
         public let main: [ActionItem]
         public let extra: [ActionItem]
         public let events: [PointEvent]
@@ -538,6 +573,8 @@ public struct LiveModel: Decodable, Equatable {
     public let phase: String?          // setup | point | finished
     public let timeouts: Timeouts?
     public let undo: ActionItem?
+    public let quick: QuickNumbers?
+    public let target: Target?
     public let setup: Setup?
     public let point: Point?
     public let recap: [Block]?

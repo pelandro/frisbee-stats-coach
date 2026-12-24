@@ -3096,3 +3096,78 @@
 **Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
 - istantanee cambiate o nuove: 15/15
 - 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
+
+## 2026-12-24 · s1-base
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 20/41
+- 03_squadra-8-giocatori, 05_partita-creata, 06_linea-scelta, 07_meta1-iniziata, 08_meta1-turnover, 09_meta1-difesa, 10_meta1-goal-assist-sparo, 11_meta2-pull, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 37_generali, 38_generali-avanzate, 39_generali-riepilogo, 40_generali-analisi
+
+## 2026-12-24 · s12-avanzata
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 38/70
+- 05_partita-creata, 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 24_meta1-goal, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 49_meta5-tipo-lancio-riga, 50_meta5-tipo-scelto, 51_meta5-punto-in-end-zone-avversaria, 52_meta5-meta-con-un-tocco, 53_meta5-goal-con-tipo
+
+## 2026-12-24 · s10-memoria-piena
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 3/12
+- 02_avviso-nessun-salvataggio, 03_avviso-persistente-con-copie, 04_dettagli-salvataggio
+
+## 2026-12-24 · s13-cambio-modalita
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 11/16
+- 01_meta1-semplice, 03_meta2-semplice-in-corso, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 09_meta2-goal, 10_meta3-iniziata, 11_meta4-pronta-semplice, 12_meta4-semplice, 13_meta5-break-semplice
+
+## 2026-12-24 · s17-ruolo-per-squadra
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 7/8
+- 01_tutti-elenco, 03_tutti-modifica, 04_squadra-a-modifica, 05_squadra-a-eccezioni, 06_squadra-b-predefiniti, 07_tutti-cambiato, 08_fine
+
+## 2026-12-24 · s15-archivio-compresso
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 1/4
+- 04_partita-nuova-con-meta-in-corso
+
+## 2026-12-24 · s16-formati-partita
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 8/19
+- 02_indoor-creata, 03_indoor-goal, 04_indoor-avanzata-campo, 06_grass-campo-cambiato-creata, 08_personalizzata-creata, 09_personalizzata-in-campo-4, 10_personalizzata-goal, 17_evento-partita-creata
+
+## 2026-12-24 · s20-continuous-play
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 5/8
+- 02_meta1-pull-da-fare, 03_meta2-prossima-continuous, 04_meta2-difesa-senza-pull, 05_modalita-campo-foglio, 06_modalita-campo-schermo-spento
+
+## 2026-12-24 · s21-vento
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 1/8
+- 05_generali-vento
+
+## 2026-12-24 · s5-casi-limite
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 2/8
+- 05_dopo-primo-salvataggio, 06_esito-a1-conservato-in-quarantena-archivio-valido
+
+## 2026-12-24 · s6-formato-vecchio
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 4/4
+- 01_home-migrata, 02_squadra-migrata, 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-12-24 · s4-esporta-importa
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 9/28
+- 04_pdf-generali, 18_generali-dopo-import, 20_nome-mancante, 23_start-senza-linea, 24_goal-1-0, 25_pari-1-1, 26_pareggio-non-termina, 27_turnover-con-disco-scelta-giocatore, 28_timeout-finiti
+
+## 2026-12-24 · s2-mixed-live
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 77/86
+- 01_numeri-sistemati, 02_squadra-creata, 06_partita-mixed-creata, 07_aiuto, 08_inizia-meta-non-valido, 09_troppi-giocatori, 10_svuota-linea, 11_donne-al-completo, 12_donna-in-piu-bloccata, 13_linea-mixed-ok, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove-fuori, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_eventi-aggiunti, 43_esito-meta-subita, …
+
+## 2026-12-24 · s3-eventi-squadre-generali
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 42/67
+- 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 20_partita-creata, 23_partita-in-corso, 24_squadra, 25_squadra-open-a, 26_squadra-nuova, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 34_squadra-eliminata, 35_giocatore-eliminato, 36_squadra-tutti, 43_generali-riepilogo, 44_generali-analisi, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 58_nessuna-partita, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, …
+
+## 2026-12-24 · s7-half-e-tetto
+**Motivo:** Revisione: linea compatta con chi è fresco, linee salvate, numeri rapidi, timeout e obiettivo modificabili, Ripristina, pareggio, pull saltato, turnover senza tipo
+- istantanee cambiate o nuove: 20/20
+- 01_inizio, 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro

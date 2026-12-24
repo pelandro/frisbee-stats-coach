@@ -141,3 +141,8 @@ body:not(.edm) .rost .prt::after{content:"";flex:none;width:8px;height:8px;margi
 .wlow{color:var(--warn);font-weight:700}
 /* riga «Account in uso» nelle Partite (solo con più archivi sul telefono) */
 .cst.acw{color:var(--tx);margin-top:-8px}
+/* riga unica dei filtri in Generali: prima quante partite, sotto che cosa è filtrato */
+.fl2{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25;padding:6px 0;min-width:0}
+.flh .hdb .fl2 small{margin-left:0;overflow-wrap:anywhere}
+.flc{margin-bottom:var(--sp-3)}.flc .chips,.fls .chips{margin-top:4px}
+.fls{padding-bottom:var(--sp-3);margin-bottom:var(--sp-3);border-bottom:.5px solid var(--sep)}

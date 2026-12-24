@@ -166,24 +166,44 @@
 </div>
 <div class="lvT">
 <div class="row mb8">
-<button data-a="tmo" data-v="us" class="off" aria-disabled="true" aria-description="Timeout finiti (1/1)" data-why="Timeout finiti (1/1)">
+<button data-a="tmo" data-v="us">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 5.5v13M15 5.5v13" stroke-width="2.6">
 </path>
 </svg>Timeout noi 1/1</button>
-<button data-a="tmo" data-v="them" class="off" aria-disabled="true" aria-description="Il timeout avversario si chiama solo quando hanno il disco" data-why="Il timeout avversario si chiama solo quando hanno il disco">
+<button data-a="tmo" data-v="them">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 5.5v13M15 5.5v13" stroke-width="2.6">
 </path>
-</svg>Timeout loro 0/1</button>
+</svg>Timeout loro 1/1</button>
 </div>
-<div class="mu" style="margin:0 0 8px">Timeout presi: noi (meta 1) <button data-a="tmundo" style="min-height:30px;padding:2px 8px">
+<div class="mu" style="margin:0 0 8px">Timeout presi: loro (meta 1) · noi (meta 1) <button data-a="tmundo" style="min-height:30px;padding:2px 8px">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 14L4 9l5-5">
 </path>
 <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H10">
 </path>
 </svg>togli ultimo</button>
+</div>
+<div class="stpr tmx">
+<b>Timeout per squadra · 1</b>
+<div class="stp">
+<button data-a="gtmax" data-v="-" aria-label="Timeout per squadra: meno">−</button>
+<i>
+</i>
+<button data-a="gtmax" data-v="+" aria-label="Timeout per squadra: più">+</button>
+</div>
+</div>
+<div class="card flt qn">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="ob" aria-expanded="false">
+<span>Si gioca a 15</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
 </div>
 </div>
 <div class="lvE">
@@ -197,6 +217,17 @@
 <button class="chip" data-a="mk" data-i="3" data-v="p1792483200000174">#5 Elena</button>
 <button class="chip" data-a="mk" data-i="3" data-v="p1792483200000526">#6 Fabio</button>
 <button class="chip" data-a="mk" data-i="3" data-v="p1792483200000624">#8 Hugo</button>
+</div>
+</div>
+<div class="card flt qn">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="qn" aria-expanded="false">
+<span>Hold 1/1 · Break 1/2 · Turnover 2</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
 </div>
 </div>
 </div>
@@ -404,6 +435,9 @@
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 5.5v13M15 5.5v13" stroke-width="2.6">
 </path>
+</svg>timeout loro · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M9 5.5v13M15 5.5v13" stroke-width="2.6">
+</path>
 </svg>timeout noi</div>
 <div class="chips">
 <button class="chip" data-a="mk" data-i="0" data-v="p1792483200000600">#1 Anna ↻1</button>
@@ -456,7 +490,7 @@
 
 [rep]
 
-[toast] Goal annullato: la meta 4 riprende
+[toast] Goal annullato: la meta 4 riprendeRipristina
 [menu] 
 [body] 
 [html] 

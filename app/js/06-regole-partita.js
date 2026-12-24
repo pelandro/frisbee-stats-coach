@@ -1,5 +1,6 @@
 import {S, UI} from './00a-stato.js';
 import {allPts, isEnd, last, poss, sc} from './05-helper-partita.js';
+import {FMT_LIM} from './01a-formati.js';
 import {trkAssist, trkClamp, trkLoc, trkSparo} from './05a-avanzata-stato.js';
 import {trkId} from './27a-avanzata-modello.js';
 import {putEv, retype} from './36-regole-modifica.js';
@@ -11,9 +12,16 @@ export const bilancio=gs=>{const b={w:0,l:0,d:0};gs.forEach(g=>{const e=esito(g)
 export const bilTxt=b=>[b.w+(b.w===1?' vinta':' vinte'),b.d?b.d+' pari':'',b.l+(b.l===1?' persa':' perse')].filter(Boolean).join(' · ');
 /* perché non si può ancora terminare ('' = si può): serve almeno una meta conclusa. Il pareggio va bene */
 export const endWhy=g=>g.points.length?'':'Registra almeno una meta: senza mete non c\u2019è un risultato';
+/* si gioca a `cap`; l'half scatta a `hc`, di norma metà del punteggio (arrotondata per eccesso) */
+const capOf=g=>g.cap||15;
+export const halfAt=g=>g.hc||Math.ceil(capOf(g)/2);
+const topOf=g=>Math.max(...score(g));
+/* cambia il punteggio a cui si gioca durante la partita (time cap, regole del torneo). v: '+' '-' di un punto · 't' = time cap, punteggio più alto + 1. L'half resta dov'era: abbassare l'obiettivo non lo fa scattare da solo */
+export function capSet(g,v){const top=topOf(g),c=v==='t'?top+1:capOf(g)+(v==='+'?1:-1),n=Math.max(top+1,Math.min(FMT_LIM.cap[1],c));if(n===capOf(g))return;if(g.half==null&&!g.hc)g.hc=halfAt(g);if(g.cap0==null)g.cap0=capOf(g);g.cap=n}
+export function halfSet(g,v){const top=topOf(g);if(g.half==null)g.hc=v==='t'?top+1:Math.max(top+1,Math.min(FMT_LIM.cap[1],halfAt(g)+(v==='+'?1:-1)))}
 function startType(g){const n=g.points.length;if(n===0)return g.first||null;if(g.half===n)return g.first==='O'?'D':'O';return sc(g.points[n-1])?'D':'O'}
 export const selType=g=>g.ov||startType(g);
-export function endCheck(g){if(isEnd(g.cur)){g.cur.t1=Date.now();g.points.push(g.cur);g.cur=null;g.sel=[];const[u,t]=score(g);if(g.half==null&&(u>=Math.ceil((g.cap||15)/2)||t>=Math.ceil((g.cap||15)/2)))g.half=g.points.length}}
+export function endCheck(g){if(isEnd(g.cur)){g.cur.t1=Date.now();g.points.push(g.cur);g.cur=null;g.sel=[];const[u,t]=score(g);if(g.half==null&&Math.max(u,t)>=halfAt(g))g.half=g.points.length}}
 /* timeout chiamato DOPO l'ultima azione registrata: x.e = quanti eventi aveva la meta in quel momento (−1 = meta non ancora iniziata). È l'ultima cosa fatta, quindi «Annulla» toglie quello. −1 se non c'è (o se è di una versione che non lo segnava) */
 export const lastTmo=g=>{const n=g.cur?g.cur.events.length:-1;for(let i=g.tos.length-1;i>=0;i--)if(g.tos[i].pt===g.points.length&&g.tos[i].e===n)return i;return -1};
 export const canUndo=g=>!!g.cur||g.points.length>0||lastTmo(g)>=0;
@@ -41,7 +49,7 @@ export function pick(g,v){if(!UI.P||UI.P.k==='mk'||UI.P.k==='help')return;const 
  const tp=(p,kd)=>{const l=(!ed&&trkLoc(g))||UI.P.tw||null;fin(Object.assign({t:'to',p,k:kd},l?{loc:l}:{}))};
  const fin=ev=>{if(ed){const was=isEnd(c)?sc(c):null;putEv(c,ed,ev);const now=isEnd(c)?sc(c):null;if(was!==now)retype(g);UI.P=null}else{c.events.push(ev);UI.P=null;if(ev.t==='goal')endCheck(g)}};
  /* un solo foglio per evento: le opzioni (tipo, dove, sparo, dentro/fuori) si scelgono PRIMA di toccare il nome, con il valore di partenza già evidenziato; il nome registra */
- if(k==='to1'){if(v==='opp')fin({t:'opp'});else if(v==='team'||v==='unk')tp(v,null);else if(!UI.P.tk){UI.P.hint=1;return}else tp(v,UI.P.tk)}
+ if(k==='to1'){if(v==='opp')fin({t:'opp'});else if(v==='team'||v==='unk')tp(v,null);else tp(v,UI.P.tk||null)}   /* senza tipo si registra lo stesso (il gioco corre): resta «da precisare» */
  else if(k==='to2'){if(UI.P.av&&v==='p')nx({k:'to2r',p:UI.P.p,tw:UI.P.tw});else tp(UI.P.p,v)}
  else if(k==='to2r')tp(v,'p');
  else if(k==='g1'){if(ed||poss(c)){const h=ed?null:trkAssist(g,v);if(h&&trkSparo(g))fin({t:'goal',s:v,a:h,k:'s'});else if(h)nx({k:'g3',s:v,a:h});else nx({k:'g2',s:v,ak:UI.P.ak})}else nx({k:'cal',s:v})}

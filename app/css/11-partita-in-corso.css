@@ -66,3 +66,36 @@ button[data-a=tmo].off{opacity:.62}
 @media (min-width:1100px) and (orientation:landscape){
  body:has(.live:not(.av)){padding-left:max(24px,calc(12px + env(safe-area-inset-left,0px)),calc((100vw - 1480px)/2));padding-right:max(24px,calc(12px + env(safe-area-inset-right,0px)),calc((100vw - 1480px)/2))}
 }
+
+/* ---- fra una meta e l'altra: come si riparte in poche righe, poi subito i giocatori (obiettivo: 14 visibili senza scorrere) ---- */
+.card.nxt{padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-2)}
+.nxt .nxh{margin:0;font-size:calc(19px * var(--tz));font-weight:650;letter-spacing:-.02em}
+.nxt .pill{font-variant-numeric:tabular-nums;font-size:var(--fs-sub)}
+.nxt .row{margin-top:var(--sp-2);gap:var(--sp-2)}
+.nxt .row>button{min-height:40px;padding:4px 12px;font-size:var(--fs-note);font-weight:600;position:relative}
+.nxt .row>button::after{content:"";position:absolute;inset:-2px 0}
+.nxt .nxu{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nxt .nxf{flex:0 0 auto}
+.lnq{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 calc(0px - var(--sp-4)) 0;padding:2px var(--sp-4)}
+.lnq::-webkit-scrollbar{display:none}.lnq .chip{flex:none}
+.mu.lb.lnt{margin:6px 0 4px;font-size:var(--fs-note)}
+.nxt .mu b{color:var(--tx)}.nxt .mu b.mok{color:var(--ac)}
+.grid.lng{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.grid.lng>button.ptile{display:block;min-height:48px;padding:5px 9px;border-radius:var(--r-s);line-height:1.2}
+.grid.lng.mx>button.ptile{min-height:46px;padding:4px 9px}
+.ptile>b{display:block;font-size:var(--fs-sub);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptile>span{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:var(--fs-cap);font-weight:500;font-variant-numeric:tabular-nums;color:var(--mu)}
+.ptile>span i{font-style:normal;font-weight:750;color:var(--tx)}
+.ptile>span i.rH{color:var(--df)}.ptile>span i.rC{color:var(--to)}
+.ptile>span em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptile>span em.hot{color:var(--to);font-weight:700}
+.ptile.on>span,.ptile.on>span i,.ptile.on>span em.hot{color:inherit}
+.nxs{display:grid;gap:var(--sp-2);margin:var(--sp-4) 0}.nxs>*{margin:0}
+.card.qn .hdb span{font-size:var(--fs-sub);font-weight:600;font-variant-numeric:tabular-nums}
+.row.pls>button[data-a=pull]{flex:1 1 0;width:auto}.row.pls>button[data-a=pskip]{flex:0 0 auto;width:auto;padding:0 20px}
+.stpr.tmx{padding:0 var(--sp-1)}.stpr.tmx b{font-size:var(--fs-sub);font-weight:600}
+/* testo ingrandito o schermo stretto: due colonne, così i nomi restano interi */
+:root[data-tz] .grid.lng{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:349px){.grid.lng{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:700px){.grid.lng{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.lng>button.ptile{min-height:56px;padding:8px 12px}}
+@media (min-width:1000px){.grid.lng{grid-template-columns:repeat(5,minmax(0,1fr))}}

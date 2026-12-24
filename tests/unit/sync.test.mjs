@@ -650,3 +650,14 @@ test('configurazione di produzione (app/sync-config.js): indirizzo https del pro
   assert.doesNotMatch(src, /service_role['"]?\s*[:=]\s*['"]eyJ|sb_secret_/);
   const app = loadApp({ globals: { FSC_SYNC: { url, key } } }); assert.equal(app.ev('syOn()'), true);
 });
+
+test('linee salvate: arrivano all\'altro dispositivo, si uniscono, e una rosa scritta da una versione che non le conosce non le cancella', APP_ONLY, async () => {
+  const { fake, a, b } = await pair(); const ros = () => fake.userDocs('anna@esempio.it').get('roster').data, nomi = d => (d.S().lines || []).map(l => l.name).sort();
+  assert.equal('ln' in ros(), false, 'chi non le usa invia la rosa di sempre');
+  a.edit("S.lines=[{id:'l1',name:'Attacco',ids:['a','b']}]"); await a.sync('push'); await b.sync(); assert.deepEqual(nomi(b), ['Attacco']);
+  a.edit("S.lines.push({id:'l2',name:'Zona',ids:['c']})"); b.edit("S.lines.push({id:'l3',name:'Uomo',ids:['d']})"); await a.sync('push'); await b.sync();
+  await b.ev("syResolve('roster','merge')"); await b.sync(); await a.sync();
+  for (const d of [a, b]) assert.deepEqual(nomi(d), ['Attacco', 'Uomo', 'Zona']);
+  b.ev("S.lines=undefined"); b.edit("S.roster.push({id:'xo',name:'Vecchia'})"); await b.sync('push'); assert.equal('ln' in ros(), false);
+  await a.sync(); assert.equal(a.S().roster.some(p => p.id === 'xo'), true); assert.deepEqual(nomi(a), ['Attacco', 'Uomo', 'Zona']);
+});

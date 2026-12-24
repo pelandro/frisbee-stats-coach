@@ -21,6 +21,7 @@ const impSum=o=>h53(JSON.stringify([o.roster,o.events,o.teams,o.pf,o.games,o.set
 function backupBuild(src,sch){src=src||S;sch=sch||SCHEMA;
  const settings={};['glass','cat','tf'].forEach(k=>{if(src[k]!=null)settings[k]=src[k]});settings.exc=(src.exc||[]).slice();
  const body={roster:src.roster||[],events:src.events||[],teams:src.teams||[],games:(src.games||[]).map(g=>Object.assign({},g,{cur:null,sel:[],ov:null})),settings};
+ if(src.lines)body.lines=src.lines;   /* fuori dal controllo di integrità: le versioni precedenti, che non conoscono le linee, devono poter leggere il file */
  return Object.assign({v:2,format:BK_FORMAT,version:2,app:'Ultimate Stats',schema:sch,exportedAt:new Date().toISOString(),counts:{games:body.games.length,roster:body.roster.length,events:body.events.length,teams:body.teams.length},checksum:impSum(body)},body)}
 /* cosa si salva nel backup: di norma lo stato attuale; con dati di una versione più recente, quelli letti dall'archivio (intatti) col loro schema */
 export function backupSrc(){const nw=SYS.NEWER;if(!nw)return{src:S,sch:SCHEMA,nw:false};const o=stateUnpack(nw.raw);return{src:o,sch:+o.schema||nw.schema,nw:true}}
@@ -47,6 +48,10 @@ export function impClean(v,key,d,st){
  return undefined}
 const impObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 export const impOkId=x=>impObj(x)&&typeof x.id==='string'&&IMP_ID.test(x.id);
+/* linee salvate: {id, name, ids} con soli identificativi validi; le altre si tolgono */
+export const linesClean=a=>a.slice(0,20).map(l=>impClean(l,'',0,{fields:0})).filter(l=>impOkId(l)&&typeof l.name==='string'&&Array.isArray(l.ids)).map(l=>({id:l.id,name:l.name.slice(0,40),ids:l.ids.filter(i=>typeof i==='string'&&IMP_ID.test(i))}));
+/* aggiunge le linee che mancano (unione di due archivi o di un file) */
+export const linesAdd=a=>{if(a&&a.length){S.lines=S.lines||[];a.forEach(l=>{if(!S.lines.some(x=>x.id===l.id))S.lines.push(l)})}};
 /* pul: {o, pdf} letto da impRead → dati puliti + quanto è stato scartato. Le regole di validità sono quelle di sempre (id, punti e rosa per le partite, membri per le squadre). */
 function impPrepare(p){const st={fields:0},disc={games:0,roster:0,events:0,teams:0},o=p.o||{};
  const pick=(a,cap,ok,k)=>{const L=Array.isArray(a)?a:[];if(L.length>cap)disc[k]+=L.length-cap;const out=[];
@@ -55,6 +60,7 @@ function impPrepare(p){const st={fields:0},disc={games:0,roster:0,events:0,teams
  const roster=p.pdf?[]:pick(o.roster,IMP_CAP.roster,impOkId,'roster');
  const events=p.pdf?[]:pick(o.events,IMP_CAP.events,impOkId,'events');
  const teams=p.pdf?[]:pick(o.teams,IMP_CAP.teams,t=>impOkId(t)&&Array.isArray(t.mem),'teams');
+ const lines=p.pdf||!Array.isArray(o.lines)?null:linesClean(o.lines);
  const games=pick(o.games,IMP_CAP.games,g=>impOkId(g)&&Array.isArray(g.points)&&Array.isArray(g.roster),'games').map(g=>Object.assign({},g,{cur:null,sel:[],ov:null,tos:g.tos||[],tmax:g.tmax==null?2:Math.max(0,Math.min(TMO_MAX,g.tmax))}));
  games.forEach(g=>{if(g.evo&&!impOkId(g.evo))delete g.evo});
  const sx=impObj(o.settings)?impClean(o.settings,'settings',0,st):{},settings={};
@@ -62,7 +68,7 @@ function impPrepare(p){const st={fields:0},disc={games:0,roster:0,events:0,teams
  if(sx.cat==='M'||sx.cat==='O')settings.cat=sx.cat;
  if(typeof sx.tf==='string'&&IMP_ID.test(sx.tf))settings.tf=sx.tf;
  if(Array.isArray(sx.exc))settings.exc=sx.exc.filter(x=>typeof x==='string'&&IMP_ID.test(x));
- return{roster,events,teams,games,settings,full:!p.pdf,exportedAt:typeof o.exportedAt==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(o.exportedAt)?Date.parse(o.exportedAt):null,disc,fields:st.fields,dropped:disc.games+disc.roster+disc.events+disc.teams}}
+ return{roster,events,teams,lines,games,settings,full:!p.pdf,exportedAt:typeof o.exportedAt==='string'&&/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(o.exportedAt)?Date.parse(o.exportedAt):null,disc,fields:st.fields,dropped:disc.games+disc.roster+disc.events+disc.teams}}
 /* Il tipo di file si riconosce dal CONTENUTO (un PDF comincia con %PDF), non dal nome o dal tipo dichiarato: iPhone e app di File possono
    cambiare estensione (es. .json.txt) o tipo. Errori: 'json' = non si legge come backup · 'pdf' = PDF senza i dati dell'app · 'sum' = integrità · 'big'. */
 async function impRead(f){
@@ -85,11 +91,13 @@ function impMerge(c){let add=0,dup=0;
  c.roster.forEach(r=>{if(!S.roster.some(x=>x.id===r.id))S.roster.push(r)});
  c.events.forEach(e=>{if(!S.events.some(x=>x.id===e.id))S.events.push(e)});
  c.teams.forEach(t=>{if(!S.teams.some(x=>x.id===t.id))S.teams.push(Object.assign({nums:{}},t))});
+ linesAdd(c.lines);
  c.games.forEach(g0=>{const g=Object.assign({},g0);if(S.games.some(x=>x.id===g.id))dup++;else{S.dels=(S.dels||[]).filter(x=>x!==g.id);if(g.evo&&!S.events.some(e=>e.id===g.evo.id))S.events.push(g.evo);delete g.evo;S.games.unshift(g);add++}});
  return{add,dup}}
 /* Ripristina tutto: i dati diventano quelli del file. Le partite che c'erano e non sono nel file risultano eliminate (S.dels). */
 function impRestore(c){const was=S.games.map(g=>g.id),now=c.games.map(g=>g.id);
  S.roster=c.roster.slice();S.events=c.events.slice();S.teams=c.teams.map(t=>Object.assign({nums:{}},t));
+ if(c.lines)S.lines=c.lines.slice();else delete S.lines;
  S.games=c.games.map(g=>{const x=Object.assign({},g);delete x.evo;return x});
  S.dels=(S.dels||[]).filter(x=>!now.includes(x)).concat(was.filter(x=>!now.includes(x)&&!(S.dels||[]).includes(x)));
  S.tm=null;S.evId=null;S.nf=null;S.tf=null;S.exc=[];

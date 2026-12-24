@@ -53,11 +53,12 @@ export function svDetails(){const L=svLevel(),rows=[];
 export const saveCard=()=>`<h2>Salvataggio</h2><div class="card"><div class="sst">${cloudTxt()}</div><div class="kvl">${kvr('Memoria del dispositivo',SYS.localOk===false?'non disponibile':'attiva'+(STOR.persisted?' · protetta':''))}${kvr('Ultimo backup',bkTxt())}</div>${spaceNote()}${syLines()}<div class="grid mt12"><button class="pri" data-a="savenow">💾 Salva ora</button><button data-a="retrydb">🔄 Riprova online</button></div><div class="lst">${sRow('bkdl','down','Scarica backup','Un file .json con tutti i dati, da reimportare quando vuoi')}${sRow('impick','up','Importa backup / PDF','Ripristina da un backup o da un PDF di partita')}${sRow('snaplist','hist','Copie automatiche',copTxt())}</div>${syBtn()}${SYS.APPVER?`<div class="mu fs12">Versione dell\u2019app: ${SYS.BUILD?esc(SYS.BUILD)+' · ':''}${esc(SYS.APPVER)}</div>`:''}</div>`;
 const sig=x=>JSON.stringify(Object.assign({},x,{u:0}));
 /* a ogni modifica la partita (o la rosa) riceve una versione nuova, sempre più alta della precedente e di quella online già nota (syNextU in 34b) */
-export function stamp(){S.games.forEach(g=>{const s=sig(g);if(LS[g.id]!==s){LS[g.id]=s;g.u=syNextU(g.u,'g_'+g.id)}});const r=JSON.stringify([S.roster,S.events,S.teams]);if(LS._r!==r){LS._r=r;S.ru=syNextU(S.ru,'roster')}}
+const rosSig=()=>JSON.stringify([S.roster,S.events,S.teams].concat(S.lines?[S.lines]:[]));
+export function stamp(){S.games.forEach(g=>{const s=sig(g);if(LS[g.id]!==s){LS[g.id]=s;g.u=syNextU(g.u,'g_'+g.id)}});const r=rosSig();if(LS._r!==r){LS._r=r;S.ru=syNextU(S.ru,'roster')}}
 /* La sincronizzazione online è in 34b-sync-rete.js e 34c-sync-motore.js (schedSync() viene chiamata a ogni salvataggio). */
 export const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)};
 /* firme di partite e rosa: servono a capire cosa è cambiato a ogni salvataggio. Si rifanno quando i dati vengono sostituiti (ripristino di una copia). */
-export function lsRebuild(){Object.keys(LS).forEach(k=>delete LS[k]);S.games.forEach(g=>{LS[g.id]=sig(g)});LS._r=JSON.stringify([S.roster,S.events,S.teams])}
+export function lsRebuild(){Object.keys(LS).forEach(k=>delete LS[k]);S.games.forEach(g=>{LS[g.id]=sig(g)});LS._r=rosSig()}
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init34(){

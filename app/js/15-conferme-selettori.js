@@ -8,6 +8,7 @@ import {endWhy, score} from './06-regole-partita.js';
 import {helpHtml} from './13-aiuto.js';
 import {toast} from './21-avvisi.js';
 import {gOf} from './24-regole-mixed.js';
+import {linesDrop} from './28a-linee-salvate.js';
 import {svgI} from './30-icone-navigazione.js';
 import {haptic} from './31-effetti.js';
 import {typing} from './32-render.js';
@@ -32,7 +33,7 @@ export function cfmRun(c){const g=S.gid?G():null,v=c.id;
  else if(c.k==='reopen'){if(g&&g.tend){g.tend=null;haptic(1);toast('Partita riaperta')}}
  else if(c.k==='delg'){S.games=S.games.filter(x=>x.id!==v);S.exc=(S.exc||[]).filter(x=>x!==v);(S.dels=S.dels||[]).push(v);haptic(2);toast('Partita eliminata')}
  else if(c.k==='evdel'){S.events=S.events.filter(e=>e.id!==v);S.games.forEach(x=>{if(x.ev===v){x.ev=null;x.day=null}});S.evId=null;haptic(2);toast('Evento eliminato')}
- else if(c.k==='del'){S.roster=S.roster.filter(p=>p.id!==v);S.teams.forEach(t=>{t.mem=t.mem.filter(i=>i!==v);delete t.nums[v];if(t.ov)delete t.ov[v]});haptic(2);toast('Giocatore eliminato')}
+ else if(c.k==='del'){S.roster=S.roster.filter(p=>p.id!==v);linesDrop(v);S.teams.forEach(t=>{t.mem=t.mem.filter(i=>i!==v);delete t.nums[v];if(t.ov)delete t.ov[v]});haptic(2);toast('Giocatore eliminato')}
  else if(c.k==='tmdel'){const t=TM(v);if(t){S.teams=S.teams.filter(x=>x.id!==t.id);S.games.forEach(g=>{if(g.team===t.id)g.team=null});S.events.forEach(e=>{if(e.team===t.id)delete e.team});if(S.tf===t.id)S.tf=null;S.tm=null;haptic(2);toast('Squadra eliminata')}}
  else if(c.k==='epdel'){if(g){const n=v;if(g.cur&&n===g.points.length)g.cur=null;else if(n<g.points.length){g.points.splice(n,1);g.tos.forEach(x=>{if(x.pt>n)x.pt--});if(g.half!=null&&g.half>n)g.half--;if(g.half!=null&&(g.half<1||g.half>g.points.length))g.half=null;retype(g)}UI.ED=null;haptic(2);toast('Meta eliminata')}}}
 /* fuoco: entra nel pannello (in una conferma su Annulla), resta dentro, torna al tasto di partenza */
@@ -49,8 +50,8 @@ export function pickerHtml(g){if(UI.P.k==='help')return helpHtml();const f=UI.P.
  const B=(v,l)=>{const alt=['unk','team','none','back','auto'].includes(v)||(k==='to1'&&v==='opp'&&!!UI.P.ed);return `<button data-a="pick" data-v="${v}"${alt?' class="alt"':''}>${l}</button>`};
  const names=a=>byNum(a).map(i=>B(i,esc(nm(i)))).join('');
  const k=UI.P.k;
- const TK=()=>ch('tk','Tipo di turnover',[['l','Errore di lancio'],['i','Intercetto avversario'],['p','Errore di presa'],['s','Stall out']])+chWhere()+(UI.P.hint?'<p class="red mt4">Scegli prima il tipo di turnover, poi tocca il giocatore.</p>':'');
- if(k==='to1'){if(UI.P.ed){t='Turnover: tipo e giocatore coinvolto';opts=TK();o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')+B('opp','Errore avversario')}else if(poss(g.cur)){t='Turnover: tipo e giocatore coinvolto (lanciatore)';opts=TK();o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')}else{t='Turnover avversario';o=B('opp','Errore avversario');sub='Errore degli avversari, senza nostri giocatori'}}
+ const TK=()=>ch('tk','Tipo di turnover',[['l','Errore di lancio'],['i','Intercetto avversario'],['p','Errore di presa'],['s','Stall out']])+chWhere();
+ if(k==='to1'){if(UI.P.ed){t='Turnover: tipo e giocatore coinvolto';opts=TK();o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')+B('opp','Errore avversario')}else if(poss(g.cur)){t='Turnover: chi ha perso il disco?';sub='Tocca il nome. Il tipo è facoltativo: si può aggiungere dopo.';opts=TK();o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')}else{t='Turnover avversario';o=B('opp','Errore avversario');sub='Errore degli avversari, senza nostri giocatori'}}
  else if(k==='to2'){t='Tipo di turnover ('+esc(nm(UI.P.p))+')';if(!trkLoc(g))opts=chWhere();o=B('l','Errore di lancio')+B('i','Intercetto avversario')+B('p','Errore di presa')+B('s','Stall out')}
  else if(k==='to2r'){t='Chi ha lasciato cadere il disco?';o=names(f.filter(i=>i!==UI.P.p))+B('team','Non attribuibile')+B('unk','Non ricordo');sub='Errore di presa: il turnover va a chi doveva prendere il disco'}
  else if(k==='ps1'){t='Passaggio: chi riceve?';o=names(f)+B('unk','Non ricordo')}

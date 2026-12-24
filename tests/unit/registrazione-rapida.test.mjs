@@ -42,10 +42,10 @@ test('GOAL (semplice): «Goal» + chi segna + assist = 3 tocchi (erano 4); il ti
   live({ events: [{ t: 'to', p: A, k: 'l' }] }); R('G().cur.type="D"'); open({ k: 'g1' }); pk(C); assert.equal(picker().k, 'cal');                              // senza disco: Callahan, invariato
 });
 
-test('TURNOVER (semplice): tipo (e «dove», facoltativo) sul foglio + il nome = «Turnover» + 2 tocchi (erano 4 con «Salta»); senza tipo il nome non registra e compare l\'avviso', APP_ONLY, () => {
+test('TURNOVER (semplice): tipo (e «dove», facoltativo) sul foglio + il nome = «Turnover» + 2 tocchi (erano 4 con «Salta»); senza tipo il nome registra lo stesso, da precisare', APP_ONLY, () => {
   live();
   open({ k: 'to1' }); assert.match(html(), /data-v="tk:l" aria-pressed="false"/); assert.match(html(), /data-v="tw:c" aria-pressed="false"/);   // nessun tipo preselezionato: va scelto
-  pk(A); assert.equal(picker().k, 'to1'); assert.equal(picker().hint, 1); assert.equal(cur().events.length, 0); assert.match(html(), /Scegli prima il tipo di turnover/);
+  pk(A); assert.equal(picker(), null); assert.deepEqual(cur().events, [{ t: 'to', p: A, k: null }]); live();
   open({ k: 'to1', tk: 'l' }); pk(A); assert.equal(picker(), null); assert.deepEqual(cur().events.at(-1), { t: 'to', p: A, k: 'l' });                          // senza «dove»: nessuna località
   open({ k: 'to1', tk: 'p', tw: 'm' }); pk(B); assert.deepEqual(cur().events.at(-1), { t: 'to', p: B, k: 'p', loc: 'm' });                                      // errore di presa in meta
   open({ k: 'to1', tk: 'i', tw: 'c' }); pk(C); assert.deepEqual(cur().events.at(-1), { t: 'to', p: C, k: 'i', loc: 'c' });

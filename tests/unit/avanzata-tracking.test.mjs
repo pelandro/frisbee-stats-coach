@@ -467,7 +467,7 @@ test('dove è finito il turnover, dal punto toccato: centro campo = c, qualunque
   live(); who(A); R('UI.P=trkToP(G())'); pk('l'); assert.equal(picker(), null); assert.equal(cur().events.at(-1).loc, undefined);   // niente punto e niente scelta: registrato senza «dove»
   live(); who(A); R('UI.P=trkToP(G())'); R('UI.P.tw="m"'); pk('l'); assert.equal(cur().events.at(-1).loc, 'm');                    // niente punto: il «dove» scelto sul foglio
   live({ type: 'O', rec: 's', ra: null }); R('UI.P={k:"to1",tk:"l",tw:"c"}'); pk(A); assert.equal(picker(), null); assert.deepEqual(cur().events.at(-1), { t: 'to', p: A, k: 'l', loc: 'c' });      // partita semplice: tipo, dove e giocatore in un foglio
-  live({ type: 'O', rec: 's', ra: null }); R('UI.P={k:"to1"}'); pk(A); assert.equal(picker().k, 'to1'); assert.equal(picker().hint, 1); assert.equal(cur().events.length, 0);   // senza tipo il giocatore non registra: compare l'avviso
+  live({ type: 'O', rec: 's', ra: null }); R('UI.P={k:"to1"}'); pk(A); assert.equal(picker(), null); assert.deepEqual(cur().events, [{ t: 'to', p: A, k: null }]);   // senza tipo si registra lo stesso, da precisare
 });
 
 test('intercetto avversario: una causa di turnover in più (errore del lanciatore), contata a parte e leggibile nei testi', APP_ONLY, () => {

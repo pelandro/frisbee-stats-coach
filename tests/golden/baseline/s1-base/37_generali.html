@@ -1,11 +1,5 @@
 [app]
 <div class="lt">Generali</div>
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-<b>Partite incluse: 1/1</b>
-<button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Scegli partite</button>
-</div>
-</div>
 <div class="vbar">
 <div class="segc" role="tablist" aria-label="Livello di dettaglio">
 <button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
@@ -18,7 +12,7 @@
 <div class="card flt">
 <div class="flh">
 <button class="hdb" data-a="open" data-v="filt" aria-expanded="true">
-<span>Filtri <small class="mu">nessuno</small>
+<span class="fl2">1 partita<small class="mu">nessun filtro</small>
 </span>
 <svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M1.5 1.5l5.5 5 5.5-5">
@@ -27,7 +21,13 @@
 </button>
 </div>
 <div class="flb">
-<div class="mu mb6">Periodo</div>
+<div class="fls">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<b>Partite incluse: 1/1</b>
+<button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Scegli partite</button>
+</div>
+</div>
+<div class="mu lbm">Periodo</div>
 <div class="row segc">
 <button data-a="per" data-v="all" class="on" aria-pressed="true">Tutta</button>
 <button data-a="per" data-v="h1" class="" aria-pressed="false">1° half</button>
@@ -49,8 +49,8 @@
 <th>Clean</th>
 </tr>
 <tr>
-<td class="pname sorted" style="white-space:normal;min-width:84px">
-<button class="stx tdb" data-a="grp" data-v="0" aria-pressed="true">Torino<span class="mu" style="display:block;font-size:var(--fs-th);font-weight:500;color:var(--mu)">4-1</span>
+<td class="pname" style="white-space:normal;min-width:84px">
+<button class="stx tdb" data-a="grp" data-v="0">Torino<span class="mu" style="display:block;font-size:var(--fs-th);font-weight:500;color:var(--mu)">4-1</span>
 </button>
 </td>
 <td>1–0</td>
@@ -62,7 +62,7 @@
 </tbody>
 </table>
 </div>
-<div class="mu" style="font-size:var(--fs-cap);margin:-4px 4px 12px">Tocca un avversario per vedere le statistiche solo contro di lui. Sotto il nome trovi i punteggi degli scontri diretti.</div>
+<div class="mu" style="font-size:var(--fs-cap);margin:-4px 4px 12px">Tocca un avversario per vedere le statistiche solo contro di lui; toccalo di nuovo per tornare a tutto. Sotto il nome trovi i punteggi degli scontri diretti.</div>
 <nav class="secx" aria-label="Vai a">
 <button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
 <button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>

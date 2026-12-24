@@ -1,23 +1,5 @@
 [app]
 <div class="lt">Generali</div>
-<div class="card">
-<div class="mu mb6">Categoria (Open e Mixed non si mescolano mai)</div>
-<div class="row segc">
-<button data-a="cat" data-v="O" class="on" aria-pressed="true">Open</button>
-<button data-a="cat" data-v="M" class="" aria-pressed="false">Mixed</button>
-</div>
-<div class="mu" style="margin:12px 0 6px">Squadra</div>
-<div class="chips">
-<button class="chip" aria-pressed="false" data-a="tf" data-v="">Tutte</button>
-<button class="chip on" aria-pressed="true" data-a="tf" data-v="t1792396800000">Open A</button>
-</div>
-</div>
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-<b>Partite incluse: 6/6</b>
-<button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Scegli partite</button>
-</div>
-</div>
 <div class="vbar">
 <div class="segc" role="tablist" aria-label="Livello di dettaglio">
 <button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
@@ -30,7 +12,7 @@
 <div class="card flt">
 <div class="flh">
 <button class="hdb" data-a="open" data-v="filt" aria-expanded="true">
-<span>Filtri <small class="mu">nessuno</small>
+<span class="fl2">6 partite<small class="mu">Open · Open A · nessun filtro</small>
 </span>
 <svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M1.5 1.5l5.5 5 5.5-5">
@@ -39,7 +21,25 @@
 </button>
 </div>
 <div class="flb">
-<div class="mu mb6">Periodo</div>
+<div class="flc">
+<div class="mu mb6">Categoria (Open e Mixed non si mescolano mai)</div>
+<div class="row segc">
+<button data-a="cat" data-v="O" class="on" aria-pressed="true">Open</button>
+<button data-a="cat" data-v="M" class="" aria-pressed="false">Mixed</button>
+</div>
+<div class="mu" style="margin:12px 0 6px">Squadra</div>
+<div class="chips">
+<button class="chip" aria-pressed="false" data-a="tf" data-v="">Tutte</button>
+<button class="chip on" aria-pressed="true" data-a="tf" data-v="t1792396800000">Open A</button>
+</div>
+</div>
+<div class="fls">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<b>Partite incluse: 6/6</b>
+<button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Scegli partite</button>
+</div>
+</div>
+<div class="mu lbm">Periodo</div>
 <div class="row segc">
 <button data-a="per" data-v="all" class="on" aria-pressed="true">Tutta</button>
 <button data-a="per" data-v="h1" class="" aria-pressed="false">1° half</button>
@@ -93,7 +93,7 @@
 </tbody>
 </table>
 </div>
-<div class="mu" style="font-size:var(--fs-cap);margin:-4px 4px 12px">Tocca un nome per vedere le statistiche solo di quell’evento (con "Scegli partite" → Tutte torni a tutto). Mete = segnate–subite · Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean = hold senza turnover.</div>
+<div class="mu" style="font-size:var(--fs-cap);margin:-4px 4px 12px">Tocca un nome per vedere le statistiche solo di quell’evento; toccalo di nuovo per tornare a tutto. Mete = segnate–subite · Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa · Clean = hold senza turnover.</div>
 <h2>Per avversario</h2>
 <div class="card wrap" style="padding:6px 0">
 <table class="cmp grp">
@@ -165,7 +165,7 @@
 </tbody>
 </table>
 </div>
-<div class="mu" style="font-size:var(--fs-cap);margin:-4px 4px 12px">Tocca un avversario per vedere le statistiche solo contro di lui. Sotto il nome trovi i punteggi degli scontri diretti.</div>
+<div class="mu" style="font-size:var(--fs-cap);margin:-4px 4px 12px">Tocca un avversario per vedere le statistiche solo contro di lui; toccalo di nuovo per tornare a tutto. Sotto il nome trovi i punteggi degli scontri diretti.</div>
 <nav class="secx" aria-label="Vai a">
 <button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
 <button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
@@ -693,5 +693,5 @@
 [menu] 
 [body] tbm
 [html] 
-[scrollY] 1797
+[scrollY] 1516
 [styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.830);--

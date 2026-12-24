@@ -211,3 +211,14 @@ test('Unisci / Ripristina dal foglio: prima si conserva una copia dei dati attua
   assert.deepEqual(a.S().games.map(g => g.id), ['g7']);
   a.sb.__fs = [json(a)]; await a.ev('impFiles(__fs)'); assert.equal(a.ev('SHEET.k'), 'imp'); a.ev('IMP=null');
 });
+
+test('linee salvate nel backup: tornano con «Unisci» e «Ripristina tutto», ripulite; il controllo di integrità resta leggibile dalle versioni precedenti', APP_ONLY, async () => {
+  const L = [{ id: 'l1', name: 'Attacco', ids: ['a', 'b'] }], app = loadApp({ state: Object.assign(STATE(), { lines: L }) });
+  const b = JSON.parse(JSON.stringify(app.ev('backupBuild()'))); assert.deepEqual(b.lines, L);
+  const { lines, ...senza } = b; assert.equal(app.call('impSum', senza), b.checksum);
+  b.lines.push({ id: '"><i>', name: 'no', ids: [] }, { id: 'l2', name: 'Zo<b>na', ids: ['c', '<x>'] });
+  const dst = loadApp({ state: STATE() }); dst.sb.__c = await prep(dst, file('b.json', 'application/json', JSON.stringify(b)));
+  const atteso = [L[0], { id: 'l2', name: 'Zobna', ids: ['c'] }];
+  dst.ev('impMerge(__c)'); assert.deepEqual(dst.S().lines, atteso); dst.ev('impMerge(__c)'); assert.equal(dst.S().lines.length, 2);
+  dst.ev("S.lines=[{id:'z',name:'Altra',ids:[]}];impRestore(__c)"); assert.deepEqual(dst.S().lines, atteso);
+});

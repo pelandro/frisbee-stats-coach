@@ -144,3 +144,4 @@ h2.fh{display:flex;align-items:center;margin-bottom:0}h2.fh .fhb{flex:1;width:au
 @media (prefers-reduced-motion:reduce){.fhb .cv{transition:none}}
 /* M5 · gli errori hanno un avviso a sé: icona nel colore dell'errore, testo invariato (leggibile in chiaro, scuro e alto contrasto), annuncio immediato */
 #toast.err .ic{color:var(--rd)}
+.lbm+.chips.lnp{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0}

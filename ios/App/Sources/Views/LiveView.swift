@@ -44,12 +44,13 @@ struct LiveView: View {
     @ViewBuilder private var main: some View {
         LiveStatus(live: live)
         if !notices.isEmpty { BlocksView(blocks: notices) }
-        if let setup = live.setup { SetupView(setup: setup) }
+        if let setup = live.setup { SetupView(setup: setup, undo: live.undo) }
         if let point = live.point { PointView(point: point) }
         controls
     }
 
     @ViewBuilder private var controls: some View {
+        if let quick = live.quick { QuickNumbersView(quick: quick) }
         if let timeouts = live.timeouts {
             VStack(spacing: 8) {
                 HStack(spacing: 8) {
@@ -74,13 +75,14 @@ struct LiveView: View {
                     HStack(spacing: 2) {
                         Text(limit.label).font(.jakarta(15, .semibold)).foregroundColor(Palette.tx).monospacedDigit()
                         Spacer()
-                        step(limit.less, "minus")
-                        step(limit.more, "plus")
+                        StepKey(item: limit.less, symbol: "minus")
+                        StepKey(item: limit.more, symbol: "plus")
                     }
                     .padding(.horizontal, 6)
                 }
             }
         }
+        if let target = live.target { TargetView(target: target) }
         if let edit = live.editLast { ActionButton(item: edit, look: .pill) }
         if let end = live.end {
             ItemButton(item: end) {
@@ -90,14 +92,6 @@ struct LiveView: View {
                     .overlay(Capsule().strokeBorder(Palette.loss.opacity(0.22), lineWidth: 1))
             }
         }
-    }
-
-    private func step(_ item: ActionItem, _ symbol: String) -> some View {
-        ItemButton(item: item) {
-            Image(systemName: symbol).font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
-                .frame(width: 48, height: 44).background(Palette.fill, in: Capsule())
-        }
-        .accessibilityLabel(item.label)
     }
 
     // MARK: azioni in basso
@@ -116,12 +110,23 @@ struct LiveView: View {
                     .background { if !setup.start.isOff { Capsule().fill(AccentFill.gradient) } }
                     .floatingGlass(Capsule(), interactive: true)
                 }
-                if let undo = live.undo { undoButton(undo) }
+                if setup.title == nil, let undo = live.undo { UndoButton(item: undo) }   // dalla seconda meta sta nella scheda «Meta N»
             }
             if let point = live.point {
                 VStack(spacing: 8) {
                     if let pull = point.pull {
-                        ItemButton(item: pull) { GameKey(item: pull, symbol: "opticaldisc.fill", fill: Palette.lime, ink: Palette.limeInk) }
+                        HStack(spacing: 8) {
+                            ItemButton(item: pull) { GameKey(item: pull, symbol: "opticaldisc.fill", fill: Palette.lime, ink: Palette.limeInk) }
+                            if let skip = point.skip {
+                                ItemButton(item: skip) {
+                                    Text(skip.label).font(.jakarta(16, .semibold)).foregroundColor(Palette.tx).lineLimit(1)
+                                        .padding(.horizontal, 18).frame(maxHeight: .infinity).frame(minHeight: 56)
+                                        .background(Palette.fill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                                }
+                                .accessibilityLabel("Salta il pull: il gioco è già ripartito")
+                            }
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
                     } else {
                         let keys = shown(point)
                         EvenGrid(items: keys, columns: 2, stretchLast: false) { item in
@@ -129,7 +134,7 @@ struct LiveView: View {
                             ItemButton(item: item, dimmed: 0.3) { GameKey(item: item, symbol: style.symbol, fill: style.fill, ink: style.ink) }
                         }
                     }
-                    if let undo = live.undo { undoButton(undo) }
+                    if let undo = live.undo { UndoButton(item: undo) }
                 }
                 .padding(8)
                 .floatingGlass(RoundedRectangle(cornerRadius: 34, style: .continuous))
@@ -146,9 +151,15 @@ struct LiveView: View {
         return point.advanced && !possible.isEmpty ? possible : point.main
     }
 
-    private func undoButton(_ item: ActionItem) -> some View {
+}
+
+/// «Annulla · Goal #5»: dice che cosa toglie.
+private struct UndoButton: View {
+    let item: ActionItem
+
+    var body: some View {
         let parts = item.label.components(separatedBy: " · ")
-        return ItemButton(item: item) {
+        ItemButton(item: item) {
             HStack(spacing: 7) {
                 Image(systemName: "arrow.uturn.backward").font(.system(size: 14, weight: .bold)).foregroundColor(Palette.ac)
                 Text(parts[0]).font(.jakarta(15, .semibold)).foregroundColor(Palette.tx)
@@ -157,6 +168,86 @@ struct LiveView: View {
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity, minHeight: 42)
             .background(Palette.fill.opacity(0.75), in: Capsule())
+        }
+    }
+}
+
+private struct StepKey: View {
+    let item: ActionItem
+    let symbol: String
+
+    var body: some View {
+        ItemButton(item: item) {
+            Image(systemName: symbol).font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
+                .frame(width: 48, height: 44).background(Palette.fill, in: Capsule())
+        }
+        .accessibilityLabel(item.label)
+    }
+}
+
+/// Una riga chiusa che dice già l'essenziale; si apre con un tocco.
+private struct FoldRow<Content: View>: View {
+    let summary: String
+    let open: Bool
+    let toggle: ActionItem
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        Card(padding: 0, spacing: 0) {
+            ItemButton(item: toggle) {
+                HStack(spacing: 8) {
+                    Text(summary).font(.jakarta(15, .semibold)).monospacedDigit().foregroundColor(Palette.tx)
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 4)
+                    Image(systemName: "chevron.down").font(.system(size: 13, weight: .semibold)).foregroundColor(Palette.mu).rotationEffect(.degrees(open ? 180 : 0))
+                }
+                .padding(.horizontal, 16).frame(maxWidth: .infinity, minHeight: 48).contentShape(Rectangle())
+            }
+            .accessibilityLabel(toggle.label + ": " + summary)
+            .accessibilityValue(open ? "Aperto" : "Chiuso")
+            if open { VStack(alignment: .leading, spacing: 10) { content() }.padding(.horizontal, 16).padding(.bottom, 14) }
+        }
+    }
+}
+
+private struct QuickNumbersView: View {
+    let quick: LiveModel.QuickNumbers
+
+    var body: some View {
+        FoldRow(summary: quick.summary, open: quick.open, toggle: quick.toggle) {
+            EvenGrid(items: quick.rows, columns: 2) { row in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(row.label).font(.jakarta(13, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                    Text(row.value).font(.jakarta(20, .bold, relativeTo: .title3)).monospacedDigit().foregroundColor(Palette.tx)
+                    if let note = row.note, !note.isEmpty {
+                        Text(note).font(.jakarta(12, relativeTo: .caption)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(11).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(Palette.fill.opacity(0.6), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}
+
+private struct TargetView: View {
+    let target: LiveModel.Target
+
+    var body: some View {
+        FoldRow(summary: target.summary, open: target.open, toggle: target.toggle) {
+            ForEach(Array(target.steps.enumerated()), id: \.offset) { _, step in
+                HStack(spacing: 2) {
+                    Text(step.label).font(.jakarta(15, .semibold)).monospacedDigit().foregroundColor(Palette.tx)
+                    Spacer()
+                    StepKey(item: step.less, symbol: "minus")
+                    StepKey(item: step.more, symbol: "plus")
+                }
+            }
+            if !target.caps.isEmpty {
+                HStack(spacing: 8) { ForEach(Array(target.caps.enumerated()), id: \.offset) { ActionButton(item: $0.element, look: .pill) } }
+            }
+            Text(target.note).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true)
         }
     }
 }
@@ -253,6 +344,7 @@ private struct Clock: View {
 
 private struct SetupView: View {
     let setup: LiveModel.Setup
+    let undo: ActionItem?
 
     var body: some View {
         if let ready = setup.ready {
@@ -268,45 +360,88 @@ private struct SetupView: View {
                 }
             }
         }
-        Card {
-            Text(setup.number == 1 ? "Inizio partita: si parte in" : "Prossima meta: si parte in").font(.jakarta(17.5, .bold, relativeTo: .headline)).kerning(-0.3)
-                .foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
-            HStack(spacing: 8) {
-                ForEach(Array(setup.types.enumerated()), id: \.offset) { _, item in TypeKey(item: item) }
-            }
-            if let note = setup.note { iconText(note).font(.jakarta(14, relativeTo: .subheadline)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true) }
-            if setup.capReached { iconText("⚠ Punteggio massimo \(setup.cap) raggiunto").font(.jakarta(15, .semibold)).foregroundColor(Palette.loss) }
-            if let half = setup.half { ActionButton(item: half, look: .pill) }
-        }
+        if let title = setup.title { next(title) } else { first }
         if !setup.mixed.isEmpty { BlocksView(blocks: setup.mixed) }
 
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Meta \(setup.number): chi gioca?").font(.jakarta(20, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
-                Spacer()
-                Text("\(setup.selected)/\(setup.need)").font(.jakarta(17, .bold)).monospacedDigit().contentTransition(.numericText())
-                    .animation(.easeOut(duration: 0.18), value: setup.selected)
-                    .foregroundColor(setup.selected == setup.need ? .white : Palette.tx)
-                    .padding(.horizontal, 12).padding(.vertical, 5)
-                    .background(setup.selected == setup.need ? Palette.acFill : Palette.fill, in: Capsule())
-                    .accessibilityLabel("\(setup.selected) giocatori scelti su \(setup.need)")
+        VStack(alignment: .leading, spacing: 8) {
+            if setup.title == nil {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Chi gioca nella prima meta?").font(.jakarta(20, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    count
+                }
+                .padding(.horizontal, 4)
             }
-            .padding(.horizontal, 4)
             if let message = setup.message { iconText("⚠ " + message).font(.jakarta(14.5, .semibold)).foregroundColor(Palette.loss) }
             if !setup.quick.isEmpty {
-                FlowLayout { ForEach(Array(setup.quick.enumerated()), id: \.offset) { ActionButton(item: $0.element, look: .small) } }
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) { ForEach(Array(setup.quick.enumerated()), id: \.offset) { ActionButton(item: $0.element, look: $0.element.on == nil ? .small : .chip) } }
+                }
             }
             ForEach(Array(setup.sections.enumerated()), id: \.offset) { _, section in
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 5) {
                     if !section.title.isEmpty {
-                        Text(section.title).font(.jakarta(14, .semibold, relativeTo: .subheadline)).foregroundColor(Palette.mu).padding(.horizontal, 4)
+                        Text(section.title).font(.jakarta(13.5, .semibold, relativeTo: .footnote)).foregroundColor(Palette.mu).padding(.horizontal, 4)
                             .accessibilityAddTraits(.isHeader)
                     }
                     PlayerGrid(players: section.players, total: setup.played ?? 0)
                 }
             }
         }
-        .padding(.top, 6)
+    }
+
+    private var count: some View {
+        Text("\(setup.selected)/\(setup.need)").font(.jakarta(17, .bold)).monospacedDigit().contentTransition(.numericText())
+            .animation(.easeOut(duration: 0.18), value: setup.selected)
+            .foregroundColor(setup.selected == setup.need ? .white : Palette.tx)
+            .padding(.horizontal, 12).padding(.vertical, 5)
+            .background(setup.selected == setup.need ? Palette.acFill : Palette.fill, in: Capsule())
+            .accessibilityLabel("\(setup.selected) giocatori scelti su \(setup.need)")
+    }
+
+    /// Dalla seconda meta come si riparte è già deciso: poche righe, poi subito i giocatori.
+    private func next(_ title: String) -> some View {
+        Card(padding: 14, spacing: 8) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.jakarta(19, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+                    if let note = setup.note { iconText(note).font(.jakarta(13.5, relativeTo: .footnote)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true) }
+                    if let ratio = setup.ratio { quota(ratio) }
+                }
+                Spacer(minLength: 8)
+                count
+            }
+            if setup.capReached { iconText("⚠ Punteggio massimo \(setup.cap) raggiunto").font(.jakarta(15, .semibold)).foregroundColor(Palette.loss) }
+            HStack(spacing: 8) {
+                if let undo { UndoButton(item: undo) }
+                if let half = setup.half {
+                    ItemButton(item: half) {
+                        Text(half.label).font(.jakarta(14, .semibold)).foregroundColor(Palette.tx).lineLimit(1)
+                            .padding(.horizontal, 14).frame(minHeight: 42).background(Palette.fill, in: Capsule())
+                    }
+                    .fixedSize()
+                }
+            }
+        }
+    }
+
+    private func quota(_ ratio: LiveModel.Ratio) -> some View {
+        ratio.parts.reduce(Text(ratio.majority).foregroundColor(Palette.mu)) { text, part in
+            text + Text(" · ").foregroundColor(Palette.mu) + Text(part.label).fontWeight(.semibold).foregroundColor(part.ok ? Palette.ac : Palette.tx)
+        }
+        .font(.jakarta(13.5, relativeTo: .footnote)).monospacedDigit().fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var first: some View {
+        Card {
+            Text("Inizio partita: si parte in").font(.jakarta(17.5, .bold, relativeTo: .headline)).kerning(-0.3)
+                .foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
+            HStack(spacing: 8) {
+                ForEach(Array(setup.types.enumerated()), id: \.offset) { _, item in TypeKey(item: item) }
+            }
+            if let note = setup.note { iconText(note).font(.jakarta(14, relativeTo: .subheadline)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true) }
+            if setup.capReached { iconText("⚠ Punteggio massimo \(setup.cap) raggiunto").font(.jakarta(15, .semibold)).foregroundColor(Palette.loss) }
+        }
     }
 }
 
@@ -331,11 +466,15 @@ private struct TypeKey: View {
 
 private struct PlayerGrid: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     let players: [LiveModel.Player]
     let total: Int
 
+    /// Tre colonne sul telefono (14 giocatori senza scorrere); con il testo ingrandito due, così i nomi restano interi.
+    private var columns: Int { sizeClass == .regular ? 4 : typeSize > .xLarge ? 2 : 3 }
+
     var body: some View {
-        EvenGrid(items: players, columns: sizeClass == .regular ? 3 : 2, stretchLast: false) { PlayerTile(player: $0, total: total) }
+        EvenGrid(items: players, columns: columns, spacing: 6, stretchLast: false) { PlayerTile(player: $0, total: total) }
     }
 }
 
@@ -352,27 +491,22 @@ private struct PlayerTile: View {
         var text = player.name
         if let number = player.num { text += ", numero \(number)" }
         if let role { text += ", " + role.name }
-        return text + ", \(player.played) su \(metas(total))"
+        if let fresh = player.fresh { text += ", " + fresh }
+        return total > 0 ? text + ", \(player.played) su \(metas(total))" : text
     }
 
     var body: some View {
         let on = player.selected
-        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
         Button {
             model.act("tog", player.id)
         } label: {
-            HStack(spacing: 11) {
-                Text(player.num.map { "\($0)" } ?? String(player.name.prefix(1))).font(.jakarta(16, .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
-                    .foregroundColor(on ? .white : Palette.tx)
-                    .frame(width: 38, height: 38).background(on ? Color.white.opacity(0.24) : Palette.fill, in: Circle())
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(player.name).font(.jakarta(16, .bold)).foregroundColor(on ? .white : Palette.tx).lineLimit(1).minimumScaleFactor(0.7)
-                    detail(on: on).font(.jakarta(12.5, .medium, relativeTo: .caption)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
-                }
-                Spacer(minLength: 0)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(player.name).font(.jakarta(15.5, .bold)).foregroundColor(on ? .white : Palette.tx).lineLimit(1).minimumScaleFactor(0.75)
+                detail(on: on).font(.jakarta(13, .medium, relativeTo: .caption)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.75)
             }
-            .padding(.horizontal, 11).padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: 60)
+            .padding(.horizontal, 9).padding(.vertical, 5)
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
             .background { if on { shape.fill(AccentFill.gradient) } else { shape.fill(Palette.card) } }
             .overlay(shape.strokeBorder(on ? Color.white.opacity(0.18) : highContrast ? Palette.sep : Palette.edge, lineWidth: 1))
             .opacity(player.dimmed ? 0.4 : 1)
@@ -386,9 +520,10 @@ private struct PlayerTile: View {
     }
 
     private func detail(on: Bool) -> Text {
-        let count = Text("\(player.played) su \(metas(total))").foregroundColor(on ? .white.opacity(0.85) : Palette.mu)
-        guard let role else { return count }
-        return Text(role.name + " · ").foregroundColor(on ? .white : role.color) + count
+        let number = player.num.map { "#\($0)  " } ?? ""
+        let state = player.fresh ?? role?.name ?? ""
+        return Text(number).fontWeight(.bold).foregroundColor(on ? .white : role?.color ?? Palette.tx)
+            + Text(state).fontWeight(player.tired == true ? .bold : .medium).foregroundColor(on ? .white : player.tired == true ? Palette.to : Palette.mu)
     }
 }
 
