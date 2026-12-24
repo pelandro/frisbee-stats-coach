@@ -46,6 +46,8 @@ Poi **Deploy Schema Changes** (verso Production). Se salti questo passo l'app fu
 ## 7. Invio
 GitHub → **Actions → TestFlight → Run workflow** (ramo `main`, casella «Solo prova» spenta). Il flusso compila, controlla i permessi, firma e invia. Quando Apple ha finito di elaborare la versione, ti arriva un'email.
 
+Dopo la firma, anche se l'invio fallisce, il flusso revoca l'eventuale certificato **di sviluppo** creato da Xcode su quel Mac (`tools/revoca-certificato-ci.mjs`): lo riconosce dalla chiave privata presente nel portachiavi, mai dal nome o dalla data, e non tocca i certificati di distribuzione.
+
 ## 8. Installazione
 App Store Connect → la tua app → **TestFlight → Test interni → +**: crea un gruppo, aggiungi te stesso, attiva la distribuzione automatica. Sull'iPhone installa l'app **TestFlight**, accetta l'invito e premi **Installa** (vale anche per l'iPad con lo stesso account). I test interni non passano dalla revisione di Apple; ogni versione scade dopo 90 giorni.
 
