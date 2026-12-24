@@ -28,7 +28,9 @@ final class LiveActivityController {
     @available(iOS 16.2, *)
     private func apply(_ game: GameActivity?) async {
         let running = Activity<GameActivityAttributes>.activities
-        for activity in running where activity.attributes.gameID != game?.id {
+        // il nome fa parte dei dati fissi dell'attività: se la partita cambia nome se ne apre una nuova
+        for activity in running where activity.attributes.gameID != game?.id || activity.attributes.gameName != game?.name {
+            if activity.attributes.gameID == game?.id, activity.activityState == .active { startedFor = nil }
             await activity.end(nil, dismissalPolicy: .immediate)
         }
         guard let game else { startedFor = nil; return }
@@ -36,7 +38,7 @@ final class LiveActivityController {
             us: game.us, them: game.them, status: game.status, possession: game.possession,
             startedAt: game.startedAt.map { Date(timeIntervalSince1970: $0 / 1000) })
         let content = ActivityContent(state: state, staleDate: Date().addingTimeInterval(4 * 3600))
-        if let activity = running.first(where: { $0.attributes.gameID == game.id }) {
+        if let activity = running.first(where: { $0.attributes.gameID == game.id && $0.attributes.gameName == game.name }) {
             startedFor = game.id
             await activity.update(content)
         } else if startedFor != game.id {
