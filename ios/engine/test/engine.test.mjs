@@ -189,3 +189,23 @@ test('i giocatori stanno sempre nello stesso ordine, per numero, comunque sia st
   const labels = JSON.stringify(h.call('view').modal).match(/#\d+ [A-Z][a-z]+/g);
   assert.deepEqual([...new Set(labels)], wanted);
 });
+
+test('Siri e tasto Azione: «Apri la partita in corso» e «Nuova partita» arrivano sempre, da qualunque schermata', async () => {
+  const ask = async (h, what) => { h.call('shortcut', { what }); await h.drain(); return h.call('view'); };
+  const h = await createEngine(); await point(h); const { gid, roster } = await h.state();
+  const from = {
+    'partita': async () => {}, 'statistiche': () => h.act('tab', 'stats'), 'conferma aperta': () => h.act('endg'), 'foglio aperto': () => h.act('to'),
+    'elenco': () => h.act('back'), 'scheda giocatore': async () => { await h.act('back'); await h.act('tab', 'team'); await h.act('pl', roster[0].id); },
+    'modulo nuova partita': async () => { await h.act('back'); await h.act('newg'); }
+  };
+  for (const [name, go] of Object.entries(from)) {
+    await go(); const v = await ask(h, 'resume');
+    assert.ok(v.live && v.live.id === gid && !v.modal && !v.form, 'riprendi da: ' + name);
+    await go(); const n = await ask(h, 'create'); assert.ok(n.form && !n.modal, 'nuova da: ' + name);
+    await ask(h, 'resume');
+  }
+  await h.act('back'); await h.act('newg'); await h.set('#nn', 'Già scritto'); await ask(h, 'create');
+  assert.match(JSON.stringify(h.call('view')), /Già scritto/);
+  const e = await createEngine(); await ask(e, 'resume'); assert.equal(e.toasts.at(-1), 'Nessuna partita in corso');
+  assert.deepEqual(h.errors.concat(e.errors), []);
+});

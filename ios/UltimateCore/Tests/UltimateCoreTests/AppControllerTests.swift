@@ -72,6 +72,15 @@ final class AppControllerTests: XCTestCase {
         XCTAssertTrue(platform.logs.isEmpty, platform.logs.joined(separator: "\n"))
     }
 
+    func testNuovaPartitaChiestaDaFuoriApreIlModulo() async throws {
+        let platform = FakePlatform()
+        let controller = try make(platform)
+        controller.act("tab", "team")
+        controller.perform { try $0.shortcut("create") }
+        XCTAssertEqual(controller.snapshot?.form, true)
+        XCTAssertTrue(platform.logs.isEmpty, platform.logs.joined(separator: "\n"))
+    }
+
     func testBackupECopiaDelReport() async throws {
         let platform = FakePlatform()
         let controller = try make(platform)

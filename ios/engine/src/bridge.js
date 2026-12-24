@@ -90,6 +90,22 @@ const api = {
     fire('document', 'click', { target: btn, isTrusted: !!human, clientX: x, clientY: y, preventDefault() {}, stopPropagation() {} });
     fields.clear();
   },
+  /* «Apri la partita in corso» (resume) e «Nuova partita» (create) da Siri, Spotlight o tasto Azione. Da qualunque schermata si parta:
+     una scheda giocatore o un modulo aperti stanno sopra e nasconderebbero l'arrivo. Non sono tocchi: la protezione dal doppio tocco non c'entra. */
+  shortcut({ what }) {
+    const go = (a, v) => api.act({ a, v });
+    if (what === 'create') {
+      if (UI.PLY) go('plx');
+      if (S.nf) return;   /* il modulo è già aperto: non si perde ciò che c'è scritto */
+      if (S.gid) go('back');
+      go('newg'); return;
+    }
+    const cur = activity(S.gid ? gameOf() : null, livG());
+    if (!cur) { toast('Nessuna partita in corso'); return; }
+    if (UI.PLY) go('plx');
+    if (S.nf) go('nfx');
+    if (S.gid === cur.id && UI.ED === null) go('tab', 'game'); else go('opg', cur.id);
+  },
   input({ id, value, type }) {
     fields.set(String(id), { value: String(value), type: type || 'text' });
     fire('document', 'input', { target: fieldElement(String(id), String(value), type) });

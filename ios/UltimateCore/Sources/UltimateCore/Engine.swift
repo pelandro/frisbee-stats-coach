@@ -70,6 +70,8 @@ public final class Engine {
         if let x, let y { args["x"] = x; args["y"] = y }
         try command("act", args)
     }
+    /// «Apri la partita in corso» (`resume`) o «Nuova partita» (`create`) chiesti da fuori: il motore sa da quale schermata si parte.
+    public func shortcut(_ what: String) throws { try command("shortcut", ["what": what]) }
     /// Testo scritto in un campo (l'identificativo è quello della PWA).
     public func input(_ id: String, _ value: String, secure: Bool = false) throws { try command("input", ["id": id, "value": value, "type": secure ? "password" : "text"]) }
     /// Campo confermato (come «change» nel browser).

@@ -197,18 +197,13 @@ final class AppModel: ObservableObject, PlatformServices {
         if let pending = draft { commit(pending.id, pending.value) }
     }
 
-    /// «Apri la partita in corso» e «Nuova partita» da Siri, Spotlight o tasto Azione. Passa dalle stesse azioni dei tasti dell'app.
+    /// «Apri la partita in corso» e «Nuova partita» da Siri, Spotlight o tasto Azione. Decide il motore, con le stesse azioni dei tasti dell'app.
     private func serveShortcut() {
-        guard controller != nil, let view, let request = ShortcutRequest.pending else { return }
+        guard let controller, view != nil, let request = ShortcutRequest.pending else { return }
         ShortcutRequest.pending = nil
-        switch request {
-        case .resume:
-            if let game = view.activity { if view.live?.id == game.id { act("tab", "game") } else { act("opg", game.id) } }
-            else { showToast("Nessuna partita in corso", button: nil, isError: false) }
-        case .create:
-            if view.live != nil { act("back") }
-            act("newg")
-        }
+        commitDraft()
+        controller.perform { try $0.shortcut(request.rawValue) }
+        revision += 1
     }
 
     func scenePhaseChanged(_ phase: ScenePhase) {
