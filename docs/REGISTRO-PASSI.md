@@ -1,6 +1,6 @@
 # Registro dei passi
 
-Ogni passo è un commit sul ramo `sviluppo`. I tag git si creano in locale ma l'ambiente di sviluppo non riesce a pubblicarli su GitHub: per questo gli hash dei checkpoint sono annotati qui.
+Fino al 24 dicembre 2026 ogni passo era un commit sul ramo `sviluppo`, poi eliminato perché tutto contenuto in `main`: da allora si lavora con pull request verso `main` (`docs/RIPARTENZA.md`). I tag git si creano in locale ma l'ambiente di sviluppo non riesce a pubblicarli su GitHub: per questo gli hash dei checkpoint sono annotati qui.
 
 | Passo | Commit | Stato |
 |---|---|---|

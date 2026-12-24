@@ -70,7 +70,7 @@ Il piano gratuito mette in pausa il progetto dopo circa una settimana senza rich
 2. Su GitHub apri il repository → **Actions** → **Tieni attivo Supabase** → **Run workflow** → deve diventare verde (compare «Supabase risponde…» nel dettaglio). Se Actions chiede di essere abilitato, abilitalo.
 
 **Come funziona e cosa sapere:**
-- Il file del flusso è `.github/workflows/supabase-attivo.yml` sul ramo **main**: GitHub esegue le attività pianificate solo dal ramo predefinito. Il flusso scarica il ramo `sviluppo` e lancia `node tools/keepalive-supabase.mjs`.
+- Il file del flusso è `.github/workflows/supabase-attivo.yml` sul ramo **main**: GitHub esegue le attività pianificate solo dal ramo predefinito. Il flusso scarica `main` e lancia `node tools/keepalive-supabase.mjs`.
 - **Se fallisce, GitHub ti scrive per email.** Di solito vuol dire che il progetto è già in pausa («Restore project» nel pannello) oppure che manca la funzione `ping` (passo 1).
 - Costa quasi niente: pochi secondi di calcolo a settimana, ben dentro la quota gratuita di GitHub.
 - Supabase non pubblica la definizione esatta di «inattività»: una query vera sul database è il metodo usato di solito, ma il primo riscontro è nei fatti (il progetto non va in pausa). Se un giorno vedi il flusso disattivato in Actions, basta riattivarlo.
