@@ -1,6 +1,6 @@
 # App iOS · Avanzamento
 
-La versione su TestFlight e in `main` è quella del 23 dicembre 2026. La **nuova grafica** è sul ramo `claude/kind-carson-daixvf`, non ancora unita.
+La **nuova grafica** è unita in `main`. Su TestFlight c’è ancora la versione del 23 dicembre 2026, con la grafica precedente.
 
 ## Stato
 | Fase | Stato |
