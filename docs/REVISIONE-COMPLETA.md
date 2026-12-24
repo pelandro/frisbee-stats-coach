@@ -1,6 +1,6 @@
 # Revisione completa di Ultimate Stats
 
-24 dicembre 2026 · app iPhone/iPad e web app, codice di `main` (174b23d). **Nessuna riga di codice è stata modificata.**
+24 dicembre 2026 · app iPhone/iPad e web app, codice di `main` (174b23d). L'analisi qui sotto descrive l'app **prima** delle modifiche; che cosa è stato fatto dopo è nella tabella «Stato dei 28 punti», in fondo.
 
 **Da dove viene ogni osservazione**
 - 🧪 **provato**: l'ho eseguito e misurato (motore dell'app iOS o web app, con dati inventati)
@@ -327,3 +327,20 @@ iCloud fra due dispositivi, Face ID, promemoria, punteggio sul blocco schermo, v
 - Il nome al posto dell'etichetta di 💀.
 - Se il pareggio deve contare come «pari» nel bilancio o restare fuori.
 - Se il limite di un timeout per tempo è una regola dei tuoi tornei.
+
+---
+
+## Stato dei 28 punti (24 dicembre 2026)
+
+Fatto sul ramo di lavoro, **non pubblicato e non inviato a TestFlight**.
+
+| Punti | Stato |
+|---|---|
+| 1–9, 11–20, 22–27 | ✅ fatti nella web app e nell'app iOS |
+| 21 | ✅ fatto nell'app iOS; aspetto su iPad in orizzontale da provare su un iPad vero |
+| 10 | ⏳ prova su iPhone in partita: serve prima l'invio a TestFlight |
+| 28 | ◐ Siri, Spotlight e tasto Azione: «Apri la partita in corso» e «Nuova partita». **Widget nella Home: non fatto**, perché serve un gruppo di app (App Group) da registrare nel portale Apple e da aggiungere alla firma |
+
+**Decisioni prese con le proposte di questo documento** (si cambiano facilmente): 💀 si chiama «Giocata da dimenticare»; il pareggio conta come «pari»; oltre il numero di timeout l'app registra e avvisa.
+
+**In più, su richiesta:** il numero di timeout per squadra (0–9) si cambia dalla schermata della partita.

@@ -17,9 +17,9 @@ La **nuova grafica** è unita in `main`. Su TestFlight c’è ancora la versione
 ## Prove eseguite (24 dicembre 2026)
 | Prova | Risultato |
 |---|---|
-| `ios/engine`: `npm test` | 34 su 34 |
+| `ios/engine`: `npm test` | 39 su 39 |
 | `ios/engine`: `npm run test:parity` (contro la PWA in Chromium) | 16 identici, 0 diversi, 6 non rigiocabili |
-| `ios/UltimateCore`: `swift test` | 22 su 22 (Linux e macOS) |
+| `ios/UltimateCore`: `swift test` | 24 prove: 23 superate, 1 saltata (Linux) |
 | Xcode 27: compilazione Release e per il simulatore | superate |
 | Foto di ogni schermata (Xcode 26, iOS 26) | 508 foto, nessuna schermata senza risposta |
 
@@ -36,7 +36,7 @@ All'avvio l'app chiedeva al servizio notifiche di iOS, sul filo principale, di t
 ## Limiti noti e lavori successivi
 1. Provare su iPhone e iPad veri (TestFlight): iCloud, Face ID, notifiche, blocco schermo.
 2. Il motore gira sul filo principale: con molte partite spostarlo in secondo piano.
-3. VoiceOver: i grafici hanno solo un'etichetta, senza i valori; le celle toccabili delle tabelle sono piccole.
-4. Testi pensati per il sito: «telefono» anche su iPad.
+3. VoiceOver: i grafici ora leggono i valori (da provare sul dispositivo); le celle toccabili delle tabelle sono piccole.
+4. Widget nella Home: serve un App Group registrato nel portale Apple.
 5. iCloud senza notifiche silenziose: un dispositivo chiuso si aggiorna quando lo riapri. Il punteggio sul blocco schermo si aggiorna solo dal dispositivo su cui usi l'app.
 6. Non fatti: widget nella schermata Home, comandi rapidi, link profondi; traduzioni (l'app è solo in italiano).

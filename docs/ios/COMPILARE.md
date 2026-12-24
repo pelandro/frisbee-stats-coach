@@ -46,7 +46,7 @@ L'app **non può leggere** l'archivio del browser. Nella PWA: Impostazioni → S
    - risposte sulla privacy coerenti con `App/Resources/PrivacyInfo.xcprivacy` (solo posizione approssimativa per il vento; nessun tracciamento; i dati su iCloud privato non sono raccolti dallo sviluppatore);
    - nell'app non ci sono account né accessi: non servono account di prova né cancellazione dell'account;
    - screenshot iPhone e iPad, descrizione, categoria Sport, classificazione per età;
-   - decisione sull'etichetta «Dio porco» (vedi `ANALISI.md`) e verifica che il nome «Ultimate Stats» sia libero;
+   - verifica che il nome «Ultimate Stats» sia libero;
    - Open-Meteo gratuito è per uso non commerciale: se l'app diventa a pagamento serve un piano o un altro servizio.
 
 Nessuna pubblicazione parte da sola.

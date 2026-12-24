@@ -39,6 +39,8 @@ Il `localStorage` ha un limite di circa 5 MB per sito (e non è certo se un brow
 | `teams` | lista di squadre | `{id, name, cat, mode, mem:[idGiocatore], nums:{idGiocatore: numero}}` (numero di maglia per squadra) |
 | `exc` | lista di id partita | Partite **escluse** dal conteggio in *Generali* |
 | `dels` | lista di id partita | Partite **eliminate** (servono alla sincronizzazione per mandare la «lapide»; un'importazione che le riaggiunge le toglie da qui) |
+| `lines` | lista | **Linee salvate**: `{id, name, ids:[idGiocatore]}`. Assente finché non se ne crea una. Viaggia nel backup e, nella sincronizzazione, dentro il documento della rosa (campo `ln`) |
+| `tod` | secondi | Durata del conto alla rovescia di un timeout (15–300, di base 75). Preferenza di questo dispositivo |
 | `tmv` | 1 | Marcatore storico della versione 2 dello schema (§4) |
 | `schema` | numero | **Versione dello schema** (oggi 3) |
 | `ru` | ms | Data dell'ultima modifica a rosa/eventi/squadre (la mette `stamp()`) |
@@ -76,6 +78,19 @@ Le giocatrici/i hanno: `{id, name, num, role: 'H'|'C'|null, line: 'O'|'D'|null, 
 | `them` | — | Meta subita |
 
 L'esito di una meta è l'ultimo evento: `goal` = segnata, `them` = subita. Il possesso, il punteggio, hold/break e le altre statistiche **si calcolano da questi eventi** (non sono salvati): vedi `06-regole-partita.js`, `07-statistiche.js`, `12-vista-statistiche.js`.
+
+### Campi aggiunti con la revisione di dicembre 2026
+Tutti facoltativi: le partite di prima restano come sono, `SCHEMA` resta 3.
+
+| Dove | Campo | Significato |
+|---|---|---|
+| partita | `tmax` | timeout per squadra, **0–9**, modificabile anche a partita iniziata. Oltre il numero l'app registra lo stesso e avvisa |
+| partita | `hc` | a quanto scatta l'half, se diverso dalla metà del punteggio |
+| partita | `cap0` | il punteggio previsto all'inizio, quando `cap` è stato cambiato (time cap) |
+| timeout (`tos`) | `e` | quanti eventi aveva la meta quando è stato chiamato: serve ad Annulla per togliere l'ultima cosa davvero fatta |
+| partita | `tend` con punteggio pari | partita **pareggiata**: conta come «pari» nel bilancio |
+| evento `pull` | `x:1` | pull saltato: non entra nelle statistiche |
+| evento `to` | `k:null` | turnover con il tipo ancora da precisare |
 
 ### Registrazione avanzata (opzionale, aggiunta dopo la versione pubblicata `f1c5b91d`)
 Una partita registrata «passaggio per passaggio» ha gli stessi dati di sempre più campi **facoltativi**; le partite semplici non li hanno e non cambiano. Dettagli, motivazioni e numeri: `docs/MODALITA-AVANZATA-PIANO.md`; codice: `js/27a-avanzata-modello.js`.

@@ -6,6 +6,11 @@
 |---|---|---|---|---|---|
 | Creazione partita e formati | componenti | selettori iOS per data e ora | parità s1, s16, s20 | vista (foto) | |
 | Linea, meta, eventi, timeout, annulla | vista su misura | | parità s1, s2, s5, s7; contratto; Swift | vista (foto) | |
+| Conto alla rovescia del timeout | vista su misura | il tempo lo fa scorrere iOS | prove del motore e Swift | da verificare | |
+| Confronto, «In breve», linee salvate | componenti | | contratto; parità | da verificare | |
+| Immagine per la chat | disegnata da SwiftUI | stesso contenuto, disegno proprio | Swift (dati) | da verificare | |
+| Siri, Spotlight, tasto Azione | **solo iOS** | assente nel sito | — | da verificare | |
+| Tasti di gioco di lato | **solo iPad in orizzontale** | nel sito restano in basso | — | da verificare | |
 | Mixed | vista su misura | | parità s2; contratto | vista (foto) | |
 | Registrazione avanzata e campo | dati + `Canvas` toccabile | | parità s12, s13; contratto | vista (foto) | precisione del tocco |
 | Modifica a posteriori, fine, riapertura | componenti | | parità s1, s5, s7 | vista (foto) | |

@@ -42,7 +42,7 @@ Fotografia della PWA di partenza (versione pubblicata v150, commit `fb82707`). P
 | # | Cosa | Gravità | Stato |
 |---|---|---|---|
 | 1 | Il progetto Supabase configurato non è più raggiungibile (dominio inesistente; il flusso «Tieni attivo Supabase» fallisce dal 4 dicembre 2026). Sincronizzazione e accesso non funzionano nella PWA (l'app iOS ora usa iCloud e non ne ha bisogno) | **Alta** | **Da risolvere da parte tua** nel pannello Supabase |
-| 2 | L'etichetta «Dio porco» (scheda della meta, tabella, legenda, report) è una bestemmia: probabile rifiuto in revisione (linee guida 1.1) | Alta per l'App Store | Scelta di prodotto tua; non modificata |
+| 2 | L'etichetta «Dio porco» (scheda della meta, tabella, legenda, report) è una bestemmia: probabile rifiuto in revisione (linee guida 1.1) | Alta per l'App Store | **Risolto**: ora si chiama «Giocata da dimenticare» |
 | 3 | «Frisbee» è un marchio registrato (Wham-O) | Media | Risolto: l'app si chiama «Ultimate Stats». Va verificato che il nome sia libero in App Store |
 | 4 | Nella PWA i token di accesso stanno in `localStorage` | Media | In iOS stanno nel Portachiavi |
 | 5 | `npm audit` segnala 1 vulnerabilità critica in `cross-spawn` (solo dipendenza di sviluppo, non finisce nell'app) | Bassa | Non corretta |

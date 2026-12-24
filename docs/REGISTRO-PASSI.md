@@ -738,3 +738,12 @@ Partita da `sviluppo` (v149, la versione pubblicata), non da `main` che è indie
 - **Bordi di scorrimento:** intestazioni ferme (`.secx`) un po' più piene (94 % fino al 76 %) perché il testo che passa sotto non si legga a metà; nuova sfumatura in basso (`body::after`, solo gradiente, niente sfocatura in più, `pointer-events: none`, sotto la barra), assente con contrasto alto, in stampa e quando la barra è nascosta.
 - **Controllato e lasciato:** livelli del vetro (`31b-vetro.js`: Safari usa `css` perché dichiara di supportare `backdrop-filter: url()` ma non lo applica), prefissi `-webkit-` già presenti, `viewport-fit=cover` e Safe Area già usate, pannelli, menu, avviso, «premi e trascina», riduzione della barra, «Riduci movimento». Nessuna modifica a dati, statistiche o logica.
 - **Prove:** `tests/helpers/motore.mjs` (motore scelto con `FSC_ENGINE`), harness golden e prove barra/accessibilità anche su WebKit, nuova `tests/iphone/run.mjs` (38 controlli su WebKit, 37 su Chromium; 5 falliscono sul codice di prima), `tools/foto-vetro.mjs` per le foto prima/dopo, workflow `.github/workflows/test.yml` sulle pull request. `npm run test:quick` tutto verde (309 s).
+
+## Revisione completa: i 28 punti — non pubblicata (branch `claude/kind-carson-daixvf`)
+Analisi e stato di ogni punto in `docs/REVISIONE-COMPLETA.md`. Le scelte tecniche da ricordare:
+- **Timeout:** il numero per squadra (0–9) si cambia dalla partita. Il limite non blocca più: si registra ciò che è successo e l'avviso lo dice. Il conto alla rovescia (`28b`) vive in `UI.TMC`, non nei dati della partita.
+- **Dati salvati:** nessun cambio di `SCHEMA`; solo campi facoltativi (`docs/DATI.md`). Negli scenari golden dei giri 3b e 4 lo stato salvato è identico, a parte gli orari `u`.
+- **«Nuova partita»:** le regole partono chiuse se esistono già quelle dell'ultima volta. Gli scenari le aprono con `h.regole()`.
+- **Immagine per la chat:** il motore iOS consegna i dati con il tipo `application/x-ultimate-card`; il PNG lo disegna SwiftUI.
+- **Siri:** apre soltanto l'app nel punto giusto. Nessuna azione di gioco si registra da fuori.
+- **Partita in evidenza nella Home:** non è più ripetuta nell'elenco; il suo menu «⋯» sta sulla scheda in alto.
