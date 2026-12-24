@@ -166,7 +166,7 @@ struct ButtonsView: View {
             }
         default:
             if items.contains(where: { $0.detail != nil }) {
-                EvenGrid(items: items, columns: sizeClass == .regular ? 4 : 2) { ChoiceTile(item: $0) }
+                EvenGrid(items: items, columns: sizeClass == .regular ? min(4, items.count) : 2) { ChoiceTile(item: $0) }
             } else {
                 EvenGrid(items: items, columns: columns, stretchLast: false) { ActionButton(item: $0, look: .tile) }
             }

@@ -79,6 +79,8 @@ export function action(n) {
     (parts[0].tag === 'b' && parts.slice(1).every(x => has(x, 'mu') || x.tag === 'small' || x.tag === 'span')) ||
     (parts[0].tag === '#text' && parts.slice(1).every(x => x.tag === 'small' || has(x, 'fs12') || has(x, 'mu'))));
   if (titled) { out.label = label(parts[0]); out.detail = squash(parts.slice(1).map(textOf).join(' ')); }
+  /* occhiello, nome, dati («Prima» · «vs Torino» · «18/10/2026»): il confronto */
+  if (parts.length === 3 && parts[0].tag === 'small' && parts[1].tag === 'b') { out.label = label(parts[0]) + ': ' + label(parts[1]); out.detail = label(parts[2]); }
   /* la foto del giocatore dentro il tasto */
   const img = n.find(x => x.tag === 'img' && /^data:image\//.test(x.attrs.src || ''))[0];
   if (img) out.image = img.attrs.src;
@@ -108,7 +110,7 @@ const groupStyle = n => {
   if (c.includes('secx')) return 'nav';
   if (c.includes('chips')) return 'chips';
   if (c.includes('avc2')) return 'tools';
-  if (c.includes('grid') || c.includes('fmts') || c.includes('avp')) return 'grid';
+  if (c.includes('grid') || c.includes('fmts') || c.includes('avp') || c.includes('cfr')) return 'grid';
   if (c.includes('row') || c.includes('lvX')) return 'row';
   return null;
 };
