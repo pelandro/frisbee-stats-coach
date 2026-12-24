@@ -42,7 +42,8 @@ enum Palette {
     static func heat(_ kind: String?) -> Color {
         switch kind {
         case "arr", "dep": return Color(uiColor: UIColor(hex: "#ff7ab8"))
-        case "goal": return color("#1f9a5f", "#34d17a")
+        case "goal", "win": return color("#1f9a5f", "#34d17a")
+        case "lose": return color("#d63323", "#ff5a52")
         case "ass": return color("#4fb27f", "#9be8bd")
         case "to": return Color(uiColor: UIColor(hex: "#ff9500"))
         case "blk": return Color(uiColor: UIColor(hex: "#4da3ff"))

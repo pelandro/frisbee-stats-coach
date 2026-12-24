@@ -10,12 +10,13 @@ func iconText(_ string: String, tint: Color? = nil) -> Text {
     let pieces = IconText.pieces(string)
     for (index, piece) in pieces.enumerated() {
         switch piece {
-        case .text(let text): out = out + Text(verbatim: text)
+        // il punto che separa resta a fine riga: la riga dopo comincia con la voce
+        case .text(let text): out = out + Text(verbatim: text.replacingOccurrences(of: " · ", with: "\u{00A0}· "))
         case .symbol(let name):
             var symbol = Text(Image(systemName: name))
             if let tint { symbol = symbol.foregroundColor(tint) }
             out = out + symbol
-            if index < pieces.count - 1 { out = out + Text(verbatim: "\u{2002}") }
+            if index < pieces.count - 1 { out = out + Text(verbatim: "\u{00A0}") }
         }
     }
     return out
@@ -38,6 +39,7 @@ enum Tone {
         case "loss", "down": return Palette.loss
         case "live": return Palette.live
         case "mu": return Palette.mu
+        case let series? where series.hasPrefix("dv-"): return Color.drawing(series)
         default: return nil
         }
     }

@@ -156,6 +156,8 @@ struct ButtonsView: View {
         case "tools":
             HStack(alignment: .top, spacing: 8) { ForEach(indexed, id: \.offset) { ActionButton(item: $0.element, look: .tool) } }
                 .fixedSize(horizontal: false, vertical: true)
+        case "row" where items.filter({ $0.glyph != nil }).count >= 3:
+            TransportBar(items: items)
         case "row":
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 8) { ForEach(indexed, id: \.offset) { ActionButton(item: $0.element, look: .pill) } }
@@ -177,6 +179,31 @@ struct ButtonsView: View {
         if sizeClass == .regular { return min(items.count, longest > 22 ? 2 : longest > 14 ? 3 : 5) }
         if inSheet && depth == 0 { return 2 }
         return longest > 12 ? 2 : items.count >= 6 && longest <= 11 ? 3 : 2
+    }
+}
+
+/// I comandi della ricostruzione (inizio, indietro, avanti, fine, riproduci) come in un lettore.
+private struct TransportBar: View {
+    @Environment(\.depth) private var depth
+    let items: [ActionItem]
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                ItemButton(item: item, dimmed: 0.35) {
+                    let play = item.glyph == nil
+                    Image(systemName: symbol(item)).font(.system(size: play ? 19 : 16, weight: .semibold))
+                        .foregroundColor(play ? .white : Palette.tx)
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .background { if play { Capsule().fill(AccentFill.gradient) } else { Capsule().fill(depth == 0 ? Palette.card : Palette.fill) } }
+                        .overlay(Capsule().strokeBorder(Palette.edge, lineWidth: 1))
+                }
+            }
+        }
+    }
+
+    private func symbol(_ item: ActionItem) -> String {
+        IconText.split(item.glyph ?? item.label).symbol ?? "play.fill"
     }
 }
 
@@ -217,13 +244,13 @@ struct GroupsView: View {
     let groups: [ChoiceGroup]
 
     var body: some View {
-        FlowLayout(spacing: 8) {
+        FlowLayout(spacing: 6) {
             ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
                 HStack(spacing: 0) {
                     ForEach(Array(group.items.enumerated()), id: \.offset) { _, item in
                         ItemButton(item: item) {
                             iconText(item.label).font(.jakarta(14, item.isOn ? .bold : .medium)).foregroundColor(item.isOn ? .white : Palette.tx)
-                                .padding(.horizontal, 13).frame(minWidth: 40, minHeight: 36)
+                                .padding(.horizontal, 9).frame(minWidth: 36, minHeight: 38)
                                 .background { if item.isOn { Capsule().fill(Palette.acFill) } }
                         }
                     }

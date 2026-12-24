@@ -144,7 +144,12 @@ private struct ScreenView: View {
     }
 
     /// Titolo grande nelle schede e nel modulo «Nuova partita»; la pagina di un evento e la scheda di un giocatore hanno il loro.
-    private var large: Bool { view.header == nil && (view.back == nil || view.back?.label == "Annulla") }
+    /// Con i livelli fissi in alto il titolo resta piccolo: sotto di loro quello grande sbiadirebbe.
+    private var large: Bool { view.header == nil && (view.back == nil || view.back?.label == "Annulla") && !hasLevels }
+
+    private var hasLevels: Bool {
+        view.blocks.contains { if case .buttons("levels", _) = $0 { return true } else { return false } }
+    }
 
     private var title: String {
         if let header = view.header { return header.name }
@@ -281,6 +286,7 @@ private struct EdgeSwipeBack: ViewModifier {
 /// Le scelte brevi occupano solo lo spazio che serve, così la partita resta visibile dietro.
 private struct ModalView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.fieldReducedEffects) private var reducedEffects
     @State private var height: CGFloat = 320
     @State private var last: Modal?
 
@@ -314,6 +320,8 @@ private struct ModalView: View {
             .frame(maxWidth: 620).frame(maxWidth: .infinity)
             .background(GeometryReader { proxy in Color.clear.preference(key: HeightKey.self, value: proxy.size.height) })
         }
+        // il vetro del foglio lascia passare i colori di dietro: un velo li calma, i nomi si leggono meglio
+        .background(Palette.bg.opacity(reducedEffects ? 1 : 0.62).ignoresSafeArea())
         .scrollDismissesKeyboard(.interactively)
         .onPreferenceChange(HeightKey.self) { value in if value > 0 { height = value } }
         .presentationDetents([.height(height), .large])
@@ -333,7 +341,7 @@ private struct ModalView: View {
     private func full(_ modal: Modal) -> some View {
         NavigationStack {
             ScrollView {
-                BlocksView(blocks: modal.kind == "help" ? modal.blocks.filter { !Self.isCloser($0) } : modal.blocks)
+                BlocksView(blocks: Self.contents(of: modal))
                     .padding(.horizontal, 18).padding(.vertical, 12)
                     .frame(maxWidth: 720).frame(maxWidth: .infinity)
             }
@@ -354,10 +362,18 @@ private struct ModalView: View {
         .presentationDragIndicator(.visible)
     }
 
-    /// «Fine» della guida: su iOS c'è già «Chiudi» nella barra.
-    private static func isCloser(_ block: Block) -> Bool {
-        if case .buttons(_, let items) = block { return items.count == 1 && items[0].look == "link" }
-        return false
+    /// Il tasto che chiude c'è già nella barra; nel riassunto le azioni stanno insieme su una riga.
+    private static func contents(of modal: Modal) -> [Block] {
+        guard modal.kind == "help" || modal.kind == "report" else { return modal.blocks }
+        var actions: [ActionItem] = [], rest: [Block] = []
+        for block in modal.blocks {
+            if case .buttons(_, let items) = block {
+                if items.count == 1, items[0].a == modal.dismiss || (modal.kind == "help" && items[0].look == "link") { continue }
+                if modal.kind == "report", rest.isEmpty { actions += items; continue }
+            }
+            rest.append(block)
+        }
+        return actions.isEmpty ? rest : [.buttons(style: "row", items: actions)] + rest
     }
 }
 

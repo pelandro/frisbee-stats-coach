@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UltimateCore
 
 // MARK: numeri
@@ -109,23 +110,43 @@ struct TableView: View {
     @EnvironmentObject private var model: AppModel
     @ScaledMetric(relativeTo: .subheadline) private var rowHeight: CGFloat = 46
     @ScaledMetric(relativeTo: .subheadline) private var headHeight: CGFloat = 38
+    @ScaledMetric(relativeTo: .subheadline) private var unit: CGFloat = 1
     let table: TableBlock
 
     var body: some View {
         if table.style == "compare", (table.rows.first?.cells.count ?? 0) <= 4 { compact } else { scrolling }
     }
 
+    /// Quanto serve a una colonna di valori: la parola più lunga del titolo, il valore intero, con un limite.
+    private func width(of column: Int) -> CGFloat {
+        func measure(_ text: String, _ size: CGFloat, _ name: String) -> CGFloat {
+            (text as NSString).size(withAttributes: [.font: UIFont(name: name, size: size) ?? .systemFont(ofSize: size, weight: .bold)]).width
+        }
+        var width: CGFloat = 40
+        for row in table.rows where column < row.cells.count {
+            let cell = row.cells[column]
+            if row.head {
+                for word in IconText.spoken(cell.s).split(separator: " ") { width = max(width, measure(String(word), 12.5, "PlusJakartaSans-Bold")) }
+            } else {
+                width = max(width, measure(cell.s, 15, "PlusJakartaSans-Bold"), measure(cell.sub ?? "", 12, "PlusJakartaSans-Medium"))
+            }
+        }
+        let columns = table.rows.first?.cells.count ?? 2
+        return min(width + 3, columns <= 2 ? 150 : columns == 3 ? 104 : 78) * unit
+    }
+
     /// Poche colonne: tutta la larghezza, voci anche su più righe.
     private var compact: some View {
-        VStack(spacing: 0) {
+        let widths = (0..<(table.rows.map(\.cells.count).max() ?? 0)).map { $0 == 0 ? 0 : width(of: $0) }
+        return VStack(spacing: 0) {
             ForEach(Array(table.rows.enumerated()), id: \.offset) { index, row in
                 if index > 0 { Separator() }
-                HStack(alignment: .center, spacing: 8) {
+                HStack(alignment: .center, spacing: 12) {
                     ForEach(Array(row.cells.enumerated()), id: \.offset) { column, cell in
                         cellView(cell, head: row.head, first: column == 0, action: column == 0 ? row.action : nil)
                             .fixedSize(horizontal: false, vertical: true)
-                            .frame(minWidth: column == 0 ? 96 : 52, maxWidth: .infinity, alignment: column == 0 ? .leading : .trailing)
-                            .layoutPriority(column == 0 ? 1 : 0)
+                            .frame(width: column == 0 ? nil : widths[column], alignment: .trailing)
+                            .frame(maxWidth: column == 0 ? .infinity : nil, alignment: .leading)
                     }
                 }
                 .padding(.vertical, row.head ? 8 : 11)
@@ -141,6 +162,7 @@ struct TableView: View {
                     if let cell = row.cells.first {
                         cellView(cell, head: row.head, first: true, action: row.action)
                             .lineLimit(1)
+                            .padding(.trailing, 10)
                             .frame(height: row.head ? headHeight : rowHeight, alignment: .leading)
                             .overlay(alignment: .bottom) { Separator() }
                     }
@@ -369,7 +391,8 @@ struct PlayerRow: View {
     let player: PlayerBlock
     var first = false
 
-    private var editing: Bool { !player.groups.isEmpty || player.remove != nil || player.field != nil }
+    /// Come nella PWA: di solito nome, ruolo e numero; i comandi compaiono con «Modifica».
+    private var editing: Bool { model.view?.editing ?? false }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -403,6 +426,12 @@ struct PlayerRow: View {
                     }
                     .buttonStyle(PressStyle(scale: 0.99))
                     .accessibilityLabel(open.spoken)
+                    .accessibilityValue([player.num.map { $0.value.isEmpty ? "" : "numero " + $0.value } ?? "", player.summary ?? ""].filter { !$0.isEmpty }.joined(separator: ", "))
+                    .contextMenu {
+                        if let remove = player.remove {
+                            Button(role: .destructive) { model.tap(remove) } label: { Label(remove.spoken, systemImage: "trash") }
+                        }
+                    }
                 } else {
                     name
                 }

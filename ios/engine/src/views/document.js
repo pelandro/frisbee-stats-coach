@@ -33,7 +33,7 @@ export function registerIcons({ svgI, trophy, empty }) {
 const iconOf = n => { const s = n.tag === 'svg' ? n : n.find(x => x.tag === 'svg')[0]; return s ? ICONS.get(signature(s)) : undefined; };
 
 /* ---- testo con pezzi in grassetto o colorati ---- */
-const COLORS = { winT: 'win', losT: 'loss', livT: 'live', mu: 'mu', rd: 'loss', ac: 'win' };
+const COLORS = { winT: 'win', losT: 'loss', livT: 'live', mu: 'mu', rd: 'loss', ac: 'win', rk0: 'dv-1', rk1: 'dv-2', rk2: 'dv-3', rk3: 'dv-4' };
 function pieces(n, style, out) {
   if (n.tag === '#text') { out.push(Object.assign({ s: n.text }, style)); return out; }
   if (n.tag === 'br') { out.push(Object.assign({ s: ' ' }, style)); return out; }
@@ -43,6 +43,7 @@ function pieces(n, style, out) {
   if (c.includes('mu') || n.tag === 'small') here.c = 'mu';
   if (c.includes('red')) here.c = 'loss';
   if (color && COLORS[color[1]]) here.c = COLORS[color[1]];
+  const series = c.find(x => /^rk\d$/.test(x)); if (series) here.c = COLORS[series];   /* il colore della serie nel radar */
   n.childNodes.forEach((x, i) => { if (i && x.tag !== '#text' && n.childNodes[i - 1].tag !== '#text') out.push(Object.assign({ s: ' ' }, here)); pieces(x, here, out); });
   return out;
 }
@@ -94,7 +95,7 @@ export function action(n) {
   if (c.includes('dng') || c.includes('red') || DANGER.test(out.a)) out.destructive = true;
   /* l'aspetto: grande, piccolo, solo testo, secondario, piccolo con icona sopra */
   const look = c.includes('ib') ? 'tool' : c.includes('stick') ? 'stick' : c.includes('lnk') ? 'link' : c.includes('big') ? 'big' : c.includes('xs') || c.includes('sm') ? 'small' : c.includes('alt') ? 'alt' : null;
-  const dot = c.find(x => x.startsWith('hk-'));
+  const dot = c.find(x => x.startsWith('hk-')) || (c.includes('pbm') && kid(n, 'pbd') ? 'hk-' + cls(kid(n, 'pbd')).find(x => x !== 'pbd') : null);   /* mappe del campo · esito della meta */
   return put(out, { look, icon: iconOf(n), dot: dot ? dot.slice(3) : null, state: c.includes('pbcur') ? 'now' : c.includes('pbfut') ? 'next' : c.includes('dim') ? 'dim' : null });
 }
 const buttonsIn = n => n.find(x => x.tag === 'button' && x.attrs['data-a'] && x.attrs['data-a'] !== 'swo');
