@@ -124,9 +124,10 @@ export async function createHarness({ target = 'original', seed = null, seedRaw 
       await page.evaluate(s => { const e = document.querySelector(s); if (!e) throw new Error('elemento mancante: ' + s); e.click(); }, sel);
       await h.quiet(); await h.tick(40);
     },
-    // tocco sul campo (SVG) della registrazione avanzata, a una frazione fx,fy (0…1) della larghezza e dell'altezza dello schermo
+    // tocco sul campo (SVG) della registrazione avanzata, a una frazione fx,fy (0…1) della larghezza e dell'altezza dello schermo.
+    // Le coordinate si scrivono sull'evento: il browser toglierebbe i decimali di pixel e il punto dipenderebbe dai caratteri installati sul computer
     async field(fx, fy) {
-      await page.evaluate(([x, y]) => { const s = document.querySelector('svg.fld'); if (!s) throw new Error('campo mancante'); const r = s.getBoundingClientRect(); s.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + x * r.width, clientY: r.top + y * r.height })); }, [fx, fy]);
+      await page.evaluate(([x, y]) => { const s = document.querySelector('svg.fld'); if (!s) throw new Error('campo mancante'); const r = s.getBoundingClientRect(); const ev = new MouseEvent('click', { bubbles: true }); Object.defineProperty(ev, 'clientX', { value: r.left + x * r.width }); Object.defineProperty(ev, 'clientY', { value: r.top + y * r.height }); s.dispatchEvent(ev); }, [fx, fy]);
       await h.quiet(); await h.tick(40);
     },
     async act(a, v, o = {}) {

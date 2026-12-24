@@ -27,6 +27,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Motore dell'app iOS (alcune prove unitarie lo confrontano con il sito)
+        run: npm ci
+        working-directory: ios/engine
       - name: Browser di Playwright (WebKit e Chromium) con le librerie di sistema
         run: npx playwright install --with-deps webkit chromium
       - name: iPhone su WebKit (priorità)
