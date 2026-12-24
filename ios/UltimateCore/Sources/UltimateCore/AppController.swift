@@ -45,15 +45,18 @@ public final class AppController {
     private var engine: Engine
     private weak var platform: PlatformServices?
     private let allowedHosts: Set<String>
-    private var queue: [(Engine) throws -> Void] = []
+    private var queue: [Command] = []
     private var running = false
+    private let guardsTaps: Bool
     private var cancelTimer: (() -> Void)?
     private var reloadRequested = false
     /// Cambia a ogni riavvio del motore: le risposte chieste da quello di prima non vanno date a quello nuovo.
     private var generation = 0
 
     /// - Parameter allowedHosts: oltre al servizio meteo, il solo server a cui l'app può collegarsi (quello di sincronizzazione).
-    public init(platform: PlatformServices, allowedHosts: Set<String>, makeEngine: @escaping () throws -> Engine) throws {
+    /// - Parameter guardsTaps: non ascolta un secondo tocco nell'istante in cui la schermata cambia (nell'app sì; nelle prove i comandi arrivano di fila apposta).
+    public init(platform: PlatformServices, allowedHosts: Set<String>, guardsTaps: Bool = false, makeEngine: @escaping () throws -> Engine) throws {
+        self.guardsTaps = guardsTaps
         self.platform = platform
         self.allowedHosts = allowedHosts.union([Self.weatherHost])
         self.makeEngine = makeEngine
@@ -75,7 +78,12 @@ public final class AppController {
     }
 
     /// Esegue un comando sul motore. Se arriva mentre se ne sta gestendo un altro, si mette in coda.
-    public func perform(_ command: @escaping (Engine) throws -> Void) {
+    public func perform(_ command: @escaping (Engine) throws -> Void) { enqueue(Command(run: command, quiet: false)) }
+
+    /// `quiet`: un risveglio del motore (timer). La vista si ricalcola solo se è successo qualcosa.
+    private struct Command { let run: (Engine) throws -> Void; let quiet: Bool }
+
+    private func enqueue(_ command: Command) {
         queue.append(command)
         guard !running else { return }
         running = true
@@ -83,16 +91,22 @@ public final class AppController {
         var redraw = false
         while !queue.isEmpty {
             let next = queue.removeFirst()
-            do { try next(engine) } catch { platform?.log("comando non riuscito: \(error)") }
-            redraw = true
-            handleEvents()
-            if reloadRequested { reload() }
+            do { try next.run(engine) } catch { platform?.log("comando non riuscito: \(error)") }
+            let happened = handleEvents()
+            if happened || !next.quiet { redraw = true }
+            if reloadRequested { reload(); redraw = true }
         }
         if redraw { publish() }
     }
 
-    public func tap(_ item: ActionItem) { perform { try $0.perform(item) } }
-    public func act(_ action: String, _ value: String? = nil, index: Int? = nil) { perform { try $0.act(action, value, index: index) } }
+    public func tap(_ item: ActionItem) {
+        let human = guardsTaps
+        perform { try $0.perform(item, human: human) }
+    }
+    public func act(_ action: String, _ value: String? = nil, index: Int? = nil, x: Double? = nil, y: Double? = nil) {
+        let human = guardsTaps
+        perform { try $0.act(action, value, index: index, x: x, y: y, human: human) }
+    }
 
     private func publish() {
         do {
@@ -115,11 +129,14 @@ public final class AppController {
         } catch { platform?.log("riavvio del motore non riuscito: \(error)") }
     }
 
-    private func handleEvents() {
+    /// Restituisce `true` se il motore ha chiesto o cambiato qualcosa.
+    @discardableResult
+    private func handleEvents() -> Bool {
         let drained: DrainResult
-        do { drained = try engine.drain() } catch { platform?.log("eventi non leggibili: \(error)"); return }
+        do { drained = try engine.drain() } catch { platform?.log("eventi non leggibili: \(error)"); return true }
         schedule(drained.nextTimer)
         for event in drained.events { handle(event) }
+        return !drained.events.isEmpty
     }
 
     private func schedule(_ milliseconds: Double?) {
@@ -127,7 +144,7 @@ public final class AppController {
         cancelTimer = nil
         guard let milliseconds, let platform else { return }
         cancelTimer = platform.schedule(after: max(0.05, milliseconds / 1000)) { [weak self] in
-            self?.perform { try $0.tick() }
+            self?.enqueue(Command(run: { try $0.tick() }, quiet: true))
         }
     }
 
@@ -171,7 +188,7 @@ public final class AppController {
         let id = event.id ?? 0
         guard let url = event.url.flatMap(URL.init(string:)), url.scheme == "https", let host = url.host, allowedHosts.contains(host) else {
             platform?.log("richiesta di rete rifiutata: \(event.url ?? "senza indirizzo")")
-            queue.append { try $0.fetchFailed(id) }
+            queue.append(Command(run: { try $0.fetchFailed(id) }, quiet: false))
             return
         }
         let request = HTTPRequest(url: url, method: event.method ?? "GET", headers: event.headers ?? [:], body: event.body.map { Data($0.utf8) })

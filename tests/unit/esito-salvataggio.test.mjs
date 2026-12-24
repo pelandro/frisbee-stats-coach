@@ -34,7 +34,7 @@ test('errore di salvataggio: all\'inizio è «temporaneo» (si riprova da soli, 
   assert.match(app.ev('cloudShort()'), /Nessun salvataggio attivo/);
   // con una copia automatica scritta DOPO l'errore (IndexedDB) i dati sono al sicuro: avviso giallo
   app.ev('ARCH.ok=true;ARCH.err="";ARCH.cur={t:Date.now()+5,h:"x",games:1,roster:4,lok:false}');
-  assert.equal(app.ev('svLevel()'), 'copies'); const w = app.ev('svAlerts(false)'); assert.match(w, /class="card svb warn" role="status"/); assert.match(txt(w), /La memoria del telefono non salva.*copie automatiche \(ultima alle \d\d:\d\d\)/);
+  assert.equal(app.ev('svLevel()'), 'copies'); const w = app.ev('svAlerts(false)'); assert.match(w, /class="card svb warn" role="status"/); assert.match(txt(w), /La memoria del dispositivo non salva.*copie automatiche \(ultima alle \d\d:\d\d\)/);
   // una copia più vecchia dell'errore non basta
   app.ev('ARCH.cur.t=SV.since-1000'); assert.equal(app.ev('svLevel()'), 'critical');
   app.ev('ARCH.cur.t=Date.now()+5;ARCH.err="errore"'); assert.equal(app.ev('svLevel()'), 'critical');                                   // né una copia che segnala errori
@@ -53,7 +53,7 @@ test('ripristino: il successo si dichiara solo dopo aver RILETTO il testo salvat
   working(app); app.sb.localStorage.setItem = (k, v) => { app.store.set(k, String(v)); };
   assert.equal(app.ev('persistLocal(true)'), true); assert.equal(app.ev('SYS.localOk'), true); assert.equal(app.ev('svLevel()'), 'ok'); assert.equal(app.ev('SV.fails'), 0); assert.equal(app.ev('svAlerts(false)'), '');
   assert.deepEqual(J(app, '__ev'), ['recovered']);
-  assert.equal(app.ev('svSaveNow()'), 'Salvato sul telefono ✓');                                                                     // già a posto: conferma normale
+  assert.equal(app.ev('svSaveNow()'), 'Salvato sul dispositivo ✓');                                                                     // già a posto: conferma normale
 });
 
 test('«Salva ora»/«Riprova»: se il salvataggio era in errore e riesce, il messaggio lo dà l\'avviso «ripristinato» (nessun doppione); con l\'archivio bloccato non salva e lo dice', APP_ONLY, () => {
@@ -66,7 +66,7 @@ test('«Salva ora»/«Riprova»: se il salvataggio era in errore e riesce, il me
 test('foglio «Dettagli»: stato della memoria, delle copie, dello spazio e azioni; le righe dicono il motivo dell\'errore', APP_ONLY, () => {
   const app = boot(); app.ev('persistLocal()'); failing(app); app.ev('persistLocal()'); app.ev('SV.retries=SV_MAXRETRY');
   const rows = J(app, 'svDetails()').map(r => r.join(': ')).join(' | ');
-  assert.match(rows, /Memoria del telefono: non salva e non ci sono copie · memoria piena \(QuotaExceededError\) · dalle \d\d:\d\d/); assert.match(rows, /Spazio usato: \d+ %/);
+  assert.match(rows, /Memoria del dispositivo: non salva e non ci sono copie · memoria piena \(QuotaExceededError\) · dalle \d\d:\d\d/); assert.match(rows, /Spazio usato: \d+ %/);
   app.ev("UI.SHEET={k:'svd'}"); const h = app.ev('sheetHtml()');
   assert.match(h, /Salvataggio e dati/); assert.match(h, /data-a="svretry">Riprova a salvare/); assert.match(h, /data-a="bkdl"/); assert.match(h, /data-a="shx">Chiudi/);
   app.ev('UI.SHEET=null');

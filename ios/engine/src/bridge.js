@@ -1,7 +1,7 @@
 /* L'unica porta tra il codice Swift e la logica: FS_call(metodo, argomenti JSON) → risposta JSON.
    I comandi passano dagli stessi punti della PWA (tocco su un tasto `data-a`/`data-v`, scrittura in un campo, scelta di un file),
    così le regole, i controlli e il salvataggio sono esattamente quelli della PWA. */
-import { events, emit, runTimers, nextTimer, fieldHook, fire, element, elements, settle, errors, b64ToBytes } from './env.js';
+import { events, emit, runTimers, nextTimer, displayTimers, fieldHook, fire, element, elements, settle, errors, b64ToBytes } from './env.js';
 import { DOMParserShim } from './minidom.js';
 import { screenBlocks, blocksOf, registerIcons, actionsIn } from './views/document.js';
 import { svgI, ICTROPHY } from '../../../app/js/30-icone-navigazione.js';
@@ -62,6 +62,7 @@ const api = {
   boot({ sync, cloud, reduceMotion, width, height, version, build } = {}) {
     if (booted) return false;
     booted = true;
+    SYS.NATIVE = true;
     G.__prefs = { reduceMotion: !!reduceMotion };
     if (width) G.innerWidth = width;
     if (height) G.innerHeight = height;
@@ -70,11 +71,13 @@ const api = {
     if (cloud && cloud.user) cloudSetup(cloud.user);
     if (version) SYS.APPVER = String(version);
     if (build) SYS.BUILD = String(build);
-    init02a(); init02b(); init03(); init32(); init33(); init33c(); init34(); init34a(); init34b(); init34c(); init34d(); init36b(); init39(); init40();
+    init02a(); init02b(); init03(); init32(); init33(); displayTimers(init33c); init34(); init34a(); init34b(); init34c(); init34d(); init36b(); init39(); init40();
     return true;
   },
-  /* `off`/`why`: il tasto è spento e dice perché (classe «off» e data-why nella PWA) */
-  act({ a, v, i, r, x, y, off, why }) {
+  /* `human`: l'ha toccato una persona. Come nella PWA, per un attimo dopo un cambio di schermata non si ascoltano altri tocchi:
+     un doppio tocco non deve scegliere qualcosa nel foglio che si è appena aperto (33, LOCKT).
+     `off`/`why`: il tasto è spento e dice perché (classe «off» e data-why nella PWA) */
+  act({ a, v, i, r, x, y, off, why, human }) {
     const ds = { a: String(a) };
     if (v !== undefined && v !== null) ds.v = String(v);
     if (i !== undefined && i !== null) ds.i = String(i);
@@ -84,7 +87,7 @@ const api = {
     if (off) btn.classList.add('off');
     btn.closest = sel => (sel === '[data-a]' || sel === 'button' || sel === '#app' ? btn : null);
     btn.getBoundingClientRect = () => ({ left: 0, top: 0, right: 1, bottom: 1, width: 1, height: 1 });   /* per il campo: x e y sono frazioni 0…1 */
-    fire('document', 'click', { target: btn, isTrusted: false, clientX: x, clientY: y, preventDefault() {}, stopPropagation() {} });
+    fire('document', 'click', { target: btn, isTrusted: !!human, clientX: x, clientY: y, preventDefault() {}, stopPropagation() {} });
     fields.clear();
   },
   input({ id, value, type }) {
@@ -169,7 +172,7 @@ const api = {
     cloudAutoLink();
     const out = events.splice(0);
     if (cloudOn()) for (const e of out) if (e.type === 'toast') e.message = cloudText(String(e.message));
-    return { events: out, nextTimer: nextTimer() };
+    return { events: out, nextTimer: nextTimer(!!(UI.AN && UI.AN.play)) };   /* il passo del play-by-play sveglia l'app solo mentre scorre */
   }
 };
 

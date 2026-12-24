@@ -128,3 +128,63 @@ test('report: «Copia» mette negli appunti il testo, «Riassunto» arriva come 
   assert.ok(copied && /Anna/.test(copied.text), 'testo copiato');
   assert.deepEqual(h.errors, []);
 });
+
+/* ---- interventi della revisione ---- */
+const point = async (h, first = 'O') => {
+  await addPlayers(h, ['Anna', 'Bruno', 'Carla', 'Dario', 'Elena', 'Fabio', 'Giulia']);
+  await h.act('tab', 'home'); await h.act('newg'); await h.act('nfm', 'grass'); await h.act('nff', first); await h.act('nfc');
+  for (const id of await h.ids()) await h.act('tog', id);
+  await h.act('start');
+};
+const human = async (h, a, v) => { h.call('act', { a, v, human: true }); await h.drain(); };
+const current = async h => (await h.state()).games[0].cur;
+
+test('doppio tocco: il secondo, nell\'istante in cui si apre il foglio, non sceglie nulla; un attimo dopo sì', async () => {
+  const h = await createEngine(); await point(h); const [a, b] = await h.ids();
+  await h.tick(1000);
+  await human(h, 'goal'); await human(h, 'pick', a);
+  assert.equal(h.call('state').UI.P.k, 'g1', 'il secondo tocco immediato non conta');
+  await h.tick(300); await human(h, 'pick', a);
+  assert.equal(h.call('state').UI.P.k, 'g2');
+  await human(h, 'pick', b);
+  assert.equal(h.call('state').UI.P.k, 'g2', 'doppio tocco sul marcatore: l\'assist resta da scegliere');
+  await h.tick(300); await human(h, 'pick', b);
+  assert.deepEqual((await h.state()).games[0].points[0].events.at(-1), { t: 'goal', s: a, a: b, k: 'n' });
+});
+
+test('doppio tocco su «Loro errore»: un solo errore, e non si apre il foglio del nostro turnover', async () => {
+  const h = await createEngine(); await point(h, 'D'); const [a] = await h.ids();
+  await h.act('pull'); await h.act('pick', a); await h.tick(1000);
+  assert.deepEqual(h.call('view').live.point.main.map(m => m.label), ['Callahan', 'Loro errore', 'Difesa', 'Meta subita']);
+  await human(h, 'to'); await human(h, 'to');
+  assert.deepEqual((await current(h)).events.map(e => e.t), ['pull', 'opp']); assert.equal(h.call('state').UI.P, null);
+  assert.deepEqual(h.call('view').live.point.main.map(m => m.label), ['Goal', 'Turnover', 'Difesa', 'Meta subita']);
+});
+
+test('toccare in fretta più giocatori della linea: nessun tocco va perso', async () => {
+  const h = await createEngine(); await point(h); await h.act('undo'); await h.act('selclr'); await h.tick(1000);
+  for (const id of await h.ids()) await human(h, 'tog', id);
+  assert.equal((await h.state()).games[0].sel.length, 7);
+});
+
+test('a riposo il motore non sveglia l\'app ogni secondo; il play-by-play sì, ma solo mentre scorre', async () => {
+  const h = await createEngine(); await point(h); await h.tick(5000);
+  const next = h.call('drain').nextTimer;
+  assert.ok(next === null || next > 30000, `prossimo risveglio fra ${next} ms`);
+  h.call('state').UI; h.ctx.FS_call('act', JSON.stringify({ a: 'an_pl' })); await h.drain();
+  assert.ok(h.call('drain').nextTimer <= 900);
+});
+
+test('i giocatori stanno sempre nello stesso ordine, per numero, comunque sia stata scelta la linea', async () => {
+  const h = await createEngine(); await addPlayers(h, ['Anna', 'Bruno', 'Carla', 'Dario', 'Elena', 'Fabio', 'Giulia']);
+  const ids = await h.ids(), num = [44, 7, 21, 3, 99, 10, 5];
+  for (const [i, id] of ids.entries()) await h.set('#rn_' + id, String(num[i]), { change: true });
+  await h.act('tab', 'home'); await h.act('newg'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfc');
+  for (const id of [...ids].reverse()) await h.act('tog', id);
+  await h.act('start');
+  const wanted = ['#3 Dario', '#5 Giulia', '#7 Bruno', '#10 Fabio', '#21 Carla', '#44 Anna', '#99 Elena'];
+  assert.deepEqual(h.call('view').live.point.players.map(p => p.name), wanted);
+  await h.act('goal');
+  const labels = JSON.stringify(h.call('view').modal).match(/#\d+ [A-Z][a-z]+/g);
+  assert.deepEqual([...new Set(labels)], wanted);
+});

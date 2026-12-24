@@ -33,7 +33,7 @@ export function majData(nc){const pts=nc.points.filter(p=>p.maj);if(!pts.length)
 export function locData(b){let c=0,m=0,n=0;allPts(b).forEach(p=>p.events.forEach(e=>{if(e.t==='to'){if(e.loc==='c')c++;else if(e.loc==='m')m++;else n++}}));return{c,m,n,t:c+m+n,k:c+m}}
 export function locHtml(b){const d=locData(b);if(!d.k)return '';
  const tl=(l,v)=>`<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div><div class="ks">${pct(v,d.t)}</div></div>`;
- return `<div class="card"><b>Turnover per zona di campo</b><div class="kts k3 mt8">${tl('Centro campo',d.c)}${tl('In meta',d.m)}${tl('Non indicato',d.n)}</div></div>`}
+ return `<div class="card"><b>Turnover per zona di campo</b><div class="kts k3 mt8">${tl('Centro campo',d.c)}${tl('Zona di meta',d.m)}${tl('Non indicato',d.n)}</div></div>`}
 /* Dettagli → «Avanzate»: le colonne avanzate per giocatore e la tabella dei passaggi per giocatore. Il resto (confronto uomo/zona, turnover per zona di campo, schede dei passaggi, mappe) sta in Analisi. */
 export function advHtml(b,gen){if(!UI.SHOWX)return '';
  {const pas=trkPlayersSection(b);return `<div class="advwrap">${pas||`<h2 class="advh" id="advtop">🎯 Avanzate · passaggi per giocatore</h2><div class="card mu">Nessun passaggio registrato: compaiono per le partite in registrazione avanzata.</div>`}</div>`}}

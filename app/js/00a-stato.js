@@ -82,6 +82,7 @@ export const SYS = {
   APPVER: '',
   BUILD: '',
   IMP: null,
+  NATIVE: false,  /* app iOS: i cronometri a schermo li muove iOS, qui non serve ridisegnare ogni secondo */
   NEWER: null,   /* {schema, raw}: l'archivio di questo telefono è stato scritto da una versione più recente dell'app: non si scrive (vedi 03-stato-dati.js) */
   upd: ''        /* aggiornamento dell'app: '' · 'checking' · 'ready' (versione nuova pronta, si applica alla ricarica) · 'none' (già aggiornata) · 'err' */
 };

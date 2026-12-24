@@ -39,7 +39,8 @@ export function gameHtml(g){
   const E=`<div class="card"><div class="mu">In campo · tocca un nome per ⭐ / 💀</div><div class="chips">${chips(c,i)}</div></div>`;
   let B='';if(lock)B+='<button class="big pri mb8" data-a="pull">🥏 Registra pull</button>';
   const wP='Prima registra il pull',wD='Avete il disco: prima serve un turnover',wDef=lock?wP:hp?wD:'';
-  const gT=`<button data-a="goal"${offA(lock&&wP,'big pri')}>🎯 Goal</button><button data-a="to"${offA(lock&&wP,'big')}>↻ Turnover</button>`;
+  const av=!lock&&!hp;   /* disco agli avversari: gli stessi due tasti registrano altro, e lo dicono */
+  const gT=`<button data-a="goal"${offA(lock&&wP,av?'big':'big pri')}>🎯 ${av?'Callahan':'Goal'}</button><button data-a="to"${offA(lock&&wP,'big')}>↻ ${av?'Loro errore':'Turnover'}</button>`;
   const dT=`<button data-a="def"${offA(wDef,'big')}>🛡 Difesa</button><button data-a="them"${offA(wDef,'big')}>✖ Meta subita</button>`;
   B+=`<div class="row mb8 lvG">${gT}</div>
   <div class="row mb8">${dT}</div>`;

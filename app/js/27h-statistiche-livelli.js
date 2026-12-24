@@ -122,7 +122,7 @@ function locBlock(b) {
   const d = locData(b);
   if (!d.k) return '<div class="mu fs13">Indica centro campo o meta quando registri un turnover per vedere dove si perde il disco.</div>';
   const tl = (l, v) => `<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div><div class="ks">${Math.round(v / d.t * 100)}% dei turnover</div></div>`;
-  return `<div class="kts k3 mt4">${tl('Centro campo', d.c)}${tl('In meta', d.m)}${tl('Non indicato', d.n)}</div>`;
+  return `<div class="kts k3 mt4">${tl('Centro campo', d.c)}${tl('Zona di meta', d.m)}${tl('Non indicato', d.n)}</div>`;
 }
 function zoneBlock(Z, kind, key) {
   const t = zoneTable(Z, kind);

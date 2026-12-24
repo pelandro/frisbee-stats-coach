@@ -75,19 +75,22 @@ const idbShim = {
 /* ---- timer (JavaScriptCore non li ha): il nativo chiama FS.tick() ---- */
 let timerSeq = 0;
 const timers = new Map();
-const addTimer = (fn, ms, every, args) => { const id = ++timerSeq; timers.set(id, { fn, at: mono() + Math.max(0, +ms || 0), every: every ? Math.max(1, +ms || 1) : 0, args }); return id; };
+/* timer che servono solo a una riproduzione sullo schermo: quando è ferma non devono svegliare l'app */
+let display = false;
+export const displayTimers = f => { display = true; try { f(); } finally { display = false; } };
+const addTimer = (fn, ms, every, args) => { const id = ++timerSeq; timers.set(id, { display, fn, at: mono() + Math.max(0, +ms || 0), every: every ? Math.max(1, +ms || 1) : 0, args }); return id; };
 export function runTimers() {
   const now = mono();
   for (let guard = 0; guard < 1000; guard++) {
     let best = null, bestId = 0;
     for (const [id, t] of timers) if (t.at <= now && (!best || t.at < best.at || (t.at === best.at && id < bestId))) { best = t; bestId = id; }
     if (!best) return;
-    if (best.every) best.at += best.every; else timers.delete(bestId);
+    if (best.every) best.at = best.display ? now + best.every : best.at + best.every; else timers.delete(bestId);
     try { best.fn(...best.args); } catch (e) { emit('error', { message: 'timer: ' + e.message }); }
   }
 }
 /* millisecondi al prossimo timer (null = nessuno): il nativo programma il prossimo tick */
-export const nextTimer = () => { let m = null; for (const t of timers.values()) if (m === null || t.at < m) m = t.at; return m === null ? null : Math.max(0, m - mono()); };
+export const nextTimer = playing => { let m = null; for (const t of timers.values()) if ((playing || !t.display) && (m === null || t.at < m)) m = t.at; return m === null ? null : Math.max(0, m - mono()); };
 
 /* ---- testo e byte ---- */
 class TextEncoderShim {

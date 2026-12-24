@@ -77,7 +77,7 @@ final class AppModel: ObservableObject, PlatformServices {
             else if let cloudUser { cloudState = .ready(cloudUser) }
             else { cloudState = .unknown }
             let settings = self.settings
-            let controller = try AppController(platform: self, allowedHosts: [CloudGateway.host]) {
+            let controller = try AppController(platform: self, allowedHosts: [CloudGateway.host], guardsTaps: true) {
                 try Engine(store: store, configuration: settings.configuration)
             }
             controller.onSnapshot = { [weak self] snapshot in self?.apply(snapshot) }
@@ -175,7 +175,7 @@ final class AppModel: ObservableObject, PlatformServices {
     /// Tocco sul campo: coordinate come frazioni 0…1, le stesse che la PWA ricava dal tocco sull'immagine.
     func tapField(_ action: String, x: Double, y: Double) {
         commitDraft()
-        controller?.perform { try $0.act(action, x: x, y: y) }
+        controller?.act(action, x: x, y: y)
         revision += 1
     }
 

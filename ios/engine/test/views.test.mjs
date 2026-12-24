@@ -186,7 +186,7 @@ test('Impostazioni: un interruttore per riga, con la spiegazione, e voci e valor
     assert.ok(t.detail, `«${t.label}» senza spiegazione`);
     assert.ok(!texts.some(s => s.startsWith(t.label)), `«${t.label}» ripetuto come testo`);
   }
-  assert.ok(all.some(b => b.t === 'kv' && b.items.some(i => i.label === 'Memoria del telefono' && i.text === 'attiva')));
+  assert.ok(all.some(b => b.t === 'kv' && b.items.some(i => i.label === 'Memoria del dispositivo' && i.text === 'attiva')));
 });
 
 test('Barra nativa della partita: Aiuto, Modalità campo e ritorno alle partite', async () => {

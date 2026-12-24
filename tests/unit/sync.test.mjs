@@ -186,7 +186,7 @@ test('conflitto: due dispositivi modificano la stessa partita; niente viene sovr
   // avvisi e foglio: solo numeri e scelte
   assert.match(b.ev('syConfNote()'), /1 elemento modificato su due dispositivi/); assert.match(b.ev('saveCard()'), /data-a="syconf"/); assert.match(b.ev('homeX()'), /data-a="syconf"/);
   b.ev("SHEET={k:'syconf'}"); const h = b.ev('sheetHtml()');
-  assert.match(h, /Partita modificata su due dispositivi/); assert.match(h, /Questo telefono<\/b> · modificata/); assert.match(h, /6 mete · \d+–\d+/); assert.match(h, /data-a="syres" data-v="both"/); assert.match(h, /data-a="syres" data-v="mine"/); assert.match(h, /data-a="syres" data-v="theirs"/);
+  assert.match(h, /Partita modificata su due dispositivi/); assert.match(h, /Questo dispositivo<\/b> · modificata/); assert.match(h, /6 mete · \d+–\d+/); assert.match(h, /data-a="syres" data-v="both"/); assert.match(h, /data-a="syres" data-v="mine"/); assert.match(h, /data-a="syres" data-v="theirs"/);
   const light = fake.calls(/select=id,u,deleted&id=in/).length;
   await b.sync(); await b.sync('push'); assert.equal(b.ev('SY.conf.length'), 1); assert.equal(fake.calls(/put_docs/).length, puts);        // nuovi giri: il conflitto resta, nessuna scrittura
   assert.equal(fake.calls(/select=id,u,deleted&id=in/).length, light);                                                           // e nemmeno richieste inutili per quel documento
@@ -433,7 +433,7 @@ test('PIÙ ACCOUNT: se non riesco a mettere da parte l\'archivio attuale (spazio
 
 test('PIÙ ACCOUNT: togliere un account dal telefono cancella solo i suoi dati locali (online no); l\'account attivo non si può togliere', APP_ONLY, async () => {
   const { fake, a } = await secondAccount(); const annaOnline = fake.userDocs('anna@esempio.it').size; const uid = JSON.parse(a.app.store.get(slots(a)[0])).uid;
-  assert.match(a.ev('saveCard()'), /Account su questo telefono/); assert.match(a.ev('saveCard()'), new RegExp('data-a="acsw" data-v="' + uid + '"'));
+  assert.match(a.ev('saveCard()'), /Account su questo dispositivo/); assert.match(a.ev('saveCard()'), new RegExp('data-a="acsw" data-v="' + uid + '"'));
   assert.equal(a.ev('acctRemove(SY.owner.uid)'), false);
   a.ev(`syUiRemoveAsk('${uid}')`); assert.equal(a.ev('SHEET.k'), 'syrm'); assert.match(a.ev('sheetHtml()'), /Online non cambia niente/);
   a.ev(`syUiRemove('${uid}')`); assert.equal(slots(a).length, 0); assert.equal(fake.userDocs('anna@esempio.it').size, annaOnline); assert.doesNotMatch(a.ev('saveCard()'), /data-a="acsw"/);

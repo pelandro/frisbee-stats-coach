@@ -217,7 +217,7 @@ test('memoria del telefono piena: la copia lo annota e, alla riapertura, propone
   assert.equal(db.kv.get('current').lok, false); assert.equal(db.kv.get('current').roster, 3);
   const b = loadApp({ state: STATE() }); attach(b, db, T0 + DAY); await boot(b);                // sessione 2: sul telefono ci sono i dati vecchi
   assert.equal(b.ev('SHEET.k'), 'rcvn'); assert.equal(b.ev('SHEET.lock'), 1); assert.equal(b.ev('SAVELOCK'), true); assert.equal(b.ev('ARCH.ready'), false);
-  const html = b.ev('sheetHtml()'); assert.match(html, /Dati più recenti trovati/); assert.match(html, /Usa i dati più recenti/); assert.match(html, /Tieni quelli del telefono/); assert.match(html, /1 partita · 3 giocatori/);
+  const html = b.ev('sheetHtml()'); assert.match(html, /Dati più recenti trovati/); assert.match(html, /Usa i dati più recenti/); assert.match(html, /Tieni quelli del dispositivo/); assert.match(html, /1 partita · 3 giocatori/);
   assert.equal(await b.ev('archRestore(ARCH.offer.id)'), true);
   assert.equal(b.S().roster.length, 3); assert.equal(b.ev('SAVELOCK'), false);
 });

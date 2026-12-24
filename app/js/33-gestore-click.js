@@ -213,9 +213,9 @@ document.addEventListener('click',ev=>{
  if((UI.NAV==='push'||UI.NAV==='pop')&&document.startViewTransition&&!window.__noVT&&!RM()&&!document.querySelector('#app .modal')){const dir=UI.NAV,de=document.documentElement;UI.NAV='vt';de.classList.add('vt-'+dir);UI.LOCKT=performance.now()+420;
   try{const vt=document.startViewTransition(()=>{render()});vt.finished.finally(()=>de.classList.remove('vt-'+dir))}catch(e){de.classList.remove('vt-'+dir);render()}return}
  render();
- if(skey()!==k0)UI.LOCKT=performance.now()+260;
+ {const f1=fxN(g);if(skey()!==k0||((a==='to'||a==='tmo')&&fx0&&f1&&(f1.e>fx0.e||f1.t>fx0.t)))UI.LOCKT=performance.now()+260}   /* un secondo tocco nello stesso punto non deve registrare altro: né sul foglio appena aperto, né un errore avversario o un timeout doppio */
  fxAfter(fx0);
  {const g1=S.gid?G():null;if(g&&g1===g&&S.tab==='game'&&UI.ED===null&&!UI.PLY&&!UI.P&&(st0!==(g.cur?1:0)+'|'+g.points.length||scrt==='reopen'||(scrt==='endg'&&g.tend))&&window.scrollY>4)window.scrollTo({top:0,behavior:RM()?'auto':'smooth'})}
 });
-setInterval(()=>{const pn=document.getElementById('pint');if(pn&&!S.gid){const L=livG();if(L[0]&&L[0].t0)pn.textContent=fmt(Date.now()-L[0].t0)}const g=S.gid&&G();if(!g||g.tend)return;const a=document.getElementById('gt'),b=document.getElementById('pt');if(a&&g.t0)a.textContent=fmt(Date.now()-g.t0);if(b&&g.cur)b.textContent=fmt(Date.now()-g.cur.t0)},1000);
+if(!SYS.NATIVE)setInterval(()=>{const pn=document.getElementById('pint');if(pn&&!S.gid){const L=livG();if(L[0]&&L[0].t0)pn.textContent=fmt(Date.now()-L[0].t0)}const g=S.gid&&G();if(!g||g.tend)return;const a=document.getElementById('gt'),b=document.getElementById('pt');if(a&&g.t0)a.textContent=fmt(Date.now()-g.t0);if(b&&g.cur)b.textContent=fmt(Date.now()-g.cur.t0)},1000);
 }

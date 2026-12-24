@@ -2,7 +2,7 @@
 import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
 import {TM} from './03-stato-dati.js';
-import {allPts, evs, G, nm, poss} from './05-helper-partita.js';
+import {allPts, byNum, evs, G, nm, poss} from './05-helper-partita.js';
 import {trkLoc} from './05a-avanzata-stato.js';
 import {score} from './06-regole-partita.js';
 import {helpHtml} from './13-aiuto.js';
@@ -45,9 +45,9 @@ export function pickerHtml(g){if(UI.P.k==='help')return helpHtml();const f=UI.P.
  /* opzioni dello stesso foglio (si scelgono prima del nome, con il valore di partenza già evidenziato): chip che non registrano niente (azione popt) */
  const DEFP={dk:'n',ak:'n',po:'in'};   /* valori di partenza (difesa normale, passaggio normale, pull dentro): evidenziati, si cambiano con un tocco */
  const ch=(f,lb,L)=>`<div class="mu fs12 mt4">${lb}</div><div class="chips pop" role="group" aria-label="${lb}">${L.map(([v,l])=>{const on=(UI.P[f]==null?DEFP[f]:UI.P[f])===v;return `<button class="chip ${on?'on':'alt'}" data-a="popt" data-v="${f}:${v}" aria-pressed="${on}">${l}</button>`}).join('')}</div>`;
- const chWhere=()=>ch('tw','Dove (facoltativo)',[['c','Centro campo'],['m','In meta']]);
+ const chWhere=()=>ch('tw','Dove (facoltativo)',[['c','Centro campo'],['m','Zona di meta']]);
  const B=(v,l)=>{const alt=['unk','team','none','back','auto'].includes(v)||(k==='to1'&&v==='opp'&&!!UI.P.ed);return `<button data-a="pick" data-v="${v}"${alt?' class="alt"':''}>${l}</button>`};
- const names=a=>a.map(i=>B(i,esc(nm(i)))).join('');
+ const names=a=>byNum(a).map(i=>B(i,esc(nm(i)))).join('');
  const k=UI.P.k;
  const TK=()=>ch('tk','Tipo di turnover',[['l','Errore di lancio'],['i','Intercetto avversario'],['p','Errore di presa'],['s','Stall out']])+chWhere()+(UI.P.hint?'<p class="red mt4">Scegli prima il tipo di turnover, poi tocca il giocatore.</p>':'');
  if(k==='to1'){if(UI.P.ed){t='Turnover: tipo e giocatore coinvolto';opts=TK();o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')+B('opp','Errore avversario')}else if(poss(g.cur)){t='Turnover: tipo e giocatore coinvolto (lanciatore)';opts=TK();o=names(f)+B('team','Non attribuibile')+B('unk','Non ricordo')}else{t='Turnover avversario';o=B('opp','Errore avversario');sub='Errore degli avversari, senza nostri giocatori'}}
@@ -66,5 +66,5 @@ export function pickerHtml(g){if(UI.P.k==='help')return helpHtml();const f=UI.P.
  else if(k==='in1'){t='Infortunio: chi esce?';o=names(f)}
  else if(k==='in2'){const bench=g.roster.map(p=>p.id).filter(i=>UI.P.ed?i!==UI.P.o:(!f.includes(i)&&!evs(g.cur,'inj').some(e=>e.o===i)));t='Chi entra al posto di '+esc(nm(UI.P.o))+'?';o=bench.length?names(bench):'<p class="mu">Nessun giocatore disponibile.</p>'}
  else if(k==='mk'){const pt=allPts(g)[UI.P.i]||{},l=(pt.marks||{})[UI.P.s]||[];t=esc(nm(UI.P.s))+' – meta '+(UI.P.i+1);
-  o=`<div class="row gfull"><span class="fx3">⭐ Giocate spettacolari</span><button data-a="mkd" data-v="star">−</button><b class="tac">${cnt(l,'star')}</b><button data-a="mku" data-v="star">+</button></div><div class="row gfull"><span class="fx3">💀 Dio porco</span><button data-a="mkd" data-v="skull">−</button><b class="tac">${cnt(l,'skull')}</b><button data-a="mku" data-v="skull">+</button></div>`}
+  o=`<div class="row gfull"><span class="fx3">⭐ Giocate spettacolari</span><button data-a="mkd" data-v="star">−</button><b class="tac">${cnt(l,'star')}</b><button data-a="mku" data-v="star">+</button></div><div class="row gfull"><span class="fx3">💀 Giocate da dimenticare</span><button data-a="mkd" data-v="skull">−</button><b class="tac">${cnt(l,'skull')}</b><button data-a="mku" data-v="skull">+</button></div>`}
  return `<div class="modal" data-a="close"><div class="sheet" data-stop="1" role="dialog" aria-modal="true" aria-labelledby="sht"><h3 id="sht">${t}</h3>${sub?`<p class="mu sbt">${sub}</p>`:''}${opts}<div class="grid">${o}</div><div style="height:8px"></div><button class="big" data-a="close">${k==='mk'?'Fatto':'Annulla'}</button></div></div>`}

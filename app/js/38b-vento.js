@@ -38,7 +38,7 @@ export function windPick(j, ts) {
   const d = Array.isArray(h.wind_direction_10m) ? h.wind_direction_10m[bi] : null;
   return windNorm({s: h.wind_speed_10m[bi], d, src: 'o', t: Date.now()});
 }
-const WERR = {pos: 'Non riesco a leggere la posizione: concedila al sito nelle impostazioni del telefono, oppure inserisci il vento a mano.', net: 'Non riesco a collegarmi al meteo (sei offline?). Puoi inserire il vento a mano.', old: 'Il meteo online arriva fino a ' + WIND_DAYS + ' giorni fa: per questa partita inserisci il vento a mano.', none: 'Il meteo non ha un valore per l’ora di questa partita. Inserisci il vento a mano.'};
+const WERR = {pos: 'Non riesco a leggere la posizione: concedila al sito nelle impostazioni del dispositivo, oppure inserisci il vento a mano.', net: 'Non riesco a collegarmi al meteo (sei offline?). Puoi inserire il vento a mano.', old: 'Il meteo online arriva fino a ' + WIND_DAYS + ' giorni fa: per questa partita inserisci il vento a mano.', none: 'Il meteo non ha un valore per l’ora di questa partita. Inserisci il vento a mano.'};
 export async function windFetch(ts) {
   if (ts < Date.now() - WIND_DAYS * 86400000) throw new Error(WERR.old);
   const pos = await new Promise((ok, ko) => { try { navigator.geolocation.getCurrentPosition(p => ok(p.coords), () => ko(new Error(WERR.pos)), {timeout: 12000, maximumAge: 600000}); } catch (e) { ko(new Error(WERR.pos)); } });
@@ -61,7 +61,7 @@ export function windCard(g) {
    <button class="big mt8" data-a="wd_q"${busy ? ' disabled aria-busy="true"' : ''}>${busy ? 'Cerco il vento…' : '🌐 Prendi dal meteo online'}</button></div>`;
 }
 /* il foglio che spiega cosa va online, prima di ogni lettura (contenuto in cfmSheet, vedi 36a) */
-export const windConsent = () => ({title: 'Leggere il vento dal meteo?', msg: 'Per trovare il vento mando a <b>open-meteo.com</b> la tua posizione <b>approssimata</b> (arrotondata a circa 10 km) e nient’altro: né nomi, né dati della partita. La posizione non viene salvata. Dopo il tocco il telefono ti chiede il permesso di leggere la posizione.'});
+export const windConsent = () => ({title: 'Leggere il vento dal meteo?', msg: 'Per trovare il vento mando a <b>open-meteo.com</b> la tua posizione <b>approssimata</b> (arrotondata a circa 10 km) e nient’altro: né nomi, né dati della partita. La posizione non viene salvata. Dopo il tocco il dispositivo ti chiede il permesso di leggere la posizione.'});
 
 /* azioni wd_* (solo nei dati di una partita) */
 export function windAct(a, v, g) {

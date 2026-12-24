@@ -120,7 +120,7 @@ export async function impApply(mode){const m=SYS.IMP;SYS.IMP=null;if(!m)return;a
  render();toast(msg)}
 /* file scelti dall'utente (PDF dell'app o backup .json) */
 async function impFiles(fs){const k={},cs=[];
- if(SYS.NEWER){toast('I dati di questo telefono sono di una versione più recente: prima aggiorna l’app (non importo niente)',{err:1});return}
+ if(SYS.NEWER){toast('I dati di questo dispositivo sono di una versione più recente: prima aggiorna l’app (non importo niente)',{err:1});return}
  for(const f of fs){try{cs.push(impPrepare(await impRead(f)))}catch(err){const e=err&&err.message;k[e]=(k[e]||0)+1}}
  /* un solo backup completo in un archivio che ha già dei dati: si chiede se unire o ripristinare */
  if(fs.length===1&&cs.length===1&&cs[0].full&&cs[0].games.length&&!archEmpty()){SYS.IMP={c:cs[0],k};UI.SHEET={k:'imp'};render();return}

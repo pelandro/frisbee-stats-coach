@@ -61,9 +61,9 @@ public final class Engine {
 
     // MARK: comandi
 
-    /// Un tocco su un'azione della PWA (`data-a` / `data-v`).
-    public func act(_ action: String, _ value: String? = nil, index: Int? = nil, role: String? = nil, x: Double? = nil, y: Double? = nil) throws {
-        var args: [String: Any] = ["a": action]
+    /// Un tocco su un'azione della PWA (`data-a` / `data-v`). `human`: l'ha fatto una persona, e subito dopo un cambio di schermata non conta (doppio tocco).
+    public func act(_ action: String, _ value: String? = nil, index: Int? = nil, role: String? = nil, x: Double? = nil, y: Double? = nil, human: Bool = false) throws {
+        var args: [String: Any] = ["a": action, "human": human]
         if let value { args["v"] = value }
         if let index { args["i"] = index }
         if let role { args["r"] = role }
@@ -96,8 +96,8 @@ public final class Engine {
     /// Ciò che va disegnato adesso.
     public func snapshot() throws -> ViewSnapshot { try query("view") }
     /// Tocca il tasto descritto dalla vista (rispettando il fatto che sia spento).
-    public func perform(_ item: ActionItem) throws {
-        var args: [String: Any] = ["a": item.a, "off": item.isOff]
+    public func perform(_ item: ActionItem, human: Bool = false) throws {
+        var args: [String: Any] = ["a": item.a, "off": item.isOff, "human": human]
         if let v = item.v { args["v"] = v }
         if let i = item.i { args["i"] = i }
         if let r = item.r { args["r"] = r }

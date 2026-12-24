@@ -20,7 +20,7 @@ test('textExport della partita di riferimento', () => {
   assert.ok(t.includes('Turnover: 2 (lancio 1, presa 1, stall out 0)'));
   assert.ok(t.includes('Difese: 2 (tuffo 0, stall out 0, errori avversari 0)'));
   assert.ok(t.includes('Timeout: noi 0, loro 0'));
-  assert.ok(t.includes('Giocatore | Mete | Goal | Assist | G+A | +/- | Sparo | TO | Difese | Tuffi | Stelle | Dio porco | Pull'));
+  assert.ok(t.includes('Giocatore | Mete | Goal | Assist | G+A | +/- | Sparo | TO | Difese | Tuffi | Stelle | Da dimenticare | Pull'));
   // riga di C (#3): 5 mete (3 att/2 dif), 2 goal, 0 assist, G+A 2, +/− +2, 0 sparo, 0 TO, 0 difese, 0 tuffi, 0 stelle, 0 💀, nessun pull
   assert.ok(t.includes('#3 C | 5 (3 att/2 dif) | 2 | 0 | 2 | +2 | 0 | 0 | 0 | 0 | 0 | 0 | -'));
   assert.ok(t.includes('Recap per meta'));

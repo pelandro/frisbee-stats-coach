@@ -88,6 +88,7 @@ final class Haptics {
         switch kind {
         case "success": notification.notificationOccurred(.success)
         case "strong": strong.impactOccurred()
+        case "warning": notification.notificationOccurred(.warning)   // meta subita: diversa dal goal anche senza guardare
         default: light.impactOccurred()
         }
     }

@@ -36,7 +36,7 @@ export default {
     assert.equal(await h.page.evaluate(() => svLevel()), 'retry'); assert.equal(await h.has('.svb'), false);
     await h.tick(12000); await flush(h);
     assert.equal(await h.page.evaluate(() => svLevel()), 'copies'); assert.equal(await h.has('.svb.warn'), true); await h.snap('avviso-persistente-con-copie');
-    await h.act('svd'); assert.match(await h.page.evaluate(() => document.querySelector('.sheet').innerText), /Memoria del telefono[\s\S]*non salva \(ci sono le copie automatiche\)[\s\S]*Copie automatiche/); await h.snap('dettagli-salvataggio');
+    await h.act('svd'); assert.match(await h.page.evaluate(() => document.querySelector('.sheet').innerText), /Memoria del dispositivo[\s\S]*non salva \(ci sono le copie automatiche\)[\s\S]*Copie automatiche/); await h.snap('dettagli-salvataggio');
     await h.act('svretry'); assert.equal(await h.page.evaluate(() => svLevel()), 'copies'); await h.act('shx');   // riprova: la memoria è ancora piena, l'avviso resta
     await h.act('tab', 'set'); await h.act('savenow'); await h.snap('salva-ora-non-riesce');
     await h.act('bkdl'); await h.tick(300); await h.snap('backup-ancora-possibile');

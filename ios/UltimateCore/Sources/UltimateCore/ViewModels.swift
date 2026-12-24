@@ -407,6 +407,7 @@ public struct GameSummary: Decodable, Equatable, Identifiable {
     public let meta: [String]
     public let points: String?         // «14 mete»
     public let duration: String?
+    public let startedAt: Double?      // partita aperta: la durata scorre da sola
     public let point: Int?
     public let running: Bool?
     public let others: Int?

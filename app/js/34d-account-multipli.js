@@ -79,7 +79,7 @@ export function acctOnLogout(){if(SY.owner&&SY.uid===SY.owner.uid)acctSave(false
 /* ---- ganci dell'accesso (34b) ---- */
 /* prima di applicare l'accesso: se l'archivio del telefono è di un altro account lo si mette da parte (scritto e riletto), altrimenti l'accesso non avviene */
 async function before(uid){const o=SY.owner;if(!o||o.uid===uid)return;
- if(!acctSave(true)){const e=new Error('spazio');e.msg='non c’è abbastanza spazio sul telefono per tenere separati i dati dei due account';throw e}}
+ if(!acctSave(true)){const e=new Error('spazio');e.msg='non c’è abbastanza spazio sul dispositivo per tenere separati i dati dei due account';throw e}}
 /* dopo: l'archivio del telefono diventa quello di questo account (il suo cassetto, o vuoto se è nuovo qui); se torna l'account di sempre si recupera l'allineamento */
 function after(uid,email){const o=SY.owner;if(!o)return;   /* archivio senza proprietario: decide l'utente nel foglio del primo collegamento */
  const rec=slotRead(uid);

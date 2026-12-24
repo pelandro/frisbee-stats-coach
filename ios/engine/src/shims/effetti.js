@@ -14,7 +14,7 @@ export function fxAfter(f0) {
   else if (f1.e > f0.e) { const e = g.cur && g.cur.events.length ? last(g.cur) : g.points.length ? last(g.points[g.points.length - 1]) : null; if (e) k = { goal: 'goal', to: 'to', opp: 'to', def: 'def', them: 'them', pull: 'pull', inj: 'inj' }[e.t] || null; }
   else if (f1.e < f0.e) k = 'undo';
   if (!k) return;
-  emit('haptic', { kind: k === 'goal' || k === 'them' ? 'strong' : 'light', event: k });
+  emit('haptic', { kind: k === 'goal' ? 'strong' : k === 'them' ? 'warning' : 'light', event: k });
 }
 export const RM = () => !!S.fxr || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 export function gelMove() { return null; }

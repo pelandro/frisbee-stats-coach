@@ -4,6 +4,16 @@ import UltimateCore
 
 // MARK: testo con icone
 
+/// La durata di una partita aperta scorre da sola, senza ridisegnare la schermata. Dopo mezza giornata (partita dimenticata aperta) resta il testo del motore.
+func elapsedText(since start: Double?, fallback: String?) -> Text {
+    guard let start else { return Text(verbatim: fallback ?? "") }
+    let date = Date(timeIntervalSince1970: start / 1000)
+    return abs(date.timeIntervalSinceNow) < 12 * 3600 ? Text(date, style: .timer) : Text(verbatim: fallback ?? "")
+}
+
+/// «1 meta», «8 mete».
+func metas(_ count: Int) -> String { count == 1 ? "1 meta" : "\(count) mete" }
+
 /// Le emoji-icona della PWA diventano simboli di iOS dentro il testo, con la stessa grandezza delle lettere.
 func iconText(_ string: String, tint: Color? = nil) -> Text {
     var out = Text(verbatim: "")

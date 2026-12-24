@@ -222,10 +222,9 @@ private struct Clock: View {
     let label: String
 
     var body: some View {
-        let date = Date(timeIntervalSince1970: start / 1000)
         HStack(spacing: 5) {
             Image(systemName: symbol).font(.system(size: 11, weight: .bold)).foregroundColor(Palette.ac)
-            if abs(date.timeIntervalSinceNow) < 12 * 3600 { Text(date, style: .timer) } else { Text(fallback ?? "") }
+            elapsedText(since: start, fallback: fallback)
         }
         .modifier(StatusChip())
         .accessibilityElement(children: .combine)
@@ -336,7 +335,7 @@ private struct PlayerTile: View {
         var text = player.name
         if let number = player.num { text += ", numero \(number)" }
         if let role { text += ", " + role.name }
-        return text + ", \(player.played) su \(total) mete"
+        return text + ", \(player.played) su \(metas(total))"
     }
 
     var body: some View {
@@ -370,7 +369,7 @@ private struct PlayerTile: View {
     }
 
     private func detail(on: Bool) -> Text {
-        let count = Text("\(player.played) su \(total) mete").foregroundColor(on ? .white.opacity(0.85) : Palette.mu)
+        let count = Text("\(player.played) su \(metas(total))").foregroundColor(on ? .white.opacity(0.85) : Palette.mu)
         guard let role else { return count }
         return Text(role.name + " · ").foregroundColor(on ? .white : role.color) + count
     }

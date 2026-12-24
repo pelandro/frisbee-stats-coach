@@ -20,7 +20,7 @@ export function gameSummary(g) {
   const ev = g.ev ? S.events.find(e => e.id === g.ev) : null;
   return { id: g.id, name: g.name, mixed: g.cat === 'M', us, them, status, statusLabel,
     meta: [ev ? ev.name : '', g.day ? 'Day ' + g.day : '', g.date || '', tOf(g) ? 'ore ' + tOf(g) : '', tmName(g), fmtLabel(g, true)].filter(Boolean),
-    points: nPl(g.points.length, 'meta', 'mete'), duration: g.t0 ? dur(g) : null };
+    points: nPl(g.points.length, 'meta', 'mete'), duration: g.t0 ? dur(g) : null, startedAt: g.t0 && !g.tend ? g.t0 : null };   /* a partita aperta la durata la fa scorrere iOS */
 }
 
 const act = (a, label, extra) => Object.assign({ a, label }, extra || {});

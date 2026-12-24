@@ -1,7 +1,7 @@
 /* Partita dal vivo su misura: ripete la struttura di 11-vista-partita.js usando le sue stesse funzioni per ogni decisione
    (chi può fare cosa, perché un tasto è spento, quali giocatori mostrare). Il test di contratto confronta le azioni. */
 import { S, UI } from '../../../../app/js/00a-stato.js';
-import { G, nm, np, sc, locked, poss, evs, typ, fmt, dur, allPts, KL } from '../../../../app/js/05-helper-partita.js';
+import { G, byNum, nm, np, sc, locked, poss, evs, typ, fmt, dur, allPts, KL } from '../../../../app/js/05-helper-partita.js';
 import { score, selType } from '../../../../app/js/06-regole-partita.js';
 import { issues } from '../../../../app/js/36-regole-modifica.js';
 import { needN, isMx, lineState, mxOk, genFull, mixCard } from '../../../../app/js/24-regole-mixed.js';
@@ -62,7 +62,7 @@ function setup(g) {
 }
 
 function point(g) {
-  const c = g.cur, i = g.points.length, lock = locked(c), hp = poss(c);
+  const c = g.cur, i = g.points.length, lock = locked(c), hp = poss(c), av = !lock && !hp;   /* disco agli avversari: Goal e Turnover registrano altro, e lo dicono (11, gT) */
   const wP = lock ? 'Prima registra il pull' : null, wDef = wP || (hp ? 'Avete il disco: prima serve un turnover' : null);
   const inj = evs(c, 'inj').map(e => e.o);
   return {
@@ -70,10 +70,10 @@ function point(g) {
     advanced: !!trkLive(g), panel: trkLive(g) ? blocksOf(trkCard(g)) : [],
     zone: c.type === 'O' ? 'Difesa avversaria' : 'La nostra difesa', zoneButtons: [btn('Uomo', 'zone', { v: 'm', on: !c.z }), btn('Zona', 'zone', { v: 'z', on: !!c.z })],
     pull: lock ? btn('Registra pull', 'pull', { primary: true }) : null,
-    main: [gated('Goal', 'goal', wP, { primary: true }), gated('Turnover', 'to', wP), gated('Difesa', 'def', wDef), gated('Meta subita', 'them', wDef)],
+    main: [gated(av ? 'Callahan' : 'Goal', 'goal', wP, av ? null : { primary: true }), gated(av ? 'Loro errore' : 'Turnover', 'to', wP), gated('Difesa', 'def', wDef), gated('Meta subita', 'them', wDef)],
     extra: [btn('Infortunio', 'inj'), btn('Questa meta', 'ed', { i })].concat(i ? [btn('Meta precedente', 'ed', { i: i - 1 })] : []),
     events: c.events.map((e, ix) => ({ e, ix })).filter(x => POINT_EVENTS.includes(x.e.t)).map(({ e, ix }) => ({ index: ix, text: plain(evText(e)), edit: e.t === 'opp' ? null : btn('Correggi', 'lve', { i: ix }) })),
-    players: c.players.map(id => { const m = (c.marks || {})[id] || []; return { id, name: nm(id), injured: inj.includes(id), stars: cnt(m, 'star'), skulls: cnt(m, 'skull'), turnovers: c.events.filter(e => e.t === 'to' && e.p === id).length, action: btn(nm(id), 'mk', { v: id, i }) }; }),
+    players: byNum(c.players).map(id => { const m = (c.marks || {})[id] || []; return { id, name: nm(id), injured: inj.includes(id), stars: cnt(m, 'star'), skulls: cnt(m, 'skull'), turnovers: c.events.filter(e => e.t === 'to' && e.p === id).length, action: btn(nm(id), 'mk', { v: id, i }) }; }),
     startedAt: c.t0 || null
   };
 }

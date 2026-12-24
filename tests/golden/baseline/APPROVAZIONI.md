@@ -3001,3 +3001,98 @@
 **Motivo:** Scenario reso stabile: dopo ogni ricaricamento un ridisegno all'ora finta dell'istantanea, così il cronometro non dipende dai millisecondi reali (prima 23 oppure 24 secondi secondo la macchina)
 - istantanee cambiate o nuove: 2/12
 - 08_dati-piu-recenti-trovati, 11_di-nuovo-dati-piu-recenti
+
+## 2026-12-24 · s13-cambio-modalita
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 5/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 06_meta2-turnover-come-sempre, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-12-24 · s16-formati-partita
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 7/19
+- 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 15_evento-creato, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-12-24 · s1-base
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 29/41
+- 01_home-vuota, 08_meta1-turnover, 11_meta2-pull, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 21_statistiche-riepilogo, 25_analisi-turnover, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita, 37_generali, 38_generali-avanzate, 39_generali-riepilogo, 40_generali-analisi, 41_backup
+
+## 2026-12-24 · s12-avanzata
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 32/70
+- 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 49_meta5-tipo-lancio-riga, 50_meta5-tipo-scelto, 51_meta5-punto-in-end-zone-avversaria, 52_meta5-meta-con-un-tocco, 53_meta5-goal-con-tipo, 55_riepilogo, 57_statistiche, 58_statistiche-avanzate, 59_statistiche-avanzate-legenda, 67_analisi-esporta, 68_analisi-esporta-internazionale, 69_analisi-esporta-fatto, 70_statistiche-passaggi-ordinate-per-ricezioni
+
+## 2026-12-24 · s21-vento
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 5/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 05_generali-vento
+
+## 2026-12-24 · s20-continuous-play
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 5/8
+- 04_meta2-difesa-senza-pull, 05_modalita-campo-foglio, 06_modalita-campo-schermo-spento, 07_dati-continuous, 08_evento-continuous-form
+
+## 2026-12-24 · s6-formato-vecchio
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 1/4
+- 01_home-migrata
+
+## 2026-12-24 · s5-casi-limite
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 6/8
+- 01_avvio-con-archivio-corrotto, 02_tocco-fuori-non-chiude, 03_dopo-copia-dati-illeggibili, 04_dopo-ricomincia-da-zero, 07_import-id-malevolo, 08_esito-a3-sicuro
+
+## 2026-12-24 · s7-half-e-tetto
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 2/20
+- 15_stat-1-half, 16_stat-2-half
+
+## 2026-12-24 · s2-mixed-live
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 72/86
+- 03_home-con-giocatori, 07_aiuto, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove-fuori, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_eventi-aggiunti, 43_esito-meta-subita, 44_esito-goal, 45_timeout-nella-meta, 46_timeout-rimosso, 47_modalita-modifica, 48_riga-aperta, 49_evento-eliminato, 50_evento-ripristinato, 51_elimina-meta-conferma, …
+
+## 2026-12-24 · s11-sincronizzazione
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 31/33
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-archivio-separato-nessun-foglio-partite-0-giocatori-0-online-luca-0, 21_elenco-account-su-questo-telefono, 22_passa-ad-anna-syin-partite-3-giocatori-11, 23_elenco-dopo-il-cambio, 26_togliere-i-dati-di-luca-dal-telefono, 27_dati-di-luca-tolti-0, 28_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 29_conflitto-avviso-1-roster-in-attesa-1, 30_conflitto-scelta, 31_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 32_unione-arrivata-su-E-giocatori-13, 33_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-12-24 · s10-memoria-piena
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 11/12
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 03_avviso-persistente-con-copie, 04_dettagli-salvataggio, 05_salva-ora-non-riesce, 06_backup-ancora-possibile, 07_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 08_dati-piu-recenti-trovati, 09_tocco-fuori-non-chiude, 10_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 11_di-nuovo-dati-piu-recenti, 12_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-12-24 · s15-archivio-compresso
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 3/4
+- 01_salvato-ora, 02_partite-dopo-il-ricaricamento, 03_statistiche-di-una-partita
+
+## 2026-12-24 · s18-foto-sincronizzazione
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 1/1
+- 01_foto-inviata
+
+## 2026-12-24 · s23-versione-piu-recente
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 4/4
+- 01_foglio-dati-piu-recenti, 02_controllo-aggiornamenti, 03_consultazione-con-avviso, 04_impostazioni-con-avviso
+
+## 2026-12-24 · s4-esporta-importa
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 18/28
+- 01_backup-json, 04_pdf-generali, 05_archivio-vuoto, 06_scegli-file, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 14_pdf-non-valido, 15_json-non-valido, 16_json-senza-partite, 17_importa-piu-file, 18_generali-dopo-import, 19_statistiche-dopo-import, 27_turnover-con-disco-scelta-giocatore
+
+## 2026-12-24 · s8-salvataggio-file
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 7/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download, 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-12-24 · s3-eventi-squadre-generali
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 44/67
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 21_nuova-partita-annullata, 37_salva-ora, 38_riprova-online, 39_effetto-vetro, 40_campo-ridotto, 41_campo-alto-contrasto, 42_campo-normale, 43_generali-riepilogo, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, …
+
+## 2026-12-24 · s9-copie-automatiche
+**Motivo:** Revisione, giro 1: 💀 si chiama Giocate da dimenticare; col disco agli avversari i tasti dicono Loro errore e Callahan; Zona di meta; dispositivo al posto di telefono
+- istantanee cambiate o nuove: 15/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata

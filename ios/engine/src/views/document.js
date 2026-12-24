@@ -391,7 +391,7 @@ export function screenBlocks(html, { dropHeader = false, dropAccount = false, dr
   /* con iCloud non ci sono account da gestire: via accesso, uscita ed elenco degli account */
   if (dropAccount) {
     for (const n of root.find(n => /^(syin|syout)$/.test(n.attrs['data-a'] || ''))) drop(n);
-    for (const n of root.find(n => n.tag === 'b' && label(n) === 'Account su questo telefono')) { const box = n.parent; if (box.parent) drop(box); }
+    for (const n of root.find(n => n.tag === 'b' && label(n) === 'Account su questo dispositivo')) { const box = n.parent; if (box.parent) drop(box); }
   }
   /* senza iCloud non c'è nessun servizio online da riprovare */
   if (dropRetry) for (const n of root.find(n => n.attrs['data-a'] === 'retrydb')) drop(n);

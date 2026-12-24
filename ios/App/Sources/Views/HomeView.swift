@@ -183,7 +183,7 @@ struct PinnedGame: View {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(game.name).font(.jakarta(19, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx).lineLimit(2)
-                        iconText(detail).font(.jakarta(13.5, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
+                        clock.font(.jakarta(13.5, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
                     }
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -202,9 +202,11 @@ struct PinnedGame: View {
     private var detail: String {
         var parts: [String] = []
         if let point = game.point { parts.append(game.running == true ? "Meta \(point) in corso" : "Meta \(point)") }
-        if let duration = game.duration { parts.append("⏱ " + duration) }
         if let others = game.others, others > 0 { parts.append(others == 1 ? "un’altra aperta" : "altre \(others) aperte") }
         return parts.joined(separator: " · ")
+    }
+    private var clock: Text {
+        game.duration == nil ? iconText(detail) : iconText(detail + " · ⏱ ") + elapsedText(since: game.startedAt, fallback: game.duration)
     }
 }
 
@@ -261,7 +263,7 @@ struct GameCard: View {
                     if game.remove != nil || game.detach != nil { Color.clear.frame(width: 38, height: 38) }
                 }
                 ScoreText(us: game.us, them: game.them, size: 42)
-                iconText(meta).font(.jakarta(13.5, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
+                clock.font(.jakarta(13.5, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
                     .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -286,6 +288,10 @@ struct GameCard: View {
 
     private var meta: String {
         (game.meta + [game.points, game.duration.map { "⏱ " + $0 }].compactMap { $0 }).joined(separator: " · ")
+    }
+    private var clock: Text {
+        guard game.startedAt != nil else { return iconText(meta) }
+        return iconText((game.meta + [game.points].compactMap { $0 }).joined(separator: " · ") + " · ⏱ ") + elapsedText(since: game.startedAt, fallback: game.duration)
     }
 
     private var tone: CardTone {

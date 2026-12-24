@@ -50,7 +50,7 @@ test('Riepilogo: tre domande (attacco, difesa, dove perdiamo efficienza), ogni t
 test('Riepilogo: tipi di turnover (con le percentuali) e «dove» in una riga che si apre; tutte le informazioni di prima restano in Analisi', APP_ONLY, () => {
   const t = txt(page('r', G()));
   assert.match(t, /Turnover per tipo Turnover Sul totale \(4\) Lancio 3 75% Intercetto 0 0% Presa 1 25% Stall out 0 0%/);
-  assert.match(t, /Dove perdiamo il disco Centro campo 3 75% dei turnover In meta 1 25% dei turnover Non indicato 0 0% dei turnover/);   // sempre visibile, non in una riga che si apre
+  assert.match(t, /Dove perdiamo il disco Centro campo 3 75% dei turnover Zona di meta 1 25% dei turnover Non indicato 0 0% dei turnover/);   // sempre visibile, non in una riga che si apre
   assert.doesNotMatch(page('r'), /data-v="rsL"/);
   // «per meta» e le altre percentuali complete restano accessibili nell'Analisi
   assert.match(txt(page('a', null, 'at')), /Turnover per meta in attacco/); assert.match(txt(page('a', null, 'di')), /Difese per meta in difesa/); assert.match(txt(page('a', null, 'to')), /Turnover per meta 0,57/);
@@ -207,7 +207,7 @@ test('Analisi · Difesa, Turnover, Zona, Giocatori: numeri, denominatori e nessu
   assert.doesNotMatch(di, /Contro zona|Noi a zona|A zona/);                                   // il confronto con la zona sta solo in «Zona»
   const to = txt(page('a', null, 'to'));
   assert.match(to, /Turnover per meta 0,57 4 in 7 mete Per tipo Turnover Sul totale \(4\) Lancio 3 75% Intercetto 0 0% Presa 1 25% Stall out 0 0%/);
-  assert.match(to, /Turnover per zona di campo Centro campo 3 75% In meta 1 25% Non indicato 0 0%/);
+  assert.match(to, /Turnover per zona di campo Centro campo 3 75% Zona di meta 1 25% Non indicato 0 0%/);
   assert.match(to, /Nei due half 1° half 2° half Turnover per meta 0,75 3 in 4 mete 0,33 1 in 3 mete/); assert.match(to, /Meno di 5 mete in un half/);
   const zo = txt(page('a', null, 'zo'));
   assert.match(zo, /Meno di 5 mete in un confronto/);

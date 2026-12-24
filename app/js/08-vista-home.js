@@ -2,7 +2,7 @@ import {FMT_ORD, FORMATI, fmtContHtml, fmtFldStd, fmtLabel, fmtSpec} from './01a
 import {S, SYS, UI} from './00a-stato.js';
 import {esc, offA} from './01-util.js';
 import {TM, tmName} from './03-stato-dati.js';
-import {dur, evs, fmt, KL, last, nm, nPl} from './05-helper-partita.js';
+import {byNum, dur, evs, fmt, KL, last, nm, nPl} from './05-helper-partita.js';
 import {score} from './06-regole-partita.js';
 import {swp} from './14-scorrimento-menu.js';
 import {empty, onbHtml} from './17-stati-vuoti.js';
@@ -22,7 +22,7 @@ export function undoShort(g){const c=g.cur||(g.points.length?g.points[g.points.l
 export function evText(e){return evTextB(e)+(e&&e.y&&TRK_YL[e.y]?' · '+TRK_YL[e.y].toLowerCase():'')+(e&&e.c?' 📍':'')}   /* 📍 = l'evento ha una posizione sul campo (solo registrazione avanzata) */
 function evTextB(e){
  if(e.t==='ps')return '🥏 Passaggio '+(e.f?esc(nm(e.f))+' → ':'→ ')+esc(nm(e.r));
- if(e.t==='to')return '↻ '+esc(nm(e.p))+' – '+(KL[e.k]||'turnover')+(e.loc==='c'?' · centro campo':e.loc==='m'?' · in meta':'');
+ if(e.t==='to')return '↻ '+esc(nm(e.p))+' – '+(KL[e.k]||'turnover')+(e.loc==='c'?' · centro campo':e.loc==='m'?' · zona di meta':'');
  if(e.t==='opp')return '🔄 Errore avversario';
  if(e.t==='pull')return '🥏 Pull: '+esc(nm(e.p))+' ('+(e.out?'fuori':'dentro')+')';
  if(e.t==='def')return '🛡 '+esc(nm(e.p))+' – '+(e.k==='t'?'difesa in tuffo':e.k==='s'?'stall out':e.p==='unk'?'difesa':'difesa normale');
@@ -30,7 +30,7 @@ function evTextB(e){
  if(e.t==='goal')return '🎯 Goal '+(e.s==='unk'?'(marcatore non ricordato)':esc(nm(e.s)))+(e.a?' (assist '+(e.a==='unk'?'non ricordato':esc(nm(e.a)))+(e.k==='s'?', sparo':'')+')':' (Callahan)');
  return ''}
 export function chips(p,i){const inj=evs(p,'inj').map(e=>e.o);
- return p.players.map(id=>{const l=(p.marks||{})[id]||[];const to=p.events.filter(e=>e.t==='to'&&e.p===id).length;
+ return byNum(p.players).map(id=>{const l=(p.marks||{})[id]||[];const to=p.events.filter(e=>e.t==='to'&&e.p===id).length;
   return `<button class="chip" data-a="mk" data-i="${i}" data-v="${id}">${esc(nm(id))}${inj.includes(id)?' 🩹':''}${cnt(l,'star')?' ⭐'+(cnt(l,'star')>1?'×'+cnt(l,'star'):''):''}${cnt(l,'skull')?' 💀'+(cnt(l,'skull')>1?'×'+cnt(l,'skull'):''):''}${to?' ↻'+to:''}</button>`}).join('')}
 
 export function hdr(g){const[u,t]=score(g),evn=g.ev?(S.events.find(e=>e.id===g.ev)||{name:''}).name:'';
