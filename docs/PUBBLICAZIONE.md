@@ -17,7 +17,7 @@ Cloudflare propone oggi due strade: **Workers** (quella che trovi di default) e 
 3. **Il nome del progetto (Worker) deve essere `frisbee-stats-coach`** (è quello scritto in `wrangler.jsonc`). Se nel tuo progetto è diverso, dimmelo e lo cambio io (oppure ricrea il progetto con quel nome).
 4. Dopo il salvataggio parte un build; puoi rilanciarlo da **Deployments → Retry build** o aspettare il prossimo aggiornamento.
 5. L'indirizzo dell'app è quello del Worker: `https://frisbee-stats-coach.ale-spiritigliozzi.workers.dev`.
-6. **Consigliato:** in *Settings → Builds → Branch control* → *Preview branches* → **None**, così non vengono pubblicati anche `main` e `sviluppo`.
+6. **Consigliato:** in *Settings → Builds → Branch control* → *Preview branches* → **None**, così Cloudflare non prova a costruire anche `main` e i rami di lavoro (non contengono il sito pronto: nelle pull request comparirebbe un controllo rosso «Workers Builds»).
 
 **Controllo rapido che sia online e di che versione è:** apri l'indirizzo in una **finestra privata** (lì non c'è nessuna copia in memoria) e guarda in Impostazioni → Salvataggio la riga **«Versione dell'app: …»**; oppure apri `…/sw.js` sempre in finestra privata: nelle prime righe c'è `const VERSION = "…"`. Nella finestra normale (e nell'app installata) `/sw.js` e l'app possono mostrare la versione **precedente**, perché il service worker serve la copia in memoria finché non scarica quella nuova (a un'apertura) e non la attiva (alla successiva; su iPhone chiudendo l'app dal selettore). `…/robots.txt` deve mostrare `Disallow: /` (il sito non si fa indicizzare).
 

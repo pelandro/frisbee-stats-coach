@@ -1,8 +1,8 @@
 # Tiene attivo il progetto Supabase del piano gratuito, che va in pausa dopo circa una settimana senza richieste.
 # Due volte a settimana (lunedì e giovedì, 06:23 UTC) chiama la funzione ping() con tools/keepalive-supabase.mjs.
 # Non usa segreti: indirizzo e chiave PUBBLICA sono quelli di app/sync-config.js. Se fallisce, GitHub manda un'email al proprietario.
-# Sta sul ramo main perché GitHub esegue le attività pianificate solo dal ramo predefinito; lo script viene dal ramo sviluppo.
-# Spiegazione e primo avvio: docs/SUPABASE-GUIDA.md (ramo sviluppo), sezione «Tenere attivo il progetto».
+# GitHub esegue le attività pianificate dal ramo predefinito (main): anche lo script viene da lì.
+# Spiegazione e primo avvio: docs/SUPABASE-GUIDA.md, sezione «Tenere attivo il progetto».
 name: Tieni attivo Supabase
 
 on:
@@ -19,6 +19,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-        with:
-          ref: sviluppo
       - run: node tools/keepalive-supabase.mjs

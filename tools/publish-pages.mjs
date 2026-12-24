@@ -44,7 +44,7 @@ try {
   else {
     fs.cpSync(r.out, path.join(wt, 'site'), { recursive: true });
     fs.writeFileSync(path.join(wt, 'wrangler.jsonc'), `// Generato da tools/publish-pages.mjs: serve la cartella site/ come sito statico (Cloudflare Workers, Static Assets).
-// "name" deve coincidere con il nome del Worker in Cloudflare (tools/hosting.json nel ramo sviluppo).
+// "name" deve coincidere con il nome del Worker in Cloudflare (tools/hosting.json nel ramo main).
 {
   "name": ${JSON.stringify(hosting.workerName)},
   "compatibility_date": ${JSON.stringify(hosting.compatibilityDate)},
