@@ -57,6 +57,6 @@ Nessuna pubblicazione parte da sola.
 
 **Senza Mac:** per installare l'app sull'iPhone con TestFlight vedi [`TESTFLIGHT.md`](TESTFLIGHT.md). Foto e registro del percorso sono nell'allegato `schermate-…` della run (3 giorni); se il percorso si ferma, il flusso interrompe l’app e riporta che cosa stava eseguendo.
 
-`.github/workflows/foto.yml` fotografa **ogni** schermata su iPhone e iPad, chiara e scura, con dati inventati (`ios/foto.sh`, `Gallery.swift`, solo in Debug). Parte se il messaggio dell'ultimo commit contiene `[foto]`; le foto sono negli allegati `foto-…`.
+`.github/workflows/foto.yml` fotografa **solo le schermate indicate**, con dati inventati (`ios/foto.sh`, `Gallery.swift`, solo in Debug). Con `[foto: linea meta]` nel messaggio dell'ultimo commit: gli stati il cui nome contiene una di quelle parole, su iPhone, tema scuro, in verticale e di lato, più il tabellone del blocco schermo. A mano (Actions → Foto) si scelgono anche iPad, tema chiaro o «tutti». Le foto sono negli allegati `foto-…`.
 
 Entrambi partono al `push` sui rami `claude/**` che toccano `ios/`, oppure a mano. Il repository è pubblico: i minuti non si pagano, ma i Mac sono pochi e una run può restare in coda; se GitHub non ne assegna uno, si rilancia.

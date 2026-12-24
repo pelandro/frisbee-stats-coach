@@ -177,11 +177,16 @@ struct BoardClock: View {
     var size: CGFloat = 14
 
     var body: some View {
+        // una partita ripresa il giorno dopo: il tempo dall'inizio non direbbe più niente
+        if Date().timeIntervalSince(start) < 8 * 3600 { clock }
+    }
+
+    private var clock: some View {
         HStack(spacing: 4) {
             Image(systemName: "stopwatch").font(.system(size: size - 3, weight: .bold)).foregroundColor(.white.opacity(0.62))
             Text(timerInterval: start...start.addingTimeInterval(12 * 3600), countsDown: false)
                 .font(BoardLook.font(size, "SemiBold")).monospacedDigit().foregroundColor(.white.opacity(0.88))
-                .frame(maxWidth: size * 3.9, alignment: .leading)
+                .frame(maxWidth: size * 4.4, alignment: .leading)
         }
         .fixedSize()
         .accessibilityElement(children: .combine)

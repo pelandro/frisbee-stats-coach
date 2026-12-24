@@ -1,5 +1,7 @@
-# Fotografa tutte le schermate dell'app iOS nel simulatore (chiaro e scuro) con dati inventati.
-# Parte se il messaggio dell'ultimo commit contiene [foto], oppure a mano.
+# Fotografa l'app iOS nel simulatore, con dati inventati. SOLO le schermate che servono, su un solo dispositivo:
+#   [foto: linea meta]  nel messaggio dell'ultimo commit → gli stati il cui nome contiene una di queste parole (iPhone, tema scuro, anche di lato)
+#   a mano (Actions → Foto) → si scelgono stati, dispositivi e temi; «tutti» fotografa tutto (decine di minuti: solo dopo un cambio della grafica generale)
+# I nomi degli stati sono in ios/engine/test/stati.mjs.
 name: Foto
 
 on:
@@ -7,6 +9,16 @@ on:
     branches: ['claude/**']
     paths: ['ios/**', '.github/workflows/foto.yml']
   workflow_dispatch:
+    inputs:
+      stati:
+        description: 'Parole nei nomi degli stati (es. linea meta), oppure tutti'
+        default: 'linea-pronta meta-attacco home-in-corso stat-riepilogo'
+      dispositivi:
+        type: choice
+        options: [iPhone, iPad, iPhone e iPad]
+      temi:
+        type: choice
+        options: [scuro, chiaro, scuro e chiaro]
 
 permissions:
   contents: read
@@ -16,15 +28,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scelta:
+    if: "${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[foto: ') }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      stati: ${{ steps.s.outputs.stati }}
+      dispositivi: ${{ steps.s.outputs.dispositivi }}
+      temi: ${{ steps.s.outputs.temi }}
+    steps:
+      - id: s
+        env:
+          MESSAGGIO: ${{ github.event.head_commit.message }}
+          STATI: ${{ inputs.stati }}
+          DISPOSITIVI: ${{ inputs.dispositivi || 'iPhone' }}
+          TEMI: ${{ inputs.temi || 'scuro' }}
+        run: |
+          [ -n "$STATI" ] || STATI=$(grep -oE '\[foto: [a-z -]+\]' <<<"$MESSAGGIO" | head -1 | sed 's/^\[foto: //; s/\]$//')
+          STATI=$(tr -cd 'a-z -' <<<"$STATI" | xargs | tr ' ' '|')
+          [ -n "$STATI" ] || { echo "error: nessuno stato indicato"; exit 1; }
+          lista() { sed 's/ e /","/; s/^/["/; s/$/"]/' <<<"$1"; }
+          { echo "stati=$STATI"; echo "dispositivi=$(lista "$DISPOSITIVI")"; echo "temi=$(lista "$TEMI")"; } | tee -a "$GITHUB_OUTPUT"
+
   foto:
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[foto]') }}
+    needs: scelta
     runs-on: macos-26    # le foto non hanno bisogno di Xcode 27, e questi Mac si liberano prima; la compilazione ufficiale è in ios.yml
     timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
-        dispositivo: [iPhone, iPad]
-        tema: [scuro, chiaro]
+        dispositivo: ${{ fromJSON(needs.scelta.outputs.dispositivi) }}
+        tema: ${{ fromJSON(needs.scelta.outputs.temi) }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -32,10 +66,14 @@ jobs:
           node-version: 22
       - name: Stati delle schermate
         working-directory: ios/engine
+        env:
+          STATI: ${{ needs.scelta.outputs.stati }}
         run: |
           npm ci
           npm run build
           node test/stati.mjs /tmp/stati
+          if [ "$STATI" != tutti ]; then grep -E "$STATI" /tmp/stati/elenco.txt > /tmp/scelti && mv /tmp/scelti /tmp/stati/elenco.txt; fi
+          cat /tmp/stati/elenco.txt
       - name: Compilazione per il simulatore
         working-directory: ios
         timeout-minutes: 12
