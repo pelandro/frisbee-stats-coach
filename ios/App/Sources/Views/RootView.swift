@@ -12,7 +12,7 @@ struct RootView: View {
                 Text("L’app non riesce ad avviarsi. I tuoi dati non sono stati toccati.").font(.jakarta(18, .bold)).multilineTextAlignment(.center)
                 Text(error).font(.footnote).foregroundColor(Palette.mu).textSelection(.enabled)
                 Button { model.start() } label: {
-                    Text("Riprova").font(.jakarta(17, .semibold)).foregroundColor(.white).padding(.horizontal, 30).frame(minHeight: 52)
+                    Text("Riprova").font(.jakarta(17, .semibold)).foregroundColor(.white).padding(.horizontal, 30).frame(minHeight: Metric.main)
                         .background(AccentFill.gradient, in: Capsule())
                 }
                 .buttonStyle(PressStyle())
@@ -164,6 +164,7 @@ private struct ScreenView: View {
 /// Una schermata a componenti: i livelli restano fissi in alto, il tasto principale fisso in basso.
 private struct DocumentView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let view: ViewSnapshot
 
@@ -179,7 +180,7 @@ private struct DocumentView: View {
                     if view.tab == "set" && view.header == nil { DeviceSettingsView() }
                 }
                 .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 24)
-                .frame(maxWidth: sizeClass == .regular ? 900 : 720)
+                .frame(maxWidth: sizeClass == .regular || verticalSize == .compact ? 900 : 720)
                 .frame(maxWidth: .infinity)
             }
             .environment(\.jump, { target in
@@ -191,8 +192,8 @@ private struct DocumentView: View {
         }
         .pinned(.top) {
             if !parts.levels.isEmpty {
-                SegmentedBar(items: parts.levels, floating: true, height: 46)
-                    .frame(maxWidth: 460).padding(.horizontal, 24).padding(.vertical, 8)
+                SegmentedBar(items: parts.levels, floating: true, height: verticalSize == .compact ? Metric.small : Metric.regular)
+                    .frame(maxWidth: 460).padding(.horizontal, 24).padding(.vertical, verticalSize == .compact ? 4 : 8)
             }
         }
         .pinned(.bottom) {
@@ -250,23 +251,27 @@ private struct GameLine: View {
     }
 }
 
-/// Il punteggio nella barra: sempre in vista, chi è avanti in lime.
+/// Il punteggio nella barra: sempre in vista. Noi avanti: lime. Loro avanti: corallo.
 struct ScoreBar: View {
+    @Environment(\.verticalSizeClass) private var verticalSize
     let header: GameHeader
+
+    /// di lato la barra di iOS è più bassa
+    private var short: Bool { verticalSize == .compact }
 
     var body: some View {
         HStack(spacing: 9) {
             label("NOI")
             HStack(spacing: 7) {
-                number(header.us, ahead: header.us > header.them)
+                number(header.us, header.us > header.them ? Palette.lime : .white)
                 Text("–").foregroundColor(.white.opacity(0.5))
-                number(header.them, ahead: header.them > header.us)
+                number(header.them, header.them > header.us ? Palette.coral : .white)
             }
-            .font(.jakarta(23, .bold, relativeTo: .headline)).kerning(-0.5).monospacedDigit()
+            .font(.jakarta(short ? 18 : 23, .bold, relativeTo: .headline)).kerning(-0.5).monospacedDigit()
             label("LORO")
         }
         .lineLimit(1).fixedSize()
-        .padding(.horizontal, 16).frame(height: 42)
+        .padding(.horizontal, 16).frame(height: short ? 30 : 42)
         .background(Palette.ink, in: Capsule())
         .overlay(Capsule().strokeBorder(.white.opacity(0.12), lineWidth: 1))
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
@@ -279,8 +284,8 @@ struct ScoreBar: View {
     private func label(_ text: String) -> some View {
         Text(text).font(.jakarta(11, .bold, relativeTo: .caption2)).kerning(0.8).foregroundColor(.white.opacity(0.62))
     }
-    private func number(_ value: Int, ahead: Bool) -> some View {
-        Text("\(value)").foregroundColor(ahead ? Palette.lime : .white).contentTransition(.numericText())
+    private func number(_ value: Int, _ color: Color) -> some View {
+        Text("\(value)").foregroundColor(color).contentTransition(.numericText())
     }
 }
 
@@ -330,6 +335,7 @@ private struct ModalView: View {
     private func short(_ modal: Modal) -> some View {
         ScrollView {
             VStack(spacing: 14) {
+                if let tag = modal.tag { ModalTag(tag: tag).padding(.bottom, -4) }
                 Text(IconText.spoken(modal.title)).font(.jakarta(20, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx)
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 12).accessibilityAddTraits(.isHeader)
@@ -397,6 +403,26 @@ private struct ModalView: View {
             rest.append(block)
         }
         return actions.isEmpty ? rest : [.buttons(style: "row", items: actions)] + rest
+    }
+}
+
+/// In cima a una scelta: che cosa si sta registrando, con il colore del tasto appena toccato.
+private struct ModalTag: View {
+    let tag: Modal.Tag
+
+    var body: some View {
+        iconText(tag.text).font(.jakarta(14.5, .bold, relativeTo: .subheadline)).foregroundColor(colors.ink)
+            .padding(.horizontal, 14).padding(.vertical, 6).background(colors.fill, in: Capsule())
+            .accessibilityLabel(IconText.spoken(tag.text))
+    }
+
+    private var colors: (fill: Color, ink: Color) {
+        switch tag.kind {
+        case "goal": return (Palette.lime, Palette.limeInk)
+        case "to": return (Palette.turnover, Palette.turnoverInk)
+        case "def": return (Palette.defence, .white)
+        default: return (Palette.conceded, .white)
+        }
     }
 }
 

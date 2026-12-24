@@ -5,40 +5,49 @@ import UltimateCore
 /// Le azioni che contano (inizia la meta, goal, turnover…) restano in basso, sotto il pollice.
 struct LiveView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let live: LiveModel
     let notices: [Block]
 
     /// Che cosa si sta facendo: scegliere la linea di una meta o giocarla. Quando cambia si riparte dalla cima della pagina.
     private var phase: String { live.point.map { "meta \($0.number)" } ?? "linea \(live.setup?.number ?? 0)" }
 
+    /// iPhone in orizzontale: lo schermo è basso, i tasti vanno di lato.
+    private var short: Bool { verticalSize == .compact }
+
     var body: some View {
-        if sizeClass == .regular {
-            GeometryReader { space in
-                // iPad in orizzontale: i tasti stanno di lato, sotto il pollice destro, e la pagina resta tutta visibile
-                if space.size.width > space.size.height && space.size.width >= 1000 {
+        ScrollViewReader { proxy in
+            Group {
+                if short {
                     HStack(spacing: 0) {
-                        scrolling
-                        VStack(spacing: 0) { Spacer(minLength: 0); dock(side: true); Spacer(minLength: 0).frame(maxHeight: 60) }.frame(width: 264)
+                        page
+                        ViewThatFits(in: .vertical) { dock(.short, proxy); ScrollView(showsIndicators: false) { dock(.short, proxy) } }.frame(width: 310)
+                    }
+                } else if sizeClass == .regular {
+                    GeometryReader { space in
+                        // iPad in orizzontale: i tasti stanno di lato, sotto il pollice destro, e la pagina resta tutta visibile
+                        if space.size.width > space.size.height && space.size.width >= 1000 {
+                            HStack(spacing: 0) {
+                                page
+                                VStack(spacing: 0) { Spacer(minLength: 0); dock(.side, proxy); Spacer(minLength: 0).frame(maxHeight: 60) }.frame(width: 300)
+                            }
+                        } else {
+                            page.pinned(.bottom) { dock(.bottom, proxy) }
+                        }
                     }
                 } else {
-                    scrolling.pinned(.bottom) { dock(side: false) }
+                    page.pinned(.bottom) { dock(.bottom, proxy) }
                 }
             }
-        } else {
-            scrolling.pinned(.bottom) { dock(side: false) }
-        }
-    }
-
-    private var scrolling: some View {
-        ScrollViewReader { proxy in
-            page.onChange(of: phase) { _ in proxy.scrollTo("cima", anchor: .top) }
+            .onChange(of: phase) { _ in proxy.scrollTo("cima", anchor: .top) }
         }
     }
 
     private var page: some View {
         ScrollView {
             Group {
-                if sizeClass == .regular, let recap = live.recap, !recap.isEmpty {
+                if sizeClass == .regular, !short, let recap = live.recap, !recap.isEmpty {
                     HStack(alignment: .top, spacing: 20) {
                         VStack(spacing: 14) { main }.frame(maxWidth: .infinity)
                         VStack(spacing: 14) { BlocksView(blocks: recap) }.frame(maxWidth: 400)
@@ -76,7 +85,7 @@ struct LiveView: View {
                         ItemButton(item: item) {
                             iconText("⏸ " + item.label, tint: Palette.ac).font(.jakarta(15, .semibold)).foregroundColor(Palette.tx)
                                 .lineLimit(1).minimumScaleFactor(0.75)
-                                .padding(.horizontal, 10).frame(maxWidth: .infinity, minHeight: 48)
+                                .padding(.horizontal, 10).frame(maxWidth: .infinity, minHeight: Metric.regular)
                                 .background(Palette.card, in: Capsule()).overlay(Capsule().strokeBorder(Palette.edge, lineWidth: 1))
                         }
                     }
@@ -105,7 +114,7 @@ struct LiveView: View {
         if let end = live.end {
             ItemButton(item: end) {
                 Text(end.label).font(.jakarta(16, .semibold)).foregroundColor(Palette.loss)
-                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .frame(maxWidth: .infinity, minHeight: Metric.main)
                     .background(Palette.lossFill.opacity(0.13), in: Capsule())
                     .overlay(Capsule().strokeBorder(Palette.loss.opacity(0.22), lineWidth: 1))
             }
@@ -114,32 +123,42 @@ struct LiveView: View {
 
     // MARK: azioni in basso (o di lato)
 
-    private func dock(side: Bool) -> some View {
+    private enum Dock { case bottom, side, short }
+
+    private func dock(_ place: Dock, _ proxy: ScrollViewProxy) -> some View {
         VStack(spacing: 8) {
             if let setup = live.setup {
-                ItemButton(item: setup.start, dimmed: 1) {
-                    HStack(spacing: 10) {
-                        if !setup.start.isOff { Image(systemName: "play.fill").font(.system(size: 15, weight: .bold)) }
-                        Text(setup.start.label).font(.jakarta(18, .bold)).lineLimit(2).minimumScaleFactor(0.75).multilineTextAlignment(.center)
+                VStack(spacing: 10) {
+                    GuideView(guide: setup.guide) { section in
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { proxy.scrollTo(section, anchor: .top) }
                     }
-                    .foregroundColor(setup.start.isOff ? Palette.mu : .white)
-                    .padding(.horizontal, 16)
-                    .frame(maxWidth: .infinity, minHeight: 58)
-                    .background { if !setup.start.isOff { Capsule().fill(AccentFill.gradient) } }
-                    .floatingGlass(Capsule(), interactive: true)
+                    ItemButton(item: setup.start, dimmed: 1) {
+                        HStack(spacing: 10) {
+                            if !setup.start.isOff { Image(systemName: "play.fill").font(.system(size: 15, weight: .bold)) }
+                            Text(setup.start.label).font(.jakarta(17.5, .bold)).lineLimit(2).minimumScaleFactor(0.75).multilineTextAlignment(.center)
+                        }
+                        .foregroundColor(setup.start.isOff ? Palette.tx.opacity(0.75) : .white)
+                        .padding(.horizontal, 16)
+                        .frame(maxWidth: .infinity, minHeight: Metric.main)
+                        .background { if setup.start.isOff { Capsule().fill(Palette.fill) } else { Capsule().fill(AccentFill.gradient) } }
+                    }
+                    if setup.title == nil, let undo = live.undo { UndoButton(item: undo) }   // dalla seconda meta sta nella scheda «Meta N»
                 }
-                if setup.title == nil, let undo = live.undo { UndoButton(item: undo) }   // dalla seconda meta sta nella scheda «Meta N»
+                .padding(8)
+                .floatingGlass(RoundedRectangle(cornerRadius: 34, style: .continuous))
+                .animation(.easeOut(duration: 0.18), value: setup.start.isOff)
             }
             if let point = live.point {
                 VStack(spacing: 8) {
+                    NowLine(point: point)
                     if let pull = point.pull {
                         HStack(spacing: 8) {
                             ItemButton(item: pull) { GameKey(item: pull, symbol: "opticaldisc.fill", fill: Palette.lime, ink: Palette.limeInk) }
                             if let skip = point.skip {
                                 ItemButton(item: skip) {
                                     Text(skip.label).font(.jakarta(16, .semibold)).foregroundColor(Palette.tx).lineLimit(1)
-                                        .padding(.horizontal, 18).frame(maxHeight: .infinity).frame(minHeight: 56)
-                                        .background(Palette.fill, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+                                        .padding(.horizontal, 18).frame(maxHeight: .infinity).frame(minHeight: Metric.main)
+                                        .background(Palette.fill, in: Capsule())
                                 }
                                 .accessibilityLabel("Salta il pull: il gioco è già ripartito")
                             }
@@ -147,9 +166,9 @@ struct LiveView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     } else {
                         let keys = shown(point)
-                        EvenGrid(items: keys, columns: side ? 1 : 2, stretchLast: false) { item in
-                            let style = GameKey.style(item.a)
-                            ItemButton(item: item, dimmed: 0.3) { GameKey(item: item, symbol: style.symbol, fill: style.fill, ink: style.ink, tall: side) }
+                        EvenGrid(items: keys, columns: place == .side ? 1 : 2, stretchLast: false) { item in
+                            let style = GameKey.style(item)
+                            ItemButton(item: item, dimmed: 0.3) { GameKey(item: item, symbol: style.symbol, fill: style.fill, ink: style.ink, tall: place == .side) }
                         }
                     }
                     if let undo = live.undo { UndoButton(item: undo) }
@@ -184,7 +203,7 @@ private struct UndoButton: View {
                 if parts.count > 1 { iconText(parts.dropFirst().joined(separator: " · ")).font(.jakarta(14, .medium)).foregroundColor(Palette.mu).lineLimit(1) }
             }
             .padding(.horizontal, 14)
-            .frame(maxWidth: .infinity, minHeight: 42)
+            .frame(maxWidth: .infinity, minHeight: Metric.small)
             .background(Palette.fill.opacity(0.75), in: Capsule())
         }
     }
@@ -233,7 +252,7 @@ private struct CountdownRow: View {
     private func step(_ item: ActionItem, _ text: String) -> some View {
         ItemButton(item: item) {
             Text(text).font(.jakarta(15, .semibold)).monospacedDigit().foregroundColor(Palette.ac)
-                .frame(width: 50, height: 44).background(Palette.fill, in: Capsule())
+                .frame(width: 50, height: Metric.regular).background(Palette.fill, in: Capsule())
         }
         .accessibilityLabel(item.label)
     }
@@ -246,7 +265,7 @@ private struct StepKey: View {
     var body: some View {
         ItemButton(item: item) {
             Image(systemName: symbol).font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
-                .frame(width: 48, height: 44).background(Palette.fill, in: Capsule())
+                .frame(width: 48, height: Metric.regular).background(Palette.fill, in: Capsule())
         }
         .accessibilityLabel(item.label)
     }
@@ -268,7 +287,7 @@ private struct FoldRow<Content: View>: View {
                     Spacer(minLength: 4)
                     Image(systemName: "chevron.down").font(.system(size: 13, weight: .semibold)).foregroundColor(Palette.mu).rotationEffect(.degrees(open ? 180 : 0))
                 }
-                .padding(.horizontal, 16).frame(maxWidth: .infinity, minHeight: 48).contentShape(Rectangle())
+                .padding(.horizontal, 16).frame(maxWidth: .infinity, minHeight: Metric.regular).contentShape(Rectangle())
             }
             .accessibilityLabel(toggle.label + ": " + summary)
             .accessibilityValue(open ? "Aperto" : "Chiuso")
@@ -282,18 +301,7 @@ private struct QuickNumbersView: View {
 
     var body: some View {
         FoldRow(summary: quick.summary, open: quick.open, toggle: quick.toggle) {
-            EvenGrid(items: quick.rows, columns: 2) { row in
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(row.label).font(.jakarta(13, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
-                    Text(row.value).font(.jakarta(20, .bold, relativeTo: .title3)).monospacedDigit().foregroundColor(Palette.tx)
-                    if let note = row.note, !note.isEmpty {
-                        Text(note).font(.jakarta(12, relativeTo: .caption)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .padding(11).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .background(Palette.fill.opacity(0.6), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .accessibilityElement(children: .combine)
-            }
+            TilesView(tiles: TilesBlock(style: "mini", columns: 2, items: quick.rows.map { TileItem(label: $0.label, value: $0.value, sub: $0.note, kind: $0.kind) }))
         }
     }
 }
@@ -321,7 +329,7 @@ private struct TargetView: View {
 
 /// Un tasto di gioco grande e colorato.
 private struct GameKey: View {
-    @ScaledMetric(relativeTo: .body) private var height: CGFloat = 56
+    @ScaledMetric(relativeTo: .body) private var height = Metric.main
     let item: ActionItem
     let symbol: String
     let fill: Color
@@ -337,18 +345,125 @@ private struct GameKey: View {
         .padding(.horizontal, 8)
         .frame(maxWidth: .infinity, minHeight: tall ? height * 1.5 : height)
         .background {
-            let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+            let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
             shape.fill(fill)
             shape.fill(LinearGradient(colors: [.white.opacity(0.22), .clear], startPoint: .top, endPoint: .center))
         }
     }
 
-    static func style(_ action: String) -> (symbol: String, fill: Color, ink: Color) {
-        switch action {
+    /// Il colore dice se è un bene o un male per noi: con il disco agli avversari il tasto del turnover diventa «Loro errore», ed è verde.
+    static func style(_ item: ActionItem) -> (symbol: String, fill: Color, ink: Color) {
+        switch item.a {
         case "goal": return ("target", Palette.lime, Palette.limeInk)
+        case "to" where item.label != "Turnover": return ("arrow.clockwise", Palette.winFill, .white)
         case "to": return ("arrow.clockwise", Palette.turnover, Palette.turnoverInk)
         case "def": return ("shield.fill", Palette.defence, .white)
         default: return ("xmark.circle.fill", Palette.conceded, .white)
+        }
+    }
+}
+
+/// Che cosa si può segnare adesso, con il colore di chi ha il disco.
+private struct NowLine: View {
+    let point: LiveModel.Point
+
+    var body: some View {
+        HStack(spacing: 7) {
+            Image(systemName: "opticaldisc.fill").font(.system(size: 13, weight: .bold))
+                .foregroundColor(point.possession == "us" ? Palette.ac : point.possession == "them" ? Palette.loss : Palette.mu)
+            Text(point.hint).font(.jakarta(13.5, .semibold, relativeTo: .footnote)).foregroundColor(Palette.tx).lineLimit(1).minimumScaleFactor(0.75)
+        }
+        .frame(maxWidth: .infinity).padding(.horizontal, 10).padding(.top, 4)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// La guida sopra «Inizia meta»: come si parte, i posti pieni e vuoti della linea; finché manca qualcuno le scorciatoie
+/// alle altre linee (che possono essere più in basso), a linea completa i nomi di chi gioca.
+private struct GuideView: View {
+    let guide: LiveModel.Guide
+    let show: (String) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                type
+                ForEach(Array(guide.slots.enumerated()), id: \.offset) { _, slot in slotView(slot) }
+                Spacer(minLength: 0)
+            }
+            .lineLimit(1).minimumScaleFactor(0.7)
+            Group {
+                if guide.full || guide.groups.isEmpty {
+                    Text(guide.names.isEmpty ? "Tocca i nomi di chi gioca" : guide.names.joined(separator: " · "))
+                        .font(.jakarta(13.5, guide.names.isEmpty ? .medium : .semibold, relativeTo: .footnote))
+                        .foregroundColor(guide.names.isEmpty ? Palette.mu : Palette.tx).lineLimit(1).truncationMode(.tail)
+                } else {
+                    HStack(spacing: 6) { ForEach(Array(guide.groups.enumerated()), id: \.offset) { _, group in groupKey(group) } }
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 34, alignment: .leading)
+        }
+        .padding(.horizontal, 6).padding(.top, 4)
+    }
+
+    private var type: some View {
+        let known = !guide.type.isEmpty, attack = guide.type == "O"
+        return HStack(spacing: 5) {
+            Image(systemName: known ? attack ? "arrow.right" : "shield.fill" : "questionmark").font(.system(size: 11, weight: .heavy))
+            Text(known ? attack ? "Attacco" : "Difesa" : "Attacco o difesa?").font(.jakarta(13, .bold, relativeTo: .footnote))
+        }
+        .foregroundColor(known ? .white : Palette.turnoverInk)
+        .padding(.horizontal, 11).frame(minHeight: 28)
+        .background(known ? attack ? Palette.acFill : Palette.defence : Palette.turnover, in: Capsule())
+        .accessibilityElement(children: .combine)
+    }
+
+    private func slotView(_ slot: LiveModel.Guide.Slot) -> some View {
+        HStack(spacing: 5) {
+            if !slot.label.isEmpty { Text(slot.label).font(.jakarta(13, .semibold, relativeTo: .footnote)).foregroundColor(Palette.mu) }
+            // oltre dieci i pallini non si contano a occhio: basta il numero
+            if slot.of <= 10 {
+                HStack(spacing: 3) {
+                    ForEach(0..<max(slot.n, slot.of), id: \.self) { index in
+                        Circle().fill(index >= slot.of ? Palette.loss : index < slot.n ? Palette.ac : .clear)
+                            .overlay(Circle().strokeBorder(index < slot.n ? .clear : Palette.to, lineWidth: 1.5))
+                            .frame(width: 9, height: 9)
+                    }
+                }
+            }
+            Text("\(slot.n)/\(slot.of)").font(.jakarta(14, .bold, relativeTo: .footnote)).monospacedDigit()
+                .foregroundColor(slot.n == slot.of ? Palette.ac : slot.n > slot.of ? Palette.loss : Palette.to)
+        }
+        .animation(.easeOut(duration: 0.18), value: slot.n)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(slot.label.isEmpty ? "Giocatori" : slot.label): \(slot.n) scelti su \(slot.of)")
+    }
+
+    private func groupKey(_ group: LiveModel.Guide.Group) -> some View {
+        Button { show(group.show.v ?? "") } label: {
+            HStack(spacing: 5) {
+                Circle().fill(LineLook.color(group.kind)).frame(width: 7, height: 7)
+                Text(group.label).font(.jakarta(13, .semibold, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                Text("\(group.n)").font(.jakarta(13.5, .bold, relativeTo: .footnote)).monospacedDigit().foregroundColor(group.n > 0 ? Palette.tx : Palette.mu)
+            }
+            .lineLimit(1).minimumScaleFactor(0.75)
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, minHeight: 34)
+            .background(Palette.fill, in: Capsule())
+            .contentShape(Rectangle().inset(by: -5))
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel("\(group.show.label): \(group.n) scelti su \(group.of)")
+    }
+}
+
+/// Le linee si riconoscono dal colore: attacco verde, difesa blu.
+private enum LineLook {
+    static func color(_ line: String?) -> Color {
+        switch line {
+        case "O"?, "M"?: return Palette.ac
+        case "D"?, "F"?: return Palette.df
+        default: return Palette.mu
         }
     }
 }
@@ -433,38 +548,36 @@ private struct SetupView: View {
 
         VStack(alignment: .leading, spacing: 8) {
             if setup.title == nil {
-                HStack(alignment: .firstTextBaseline) {
+                HStack {
                     Text("Chi gioca nella prima meta?").font(.jakarta(20, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
                     Spacer()
-                    count
                 }
                 .padding(.horizontal, 4)
             }
             if let message = setup.message { iconText("⚠ " + message).font(.jakarta(14.5, .semibold)).foregroundColor(Palette.loss) }
             if !setup.quick.isEmpty {
-                ScrollView(.horizontal, showsIndicators: false) {
+                SideScroll {
                     HStack(spacing: 6) { ForEach(Array(setup.quick.enumerated()), id: \.offset) { ActionButton(item: $0.element, look: $0.element.on == nil ? .small : .chip) } }
                 }
             }
-            ForEach(Array(setup.sections.enumerated()), id: \.offset) { _, section in
+            ForEach(Array(setup.sections.enumerated()), id: \.offset) { index, section in
                 VStack(alignment: .leading, spacing: 5) {
                     if !section.title.isEmpty {
-                        Text(section.title).font(.jakarta(13.5, .semibold, relativeTo: .footnote)).foregroundColor(Palette.mu).padding(.horizontal, 4)
-                            .accessibilityAddTraits(.isHeader)
+                        let chosen = section.players.filter(\.selected).count
+                        HStack(spacing: 7) {
+                            Circle().fill(LineLook.color(section.line)).frame(width: 8, height: 8).accessibilityHidden(true)
+                            Text(section.title).font(.jakarta(14, .semibold, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                            Spacer(minLength: 4)
+                            if chosen > 0 { Text(chosen == 1 ? "1 scelto" : "\(chosen) scelti").font(.jakarta(13, .bold, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.ac) }
+                        }
+                        .padding(.horizontal, 4).padding(.top, 4)
+                        .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
                     }
                     PlayerGrid(players: section.players, total: setup.played ?? 0)
                 }
+                .id("ls\(index)")
             }
         }
-    }
-
-    private var count: some View {
-        Text("\(setup.selected)/\(setup.need)").font(.jakarta(17, .bold)).monospacedDigit().contentTransition(.numericText())
-            .animation(.easeOut(duration: 0.18), value: setup.selected)
-            .foregroundColor(setup.selected == setup.need ? .white : Palette.tx)
-            .padding(.horizontal, 12).padding(.vertical, 5)
-            .background(setup.selected == setup.need ? Palette.acFill : Palette.fill, in: Capsule())
-            .accessibilityLabel("\(setup.selected) giocatori scelti su \(setup.need)")
     }
 
     /// Dalla seconda meta come si riparte è già deciso: poche righe, poi subito i giocatori.
@@ -476,8 +589,7 @@ private struct SetupView: View {
                     if let note = setup.note { iconText(note).font(.jakarta(13.5, relativeTo: .footnote)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true) }
                     if let ratio = setup.ratio { quota(ratio) }
                 }
-                Spacer(minLength: 8)
-                count
+                Spacer(minLength: 0)
             }
             if setup.capReached { iconText("⚠ Punteggio massimo \(setup.cap) raggiunto").font(.jakarta(15, .semibold)).foregroundColor(Palette.loss) }
             HStack(spacing: 8) {
@@ -485,7 +597,7 @@ private struct SetupView: View {
                 if let half = setup.half {
                     ItemButton(item: half) {
                         Text(half.label).font(.jakarta(14, .semibold)).foregroundColor(Palette.tx).lineLimit(1)
-                            .padding(.horizontal, 14).frame(minHeight: 42).background(Palette.fill, in: Capsule())
+                            .padding(.horizontal, 14).frame(minHeight: Metric.small).background(Palette.fill, in: Capsule())
                     }
                     .fixedSize()
                 }
@@ -518,13 +630,13 @@ private struct TypeKey: View {
 
     var body: some View {
         let attack = item.v == "O", color = attack ? Palette.acFill : Palette.defence
-        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let shape = Capsule()
         ItemButton(item: item, dimmed: 0.4) {
             HStack(spacing: 9) {
                 Image(systemName: attack ? "arrow.right" : "shield.fill").font(.system(size: 16, weight: .bold)).foregroundColor(item.isOn ? .white : color)
                 Text(IconText.spoken(item.label)).font(.jakarta(16.5, .bold)).foregroundColor(item.isOn ? .white : Palette.tx)
             }
-            .frame(maxWidth: .infinity, minHeight: 54)
+            .frame(maxWidth: .infinity, minHeight: Metric.main)
             .background { if item.isOn { shape.fill(color.gradient) } else { shape.fill(Palette.fill) } }
             .overlay(shape.strokeBorder(item.isOn ? Color.white.opacity(0.16) : Palette.edge, lineWidth: 1))
         }
@@ -534,12 +646,13 @@ private struct TypeKey: View {
 
 private struct PlayerGrid: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSize
     @Environment(\.dynamicTypeSize) private var typeSize
     let players: [LiveModel.Player]
     let total: Int
 
     /// Tre colonne sul telefono (14 giocatori senza scorrere); con il testo ingrandito due, così i nomi restano interi.
-    private var columns: Int { sizeClass == .regular ? 4 : typeSize > .xLarge ? 2 : 3 }
+    private var columns: Int { sizeClass == .regular && verticalSize != .compact ? 4 : typeSize > .xLarge ? 2 : 3 }
 
     var body: some View {
         EvenGrid(items: players, columns: columns, spacing: 6, stretchLast: false) { PlayerTile(player: $0, total: total) }
@@ -565,7 +678,7 @@ private struct PlayerTile: View {
 
     var body: some View {
         let on = player.selected
-        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: Metric.tile, style: .continuous)
         Button {
             model.act("tog", player.id)
         } label: {
@@ -618,23 +731,24 @@ private struct PointView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(point.zone).font(.jakarta(14, .medium, relativeTo: .subheadline)).foregroundColor(Palette.mu)
                     Text(point.turnovers == 1 ? "1 turnover in questa meta" : "\(point.turnovers) turnover in questa meta")
-                        .font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                        .font(.jakarta(13, point.turnovers > 0 ? .bold : .regular, relativeTo: .footnote)).foregroundColor(point.turnovers > 0 ? Palette.to : Palette.mu)
                 }
                 Spacer()
-                SegmentedBar(items: point.zoneButtons, height: 42, fits: true)
+                SegmentedBar(items: point.zoneButtons, fits: true)
             }
             HStack(spacing: 8) {
                 ForEach(Array(point.extra.enumerated()), id: \.offset) { _, item in
                     ItemButton(item: item) {
-                        VStack(spacing: 5) {
-                            Image(systemName: item.a == "inj" ? "cross.case.fill" : item.i == point.number - 1 ? "pencil" : "clock.arrow.circlepath")
-                                .font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
-                            Text(item.label).font(.jakarta(13, .semibold, relativeTo: .footnote)).foregroundColor(Palette.tx).lineLimit(1).minimumScaleFactor(0.7)
+                        HStack(spacing: 6) {
+                            Image(systemName: item.a == "inj" ? "cross.case.fill" : "pencil").font(.system(size: 14, weight: .semibold))
+                                .foregroundColor(item.a == "inj" ? Palette.loss : Palette.ac)
+                            Text(item.label).font(.jakarta(14, .semibold, relativeTo: .subheadline)).foregroundColor(Palette.tx).lineLimit(1).minimumScaleFactor(0.7)
                         }
-                        .padding(.horizontal, 6).padding(.vertical, 9)
-                        .frame(maxWidth: .infinity)
-                        .background(Palette.fill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .padding(.horizontal, 8)
+                        .frame(maxWidth: .infinity, minHeight: Metric.regular)
+                        .background(Palette.fill, in: Capsule())
                     }
+                    .accessibilityLabel(item.a == "inj" ? item.label : "Modifica la \(item.label.lowercased())")
                 }
             }
         }
@@ -648,7 +762,7 @@ private struct PointView: View {
                         if let edit = event.edit {
                             ItemButton(item: edit) {
                                 Image(systemName: "pencil").font(.system(size: 14, weight: .semibold)).foregroundColor(Palette.ac)
-                                    .frame(width: 38, height: 38).background(Palette.fill, in: Circle())
+                                    .frame(width: Metric.small, height: Metric.small).background(Palette.fill, in: Circle())
                             }
                         }
                     }
@@ -662,7 +776,7 @@ private struct PointView: View {
                 ForEach(point.players) { player in
                     ItemButton(item: player.action) {
                         iconText(([player.name] + marks(player)).joined(separator: " ")).font(.jakarta(15, .semibold)).foregroundColor(Palette.tx)
-                            .padding(.horizontal, 14).frame(minHeight: 42)
+                            .padding(.horizontal, 14).frame(minHeight: Metric.small)
                             .background(Palette.fill, in: Capsule())
                             .overlay(Capsule().strokeBorder(player.injured ? Palette.loss.opacity(0.5) : Palette.edge, lineWidth: 1))
                     }

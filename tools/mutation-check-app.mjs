@@ -373,7 +373,21 @@ const M = [
   ['revisione: un evento ripristinato non rimette a posto il timeout', 'js/38-azioni-modifica.js', 'tl.forEach(x=>{x.e++})', ''],
   ['revisione: timeout orfani nelle partite già salvate', 'js/03-stato-dati.js', 'if(!g.cur)g.tos.forEach(x=>{if(x.pt>=g.points.length&&x.e>=0)x.e=-1});', ''],
   ['revisione: trkAny ignora la meta in corso', 'js/27b-avanzata-statistiche.js', 'g.points.concat(g.cur ? [g.cur] : [])).tr > 0', 'g.points).tr > 0'],
-  ['compresso: il formato cambia', 'js/02c-archivio-compresso.js', 'while (256 + n >= lim)', 'while (257 + n >= lim)']
+  ['compresso: il formato cambia', 'js/02c-archivio-compresso.js', 'while (256 + n >= lim)', 'while (257 + n >= lim)'],
+  // significato: i colori dicono bene o male; la guida dice che cosa manca
+  ['significato: più turnover sembra un miglioramento', 'js/27h-statistiche-livelli.js', "' in ' + mete(P.mb), 'n', -1);", "' in ' + mete(P.mb), 'n', 1);"],
+  ['significato: la differenza è fra i decimali nascosti', 'js/27h-statistiche-livelli.js', "seen = (x, unit) => unit === 'pp' ? Math.round(x * 100) : Math.round(x * 100) / 100", "seen = (x, unit) => unit === 'pp' ? x * 100 : x"],
+  ['significato: uguale conta come peggio', 'js/27h-statistiche-livelli.js', "ok: d ? (d > 0) === (dir > 0) : null", "ok: (d > 0) === (dir > 0)"],
+  ['significato: il migliore è sempre il più alto', 'js/27-statistiche-avanzate.js', "(x>y)===(dir>0)?0:1", "x>y?0:1"],
+  ['significato: a pari valore uno dei due sembra migliore', 'js/27-statistiche-avanzate.js', "||x===y?null:", "?null:"],
+  ['guida: con troppi giocatori dice di sceglierne altri', 'js/24-regole-mixed.js', "return have<need?'Scegli ancora '", "return have!==need?'Scegli ancora '"],
+  ['guida: nel Mixed non dice chi togliere', 'js/24-regole-mixed.js', "if(rem)return 'Togli '", "if(false)return 'Togli '"],
+  ['guida: si inizia senza sapere se in attacco o in difesa', 'js/24-regole-mixed.js', "return selType(g)?'':'Scegli se si inizia in attacco o in difesa'", "return ''"],
+  ['guida: nel Mixed non porta al genere che manca', 'js/28-vista-linea.js', "L.find(([x])=>miss&&x.gen===miss)||L[0]", "L[0]"],
+  ['guida: con una sola lista mostra comunque le scorciatoie', 'js/28-vista-linea.js', "groups:K.length<2?[]:", "groups:"],
+  ['guida: «Loro errore» ha il colore del nostro turnover', 'js/11-vista-partita.js', "gain", "gian"],
+  ['stagione: le ultime partite al contrario', 'js/08-vista-home.js', "sort((a,b)=>a.tend-b.tend).slice(-5)", "sort((a,b)=>b.tend-a.tend).slice(-5)"],
+  ['stagione: compare già dopo una sola partita', 'js/08-vista-home.js', "if(F.length<2)return null", "if(F.length<1)return null"]
 ];
 // Prova di controllo: l'app non modificata deve passare, altrimenti i risultati non valgono.
 const ALL = fs.readdirSync(path.join(ROOT, 'tests/unit')).filter(f => f.endsWith('.test.mjs')).map(f => 'tests/unit/' + f);

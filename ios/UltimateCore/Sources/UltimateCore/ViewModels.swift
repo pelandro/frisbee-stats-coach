@@ -35,6 +35,11 @@ public struct GameActivity: Decodable, Equatable {
     public let possession: String      // «Disco nostro», «Pull»…
     public let startedAt: Double?      // millisecondi dal 1970
     public let pointStartedAt: Double?
+    public let side: String?           // us · them · pull · line (si sta scegliendo la linea)
+    public let attack: Bool?           // la meta in corso è partita in attacco
+    public let cap: Int?               // a quanto si gioca
+    public let timeoutEnd: Double?     // fine del timeout in corso
+    public let last: String?           // com'è finita l'ultima meta: «Goal #5, assist #6», «Meta subita»
 }
 
 public struct GameHeader: Decodable, Equatable {
@@ -78,6 +83,12 @@ public struct ActionItem: Decodable, Equatable {
 public struct Modal: Decodable, Equatable {
     public let title: String
     public let kind: String?           // sheet · confirm · help · form · report
+    /// Che cosa si sta registrando, con il colore del tasto toccato: «🎯 Goal · 1 di 2» (goal · to · def · inj).
+    public struct Tag: Decodable, Equatable {
+        public let text: String
+        public let kind: String
+    }
+    public let tag: Tag?
     /// Azione che chiude il pannello toccando fuori (nil = il pannello chiede una scelta).
     public let dismiss: String?
     public let value: String?
@@ -155,7 +166,10 @@ public struct TileItem: Decodable, Equatable {
     public let value: String
     public let sub: String?
     public let on: Bool?
-    public init(label: String, value: String, sub: String?, on: Bool?) { self.label = label; self.value = value; self.sub = sub; self.on = on }
+    public let kind: String?           // di che si parla: ok (riuscito) · to (turnover) · df (difesa); assente = neutro
+    public init(label: String, value: String, sub: String?, on: Bool? = nil, kind: String? = nil) {
+        self.label = label; self.value = value; self.sub = sub; self.on = on; self.kind = kind
+    }
 }
 public struct TilesBlock: Decodable, Equatable {
     public let style: String           // big · mini
@@ -285,7 +299,7 @@ public struct CompareBlock: Decodable, Equatable {
     }
     public let title: String
     public let delta: String
-    public let tone: String?           // up · down · loss
+    public let tone: String?           // win = meglio · loss = peggio · assente = uguale
     public let items: [Side]
 }
 public struct HelpBlock: Decodable, Equatable {
@@ -412,6 +426,7 @@ public struct GameSummary: Decodable, Equatable, Identifiable {
     public let point: Int?
     public let running: Bool?
     public let others: Int?
+    public let now: GameActivity?      // la partita in corso: disco, obiettivo, ultima meta
     public let open: ActionItem?
     public let remove: ActionItem?
     public let detach: ActionItem?     // «Togli dall’evento»
@@ -434,7 +449,13 @@ public struct HomeModel: Decodable, Equatable {
     public let status: String
     public let statusBad: Bool
     public let account: String?
+    /// Come sta andando: vinte e perse, con le ultime partite (w · l · d), dalla più vecchia.
+    public struct Season: Decodable, Equatable {
+        public let text: String
+        public let form: [String]
+    }
     public let live: GameSummary?
+    public let season: Season?
     public let welcome: Welcome?
     public let create: ActionItem?
     public let newEvent: ActionItem
@@ -480,6 +501,7 @@ public struct LiveModel: Decodable, Equatable {
     }
     public struct LineSection: Decodable, Equatable {
         public let title: String
+        public let line: String?       // O · D · N (senza linea)
         public let players: [Player]
     }
     /// Le quote del Mixed in una riga, quando la maggioranza è già decisa.
@@ -497,6 +519,7 @@ public struct LiveModel: Decodable, Equatable {
             public let label: String
             public let value: String
             public let note: String?
+            public let kind: String?
         }
         public let summary: String
         public let open: Bool
@@ -517,6 +540,26 @@ public struct LiveModel: Decodable, Equatable {
         public let title: String
         public let detail: String
     }
+    /// La guida sopra «Inizia meta»: come si parte, i posti pieni e vuoti, chi è scelto, le altre linee più in basso.
+    public struct Guide: Decodable, Equatable {
+        public struct Slot: Decodable, Equatable {
+            public let label: String
+            public let n: Int
+            public let of: Int
+        }
+        public struct Group: Decodable, Equatable {
+            public let label: String
+            public let kind: String
+            public let n: Int
+            public let of: Int
+            public let show: ActionItem   // porta al suo gruppo di giocatori («ls2»)
+        }
+        public let type: String        // O · D · vuoto = da scegliere
+        public let slots: [Slot]
+        public let names: [String]
+        public let groups: [Group]
+        public var full: Bool { slots.allSatisfy { $0.n == $0.of } }
+    }
     public struct Setup: Decodable, Equatable {
         public let number: Int
         public let played: Int?
@@ -534,6 +577,7 @@ public struct LiveModel: Decodable, Equatable {
         public let quick: [ActionItem]
         public let mixed: [Block]
         public let sections: [LineSection]
+        public let guide: Guide
         public let start: ActionItem
     }
     public struct PointEvent: Decodable, Equatable {
@@ -555,6 +599,7 @@ public struct LiveModel: Decodable, Equatable {
         public let type: String
         public let possession: String  // pull | us | them
         public let turnovers: Int
+        public let hint: String         // che cosa si può segnare adesso
         public let advanced: Bool
         public let panel: [Block]
         public let zone: String

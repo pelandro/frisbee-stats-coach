@@ -91,5 +91,5 @@ td.pname{cursor:pointer;color:var(--ac);font-weight:700}
 .legend{border-radius:var(--r-s);padding:10px 12px;margin:-4px 0 12px;font-size:var(--fs-note);line-height:1.6}
 .hdb{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:0;font-weight:700}
 textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
-table.cmp td b{color:var(--ac)}
+table.cmp td .bst{color:var(--ac)}
 .gl{background:rgba(25,133,92,.2)}.bf{background:var(--winF);color:#fff}.ls{background:rgba(214,51,35,.16)}.bs2{background:var(--losF);color:#fff}

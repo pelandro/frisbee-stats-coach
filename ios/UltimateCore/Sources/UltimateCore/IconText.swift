@@ -21,7 +21,7 @@ public enum IconText {
         "map": "map.fill", "flame": "flame.fill", "globe": "globe", "trophy": "trophy.fill", "plus": "plus", "play": "play.fill",
         "first": "backward.end.fill", "back": "backward.fill", "next": "forward.fill", "last": "forward.end.fill", "swap": "arrow.left.arrow.right",
         "rotate": "rotate.right", "move": "arrow.up.and.down.and.arrow.left.and.right", "aim": "scope", "left": "arrow.left", "right": "arrow.right",
-        "arrowup": "arrow.up", "arrowdown": "arrow.down", "scale": "scalemass.fill", "beach": "beach.umbrella.fill", "court": "building.columns.fill"
+        "arrowup": "arrow.up", "arrowdown": "arrow.down", "scale": "scalemass.fill", "beach": "beach.umbrella.fill", "court": "building.columns.fill", "photo": "photo.fill"
     ]
 
     private static let emoji: [Character: String] = [
@@ -30,7 +30,7 @@ public enum IconText {
         "🌱": "leaf", "🏖": "beach", "⏸": "pause", "🔄": "sync", "🔢": "hash", "✕": "x", "✓": "check", "ⓘ": "info", "👥": "people", "☁": "cloud",
         "⚠": "warn", "⚡": "bolt", "✨": "spark", "⏱": "timer", "🔷": "zone", "🕘": "hist", "📍": "pin", "💨": "wind", "👤": "person",
         "🌐": "globe", "🗺": "map", "🔥": "flame", "＋": "plus", "▶": "play", "⏵": "play", "⏮": "first", "◀": "back", "⏭": "last",
-        "⇄": "swap", "⟳": "rotate", "✥": "move", "⌖": "aim", "⬅": "left", "➡": "right", "⚖": "scale", "⏳": "timer"
+        "⇄": "swap", "⟳": "rotate", "✥": "move", "⌖": "aim", "⬅": "left", "➡": "right", "⚖": "scale", "🖼": "photo", "⏳": "timer"
     ]
 
     private static func icon(_ character: Character) -> String? {

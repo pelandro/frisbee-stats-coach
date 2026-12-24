@@ -24,12 +24,22 @@ func iconText(_ string: String, tint: Color? = nil) -> Text {
         case .text(let text): out = out + Text(verbatim: text.replacingOccurrences(of: " · ", with: "\u{00A0}· "))
         case .symbol(let name):
             var symbol = Text(Image(systemName: name))
-            if let tint { symbol = symbol.foregroundColor(tint) }
+            if let tint { symbol = symbol.foregroundColor(meaning(of: name) ?? tint) }
             out = out + symbol
             if index < pieces.count - 1 { out = out + Text(verbatim: "\u{00A0}\u{202F}") }
         }
     }
     return out
+}
+
+/// I simboli con un significato hanno sempre il loro colore: turnover arancio, difesa blu, meta subita rosso.
+private func meaning(of symbol: String) -> Color? {
+    switch symbol {
+    case "arrow.clockwise": return Palette.to
+    case "shield.fill": return Palette.df
+    case "xmark.circle.fill": return Palette.loss
+    default: return nil
+    }
 }
 
 /// Testo con pezzi in grassetto o colorati.
@@ -45,8 +55,11 @@ func runsText(_ runs: [TextRun], size: CGFloat) -> Text {
 enum Tone {
     static func color(_ name: String?) -> Color? {
         switch name {
-        case "win", "up": return Palette.win
-        case "loss", "down": return Palette.loss
+        case "win": return Palette.win
+        case "loss": return Palette.loss
+        case "ok": return Palette.ac
+        case "to": return Palette.to
+        case "df": return Palette.df
         case "live": return Palette.live
         case "mu": return Palette.mu
         case let series? where series.hasPrefix("dv-") || series.hasPrefix("ch-"): return Color.drawing(series)
@@ -119,6 +132,7 @@ struct ActionButton: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.fieldHighContrast) private var highContrast
     @Environment(\.depth) private var depth
+    @Environment(\.inSheet) private var inSheet
     @ScaledMetric(relativeTo: .body) private var unit: CGFloat = 1
     let item: ActionItem
     var look: Look = .automatic
@@ -159,12 +173,12 @@ struct ActionButton: View {
                 title(17, .semibold, tint: strong ? nil : item.destructive == true ? nil : Palette.ac)
             }
             .padding(.horizontal, 18).padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: 54 * min(unit, 1.3) + extra)
+            .frame(maxWidth: .infinity, minHeight: Metric.main * min(unit, 1.3) + extra)
             .modifier(Paint(item: item, shape: Capsule(), depth: depth))
         case .pill:
             title(15.5, .semibold, tint: strong || item.destructive == true ? nil : Palette.ac)
                 .padding(.horizontal, 14).padding(.vertical, 8)
-                .frame(maxWidth: .infinity, minHeight: 46 * min(unit, 1.3) + extra)
+                .frame(maxWidth: .infinity, minHeight: Metric.regular * min(unit, 1.3) + extra)
                 .modifier(Paint(item: item, shape: Capsule(), depth: depth))
         case .chip:
             HStack(spacing: 7) {
@@ -172,12 +186,12 @@ struct ActionButton: View {
                 title(15, item.isOn ? .semibold : .medium)
             }
             .padding(.horizontal, 15).padding(.vertical, 8)
-            .frame(minHeight: 42 * min(unit, 1.3) + extra)
+            .frame(minHeight: Metric.small * min(unit, 1.3) + extra)
             .modifier(Paint(item: item, shape: Capsule(), depth: depth))
         case .small:
             title(14.5, .semibold, tint: strong ? nil : Palette.ac)
                 .padding(.horizontal, 16).padding(.vertical, 8)
-                .frame(minHeight: 40 * min(unit, 1.3) + extra)
+                .frame(minHeight: Metric.small * min(unit, 1.3) + extra)
                 .modifier(Paint(item: item, shape: Capsule(), depth: depth))
         case .tile:
             HStack(spacing: 8) {
@@ -185,8 +199,8 @@ struct ActionButton: View {
                 title(15.5, .semibold)
             }
             .padding(.horizontal, 8).padding(.vertical, 8)
-            .frame(maxWidth: .infinity, minHeight: 50 * min(unit, 1.3) + extra)
-            .modifier(Paint(item: item, shape: RoundedRectangle(cornerRadius: 15, style: .continuous), depth: depth))
+            .frame(maxWidth: .infinity, minHeight: (inSheet ? Metric.main : Metric.regular) * min(unit, 1.3) + extra)   // nei fogli si sceglie in fretta: più alti
+            .modifier(Paint(item: item, shape: Capsule(), depth: depth))
         case .tool:
             VStack(spacing: 6) {
                 let parts = IconText.split(item.label)
@@ -196,12 +210,12 @@ struct ActionButton: View {
             }
             .padding(.horizontal, 4).padding(.vertical, 9)
             .frame(maxWidth: .infinity, minHeight: 66, maxHeight: .infinity)
-            .modifier(Paint(item: item, shape: RoundedRectangle(cornerRadius: 15, style: .continuous), depth: depth))
+            .modifier(Paint(item: item, shape: RoundedRectangle(cornerRadius: Metric.tile, style: .continuous), depth: depth))
         case .link:
             title(15.5, .semibold, tint: item.destructive == true ? nil : Palette.ac)
                 .foregroundColor(item.destructive == true ? Palette.loss : Palette.ac)
                 .padding(.vertical, 8).padding(.horizontal, 4)
-                .frame(minHeight: 40)
+                .frame(minHeight: Metric.small)
         }
     }
 
@@ -271,7 +285,7 @@ struct SegmentedBar: View {
     @Environment(\.depth) private var depth
     let items: [ActionItem]
     var floating = false
-    var height: CGFloat = 44
+    var height = Metric.regular
     var fits = false
 
     var body: some View {
@@ -351,8 +365,49 @@ struct StepperRow: View {
 
     private func key(_ item: ActionItem, _ symbol: String) -> some View {
         ItemButton(item: item) {
-            Image(systemName: symbol).font(.system(size: 15, weight: .bold)).foregroundColor(Palette.ac).frame(width: 46, height: 44)
+            Image(systemName: symbol).font(.system(size: 15, weight: .bold)).foregroundColor(Palette.ac).frame(width: 48, height: Metric.regular)
         }
+    }
+}
+
+// MARK: scorrere di lato
+
+/// Una riga che scorre di lato e lo fa vedere: finché a destra c'è altro, il bordo sfuma e compare una freccia.
+struct SideScroll<Content: View>: View {
+    @State private var content: CGRect = .zero
+    @State private var width: CGFloat = 0
+    @ViewBuilder let row: () -> Content
+
+    private var more: Bool { width > 0 && content.width > 0 && content.maxX > width + 12 }
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            row().background(GeometryReader { Color.clear.preference(key: SpanKey.self, value: $0.frame(in: .named("lato"))) })
+        }
+        .coordinateSpace(name: "lato")
+        .onPreferenceChange(SpanKey.self) { content = $0 }
+        .background(GeometryReader { space in
+            Color.clear.onAppear { width = space.size.width }.onChange(of: space.size.width) { width = $0 }
+        })
+        .mask {
+            HStack(spacing: 0) {
+                Color.black
+                LinearGradient(colors: [.black, .black.opacity(more ? 0.05 : 1)], startPoint: .leading, endPoint: .trailing).frame(width: 40)
+            }
+        }
+        .overlay(alignment: .trailing) {
+            if more {
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .heavy)).foregroundColor(Palette.ac)
+                    .frame(width: 24, height: 24).background(Palette.fill, in: Circle())
+                    .padding(.trailing, 2)
+                    .allowsHitTesting(false).accessibilityHidden(true)
+            }
+        }
+    }
+
+    private struct SpanKey: PreferenceKey {
+        static var defaultValue: CGRect { .zero }
+        static func reduce(value: inout CGRect, nextValue: () -> CGRect) { let next = nextValue(); if next != .zero { value = next } }
     }
 }
 

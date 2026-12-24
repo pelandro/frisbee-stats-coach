@@ -40,6 +40,16 @@ export function lineState(g){const need=needN(g),have=g.sel.length,missing=Math.
  const lineOk=have===need&&mx.ok,type=selType(g),cap=score(g).some(x=>x>=(g.cap||15));
  if(lineOk&&!type&&!cap)items.push('scegli se si inizia in attacco o in difesa');
  return{need,have,missing,lineOk,ready:lineOk&&!!type&&!cap,items}}
+/* che cosa fare adesso per poter iniziare la meta, detto come un'azione («Scegli ancora 1 uomo e 2 donne»). '' = si può iniziare. È la scritta del tasto «Inizia meta» finché è spento */
+export function startWhy(g){const need=needN(g),have=g.sel.length,mx=mxOk(g),c=mx.c&&!mx.c.x?mx.c:null,q=(n,a,b)=>n+' '+(n===1?a:b);
+ if(score(g).some(x=>x>=(g.cap||15)))return 'Punteggio massimo raggiunto';
+ if(isMx(g)&&!mx.ok&&!mx.c)return 'Scegli la maggioranza di questa meta';
+ if(c){const L=[[mx.wm-c.m,'uomo','uomini'],[mx.wf-c.f,'donna','donne']],f=s=>L.filter(x=>x[0]*s>0).map(x=>q(Math.abs(x[0]),x[1],x[2])).join(' e '),add=f(1),rem=f(-1);
+  if(rem)return 'Togli '+rem+(add?', scegli '+add:'');
+  if(add)return 'Scegli ancora '+add}
+ if(have!==need)return have<need?'Scegli ancora '+q(need-have,'giocatore','giocatori'):'Togli '+q(have-need,'giocatore','giocatori');
+ if(!mx.ok)return 'Giocatori senza genere: impostalo in Squadra';
+ return selType(g)?'':'Scegli se si inizia in attacco o in difesa'}
 /* tra i presenti si può formare una linea Mixed valida? n = giocatori in campo; gens = i generi dei presenti ('M', 'F' o altro = senza genere) */
 export function mixFeasible(n,gens){let m=0,f=0,x=0;gens.forEach(q=>{if(q==='M')m++;else if(q==='F')f++;else x++});const b=Math.ceil(n/2),sm=n-b;
  return{m,f,x,b,sm,ok:(m>=b&&f>=sm)||(m>=sm&&f>=b)}}

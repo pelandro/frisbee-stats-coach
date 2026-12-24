@@ -24,6 +24,9 @@ enum Palette {
     static let sel = color("#121318", "#f3f4f7", high: ("#000000", "#ffffff"))
     static let selInk = color("#ffffff", "#0b0c10")
 
+    /// gli avversari avanti nel punteggio (sul tabellone scuro)
+    static let coral = Color(uiColor: UIColor(hex: "#ff9d92"))
+
     static let turnover = Color(uiColor: UIColor(hex: "#ff8a1f"))
     static let turnoverInk = Color(uiColor: UIColor(hex: "#2a1300"))
     static let defence = color("#1f4fff", "#2f5bff")
@@ -63,6 +66,16 @@ enum Palette {
             return traits.userInterfaceStyle == .dark ? pair.1 : pair.0
         })
     }
+}
+
+/// Tre altezze per tutti i tasti, sempre a capsula: le azioni della partita e il tasto principale di una pagina,
+/// i tasti normali, le scelte brevi. Solo le caselle con un disegno o più righe sono rettangoli.
+enum Metric {
+    static let main: CGFloat = 56
+    static let regular: CGFloat = 46
+    static let small: CGFloat = 40
+    /// il raggio delle caselle (numeri, giocatori, strumenti)
+    static let tile: CGFloat = 16
 }
 
 extension Color {

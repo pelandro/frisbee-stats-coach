@@ -1,6 +1,7 @@
 /* ---- Registrazione avanzata: schede di analisi (heat map, play-by-play, confronto, esportazione) dentro la vista «Avanzate» ----
    Solo disegno: i numeri vengono da 27b e 27d. Ogni scheda si apre con il tasto di sempre (OPEN) e compare solo se c'è almeno un possesso tracciato; le partite semplici non cambiano.
    Le tre cose che non si fanno apposta: nessun indice composto, nessun valore senza il suo campione, nessuna posizione inventata (un evento senza posizione non è sulla mappa e il totale lo dice). */
+import {bestOf, bst} from './27-statistiche-avanzate.js';
 import {S, UI} from './00a-stato.js';
 import {dec, esc} from './01-util.js';
 import {KL, nm, nPl} from './05-helper-partita.js';
@@ -192,13 +193,13 @@ export function anPlayerRadar(id, b) {
   const nd = axes.filter(a => a.mine == null); axes.forEach((a, i) => { if (a.mine == null) { const q = pt(i, 0.3); s += `<text class="rnd rk0" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}">n.d.</text>`; } });
   const mm = every.find(r => r.id === id) || {pt: 0}, tog = canRole ? `<div class="row segc mb6"><button data-a="an_rr" data-v="0" class="${byRole ? '' : 'on'}">Tutti i compagni</button><button data-a="an_rr" data-v="1" class="${byRole ? 'on' : ''}" aria-pressed="${!!(byRole)}">Solo ${RN[mine0] || mine0}</button></div>` : '';
   const fmtv = (r, v) => v == null ? '–' : r.kind === 'pct' ? aPc(v) : r.kind === 'avg' ? dec(v, 1) + ' m' : dec(v, 2);
-  const tr = axes.map(a => `<tr><td>${RLB[a.r.k]}</td><td><b>${fmtv(a.r, a.mine)}</b></td><td class="mu">${fmtv(a.r, a.avg)}</td><td class="mu">${a.rank == null ? '–' : a.rank + '° su ' + a.n}</td></tr>`).join('');
+  const tr = axes.map(a => `<tr><td>${RLB[a.r.k]}</td><td>${bestOf(a.mine, a.avg, a.r.k === 'to' ? -1 : 1) === 0 ? bst(fmtv(a.r, a.mine)) : `<b>${fmtv(a.r, a.mine)}</b>`}</td><td class="mu">${fmtv(a.r, a.avg)}</td><td class="mu">${a.rank == null ? '–' : a.rank + '° su ' + a.n}</td></tr>`).join('');
   const where = b.gm ? 'nelle partite incluse' : 'in questa partita';
   const notes = (nd.length ? `<div class="mu fs13 mt4">n.d. = dato non disponibile (non è zero): ${nd.map(a => RLB[a.r.k].replace(/ \(.*\)/, '')).join(', ')}.</div>` : '') + (mm.pt < ANLOW ? `<div class="mu fs13 mt4">Pochi dati: ${mm.pt} ${mm.pt === 1 ? 'meta' : 'mete'} (meno di ${ANLOW}); i valori per meta possono cambiare molto.</div>` : '');
   return `<h2>Rispetto ai compagni</h2><div class="card">${tog}<div class="mu fs13 mb6">Il giocatore (pieno) e la media dei compagni${byRole ? ' dello stesso ruolo (' + (RN[mine0] || mine0) + ')' : ''} (tratteggio) ${where}, su ${nPl(rows.length,'giocatore','giocatori')} con almeno una meta. Ogni asse va da 0 al valore più alto dei compagni.${axes.some(a => a.r.k === 'to') ? ' Sul turnover (quelli fatti dal giocatore) meno è meglio.' : ''}</div>
   <svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar del giocatore rispetto ai compagni ${where}">${s}</svg>
   <div class="mu fs13 tc"><span class="rk0">■</span> ${esc(nm(id))} · <span class="rka">┄</span> media dei compagni</div>
-  <div class="wrap mt6"><table class="cmp rdt"><tr><th></th><th>Valore</th><th>Compagni</th><th>Posto</th></tr>${tr}</table></div>${notes}</div>`;
+  <div class="wrap mt6"><table class="cmp rdt"><tr><th></th><th>Valore</th><th>Compagni</th><th>Posto</th></tr>${tr}</table></div><div class="mu fs12 mt6">In verde dove fa meglio della media dei compagni.</div>${notes}</div>`;
 }
 
 /* ---- esportazioni: un file per tocco (il foglio di condivisione di iPhone vuole il gesto dell'utente) ---- */

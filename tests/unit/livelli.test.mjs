@@ -115,7 +115,7 @@ test('Riepilogo: «Cosa è cambiato» confronta i due half con i valori, i denom
   const P = [pt('O', [E.goal('a', 'b', 'n')]), pt('O', [E.goal('a', 'b', 'n')]), pt('D', [E.pull('a'), E.goal('b', 'a', 'n')]), pt('D', [E.pull('a'), E.them()]),
     pt('O', [E.to('a', 'l', 'c'), E.them()]), pt('O', [E.goal('a', 'b', 'n')]), pt('D', [E.pull('a'), E.them()]), pt('D', [E.pull('a'), E.them()])];
   const t = txt(page('r', G({ half: 4 }, P)));
-  assert.match(t, /Cosa è cambiato Break ▼ −50 punti 1° half 50% 1 su 2 → 2° half 0% 0 su 2 Turnover per meta ▲ \+0,25 1° half 0,00 0 in 4 mete → 2° half 0,25 1 in 4 mete Hold ▼ −50 punti 1° half 100% 2 su 2 → 2° half 50% 1 su 2/);
+  assert.match(t, /Cosa è cambiato Break ▼ −50 punti · peggio 1° half 50% 1 su 2 → 2° half 0% 0 su 2 Turnover per meta ▲ \+0,25 · peggio 1° half 0,00 0 in 4 mete → 2° half 0,25 1 in 4 mete Hold ▼ −50 punti · peggio 1° half 100% 2 su 2 → 2° half 50% 1 su 2/);
   assert.match(t, /1° half: 4 mete · 2° half: 4 mete/);
   // senza half, o con un periodo vuoto, la scheda non c'è; col filtro di periodo nemmeno
   assert.doesNotMatch(txt(page('r', G())), /Cosa è cambiato/);
@@ -126,7 +126,7 @@ test('Riepilogo generale: «Cosa è cambiato» confronta l\'ultima partita con q
   const g1 = G(), g2 = Object.assign(G({}, Array.from({ length: 6 }, () => pt('O', [E.goal('a', 'b', 'n')]))), { id: 'g2', name: 'vs Milano' });
   app.setS({ roster: ros, games: [g1, g2], events: [], teams: [], gid: null, tab: 'all' }); app.ev("UI.PER='all';UI.CTX='all';UI.LV='r';S.exc=[]");
   const t = txt(app.ev('allHtml()'));
-  assert.match(t, /Cosa è cambiato Turnover per meta ▼ −0,57 Partita prima 0,57 4 in 7 mete → Ultima partita 0,00 0 in 6 mete Hold ▲ \+25 punti Partita prima 75% 3 su 4 → Ultima partita 100% 6 su 6/); assert.match(t, /Partita prima: 7 mete · Ultima partita: 6 mete/);
+  assert.match(t, /Cosa è cambiato Turnover per meta ▼ −0,57 · meglio Partita prima 0,57 4 in 7 mete → Ultima partita 0,00 0 in 6 mete Hold ▲ \+25 punti · meglio Partita prima 75% 3 su 4 → Ultima partita 100% 6 su 6/); assert.match(t, /Partita prima: 7 mete · Ultima partita: 6 mete/);
   app.ev("UI.LV='r'");
 });
 

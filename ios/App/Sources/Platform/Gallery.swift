@@ -24,6 +24,9 @@ final class Gallery {
         if let data = try? Data(contentsOf: folder.appendingPathComponent("immagine.dati")), let png = StaffCardView.png(from: data) {
             try? png.write(to: folder.appendingPathComponent("immagine.png"))
         }
+        let boards = ImageRenderer(content: BoardSamples())
+        boards.scale = 2
+        try? boards.uiImage?.pngData()?.write(to: folder.appendingPathComponent("blocco-schermo.png"))
         UIView.setAnimationsEnabled(false)
         Task { @MainActor in
             while true {
@@ -49,6 +52,8 @@ final class Gallery {
             scroll?.setContentOffset(CGPoint(x: 0, y: -(scroll?.adjustedContentInset.top ?? 0)), animated: false)
         }
         if page == 0, pages == 0, name.hasPrefix("meta-") || name.hasPrefix("linea-"), UIDevice.current.userInterfaceIdiom == .pad { await landscape(name, dark: dark) }
+        // l'iPhone si gira davvero: ogni schermata, una volta (con il tema scuro)
+        if page == 0, pages == 0, dark, UIDevice.current.userInterfaceIdiom == .phone { await turn(name) }
         if pages == 0, let scroll {
             let visible = scroll.bounds.height - scroll.adjustedContentInset.top - scroll.adjustedContentInset.bottom
             let step = max(200, visible - 40)
@@ -76,6 +81,21 @@ final class Gallery {
         try? png.write(to: folder.appendingPathComponent("lato-\(dark ? "scuro" : "chiaro")-\(name).png"))
     }
 
+    private func turn(_ name: String) async {
+        guard let window, let scene = window.windowScene else { return }
+        func rotate(_ mask: UIInterfaceOrientationMask, wide: Bool) async {
+            scene.requestGeometryUpdate(.iOS(interfaceOrientations: mask)) { _ in }
+            for _ in 0..<25 where (window.bounds.width > window.bounds.height) != wide { try? await Task.sleep(nanoseconds: 100_000_000) }
+            try? await Task.sleep(nanoseconds: 450_000_000)
+        }
+        await rotate(.landscapeRight, wide: true)
+        if window.bounds.width > window.bounds.height {
+            let png = UIGraphicsImageRenderer(bounds: window.bounds).pngData { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) }
+            try? png.write(to: folder.appendingPathComponent("lato-scuro-\(name).png"))
+        }
+        await rotate(.portrait, wide: false)
+    }
+
     private var window: UIWindow? {
         UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.windows.first }.first
     }
@@ -92,6 +112,48 @@ final class Gallery {
             queue += view.subviews
         }
         return best
+    }
+}
+
+/// Il blocco schermo e la Dynamic Island in quattro momenti della partita (dati inventati), come li disegna il widget.
+private struct BoardSamples: View {
+    private static func sample(_ us: Int, _ them: Int, _ status: String, _ possession: String, _ side: String, attack: Bool?, last: String?, timeout: Bool = false) -> LiveScore {
+        LiveScore(name: "vs Tramonto · Semifinale", us: us, them: them, status: status, possession: possession, side: side, attack: attack, cap: 15,
+                  startedAt: Date().addingTimeInterval(-2538), timeoutEnd: timeout ? Date().addingTimeInterval(62) : nil, last: last)
+    }
+    private let samples = [
+        sample(8, 6, "Meta 15 · Attacco", "Disco nostro", "us", attack: true, last: "Goal #5, assist #12"),
+        sample(8, 9, "Meta 18 · Difesa", "Disco avversario", "them", attack: false, last: "Meta subita"),
+        sample(13, 12, "Meta 26", "Scegli la linea", "line", attack: nil, last: "Goal #21, assist #7", timeout: true),
+        sample(0, 0, "Meta 1 · Attacco", "Pull", "pull", attack: true, last: nil)
+    ]
+
+    var body: some View {
+        VStack(spacing: 16) {
+            ForEach(Array(samples.enumerated()), id: \.offset) { _, score in
+                LockScreenBoard(score: score).frame(width: 370).clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                HStack(spacing: 0) {
+                    IslandSide(score: score, ours: true).frame(width: 62)
+                    Color.black.frame(width: 126)
+                    IslandSide(score: score, ours: false).frame(width: 62)
+                }
+                .frame(height: 37).background(Color.black, in: Capsule())
+                VStack(spacing: 0) {
+                    HStack {
+                        BoardTeam(score: score, ours: true, size: 34)
+                        Spacer()
+                        VStack(spacing: 3) { BoardStatus(score: score, size: 13); if let start = score.startedAt { BoardClock(start: start, size: 13) } }
+                        Spacer()
+                        BoardTeam(score: score, ours: false, size: 34)
+                    }
+                    IslandBottom(score: score)
+                }
+                .padding(20).frame(width: 370).background(Color.black, in: RoundedRectangle(cornerRadius: 42, style: .continuous))
+            }
+        }
+        .foregroundColor(.white)
+        .padding(20)
+        .background(Color(white: 0.45))
     }
 }
 #endif
