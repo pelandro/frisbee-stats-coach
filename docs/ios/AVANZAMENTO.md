@@ -1,6 +1,6 @@
 # App iOS · Avanzamento
 
-La **nuova grafica** è unita in `main`. Su TestFlight c’è ancora la versione del 23 dicembre 2026, con la grafica precedente.
+La **nuova grafica** è unita in `main`. I **28 punti della revisione** sono sul ramo di lavoro, non uniti. Su TestFlight c’è ancora la versione del 23 dicembre 2026, con la grafica precedente.
 
 ## Stato
 | Fase | Stato |
@@ -21,7 +21,7 @@ La **nuova grafica** è unita in `main`. Su TestFlight c’è ancora la versione
 | `ios/engine`: `npm run test:parity` (contro la PWA in Chromium) | 16 identici, 0 diversi, 6 non rigiocabili |
 | `ios/UltimateCore`: `swift test` | 24 prove: 23 superate, 1 saltata (Linux) |
 | Xcode 27: compilazione Release e per il simulatore | superate |
-| Foto di ogni schermata (Xcode 26, iOS 26) | 508 foto, nessuna schermata senza risposta |
+| Foto di ogni schermata (Xcode 26, iOS 26) | 58 stati su iPhone e iPad, chiari e scuri, più iPad in orizzontale e immagine per la chat: nessuna schermata senza risposta |
 
 ### Difetto trovato con il simulatore e corretto
 All'avvio l'app chiedeva al servizio notifiche di iOS, sul filo principale, di togliere il promemoria: se il servizio non rispondeva, l'app restava congelata. Ora la chiamata passa da una coda separata e a promemoria spento non si fa.
