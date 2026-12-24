@@ -67,8 +67,10 @@
 </div>
 <div class="card nxt">
 <div class="pch">
-<h2 class="nxh">Meta 2 · 🛡 Difesa</h2>
-<span class="pill " aria-label="0 giocatori scelti su 3">0/3</span>
+<h2 class="nxh">Meta 2 · <svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
+</path>
+</svg>Difesa</h2>
 </div>
 <div class="mu fs13">Avete segnato: il disco resta a terra, lo raccoglie l’avversario</div>
 <div class="row nxr">
@@ -96,7 +98,7 @@
 </path>
 </svg>Stessa linea della meta 1</button>
 </div>
-<div class="mu lb lnt">Linea difesa · consigliata</div>
+<div class="mu lb lnt kD" id="ls0">Linea difesa · consigliata</div>
 <div class="grid lng">
 <button data-a="tog" data-v="p7" class="ptile" aria-pressed="false" aria-label="Giulia, numero 7, Handler, 0 mete, 0 su 1 meta">
 <b>Giulia</b>
@@ -127,7 +129,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Linea attacco</div>
+<div class="mu lb lnt kO" id="ls1">Linea attacco</div>
 <div class="grid lng">
 <button data-a="tog" data-v="p1" class="ptile" aria-pressed="false" aria-label="Anna, numero 1, Handler, ultima meta, 1 su 1 meta">
 <b>Anna</b>
@@ -203,7 +205,35 @@
 </div>
 </div>
 </div>
-<button data-a="start" class="big pri stick off" aria-disabled="true" aria-description="Servono 3 giocatori (0/3)" data-why="Servono 3 giocatori (0/3)">Servono 3 giocatori (0/3)</button>
+<div class="stick gdw">
+<div class="gd">
+<div class="gdt" role="group" aria-label="Linea: 0 su 3">
+<span class="pill gdy D">
+<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
+</path>
+</svg>Difesa</span>
+<span class="gds">
+<i class="gdd">
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+</i>
+<b>0/3</b>
+</span>
+</div>
+<div class="gdg" role="group" aria-label="Vai a una linea">
+<button class="kD" data-a="go" data-v="ls0" aria-label="Vai a Difesa: 0 scelti su 4">Difesa <b>0</b>
+</button>
+<button class="kO" data-a="go" data-v="ls1" aria-label="Vai a Attacco: 0 scelti su 4">Attacco <b>0</b>
+</button>
+</div>
+</div>
+<button data-a="start" class="big pri off" aria-disabled="true" aria-description="Scegli ancora 3 giocatori" data-why="Scegli ancora 3 giocatori">Scegli ancora 3 giocatori</button>
+</div>
 <button class="big mt8" data-a="ed" data-i="0">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M16.5 3.5l4 4L8 20H4v-4z">
@@ -221,7 +251,7 @@
 <span class="rtag">BREAK</span>
 </div>
 <div class="mu">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>Difesa · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -242,7 +272,7 @@
 </path>
 </svg>Pull: #1 Anna (dentro)</div>
 <div>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>#3 Carla – difesa normale</div>

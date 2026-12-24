@@ -30,7 +30,7 @@ private struct TileView: View {
     var tint: Color? = nil
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: Metric.tile, style: .continuous)
         VStack(alignment: .leading, spacing: mini ? 2 : 4) {
             iconText(tile.label, tint: Palette.ac).font(.jakarta(13, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
                 .fixedSize(horizontal: false, vertical: true)
@@ -43,13 +43,23 @@ private struct TileView: View {
         .padding(.horizontal, 14).padding(.vertical, mini ? 11 : 14)
         .padding(.leading, mini ? 3 : 0)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(tint.map { $0.opacity(0.13) } ?? (tile.on == true ? Palette.acFill.opacity(0.14) : Palette.card2), in: shape)
+        .background(ground, in: shape)
         .overlay(alignment: .leading) { if mini { Rectangle().fill(Tone.color(tile.kind) ?? Palette.sep).frame(width: 3) } }
         .clipShape(shape)
-        .overlay(shape.strokeBorder(highContrast ? Palette.sep : tint?.opacity(0.5) ?? (tile.on == true ? Palette.ac.opacity(0.6) : Palette.edge), lineWidth: 1))
+        .overlay(shape.strokeBorder(border, lineWidth: 1))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(IconText.spoken(tile.label))
         .accessibilityValue([tile.value, tile.sub.map(IconText.spoken) ?? ""].filter { !$0.isEmpty }.joined(separator: ", "))
+    }
+
+    private var ground: Color {
+        if let tint { return tint.opacity(0.13) }
+        return tile.on == true ? Palette.acFill.opacity(0.14) : Palette.card2
+    }
+    private var border: Color {
+        if highContrast { return Palette.sep }
+        if let tint { return tint.opacity(0.5) }
+        return tile.on == true ? Palette.ac.opacity(0.6) : Palette.edge
     }
 }
 

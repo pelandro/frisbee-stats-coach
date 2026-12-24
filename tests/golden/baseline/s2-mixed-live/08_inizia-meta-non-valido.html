@@ -66,7 +66,7 @@
 </path>
 </svg>Attacco</button>
 <button data-a="typ" data-v="D" aria-pressed="true" class="on">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>Difesa</button>
@@ -84,7 +84,7 @@
 </div>
 <p class="red mt8 fs14">Scegli quale maggioranza gioca questa meta</p>
 </div>
-<div class="mu lb lnt">Difesa uomini · consigliata</div>
+<div class="mu lb lnt kD" id="ls0">Difesa uomini · consigliata</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000669" class="ptile" aria-pressed="false" aria-label="Dario, numero 4, Handler">
 <b>Dario</b>
@@ -101,7 +101,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Difesa donne · consigliata</div>
+<div class="mu lb lnt kD" id="ls1">Difesa donne · consigliata</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000272" class="ptile" aria-pressed="false" aria-label="Giulia, numero 7, Handler">
 <b>Giulia</b>
@@ -118,7 +118,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Attacco uomini</div>
+<div class="mu lb lnt kO" id="ls2">Attacco uomini</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000526" class="ptile" aria-pressed="false" aria-label="Fabio, numero 6, Cutter">
 <b>Fabio</b>
@@ -136,7 +136,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Attacco donne</div>
+<div class="mu lb lnt kO" id="ls3">Attacco donne</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000600" class="ptile" aria-pressed="false" aria-label="Anna, numero 1, Handler">
 <b>Anna</b>
@@ -153,7 +153,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Senza linea donne</div>
+<div class="mu lb lnt kN" id="ls4">Senza linea donne</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000174" class="ptile" aria-pressed="false" aria-label="Elena, numero 5">
 <b>Elena</b>
@@ -198,7 +198,45 @@
 </div>
 </div>
 </div>
-<button data-a="start" class="big pri stick off" aria-disabled="true" aria-description="Servono 7 giocatori (0/7)" data-why="Servono 7 giocatori (0/7)">Servono 7 giocatori (0/7)</button>
+<div class="stick gdw">
+<div class="gd">
+<div class="gdt" role="group" aria-label="Linea: 0 su 7">
+<span class="pill gdy D">
+<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
+</path>
+</svg>Difesa</span>
+<span class="gds">
+<i class="gdd">
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+</i>
+<b>0/7</b>
+</span>
+</div>
+<div class="gdg" role="group" aria-label="Vai a una linea">
+<button class="kD" data-a="go" data-v="ls0" aria-label="Vai a Difesa: 0 scelti su 4">Difesa <b>0</b>
+</button>
+<button class="kO" data-a="go" data-v="ls2" aria-label="Vai a Attacco: 0 scelti su 4">Attacco <b>0</b>
+</button>
+<button class="kN" data-a="go" data-v="ls4" aria-label="Vai a Senza linea: 0 scelti su 1">Senza linea <b>0</b>
+</button>
+</div>
+</div>
+<button data-a="start" class="big pri off" aria-disabled="true" aria-description="Scegli la maggioranza di questa meta" data-why="Scegli la maggioranza di questa meta">Scegli la maggioranza di questa meta</button>
+</div>
 <button data-a="endg" class="big mt16 endb off" aria-disabled="true" aria-description="Registra almeno una meta: senza mete non c’è un risultato" data-why="Registra almeno una meta: senza mete non c’è un risultato">Termina partita</button>
 [tabs]
 <div class="tb">
@@ -231,7 +269,7 @@
 
 [rep]
 
-[toast] Servono 7 giocatori (0/7)
+[toast] Scegli la maggioranza di questa meta
 [menu] 
 [body] 
 [html] 

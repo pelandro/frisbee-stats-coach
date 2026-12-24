@@ -407,14 +407,19 @@ private struct GuideView: View {
     }
 
     private var type: some View {
-        let known = !guide.type.isEmpty, attack = guide.type == "O"
-        return HStack(spacing: 5) {
-            Image(systemName: known ? attack ? "arrow.right" : "shield.fill" : "questionmark").font(.system(size: 11, weight: .heavy))
-            Text(known ? attack ? "Attacco" : "Difesa" : "Attacco o difesa?").font(.jakarta(13, .bold, relativeTo: .footnote))
+        let look: (symbol: String, text: String, fill: Color, ink: Color)
+        switch guide.type {
+        case "O": look = ("arrow.right", "Attacco", Palette.acFill, .white)
+        case "D": look = ("shield.fill", "Difesa", Palette.defence, .white)
+        default: look = ("questionmark", "Attacco o difesa?", Palette.turnover, Palette.turnoverInk)
         }
-        .foregroundColor(known ? .white : Palette.turnoverInk)
+        return HStack(spacing: 5) {
+            Image(systemName: look.symbol).font(.system(size: 11, weight: .heavy))
+            Text(look.text).font(.jakarta(13, .bold, relativeTo: .footnote))
+        }
+        .foregroundColor(look.ink)
         .padding(.horizontal, 11).frame(minHeight: 28)
-        .background(known ? attack ? Palette.acFill : Palette.defence : Palette.turnover, in: Capsule())
+        .background(look.fill, in: Capsule())
         .accessibilityElement(children: .combine)
     }
 
@@ -425,18 +430,29 @@ private struct GuideView: View {
             if slot.of <= 10 {
                 HStack(spacing: 3) {
                     ForEach(0..<max(slot.n, slot.of), id: \.self) { index in
-                        Circle().fill(index >= slot.of ? Palette.loss : index < slot.n ? Palette.ac : .clear)
-                            .overlay(Circle().strokeBorder(index < slot.n ? .clear : Palette.to, lineWidth: 1.5))
-                            .frame(width: 9, height: 9)
+                        dot(filled: index < slot.n, extra: index >= slot.of)
                     }
                 }
             }
             Text("\(slot.n)/\(slot.of)").font(.jakarta(14, .bold, relativeTo: .footnote)).monospacedDigit()
-                .foregroundColor(slot.n == slot.of ? Palette.ac : slot.n > slot.of ? Palette.loss : Palette.to)
+                .foregroundColor(countColor(slot))
         }
         .animation(.easeOut(duration: 0.18), value: slot.n)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(slot.label.isEmpty ? "Giocatori" : slot.label): \(slot.n) scelti su \(slot.of)")
+    }
+
+    @ViewBuilder private func dot(filled: Bool, extra: Bool) -> some View {
+        if filled {
+            Circle().fill(extra ? Palette.loss : Palette.ac).frame(width: 9, height: 9)
+        } else {
+            Circle().strokeBorder(Palette.to, lineWidth: 1.5).frame(width: 9, height: 9)
+        }
+    }
+
+    private func countColor(_ slot: LiveModel.Guide.Slot) -> Color {
+        if slot.n == slot.of { return Palette.ac }
+        return slot.n > slot.of ? Palette.loss : Palette.to
     }
 
     private func groupKey(_ group: LiveModel.Guide.Group) -> some View {
