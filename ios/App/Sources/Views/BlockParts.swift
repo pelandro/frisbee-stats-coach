@@ -10,7 +10,14 @@ struct TilesView: View {
     let tiles: TilesBlock
 
     var body: some View {
-        EvenGrid(items: tiles.items, columns: tiles.columns ?? (sizeClass == .regular ? 4 : 2)) { TileView(tile: $0, mini: tiles.style == "mini") }
+        EvenGrid(items: tiles.items, columns: tiles.columns ?? (sizeClass == .regular ? wide : 2)) { TileView(tile: $0, mini: tiles.style == "mini") }
+    }
+
+    /// Su iPad tre o quattro per riga: il numero che lascia meno caselle vuote.
+    private var wide: Int {
+        let count = tiles.items.count
+        if count <= 4 { return max(2, count) }
+        return (3 - count % 3) % 3 < (4 - count % 4) % 4 ? 3 : 4
     }
 }
 
@@ -111,6 +118,7 @@ struct TableView: View {
     @ScaledMetric(relativeTo: .subheadline) private var rowHeight: CGFloat = 46
     @ScaledMetric(relativeTo: .subheadline) private var headHeight: CGFloat = 38
     @ScaledMetric(relativeTo: .subheadline) private var unit: CGFloat = 1
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let table: TableBlock
 
     var body: some View {
@@ -171,23 +179,29 @@ struct TableView: View {
                     }
                 }
             }
-            .frame(maxWidth: 150, alignment: .leading)
+            .frame(maxWidth: sizeClass == .regular ? 260 : 150, alignment: .leading)
             .fixedSize(horizontal: true, vertical: false)
             Rectangle().fill(Palette.sep).frame(width: 0.75)
-            ScrollView(.horizontal, showsIndicators: false) {
-                Grid(alignment: .trailing, horizontalSpacing: 0, verticalSpacing: 0) {
-                    ForEach(Array(table.rows.enumerated()), id: \.offset) { _, row in
-                        GridRow {
-                            ForEach(Array(row.cells.dropFirst().enumerated()), id: \.offset) { _, cell in
-                                cellView(cell, head: row.head, first: false, action: nil)
-                                    .lineLimit(1).fixedSize()
-                                    .padding(.horizontal, 11)
-                                    .frame(maxWidth: .infinity, alignment: .trailing)
-                                    .frame(height: row.head ? headHeight : rowHeight)
-                                    .overlay(alignment: .bottom) { Separator() }
-                                    .gridCellColumns(cell.span ?? 1)
-                            }
-                        }
+            // se ci sta, la tabella occupa tutta la larghezza; altrimenti scorre di lato
+            ViewThatFits(in: .horizontal) {
+                values
+                ScrollView(.horizontal, showsIndicators: false) { values }
+            }
+        }
+    }
+
+    private var values: some View {
+        Grid(alignment: .trailing, horizontalSpacing: 0, verticalSpacing: 0) {
+            ForEach(Array(table.rows.enumerated()), id: \.offset) { _, row in
+                GridRow {
+                    ForEach(Array(row.cells.dropFirst().enumerated()), id: \.offset) { _, cell in
+                        cellView(cell, head: row.head, first: false, action: nil)
+                            .lineLimit(1).fixedSize()
+                            .padding(.horizontal, 11)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                            .frame(height: row.head ? headHeight : rowHeight)
+                            .overlay(alignment: .bottom) { Separator() }
+                            .gridCellColumns(cell.span ?? 1)
                     }
                 }
             }

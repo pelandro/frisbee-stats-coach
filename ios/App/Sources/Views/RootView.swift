@@ -87,6 +87,7 @@ private struct MainView: View {
 
 private struct ScreenView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let view: ViewSnapshot
 
     var body: some View {
@@ -101,8 +102,10 @@ private struct ScreenView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(PageBackground())
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(large ? .large : .inline)
+        // su iPad il titolo grande sta nella pagina, allineato al contenuto: quello di iOS resterebbe sul bordo dello schermo
+        .environment(\.pageTitle, large && sizeClass == .regular ? title : nil)
+        .navigationTitle(large && sizeClass == .regular ? "" : title)
+        .navigationBarTitleDisplayMode(large && sizeClass != .regular ? .large : .inline)
         .toolbar { bar }
         .modifier(EdgeSwipeBack(enabled: view.header != nil || view.back != nil, action: goBack))
     }
@@ -169,6 +172,7 @@ private struct DocumentView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 14) {
+                    PageTitle()
                     if let header = view.header { GameLine(header: header) }
                     if let notices = view.notices, !notices.isEmpty { BlocksView(blocks: notices) }
                     BlocksView(blocks: parts.body)
@@ -214,6 +218,19 @@ private struct DocumentView: View {
                 }
                 body.append(block)
             }
+        }
+    }
+}
+
+/// Il titolo grande della schermata, quando non è nella barra di iOS (iPad).
+struct PageTitle: View {
+    @Environment(\.pageTitle) private var title
+
+    var body: some View {
+        if let title, !title.isEmpty {
+            Text(title).font(.jakarta(34, .bold, relativeTo: .largeTitle)).kerning(-0.9).foregroundColor(Palette.tx)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
+                .accessibilityAddTraits(.isHeader)
         }
     }
 }

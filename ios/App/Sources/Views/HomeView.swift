@@ -11,6 +11,7 @@ struct HomeView: View {
         if sizeClass == .regular {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    PageTitle().padding(.bottom, -8)
                     top
                     events
                     if !home.games.isEmpty {

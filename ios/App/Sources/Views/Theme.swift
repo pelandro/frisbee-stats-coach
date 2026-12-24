@@ -139,6 +139,8 @@ private struct DepthKey: EnvironmentKey { static let defaultValue = 0 }
 private struct InSheetKey: EnvironmentKey { static let defaultValue = false }
 /// Porta la pagina a una sezione (le scorciatoie «Squadra · Giocatori · Linee…»).
 private struct JumpKey: EnvironmentKey { static let defaultValue: (String) -> Void = { _ in } }
+/// Il titolo che la pagina mostra da sé (iPad); nullo quando sta nella barra di iOS.
+private struct PageTitleKey: EnvironmentKey { static let defaultValue: String? = nil }
 
 extension EnvironmentValues {
     var fieldHighContrast: Bool {
@@ -156,6 +158,10 @@ extension EnvironmentValues {
     var inSheet: Bool {
         get { self[InSheetKey.self] }
         set { self[InSheetKey.self] = newValue }
+    }
+    var pageTitle: String? {
+        get { self[PageTitleKey.self] }
+        set { self[PageTitleKey.self] = newValue }
     }
     var jump: (String) -> Void {
         get { self[JumpKey.self] }
