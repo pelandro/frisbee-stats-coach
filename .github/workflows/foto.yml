@@ -19,7 +19,11 @@ jobs:
   foto:
     if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[foto]') }}
     runs-on: macos-26    # le foto non hanno bisogno di Xcode 27, e questi Mac si liberano prima; la compilazione ufficiale è in ios.yml
-    timeout-minutes: 45
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        tema: [scuro, chiaro]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -51,17 +55,17 @@ jobs:
           xcrun simctl bootstatus "$DEVICE" -b >/dev/null
       - name: Foto
         working-directory: ios
-        timeout-minutes: 22
+        timeout-minutes: 32
         run: |
           xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/UltimateStats.app
-          ./foto.sh "$DEVICE" /tmp/stati /tmp/foto scuro chiaro
+          ./foto.sh "$DEVICE" /tmp/stati /tmp/foto ${{ matrix.tema }}
       - name: Riduzione
         if: always()
         run: ls /tmp/foto/*.jpg | xargs -P 4 -n 20 sips -Z 1311 -s formatOptions 82 >/dev/null
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: foto
+          name: foto-${{ matrix.tema }}
           path: /tmp/foto
           retention-days: 3
       - name: Chiusura dei simulatori

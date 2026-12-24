@@ -52,7 +52,7 @@ final class Gallery {
                 try? await Task.sleep(nanoseconds: 250_000_000)
             }
         }
-        try? "\(done) \(max(1, pages))".write(to: folder.appendingPathComponent("fatto.txt"), atomically: true, encoding: .utf8)
+        try? "\(done) \(max(1, pages))\n".write(to: folder.appendingPathComponent("fatto.txt"), atomically: true, encoding: .utf8)
     }
 
     private var window: UIWindow? {
