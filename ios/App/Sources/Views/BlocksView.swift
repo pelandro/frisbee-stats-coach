@@ -357,11 +357,11 @@ struct FieldView: View {
         Group {
             switch field.kind {
             case "password":
-                SecureField(text: $text) { prompt }.textContentType(.password)
+                SecureField(text: $text, prompt: prompt) { Text(field.label) }.textContentType(.password)
             case "multiline":
-                TextField(text: $text, axis: .vertical) { prompt }.lineLimit(3...10)
+                TextField(text: $text, prompt: prompt, axis: .vertical) { Text(field.label) }.lineLimit(3...10)
             default:
-                TextField(text: $text) { prompt }
+                TextField(text: $text, prompt: prompt) { Text(field.label) }
                     .keyboardType(field.kind == "number" ? .numbersAndPunctuation : field.kind == "email" ? .emailAddress : .default)
                     .textInputAutocapitalization(field.kind == "email" ? .never : .sentences)
                     .autocorrectionDisabled()

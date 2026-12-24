@@ -112,14 +112,7 @@ struct TableView: View {
     let table: TableBlock
 
     var body: some View {
-        if table.style == "compare" {
-            ViewThatFits(in: .horizontal) {
-                compact
-                scrolling
-            }
-        } else {
-            scrolling
-        }
+        if table.style == "compare", (table.rows.first?.cells.count ?? 0) <= 4 { compact } else { scrolling }
     }
 
     /// Poche colonne: tutta la larghezza, voci anche su più righe.

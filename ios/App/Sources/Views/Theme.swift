@@ -206,35 +206,36 @@ struct PageBackground: View {
     }
 }
 
+/// Il colore che vela un riquadro: vinta, persa, da controllare, in corso.
+enum CardTone {
+    case plain, win, warn, loss, live
+    init(_ name: String?) {
+        switch name {
+        case "win": self = .win
+        case "warn": self = .warn
+        case "loss": self = .loss
+        case "live": self = .live
+        default: self = .plain
+        }
+    }
+    var color: Color? {
+        switch self {
+        case .plain: return nil
+        case .win: return Color(uiColor: UIColor(hex: "#28b478"))
+        case .warn: return Color(uiColor: UIColor(hex: "#ff9f0a"))
+        case .loss: return Color(uiColor: UIColor(hex: "#ef5a4b"))
+        case .live: return Color(uiColor: UIColor(hex: "#0a84ff"))
+        }
+    }
+}
+
 /// Riquadro come le schede della PWA; dentro un altro riquadro diventa una superficie più discreta.
 struct Card<Content: View>: View {
     @Environment(\.depth) private var depth
-    var tone: Tone = .plain
+    var tone: CardTone = .plain
     var padding: CGFloat = 18
     var spacing: CGFloat = 12
     @ViewBuilder var content: Content
-
-    enum Tone {
-        case plain, win, warn, loss, live
-        init(_ name: String?) {
-            switch name {
-            case "win": self = .win
-            case "warn": self = .warn
-            case "loss": self = .loss
-            case "live": self = .live
-            default: self = .plain
-            }
-        }
-        var color: Color? {
-            switch self {
-            case .plain: return nil
-            case .win: return Color(uiColor: UIColor(hex: "#28b478"))
-            case .warn: return Color(uiColor: UIColor(hex: "#ff9f0a"))
-            case .loss: return Color(uiColor: UIColor(hex: "#ef5a4b"))
-            case .live: return Color(uiColor: UIColor(hex: "#0a84ff"))
-            }
-        }
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: spacing) { content }
@@ -247,7 +248,7 @@ struct Card<Content: View>: View {
 
 struct Surface: ViewModifier {
     @Environment(\.fieldHighContrast) private var highContrast
-    var tone: Card<EmptyView>.Tone = .plain
+    var tone: CardTone = .plain
     var nested = false
     var radius: CGFloat? = nil
 

@@ -287,7 +287,7 @@ struct GameCard: View {
         (game.meta + [game.points, game.duration.map { "⏱ " + $0 }].compactMap { $0 }).joined(separator: " · ")
     }
 
-    private var tone: Card<EmptyView>.Tone {
+    private var tone: CardTone {
         switch game.status {
         case "won": return .win
         case "lost": return .loss

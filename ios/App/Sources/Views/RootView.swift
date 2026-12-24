@@ -104,7 +104,11 @@ private struct ScreenView: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(large ? .large : .inline)
         .toolbar { bar }
-        .modifier(EdgeSwipeBack(action: view.header != nil ? { model.act("back") } : view.back.map { item in { model.tap(item) } }))
+        .modifier(EdgeSwipeBack(enabled: view.header != nil || view.back != nil, action: goBack))
+    }
+
+    private func goBack() {
+        if view.header != nil { model.act("back") } else if let back = view.back { model.tap(back) }
     }
 
     @ToolbarContentBuilder private var bar: some ToolbarContent {
@@ -113,23 +117,18 @@ private struct ScreenView: View {
             Spacer()
             Button("Fine") { UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil) }
         }
-        ToolbarItem(placement: .navigationBarLeading) {
-            if view.header != nil {
-                Button { model.act("back") } label: { Image(systemName: "chevron.left").font(.system(size: 17, weight: .semibold)) }
-                    .accessibilityLabel("Partite")
-            } else if let back = view.back {
-                Button { model.tap(back) } label: {
-                    if back.label == "Annulla" { Text("Annulla") }
+        if view.header != nil || view.back != nil {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button(action: goBack) {
+                    if view.header == nil, view.back?.label == "Annulla" { Text("Annulla") }
                     else { Image(systemName: "chevron.left").font(.system(size: 17, weight: .semibold)) }
                 }
-                .accessibilityLabel(back.spoken)
+                .accessibilityLabel(view.header != nil ? "Partite" : view.back?.spoken ?? "Indietro")
             }
         }
-        ToolbarItem(placement: .principal) {
-            if let header = view.header { ScoreBar(header: header) }
-        }
-        ToolbarItem(placement: .navigationBarTrailing) {
-            if view.header != nil {
+        if let header = view.header {
+            ToolbarItem(placement: .principal) { ScoreBar(header: header) }
+            ToolbarItem(placement: .navigationBarTrailing) {
                 Menu {
                     Button { model.act("fldm") } label: { Label("Modalità campo", systemImage: "sun.max") }
                     Button { model.act("help") } label: { Label("Come funziona", systemImage: "info.circle") }
@@ -137,9 +136,10 @@ private struct ScreenView: View {
                     Image(systemName: "ellipsis").font(.system(size: 16, weight: .semibold))
                 }
                 .accessibilityLabel("Altro: modalità campo e aiuto")
-            } else if let edit = view.edit {
-                Button(edit.label) { model.tap(edit) }.fontWeight(.semibold)
             }
+        }
+        if view.header == nil, let edit = view.edit {
+            ToolbarItem(placement: .navigationBarTrailing) { Button(edit.label) { model.tap(edit) }.fontWeight(.semibold) }
         }
     }
 
@@ -173,12 +173,12 @@ private struct DocumentView: View {
                 .frame(maxWidth: sizeClass == .regular ? 900 : 720)
                 .frame(maxWidth: .infinity)
             }
-            .environment(\.jump) { target in
+            .environment(\.jump, { target in
                 // la sezione può essere chiusa: il motore la apre, poi ci si arriva
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
                     withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { proxy.scrollTo(target, anchor: .top) }
                 }
-            }
+            })
         }
         .pinned(.top) {
             if !parts.levels.isEmpty {
@@ -264,11 +264,12 @@ struct ScoreBar: View {
 
 /// Si torna indietro strisciando dal bordo sinistro, come nelle altre app.
 private struct EdgeSwipeBack: ViewModifier {
-    let action: (() -> Void)?
+    let enabled: Bool
+    let action: () -> Void
 
     func body(content: Content) -> some View {
         content.simultaneousGesture(DragGesture(minimumDistance: 24, coordinateSpace: .global).onEnded { drag in
-            guard let action, drag.startLocation.x < 22, drag.translation.width > 80, abs(drag.translation.height) < 60 else { return }
+            guard enabled, drag.startLocation.x < 22, drag.translation.width > 80, abs(drag.translation.height) < 60 else { return }
             action()
         })
     }
