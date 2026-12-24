@@ -8,6 +8,11 @@ on:
         description: 'Solo prova: compila e controlla, senza firmare né inviare'
         type: boolean
         default: false
+      mac:
+        description: 'Mac da usare: xcode-27 (di norma) o macos-26 (Xcode 26, se non si libera un Mac con Xcode 27)'
+        type: choice
+        options: [xcode-27, macos-26]
+        default: xcode-27
 
 permissions:
   contents: read
@@ -18,7 +23,7 @@ concurrency:
 
 jobs:
   invio:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.mac || 'xcode-27' }}
     timeout-minutes: 30
     env:
       APP_ID: ${{ vars.APP_ID || 'it.ultimatestats.app' }}
@@ -26,6 +31,8 @@ jobs:
       BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v6
+      - name: Versione di Xcode
+        run: xcodebuild -version
       - uses: actions/setup-node@v6
         with:
           node-version: 22
