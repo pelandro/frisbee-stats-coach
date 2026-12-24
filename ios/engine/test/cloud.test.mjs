@@ -117,6 +117,15 @@ test('la partita in corso viene descritta per il blocco schermo; a partita chius
   await h.act('start');
   const a = h.call('view').activity;
   assert.deepEqual([a.us, a.them, a.status, a.possession], [0, 0, 'Meta 1 · Attacco', 'Disco nostro']);
+  assert.deepEqual([a.side, a.attack, a.cap, a.last, a.timeoutEnd], ['us', true, 15, null, null], 'i colori del blocco schermo');
+  const [who, mate] = (await h.state()).games[0].cur.players;
+  await h.act('goal'); let v = h.call('view');
+  assert.deepEqual([v.modal.tag.kind, /1 di 2/.test(v.modal.tag.text)], ['goal', true], 'nel foglio si legge che cosa si registra');
+  await h.act('pick', who); v = h.call('view'); assert.match(v.modal.tag.text, /2 di 2/);
+  await h.act('pick', mate); v = h.call('view');
+  assert.deepEqual([v.activity.us, v.activity.side, v.activity.attack, v.activity.status], [1, 'line', null, 'Meta 2']);
+  assert.match(v.activity.last, /^Goal/); assert.equal(v.live.setup.guide.type, 'D', 'dopo il goal si riparte in difesa');
+  assert.deepEqual(v.live.setup.guide.slots.map(s => [s.n, s.of]), [[0, 7]]);
   await h.act('back');
   assert.equal(h.call('view').activity.id, a.id, 'resta anche uscendo dalla partita');
   h.setTime(T0 + 9 * 3600e3);
@@ -132,7 +141,7 @@ test('in difesa la meta si presenta come difesa (nell\'app e sul blocco schermo)
   const v = h.call('view');
   assert.match(v.live.point.type, /Difesa/);
   assert.equal(v.activity.status, 'Meta 1 · Difesa');
-  assert.equal(v.activity.possession, 'Pull');
+  assert.equal(v.activity.possession, 'Pull'); assert.equal(v.activity.side, 'pull'); assert.equal(v.activity.attack, false);
 });
 
 test('unione non riuscita a metà: nessuna domanda bloccata, si riprova al giro dopo', async () => {

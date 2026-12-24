@@ -36,7 +36,8 @@ final class LiveActivityController {
         guard let game else { startedFor = nil; return }
         let state = GameActivityAttributes.ContentState(
             us: game.us, them: game.them, status: game.status, possession: game.possession,
-            startedAt: game.startedAt.map { Date(timeIntervalSince1970: $0 / 1000) })
+            startedAt: game.startedAt.map { Date(timeIntervalSince1970: $0 / 1000) },
+            side: game.side, attack: game.attack, cap: game.cap, timeoutEnd: game.timeoutEnd.map { Date(timeIntervalSince1970: $0 / 1000) }, last: game.last)
         let content = ActivityContent(state: state, staleDate: Date().addingTimeInterval(4 * 3600))
         if let activity = running.first(where: { $0.attributes.gameID == game.id && $0.attributes.gameName == game.name }) {
             startedFor = game.id

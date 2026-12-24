@@ -153,7 +153,7 @@ struct ButtonsView: View {
             FlowLayout { ForEach(indexed, id: \.offset) { ActionButton(item: $0.element, look: .chip) } }
         case "nav":
             ScrollViewReader { proxy in
-                ScrollView(.horizontal, showsIndicators: false) {
+                SideScroll {
                     HStack(spacing: 8) { ForEach(indexed, id: \.offset) { ActionButton(item: $0.element, look: .chip).id($0.offset) } }
                         .padding(.horizontal, 16).padding(.vertical, 2)
                 }
@@ -204,7 +204,7 @@ private struct TransportBar: View {
                     let play = item.glyph == nil
                     Image(systemName: symbol(item)).font(.system(size: play ? 19 : 16, weight: .semibold))
                         .foregroundColor(play ? .white : Palette.tx)
-                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .frame(maxWidth: .infinity, minHeight: Metric.regular)
                         .background { if play { Capsule().fill(AccentFill.gradient) } else { Capsule().fill(depth == 0 ? Palette.card : Palette.fill) } }
                         .overlay(Capsule().strokeBorder(Palette.edge, lineWidth: 1))
                 }
@@ -266,7 +266,7 @@ struct GroupsView: View {
                     ForEach(Array(group.items.enumerated()), id: \.offset) { _, item in
                         ItemButton(item: item) {
                             iconText(item.label).font(.jakarta(14, item.isOn ? .bold : .medium)).foregroundColor(item.isOn ? .white : Palette.tx)
-                                .padding(.horizontal, 9).frame(minWidth: 36, minHeight: 38)
+                                .padding(.horizontal, 9).frame(minWidth: 36, minHeight: Metric.small)
                                 .background { if item.isOn { Capsule().fill(Palette.acFill) } }
                         }
                     }
@@ -294,7 +294,7 @@ private struct RowView: View {
                         if item.label == "＋" {
                             ItemButton(item: item) {
                                 Image(systemName: "plus").font(.system(size: 18, weight: .bold)).foregroundColor(.white)
-                                    .frame(width: 54, height: 48).background(AccentFill.gradient, in: Capsule())
+                                    .frame(width: 54, height: Metric.regular).background(AccentFill.gradient, in: Capsule())
                             }
                         } else {
                             ActionButton(item: item, look: .small)

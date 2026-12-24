@@ -1,14 +1,15 @@
 import SwiftUI
 import UltimateCore
 
-/// Schermata «Partite». Su iPhone è una lista di iOS (si scorre una partita di lato per eliminarla), su iPad le partite stanno su due colonne.
+/// Schermata «Partite». Su iPhone è una lista di iOS (si scorre una partita di lato per eliminarla), su iPad e con l'iPhone di lato le partite stanno su due colonne.
 struct HomeView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSize
     let home: HomeModel
     let notices: [Block]
 
     var body: some View {
-        if sizeClass == .regular {
+        if sizeClass == .regular || verticalSize == .compact {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     PageTitle().padding(.bottom, -8)
@@ -55,11 +56,12 @@ struct HomeView: View {
         .padding(.horizontal, 4)
         if !notices.isEmpty { BlocksView(blocks: notices) }
         if let live = home.live { PinnedGame(game: live) }
+        if let season = home.season { SeasonStrip(season: season) }
         if let welcome = home.welcome { WelcomeCard(welcome: welcome, players: home.players) }
         if let create = home.create {
             ItemButton(item: create) {
-                iconText("＋ " + create.label).font(.jakarta(17, .semibold)).foregroundColor(.white)
-                    .frame(maxWidth: .infinity, minHeight: 54)
+                iconText("＋ " + create.label).font(.jakarta(17.5, .bold)).foregroundColor(.white)
+                    .frame(maxWidth: .infinity, minHeight: Metric.main)
                     .background(AccentFill.gradient, in: Capsule())
                     .overlay(Capsule().strokeBorder(.white.opacity(0.18), lineWidth: 1))
                     .shadow(color: Palette.acFill.opacity(0.35), radius: 12, y: 6)
@@ -77,7 +79,7 @@ struct HomeView: View {
                 Spacer()
                 ItemButton(item: home.newEvent) {
                     iconText("＋ " + home.newEvent.label, tint: Palette.ac).font(.jakarta(14, .semibold, relativeTo: .subheadline)).foregroundColor(Palette.tx)
-                        .padding(.horizontal, 14).frame(minHeight: 38)
+                        .padding(.horizontal, 14).frame(minHeight: Metric.small)
                         .background(Palette.card, in: Capsule()).overlay(Capsule().strokeBorder(Palette.edge, lineWidth: 1))
                 }
                 .padding(.top, 12)
@@ -177,22 +179,43 @@ struct PinnedGame: View {
         Button {
             if let open = game.open { model.tap(open) }
         } label: {
-            Card(tone: .live, spacing: 6) {
+            VStack(spacing: 10) {
                 HStack(spacing: 7) {
-                    LiveDot()
-                    Text("PARTITA IN CORSO").font(.jakarta(12.5, .heavy, relativeTo: .caption)).kerning(0.8).foregroundColor(Palette.live)
+                    LiveDot(color: BoardLook.green)
+                    Text("IN CORSO").font(.jakarta(12.5, .heavy, relativeTo: .caption)).kerning(0.8).foregroundColor(BoardLook.green)
+                    Text(others).font(.jakarta(13, .medium, relativeTo: .caption)).foregroundColor(.white.opacity(0.62)).lineLimit(1)
+                    Spacer(minLength: 4)
+                    if let start = score.startedAt { BoardClock(start: start) }
+                    if game.remove != nil { Color.clear.frame(width: Metric.small, height: 1) }
                 }
-                HStack(spacing: 12) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(game.name).font(.jakarta(19, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx).lineLimit(2)
-                        clock.font(.jakarta(13.5, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
-                    }
-                    .multilineTextAlignment(.leading)
+                Text(game.name).font(.jakarta(21, .bold, relativeTo: .title3)).kerning(-0.4).lineLimit(1).minimumScaleFactor(0.75)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    ScoreText(us: game.us, them: game.them, size: 34)
-                    if game.remove != nil { Color.clear.frame(width: 38, height: 38) } else { Chevron() }
+                HStack(alignment: .center, spacing: 8) {
+                    BoardTeam(score: score, ours: true, size: 50)
+                    Spacer(minLength: 0)
+                    VStack(spacing: 6) {
+                        BoardStatus(score: score, size: 13.5)
+                        BoardState(score: score)
+                    }
+                    .minimumScaleFactor(0.75)
+                    Spacer(minLength: 0)
+                    BoardTeam(score: score, ours: false, size: 50)
                 }
+                BoardProgress(score: score)
+                HStack(spacing: 7) {
+                    Image(systemName: "play.fill").font(.system(size: 13, weight: .bold))
+                    Text("Riprendi").font(.jakarta(16, .bold))
+                }
+                .foregroundColor(BoardLook.limeInk)
+                .frame(maxWidth: .infinity, minHeight: Metric.regular).background(BoardLook.lime, in: Capsule())
+                .padding(.top, 2)
             }
+            .foregroundColor(.white)
+            .padding(18)
+            .background(BoardBackground(side: score.side))
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.14), lineWidth: 1))
+            .shadow(color: .black.opacity(0.22), radius: 16, y: 8)
         }
         .buttonStyle(PressStyle(scale: 0.985))
         .accessibilityElement(children: .ignore)
@@ -200,26 +223,53 @@ struct PinnedGame: View {
         .accessibilityHint("Riprende la partita")
         .accessibilityAddTraits(.isButton)
         .contextMenu { GameMenu(game: game) }
-        .overlay(alignment: .trailing) {
+        .overlay(alignment: .topTrailing) {
             if game.remove != nil {
                 Menu { GameMenu(game: game) } label: {
-                    Image(systemName: "ellipsis").font(.system(size: 15, weight: .bold)).foregroundColor(Palette.mu)
-                        .frame(width: 38, height: 38).background(Palette.fill, in: Circle()).touchArea()
+                    Image(systemName: "ellipsis").font(.system(size: 15, weight: .bold)).foregroundColor(.white)
+                        .frame(width: Metric.small, height: Metric.small).background(.white.opacity(0.16), in: Circle()).touchArea()
                 }
-                .padding(.trailing, 14)
+                .padding(8)
                 .accessibilityLabel("Altre azioni per \(game.name)")
             }
         }
     }
 
-    private var detail: String {
-        var parts: [String] = []
-        if let point = game.point { parts.append(game.running == true ? "Meta \(point) in corso" : "Meta \(point)") }
-        if let others = game.others, others > 0 { parts.append(others == 1 ? "un’altra aperta" : "altre \(others) aperte") }
-        return parts.joined(separator: " · ")
+    private var detail: String { ([score.status, score.possession] + [others]).filter { !$0.isEmpty }.joined(separator: ", ") }
+    private var others: String {
+        guard let others = game.others, others > 0 else { return "" }
+        return others == 1 ? "· un’altra aperta" : "· altre \(others) aperte"
     }
-    private var clock: Text {
-        game.duration == nil ? iconText(detail) : iconText(detail + " · ⏱ ") + elapsedText(since: game.startedAt, fallback: game.duration)
+    /// Gli stessi dati del blocco schermo; per una partita ferma da ore resta ciò che dice la scheda.
+    private var score: LiveScore {
+        let now = game.now
+        func date(_ value: Double?) -> Date? { value.map { Date(timeIntervalSince1970: $0 / 1000) } }
+        return LiveScore(name: game.name, us: game.us, them: game.them, status: now?.status ?? "Meta \(game.point ?? 1)",
+                         possession: now?.possession ?? "Da riprendere", side: now?.side ?? "line", attack: now?.attack, cap: now?.cap,
+                         startedAt: now == nil ? nil : date(now?.startedAt), timeoutEnd: date(now?.timeoutEnd), last: now?.last)
+    }
+}
+
+/// Come sta andando: vinte e perse, con le ultime partite.
+private struct SeasonStrip: View {
+    let season: HomeModel.Season
+
+    var body: some View {
+        Card(padding: 14) {
+            HStack(spacing: 10) {
+                Text(season.text).font(.jakarta(16, .bold)).monospacedDigit().foregroundColor(Palette.tx).lineLimit(1).minimumScaleFactor(0.8)
+                Spacer(minLength: 4)
+                HStack(spacing: 5) {
+                    ForEach(Array(season.form.enumerated()), id: \.offset) { _, result in
+                        Text(result == "w" ? "V" : result == "l" ? "P" : "N").font(.jakarta(12, .bold, relativeTo: .caption)).foregroundColor(.white)
+                            .frame(width: 26, height: 26)
+                            .background(result == "w" ? Palette.winFill : result == "l" ? Palette.lossFill : Color(uiColor: UIColor(hex: "#6b7280")), in: Circle())
+                    }
+                }
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(season.text + ". Ultime partite: " + season.form.map { $0 == "w" ? "vinta" : $0 == "l" ? "persa" : "pari" }.joined(separator: ", "))
     }
 }
 
@@ -273,7 +323,7 @@ struct GameCard: View {
                     Text(game.name).font(.jakarta(17, .semibold)).kerning(-0.2).foregroundColor(Palette.tx).lineLimit(2).multilineTextAlignment(.leading)
                     Spacer(minLength: 8)
                     ScoreText(us: game.us, them: game.them, size: 25)
-                    if game.remove != nil || game.detach != nil { Color.clear.frame(width: 38, height: 38) }
+                    if game.remove != nil || game.detach != nil { Color.clear.frame(width: Metric.small, height: Metric.small) }
                 }
                 HStack(alignment: .center, spacing: 8) {
                     clock.font(.jakarta(13.5, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
@@ -294,7 +344,7 @@ struct GameCard: View {
             if game.remove != nil || game.detach != nil {
                 Menu { GameMenu(game: game) } label: {
                     Image(systemName: "ellipsis").font(.system(size: 15, weight: .bold)).foregroundColor(Palette.mu)
-                        .frame(width: 38, height: 38).background(Palette.fill, in: Circle()).touchArea()
+                        .frame(width: Metric.small, height: Metric.small).background(Palette.fill, in: Circle()).touchArea()
                 }
                 .padding(11)
                 .accessibilityLabel("Altre azioni per \(game.name)")

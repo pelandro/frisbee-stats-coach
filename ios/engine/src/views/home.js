@@ -2,13 +2,15 @@
 import { S, SYS } from '../../../../app/js/00a-stato.js';
 import { bilancio, bilTxt, esito, score } from '../../../../app/js/06-regole-partita.js';
 import { lineState } from '../../../../app/js/24-regole-mixed.js';
-import { livG, tOf } from '../../../../app/js/08-vista-home.js';
+import { livG, seasonNow, tOf } from '../../../../app/js/08-vista-home.js';
 import { tmName } from '../../../../app/js/03-stato-dati.js';
 import { fmtLabel } from '../../../../app/js/01a-formati.js';
 import { dur, nPl } from '../../../../app/js/05-helper-partita.js';
 import { cloudShort } from '../../../../app/js/30-icone-navigazione.js';
 import { SY } from '../../../../app/js/34b-sync-rete.js';
 import { acctOthers } from '../../../../app/js/34d-account-multipli.js';
+
+import { nowOf } from './live.js';
 
 const record = gs => bilTxt(bilancio(gs));
 
@@ -40,7 +42,7 @@ const eventTag = e => [tmName({ team: e.team }), e.cat === 'M' ? 'Mixed' : e.cat
 /* la partita in corso, in evidenza in cima alle partite e alla pagina di un evento */
 export function pinnedGame() {
   const g = livG()[0];
-  return g ? Object.assign(card(g), { open: act('opg', 'Riprendi', { v: g.id }), point: g.points.length + 1, running: !!g.cur, others: livG().length - 1 }) : null;
+  return g ? Object.assign(card(g), { open: act('opg', 'Riprendi', { v: g.id }), point: g.points.length + 1, running: !!g.cur, others: livG().length - 1, now: nowOf(g) }) : null;
 }
 
 export function home() {
@@ -49,7 +51,7 @@ export function home() {
   return {
     status: cloudShort().replace(/<[^>]*>/g, '').trim(), statusBad: SYS.cloud === 'err' || SYS.localOk === false,
     account: acctOthers().length ? (SY.owner ? SY.owner.email || 'Account' : 'Dati senza account') : null,
-    live: pinnedGame(),
+    live: pinnedGame(), season: seasonNow(),
     /* primo avvio: la stessa guida in tre passi della PWA */
     welcome: S.games.length ? null : {
       title: S.roster.length ? 'Tutto pronto' : 'Benvenuto', ready: S.roster.length > 0,

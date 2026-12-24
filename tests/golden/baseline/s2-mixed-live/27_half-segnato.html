@@ -64,8 +64,12 @@
 </div>
 <div class="card nxt">
 <div class="pch">
-<h2 class="nxh">Meta 2 · 🏃 Attacco</h2>
-<span class="pill " aria-label="0 giocatori scelti su 7">0/7</span>
+<h2 class="nxh">Meta 2 · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>Attacco</h2>
 </div>
 <div class="mu fs13">Half: possesso cambiato · Più donne (ABBA) · <b class="">Uomini 0/3</b> · <b class="">Donne 0/4</b>
 </div>
@@ -94,7 +98,7 @@
 </path>
 </svg>Stessa linea della meta 1</button>
 </div>
-<div class="mu lb lnt">Attacco uomini · consigliata</div>
+<div class="mu lb lnt kO" id="ls0">Attacco uomini · consigliata</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000526" class="ptile" aria-pressed="false" aria-label="Fabio, numero 6, Cutter, ultima meta, 1 su 1 meta">
 <b>Fabio</b>
@@ -111,7 +115,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Attacco donne · consigliata</div>
+<div class="mu lb lnt kO" id="ls1">Attacco donne · consigliata</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000600" class="ptile" aria-pressed="false" aria-label="Anna, numero 1, Handler, ultima meta, 1 su 1 meta">
 <b>Anna</b>
@@ -128,7 +132,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Difesa uomini</div>
+<div class="mu lb lnt kD" id="ls2">Difesa uomini</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000669" class="ptile" aria-pressed="false" aria-label="Dario, numero 4, Handler, ultima meta, 1 su 1 meta">
 <b>Dario</b>
@@ -145,7 +149,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Difesa donne</div>
+<div class="mu lb lnt kD" id="ls3">Difesa donne</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000272" class="ptile" aria-pressed="false" aria-label="Giulia, numero 7, Handler, ultima meta, 1 su 1 meta">
 <b>Giulia</b>
@@ -162,7 +166,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Senza linea donne</div>
+<div class="mu lb lnt kN" id="ls4">Senza linea donne</div>
 <div class="grid lng mx">
 <button data-a="tog" data-v="p1792483200000174" class="ptile" aria-pressed="false" aria-label="Elena, numero 5, ultima meta, 1 su 1 meta">
 <b>Elena</b>
@@ -196,7 +200,7 @@
 </path>
 </svg>Timeout loro 1/1</button>
 </div>
-<div class="mu" style="margin:0 0 8px">Timeout presi: loro (meta 1) · noi (meta 1) <button data-a="tmundo" style="min-height:30px;padding:2px 8px">
+<div class="mu" style="margin:0 0 8px">Timeout presi: loro (meta 1) · noi (meta 1) <button data-a="tmundo" style="padding:2px 14px">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M9 14L4 9l5-5">
 </path>
@@ -225,7 +229,54 @@
 </div>
 </div>
 </div>
-<button data-a="start" class="big pri stick off" aria-disabled="true" aria-description="Servono 7 giocatori (0/7)" data-why="Servono 7 giocatori (0/7)">Servono 7 giocatori (0/7)</button>
+<div class="stick gdw">
+<div class="gd">
+<div class="gdt" role="group" aria-label="Linea: Uomini 0 su 3, Donne 0 su 4">
+<span class="pill gdy O">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>Attacco</span>
+<span class="gds">
+<em>Uomini</em>
+<i class="gdd">
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+</i>
+<b>0/3</b>
+</span>
+<span class="gds">
+<em>Donne</em>
+<i class="gdd">
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+</i>
+<b>0/4</b>
+</span>
+</div>
+<div class="gdg" role="group" aria-label="Vai a una linea">
+<button class="kO" data-a="go" data-v="ls0" aria-label="Vai a Attacco: 0 scelti su 4">Attacco <b>0</b>
+</button>
+<button class="kD" data-a="go" data-v="ls2" aria-label="Vai a Difesa: 0 scelti su 4">Difesa <b>0</b>
+</button>
+<button class="kN" data-a="go" data-v="ls4" aria-label="Vai a Senza linea: 0 scelti su 1">Senza linea <b>0</b>
+</button>
+</div>
+</div>
+<button data-a="start" class="big pri off" aria-disabled="true" aria-description="Scegli ancora 3 uomini e 4 donne" data-why="Scegli ancora 3 uomini e 4 donne">Scegli ancora 3 uomini e 4 donne</button>
+</div>
 <button class="big mt8" data-a="ed" data-i="0">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M16.5 3.5l4 4L8 20H4v-4z">
@@ -243,7 +294,7 @@
 <span class="rtag">BREAK</span>
 </div>
 <div class="mu">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>Difesa · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -269,7 +320,7 @@
 </path>
 </svg>Pull: #2 Bruno (fuori)</div>
 <div>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>#4 Dario – difesa in tuffo</div>
@@ -281,14 +332,14 @@
 </path>
 </svg>#3 Carla → #7 Giulia</div>
 <div>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="ic i-to" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M20.5 12a8.5 8.5 0 1 1-2.5-6">
 </path>
 <path d="M20 3.5v5h-5">
 </path>
 </svg>#1 Anna – errore di lancio · zona di meta</div>
 <div>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>#6 Fabio – difesa normale</div>

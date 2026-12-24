@@ -10,7 +10,7 @@
 | Confronto, «In breve», linee salvate | componenti | | contratto; parità | da verificare | |
 | Immagine per la chat | disegnata da SwiftUI | stesso contenuto, disegno proprio | Swift (dati) | da verificare | |
 | Siri, Spotlight, tasto Azione | **solo iOS** | assente nel sito | — | da verificare | |
-| Tasti di gioco di lato | **solo iPad in orizzontale** | nel sito restano in basso | — | da verificare | |
+| Tasti di gioco di lato | **iPad e iPhone in orizzontale** | nel sito restano in basso | — | da verificare | |
 | Mixed | vista su misura | | parità s2; contratto | vista (foto) | |
 | Registrazione avanzata e campo | dati + `Canvas` toccabile | | parità s12, s13; contratto | vista (foto) | precisione del tocco |
 | Modifica a posteriori, fine, riapertura | componenti | | parità s1, s5, s7 | vista (foto) | |

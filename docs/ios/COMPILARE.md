@@ -31,6 +31,7 @@ L'app **non può leggere** l'archivio del browser. Nella PWA: Impostazioni → S
 - [ ] iPhone SE, un Pro Max, iPad (anche orizzontale e schermo diviso)
 - [ ] Aggiornamento sopra la versione precedente senza perdere dati
 - [ ] iCloud fra iPhone e iPad: rosa e partite passano; modifica della stessa partita su entrambi senza rete → scelta guidata
+- [ ] iPhone di lato: statistiche con più colonne, scelta della linea e tasti di gioco a destra, niente sotto la Dynamic Island; tornando in verticale tutto torna al suo posto
 - [ ] Punteggio sul blocco schermo: compare, si aggiorna, sparisce a partita chiusa
 - [ ] Blocco con Face ID: richiesta al rientro, codice se il volto non va, dati nascosti nell'elenco delle app
 - [ ] Promemoria dopo 3 ore con partita aperta
@@ -56,6 +57,6 @@ Nessuna pubblicazione parte da sola.
 
 **Senza Mac:** per installare l'app sull'iPhone con TestFlight vedi [`TESTFLIGHT.md`](TESTFLIGHT.md). Foto e registro del percorso sono nell'allegato `schermate-…` della run (3 giorni); se il percorso si ferma, il flusso interrompe l’app e riporta che cosa stava eseguendo.
 
-`.github/workflows/foto.yml` fotografa **ogni** schermata su iPhone e iPad, chiara e scura, con dati inventati (`ios/foto.sh`, `Gallery.swift`, solo in Debug). Parte se il messaggio dell'ultimo commit contiene `[foto]`; le foto sono negli allegati `foto-…`.
+`.github/workflows/foto.yml` fotografa **solo le schermate indicate**, con dati inventati (`ios/foto.sh`, `Gallery.swift`, solo in Debug). Con `[foto: linea meta]` nel messaggio dell'ultimo commit: gli stati il cui nome contiene una di quelle parole, su iPhone, tema scuro, in verticale e di lato, più il tabellone del blocco schermo. A mano (Actions → Foto) si scelgono anche iPad, tema chiaro o «tutti». Le foto sono negli allegati `foto-…`.
 
 Entrambi partono al `push` sui rami `claude/**` che toccano `ios/`, oppure a mano. Il repository è pubblico: i minuti non si pagano, ma i Mac sono pochi e una run può restare in coda; se GitHub non ne assegna uno, si rilancia.

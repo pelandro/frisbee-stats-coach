@@ -4,7 +4,8 @@ import UltimateCore
 
 // MARK: numeri
 
-/// Piastrelle dei numeri: «big» il valore domina, «mini» più fitte con il filo verde a sinistra.
+/// Piastrelle dei numeri: «big» il valore domina, «mini» più fitte; il filo a sinistra dice di che si parla
+/// (verde riuscito, arancio turnover, blu difese, grigio il resto).
 struct TilesView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     let tiles: TilesBlock
@@ -25,14 +26,16 @@ private struct TileView: View {
     @Environment(\.fieldHighContrast) private var highContrast
     let tile: TileItem
     let mini: Bool
+    /// meglio (verde) o peggio (rosso) di prima
+    var tint: Color? = nil
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: Metric.tile, style: .continuous)
         VStack(alignment: .leading, spacing: mini ? 2 : 4) {
             iconText(tile.label, tint: Palette.ac).font(.jakarta(13, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
                 .fixedSize(horizontal: false, vertical: true)
             Text(tile.value).font(.jakarta(mini ? 21 : 31, .bold, relativeTo: .title)).kerning(mini ? -0.3 : -0.9).monospacedDigit()
-                .foregroundColor(Palette.tx).lineLimit(1).minimumScaleFactor(0.6)
+                .foregroundColor(tint ?? Palette.tx).lineLimit(1).minimumScaleFactor(0.6)
             if let sub = tile.sub {
                 iconText(sub).font(.jakarta(12.5, relativeTo: .caption)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true)
             }
@@ -40,13 +43,23 @@ private struct TileView: View {
         .padding(.horizontal, 14).padding(.vertical, mini ? 11 : 14)
         .padding(.leading, mini ? 3 : 0)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(tile.on == true ? Palette.acFill.opacity(0.14) : Palette.card2, in: shape)
-        .overlay(alignment: .leading) { if mini { Rectangle().fill(Palette.ac).frame(width: 3) } }
+        .background(ground, in: shape)
+        .overlay(alignment: .leading) { if mini { Rectangle().fill(Tone.color(tile.kind) ?? Palette.sep).frame(width: 3) } }
         .clipShape(shape)
-        .overlay(shape.strokeBorder(highContrast ? Palette.sep : tile.on == true ? Palette.ac.opacity(0.6) : Palette.edge, lineWidth: 1))
+        .overlay(shape.strokeBorder(border, lineWidth: 1))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(IconText.spoken(tile.label))
         .accessibilityValue([tile.value, tile.sub.map(IconText.spoken) ?? ""].filter { !$0.isEmpty }.joined(separator: ", "))
+    }
+
+    private var ground: Color {
+        if let tint { return tint.opacity(0.13) }
+        return tile.on == true ? Palette.acFill.opacity(0.14) : Palette.card2
+    }
+    private var border: Color {
+        if highContrast { return Palette.sep }
+        if let tint { return tint.opacity(0.5) }
+        return tile.on == true ? Palette.ac.opacity(0.6) : Palette.edge
     }
 }
 
@@ -119,6 +132,9 @@ struct TableView: View {
     @ScaledMetric(relativeTo: .subheadline) private var headHeight: CGFloat = 38
     @ScaledMetric(relativeTo: .subheadline) private var unit: CGFloat = 1
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.verticalSizeClass) private var verticalSize
+    /// la tabella non ci sta tutta e scorre di lato
+    @State private var cut = false
     let table: TableBlock
 
     var body: some View {
@@ -167,6 +183,15 @@ struct TableView: View {
     }
 
     private var scrolling: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            grid
+            if cut, verticalSize == .regular, UIDevice.current.userInterfaceIdiom == .phone {
+                Label("Gira il telefono per vedere più colonne", systemImage: "rotate.right").font(.jakarta(13, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
+            }
+        }
+    }
+
+    private var grid: some View {
         HStack(alignment: .top, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(table.rows.enumerated()), id: \.offset) { _, row in
@@ -184,7 +209,7 @@ struct TableView: View {
             // se ci sta, la tabella occupa tutta la larghezza; altrimenti scorre di lato
             ViewThatFits(in: .horizontal) {
                 values
-                ScrollView(.horizontal, showsIndicators: false) { values }
+                SideScroll { values }.onAppear { cut = true }.onDisappear { cut = false }
             }
         }
         // le righe che separano vanno da un bordo all'altro
@@ -355,7 +380,7 @@ struct RecapView: View {
         Card(tone: .init(recap.tone), padding: 16, spacing: 10) {
             HStack(spacing: 12) {
                 Text(recap.number).font(.jakarta(16, .bold)).monospacedDigit().foregroundColor(.white)
-                    .frame(width: 38, height: 38).background(color, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .frame(width: Metric.small, height: Metric.small).background(color, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(spacing: 6) {
                         Text(recap.tag).font(.jakarta(14, .heavy, relativeTo: .subheadline)).kerning(0.3)
@@ -371,7 +396,7 @@ struct RecapView: View {
                 if let edit = recap.edit {
                     ItemButton(item: edit) {
                         Image(systemName: "pencil").font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
-                            .frame(width: 38, height: 38).background(Palette.fill, in: Circle())
+                            .frame(width: Metric.small, height: Metric.small).background(Palette.fill, in: Circle())
                     }
                 }
             }
@@ -442,7 +467,7 @@ struct EntryRow: View {
                             if let symbol = arrow(action.label) { Image(systemName: symbol).font(.system(size: 14, weight: .bold)).frame(width: 38) }
                             else { iconText(action.label).font(.jakarta(14, .semibold)).padding(.horizontal, 13) }
                         }
-                        .foregroundColor(Palette.ac).frame(minHeight: 38).background(Palette.fill, in: Capsule())
+                        .foregroundColor(Palette.ac).frame(minHeight: Metric.small).background(Palette.fill, in: Capsule())
                     }
                     .fixedSize()
                 }
@@ -459,7 +484,7 @@ struct RemoveButton: View {
     var body: some View {
         ItemButton(item: item) {
             Image(systemName: "trash").font(.system(size: 14, weight: .semibold)).foregroundColor(Palette.loss)
-                .frame(width: 38, height: 38).background(Palette.lossFill.opacity(0.12), in: Circle())
+                .frame(width: Metric.small, height: Metric.small).background(Palette.lossFill.opacity(0.12), in: Circle())
         }
     }
 }
@@ -593,7 +618,7 @@ struct CompareView: View {
             }
             HStack(alignment: .top, spacing: 8) {
                 ForEach(Array(compare.items.enumerated()), id: \.offset) { index, side in
-                    TileView(tile: TileItem(label: side.label, value: side.value, sub: side.sub, on: index == compare.items.count - 1), mini: false)
+                    TileView(tile: TileItem(label: side.label, value: side.value, sub: side.sub), mini: false, tint: index == compare.items.count - 1 ? Tone.color(compare.tone) : nil)
                 }
             }
             .fixedSize(horizontal: false, vertical: true)

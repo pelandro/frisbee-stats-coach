@@ -253,7 +253,7 @@ test('radar del giocatore rispetto ai compagni: sulla partita singola o sulle pa
   assert.match(h, /Rispetto ai compagni/); assert.match(h, /in questa partita/); assert.match(h, /<svg class="radar"/);
   assert.match(h, /<polygon class="rpa"/); assert.match(h, /<polygon class="rp rp0"/);                       // media dei compagni tratteggiata e giocatore pieno
   assert.match(h, /<text class="rl"[^>]*>Goal</); assert.match(h, /<text class="rl"[^>]*>Tocchi</); assert.match(h, /<text class="rl"[^>]*>Avanz\.</);
-  assert.match(h, /<td>Tocchi per meta<\/td><td><b>1,00<\/b><\/td>/); assert.match(h, /\d° su \d/);
+  assert.match(h, /<td>Tocchi per meta<\/td><td><b class="bst">1,00<\/b><\/td>/); assert.match(h, /\d° su \d/);
   assert.doesNotMatch(h, /NaN|Infinity|undefined/);
   assert.equal(app.ev("anPlayerRadar('zzz',fv(G()))"), '');                                                // giocatore che non c'è: niente
   load([mkG('g1', G1.points), mkG('g2', G1.points)]); reset();
@@ -349,7 +349,7 @@ test('rispetto ai compagni: «Turnover» (quelli fatti dal giocatore) al posto d
   assert.match(h, /<td>Turnover per meta \(meno è meglio\)<\/td>/); assert.match(h, /Sul turnover \(quelli fatti dal giocatore\) meno è meglio/);
   assert.doesNotMatch(h, /NaN|Infinity|undefined/);
   // 'a' ha 2 turnover in 4 mete (0,50), 'd' 1 in 4 (0,25), gli altri nessuno: 'a' è ultimo, 'b' primo a pari merito
-  const rank = id => app.ev(`anPlayerRadar('${id}',fv(G()))`).match(/Turnover per meta \(meno è meglio\)<\/td><td><b>[^<]*<\/b><\/td><td class="mu">[^<]*<\/td><td class="mu">(\d)° su (\d)/);
+  const rank = id => app.ev(`anPlayerRadar('${id}',fv(G()))`).match(/Turnover per meta \(meno è meglio\)<\/td><td><b(?: class="bst")?>[^<]*<\/b><\/td><td class="mu">[^<]*<\/td><td class="mu">(\d)° su (\d)/);
   const nb = rank('b')[2]; assert.equal(rank('b')[1], '1'); assert.equal(rank('a')[1], nb);   // b: primo (nessun turnover); a: ultimo di nb
   // il confronto fra giocatori c'è anche in semplice: nomi da scegliere e, scelti due, le righe con dati (turnover per meta sì, passaggi no)
   const c = app.ev('anCmpHtml(fv(G()))'); app.ev('OPEN.ancp=true');

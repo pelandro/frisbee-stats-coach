@@ -10,7 +10,8 @@ button.big.pri:disabled,button.big.pri.off{box-shadow:none}
 .bar{background:var(--fill)}
 /* riquadri con accento colorato */
 
-.mini>div{border-left:3px solid var(--ac)}
+/* il filo a sinistra dice di che si parla: verde le cose riuscite, arancio i turnover, blu le difese, grigio il resto */
+.mini>div{border-left:3px solid var(--sep)}.mini>.c-ok{border-left-color:var(--ac)}.mini>.c-to{border-left-color:var(--to)}.mini>.c-df{border-left-color:var(--df)}
 
 /* schede partita con tinta del risultato */
 .gc{background-image:radial-gradient(130% 120% at 0% 0%,var(--gt) 0%,transparent 62%);}

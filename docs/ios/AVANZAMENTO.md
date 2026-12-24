@@ -41,6 +41,13 @@ All'avvio l'app chiedeva al servizio notifiche di iOS, sul filo principale, di t
 5. iCloud senza notifiche silenziose: un dispositivo chiuso si aggiorna quando lo riapri. Il punteggio sul blocco schermo si aggiorna solo dal dispositivo su cui usi l'app.
 6. Non fatti: widget nella schermata Home, comandi rapidi, link profondi; traduzioni (l'app è solo in italiano).
 
+## Colori, guida della linea, iPhone di lato, blocco schermo (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
+- **iPhone in orizzontale**: tutte le schermate; in partita guida e tasti stanno a destra (`LiveView`, `short`), le tabelle mostrano più colonne. In verticale una tabella che non ci sta lo dice («Gira il telefono per vedere più colonne»).
+- **Tabellone unico** (`ios/App/Shared/LiveScoreViews.swift`) per blocco schermo, Dynamic Island e partita in corso in «Partite». Lime = disco nostro o noi avanti, corallo = loro. Mostra ultima meta, obiettivo e conto del timeout.
+- **Guida sopra «Inizia meta»**: attacco o difesa, posti pieni e vuoti, scorciatoie alle altre linee, nomi a linea completa.
+- **Tasti**: tre altezze (56, 46, 40) in `Metric`, sempre a capsula.
+- Le foto automatiche comprendono l'iPhone di lato (`lato-scuro-*`) e il tabellone in quattro momenti (`blocco-schermo.png`): sono disegni dell'app nel simulatore, **non** la vera schermata di blocco.
+
 ## Revisione rigorosa (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
 Corretti nell'app: legenda «Hold/Break» con i colori, testi a capo, mappe di calore nel riassunto, sezione scelta sempre visibile nelle righe che scorrono, aree di tocco da 44 punti, file illeggibile che ferma l'avvio (`UnreadableFile`), conto del timeout che si chiude con «Annulla» o alla ripresa, copie automatiche più leggere con archivi grandi. Dettagli in `docs/REGISTRO-PASSI.md`.
 Poi: nei fogli larghi dell'iPad i nomi stanno su tre colonne (così «Annulla» si vede senza scorrere); un tocco sull'avviso in alto lo chiude; «Annulla» corretto dopo una meta scartata con un timeout. «Nuova partita» e «Apri la partita in corso» (Siri, Spotlight, tasto Azione) ora funzionano da qualunque schermata: prima, durante una partita, il primo tornava solo all'elenco (il secondo comando veniva preso per un doppio tocco), e con una scheda giocatore o il modulo «Nuova partita» aperti non si arrivava. Ora decide il motore (`shortcut` in `bridge.js`). Se si rinomina la partita in corso, il nome cambia anche sul blocco schermo (prima restava quello vecchio).

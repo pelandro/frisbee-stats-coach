@@ -119,7 +119,7 @@ const groupStyle = n => {
 
 /* ---- piccoli componenti ---- */
 const tile = n => { const v = kid(n, 'kv'), s = kid(n, 'ks'); return put({ label: label(kid(n, 'kl') || n), value: v ? label(v) : '' }, { sub: s ? label(s) : null, on: has(n, 'hl') }); };
-const miniTile = n => { const k = solid(n); return put({ label: k[0] ? label(k[0]) : '', value: k[1] ? label(k[1]) : '' }, { sub: k.slice(2).map(label).join(' ') }); };
+const miniTile = n => { const k = solid(n); return put({ label: k[0] ? label(k[0]) : '', value: k[1] ? label(k[1]) : '' }, { sub: k.slice(2).map(label).join(' '), kind: (cls(n).find(x => /^c-/.test(x)) || '').slice(2) || null }); };
 const minis = n => n.children.filter(x => x.tag === 'div').map(miniTile);
 const game = (n, ctx) => (ctx.games ? ctx.games(n.attrs['data-v']) : null);
 /* «Titolo · 3» → titolo e valore */
@@ -235,7 +235,7 @@ const MAKERS = {
   chg(n, out) {
     const d = kid(n, 'chd'), v = n.find(x => has(x, 'cdv'))[0], side = s => ({ label: label(s.find(x => x.tag === 'small')[0] || s), value: label(s.find(x => x.tag === 'b')[0] || s), sub: label(s.find(x => x.tag === 'em')[0] || { tag: '#text', text: '' }) });
     const s = v ? v.children.filter(x => x.tag === 'span').map(side) : [], t = d ? label(d) : '';
-    out.push(put({ t: 'compare', title: label(n.find(x => x.tag === 'b')[0]), items: s, delta: t }, { tone: /^▲/.test(t) ? (d.attrs.class.includes('bad') ? 'loss' : 'up') : /^▼/.test(t) ? 'down' : null }));
+    out.push(put({ t: 'compare', title: label(n.find(x => x.tag === 'b')[0]), items: s, delta: t }, { tone: has(n, 'ok') ? 'win' : has(n, 'ko') ? 'loss' : null }));
   },
   hs(n, out) { const b = n.find(x => x.tag === 'b')[0], p = n.find(x => x.tag === 'p')[0]; out.push(put(Object.assign({ t: 'help', title: b ? label(b) : '' }, { text: p ? label(p) : '' }), { icon: iconOf(n) })); },
   hero(n, out) {
@@ -261,7 +261,7 @@ function table(n) {
       const b = x.find(y => y.tag === 'button' && y.attrs['data-a'])[0] || (x.attrs['data-a'] ? x : null), src = b || x;
       const sub = src.childNodes.find(y => y.tag === 'span' && (has(y, 'mu') || has(y, 'slg')) && !has(y, 'slg')) || src.childNodes.find(y => y.tag === 'small' || (y.tag === 'div' && !has(y, 'pname')));
       const main = sub && src.childNodes.length > 1 ? squash(src.childNodes.filter(y => y !== sub).map(textOf).join('')) : label(x);
-      return put({ s: main }, { sub: sub && src.childNodes.length > 1 ? label(sub) : null, action: b ? action(b) : null, bold: x.find(y => y.tag === 'b').length > 0, best: has(x, 'best'), sorted: has(x, 'sorted'), mu: has(x, 'mu'), span: x.attrs.colspan ? +x.attrs.colspan : null });
+      return put({ s: main }, { sub: sub && src.childNodes.length > 1 ? label(sub) : null, action: b ? action(b) : null, bold: x.find(y => y.tag === 'b').length > 0, best: has(x, 'best') || x.find(y => has(y, 'bst')).length > 0, sorted: has(x, 'sorted'), mu: has(x, 'mu'), span: x.attrs.colspan ? +x.attrs.colspan : null });
     }),
     ...(r.attrs['data-a'] ? { action: action(r) } : {})
   }));
@@ -405,9 +405,10 @@ export function screenBlocks(html, { dropHeader = false, dropAccount = false, dr
   let modal = null;
   if (modals.length) {
     const m = modals[0], sheet = m.find(n => has(n, 'sheet'))[0] || m;
-    const title = sheet.find(n => n.tag === 'h3')[0], warn = sheet.find(n => has(n, 'cw'))[0];
+    const title = sheet.find(n => n.tag === 'h3')[0], tag = sheet.find(n => has(n, 'pkt'))[0], warn = sheet.find(n => has(n, 'cw'))[0];
     modal = { title: title ? label(title) : '', kind: has(sheet, 'cfm') ? 'confirm' : has(sheet, 'hlp') ? 'help' : 'sheet', dismiss: m.attrs['data-a'] || null };
     if (title) drop(title);
+    if (tag) { modal.tag = { text: label(tag), kind: cls(tag).find(x => /^(goal|to|def|inj)$/.test(x)) || '' }; drop(tag.parent); }
     if (warn) warn.attrs.class += ' red';
     modal.blocks = blocksFrom(sheet, ctx);
     drop(m);

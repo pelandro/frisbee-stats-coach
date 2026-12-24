@@ -12,7 +12,7 @@ import {possNums, teamNums} from './07-statistiche.js';
 import {chW, tsg} from './08-vista-home.js';
 import {seasonHtml} from './18-vista-andamento.js';
 import {cfHtml} from './19a-confronto.js';
-import {cmpHtml, cvDen, genCard, locData, locHtml} from './27-statistiche-avanzate.js';
+import {bestOf, bst, cmpHtml, cvDen, genCard, locData, locHtml} from './27-statistiche-avanzate.js';
 import {anCmpHtml} from './27e-avanzata-vista-analisi.js';
 import {trkStatsHtml} from './27c-avanzata-vista-statistiche.js';
 import {trkAny} from './27b-avanzata-statistiche.js';
@@ -71,27 +71,32 @@ export function zoneSplit(nc) {
   return {any: nc.points.some(p => p.z), ao: sub(nc, p => p.type === 'O' && !p.z), az: sub(nc, p => p.type === 'O' && p.z), dm: sub(nc, p => p.type === 'D' && !p.z), dz: sub(nc, p => p.type === 'D' && p.z)};
 }
 const tpm = (x, m) => m ? dec(x / m, 2) + ' (' + x + ' in ' + mete(m) + ')' : '–';   /* cvDen lo scrive «0,50» con «1 in 2 mete» sotto, in piccolo */
-const zrow = (l, a, b) => `<tr><td>${l}</td><td>${cvDen(a)}</td><td>${cvDen(b)}</td></tr>`;
+/* va, vb = i valori da confrontare, dir = il verso (−1: meglio il più basso): il migliore è in verde */
+const zrow = (l, a, b, va, vb, dir) => { const k = bestOf(va, vb, dir), c = (s, x) => cvDen(k === s ? bst(x) : x); return `<tr><td>${l}</td><td>${c(0, a)}</td><td>${c(1, b)}</td></tr>`; };
+const quo = (a, b) => b ? a / b : null;
 /* kind 'a' = il nostro attacco contro la difesa avversaria a uomo o a zona · 'd' = la nostra difesa a uomo o a zona. Ritorna la tabella e se uno dei due campioni è piccolo */
 function zoneTable(Z, kind) {
   const att = kind === 'a', x = att ? Z.ao : Z.dm, y = att ? Z.az : Z.dz, nx = att ? x.no : x.nd, ny = att ? y.no : y.nd;
   if (!ny) return null;
   const rows = [zrow(att ? 'Mete in attacco' : 'Mete in difesa', nx, ny),
-    att ? zrow('Turnover nostri per meta', tpm(x.tot, nx), tpm(y.tot, ny)) : zrow('Turnover avversari causati per meta', tpm(x.df + x.oe, nx), tpm(y.df + y.oe, ny)),
-    att ? zrow('Hold', cell(x.hold, x.no), cell(y.hold, y.no)) : zrow('Break', cell(x.brk, x.nd), cell(y.brk, y.nd))].join('');
+    att ? zrow('Turnover nostri per meta', tpm(x.tot, nx), tpm(y.tot, ny), quo(x.tot, nx), quo(y.tot, ny), -1) : zrow('Turnover avversari causati per meta', tpm(x.df + x.oe, nx), tpm(y.df + y.oe, ny), quo(x.df + x.oe, nx), quo(y.df + y.oe, ny), 1),
+    att ? zrow('Hold', cell(x.hold, x.no), cell(y.hold, y.no), quo(x.hold, x.no), quo(y.hold, y.no), 1) : zrow('Break', cell(x.brk, x.nd), cell(y.brk, y.nd), quo(x.brk, x.nd), quo(y.brk, y.nd), 1)].join('');
   return {low: nx < LOW || ny < LOW, h: `<b>${att ? 'Il nostro attacco' : 'La nostra difesa'}</b><div class="wrap mt6 mb12"><table class="cmp"><tr><th></th><th>${att ? 'Vs uomo' : 'A uomo'}</th><th>${att ? 'Vs zona' : 'A zona'}</th></tr>${rows}</table></div>`};
 }
 
 /* ---- cosa è cambiato: due periodi a confronto (1° e 2° half; oppure ultima partita e quelle prima) ----
-   Per ogni misura: i due valori, ognuno con il suo «x su N», e la differenza. Ordine: dalla variazione relativa più grande. Niente soglie né giudizi. */
+   Per ogni misura: i due valori, ognuno con il suo «x su N», e la differenza. Ordine: dalla variazione relativa più grande.
+   La freccia dice se il numero sale o scende; il colore e la parola dicono se è meglio o peggio (meno turnover = meglio). */
 const chPair = (a, b) => ({a, b, ma: a.no + a.nd, mb: b.no + b.nd});
 export function changeRows(P) {
-  const R = [], pc = (x, y) => y ? x / y : null, ok = (u, v) => u != null && v != null;
-  const add = (t, ua, ub, fa, fb, unit) => { if (!ok(ua, ub)) return; const m = Math.max(Math.abs(ua), Math.abs(ub)); R.push({t, ua, ub, fa, fb, unit, d: ub - ua, rel: m ? Math.abs(ub - ua) / m : 0}); };
+  const R = [], pc = (x, y) => y ? x / y : null, ok = (u, v) => u != null && v != null,
+    /* la differenza è fra i numeri che si leggono (75% e 71% → 4 punti), non fra quelli con i decimali nascosti */
+    seen = (x, unit) => unit === 'pp' ? Math.round(x * 100) : Math.round(x * 100) / 100,
+    add = (t, ua, ub, fa, fb, unit, dir) => { if (!ok(ua, ub)) return; const m = Math.max(Math.abs(ua), Math.abs(ub)), d = Math.round((seen(ub, unit) - seen(ua, unit)) * 100) / 100; R.push({t, ua, ub, fa, fb, unit, d, ok: d ? (d > 0) === (dir > 0) : null, rel: m ? Math.abs(ub - ua) / m : 0}); };
   const A = P.a, B = P.b;
-  add('Hold', pc(A.hold, A.no), pc(B.hold, B.no), A.hold + ' su ' + A.no, B.hold + ' su ' + B.no, 'pp');
-  add('Break', pc(A.brk, A.nd), pc(B.brk, B.nd), A.brk + ' su ' + A.nd, B.brk + ' su ' + B.nd, 'pp');
-  add('Turnover per meta', pc(A.tot, P.ma), pc(B.tot, P.mb), A.tot + ' in ' + mete(P.ma), B.tot + ' in ' + mete(P.mb), 'n');
+  add('Hold', pc(A.hold, A.no), pc(B.hold, B.no), A.hold + ' su ' + A.no, B.hold + ' su ' + B.no, 'pp', 1);
+  add('Break', pc(A.brk, A.nd), pc(B.brk, B.nd), A.brk + ' su ' + A.nd, B.brk + ' su ' + B.nd, 'pp', 1);
+  add('Turnover per meta', pc(A.tot, P.ma), pc(B.tot, P.mb), A.tot + ' in ' + mete(P.ma), B.tot + ' in ' + mete(P.mb), 'n', -1);
   return R.sort((x, y) => y.rel - x.rel);
 }
 function changesHtml(b, agg) {
@@ -108,10 +113,10 @@ function changesHtml(b, agg) {
   }
   if (!P.ma || !P.mb) return '';
   const R = changeRows(P); if (!R.length) return '';
-  const v = (r, x) => r.unit === 'pp' ? Math.round(x * 100) + '%' : dec(x, 2), dd = r => r.unit === 'pp' ? (r.d > 0 ? '+' : r.d < 0 ? '−' : '') + Math.abs(Math.round(r.d * 100)) + ' punti' : sign(r.d);
-  const arrow = r => r.d > 0 ? '▲' : r.d < 0 ? '▼' : '=';
+  const v = (r, x) => r.unit === 'pp' ? Math.round(x * 100) + '%' : dec(x, 2), dd = r => r.unit === 'pp' ? (r.d > 0 ? '+' : r.d < 0 ? '−' : '') + Math.abs(r.d) + ' punti' : sign(r.d);
+  const arrow = r => r.d > 0 ? '▲' : r.d < 0 ? '▼' : '=', how = r => r.ok == null ? '' : r.ok ? 'meglio' : 'peggio';
   const col = (l, x, f) => `<span><small>${l}</small><b>${x}</b><em>${f}</em></span>`;
-  return `<h2>Cosa è cambiato</h2><div class="card">${R.map(r => `<div class="chg"><div class="chh"><b>${r.t}</b><b class="chd">${arrow(r)} ${dd(r)}</b></div><div class="cdv">${col(la, v(r, r.ua), r.fa)}<i>→</i>${col(lb, v(r, r.ub), r.fb)}</div></div>`).join('')}<div class="mu fs12 mt8">${la}: ${mete(P.ma)} · ${lb}: ${mete(P.mb)}.</div></div>`;
+  return `<h2>Cosa è cambiato</h2><div class="card">${R.map(r => `<div class="chg${r.ok == null ? '' : r.ok ? ' ok' : ' ko'}"><div class="chh"><b>${r.t}</b><b class="chd">${arrow(r)} ${dd(r)}${how(r) ? ' · ' + how(r) : ''}</b></div><div class="cdv">${col(la, v(r, r.ua), r.fa)}<i>→</i>${col(lb, v(r, r.ub), r.fb)}</div></div>`).join('')}<div class="mu fs12 mt8">${la}: ${mete(P.ma)} · ${lb}: ${mete(P.mb)}.</div></div>`;
 }
 
 /* ---- Riepilogo ---- */
@@ -136,7 +141,7 @@ export function lvSummary(b, nc, agg) {
   const q = possNums(b), Z = zoneSplit(nc);
   const att = `<section class="rsq"><h2 id="rsa">Come abbiamo attaccato?</h2><div class="card">${tiles(kpi('Hold', n.hold, n.no) + kpi('Clean hold', n.cl, n.hold) + kpi('Efficienza offensiva', q.go, q.np))}<div class="mu fs12 mt8">${mete(n.no)} in attacco · ${q.np} ${q.np === 1 ? 'possesso nostro' : 'possessi nostri'}, ${q.go} chiusi in goal.</div>${lowNote(n.no, 'in attacco')}${zoneBlock(Z, 'a', 'rsA')}${legend('lgk', 'Hold = mete segnate partendo in attacco · Clean hold = hold chiusi senza turnover · Efficienza offensiva = possessi nostri chiusi in goal sul totale dei possessi (un possesso comincia con il disco a inizio meta in attacco o quando lo recuperiamo, e finisce con un nostro goal o un nostro turnover): è il rovescio dei turnover per possesso.')}</div></section>`;
   const def = `<section class="rsq"><h2 id="rsd">Come abbiamo difeso?</h2><div class="card">${tiles(kpi('Break', n.brk, n.nd) + kpi('Break chance convertite', n.brk, n.bc) + kpi('Recuperi trasformati in goal', q.recG, q.rec))}<div class="mu fs12 mt8">${mete(n.nd)} in difesa · ${q.rec} ${q.rec === 1 ? 'recupero' : 'recuperi'} del disco (${q.recDf} per difesa, ${q.recOe} per errore avversario). Difese ${n.df}.</div>${lowNote(n.nd, 'in difesa')}${zoneBlock(Z, 'd', 'rsD')}${legend('lgd', 'Break = mete segnate partendo in difesa · Break chance convertite = occasioni di break (dischi recuperati in una meta partita in difesa) trasformate in goal · Recuperi trasformati in goal = di tutti i dischi recuperati (anche dopo un nostro turnover in una meta partita in attacco), quelli che sono finiti in goal.')}</div></section>`;
-  const lose = `<h2 id="rsl">Dove abbiamo perso efficienza?</h2><div class="card">${tiles(tile('Possessi non convertiti', q.np ? q.np - q.go : '–', q.np ? 'su ' + q.np + ' possessi nostri' : 'nessun dato') + tile('Mete con recupero non segnate', n.bcp ? n.bcp - n.brk : '–', n.bcp ? 'su ' + n.bcp + ' mete in difesa con un recupero' : 'nessun dato'))}${n.tot ? `<b style="display:block;margin:12px 0 4px">Turnover per tipo</b><div class="wrap"><table class="cmp neu"><tr><th></th><th>Turnover</th><th>Sul totale (${n.tot})</th></tr>${turnRows(n)}</table></div>` : '<div class="mu fs13 mt8">Nessun turnover registrato.</div>'}${n.tot ? `<b style="display:block;margin:12px 0 4px">Dove perdiamo il disco</b>${locBlock(b)}` : ''}${legend('lgl', 'Possessi non convertiti = possessi nostri finiti in turnover · Mete con recupero non segnate = mete partite in difesa in cui abbiamo recuperato il disco almeno una volta ma non abbiamo segnato (si contano mete, non singole occasioni) · Per tipo: errore di lancio, intercetto avversario, errore di presa, stall out.')}</div>`;
+  const lose = `<h2 id="rsl">Dove abbiamo perso efficienza?</h2><div class="card">${tiles(tile('Possessi non convertiti', q.np ? q.np - q.go : '–', q.np ? 'su ' + q.np + ' possessi nostri' : 'nessun dato') + tile('Mete con recupero non segnate', n.bcp ? n.bcp - n.brk : '–', n.bcp ? 'su ' + n.bcp + ' mete in difesa con un recupero' : 'nessun dato'))}${n.tot ? `<b style="display:block;margin:12px 0 4px">Turnover per tipo</b><div class="wrap"><table class="cmp"><tr><th></th><th>Turnover</th><th>Sul totale (${n.tot})</th></tr>${turnRows(n)}</table></div>` : '<div class="mu fs13 mt8">Nessun turnover registrato.</div>'}${n.tot ? `<b style="display:block;margin:12px 0 4px">Dove perdiamo il disco</b>${locBlock(b)}` : ''}${legend('lgl', 'Possessi non convertiti = possessi nostri finiti in turnover · Mete con recupero non segnate = mete partite in difesa in cui abbiamo recuperato il disco almeno una volta ma non abbiamo segnato (si contano mete, non singole occasioni) · Per tipo: errore di lancio, intercetto avversario, errore di presa, stall out.')}</div>`;
   return `${briefHtml(b, agg)}<div class="rsg">${att}${def}</div>${lose}`
     + changesHtml(b, agg)
     + (agg ? seasonHtml() : lvTrend(b))
@@ -172,9 +177,9 @@ function secTurnover(b) {
   let half = '';
   if (UI.PER === 'all' && b.half != null && b.half > 0 && b.half < b.points.length) {
     const h1 = teamNums(Object.assign({}, b, {points: b.points.slice(0, b.half), cur: null})), h2 = teamNums(Object.assign({}, b, {points: b.points.slice(b.half), cur: null})), m1 = h1.no + h1.nd, m2 = h2.no + h2.nd;
-    half = `<div class="card"><b>Nei due half</b><div class="wrap mt6"><table class="cmp"><tr><th></th><th>1° half</th><th>2° half</th></tr>${zrow('Turnover per meta', tpm(h1.tot, m1), tpm(h2.tot, m2))}</table></div>${m1 < LOW || m2 < LOW ? `<div class="mu fs12 mt4"><b>Meno di ${LOW} mete in un half</b></div>` : ''}</div>`;
+    half = `<div class="card"><b>Nei due half</b><div class="wrap mt6"><table class="cmp"><tr><th></th><th>1° half</th><th>2° half</th></tr>${zrow('Turnover per meta', tpm(h1.tot, m1), tpm(h2.tot, m2), quo(h1.tot, m1), quo(h2.tot, m2), -1)}</table></div>${m1 < LOW || m2 < LOW ? `<div class="mu fs12 mt4"><b>Meno di ${LOW} mete in un half</b></div>` : ''}</div>`;
   }
-  return `<div class="card">${tiles(per('Turnover per meta', n.tot, m))}<b style="display:block;margin:12px 0 4px">Per tipo</b><div class="wrap"><table class="cmp neu"><tr><th></th><th>Turnover</th><th>Sul totale (${n.tot})</th></tr>${turnRows(n)}</table></div></div>${lk ? locHtml(b) : '<p class="mu fs13 hint">Per vedere dove perdete il disco, indica centro campo o meta quando registri un turnover.</p>'}${half}`;
+  return `<div class="card">${tiles(per('Turnover per meta', n.tot, m))}<b style="display:block;margin:12px 0 4px">Per tipo</b><div class="wrap"><table class="cmp"><tr><th></th><th>Turnover</th><th>Sul totale (${n.tot})</th></tr>${turnRows(n)}</table></div></div>${lk ? locHtml(b) : '<p class="mu fs13 hint">Per vedere dove perdete il disco, indica centro campo o meta quando registri un turnover.</p>'}${half}`;
 }
 function secPasses(b) {
   firstOpen('pa', 'anhm');

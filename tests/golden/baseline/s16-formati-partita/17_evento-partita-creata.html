@@ -68,14 +68,14 @@
 </path>
 </svg>Attacco</button>
 <button data-a="typ" data-v="D" aria-pressed="false">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
 </path>
 </svg>Difesa</button>
 </div>
 </div>
   <h2>Chi gioca nella prima meta? (0/4)</h2>
-<div class="mu lb lnt">Linea attacco · consigliata</div>
+<div class="mu lb lnt kO" id="ls0">Linea attacco · consigliata</div>
 <div class="grid lng">
 <button data-a="tog" data-v="p1" class="ptile" aria-pressed="false" aria-label="Anna, numero 1, Handler">
 <b>Anna</b>
@@ -107,7 +107,7 @@
 </span>
 </button>
 </div>
-<div class="mu lb lnt">Linea difesa</div>
+<div class="mu lb lnt kD" id="ls1">Linea difesa</div>
 <div class="grid lng">
 <button data-a="tog" data-v="p7" class="ptile" aria-pressed="false" aria-label="Giulia, numero 7, Handler">
 <b>Giulia</b>
@@ -173,7 +173,39 @@
 </div>
 </div>
 </div>
-<button data-a="start" class="big pri stick off" aria-disabled="true" aria-description="Servono 4 giocatori (0/4)" data-why="Servono 4 giocatori (0/4)">Servono 4 giocatori (0/4)</button>
+<div class="stick gdw">
+<div class="gd">
+<div class="gdt" role="group" aria-label="Linea: 0 su 4">
+<span class="pill gdy O">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4.5 12h14">
+</path>
+<path d="M13 6l6 6-6 6">
+</path>
+</svg>Attacco</span>
+<span class="gds">
+<i class="gdd">
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+<i class="">
+</i>
+</i>
+<b>0/4</b>
+</span>
+</div>
+<div class="gdg" role="group" aria-label="Vai a una linea">
+<button class="kO" data-a="go" data-v="ls0" aria-label="Vai a Attacco: 0 scelti su 4">Attacco <b>0</b>
+</button>
+<button class="kD" data-a="go" data-v="ls1" aria-label="Vai a Difesa: 0 scelti su 4">Difesa <b>0</b>
+</button>
+</div>
+</div>
+<button data-a="start" class="big pri off" aria-disabled="true" aria-description="Scegli ancora 4 giocatori" data-why="Scegli ancora 4 giocatori">Scegli ancora 4 giocatori</button>
+</div>
 <button data-a="endg" class="big mt16 endb off" aria-disabled="true" aria-description="Registra almeno una meta: senza mete non c’è un risultato" data-why="Registra almeno una meta: senza mete non c’è un risultato">Termina partita</button>
 [tabs]
 <div class="tb">

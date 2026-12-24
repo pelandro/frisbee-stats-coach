@@ -70,12 +70,14 @@ const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/
  map:'<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
  flame:'<path d="M12 3c.5 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.2 2-4.2.2 1.2.8 2 1.6 2.4C11 8.5 11 5.5 12 3z"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>'};
-const EMI2={'⚙':'sliders','☀':'sun','🏟':'zone','🎯':'target','↻':'turn','🛡':'shield','🏃':'run','🩹':'med','✖':'xc','🥏':'disc','↩':'undo','✏':'pen','✎':'pen','💾':'save','⬇':'down','⬆':'up','👁':'eye','📋':'copy','📊':'chart','📈':'trend','🌱':'leaf','🏖':'sun','⏸':'pause','🔄':'sync','🔢':'hash','✕':'x','✓':'check','ⓘ':'info','👥':'people','☁':'cloud','⚠':'warn','⚡':'bolt','✨':'spark','⏱':'timer','🔷':'zone','🕘':'hist','📍':'pin','💨':'wind','👤':'person','🌐':'globe','🗺':'map','🔥':'flame'};
-export const svgI=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[k]+'</svg>';
+const EMI2={'🖼':'camera','⚙':'sliders','☀':'sun','🏟':'zone','🎯':'target','↻':'turn','🛡':'shield','🏃':'run','🩹':'med','✖':'xc','🥏':'disc','↩':'undo','✏':'pen','✎':'pen','💾':'save','⬇':'down','⬆':'up','👁':'eye','📋':'copy','📊':'chart','📈':'trend','🌱':'leaf','🏖':'sun','⏸':'pause','🔄':'sync','🔢':'hash','✕':'x','✓':'check','ⓘ':'info','👥':'people','☁':'cloud','⚠':'warn','⚡':'bolt','✨':'spark','⏱':'timer','🔷':'zone','🕘':'hist','📍':'pin','💨':'wind','👤':'person','🌐':'globe','🗺':'map','🔥':'flame'};
+/* le icone con un significato portano la loro classe: turnover arancio, difesa blu, meta subita rosso (i colori stanno nel CSS) */
+const ICK={turn:' i-to',shield:' i-df',xc:' i-ko'};
+export const svgI=k=>'<svg class="ic'+(ICK[k]||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[k]+'</svg>';
 const EMK=Object.keys(EMI2).join('|');
 const EMRX=new RegExp('^\\s*('+EMK+')[\\uFE0E\\uFE0F]?\\s*','u'),EMG=new RegExp('('+EMK+')[\\uFE0E\\uFE0F]?\\s*','gu');
 /* le emoji a metà riga (registro eventi, righe di stato, durate) diventano icone nei soli contenitori di testo dell'app; ⭐ e 💀 restano emoji perché sono volute */
-const EMSEL='.mu,.rcm,.rev,.pt,.pch>b,.hst,.hit,.pbg';
+const EMSEL='.nxh,.mu,.rcm,.rev,.pt,.pch>b,.hst,.hit,.pbg';
 const CHV='<svg class="chv" viewBox="0 0 11 19" aria-hidden="true"><path d="M9.2 1.7L1.9 9.5l7.3 7.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export function iconize(root){if(!root)return;root.querySelectorAll('button.back,button.nbb').forEach(b=>{if(b.classList.contains('bkc'))return;const t=b.textContent.trim();if(t[0]!=='‹')return;b.setAttribute('aria-label',t.slice(1).trim()||'Indietro');b.innerHTML=CHV;b.classList.add('bkc')});root.querySelectorAll('button,h2,.pill,.cst,.hdb>span,button>span:first-child,.kt>.kl,.lnh,.flh>b,.sst').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const m=EMRX.exec(n.nodeValue);if(!m)return;const k=EMI2[m[1]];if(!k)return;
  n.nodeValue=n.nodeValue.slice(m[0].length);const t=document.createElement('template');t.innerHTML=svgI(k);b.insertBefore(t.content.firstChild,n);
