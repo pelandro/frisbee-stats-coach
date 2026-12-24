@@ -73,8 +73,18 @@ jobs:
         run: |
           set +e +o pipefail
           mkdir -p /tmp/shots
-          # se dopo 8 minuti l'app è ancora lì, annota dove è ferma
-          ( sleep 480; pgrep -x UltimateStats >/dev/null && sample UltimateStats 3 -file /tmp/shots/campione-app.txt >/dev/null 2>&1 ) >/dev/null 2>&1 &
+          # ogni 15 secondi: l'app è viva? quanta CPU e memoria usa? se la CPU resta alta, che cosa sta eseguendo
+          ( n=0
+            while sleep 15; do
+              n=$((n + 1)); line=$(ps -axo pid=,pcpu=,rss=,comm= | grep '/UltimateStats$' | head -1)
+              echo "$(date -u +%T) ${line:-assente}" >> /tmp/shots/stato-app.txt
+              set -- $line; [ -n "${1:-}" ] || continue
+              if [ "${2%%.*}" -ge 60 ] || [ $((n % 8)) = 0 ]; then
+                perl -e 'alarm shift; exec @ARGV' 12 sample "$1" 1 -mayDie -file "/tmp/shots/campione-$(printf %03d $n).txt" >/dev/null 2>&1
+                perl -e 'alarm shift; exec @ARGV' 8 xcrun simctl io "$DEVICE" screenshot --type=jpeg "/tmp/shots/vista-$(printf %03d $n).jpg" >/dev/null 2>&1
+              fi
+            done ) >/dev/null 2>&1 &
+          watcher=$!
           perl -e 'alarm shift; exec @ARGV' 660 xcodebuild -project UltimateStats.xcodeproj -scheme UltimateStats \
             -configuration Debug -destination "id=$DEVICE" -derivedDataPath build ICLOUD_ENABLED=NO \
             -parallel-testing-enabled NO -collect-test-diagnostics never \
@@ -82,13 +92,16 @@ jobs:
             tee /tmp/shots/percorso.log |
             grep --line-buffered -E 't = +[0-9.]+s|Test Case|error:|TEST |Failing|ScreensUITests'
           rc=${PIPESTATUS[0]}
+          kill "$watcher" 2>/dev/null
+          cp ~/Library/Logs/DiagnosticReports/UltimateStats* /tmp/shots 2>/dev/null
+          tail -40 /tmp/shots/stato-app.txt
           perl -e 'alarm shift; exec @ARGV' 90 xcrun simctl spawn "$DEVICE" log show --last 20m --style compact \
             --predicate 'subsystem == "it.ultimatestats"' > /tmp/shots/registro-app.txt 2>&1
           if [ "$rc" != 0 ]; then
             report=$( { echo "uscita $rc"
                         grep -E 'error:|XCTAssert|Test Case|TEST ' /tmp/shots/percorso.log | head -12
                         echo '--- ultime azioni'; grep -E 't = +[0-9.]+s' /tmp/shots/percorso.log | tail -30
-                        [ -f /tmp/shots/campione-app.txt ] && { echo '--- app ferma qui'; grep -m60 -E 'UltimateStats|SwiftUI' /tmp/shots/campione-app.txt; }
+                        echo '--- app'; tail -12 /tmp/shots/stato-app.txt
                       } | cut -c1-220 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' )
             echo "::error title=Percorso nelle schermate::$report"
           fi
