@@ -68,3 +68,12 @@ test('home: la partita in corso sta solo in evidenza, con il suo menu; un evento
   const app = boot([G('g2', 'Aperta', [P('O', goal('a', 'b'))], { tend: null }), G('g1', 'Finita', [P('O', goal('a', 'b'))])], { events: [{ id: 'e1', name: 'Coppa' }] });
   const h = app.ev('homeX()'); assert.equal((h.match(/data-a="opg" data-v="g2"/g) || []).length, 1); assert.match(h, /data-a="menu" data-v="g2"/); assert.match(h, /data-a="opg" data-v="g1"/); assert.match(h, /Nessuna partita/);
 });
+
+test('timeout: quando il conto si chiude da solo (logica della PWA)', APP_ONLY, () => {
+  const g = G('g1', 'vs Uno', [], { tend: null, cur: { type: 'O', players: ['a', 'b', 'c'], field: ['a', 'b', 'c'], events: [], marks: {}, t0: 1 } }), app = boot([g]);
+  const via = () => app.ev("S.games[0].tos.push({team:'us',pt:0,e:0});tmcStart(S.games[0],'us')"), acceso = () => app.ev('!!tmcNow(S.games[0])');
+  via(); assert.equal(acceso(), true);
+  app.ev("S.games[0].cur.events.push({t:'inj',o:'a',i:'b'})"); assert.equal(acceso(), true, 'un cambio non riprende il gioco');
+  app.ev("S.games[0].cur.events.push({t:'to',p:'b'})"); assert.equal(acceso(), false, 'il gioco è ripreso');
+  via(); app.ev('S.games[0].tos.pop()'); assert.equal(acceso(), false, 'timeout annullato');
+});
