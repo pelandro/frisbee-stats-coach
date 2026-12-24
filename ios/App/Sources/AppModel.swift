@@ -50,7 +50,7 @@ final class AppModel: ObservableObject, PlatformServices {
     init() {
         Typography.applyToBars()
         #if DEBUG
-        if let gallery = Gallery() { gallery.run { [weak self] in self?.apply($0) }; return }
+        if let gallery = Gallery() { gallery.run({ [weak self] in self?.apply($0) }, root: AnyView(RootView().environmentObject(self))); return }
         #endif
         start()
         NotificationCenter.default.addObserver(forName: ShortcutRequest.posted, object: nil, queue: .main) { [weak self] _ in

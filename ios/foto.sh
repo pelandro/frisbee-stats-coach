@@ -48,5 +48,6 @@ for theme in $THEMES; do
     done
   done < "$STATES/elenco.txt"
 done
+cp "$STATES"/*.png "$OUT" 2>/dev/null   # immagine per la chat e schermate dell'iPad in orizzontale, disegnate dall'app
 echo "foto: $(ls "$OUT"/*.jpg 2>/dev/null | wc -l), schermate senza risposta: $missing"
 [ "$missing" = 0 ]

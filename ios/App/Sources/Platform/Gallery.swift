@@ -11,13 +11,19 @@ import UltimateCore
 final class Gallery {
     private let folder: URL
     private var done = ""
+    private var root = AnyView(EmptyView())
 
     init?() {
         guard let path = ProcessInfo.processInfo.environment["UI_STATI"] else { return nil }
         folder = URL(fileURLWithPath: path, isDirectory: true)
     }
 
-    func run(_ show: @escaping (ViewSnapshot) -> Void) {
+    func run(_ show: @escaping (ViewSnapshot) -> Void, root: AnyView) {
+        self.root = root
+        // l'immagine per la chat, disegnata da SwiftUI con i dati del motore
+        if let data = try? Data(contentsOf: folder.appendingPathComponent("immagine.dati")), let png = StaffCardView.png(from: data) {
+            try? png.write(to: folder.appendingPathComponent("immagine.png"))
+        }
         UIView.setAnimationsEnabled(false)
         Task { @MainActor in
             while true {
@@ -42,6 +48,7 @@ final class Gallery {
             try? await Task.sleep(nanoseconds: 650_000_000)
             scroll?.setContentOffset(CGPoint(x: 0, y: -(scroll?.adjustedContentInset.top ?? 0)), animated: false)
         }
+        if page == 0, pages == 0, name.hasPrefix("meta-") || name.hasPrefix("linea-"), UIDevice.current.userInterfaceIdiom == .pad { await landscape(name, dark: dark) }
         if pages == 0, let scroll {
             let visible = scroll.bounds.height - scroll.adjustedContentInset.top - scroll.adjustedContentInset.bottom
             let step = max(200, visible - 40)
@@ -53,6 +60,20 @@ final class Gallery {
             }
         }
         try? "\(done) \(max(1, pages))\n".write(to: folder.appendingPathComponent("fatto.txt"), atomically: true, encoding: .utf8)
+    }
+
+    /// `simctl` non sa girare l'iPad: la stessa schermata si disegna in un riquadro largo quanto un iPad in orizzontale.
+    private func landscape(_ name: String, dark: Bool) async {
+        guard let window else { return }
+        let host = UIHostingController(rootView: root)
+        host.overrideUserInterfaceStyle = dark ? .dark : .light
+        host.view.frame = CGRect(x: 0, y: 0, width: 1194, height: 834)
+        window.addSubview(host.view)
+        host.view.layoutIfNeeded()
+        try? await Task.sleep(nanoseconds: 700_000_000)
+        let png = UIGraphicsImageRenderer(bounds: host.view.bounds).pngData { _ in host.view.drawHierarchy(in: host.view.bounds, afterScreenUpdates: true) }
+        host.view.removeFromSuperview()
+        try? png.write(to: folder.appendingPathComponent("lato-\(dark ? "scuro" : "chiaro")-\(name).png"))
     }
 
     private var window: UIWindow? {

@@ -63,6 +63,7 @@ export async function states(save) {
   await h.act('tab', 'all');
   await h.act('lv', 'r'); snap('generali-riepilogo');
   await h.act('lv', 'a'); snap('generali-analisi');
+  await h.act('lvs', 'cf'); snap('generali-confronto'); await h.act('lvs', 'at');
   await h.act('lv', 'd'); snap('generali-dettagli');
   await h.act('open', 'filt'); snap('generali-filtri'); await h.act('open', 'filt');
 
@@ -82,6 +83,7 @@ export async function states(save) {
 
   /* nuova partita */
   await h.act('newg'); snap('nuova-partita-vuota');
+  await h.act('open', 'nfo');
   await h.set('#nn', 'vs Verona'); await h.act('nfm', 'grass'); await h.act('nftm', tid(1)); await h.act('nfr', 's'); await h.act('open', 'nfx'); snap('nuova-partita');
   await h.act('nfm', 'custom'); snap('nuova-personalizzata'); await h.act('nfm', 'grass');
   await h.act('nfc'); await h.tick(1000); snap('linea-vuota');
@@ -105,6 +107,7 @@ export async function states(save) {
   await h.act('them'); await h.tick(1000);
   await h.act('ed', undefined, { i: 0 }); snap('modifica-meta'); await h.act('edx');
   await h.act('tmo', 'us');
+  { const v = h.call('view'), c = v.live.timeouts.countdown; c.start = Date.now(); c.end = c.start + 59 * 6e4; save('conto-timeout', v, h); }   // finisce un'ora dopo: nella foto deve scorrere ancora
   await h.act('sellast'); await h.act('start'); await h.tick(300); await h.act('goal'); await h.act('pick', line[4]); await h.act('pick', line[5]); await h.tick(1000);
   await h.act('back'); snap('home-in-corso');
   await h.act('opg', (await h.state()).games.find(g => !g.tend).id);
@@ -136,6 +139,11 @@ if (process.argv[2]) {
   const out = process.argv[2], names = [];
   fs.mkdirSync(out, { recursive: true });
   await states((name, view) => { names.push(name); fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify(view)); });
+  /* i dati dell'immagine per la chat: la disegna l'app */
+  const h = await createEngine({ seed: season() }), won = (await h.state()).games[0].id;
+  h.call('act', { a: 'img', v: won });
+  const card = h.peek().events.find(e => e.type === 'share').files[0];
+  fs.writeFileSync(path.join(out, 'immagine.dati'), Buffer.from(card.b64, 'base64'));
   fs.writeFileSync(path.join(out, 'elenco.txt'), names.join('\n') + '\n');
   console.log(names.length + ' schermate');
 }
