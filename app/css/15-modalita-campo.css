@@ -22,7 +22,7 @@
 :root[data-hc="1"] button{min-height:58px;border:2px solid var(--bd);font-weight:700;background-image:none!important;box-shadow:none!important}
 :root[data-hc="1"] .grid>button{min-height:64px}
 :root[data-hc="1"] button.pri,:root[data-hc="1"] button[data-a=goal],:root[data-hc="1"] button[data-a=pull],:root[data-hc="1"] .grid>button.on,:root[data-hc="1"] .chip.on,:root[data-hc="1"] .seg2 button.on,:root[data-hc="1"] .segc>button.on,:root[data-hc="1"] .pill.us{background:var(--acf)!important;color:var(--acx)!important;border-color:var(--bd)}
-:root[data-hc="1"] button.off,:root[data-hc="1"] button:disabled{opacity:.45}
+:root[data-hc="1"] button.off:not(.on),:root[data-hc="1"] button:disabled{opacity:.45}
 :root[data-hc="1"] .segc{background:transparent;gap:6px}
 :root[data-hc="1"] .mu,:root[data-hc="1"] h2{color:var(--mu)}
 :root[data-hc="1"] .tabs button{min-height:60px}

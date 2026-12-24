@@ -519,7 +519,7 @@ private struct TypeKey: View {
     var body: some View {
         let attack = item.v == "O", color = attack ? Palette.acFill : Palette.defence
         let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
-        ItemButton(item: item, dimmed: item.isOn ? 1 : 0.4) {
+        ItemButton(item: item, dimmed: 0.4) {
             HStack(spacing: 9) {
                 Image(systemName: attack ? "arrow.right" : "shield.fill").font(.system(size: 16, weight: .bold)).foregroundColor(item.isOn ? .white : color)
                 Text(IconText.spoken(item.label)).font(.jakarta(16.5, .bold)).foregroundColor(item.isOn ? .white : Palette.tx)

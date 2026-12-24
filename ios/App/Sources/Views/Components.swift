@@ -101,7 +101,7 @@ struct ItemButton<Label: View>: View {
             label.touchArea()
         }
         .buttonStyle(PressStyle())
-        .opacity(item.isOff ? dimmed : 1)
+        .opacity(item.isOff && !item.isOn ? dimmed : 1)   // spento ma scelto (per esempio chi ha il disco): è un'informazione e si deve leggere
         .accessibilityLabel(item.spoken)
         .accessibilityAddTraits(item.isOn ? .isSelected : [])
         .accessibilityHint(item.isOff ? (item.why ?? "Non disponibile") : "")
