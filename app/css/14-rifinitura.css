@@ -49,8 +49,8 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 
 /* Nuova partita: scelta di squadra ed evento con lo stile di selezione di iOS (tinta chiara, bordo e testo accento), più bassa;
    il verde pieno resta al pulsante principale */
-.grid>button[data-a=nftm],.grid>button[data-a=nfe],.card .grid>button[data-a=nftm],.card .grid>button[data-a=nfe]{min-height:46px;font-size:var(--fs-body)}
-.grid>button[data-a=nftm].on,.grid>button[data-a=nfe].on,.card .grid>button[data-a=nftm].on,.card .grid>button[data-a=nfe].on,.fmts>button[data-a=nfm].on,.card .fmts>button[data-a=nfm].on{background:rgba(var(--acr),.14);background-image:none;color:var(--ac-tx);box-shadow:inset 0 0 0 1.5px rgba(var(--acr),.55)}
+:is(.grid,.card .grid)>button:is([data-a=nftm],[data-a=nfe],[data-a=evtm]){min-height:46px;font-size:var(--fs-body)}
+:is(.grid,.card .grid)>button:is([data-a=nftm],[data-a=nfe],[data-a=evtm]).on,:is(.fmts,.card .fmts)>button:is([data-a=nfm],[data-a=evmode]).on{background:rgba(var(--acr),.14);background-image:none;color:var(--ac-tx);box-shadow:inset 0 0 0 1.5px rgba(var(--acr),.55)}
 
 /* Nuova partita: la sezione Evento compare dopo la scelta della squadra, salendo e schiarendosi (una volta, quando appare) */
 @keyframes nfev{from{opacity:0;transform:translateY(-6px)}}
@@ -144,3 +144,12 @@ h2.fh{display:flex;align-items:center;margin-bottom:0}h2.fh .fhb{flex:1;width:au
 /* M5 · gli errori hanno un avviso a sé: icona nel colore dell'errore, testo invariato (leggibile in chiaro, scuro e alto contrasto), annuncio immediato */
 #toast.err .ic{color:var(--rd)}
 .lbm+.chips.lnp{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0}
+
+/* area di tocco: almeno 44 px in altezza anche per i comandi disegnati più bassi (il disegno non cambia) */
+[data-a=edm],[data-a=nfx]{position:relative}
+[data-a=edm]::after,[data-a=nfx]::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+.lvX .xs,.nxt button[data-a=undo]{min-height:44px}
+.secx{padding-top:7px;padding-bottom:7px}
+/* fogli: le opzioni non toccano la griglia dei nomi (si sbagliava tasto) */
+.sheet .chips.pop{margin-bottom:var(--sp-3)}
+:root[data-tz] .segc{flex-wrap:wrap}:root[data-tz] .segc>button{min-width:min-content}   /* testo grande: le scelte vanno su due righe invece di uscire a destra */

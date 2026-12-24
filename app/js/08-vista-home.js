@@ -36,7 +36,7 @@ export function chips(p,i){const inj=evs(p,'inj').map(e=>e.o);
   return `<button class="chip" data-a="mk" data-i="${i}" data-v="${id}">${esc(nm(id))}${inj.includes(id)?' 🩹':''}${cnt(l,'star')?' ⭐'+(cnt(l,'star')>1?'×'+cnt(l,'star'):''):''}${cnt(l,'skull')?' 💀'+(cnt(l,'skull')>1?'×'+cnt(l,'skull'):''):''}${to?' ↻'+to:''}</button>`}).join('')}
 
 export function hdr(g){const[u,t]=score(g),evn=g.ev?(S.events.find(e=>e.id===g.ev)||{name:''}).name:'';
- const info=[evn,tmName(g),g.day?'Day '+g.day:'',tOf(g)?'ore '+tOf(g):'',isMx(g)?'Mixed':'',fmtLabel(g),trkMode(g)==='a'?'🎯 Avanzata':''].filter(Boolean).map(esc).join(' · ');
+ const info=[evn,tmName(g),g.day?'Day '+g.day:'',tOf(g)&&!g.t0?'ore '+tOf(g):'',isMx(g)?'Mixed':'',fmtLabel(g),trkMode(g)==='a'?'🎯 Avanzata':''].filter(Boolean).map(esc).join(' · ');
  return `<div class="hdr"><div class="hrow"><button class="back" data-a="back">‹ Partite</button><div class="htitle"><b>${esc(g.name)}</b><div class="mu">${info}</div></div><div class="hscore"><small>NOI</small><span class="${u>t?'lead':''}">${u}</span><i>–</i><span class="${t>u?'lead':''}">${t}</span><small>LORO</small></div></div><div class="mu hinfo"><span class="hit"><span class="hst${g.t0&&!g.tend?' lv':''}">${g.tend?'Terminata':g.t0?'<span class="ldot"></span>In corso':'Non ancora iniziata'}</span>${g.t0?'<span class="hst" title="Durata della partita">⏱ <span id="gt">'+dur(g)+'</span></span>':''}${g.cur?'<span class="hst" title="Durata della meta in corso">meta <span id="pt">'+fmt(Date.now()-g.cur.t0)+'</span></span>':''}<span class="hst" title="Si gioca a ${g.cap||15}">a ${g.cap||15}</span></span><span class="hbtns"><button class="gbtn" data-a="fldm" aria-label="Modalità campo: contrasto, trasparenze e dimensione del testo">☀︎</button><button class="gbtn" data-a="help" aria-label="Come funziona">ⓘ</button></span></div>${svAlerts(true)}</div>`}
 export const chW=h=>{const a=document.getElementById('app'),cw=Math.max(250,((a&&a.clientWidth)||innerWidth-24)-30),k=Math.min(1.45,Math.max(1,innerHeight*.5/h),Math.max(1,cw/340));return{W:Math.round(cw/k),k}};
 export const tOf=g=>g.time||(g.t0?new Date(g.t0).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}):'');
@@ -59,7 +59,7 @@ function pinHtml(){const L=livG();if(!L.length)return '';const g=L[0],[u,t]=scor
 export function homeX(){
  const ev=S.evId?S.events.find(e=>e.id===S.evId):null;if(S.evId&&!ev)S.evId=null;
  const st=`<div class="cst${SYS.cloud==='err'||SYS.localOk===false?' bad':''}">${cloudShort()}</div>`+(acctOthers().length?`<div class="cst acw" role="status">👤 Account in uso: <b>${SY.owner?esc(SY.owner.email||'Account'):'Dati senza account'}</b></div>`:'');   /* con più account sul telefono si vede sempre quale è attivo */
- const createBtn=`<button data-a="newg"${offA(S.roster.length?'':'Prima aggiungi i giocatori in Squadra','big pri')}>＋ Crea partita</button>`,importBtn=`<button class="xs" data-a="impick">⬆ Importa PDF</button>`;
+ const createBtn=`<button data-a="newg"${offA(S.roster.length?'':'Prima aggiungi i giocatori in Squadra','big pri')}>＋ Crea partita</button>`,importBtn=`<button class="xs" data-a="impick">⬆ Importa backup o PDF</button>`;
  const btns=`${createBtn}<div class="mt8">${importBtn}</div><div style="height:10px"></div>`;
  if(ev){
   const gs=S.games.filter(g=>g.ev===ev.id),others=S.games.filter(g=>g.ev!==ev.id),days=[...new Set(gs.map(g=>g.day||1))].sort((a,b)=>a-b);

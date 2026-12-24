@@ -225,3 +225,14 @@ test('tutte le schermate: ogni azione resta raggiungibile e ogni componente è c
   assert.ok(count > 50, 'schermate: ' + count);
   for (const t of ['tiles', 'recap', 'player', 'section', 'stepper', 'table', 'banner', 'hero', 'steps', 'zones', 'scale', 'strip', 'lineup', 'list', 'kv', 'help', 'empty', 'game', 'compare', 'entry']) assert.ok(kinds.has(t), 'manca un esempio di ' + t);
 });
+
+test('testi e disegni: a capo come nella PWA, legenda con i colori, mappe del riassunto, provenienza delle regole', () => {
+  const uno = html => screenBlocks(html).blocks;
+  assert.equal(uno('<div class="mu">Noi 3 · Loro 2<br>Serie più lunghe: 2</div>')[0].s, 'Noi 3 · Loro 2\nSerie più lunghe: 2');
+  const l = uno('<div class="mt16"><b>Hold e Break</b> <span class="slg"><span style="--c:var(--ch-hold)">Hold</span><span style="--c:var(--ch-break)">Break</span></span></div>')[0];
+  assert.deepEqual(l.runs.filter(r => r.c).map(r => r.c), ['ch-hold', 'ch-break']); assert.match(l.s, /● Hold ● Break/);
+  const m = uno('<div data-k="hm"><svg role="img" aria-label="Turnover · heat map" viewBox="0 0 100 37"><rect width="100" height="37" fill="#d2e8dc"/></svg></div>')[0];
+  assert.equal(m.t, 'drawing'); assert.equal(m.label, 'Turnover · heat map');
+  const r = uno('<div class="card"><button class="hdb" data-a="open" data-v="nfo" aria-expanded="false"><span class="fl2"><span>Grass 7v7</span><small class="mu">Dalla squadra «A»</small></span></button></div>')[0];
+  assert.equal(r.title, 'Grass 7v7'); assert.equal(r.detail, 'Dalla squadra «A»');
+});

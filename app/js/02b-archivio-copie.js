@@ -49,8 +49,8 @@ const archSig=o=>h53(JSON.stringify([o.roster,o.games,o.events,o.teams].concat(o
 const archData=()=>archSig(S);
 /* ultimo salvataggio: si riscrive solo se il contenuto è cambiato; uno stato vuoto non sostituisce mai uno con dati.
    lok = la memoria del telefono funzionava quando si è scritto (se no, la copia è più recente di ciò che il telefono ha). */
-async function archPutCur(){if(archEmpty())return false;const json=JSON.stringify(S),h=h53(json),lok=SYS.localOk!==false;if(h===ARCH.lastH&&ARCH.cur&&ARCH.cur.lok===lok)return false;
- const rec={t:Date.now(),h,json,games:S.games.length,roster:S.roster.length,lok,hd:archData()};await ARCHDB.putCur(rec);ARCH.lastH=h;ARCH.cur={t:rec.t,h,games:rec.games,roster:rec.roster,lok,hd:rec.hd};return true}
+async function archPutCur(){if(archEmpty())return false;const t0=Date.now(),json=JSON.stringify(S),h=h53(json),lok=SYS.localOk!==false;if(h===ARCH.lastH&&ARCH.cur&&ARCH.cur.lok===lok)return false;
+ const rec={t:Date.now(),h,json,games:S.games.length,roster:S.roster.length,lok,hd:archData()};ARCH.ms=Date.now()-t0;await ARCHDB.putCur(rec);ARCH.lastH=h;ARCH.cur={t:rec.t,h,games:rec.games,roster:rec.roster,lok,hd:rec.hd};return true}
 /* copia con nome: kind = avvio | giorno | prima-… ; json = testo da conservare (di default lo stato attuale). Due copie di fila identiche non si duplicano. */
 async function archSnapNow(kind,why,json){if(!ARCH.ok)return null;
  const j=json!=null?json:JSON.stringify(S),h=h53(j),last=ARCH.snaps.find(s=>s.kind===kind);if(last&&last.h===h)return last.id;
@@ -76,8 +76,10 @@ export const archSnapshot=(kind,why,json)=>archRun(()=>archSnapNow(kind,why,json
 async function archAuto(){if(archEmpty())return;await archPutCur();
  await archSnapNow('avvio','Inizio sessione');
  if(!ARCH.snaps.some(s=>s.kind==='giorno'&&s.day===archDay(Date.now())))await archSnapNow('giorno','Copia del giorno')}
-/* scrittura posticipata: dopo un salvataggio si aspetta un attimo per raggruppare i tocchi; si scrive subito quando la pagina va in secondo piano */
-export function archSched(){if(!ARCH.ok||!ARCH.ready||SYS.SAVELOCK||ARCH.tm)return;ARCH.tm=setTimeout(archFlush,1500)}
+/* scrittura posticipata: dopo un salvataggio si aspetta un attimo per raggruppare i tocchi; si scrive subito quando la pagina va in secondo piano.
+   Con un archivio grande prepararla costa (ARCH.ms, il tempo dell'ultima volta): si aspetta in proporzione, al massimo 15 secondi, così non rallenta i tocchi. L'archivio principale resta scritto a ogni tocco. */
+export const archWait=()=>Math.max(1500,Math.min(15000,40*(ARCH.ms||0)));
+export function archSched(){if(!ARCH.ok||!ARCH.ready||SYS.SAVELOCK||ARCH.tm)return;ARCH.tm=setTimeout(archFlush,archWait())}
 export function archFlush(){clearTimeout(ARCH.tm);ARCH.tm=0;if(!ARCH.ok||!ARCH.ready||SYS.SAVELOCK)return ARCH.q;
  return archRun(async()=>{await archPutCur();if(!archEmpty()&&!ARCH.snaps.some(s=>s.kind==='giorno'&&s.day===archDay(Date.now())))await archSnapNow('giorno','Copia del giorno')}).catch(()=>{})}
 /* testo di una copia, solo se integro (l'impronta deve coincidere) */

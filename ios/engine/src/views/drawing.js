@@ -180,4 +180,5 @@ export function drawing(svg) {
   return clean({ t: 'drawing', minX: box[0], minY: box[1], width: box[2], height: box[3], label: svg.attrs['aria-label'] || 'Grafico', tap: svg.attrs['data-a'], ops });
 }
 const clean = o => { for (const k of Object.keys(o)) if (o[k] === undefined || o[k] === null || o[k] === false) delete o[k]; return o; };
-export const isDrawing = n => n.tag === 'svg' && /(^|\s)(chart|fld|radar)(\s|$)/.test(n.attrs.class || '');
+/* anche le mappe di calore del riassunto (data-k="hm"), che non hanno classi perché devono valere pure nel testo copiato */
+export const isDrawing = n => n.tag === 'svg' && (/(^|\s)(chart|fld|radar)(\s|$)/.test(n.attrs.class || '') || !!(n.parent && n.parent.attrs && n.parent.attrs['data-k'] === 'hm'));

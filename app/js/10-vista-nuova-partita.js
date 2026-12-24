@@ -1,5 +1,5 @@
 import {S} from './00a-stato.js';
-import {FMT_ORD, FORMATI, fmtContHtml, fmtFldStd, fmtInfo, fmtSpec} from './01a-formati.js';
+import {FMT_ORD, FORMATI, fmtContHtml, fmtFldStd, fmtSpec} from './01a-formati.js';
 import {esc, offA} from './01-util.js';
 import {TM, tv} from './03-stato-dati.js';
 import {nPl} from './05-helper-partita.js';
@@ -12,7 +12,7 @@ let nfEvOn=false;
 const stp=(a,vp,lab,val)=>`<div class="stpr"><b>${lab} · ${val}</b><div class="stp"><button data-a="${a}" data-v="${vp}-" aria-label="${lab}: meno">−</button><i></i><button data-a="${a}" data-v="${vp}+" aria-label="${lab}: più">+</button></div></div>`;
 const fmtPicker=f=>{const sp=fmtSpec(f);
  return `<div class="fmts" role="group" aria-label="Tipo di partita">${FMT_ORD.map(k=>{const q=FORMATI[k];return `<button data-a="nfm" data-v="${k}" class="${f.mode===k?'on':''}" aria-pressed="${f.mode===k}">${q.ico} ${q.nome}<br><span class="fs12">${k==='custom'?'scegli tu':q.n+'v'+q.n+' · fino a '+q.cap}</span></button>`}).join('')}</div>${
-  !f.mode?'':`<div class="fmtc">${f.mode==='custom'?stp('nfn','','Giocatori per squadra',sp.n)+stp('nfk','','Punti per vincere',sp.cap)+fmtContHtml('nfcp',sp.cont):`<div class="mu fs12">${fmtInfo(f,true)}${f.mode==='indoor'?' · regole del beach':''}</div>`}</div>`}`};
+  !f.mode?'':`<div class="fmtc">${f.mode==='custom'?stp('nfn','','Giocatori per squadra',sp.n)+stp('nfk','','Punti per vincere',sp.cap)+fmtContHtml('nfcp',sp.cont):f.mode==='indoor'?'<div class="mu fs12">Regole del beach</div>':''}</div>`}`};
 /* misure del campo (servono alla registrazione avanzata: distanze, huck, mappe) */
 const fmtField=f=>{if(!f.mode)return '';const sp=fmtSpec(f);
  return `<div class="mu fs12 mt12">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>${stp('nfl','L','Lunghezza',sp.fld.L+' m')}${stp('nfl','W','Larghezza',sp.fld.W+' m')}${stp('nfl','Z','Profondità mete',sp.fld.Z+' m')}${f.mode!=='custom'&&!fmtFldStd(f)?'<button class="lnk mt4" data-a="nfl" data-v="R">Misure standard</button>':''}`};
@@ -30,7 +30,7 @@ export function newHtml(){const f=S.nf;
  if(mf&&!mf.ok)warn.push(`Mixed ${mf.b}-${mf.sm}: tra i presenti ci sono ${mf.m} uomini e ${mf.f} donne${mf.x?' (e '+mf.x+' senza genere)':''}. Per formare una linea servono almeno ${mf.b} e ${mf.sm} (in un senso o nell’altro): la partita si crea, ma non si potrà iniziare una meta finché non aggiungi giocatori.`);
  if(noGen)warn.push(`${noGen===1?'Un giocatore non ha':noGen+' giocatori non hanno'} il genere: impostalo in Squadra (serve per il Mixed).`);
  const ok=need&&have>=need&&!warn.length;
- const rdy=have?`<div class="nfrdy ${ok?'ok':warn.length?'warn':''}" role="status"><b>${ok?'✓ ':''}${need?have+'/'+need+' giocatori selezionati':have+' giocatori selezionati'}${ok&&have>need?' · '+need+' in campo per meta':''}</b>${warn.map(w=>`<div class="mu fs13 mt4">${esc(w)}</div>`).join('')}${ok?'<div class="mu fs13 mt4">Formazione completa: potrai iniziare la prima meta appena scegli la linea.</div>':''}</div>`:'';
+ const rdy=have?`<div class="nfrdy ${ok?'ok':warn.length?'warn':''}" role="status"><b>${ok?'✓ ':''}${need&&have<need?have+'/'+need+' giocatori selezionati':nPl(have,'giocatore selezionato','giocatori selezionati')}${ok&&have>need?' · '+need+' in campo per meta':''}</b>${warn.map(w=>`<div class="mu fs13 mt4">${esc(w)}</div>`).join('')}${ok?'<div class="mu fs13 mt4">Formazione completa: potrai iniziare la prima meta appena scegli la linea.</div>':''}</div>`:'';
  /* «Altre impostazioni»: orientamento e misure del campo (le scelte meno frequenti); chiuse di partenza, con il riassunto di cosa c'è dentro */
  const sum=[f.rec==='a'?'segniamo '+(f.sl==='l'?'a sinistra':'a destra'):'',f.mode?'campo '+sp.fld.L+'×'+sp.fld.W+' m':''].filter(Boolean).join(' · ');
  const op=!!OPEN.nfx;

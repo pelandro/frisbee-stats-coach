@@ -74,9 +74,10 @@ export function recoverSkip(){const o=ARCH.offer,k=ARCH.offerK;UI.SHEET=null;SYS
 function adoptState(o){setS(Object.assign({roster:[],games:[],events:[],evId:null,gid:null,tab:'home',nf:null},o));
  normS();S.tab='home';S.gid=null;S.evId=null;UI.P=null;UI.CFM=null;UI.MENU=null;lsRebuild()}
 /* id = 'current' o l'identificativo di una copia. Prima di sostituire i dati di adesso se ne salva una copia. */
+/* true = fatto · false = la copia non si legge · 'space' = non si riesce a mettere da parte i dati di adesso (memoria piena): in entrambi i casi non è cambiato nulla */
 export async function archRestore(id){const j=await archLoadJson(id);let o;try{o=JSON.parse(j)}catch(e){}
  if(!o||typeof o!=='object'||Array.isArray(o))return false;
- if(!SYS.SAVELOCK&&!archEmpty())await archSnapshot('prima-ripristino','Prima di ripristinare una copia',JSON.stringify(S));
+ if(!SYS.SAVELOCK&&!archEmpty())try{await archSnapshot('prima-ripristino','Prima di ripristinare una copia',JSON.stringify(S))}catch(e){return 'space'}
  const was=SYS.SAVELOCK?null:versionsOf(),dels=S.dels||[];adoptState(o);
  if(was){S.dels=[...new Set((S.dels||[]).concat(dels))].filter(x=>!S.games.some(g=>g.id===x));restamp(was)}   /* scelta dell'utente: vale quello che ha ripristinato, anche sugli altri dispositivi */
  else syForget();   /* i dati di qui erano persi: se online c'è una versione più recente della copia, vince quella */

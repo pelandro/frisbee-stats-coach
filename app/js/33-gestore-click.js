@@ -135,13 +135,13 @@ document.addEventListener('click',ev=>{
  else if(a==='rcvnew'){recoverNew()}
  else if(a==='rcvraw'){recoverRaw()}
  else if(a==='rcvskip'){recoverSkip()}
- else if(a==='rcvidb'){const o=ARCH.offer;if(o&&!rawGuard())archRestore(o.id).then(ok=>{if(ok)toast('Dati ripristinati dalla copia del '+archWhen(o.t)+' ✓');else{ARCH.offer=null;if(SYS.RECOVER){delete SYS.RECOVER.copy;UI.SHEET={k:'rcv',lock:1}}else{SYS.SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia',{err:1})}render()})}
+ else if(a==='rcvidb'){const o=ARCH.offer;if(o&&!rawGuard())archRestore(o.id).then(ok=>{if(ok===true)toast('Dati ripristinati dalla copia del '+archWhen(o.t)+' ✓');else{ARCH.offer=null;if(SYS.RECOVER){delete SYS.RECOVER.copy;UI.SHEET={k:'rcv',lock:1}}else{SYS.SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia',{err:1})}render()})}
  else if(a==='snaplist'){UI.SHEET={k:'snaps'}}
  else if(a==='impmerge'){impApply('merge')}
  else if(a==='impall'){impApply('restore')}
  else if(a==='impno'){SYS.IMP=null}
  else if(a==='snapq'){UI.SHEET={k:'snapq',id:v}}
- else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok?'Copia ripristinata ✓':'Non riesco a leggere questa copia',{err:!ok});render()})}
+ else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok===true?'Copia ripristinata ✓':ok?'Non ripristinata: manca lo spazio per mettere da parte i dati di adesso. Non è cambiato nulla.':'Non riesco a leggere questa copia',{err:ok!==true});render()})}
  else if(a==='retrydb'){syUiRetry()}
  else if(a==='syin'){SYUI.err='';UI.SHEET={k:'syin'}}
  else if(a==='sypw'){syUiPw()}

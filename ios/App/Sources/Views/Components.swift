@@ -49,7 +49,7 @@ enum Tone {
         case "loss", "down": return Palette.loss
         case "live": return Palette.live
         case "mu": return Palette.mu
-        case let series? where series.hasPrefix("dv-"): return Color.drawing(series)
+        case let series? where series.hasPrefix("dv-") || series.hasPrefix("ch-"): return Color.drawing(series)
         default: return nil
         }
     }
@@ -80,6 +80,11 @@ struct PressStyle: ButtonStyle {
     }
 }
 
+extension View {
+    /// I tasti rotondi e le capsule sono alti 38 punti: l'area che risponde al tocco arriva ai 44 consigliati da Apple.
+    func touchArea() -> some View { contentShape(Rectangle().inset(by: -3)) }
+}
+
 /// Un'azione del motore come tasto, con l'aspetto che si vuole. Un tasto «spento» resta toccabile: spiega perché, come nella PWA.
 struct ItemButton<Label: View>: View {
     @EnvironmentObject private var model: AppModel
@@ -93,7 +98,7 @@ struct ItemButton<Label: View>: View {
             model.tap(item)
             if item.a == "go", let target = item.v { jump(target) }
         } label: {
-            label.contentShape(Rectangle())
+            label.touchArea()
         }
         .buttonStyle(PressStyle())
         .opacity(item.isOff ? dimmed : 1)

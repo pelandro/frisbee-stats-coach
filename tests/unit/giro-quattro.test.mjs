@@ -25,6 +25,20 @@ test('timeout: parte il conto, la durata si cambia e resta, si chiude; togliere 
   assert.ok(!/tmc|tod/i.test(JSON.stringify((await h.state()).games)));
 });
 
+test('timeout: «Annulla» ferma anche il conto; finisce quando si riprende a giocare, ma non per un cambio di giocatore', APP_ONLY, async () => {
+  const h = await createEngine();
+  await h.act('tab', 'team'); for (const n of ['Anna', 'Bruno', 'Carla', 'Dario', 'Elena', 'Fabio', 'Giulia', 'Hugo']) { await h.set('#np', n); await h.act('add'); }
+  await h.act('tab', 'home'); await h.act('newg'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfc');
+  const conto = () => h.view().live.timeouts.countdown, ids = (await h.state()).roster.map(p => p.id), giocatori = async () => (await h.state()).games[0].cur.players;
+  for (const id of ids.slice(0, 7)) await h.act('tog', id);
+  await h.act('start'); assert.ok((await h.state()).games[0].cur, 'meta iniziata');
+  await h.act('tmo', 'us'); assert.equal(conto().label, 'Timeout noi');
+  await h.act('undo'); assert.equal((await h.state()).games[0].tos.length, 0); assert.equal(conto(), null);
+  await h.act('tmo', 'us'); await h.act('inj'); await h.act('pick', ids[0]); await h.act('pick', ids[7]);
+  assert.ok((await giocatori()).includes(ids[7]), 'cambio fatto'); assert.ok(conto(), 'il cambio non ferma il conto');
+  await h.act('to'); await h.act('pick', ids[1]); assert.equal(conto(), null);
+});
+
 test('confronto: partite o eventi, stessi numeri del Riepilogo, scelte che restano valide', APP_ONLY, () => {
   const app = boot([G('g3000000000000', 'vs Tre', [P('O', them), P('D', them)]), G('g2000000000000', 'vs Due', [P('O', goal('a', 'b')), P('O', { t: 'to', p: 'a', k: 'l' }, them), P('D', { t: 'def', p: 'b' }, goal('b', 'a'))], { ev: 'e1' }), G('g1000000000000', 'vs <Uno>', [P('O', goal('a', 'b'))])], { events: [{ id: 'e1', name: 'Coppa' }], tab: 'all' });
   assert.deepEqual(J(app, 'cfItems().map(x=>x.id)'), ['e:e1', 'g:g3000000000000', 'g:g2000000000000', 'g:g1000000000000']);

@@ -747,3 +747,11 @@ Analisi e stato di ogni punto in `docs/REVISIONE-COMPLETA.md`. Le scelte tecnich
 - **Immagine per la chat:** il motore iOS consegna i dati con il tipo `application/x-ultimate-card`; il PNG lo disegna SwiftUI.
 - **Siri:** apre soltanto l'app nel punto giusto. Nessuna azione di gioco si registra da fuori.
 - **Partita in evidenza nella Home:** non è più ripetuta nell'elenco; il suo menu «⋯» sta sulla scheda in alto.
+
+## Revisione rigorosa: dati, schermate, prestazioni — non pubblicata (branch `claude/kind-carson-daixvf`)
+- **Dati:** due schede aperte non si coprono più (`34e-altre-schede.js`); risposta persa durante l'invio non crea più un falso conflitto (`SY.sent`); un ripristino arriva anche agli altri dispositivi (`restamp`) e una partita cancellata e poi reimportata ricompare; su iOS un file illeggibile ferma l'avvio invece di sembrare un archivio vuoto. Un ripristino che non può mettere da parte i dati di adesso lo dice (prima: nessun messaggio).
+- **Statistiche:** ricalcolo indipendente di tutte le formule (`tests/unit/statistiche-oracolo.test.mjs`): nessuna differenza.
+- **Conto del timeout:** si ferma con «Annulla» e quando il gioco riprende; un cambio per infortunio non lo ferma.
+- **Schermate:** 58 stati in 5 configurazioni. Corretti: etichetta «half» tagliata, testata troncata, testo «Molto grande» su schermi stretti, spazio fra opzioni e nomi nei fogli, aree di tocco, frasi ripetute in «Nuova partita» e nel Mixed. Nella testata web l'orario compare solo prima dell'inizio (dopo c'è il cronometro; a fine partita sta nel riquadro del risultato).
+- **iOS:** legenda dei grafici con i colori, testi a capo come sul web (`<br>`), mappe di calore nel riassunto, sezione scelta sempre in vista, aree di tocco da 44 punti (`touchArea`).
+- **Prestazioni:** l'impronta `h53` passa su tutto l'archivio a ogni copia automatica e su iPhone il motore gira senza JIT: ora usa variabili locali (stesso valore, circa metà del tempo in JavaScriptCore) e con archivi grandi le copie si distanziano.

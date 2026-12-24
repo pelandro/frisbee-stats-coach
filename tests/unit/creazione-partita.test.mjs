@@ -81,12 +81,12 @@ test('form nuova partita: si può creare senza «Si inizia in» (non è obbligat
   ({ h } = form(nfBase({ mode: null, sel: ids.slice(0, 2) }))); assert.match(txt(h), /Scegli il tipo di partita/);
 });
 
-test('form nuova partita: «N/M giocatori selezionati» e avviso, senza ripetere la frase; completa = ok, in più = «in campo per meta»', APP_ONLY, () => {
+test('form nuova partita: «N/M giocatori selezionati» e avviso finché ne mancano; completa = solo il numero, in più = «in campo per meta»', APP_ONLY, () => {
   let { h } = form(nfBase({ sel: ids.slice(0, 5) }));
   assert.match(h, /class="nfrdy warn" role="status"/); assert.equal((txt(h).match(/5\/7 giocatori selezionati/g) || []).length, 1);
   assert.match(txt(h), /Ne mancano 2\. Puoi creare la partita lo stesso/);
-  ({ h } = form(nfBase({ sel: ids.slice(0, 7) }))); assert.match(h, /class="nfrdy ok" role="status"/); assert.match(txt(h), /✓ 7\/7 giocatori selezionati/);
-  ({ h } = form(nfBase({ sel: ids.slice(0, 9) }))); assert.match(txt(h), /9\/7 giocatori selezionati · 7 in campo per meta/);
+  ({ h } = form(nfBase({ sel: ids.slice(0, 7) }))); assert.match(h, /class="nfrdy ok" role="status"/); assert.match(txt(h), /✓ 7 giocatori selezionati/);
+  ({ h } = form(nfBase({ sel: ids.slice(0, 9) }))); assert.match(txt(h), /✓ 9 giocatori selezionati · 7 in campo per meta/);
   ({ h } = form(nfBase({ sel: [] }))); assert.doesNotMatch(h, /nfrdy/);                    // nessuna selezione: nessun riquadro
 });
 

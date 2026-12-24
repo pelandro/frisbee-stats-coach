@@ -45,3 +45,13 @@
 :root[data-hc="1"] button.li:last-child{border-bottom:0}
 :root[data-hc="1"] button.pinl{min-height:0;font-weight:inherit}
 :root[data-hc="1"] button.fhb{min-height:44px;border:0;font-weight:inherit}
+:root[data-hc="1"] button.mre{width:44px;min-width:44px;height:44px;min-height:44px}
+:root[data-hc="1"] button.xs{min-height:44px}
+/* barra delle schede: il testo cresce finché l'etichetta più lunga sta nella sua colonna, e non viene mai tagliata in basso */
+.tabs button span{max-height:1.4em}
+@media (max-width:699px){.tabs:not(.two) button{font-size:min(var(--fs-th),3.3vw)}}
+:root[data-tz] .lic b{white-space:normal;overflow-wrap:break-word}:root[data-tz] .li .lir{flex:0 1 auto;max-width:38%;text-align:right}
+:root[data-hc="1"] .tabs:not(.two) button{padding-left:0;padding-right:0;letter-spacing:-.02em}
+/* testo grande su schermo stretto: il punteggio va a capo, così il nome dell'avversario si legge per intero */
+@media (max-width:430px){:root[data-tz="2"] .hrow{flex-wrap:wrap;row-gap:6px}:root[data-tz="2"] .hrow .htitle{flex:1 0 calc(100% - 60px)}:root[data-tz="2"] .hrow .hscore{margin:0 auto;padding-top:4px;padding-bottom:4px}}
+@media (max-width:360px){:root[data-tz="1"] .hrow{flex-wrap:wrap;row-gap:6px}:root[data-tz="1"] .hrow .htitle{flex:1 0 calc(100% - 60px)}:root[data-tz="1"] .hrow .hscore{margin:0 auto;padding-top:4px;padding-bottom:4px}}

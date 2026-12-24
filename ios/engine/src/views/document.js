@@ -35,14 +35,15 @@ const iconOf = n => { const s = n.tag === 'svg' ? n : n.find(x => x.tag === 'svg
 /* ---- testo con pezzi in grassetto o colorati ---- */
 const COLORS = { winT: 'win', losT: 'loss', livT: 'live', mu: 'mu', rd: 'loss', ac: 'win', rk0: 'dv-1', rk1: 'dv-2', rk2: 'dv-3', rk3: 'dv-4' };
 function pieces(n, style, out) {
-  if (n.tag === '#text') { out.push(Object.assign({ s: n.text }, style)); return out; }
-  if (n.tag === 'br') { out.push(Object.assign({ s: ' ' }, style)); return out; }
+  if (n.tag === '#text') { out.push(Object.assign({ s: n.text.replace(/\s+/g, ' ') }, style)); return out; }
+  if (n.tag === 'br') { out.push(Object.assign({ s: '\n' }, style)); return out; }
   if (n.tag === 'svg') return out;
   const here = Object.assign({}, style), c = cls(n), color = /(?:^|;)\s*color:var\(--(\w+)\)/.exec(n.attrs.style || '');
   if (n.tag === 'b' || n.tag === 'strong' || /font-weight:[6-9]00/.test(n.attrs.style || '')) here.b = true;
   if (c.includes('mu') || n.tag === 'small') here.c = 'mu';
   if (c.includes('red')) here.c = 'loss';
   if (color && COLORS[color[1]]) here.c = COLORS[color[1]];
+  const key = /(?:^|;)\s*--c:var\(--(ch-\w+)\)/.exec(n.attrs.style || ''); if (key) out.push({ s: '● ', c: key[1] });   /* la legenda di un grafico: il pallino col colore della linea */
   const series = c.find(x => /^rk\d$/.test(x)); if (series) here.c = COLORS[series];   /* il colore della serie nel radar */
   n.childNodes.forEach((x, i) => { if (i && x.tag !== '#text' && n.childNodes[i - 1].tag !== '#text') out.push(Object.assign({ s: ' ' }, here)); pieces(x, here, out); });
   return out;
@@ -53,8 +54,9 @@ function rich(nodes, skip) {
   for (const n of nodes) { if (prev && prev.tag !== '#text' && n.tag !== '#text') raw.push({ s: ' ' }); pieces(n, {}, raw); prev = n; }
   const runs = [];
   for (const p of raw) {
-    let s = p.s.replace(/\s+/g, ' ');
-    if ((!runs.length || runs[runs.length - 1].s.endsWith(' ')) && s.startsWith(' ')) s = s.slice(1);
+    let s = p.s.replace(/[^\S\n]+/g, ' ');
+    if (s === '\n' && runs.length) runs[runs.length - 1].s = runs[runs.length - 1].s.replace(/ $/, '');
+    if ((!runs.length || /\s$/.test(runs[runs.length - 1].s)) && /^\s/.test(s)) s = s.slice(1);
     if (!s) continue;
     const c = p.c === skip ? undefined : p.c, last = runs[runs.length - 1];
     if (last && !!last.b === !!p.b && last.c === c) last.s += s; else runs.push(put({ s }, { b: p.b, c }));
@@ -76,7 +78,7 @@ export function action(n) {
   const inner = parts.find(x => x.tag !== '#text' && has(x, 'lic')) || (parts.length === 1 && parts[0].tag === 'span' ? parts[0] : null);
   if (inner) parts = meaningful(inner);
   const titled = parts.length > 1 && (
-    (parts[0].tag === 'b' && parts.slice(1).every(x => has(x, 'mu') || x.tag === 'small' || x.tag === 'span')) ||
+    ((parts[0].tag === 'b' || has(inner || n, 'fl2')) && parts.slice(1).every(x => has(x, 'mu') || x.tag === 'small' || x.tag === 'span')) ||
     (parts[0].tag === '#text' && parts.slice(1).every(x => x.tag === 'small' || has(x, 'fs12') || has(x, 'mu'))));
   if (titled) { out.label = label(parts[0]); out.detail = squash(parts.slice(1).map(textOf).join(' ')); }
   /* occhiello, nome, dati («Prima» · «vs Torino» · «18/10/2026»): il confronto */

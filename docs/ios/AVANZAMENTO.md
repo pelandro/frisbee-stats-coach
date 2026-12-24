@@ -40,3 +40,6 @@ All'avvio l'app chiedeva al servizio notifiche di iOS, sul filo principale, di t
 4. Widget nella Home: serve un App Group registrato nel portale Apple.
 5. iCloud senza notifiche silenziose: un dispositivo chiuso si aggiorna quando lo riapri. Il punteggio sul blocco schermo si aggiorna solo dal dispositivo su cui usi l'app.
 6. Non fatti: widget nella schermata Home, comandi rapidi, link profondi; traduzioni (l'app è solo in italiano).
+
+## Revisione rigorosa (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
+Corretti nell'app: legenda «Hold/Break» con i colori, testi a capo, mappe di calore nel riassunto, sezione scelta sempre visibile nelle righe che scorrono, aree di tocco da 44 punti, file illeggibile che ferma l'avvio (`UnreadableFile`), conto del timeout che si chiude con «Annulla» o alla ripresa, copie automatiche più leggere con archivi grandi. Dettagli in `docs/REGISTRO-PASSI.md`.

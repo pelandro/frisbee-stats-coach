@@ -26,7 +26,7 @@ export function mixCard(g){if(!isMx(g))return '';const r=mxOk(g),sg=suggMaj(g),[
  const head=`<div class="pch"><b>Mixed · rapporto ${b}-${sm}</b>${sg?`<span class="pill">ABBA · ${lk?'fissa':'suggerita'}: ${sg==='M'?'uomini':'donne'}</span>`:''}</div>`;
  const pick=lk?`<div class="mu" style="margin:4px 0 8px">Maggioranza in campo in questa meta: <b>${sg==='M'?'più uomini':'più donne'}</b> (${b}-${sm}). L’ABBA si può cambiare solo durante la prima meta.</div>`
   :`<div class="mu" style="margin:4px 0 8px">${g.points.length||g.A?'Maggioranza in campo in questa meta':'Prima meta: scegli la maggioranza (poi l’app propone A-B-B-A). Si può cambiare solo fino alla fine della prima meta.'}</div><div class="row segc">${bt('M','Più uomini ('+b+'-'+sm+')')}${bt('F','Più donne ('+b+'-'+sm+')')}</div>`;
- return `<div class="card">${head}${pick}${cnt}${r.ok?'':`<p class="red mt8 fs14">${r.msg}</p>`}</div>`}
+ return `<div class="card">${head}${pick}${cnt}${r.ok||r.c&&!r.c.x&&r.c.m+r.c.f<r.wm+r.wf?'':`<p class="red mt8 fs14">${r.msg}</p>`}</div>`}
 
 export const needN=g=>Math.min(g.maxp||5,g.roster.length);
 /* ---- STATO DELLA FORMAZIONE (partita «creata» o «pronta») ----

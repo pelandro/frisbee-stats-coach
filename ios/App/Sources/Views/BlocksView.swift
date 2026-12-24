@@ -129,10 +129,12 @@ struct ButtonsView: View {
     @Environment(\.depth) private var depth
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let style: String
     let items: [ActionItem]
 
     private var indexed: [(offset: Int, element: ActionItem)] { Array(items.enumerated()) }
+    private var chosen: Int? { items.firstIndex { $0.on == true } }
 
     var body: some View {
         switch style {
@@ -149,9 +151,14 @@ struct ButtonsView: View {
         case "chips", "segmented":
             FlowLayout { ForEach(indexed, id: \.offset) { ActionButton(item: $0.element, look: .chip) } }
         case "nav":
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) { ForEach(indexed, id: \.offset) { ActionButton(item: $0.element, look: .chip) } }
-                    .padding(.horizontal, 16).padding(.vertical, 2)
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) { ForEach(indexed, id: \.offset) { ActionButton(item: $0.element, look: .chip).id($0.offset) } }
+                        .padding(.horizontal, 16).padding(.vertical, 2)
+                }
+                // la scelta accesa resta in vista anche quando è in fondo alla riga
+                .onAppear { if let chosen { proxy.scrollTo(chosen, anchor: .center) } }
+                .onChange(of: chosen) { now in if let now { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.25)) { proxy.scrollTo(now, anchor: .center) } } }
             }
             .padding(.horizontal, -16)
         case "tools":

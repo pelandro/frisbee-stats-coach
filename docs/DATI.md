@@ -13,7 +13,7 @@ Come sono fatti i dati dell'app, dove stanno, come cambiano di versione, come si
 | `localStorage` | `ult-stats` | Formato **più vecchio** (v0), solo letto per migrare | — |
 | `localStorage` | `ult-meta` | `{lb}`: data dell'ultimo backup scaricato davvero | `metaWrite()` |
 | `localStorage` | `ult-auth` | Sessione Supabase (token); **mai la password** | `sySave()` |
-| `localStorage` | `ult-sync` | Stato di sincronizzazione di questo dispositivo: `uid`, `linked`, `last`, `known{docId: u}`, `del{docId: u}` | `sySave()` |
+| `localStorage` | `ult-sync` | Stato di sincronizzazione di questo dispositivo: `uid`, `linked`, `last`, `known{docId: u}`, `del{docId: u}`, `sent{docId: impronta}` (invii di cui non è ancora arrivata la risposta) | `sySave()` |
 | IndexedDB `frisbee-stats` (v1) | store `kv` → `current` | **Ultimo salvataggio** (testo JSON + impronta + `lok` + `hd`) | `archPutCur()` |
 | | store `snaps` / `snapdata` | **Copie automatiche**: descrizione / testo JSON | `archSnapNow()` |
 | Supabase | tabella `docs` | Copia online (§6) | motore di sincronizzazione |
@@ -182,7 +182,8 @@ Tabella **`docs`** (`docs/supabase/schema.sql`):
 - **Integrità:** ogni copia ha un'impronta; una copia alterata viene scartata.
 - **Elenco per l'utente:** le copie con gli stessi dati (`hd`) compaiono una volta sola.
 - **Recupero all'avvio:** se l'archivio del telefono è illeggibile o vuoto, o se `lok` era falso e i dati differiscono, l'app **propone** la copia (fogli «Dati non leggibili», «Ho trovato una copia dei tuoi dati», «Dati più recenti trovati»); finché non si sceglie non si scrive nulla.
-- **Ripristino:** sostituisce i dati (restano nome/logo del PDF e la schermata Partite) dopo aver salvato lo stato attuale come copia di sicurezza.
+- **Ripristino:** sostituisce i dati (restano nome/logo del PDF e la schermata Partite) dopo aver salvato lo stato attuale come copia di sicurezza. Se quella copia non si riesce a scrivere (memoria piena) il ripristino non parte e lo si dice.
+- **Frequenza:** 1,5 secondi dopo un salvataggio; con un archivio grande si aspetta in proporzione al tempo che serve a prepararla (`archWait`, al massimo 15 secondi). Quando l'app va in secondo piano si scrive subito. L'archivio principale è scritto a ogni tocco.
 
 ## 8. Dati sintetici nei test
 

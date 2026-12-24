@@ -77,7 +77,7 @@ table.ptab th{cursor:pointer}
 .pch{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .zrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.seg{display:flex;border:1px solid var(--bd);border-radius:var(--r-s);overflow:hidden;flex:none}.seg button{border:0;border-radius:0;min-height:38px;padding:4px 16px;font-size:var(--fs-sub)}
 /* rosa compatta */
-.seg2{display:flex;border:1px solid var(--bd);border-radius:var(--r-xs);overflow:hidden;flex:none}.seg2 button{border:0;border-radius:0;min-height:34px;padding:2px 10px;font-size:var(--fs-note);font-weight:600;background:var(--card);border-right:1px solid var(--bd)}.seg2 button:last-child{border-right:0}
+.seg2{display:flex;border:1px solid var(--bd);border-radius:var(--r-xs);flex:none}.seg2 button{border:0;border-radius:0;min-height:34px;padding:2px 10px;font-size:var(--fs-note);font-weight:600;background:var(--card);border-right:1px solid var(--bd)}.seg2 button:last-child{border-right:0}
 .seg2 button.on{background:var(--acf);color:var(--acx)}.seg2 button[data-r=M],.seg2 button[data-r=F],.seg2 button[data-a=ngen]{min-width:40px}
 .prc{display:flex;gap:8px;flex-wrap:wrap}
 .pr{padding:7px 0;border-bottom:1px solid var(--bd)}.pr:last-child{border:0}

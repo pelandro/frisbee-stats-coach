@@ -204,7 +204,7 @@ struct PinnedGame: View {
             if game.remove != nil {
                 Menu { GameMenu(game: game) } label: {
                     Image(systemName: "ellipsis").font(.system(size: 15, weight: .bold)).foregroundColor(Palette.mu)
-                        .frame(width: 38, height: 38).background(Palette.fill, in: Circle())
+                        .frame(width: 38, height: 38).background(Palette.fill, in: Circle()).touchArea()
                 }
                 .padding(.trailing, 14)
                 .accessibilityLabel("Altre azioni per \(game.name)")
@@ -294,7 +294,7 @@ struct GameCard: View {
             if game.remove != nil || game.detach != nil {
                 Menu { GameMenu(game: game) } label: {
                     Image(systemName: "ellipsis").font(.system(size: 15, weight: .bold)).foregroundColor(Palette.mu)
-                        .frame(width: 38, height: 38).background(Palette.fill, in: Circle())
+                        .frame(width: 38, height: 38).background(Palette.fill, in: Circle()).touchArea()
                 }
                 .padding(11)
                 .accessibilityLabel("Altre azioni per \(game.name)")

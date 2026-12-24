@@ -3276,3 +3276,93 @@
 **Motivo:** ripristino: versione nuova per i documenti rimessi
 - istantanee cambiate o nuove: 4/15 · rimosse: 3
 - 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripartenza+prima-ripristino, 15_copia-alterata-non-ripristinata
+
+## 2026-12-24 · s11-sincronizzazione
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 3/33
+- 22_passa-ad-anna-syin-partite-3-giocatori-11, 24_passa-a-luca-acok-home, 25_home-con-account-in-uso
+
+## 2026-12-24 · s1-base
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 32/41
+- 01_home-vuota, 04_nuova-partita, 07_meta1-iniziata, 08_meta1-turnover, 09_meta1-difesa, 10_meta1-goal-assist-sparo, 11_meta2-pull, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 20_partita-finita, 21_statistiche-riepilogo, 22_analisi-attacco, 23_analisi-difesa, 24_analisi-zona, 25_analisi-turnover, 26_statistiche-base, 27_statistiche-avanzate, 28_filtri-chiusi, 29_filtri-aperti, 30_statistiche-1-half, 31_riepilogo-1-half, 32_riepilogo-filtro-tolto, 33_statistiche-ordinate, 34_anteprima-report, 35_copia-testo, 36_pdf-partita
+
+## 2026-12-24 · s10-memoria-piena
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 6/12
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 08_dati-piu-recenti-trovati, 09_tocco-fuori-non-chiude, 10_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 11_di-nuovo-dati-piu-recenti, 12_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-12-24 · s12-avanzata
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 69/70
+- 01_nuova-partita-semplice, 02_nuova-partita-avanzata, 03_nuova-partita-lato-sinistra, 04_nuova-partita-di-nuovo-semplice, 06_meta1-iniziata, 07_meta1-punto-scelto, 08_meta1-portatore, 09_meta1-passaggio-1, 10_meta1-passaggio-senza-posizione, 11_meta1-passaggio-solo-arrivo, 12_meta1-punto-tolto, 13_meta1-non-ricordo, 14_meta1-chi-ha-il-disco, 15_meta1-lanciatore-a-mano, 16_campo-lato-opposto, 17_campo-verticale, 18_campo-verticale-punto, 19_campo-orizzontale, 20_meta1-cambia-portatore-attivo, 21_meta1-cambia-portatore-spento, 22_meta1-goal-scelta-marcatore, 23_meta1-goal-tipo-assist, 24_meta1-goal, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 38_modifica-meta4, 39_modifica-passaggio-ricevitore, 40_modifica-passaggio-lanciatore, 41_modifica-passaggio-fatto, …
+
+## 2026-12-24 · s13-cambio-modalita
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 16/16
+- 01_meta1-semplice, 02_dati-partita-semplice, 03_meta2-semplice-in-corso, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 09_meta2-goal, 10_meta3-iniziata, 11_meta4-pronta-semplice, 12_meta4-semplice, 13_meta5-break-semplice, 14_partita-finita, 15_statistiche, 16_statistiche-avanzate
+
+## 2026-12-24 · s15-archivio-compresso
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 3/4
+- 02_partite-dopo-il-ricaricamento, 03_statistiche-di-una-partita, 04_partita-nuova-con-meta-in-corso
+
+## 2026-12-24 · s16-formati-partita
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 15/19
+- 01_form-indoor, 03_indoor-goal, 04_indoor-avanzata-campo, 05_form-grass-campo-cambiato, 07_form-personalizzata, 09_personalizzata-in-campo-4, 10_personalizzata-goal, 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 15_evento-creato, 16_evento-nuova-partita, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-12-24 · s20-continuous-play
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 8/8
+- 01_form-continuous, 02_meta1-pull-da-fare, 03_meta2-prossima-continuous, 04_meta2-difesa-senza-pull, 05_modalita-campo-foglio, 06_modalita-campo-schermo-spento, 07_dati-continuous, 08_evento-continuous-form
+
+## 2026-12-24 · s21-vento
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 7/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 06_mappa-efficienza, 07_mappa-prese, 08_confronto-radar
+
+## 2026-12-24 · s23-versione-piu-recente
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 3/4
+- 01_foglio-dati-piu-recenti, 02_controllo-aggiornamenti, 03_consultazione-con-avviso
+
+## 2026-12-24 · s5-casi-limite
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 6/8
+- 01_avvio-con-archivio-corrotto, 02_tocco-fuori-non-chiude, 03_dopo-copia-dati-illeggibili, 04_dopo-ricomincia-da-zero, 07_import-id-malevolo, 08_esito-a3-sicuro
+
+## 2026-12-24 · s6-formato-vecchio
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 1/4
+- 01_home-migrata
+
+## 2026-12-24 · s4-esporta-importa
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 22/28
+- 02_partita-conclusa-beach, 03_pdf-dalla-partita, 05_archivio-vuoto, 06_scegli-file, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 14_pdf-non-valido, 15_json-non-valido, 16_json-senza-partite, 17_importa-piu-file, 19_statistiche-dopo-import, 22_nfc-senza-giocatori, 24_goal-1-0, 25_pari-1-1, 26_pareggio-non-termina, 27_turnover-con-disco-scelta-giocatore, 28_timeout-finiti
+
+## 2026-12-24 · s2-mixed-live
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 78/86
+- 03_home-con-giocatori, 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 10_svuota-linea, 11_donne-al-completo, 12_donna-in-piu-bloccata, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove-fuori, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_eventi-aggiunti, 43_esito-meta-subita, 44_esito-goal, 45_timeout-nella-meta, 46_timeout-rimosso, 47_modalita-modifica, …
+
+## 2026-12-24 · s8-salvataggio-file
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-12-24 · s3-eventi-squadre-generali
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 22/67
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 16_nuova-partita-senza-squadra, 17_nuova-partita-eventi-della-squadra, 18_nuova-partita-evento, 19_nuova-partita-beach, 21_nuova-partita-annullata, 22_partita-conclusa, 46_generali-avanzate
+
+## 2026-12-24 · s7-half-e-tetto
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 19/20
+- 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-12-24 · s9-copie-automatiche
+**Motivo:** Revisione: testata senza orario a partita iniziata, testi non ripetuti, etichetta half visibile, percentuali su due righe, conto del timeout che si ferma alla ripresa
+- istantanee cambiate o nuove: 8/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8

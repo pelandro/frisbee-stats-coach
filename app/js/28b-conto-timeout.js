@@ -6,13 +6,15 @@ import {haptic} from './31-effetti.js';
 
 export const TMC_STEP = 15, TMC_MIN = 15, TMC_MAX = 300;
 export const tmcLen = () => { const n = +S.tod; return n >= TMC_MIN && n <= TMC_MAX ? n : 75; };   /* 75 secondi: la durata più comune; si cambia con − e + */
-export function tmcStart(g, team) { UI.TMC = {gid: g.id, team, t0: Date.now(), said: false}; }
+/* a che punto è la partita (i cambi per infortunio si fanno anche a gioco fermo): se cambia, si è ripreso a giocare */
+const tmcAt = g => g.points.length + ':' + (g.cur ? g.cur.events.filter(e => e.t !== 'inj').length : -1);
+export function tmcStart(g, team) { UI.TMC = {gid: g.id, team, t0: Date.now(), said: false, at: tmcAt(g), n: g.tos.length}; }
 export function tmcStop() { UI.TMC = null; }
-/* il conto della partita aperta, o null. Un minuto dopo la fine sparisce da solo */
+/* il conto della partita aperta, o null. Sparisce da solo un minuto dopo la fine, quando il timeout viene annullato o quando il gioco riprende */
 export function tmcNow(g) {
   const c = UI.TMC; if (!c || !g || c.gid !== g.id || g.tend) return null;
   const end = c.t0 + tmcLen() * 1000, left = end - Date.now();
-  if (left < -60000) { UI.TMC = null; return null; }
+  if (left < -60000 || g.tos.length < c.n || tmcAt(g) !== c.at) { UI.TMC = null; return null; }
   return {who: c.team === 'us' ? 'Timeout noi' : 'Timeout loro', start: c.t0, end, left: Math.max(0, left), over: left <= 0, len: tmcLen()};
 }
 export function tmcAct(a, v) {

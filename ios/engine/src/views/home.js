@@ -19,7 +19,8 @@ export function gameSummary(g) {
   const statusLabel = ls ? (ls.ready ? 'PRONTA' : ls.have + '/' + ls.need) : { empty: '—', live: 'IN CORSO', won: 'VINTA', lost: 'PERSA', drawn: 'PARI' }[status];
   const ev = g.ev ? S.events.find(e => e.id === g.ev) : null;
   return { id: g.id, name: g.name, mixed: g.cat === 'M', us, them, status, statusLabel,
-    meta: [ev ? ev.name : '', g.day ? 'Day ' + g.day : '', g.date || '', tOf(g) ? 'ore ' + tOf(g) : '', tmName(g), fmtLabel(g, true)].filter(Boolean),
+    meta: [ev && S.evId !== ev.id ? ev.name : '', g.day && S.evId !== g.ev ? 'Day ' + g.day : '',   /* dentro l'evento nome e giornata sono già i titoli */
+      g.date || '', tOf(g) ? 'ore ' + tOf(g) : '', tmName(g), fmtLabel(g, true)].filter(Boolean),
     points: nPl(g.points.length, 'meta', 'mete'), duration: g.t0 ? dur(g) : null, startedAt: g.t0 && !g.tend ? g.t0 : null };   /* a partita aperta la durata la fa scorrere iOS */
 }
 
@@ -58,7 +59,7 @@ export function home() {
     newEvent: act('open', S.games.length || S.events.length ? 'Nuovo evento' : 'Crea un evento (facoltativo)', { v: 'evnew' }),
     events: S.events.map((e, i) => { const gs = S.games.filter(g => g.ev === e.id); return { id: e.id, name: e.name, color: EVENT_COLORS[i % 6], tags: eventTag(e), record: gs.length ? record(gs) : '', games: gs.length, open: act('evo', e.name, { v: e.id }) }; }),
     games: free.map(card),
-    importPDF: act('impick', 'Importa PDF'),
+    importPDF: act('impick', 'Importa backup o PDF'),
     empty: !S.games.length && !S.events.length, players: S.roster.length
   };
 }

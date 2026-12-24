@@ -9,8 +9,9 @@ export const SCHEMA=3;  /* versione dello schema dei dati. 1: senza `tmv` · 2: 
 export const SHEETKEEP=['rcvno','rcvraw','sybk','fld','svretry','updchk','noop','bkdl'];            /* azioni che gestiscono da sole il pannello (le altre lo chiudono) */
 export const sheetClosable=()=>!!UI.SHEET&&!UI.SHEET.lock;   /* i pannelli con lock chiedono una scelta: non si chiudono toccando fuori */
 /* hash veloce non crittografico (cyrb53): controllo di integrità e identificativi, non sicurezza */
-export const h53=(s,seed=0)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0,c;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
- a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)};
+/* m e n locali: l'app iPhone esegue il codice senza compilazione veloce (JIT) e qui si passa su milioni di caratteri a ogni copia automatica */
+export const h53=(s,seed=0)=>{const m=Math.imul,n=s.length;let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0,c;i<n;i++){c=s.charCodeAt(i);a=m(a^c,2654435761);b=m(b^c,1597334677)}
+ a=m(a^(a>>>16),2246822507)^m(b^(b>>>13),3266489909);b=m(b^(b>>>16),2246822507)^m(a^(a>>>13),3266489909);return 4294967296*(2097151&b)+(a>>>0)};
 /* PIÙ SCHEDE APERTE sullo stesso sito: ognuna tiene i dati in memoria e, salvando, riscrive tutto l'archivio. PAGE.raw = il testo che questa scheda sa essere nell'archivio (letto o scritto da lei):
    se lì c'è altro, l'ha scritto un'altra scheda e non si copre. PAGE.meet(testo) = che cosa fare (lo imposta 34e-altre-schede.js); risponde false se non si deve scrivere. */
 export const PAGE={raw:null,meet:null};

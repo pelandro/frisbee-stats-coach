@@ -287,3 +287,19 @@ test('card Salvataggio: copie automatiche (numero) o non disponibili', APP_ONLY,
   await boot(app); assert.match(app.ev('saveCard()'), /Copie automatiche<\/b><span class="mu">1\b/);                      // ultimo salvataggio, inizio sessione e del giorno hanno gli stessi dati: una sola voce
   assert.match(app.ev('saveCard()'), /data-a="snaplist"/);
 });
+
+test('copia automatica: con un archivio grande aspetta in proporzione (al massimo 15 secondi), con uno piccolo come sempre; l\'impronta non cambia valore', { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda l\'app, non l\'originale' }, () => {
+  const app = loadApp({});
+  const attesa = ms => app.ev(`ARCH.ms=${ms};archWait()`);
+  assert.deepEqual([0, 20, 37, 100, 250, 5000].map(attesa), [1500, 1500, 1500, 4000, 10000, 15000]);
+  assert.equal(app.ev("h53('ultimate')"), 8984213859294102);   // le copie e gli archivi già salvati portano questa impronta: deve restare la stessa
+  assert.equal(app.ev("h53('')"), 3338908027751811);
+});
+
+test('ripristino con la memoria piena: si dice che non è riuscito e i dati di adesso restano', APP_ONLY, async () => {
+  const app = loadApp({ state: STATE() }), db = fakeDb(); attach(app, db); await boot(app);
+  const id = app.ev('ARCH.snaps[0].id'); app.ev("S.roster[0].name='Nome cambiato'"); db.failPuts = 99;
+  assert.equal(await app.ev(`archRestore(${JSON.stringify(id)})`), 'space');
+  assert.equal(app.ev('S.roster[0].name'), 'Nome cambiato');
+  db.failPuts = 0; assert.equal(await app.ev(`archRestore(${JSON.stringify(id)})`), true); assert.notEqual(app.ev('S.roster[0].name'), 'Nome cambiato');
+});
