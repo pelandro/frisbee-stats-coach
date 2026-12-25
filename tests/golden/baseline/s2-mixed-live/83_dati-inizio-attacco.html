@@ -307,17 +307,23 @@
 <button data-a="gtm" data-v="" class="" aria-pressed="false">Nessuna</button>
 <button data-a="gtm" data-v="t1792483200000" class="on" aria-pressed="true">Squadra 1</button>
 </div>
-<div class="row" style="align-items:center;margin:8px 0">
-<span class="fx2">Giorno del torneo</span>
-<button data-a="gday" data-v="-" class="stb">−</button>
-<b style="flex:none;min-width:56px;text-align:center">Day 1</b>
-<button data-a="gday" data-v="+" class="stb">+</button>
+<div class="stpr mt8">
+<b>Giorno del torneo · Day 1</b>
+<div class="stp">
+<button data-a="gday" data-v="-" aria-label="Giorno del torneo: meno" disabled="">−</button>
+<i>
+</i>
+<button data-a="gday" data-v="+" aria-label="Giorno del torneo: più">+</button>
 </div>
-<div class="row" style="align-items:center">
-<span>Timeout per squadra</span>
-<button data-a="gtmax" data-v="-" class="stb">−</button>
-<b style="flex:none;min-width:24px;text-align:center">1</b>
-<button data-a="gtmax" data-v="+" class="stb">+</button>
+</div>
+<div class="stpr mt8">
+<b>Timeout per squadra · 1</b>
+<div class="stp">
+<button data-a="gtmax" data-v="-" aria-label="Timeout per squadra: meno">−</button>
+<i>
+</i>
+<button data-a="gtmax" data-v="+" aria-label="Timeout per squadra: più">+</button>
+</div>
 </div>
 <b class="lb">Categoria</b>
 <div class="row">
@@ -382,26 +388,35 @@
 </div>
 <div class="mu fs13 mt4">Si può cambiare a partita iniziata: le mete già registrate restano come sono.</div>
 <b class="lb">Campo</b>
-<div class="row" style="align-items:center;margin-top:6px">
-<span class="fx2">Lunghezza</span>
-<button data-a="av_fld" data-v="L-" class="stb" aria-label="Lunghezza: meno">−</button>
-<b style="flex:none;min-width:64px;text-align:center">100 m</b>
-<button data-a="av_fld" data-v="L+" class="stb" aria-label="Lunghezza: più">+</button>
+<div class="stpr">
+<b>Lunghezza · 100 m</b>
+<div class="stp">
+<button data-a="av_fld" data-v="L-" aria-label="Lunghezza: meno">−</button>
+<i>
+</i>
+<button data-a="av_fld" data-v="L+" aria-label="Lunghezza: più">+</button>
 </div>
-<div class="row" style="align-items:center;margin-top:6px">
-<span class="fx2">Larghezza</span>
-<button data-a="av_fld" data-v="W-" class="stb" aria-label="Larghezza: meno">−</button>
-<b style="flex:none;min-width:64px;text-align:center">37 m</b>
-<button data-a="av_fld" data-v="W+" class="stb" aria-label="Larghezza: più">+</button>
 </div>
-<div class="row" style="align-items:center;margin-top:6px">
-<span class="fx2">Profondità mete</span>
-<button data-a="av_fld" data-v="Z-" class="stb" aria-label="Profondità mete: meno">−</button>
-<b style="flex:none;min-width:64px;text-align:center">18 m</b>
-<button data-a="av_fld" data-v="Z+" class="stb" aria-label="Profondità mete: più">+</button>
+<div class="stpr">
+<b>Larghezza · 37 m</b>
+<div class="stp">
+<button data-a="av_fld" data-v="W-" aria-label="Larghezza: meno">−</button>
+<i>
+</i>
+<button data-a="av_fld" data-v="W+" aria-label="Larghezza: più">+</button>
 </div>
-<div class="mu fs13 mt4">Le misure servono alla registrazione avanzata (distanze, huck, mappe): se ti serve, ora sono già quelle del tuo campo.</div>
-<button data-a="av_fld" data-v="R" class="mt8">Misure standard</button>
+</div>
+<div class="stpr">
+<b>Profondità mete · 18 m</b>
+<div class="stp">
+<button data-a="av_fld" data-v="Z-" aria-label="Profondità mete: meno">−</button>
+<i>
+</i>
+<button data-a="av_fld" data-v="Z+" aria-label="Profondità mete: più">+</button>
+</div>
+</div>
+<div class="mu fs13 mt4">Servono solo alla registrazione avanzata: distanze, huck e mappe.</div>
+<button data-a="av_fld" data-v="R" class="mt8" disabled="">Misure standard</button>
 <b class="lb">Si iniziava in</b>
 <div class="row">
 <button data-a="gfirst" data-v="O" class="on" aria-pressed="true">
@@ -417,11 +432,14 @@
 </path>
 </svg>Difesa</button>
 </div>
-<div class="row" style="align-items:center;margin-top:10px">
-<span class="fx2">Half dopo la meta</span>
-<button data-a="ghalf" data-v="-" class="stb">−</button>
-<b style="flex:none;min-width:30px;text-align:center">1</b>
-<button data-a="ghalf" data-v="+" class="stb">+</button>
+<div class="stpr mt12">
+<b>Half dopo la meta · 1</b>
+<div class="stp">
+<button data-a="ghalf" data-v="-" aria-label="Half dopo la meta: meno">−</button>
+<i>
+</i>
+<button data-a="ghalf" data-v="+" aria-label="Half dopo la meta: più">+</button>
+</div>
 </div>
 <div class="mu h2e mt8">Timeout chiamati:<button class="lnk edmb" data-a="edm">Modifica</button>
 </div>
@@ -482,11 +500,14 @@
 </svg>Vento</b>
 </div>
    <div class="mu fs13 mt4">Facoltativo. Direzione = da dove soffia il vento. Non indicato.</div>
-   <div class="row" style="align-items:center;margin:8px 0">
-<span class="fx2">Velocità (km/h)</span>
-<button data-a="wd_s" data-v="-" class="stb" aria-label="Meno vento">−</button>
-<b style="flex:none;min-width:48px;text-align:center">–</b>
-<button data-a="wd_s" data-v="+" class="stb" aria-label="Più vento">+</button>
+   <div class="stpr mt8">
+<b>Velocità · –</b>
+<div class="stp">
+<button data-a="wd_s" data-v="-" aria-label="Vento: meno" disabled="">−</button>
+<i>
+</i>
+<button data-a="wd_s" data-v="+" aria-label="Vento: più">+</button>
+</div>
 </div>
    
    <button class="big mt8" data-a="wd_q">

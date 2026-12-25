@@ -1,4 +1,5 @@
-import {esc} from './01-util.js';
+import {FMT_LIM} from './01a-formati.js';
+import {esc, stepRow} from './01-util.js';
 import {dupBox, dupNums} from './03-stato-dati.js';
 import {evs, locked, nm, np, nPl, poss, sc} from './05-helper-partita.js';
 import {halfAt, score, selType} from './06-regole-partita.js';
@@ -48,5 +49,5 @@ export function quickRow(g){const q=quickNums(g);if(!q)return '';
 export function objInfo(g){const top=Math.max(...score(g)),cap=g.cap||15,h=halfAt(g),half=g.half==null&&h<cap;
  return{cap,half:half?h:null,canHalf:g.half==null,next:top+1,tc:g.points.length>0&&cap!==top+1,hc:g.points.length>0&&g.half==null&&h!==top+1,
   why:g.cur?'Prima finisci questa meta: il nuovo obiettivo è il punteggio più alto + 1':'',sum:'Si gioca a '+cap+(half?' · half a '+h:'')}}
-export function objRow(g){const o=objInfo(g),st=(l,a)=>`<div class="stpr"><b>${l}</b><div class="stp"><button data-a="${a}" data-v="-" aria-label="${l}: meno">−</button><i></i><button data-a="${a}" data-v="+" aria-label="${l}: più">+</button></div></div>`,off=o.why?` class="off" aria-disabled="true" data-why="${o.why}"`:'';
- return rowFold('ob',o.sum,()=>`${st('Si gioca a · '+o.cap,'gtcap')}${o.canHalf?st(o.half?'Half a · '+o.half:'Half: non previsto','ghcap'):''}${o.tc||o.hc?`<div class="row mt8">${o.tc?`<button data-a="gtcap" data-v="t"${off}>⏱ Time cap: a ${o.next}</button>`:''}${o.hc?`<button data-a="ghcap" data-v="t"${off}>Half cap: a ${o.next}</button>`:''}</div>`:''}<div class="mu fs13 mt8">Il time cap porta l’obiettivo al punteggio più alto + 1. Se il tuo torneo usa un’altra regola, correggilo con − e +.</div>`)}
+export function objRow(g){const o=objInfo(g),st=(l,val,cur,a)=>stepRow(a,l,val,cur,o.next,FMT_LIM.cap[1]),off=o.why?` class="off" aria-disabled="true" data-why="${o.why}"`:'';
+ return rowFold('ob',o.sum,()=>`${st('Si gioca a',o.cap,o.cap,'gtcap')}${o.canHalf?st(o.half?'Half a':'Half',o.half||'non previsto',halfAt(g),'ghcap'):''}${o.tc||o.hc?`<div class="row mt8">${o.tc?`<button data-a="gtcap" data-v="t"${off}>⏱ Time cap: a ${o.next}</button>`:''}${o.hc?`<button data-a="ghcap" data-v="t"${off}>Half cap: a ${o.next}</button>`:''}</div>`:''}<div class="mu fs13 mt8">Il time cap porta l’obiettivo al punteggio più alto + 1. Se il tuo torneo usa un’altra regola, correggilo con − e +.</div>`)}

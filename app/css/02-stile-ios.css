@@ -96,7 +96,7 @@ button[data-a=gday],button[data-a=gtmax],button[data-a=ghalf],button[data-a=mkd]
 .pi span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;margin-top:1px}.pi b{-webkit-hyphens:manual;hyphens:manual}
 .chip{max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal;text-align:left}
 html,body{overscroll-behavior-x:none;max-width:100%}body{touch-action:pan-y pinch-zoom}
-.segc{min-width:0}.segc>button{min-width:0}@media (max-width:359px){.segc>button,.card .segc>button{padding:4px 6px;font-size:var(--fs-note)}}
+.segc{min-width:0}.segc>button{min-width:0}.segc>button[data-a=tsort]{flex:1 1 auto}@media (max-width:359px){.segc>button,.card .segc>button{padding:4px 6px;font-size:var(--fs-note)}}
 /* animazioni */
 #app.rise .card,#app.rise .grid,#app.rise h2,#app.rise .lt,#app.rise .big,#app.rise .hero,#app.rise .vbar{animation:rise var(--mv-base) cubic-bezier(.2,.8,.3,1) both}
 #app.rise>*:nth-child(2){animation-delay:.02s}#app.rise>*:nth-child(3){animation-delay:.04s}#app.rise>*:nth-child(n+4){animation-delay:.06s}

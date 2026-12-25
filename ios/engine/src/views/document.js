@@ -10,8 +10,8 @@ const INLINE = new Set(['#text', 'b', 'span', 'small', 'i', 'strong', 'em', 'br'
 const cls = n => (n.attrs && n.attrs.class ? n.attrs.class.split(/\s+/) : []);
 const has = (n, c) => cls(n).includes(c);
 const squash = s => s.replace(/\s+/g, ' ').trim();
-/* il testo di un nodo, con uno spazio fra i pezzi che a schermo stanno su righe o colonne diverse */
-const textOf = n => (n.tag === '#text' ? n.text : n.tag === 'br' ? '\n' : n.tag === 'svg' ? '' : n.childNodes.map((c, i) => (i && c.tag !== '#text' && n.childNodes[i - 1].tag !== '#text' ? ' ' : '') + textOf(c)).join(''));
+/* il testo di un nodo, con uno spazio fra i pezzi che a schermo stanno su righe o colonne diverse. Un pezzo facoltativo che non c'è vale testo vuoto: non deve far cadere tutta la schermata */
+const textOf = n => (!n ? '' : n.tag === '#text' ? n.text : n.tag === 'br' ? '\n' : n.tag === 'svg' ? '' : n.childNodes.map((c, i) => (i && c.tag !== '#text' && n.childNodes[i - 1].tag !== '#text' ? ' ' : '') + textOf(c)).join(''));
 const label = n => squash(textOf(n));
 const CONTROLS = new Set(['button', 'input', 'textarea', 'table', 'select']);
 const hasControls = n => n.childNodes.some(c => CONTROLS.has(c.tag) || (c.tag !== '#text' && hasControls(c)));

@@ -3,6 +3,7 @@ import {allPts, isEnd, last, poss, sc} from './05-helper-partita.js';
 import {FMT_LIM} from './01a-formati.js';
 import {trkAssist, trkClamp, trkLoc, trkSparo} from './05a-avanzata-stato.js';
 import {trkId} from './27a-avanzata-modello.js';
+import {startLine} from './16-aggregati-linee.js';
 import {putEv, retype} from './36-regole-modifica.js';
 export function score(g){const u=g.points.filter(sc).length;return[u,g.points.filter(p=>isEnd(p)&&!sc(p)).length]}
 /* esito di una partita TERMINATA: 'w' vinta · 'l' persa · 'd' finita pari (per tempo, per accordo) · '' se è ancora aperta o senza mete */
@@ -30,11 +31,12 @@ export const canUndo=g=>!!g.cur||g.points.length>0||lastTmo(g)>=0;
 export function undoLabel(g){const tm=lastTmo(g);if(tm>=0)return 'Timeout '+(g.tos[tm].team==='us'?'nostro':'loro')+' annullato';const L={goal:'Goal annullato',to:'Turnover annullato',def:'Difesa annullata',pull:'Pull annullato',inj:'Cambio per infortunio annullato',opp:'Errore avversario annullato',them:'Meta subita annullata',ps:'Passaggio annullato'};
  if(g.cur){const e=last(g.cur);return e?L[e.t]||'Azione annullata':'Inizio meta annullato: puoi cambiare la linea'}
  if(g.points.length){const e=last(g.points[g.points.length-1]);return (e&&L[e.t]||'Azione annullata')+': la meta '+g.points.length+' riprende'}return ''}
+/* la meta finita che riprende ritrova anche la linea scelta (a fine meta si svuota): annullando fino all'inizio non va rifatta */
 export function undo(g){const tm=lastTmo(g);
  if(tm>=0)g.tos.splice(tm,1);
  else if(g.cur){const e=g.cur.events.pop();if(!e){g.cur=null;return}
   if(e.t==='inj'){g.cur.field=g.cur.field.map(x=>x===e.i?e.o:x);if(e.n)g.cur.players=g.cur.players.filter(x=>x!==e.i)}}
- else if(g.points.length){g.cur=g.points.pop();delete g.cur.t1;g.cur.events.pop();if(g.half!=null&&g.half>g.points.length)g.half=null}
+ else if(g.points.length){g.cur=g.points.pop();delete g.cur.t1;g.sel=startLine(g.cur);g.cur.events.pop();if(g.half!=null&&g.half>g.points.length)g.half=null}
  if(g.cur)trkClamp(g.cur)
 }
 /* «Annulla» con il ritorno: m = cosa è stato tolto, redo = lo rimette com'era. Il ritorno vale solo se nel frattempo la partita non è cambiata (altrimenti cancellerebbe quello che è stato fatto dopo): in quel caso dice perché non si può.

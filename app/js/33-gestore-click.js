@@ -12,7 +12,7 @@ import {textExport} from './12-vista-statistiche.js';
 import {edmInert, menuClose, menuToggle, swClose, swToggle} from './14-scorrimento-menu.js';
 import {cfmRun, mkCfm} from './15-conferme-selettori.js';
 import {pointLine} from './16-aggregati-linee.js';
-import {GRP} from './19-vista-generali.js';
+import {GRP, onlyEv} from './19-vista-generali.js';
 import {toast, toastHide} from './21-avvisi.js';
 import {copyRep, pdfDownload} from './22-esporta-pdf.js';
 import {effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mixed.js';
@@ -29,7 +29,7 @@ import {fillAct} from './36c-completa.js';
 import {recapOpen} from './25-vista-recap.js';
 import {archRestore, archWhen, rawGuard, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
 import {syUiConf, syUiLink, syUiNew, syUiNoLink, syUiOut, syUiPw, syUiRemove, syUiRemoveAsk, syUiRes, syUiResAll, syUiRetry, syUiSwitch} from './36b-sync-pannelli.js';
-import {fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak, tmoStep} from './01a-formati.js';
+import {DAY_MAX, fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak, tmoStep} from './01a-formati.js';
 import {TRK_RV} from './27a-avanzata-modello.js';
 import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
 import {anAct} from './33c-analisi-azioni.js';
@@ -114,7 +114,7 @@ document.addEventListener('click',ev=>{
  else if(a==='selall'){S.exc=[]}
  else if(a==='selnone'){S.exc=S.games.map(g=>g.id)}
  else if(a==='exct'){const e=S.exc||[];S.exc=e.includes(v)?e.filter(x=>x!==v):e.concat([v])}
- else if(a==='exev'){S.exc=S.games.filter(g=>g.ev!==v).map(g=>g.id)}
+ else if(a==='exev'){S.exc=onlyEv(v)?[]:S.games.filter(g=>g.ev!==v).map(g=>g.id)}   /* ritoccando l'evento scelto si torna a tutte le partite */
  else if(a==='fld'){const[fk,fv]=v.split(':');if(fk==='fx')S.fxr=fv==='1';else if(fk==='wk')S.nwk=fv!=='1';else if(fk==='tz')S.tz=fv==='1'?1:fv==='2'?2:0;else S.hic=fv==='1'}
  else if(a==='fldm'){UI.SHEET={k:'fldm'}}
  else if(a==='lv'){if(UI.LV!==v){UI.LV=v;UI.MOREGO='lvtop'}}
@@ -162,7 +162,7 @@ document.addEventListener('click',ev=>{
  else if(a==='sybk'){}
  else if(a==='bkdl'){backupDl().then(m=>{toast(m);if(m.startsWith('Backup pronto ✓'))render()})}
  else if(a==='nfe'){S.nf.ev=v||null;S.nf.day=v?defDay(v):1;{const e1=S.events.find(e=>e.id===v);if(e1&&e1.team&&TM(e1.team)){S.nf.team=e1.team;applyTm(S.nf,TM(e1.team))}applyEv(S.nf,e1)}}
- else if(a==='nfd')S.nf.day=Math.max(1,Math.min(30,(S.nf.day||1)+(v==='+'?1:-1)));
+ else if(a==='nfd')S.nf.day=Math.max(1,Math.min(DAY_MAX,(S.nf.day||1)+(v==='+'?1:-1)));
  else if(a==='evo'){S.evId=v}
  else if(a==='evx'){S.evId=null}
  else if(a==='egadd'){const x=S.games.find(y=>y.id===v);if(x&&S.evId){const d=defDay(S.evId);x.ev=S.evId;x.day=d}}

@@ -1,6 +1,6 @@
 import {S} from './00a-stato.js';
-import {FMT_ORD, FORMATI, fmtContHtml, fmtFldStd, fmtSpec} from './01a-formati.js';
-import {esc, offA} from './01-util.js';
+import {DAY_MAX, FMT_ORD, FORMATI, fmtContHtml, fmtFldStd, fmtRow, fmtSpec, TMO_MAX} from './01a-formati.js';
+import {esc, offA, stepRow} from './01-util.js';
 import {TM, tv} from './03-stato-dati.js';
 import {nPl} from './05-helper-partita.js';
 import {dn, mixFeasible} from './24-regole-mixed.js';
@@ -9,13 +9,12 @@ import {CHD} from './30-icone-navigazione.js';
 /* la sezione Evento entra con un'animazione solo quando compare (non a ogni ridisegno del modulo) */
 let nfEvOn=false;
 /* tipo di partita: Grass, Beach, Indoor oppure Personalizzata (giocatori e punti scelti qui). Le misure del campo stanno fra le «Altre impostazioni». */
-const stp=(a,vp,lab,val)=>`<div class="stpr"><b>${lab} · ${val}</b><div class="stp"><button data-a="${a}" data-v="${vp}-" aria-label="${lab}: meno">−</button><i></i><button data-a="${a}" data-v="${vp}+" aria-label="${lab}: più">+</button></div></div>`;
 const fmtPicker=f=>{const sp=fmtSpec(f);
  return `<div class="fmts" role="group" aria-label="Tipo di partita">${FMT_ORD.map(k=>{const q=FORMATI[k];return `<button data-a="nfm" data-v="${k}" class="${f.mode===k?'on':''}" aria-pressed="${f.mode===k}">${q.ico} ${q.nome}<br><span class="fs12">${k==='custom'?'scegli tu':q.n+'v'+q.n+' · fino a '+q.cap}</span></button>`}).join('')}</div>${
-  !f.mode?'':`<div class="fmtc">${f.mode==='custom'?stp('nfn','','Giocatori per squadra',sp.n)+stp('nfk','','Punti per vincere',sp.cap)+fmtContHtml('nfcp',sp.cont):f.mode==='indoor'?'<div class="mu fs12">Regole del beach</div>':''}</div>`}`};
+  !f.mode?'':`<div class="fmtc">${f.mode==='custom'?fmtRow('nfn','','Giocatori per squadra','n',sp.n)+fmtRow('nfk','','Punti per vincere','cap',sp.cap)+fmtContHtml('nfcp',sp.cont):f.mode==='indoor'?'<div class="mu fs12">Regole del beach</div>':''}</div>`}`};
 /* misure del campo (servono alla registrazione avanzata: distanze, huck, mappe) */
 const fmtField=f=>{if(!f.mode)return '';const sp=fmtSpec(f);
- return `<div class="mu fs12 mt12">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>${stp('nfl','L','Lunghezza',sp.fld.L+' m')}${stp('nfl','W','Larghezza',sp.fld.W+' m')}${stp('nfl','Z','Profondità mete',sp.fld.Z+' m')}${f.mode!=='custom'&&!fmtFldStd(f)?'<button class="lnk mt4" data-a="nfl" data-v="R">Misure standard</button>':''}`};
+ return `<div class="mu fs12 mt12">Campo (serve alla registrazione avanzata: distanze, huck, mappe)</div>${fmtRow('nfl','L','Lunghezza','L',sp.fld.L)}${fmtRow('nfl','W','Larghezza','W',sp.fld.W)}${fmtRow('nfl','Z','Profondità mete','Z',sp.fld.Z,sp.fld.L)}${f.mode!=='custom'&&!fmtFldStd(f)?'<button class="lnk mt4" data-a="nfl" data-v="R">Misure standard</button>':''}`};
 /* cosa hanno preimpostato l'evento o la squadra scelti (si applicano da soli: qui si dice solo da dove vengono) */
 const presetFrom=(T,e)=>e&&(e.mode||e.cat||e.tmax!=null)?'Dall’evento «'+esc(e.name)+'»':T&&(T.mode||T.cat)?'Dalla squadra «'+esc(T.name)+'»':'';
 export function newHtml(){const f=S.nf;
@@ -43,11 +42,11 @@ export function newHtml(){const f=S.nf;
  const rule=`<div class="card flt nfr"><div class="flh"><button class="hdb" data-a="open" data-v="nfo" aria-expanded="${ro}"><span class="fl2"><span>${rl}</span>${pf?`<small class="mu">${pf}</small>`:''}</span>${CHD}</button></div>${ro?`<div class="flb"><b class="lb lb0">Categoria</b><div class="row segc" role="group" aria-label="Categoria"><button data-a="nfcat" data-v="O" class="${f.cat!=='M'?'on':''}" aria-pressed="${f.cat!=='M'}">Open</button><button data-a="nfcat" data-v="M" class="${f.cat==='M'?'on':''}" aria-pressed="${f.cat==='M'}">Mixed</button></div>
  <b class="lb">Tipo di partita</b>${fmtPicker(f)}
  <b class="lb">Registrazione</b><div class="row segc tall" role="group" aria-label="Registrazione"><button data-a="nfr" data-v="s" class="${f.rec!=='a'?'on':''}" aria-pressed="${f.rec!=='a'}">⚡ Semplice<br><span class="fs12">goal, assist, turnover</span></button><button data-a="nfr" data-v="a" class="${f.rec==='a'?'on':''}" aria-pressed="${f.rec==='a'}">🎯 Avanzata<br><span class="fs12">passaggi e posizioni</span></button></div>${f.rec==='a'?'<div class="mu fs12 mt4">Ogni passaggio e dove avviene. Puoi tornare alla semplice quando vuoi.</div>':''}
- <div class="stpr mt12"><b>Timeout per squadra · ${f.tmax}</b><div class="stp"><button data-a="nft" data-v="-" aria-label="Timeout: meno">−</button><i></i><button data-a="nft" data-v="+" aria-label="Timeout: più">+</button></div></div>${f.tmax===2?'<div class="mu fs12 mt4">Con 2 a squadra, al massimo 1 per tempo.</div>':''}
+ ${stepRow('nft','Timeout per squadra',f.tmax,f.tmax,0,TMO_MAX,{cls:'mt12',al:'Timeout'})}${f.tmax===2?'<div class="mu fs12 mt4">Con 2 a squadra, al massimo 1 per tempo.</div>':''}
  ${more}</div>`:''}</div>`;
  return `<h2>Partita</h2><div class="card"><input id="nn" placeholder="Nome partita (es. vs Torino)" aria-label="Nome della partita o avversario" value="${esc(f.name)}" autocomplete="off">
  ${S.teams.length?`<b class="lb">Squadra</b><div class="grid" role="group" aria-label="Squadra"><button data-a="nftm" data-v="" class="${!T?'on':''}" aria-pressed="${!T}">Nessuna</button>${S.teams.map(t=>`<button data-a="nftm" data-v="${t.id}" class="${T&&T.id===t.id?'on':''}" aria-pressed="${!!(T&&T.id===t.id)}">${esc(t.name)}</button>`).join('')}</div>`:''}
- ${evShow?`<div class="nfev${evIn?' enter':''}"><b class="lb">Evento</b><div class="grid" role="group" aria-label="Evento"><button data-a="nfe" data-v="" class="${!f.ev?'on':''}" aria-pressed="${!f.ev}">Nessuno</button>${EV.map(e=>`<button data-a="nfe" data-v="${e.id}" class="${f.ev===e.id?'on':''}" aria-pressed="${f.ev===e.id}">${esc(e.name)}</button>`).join('')}</div>${f.ev?`<div class="stpr mt12"><b>Giorno del torneo · Day ${f.day||1}</b><div class="stp"><button data-a="nfd" data-v="-" aria-label="Giorno: meno">−</button><i></i><button data-a="nfd" data-v="+" aria-label="Giorno: più">+</button></div></div>`:''}</div>`:''}
+ ${evShow?`<div class="nfev${evIn?' enter':''}"><b class="lb">Evento</b><div class="grid" role="group" aria-label="Evento"><button data-a="nfe" data-v="" class="${!f.ev?'on':''}" aria-pressed="${!f.ev}">Nessuno</button>${EV.map(e=>`<button data-a="nfe" data-v="${e.id}" class="${f.ev===e.id?'on':''}" aria-pressed="${f.ev===e.id}">${esc(e.name)}</button>`).join('')}</div>${f.ev?`${stepRow('nfd','Giorno del torneo','Day '+(f.day||1),f.day||1,1,DAY_MAX,{cls:'mt12',al:'Giorno'})}`:''}</div>`:''}
  <b class="lb">Si parte in <small class="mu">(si può scegliere anche dopo)</small></b><div class="row segc" role="group" aria-label="Possesso iniziale"><button data-a="nff" data-v="O" class="${f.first==='O'?'on':''}" aria-pressed="${f.first==='O'}">🏃 Attacco</button><button data-a="nff" data-v="D" class="${f.first==='D'?'on':''}" aria-pressed="${f.first==='D'}">🛡 Difesa</button></div></div>
  <h2>Regole</h2>${rule}
  <h2>Giocatori presenti (${have})</h2><div class="card"><div class="grid" role="group" aria-label="Giocatori presenti">${PL.map(p=>`<button data-a="nfs" data-v="${p.id}" class="${f.sel.includes(p.id)?'on':''}" aria-pressed="${f.sel.includes(p.id)}">${esc(dn(tv(p,T)))}</button>`).join('')}</div>${rdy}</div>

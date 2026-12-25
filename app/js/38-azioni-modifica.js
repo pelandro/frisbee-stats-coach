@@ -1,4 +1,4 @@
-import {FORMATI, fmtStep, tmoStep} from './01a-formati.js';
+import {DAY_MAX, FORMATI, fmtStep, tmoStep} from './01a-formati.js';
 import {trkFld} from './27a-avanzata-modello.js';
 import {S, UI} from './00a-stato.js';
 import {gattr, gnum, TM, tnum} from './03-stato-dati.js';
@@ -49,7 +49,7 @@ export function act2(b){
   else if(a==='gadd'){const r=S.roster.find(x=>x.id===v);if(r&&!g.roster.some(x=>x.id===r.id))g.roster.push({id:r.id,name:r.name,num:gnum(g,r),role:gattr(g,r,'role'),line:gattr(g,r,'line'),gen:r.gen||null})}
   else if(a==='gname'){const n=((document.getElementById('gn2')||{}).value||'').trim();if(n)g.name=n;g.date=fromISO(((document.getElementById('gd2')||{}).value||'').trim());g.time=((document.getElementById('gt2')||{}).value||'').trim()||null;['gn2','gd2','gt2'].forEach(k=>delete DRAFT[k]);toast('Dati partita salvati ✓')}
   else if(a==='gev'){g.ev=v||null;g.day=v?(g.day||defDay(v)):null}
-  else if(a==='gday'){g.day=Math.max(1,Math.min(30,(g.day||1)+(v==='+'?1:-1)))}
+  else if(a==='gday'){g.day=Math.max(1,Math.min(DAY_MAX,(g.day||1)+(v==='+'?1:-1)))}
   else if(a==='gtmax')g.tmax=tmoStep(g.tmax,v);
   else if(a==='gtdel'){const x=g.tos[i];if(x){g.tos.splice(i,1);toast('Timeout rimosso',{undo:()=>{g.tos.splice(Math.min(i,g.tos.length),0,x)}})}}
   else if(a==='gtm'){g.team=v||null;const T=TM(g.team);g.roster.forEach(r=>{const p=S.roster.find(x=>x.id===r.id);if(p)r.num=tnum(T,p)})}

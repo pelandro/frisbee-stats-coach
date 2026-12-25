@@ -3601,3 +3601,43 @@
 **Motivo:** scenario nuovo: «Completa» con ricaricamento della pagina
 - istantanee cambiate o nuove: 6/6
 - 01_riepilogo-da-completare, 02_primo-turnover, 03_non-ricordo-senza-tipo, 04_corretto-il-primo, 05_ne-resta-uno, 06_tutti-completi
+
+## 2026-12-25 · s13-cambio-modalita
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 3/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche
+
+## 2026-12-25 · s16-formati-partita
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 8/19
+- 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 16_evento-nuova-partita, 17_evento-partita-creata, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-12-25 · s21-vento
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 4/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo
+
+## 2026-12-25 · s20-continuous-play
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 3/8
+- 01_form-continuous, 07_dati-continuous, 08_evento-continuous-form
+
+## 2026-12-25 · s12-avanzata
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 11/77
+- 38_modifica-meta4, 39_modifica-passaggio-ricevitore, 40_modifica-passaggio-lanciatore, 41_modifica-passaggio-fatto, 42_modifica-passaggio-aggiunto, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio
+
+## 2026-12-25 · s2-mixed-live
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 29/86
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 23_timeout-loro-non-ammesso, 24_timeout-noi, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_eventi-aggiunti, 43_esito-meta-subita, 44_esito-goal, 45_timeout-nella-meta, 46_timeout-rimosso, 47_modalita-modifica, 48_riga-aperta, 49_evento-eliminato, 50_evento-ripristinato, 51_elimina-meta-conferma, 52_elimina-meta-annullata, 54_modifica-meta2, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta
+
+## 2026-12-25 · s4-esporta-importa
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 1/28
+- 28_timeout-finiti
+
+## 2026-12-25 · s3-eventi-squadre-generali
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 10/69
+- 03_evento-impostazioni, 04_evento-modificato, 10_nuovo-evento-form, 12_elimina-evento-annullato, 19_nuova-partita-beach, 20_partita-creata, 23_partita-in-corso, 59_seleziona-partite, 60_nessuna-partita, 61_solo-evento

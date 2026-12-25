@@ -1,6 +1,7 @@
 /* Conto alla rovescia dopo un timeout: una riga sotto i tasti dei timeout, con la durata che si cambia lì (la ricorda per le volte dopo).
    È solo un orologio: non entra nei dati della partita. Su iPhone (app nativa) il tempo e la vibrazione li gestisce iOS. */
 import {S, UI} from './00a-stato.js';
+import {stepBtns} from './01-util.js';
 import {fmt} from './05-helper-partita.js';
 import {haptic} from './31-effetti.js';
 
@@ -24,7 +25,7 @@ export function tmcAct(a, v) {
 const tmcTxt = c => c.over ? 'Tempo finito' : fmt(Math.ceil(c.left / 1000) * 1000);
 export function tmcRow(g) {
   const c = tmcNow(g); if (!c) return '';
-  return `<div class="tmc${c.over ? ' over' : ''}"><div class="tmcl"><span>${c.who}</span><b id="tmct" role="timer">${tmcTxt(c)}</b></div><div class="stp"><button data-a="tmcd" data-v="-" aria-label="Durata del timeout: meno 15 secondi (ora ${fmt(c.len * 1000)})">−15</button><i></i><button data-a="tmcd" data-v="+" aria-label="Durata del timeout: più 15 secondi (ora ${fmt(c.len * 1000)})">+15</button></div><button class="tmcx" data-a="tmcx" aria-label="Chiudi il conto alla rovescia">✕</button></div>`;
+  return `<div class="tmc${c.over ? ' over' : ''}"><div class="tmcl"><span>${c.who}</span><b id="tmct" role="timer">${tmcTxt(c)}</b></div>${stepBtns('tmcd', 'Durata del timeout, ora ' + fmt(c.len * 1000), c.len, TMC_MIN, TMC_MAX, '', '−15', '+15')}<button class="tmcx" data-a="tmcx" aria-label="Chiudi il conto alla rovescia">✕</button></div>`;
 }
 /* ogni secondo (solo web): aggiorna il testo e, alla fine, vibra una volta */
 export function tmcTick(g) {

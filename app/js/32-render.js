@@ -44,7 +44,7 @@ function morph(o,n){
 /* tastiera: se il pulsante col focus è stato sostituito dal ridisegno (cambia aria-pressed/aria-expanded, quindi il nodo non è «uguale»), il focus passa al suo gemello nuovo: chi usa Tab non perde il punto */
 function focusKey(app){const a=document.activeElement;if(!a||!app.contains(a)||!a.dataset||!a.dataset.a)return null;return{a:a.dataset.a,v:a.dataset.v,i:a.dataset.i}}
 function focusBack(app,k){if(!k)return;const a=document.activeElement;if(a&&a!==document.body&&app.contains(a))return;
- try{const sel='[data-a="'+k.a+'"]'+(k.v!=null?'[data-v="'+String(k.v).replace(/["\\]/g,'\\$&')+'"]':'')+(k.i!=null?'[data-i="'+k.i+'"]':''),el=app.querySelector(sel);if(el&&el.focus)el.focus({preventScroll:true})}catch(e){}}
+ try{const sel='[data-a="'+k.a+'"]'+(k.v!=null?'[data-v="'+String(k.v).replace(/["\\]/g,'\\$&')+'"]':'')+(k.i!=null?'[data-i="'+k.i+'"]':''),el0=app.querySelector(sel),el=el0&&el0.disabled&&el0.closest('.stp')?el0.closest('.stp').querySelector('button:not([disabled])'):el0;if(el&&el.focus)el.focus({preventScroll:true})}catch(e){}}   /* «−» o «+» arrivato al limite si spegne: chi usa la tastiera resta sull'altro tasto */
 /* ridisegno mirato: a schermata invariata (e senza transizione di pagina) si sostituiscono solo i pezzi cambiati e la posizione di scorrimento resta quella di prima (le altre istruzioni di scorrimento, se ci sono, vengono dopo) */
 function paint(app,h){
  const k=[S.tab,S.gid,S.nf?1:0,S.evId,UI.ED,UI.PLY].join('|'),same=k===RSK&&!UI.NAV;RSK=k;

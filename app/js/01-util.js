@@ -3,3 +3,7 @@ export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 export const dec=(v,d)=>Number(v).toFixed(d).replace('.',','),fpm=v=>v>0?'+'+v:v<0?'\u2212'+(-v):'0';
 /* tasto spento ma toccabile: classe .off + aria-disabled + motivo (data-why) */
 export const offA=(why,cls)=>{cls=cls||'';return why?` class="${cls?cls+' ':''}off" aria-disabled="true" aria-description="${esc(why)}" data-why="${esc(why)}"`:(cls?` class="${cls}"`:'')};
+/* «−» e «+» di un numero: al minimo o al massimo il tasto è spento, così si vede che lì ci si ferma. `vp` = inizio di data-v quando la stessa azione cambia più valori */
+export const stepBtns=(a,lab,cur,lo,hi,vp='',m='−',p='+')=>`<div class="stp"><button data-a="${a}" data-v="${vp}-" aria-label="${lab}: meno"${cur<=lo?' disabled':''}>${m}</button><i></i><button data-a="${a}" data-v="${vp}+" aria-label="${lab}: più"${cur>=hi?' disabled':''}>${p}</button></div>`;
+/* la riga intera: «Nome · valore» e i due tasti. val = come si scrive il valore */
+export const stepRow=(a,lab,val,cur,lo,hi,{vp='',cls='',al=lab}={})=>`<div class="stpr${cls?' '+cls:''}"><b>${lab} · ${val}</b>${stepBtns(a,al,cur,lo,hi,vp)}</div>`;

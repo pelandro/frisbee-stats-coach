@@ -229,11 +229,14 @@
 <input id="gd2" type="date" aria-label="Data della partita" value="2026-10-20" class="mb8">
 <div class="mu mb4">Ora di inizio</div>
 <input id="gt2" type="time" aria-label="Ora della partita" value="10:00" class="mb8">
-<div class="row" style="align-items:center">
-<span>Timeout per squadra</span>
-<button data-a="gtmax" data-v="-" class="stb">−</button>
-<b style="flex:none;min-width:24px;text-align:center">2</b>
-<button data-a="gtmax" data-v="+" class="stb">+</button>
+<div class="stpr mt8">
+<b>Timeout per squadra · 2</b>
+<div class="stp">
+<button data-a="gtmax" data-v="-" aria-label="Timeout per squadra: meno">−</button>
+<i>
+</i>
+<button data-a="gtmax" data-v="+" aria-label="Timeout per squadra: più">+</button>
+</div>
 </div>
 <b class="lb">Categoria</b>
 <div class="row">
@@ -298,38 +301,50 @@
 </div>
 <div class="mu fs13 mt4">Si può cambiare a partita iniziata: le mete già registrate restano come sono.</div>
 <b class="lb">Campo (registrazione avanzata)</b>
-<div class="row" style="align-items:center;margin-top:6px">
-<span class="fx2">Lunghezza</span>
-<button data-a="av_fld" data-v="L-" class="stb" aria-label="Lunghezza: meno">−</button>
-<b style="flex:none;min-width:64px;text-align:center">105 m</b>
-<button data-a="av_fld" data-v="L+" class="stb" aria-label="Lunghezza: più">+</button>
+<div class="stpr">
+<b>Lunghezza · 105 m</b>
+<div class="stp">
+<button data-a="av_fld" data-v="L-" aria-label="Lunghezza: meno">−</button>
+<i>
+</i>
+<button data-a="av_fld" data-v="L+" aria-label="Lunghezza: più">+</button>
 </div>
-<div class="row" style="align-items:center;margin-top:6px">
-<span class="fx2">Larghezza</span>
-<button data-a="av_fld" data-v="W-" class="stb" aria-label="Larghezza: meno">−</button>
-<b style="flex:none;min-width:64px;text-align:center">36 m</b>
-<button data-a="av_fld" data-v="W+" class="stb" aria-label="Larghezza: più">+</button>
 </div>
-<div class="row" style="align-items:center;margin-top:6px">
-<span class="fx2">End zone</span>
-<button data-a="av_fld" data-v="Z-" class="stb" aria-label="End zone: meno">−</button>
-<b style="flex:none;min-width:64px;text-align:center">19 m</b>
-<button data-a="av_fld" data-v="Z+" class="stb" aria-label="End zone: più">+</button>
+<div class="stpr">
+<b>Larghezza · 36 m</b>
+<div class="stp">
+<button data-a="av_fld" data-v="W-" aria-label="Larghezza: meno">−</button>
+<i>
+</i>
+<button data-a="av_fld" data-v="W+" aria-label="Larghezza: più">+</button>
 </div>
-<div class="row" style="align-items:center;margin-top:6px">
-<span class="fx2">Soglia huck</span>
-<button data-a="av_fld" data-v="H-" class="stb" aria-label="Soglia huck: meno">−</button>
-<b style="flex:none;min-width:64px;text-align:center">40 m</b>
-<button data-a="av_fld" data-v="H+" class="stb" aria-label="Soglia huck: più">+</button>
+</div>
+<div class="stpr">
+<b>End zone · 19 m</b>
+<div class="stp">
+<button data-a="av_fld" data-v="Z-" aria-label="End zone: meno">−</button>
+<i>
+</i>
+<button data-a="av_fld" data-v="Z+" aria-label="End zone: più">+</button>
+</div>
+</div>
+<div class="stpr">
+<b>Soglia huck · 40 m</b>
+<div class="stp">
+<button data-a="av_fld" data-v="H-" aria-label="Soglia huck: meno">−</button>
+<i>
+</i>
+<button data-a="av_fld" data-v="H+" aria-label="Soglia huck: più">+</button>
+</div>
 </div>
 <b class="lb">Prima meta: segniamo nella end zone</b>
 <div class="row segc">
 <button data-a="av_sl" data-v="l" class="" aria-pressed="false">⬅ A sinistra</button>
-<button data-a="av_sl" data-v="r" class="on">A destra ➡</button>
+<button data-a="av_sl" data-v="r" class="on" aria-pressed="true">A destra ➡</button>
 </div>
 <b class="lb">Tipo di lancio</b>
 <div class="row segc">
-<button data-a="av_ty" data-v="0" class="on">Non registrarlo</button>
+<button data-a="av_ty" data-v="0" class="on" aria-pressed="true">Non registrarlo</button>
 <button data-a="av_ty" data-v="1" class="" aria-pressed="false">Chiedilo a ogni lancio</button>
 </div>
 <div class="mu fs13 mt4">Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div>
@@ -349,11 +364,14 @@
 </path>
 </svg>Difesa</button>
 </div>
-<div class="row" style="align-items:center;margin-top:10px">
-<span class="fx2">Half dopo la meta</span>
-<button data-a="ghalf" data-v="-" class="stb">−</button>
-<b style="flex:none;min-width:30px;text-align:center">–</b>
-<button data-a="ghalf" data-v="+" class="stb">+</button>
+<div class="stpr mt12">
+<b>Half dopo la meta · –</b>
+<div class="stp">
+<button data-a="ghalf" data-v="-" aria-label="Half dopo la meta: meno" disabled="">−</button>
+<i>
+</i>
+<button data-a="ghalf" data-v="+" aria-label="Half dopo la meta: più">+</button>
+</div>
 </div>
 <div class="card windc">
 <div class="flh">
@@ -364,11 +382,14 @@
 </svg>Vento</b>
 </div>
    <div class="mu fs13 mt4">Facoltativo. Direzione = da dove soffia il vento. Non indicato.</div>
-   <div class="row" style="align-items:center;margin:8px 0">
-<span class="fx2">Velocità (km/h)</span>
-<button data-a="wd_s" data-v="-" class="stb" aria-label="Meno vento">−</button>
-<b style="flex:none;min-width:48px;text-align:center">–</b>
-<button data-a="wd_s" data-v="+" class="stb" aria-label="Più vento">+</button>
+   <div class="stpr mt8">
+<b>Velocità · –</b>
+<div class="stp">
+<button data-a="wd_s" data-v="-" aria-label="Vento: meno" disabled="">−</button>
+<i>
+</i>
+<button data-a="wd_s" data-v="+" aria-label="Vento: più">+</button>
+</div>
 </div>
    
    <button class="big mt8" data-a="wd_q">

@@ -1,5 +1,6 @@
 import {UI} from './00a-stato.js';
-import {esc, offA} from './01-util.js';
+import {TMO_MAX} from './01a-formati.js';
+import {esc, offA, stepRow} from './01-util.js';
 import {evs, locked, poss, sc, typ} from './05-helper-partita.js';
 import {canUndo, endWhy, score, selType} from './06-regole-partita.js';
 import {chips, evText, undoShort} from './08-vista-home.js';
@@ -20,7 +21,7 @@ export function gameHtml(g){
  const us=g.tos.filter(x=>x.team==='us').length,th=g.tos.length-us;
  tm+=tmcRow(g)+`<div class="row mb8"><button data-a="tmo" data-v="us">⏸ Timeout noi ${us}/${g.tmax}</button><button data-a="tmo" data-v="them">⏸ Timeout loro ${th}/${g.tmax}</button></div>`;
  if(g.tos.length)tm+=`<div class="mu" style="margin:0 0 8px">Timeout presi: ${g.tos.map(x=>(x.team==='us'?'noi':'loro')+' (meta '+(x.pt+1)+')').join(' · ')} <button data-a="tmundo" style="padding:2px 14px">↩ togli ultimo</button></div>`;
- tm+=`<div class="stpr tmx"><b>Timeout per squadra · ${g.tmax}</b><div class="stp"><button data-a="gtmax" data-v="-" aria-label="Timeout per squadra: meno">−</button><i></i><button data-a="gtmax" data-v="+" aria-label="Timeout per squadra: più">+</button></div></div>`;
+ tm+=stepRow('gtmax','Timeout per squadra',g.tmax,g.tmax,0,TMO_MAX,{cls:'tmx'});
  if(!g.cur){
   const st=selType(g),n=g.points.length,hh=n>0&&g.half===n,capHit=score(g).some(x=>x>=(g.cap||15)),
    why0=startWhy(g),stL=why0||'Inizia meta';

@@ -102,8 +102,8 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 
 /* tipo di partita: quattro formati in griglia (2 × 2 sul telefono); la personalizzata mostra i suoi valori sotto */
 .fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
-.fmts>button{min-height:58px;padding:var(--sp-2) var(--sp-1);line-height:1.25}
-@media (min-width:700px){.fmts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fmts>button{hyphens:auto;overflow-wrap:anywhere;min-height:58px;padding:var(--sp-2) var(--sp-1);line-height:1.25}
+@media (min-width:700px){.fmts{grid-template-columns:repeat(auto-fit,minmax(max(140px,(100% - 3*var(--sp-2))/4),1fr))}}   /* quattro in fila se ci stanno, due nelle colonne strette (nuovo evento sui computer) */
 .fmtc{margin-top:var(--sp-3)}
 
 /* Squadra: ruolo e linea cambiati solo per la squadra scelta (contorno) e la nota che lo spiega (solo in Modifica) */
@@ -162,6 +162,7 @@ body:not(.edm) .rost .prt::after{content:"";flex:none;width:8px;height:8px;margi
 .eqn{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-1);text-align:center}
 .eqn span{flex:1 1 0;min-width:0}.eqn b{display:block;font-size:var(--fs-t2);font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}.eqn small{display:block;font-size:var(--fs-cap);color:var(--mu)}
 .eqn i{flex:none;font-style:normal;color:var(--mu);line-height:calc(var(--fs-t2)*1.15)}.eqn .eqt b{font-weight:800}
+@media (max-width:359px){:root[data-tz="2"] .eqn{flex-wrap:wrap;justify-content:center;gap:var(--sp-2)}:root[data-tz="2"] .eqn span{flex:none}}   /* telefono piccolo e testo molto grande: il totale va a capo invece di uscire dal riquadro */
 /* le mete, una riga ciascuna: il tasto è tutta la riga; aperta mostra gli eventi */
 button.rch{width:100%;min-height:44px;margin:0;padding:0;border:0;border-radius:var(--r-s);background:none!important;box-shadow:none;color:inherit;font:inherit;text-align:left}
 .rch .rcm{display:block}.rch .rcm .mu{display:block;font-size:var(--fs-note);line-height:1.35;overflow-wrap:anywhere}

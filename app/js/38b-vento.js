@@ -6,7 +6,7 @@
    si legge all'ora in cui è cominciata (entro gli ultimi 30 giorni); per le altre si inserisce a mano.
    Nelle statistiche generali le partite con il vento si raggruppano per forza (calmo / moderato / forte): hold, break e turnover per meta, sempre con il numero di partite e mete. */
 import {S, UI} from './00a-stato.js';
-import {esc} from './01-util.js';
+import {esc, stepRow} from './01-util.js';
 import {nPl, save} from './05-helper-partita.js';
 import {windNorm, windOk} from './03-stato-dati.js';
 import {teamNums} from './07-statistiche.js';
@@ -18,7 +18,7 @@ import {render} from './32-render.js';
 export const WIND_BANDS = [['c', 'Calmo', 'meno di 10 km/h', 0, 10], ['m', 'Moderato', '10–24 km/h', 10, 25], ['f', 'Forte', '25 km/h o più', 25, 1e9]];
 const WIND_PTS = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], WIND_LOW = 3;   /* sotto 3 partite una fascia è «pochi dati» */
 export const WIND_URL = 'https://api.open-meteo.com/v1/forecast';
-export const WIND_DAYS = 30;
+export const WIND_DAYS = 30, WIND_MAX = 100;   /* giorni indietro del meteo · km/h che si possono indicare */
 
 export const windPoint = d => WIND_PTS[Math.round(((d % 360) + 360) % 360 / 45) % 8];
 export const windBand = s => WIND_BANDS.find(b => s >= b[3] && s < b[4]) || WIND_BANDS[2];
@@ -55,7 +55,7 @@ export function windCard(g) {
   const src = w ? (w.src === 'o' ? 'preso dal meteo online' + (w.t ? ' alle ' + new Date(w.t).toTimeString().slice(0, 5) : '') : 'inserito a mano') : '';
   return `<div class="card windc"><div class="flh"><b>💨 Vento</b>${w ? '<button class="chip alt sm" data-a="wd_x">Togli</button>' : ''}</div>
    <div class="mu fs13 mt4">Facoltativo. Direzione = da dove soffia il vento. ${w ? esc(windText(w)) + ' · ' + src + '.' : 'Non indicato.'}</div>
-   <div class="row" style="align-items:center;margin:8px 0"><span class="fx2">Velocità (km/h)</span><button data-a="wd_s" data-v="-" class="stb" aria-label="Meno vento">−</button><b style="flex:none;min-width:48px;text-align:center">${w ? w.s : '–'}</b><button data-a="wd_s" data-v="+" class="stb" aria-label="Più vento">+</button></div>
+   ${stepRow('wd_s', 'Velocità', w ? w.s + ' km/h' : '–', w ? w.s : 0, 0, WIND_MAX, {cls: 'mt8', al: 'Vento'})}
    ${w ? `<div class="mu fs12">Da dove soffia</div><div class="chips avy avw" role="group" aria-label="Direzione del vento">${dirs}</div>` : ''}
    <button class="big mt8" data-a="wd_q"${busy ? ' disabled aria-busy="true"' : ''}>${busy ? 'Cerco il vento…' : '🌐 Prendi dal meteo online'}</button></div>`;
 }
@@ -66,7 +66,7 @@ export const windConsent = () => ({title: 'Leggere il vento dal meteo?', msg: 'P
 export function windAct(a, v, g) {
   if (!g) return;
   const w = windOk(g.wind) ? g.wind : null;
-  if (a === 'wd_s') { const s = Math.max(0, Math.min(100, (w ? w.s : 0) + (v === '+' ? 5 : -5))); g.wind = windNorm(Object.assign({}, w || {}, {s, src: 'm', t: null})); }
+  if (a === 'wd_s') { const s = Math.max(0, Math.min(WIND_MAX, (w ? w.s : 0) + (v === '+' ? 5 : -5))); g.wind = windNorm(Object.assign({}, w || {}, {s, src: 'm', t: null})); }
   else if (a === 'wd_d' && w) { const d = +v; g.wind = windNorm(Object.assign({}, w, {d: w.d === d ? null : d, src: 'm', t: null})); if (g.wind && g.wind.d == null) delete g.wind.d; }
   else if (a === 'wd_x') delete g.wind;
   else if (a === 'wd_q') UI.SHEET = {k: 'wind'};
