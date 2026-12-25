@@ -25,7 +25,9 @@ const plain = html => parseHtml(html).textContent.replace(/\s+/g, ' ').trim();
 const btn = (label, a, extra) => Object.assign({ label, a }, extra || {});
 const gated = (label, a, why, extra) => btn(label, a, Object.assign(why ? { off: true, why } : {}, extra || {}));
 /* «−» e «+» di un numero, spenti al minimo e al massimo come sul sito (stepBtns in app/js/01-util.js) */
-const stepKeys = (label, a, cur, lo, hi, less = 'meno', more = 'più') => ({ less: btn(label + ': ' + less, a, Object.assign({ v: '-' }, cur <= lo ? { off: true } : {})), more: btn(label + ': ' + more, a, Object.assign({ v: '+' }, cur >= hi ? { off: true } : {})) });
+const stepKeys = (label, a, cur, lo, hi, less = 'meno', more = 'più', names = ['less', 'more']) => ({ [names[0]]: btn(label + ': ' + less, a, Object.assign({ v: '-' }, cur <= lo ? { off: true } : {})), [names[1]]: btn(label + ': ' + more, a, Object.assign({ v: '+' }, cur >= hi ? { off: true } : {})) });
+/* un numero che si cambia con − e +: lo stesso comando delle altre schermate */
+const stepper = (label, value, a, cur, lo, hi) => ({ label, value: String(value), ...stepKeys(label, a, cur, lo, hi, 'meno', 'più', ['minus', 'plus']) });
 const POINT_EVENTS = ['pull', 'to', 'opp', 'def', 'inj'];
 
 function sections(g, st) {
@@ -42,7 +44,7 @@ function countdown(g) {
   return { label: c.who, start: c.start, end: c.end, ...stepKeys('Durata del timeout, ora ' + fmt(c.len * 1000), 'tmcd', c.len, TMC_MIN, TMC_MAX, 'meno 15 secondi', 'più 15 secondi'), close: btn('Chiudi il conto alla rovescia', 'tmcx') };
 }
 function target(g) {
-  const o = objInfo(g), step = (label, value, cur, a) => ({ label: label + ' · ' + value, ...stepKeys(label, a, cur, o.next, FMT_LIM.cap[1]) });
+  const o = objInfo(g), step = (label, value, cur, a) => stepper(label, value, a, cur, o.next, FMT_LIM.cap[1]);
   return { summary: o.sum, open: !!OPEN.ob, toggle: btn('Punteggio a cui si gioca', 'open', { v: 'ob' }),
     steps: !OPEN.ob ? [] : [step('Si gioca a', o.cap, o.cap, 'gtcap')].concat(o.canHalf ? [step(o.half ? 'Half a' : 'Half', o.half || 'non previsto', halfAt(g), 'ghcap')] : []),
     caps: !OPEN.ob ? [] : (o.tc ? [gated('Time cap: a ' + o.next, 'gtcap', o.why, { v: 't' })] : []).concat(o.hc ? [gated('Half cap: a ' + o.next, 'ghcap', o.why, { v: 't' })] : []),
@@ -99,7 +101,7 @@ function point(g) {
 export function gameHeader(g) {
   const [us, them] = score(g);
   const evn = g.ev ? (S.events.find(e => e.id === g.ev) || { name: '' }).name : '';
-  return { name: g.name, us, them, info: [evn, tmName(g), g.day ? 'Day ' + g.day : '', tOf(g) ? 'ore ' + tOf(g) : '', isMx(g) ? 'Mixed' : '', fmtLabel(g), trkMode(g) === 'a' ? '🎯 Avanzata' : ''].filter(Boolean), status: g.tend ? 'Terminata' : g.t0 ? 'In corso' : 'Non ancora iniziata' };
+  return { name: g.name, us, them, info: [evn, tmName(g), g.day ? 'Giorno ' + g.day : '', tOf(g) ? 'ore ' + tOf(g) : '', isMx(g) ? 'Mixed' : '', fmtLabel(g), trkMode(g) === 'a' ? '🎯 Avanzata' : ''].filter(Boolean), status: g.tend ? 'Terminata' : g.t0 ? 'In corso' : 'Non ancora iniziata' };
 }
 
 export function live() {
@@ -111,7 +113,7 @@ export function live() {
   const undo = undoShort(g);
   const out = {
     open: true, id: g.id, name: g.name,
-    info: [evn, tmName(g), g.day ? 'Day ' + g.day : '', tOf(g) ? 'ore ' + tOf(g) : '', isMx(g) ? 'Mixed' : '', fmtLabel(g), trkMode(g) === 'a' ? '🎯 Avanzata' : ''].filter(Boolean),
+    info: [evn, tmName(g), g.day ? 'Giorno ' + g.day : '', tOf(g) ? 'ore ' + tOf(g) : '', isMx(g) ? 'Mixed' : '', fmtLabel(g), trkMode(g) === 'a' ? '🎯 Avanzata' : ''].filter(Boolean),
     us, them, cap: g.cap || 15,
     status: g.tend ? 'Terminata' : g.t0 ? 'In corso' : 'Non ancora iniziata',
     startedAt: g.t0 || null, duration: g.t0 ? dur(g) : null, pointDuration: g.cur ? fmt(Date.now() - g.cur.t0) : null,
@@ -120,7 +122,7 @@ export function live() {
       buttons: [btn('Timeout noi ' + tos('us') + '/' + g.tmax, 'tmo', { v: 'us' }), btn('Timeout loro ' + tos('them') + '/' + g.tmax, 'tmo', { v: 'them' })],
       taken: g.tos.map(x => (x.team === 'us' ? 'noi' : 'loro') + ' (meta ' + (x.pt + 1) + ')'), undo: g.tos.length ? btn('Togli ultimo', 'tmundo') : null,
       countdown: countdown(g),
-      limit: { label: 'Timeout per squadra · ' + g.tmax, ...stepKeys('Timeout per squadra', 'gtmax', g.tmax, 0, TMO_MAX) }
+      limit: stepper('Timeout per squadra', g.tmax, 'gtmax', g.tmax, 0, TMO_MAX)
     },
     undo: g.tend || !canUndo(g) ? null : btn(undo ? 'Annulla · ' + undo : 'Annulla', 'undo'),
     quick: g.tend ? null : quick(g), target: g.tend ? null : target(g),

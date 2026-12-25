@@ -570,5 +570,5 @@ test('dentro la end zone che attacchiamo non si passa: chi riceve lì ha segnato
   // 4) dati già scritti con un passaggio da/dentro la end zone: si segnala (non si cambia nulla)
   const p = { players: [], field: [], type: 'O', ra: 0, events: [{ t: 'ps', f: A, r: B, c: R('trkEnc([700,500,900,500])'), q: 1 }, { t: 'ps', r: C, c: R('trkEnc([700,500])'), q: 2 }, { t: 'goal', s: D, a: C, k: 'n', c: R('trkEnc([950,500])'), q: 3 }] };
   R(`globalThis.__p=${JSON.stringify(p)}`); const iss = R('trkIssues(__p,{mode:"grass"}).join("|")');
-  assert.match(iss, /Evento 1: passaggio con arrivo nella end zone che attacchiamo/); assert.match(iss, /Evento 2: lancio che parte dalla end zone che attacchiamo/);
+  assert.match(iss, /Azione 1: passaggio con arrivo nella end zone che attacchiamo/); assert.match(iss, /Azione 2: lancio che parte dalla end zone che attacchiamo/);
 });

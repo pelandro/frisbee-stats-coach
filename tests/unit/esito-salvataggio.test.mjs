@@ -25,13 +25,13 @@ test('errore di salvataggio: all\'inizio è «temporaneo» (si riprova da soli, 
   assert.equal(app.ev('persistLocal()'), false); assert.equal(app.ev('SYS.localOk'), false);
   assert.equal(app.ev('svLevel()'), 'retry'); assert.equal(app.ev('svAlerts(false)'), ''); assert.equal(app.ev('svAlerts(true)'), '');   // errore temporaneo: nessun allarme
   assert.match(app.ev('SV.err'), /memoria piena/); assert.equal(app.ev('SV.fails'), 1);
-  assert.match(app.ev('cloudShort()'), /riprovo/);
+  assert.equal(app.ev('svShort()'), '⏳ Salvataggio non riuscito'); assert.match(app.ev('svNow().s'), /Riprovo da solo/);
   // i tentativi sono finiti e non c'è nessuna copia → situazione critica
   app.ev('SV.retries=SV_MAXRETRY'); assert.equal(app.ev('svLevel()'), 'critical');
   const big = app.ev('svAlerts(false)'); assert.match(big, /class="card svb crit" role="alert"/); assert.match(txt(big), /I dati non vengono salvati.*nessuna copia: scarica subito un backup/);
   assert.match(big, /data-a="svretry">Riprova/); assert.match(big, /data-a="bkdl">Scarica backup/); assert.match(big, /data-a="svd">Dettagli/);   // le tre azioni
   const small = app.ev('svAlerts(true)'); assert.match(small, /class="svb crit compact" role="alert"/); assert.match(small, /data-a="svd">Dettagli/); assert.doesNotMatch(small, /Scarica backup/);   // nella partita: una riga
-  assert.match(app.ev('cloudShort()'), /Nessun salvataggio attivo/);
+  assert.equal(app.ev('svShort()'), '⚠ I dati non vengono salvati'); assert.match(app.ev('svNow().s'), /Scarica subito un backup/);
   // con una copia automatica scritta DOPO l'errore (IndexedDB) i dati sono al sicuro: avviso giallo
   app.ev('ARCH.ok=true;ARCH.err="";ARCH.cur={t:Date.now()+5,h:"x",games:1,roster:4,lok:false}');
   assert.equal(app.ev('svLevel()'), 'copies'); const w = app.ev('svAlerts(false)'); assert.match(w, /class="card svb warn" role="status"/); assert.match(txt(w), /La memoria del dispositivo non salva.*copie automatiche \(ultima alle \d\d:\d\d\)/);
@@ -66,7 +66,7 @@ test('«Salva ora»/«Riprova»: se il salvataggio era in errore e riesce, il me
 test('foglio «Dettagli»: stato della memoria, delle copie, dello spazio e azioni; le righe dicono il motivo dell\'errore', APP_ONLY, () => {
   const app = boot(); app.ev('persistLocal()'); failing(app); app.ev('persistLocal()'); app.ev('SV.retries=SV_MAXRETRY');
   const rows = J(app, 'svDetails()').map(r => r.join(': ')).join(' | ');
-  assert.match(rows, /Memoria del dispositivo: non salva e non ci sono copie · memoria piena \(QuotaExceededError\) · dalle \d\d:\d\d/); assert.match(rows, /Spazio usato: \d+ %/);
+  assert.match(rows, /Memoria del dispositivo: non salva e non ci sono copie · memoria piena · dalle \d\d:\d\d/); assert.match(rows, /Spazio usato: \d+ %/);
   app.ev("UI.SHEET={k:'svd'}"); const h = app.ev('sheetHtml()');
   assert.match(h, /Salvataggio e dati/); assert.match(h, /data-a="svretry">Riprova a salvare/); assert.match(h, /data-a="bkdl"/); assert.match(h, /data-a="shx">Chiudi/);
   app.ev('UI.SHEET=null');
@@ -81,7 +81,7 @@ test('dati di una versione PIÙ RECENTE sul telefono: si leggono ma non si riscr
   assert.equal(app.ev('S.games.length'), 1);                                                    // si leggono
   assert.equal(app.ev('persistLocal()'), false); assert.equal(app.store.get('ult-stats2'), raw); // …ma l'archivio resta ESATTAMENTE com'era (nemmeno migrato)
   app.ev('save()'); assert.equal(app.store.get('ult-stats2'), raw);
-  const h = app.ev('sheetHtml()'); assert.match(h, /Dati di una versione più recente/); assert.match(h, /schema 99/); assert.match(h, /non li modifico e non li salvo/);
+  const h = app.ev('sheetHtml()'); assert.match(h, /Dati di una versione più recente/); assert.doesNotMatch(h, /schema/); assert.match(h, /non li modifico e non li salvo/);
   assert.match(h, /data-a="updchk">Aggiorna l’app/); assert.match(h, /data-a="bkdl">⬇ Scarica i dati/); assert.match(h, /data-a="newro">Continua senza salvare/);
   assert.doesNotMatch(h, /Ricomincia da zero/);                                                    // niente scelte distruttive
   const al = app.ev('svAlerts(false)'); assert.match(al, /class="card svb crit"/); assert.match(txt(al), /Dati di una versione più recente dell’app: nulla viene salvato/);

@@ -9,8 +9,8 @@ const APP_ONLY = { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda l\
 const RAW = '{"roster":[{"id":"p1","name":"Anna"}],"games":[{"id":"g1","points":[';
 const ROSTER = ['a', 'b'].map((id, i) => ({ id, name: id.toUpperCase(), num: i + 1 }));
 const STATE = () => ({ roster: ROSTER, games: [Object.assign(REF(), { id: 'g1' })], events: [], teams: [], tmv: 1, schema: 3 });
+const J = t => JSON.parse(t);
 const T0 = Date.parse('2026-10-20T10:00:00+02:00'), DAY = 86400000;
-const when = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; };   // ora locale, come l'app
 
 // Contenitore in memoria con la stessa interfaccia di ARCHDB. opts.openFails / opts.failPuts (quante scritture di copie falliscono)
 function fakeDb(opts = {}) {
@@ -102,7 +102,7 @@ test('telefono vuoto ma copia presente: si propone il ripristino e fino alla sce
   assert.equal(app.ev('sheetClosable()'), false);
   app.ev("S.roster.push({id:'x',name:'X'}); save(); archFlush()"); await app.ev('archIdle()');
   assert.equal(db.puts, n); assert.equal(db.snaps.size, ns); assert.equal(app.store.get('ult-stats2'), undefined);   // nulla è stato scritto
-  const html = app.ev('sheetHtml()'); assert.match(html, /Ho trovato una copia dei tuoi dati/); assert.ok(html.includes(when(T0))); assert.match(html, /1 partita · 2 giocatori/);
+  const html = app.ev('sheetHtml()'); assert.match(html, /Ho trovato una copia dei tuoi dati/); assert.ok(html.includes('(<b>' + app.ev('quando(' + T0 + ')') + '</b>)')); assert.match(html, /1 partita · 2 giocatori/);
   assert.match(html, /data-a="rcvidb"/); assert.match(html, /data-a="rcvskip"/);
   app.ev('S.roster=[]');
   assert.equal(await app.ev('archRestore(ARCH.offer.id)'), true);
@@ -124,7 +124,7 @@ test('archivio illeggibile + copia presente: il foglio la offre; ripristinando, 
   const src = loadApp({ state: STATE() }), db = fakeDb(); attach(src, db); await boot(src);
   const app = loadApp({ raw: RAW }); attach(app, db, T0 + DAY); await boot(app);
   assert.equal(app.ev('SHEET.k'), 'rcv'); assert.equal(app.ev('RECOVER.copy.id') != null, true); assert.equal(app.ev('SAVELOCK'), true);
-  const html = app.ev('sheetHtml()'); assert.match(html, /Ripristina la copia automatica/); assert.match(html, /Ricomincia da zero/); assert.match(html, /rcvraw/);
+  const html = app.ev('sheetHtml()'); assert.deepEqual([...html.matchAll(/data-a="(rcv(?!no")\w+)"/g)].map(m => m[1]), ['rcvidb', 'rcvraw', 'rcvnew'], 'ripartire da zero è l’ultima scelta'); assert.match(html, /cfa ok" data-a="rcvidb"/);
   assert.equal(await app.ev('archRestore(RECOVER.copy.id)'), true);
   assert.equal(app.S().games.length, 1); assert.equal(app.ev('SAVELOCK'), false); assert.equal(app.ev('RECOVER'), null);
   assert.deepEqual([...app.store.keys()].filter(k => k.startsWith('ult-stats2.corrupt-')).map(k => app.store.get(k)), [RAW]);
@@ -133,6 +133,7 @@ test('archivio illeggibile + copia presente: il foglio la offre; ripristinando, 
 test('archivio illeggibile senza copie: nessuna offerta, il blocco resta finché non si sceglie; poi si scrive anche la seconda copia', APP_ONLY, async () => {
   const app = loadApp({ raw: RAW }), db = fakeDb(); attach(app, db); await boot(app);
   assert.equal(app.ev('ARCH.offer'), null); assert.equal(app.ev('SAVELOCK'), true); assert.equal(app.ev('ARCH.ready'), true);
+  assert.match(app.ev('sheetHtml()'), /cfa ok" data-a="rcvraw"[^]*cfc" data-a="rcvnew"/, 'in evidenza c’è la scelta che non perde niente');
   assert.doesNotMatch(app.ev('sheetHtml()'), /rcvidb/);
   app.ev("S.roster.push({id:'x',name:'X'}); archFlush()"); await app.ev('archIdle()'); assert.equal(db.puts, 0);   // SAVELOCK blocca anche questa
   app.ev('recoverNew()');
@@ -179,7 +180,7 @@ test('elenco delle copie: testi e conteggi (singolare/plurale) dei pannelli; cop
   assert.match(l, /Copie automatiche/); assert.match(l, /Ultimo salvataggio · 1 partita · 1 giocatore/); assert.equal((l.match(/data-a="snapq"/g) || []).length, 1); assert.equal(app.ev('sheetClosable()'), true);
   c.setT(T0 + 60000); app.ev("S.roster.push({id:'z',name:'Z'})"); await app.ev('archFlush()'); await app.ev('archIdle()');   // dati diversi: due voci
   assert.equal(app.ev('archList().length'), 2); l = app.ev('sheetHtml()'); assert.equal((l.match(/data-a="snapq"/g) || []).length, 2);
-  assert.match(l, /Ultimo salvataggio · 1 partita · 2 giocatori/); assert.match(l, /(Inizio sessione|Copia del giorno) · 1 partita · 1 giocatore/);
+  assert.match(l, /Ultimo salvataggio · 1 partita · 2 giocatori/); assert.match(l, /(All’apertura dell’app|Copia del giorno) · 1 partita · 1 giocatore/);
   app.ev("S.tab='stats'"); await app.ev('archFlush()'); await app.ev('archIdle()');                  // cambia solo la schermata aperta: nessuna voce in più
   assert.equal(app.ev('archList().length'), 2);
   const id = [...db.snaps.keys()][0];
@@ -256,10 +257,10 @@ test('ultimo salvataggio: se cambia solo lo stato della memoria del telefono, si
 test('ultimo backup: si ricorda solo se il backup è stato davvero salvato', APP_ONLY, async () => {
   const mk = share => { const app = loadApp({ state: STATE() }); app.sb.navigator.canShare = () => true; app.sb.navigator.share = share; app.ev('Date.now=()=>1792483200000'); return app; };
   const ok = mk(async () => {});
-  assert.equal(ok.ev('META.lb'), 0); assert.match(ok.ev('saveCard()'), /Ultimo backup<\/span><span>mai</);
+  assert.equal(ok.ev('META.lb'), 0); assert.match(ok.ev('saveCard()'), /Scarica backup<\/b><span class="mu">Un file con tutti i dati, da conservare fuori dall’app\. Mai fatto: senza, se perdi il dispositivo perdi anche i dati</);
   assert.equal(await ok.ev('backupDl()'), 'Backup pronto ✓');
   assert.equal(ok.ev('META.lb'), 1792483200000); assert.equal(JSON.parse(ok.store.get('ult-meta')).lb, 1792483200000);
-  assert.ok(ok.ev('saveCard()').includes('Ultimo backup</span><span>' + when(1792483200000)));
+  assert.ok(ok.ev('saveCard()').includes('fuori dall’app. Ultimo: ' + ok.ev('quando(1792483200000)') + '<'));
   const no = mk(async () => { throw Object.assign(new Error('x'), { name: 'AbortError' }); });
   assert.equal(await no.ev('backupDl()'), 'Download annullato'); assert.equal(no.ev('META.lb'), 0); assert.equal(no.store.get('ult-meta'), undefined);
   const back = loadApp({ state: STATE(), preStore: { 'ult-meta': JSON.stringify({ lb: 1792400000000 }) } }); assert.equal(back.ev('META.lb'), 1792400000000);   // al riavvio resta
@@ -269,22 +270,23 @@ test('ultimo backup: si ricorda solo se il backup è stato davvero salvato', APP
 
 test('archiviazione protetta e spazio usato: richiesti con prudenza, mostrati nella card', APP_ONLY, async () => {
   const app = loadApp({ state: STATE() }); let granted = false; app.sb.navigator.storage = { persist: async () => (granted = true), persisted: async () => granted, estimate: async () => ({ usage: 3400000, quota: 1e9 }) };
-  assert.doesNotMatch(app.ev('saveCard()'), /protetta/);
+  const memoria = a => J(a.ev('JSON.stringify(svDetails())')).find(r => r[0] === 'Memoria del dispositivo')[1];
+  assert.equal(memoria(app), 'funziona');
   await app.ev('storPersist()'); await app.ev('storRefresh()');
   assert.equal(app.ev('STOR.persisted'), true); assert.equal(app.ev('STOR.usage'), 3400000);
-  assert.match(app.ev('saveCard()'), /attiva · protetta/);
+  assert.equal(memoria(app), 'funziona · non viene svuotata da sola'); assert.match(app.ev('JSON.stringify(svDetails())'), /\d+ % del massimo · 3,4 MB con le copie/);
   const rifiuta = loadApp({ state: STATE() }); rifiuta.sb.navigator.storage = { persist: async () => false, persisted: async () => false, estimate: async () => ({ usage: 800 }) };
-  await rifiuta.ev('storPersist()'); await rifiuta.ev('storRefresh()'); assert.equal(rifiuta.ev('STOR.persisted'), false); assert.doesNotMatch(rifiuta.ev('saveCard()'), /protetta/);
+  await rifiuta.ev('storPersist()'); await rifiuta.ev('storRefresh()'); assert.equal(rifiuta.ev('STOR.persisted'), false); assert.equal(memoria(rifiuta), 'funziona');
   const rotto = loadApp({ state: STATE() }); rotto.sb.navigator.storage = { persist: async () => { throw new Error('no'); }, estimate: async () => { throw new Error('no'); } };
   await rotto.ev('storPersist()'); await rotto.ev('storRefresh()'); assert.equal(rotto.ev('STOR.persisted'), null);   // nessuna eccezione
   assert.equal(loadApp().ev('storPersist().then(()=>1)') instanceof Promise || true, true);          // senza navigator.storage: non fa nulla
   assert.equal(app.call('fmtBytes', 800), '1 KB'); assert.equal(app.call('fmtBytes', 3400000), '3,4 MB'); assert.equal(app.call('fmtBytes', 250000), '250 KB');
 });
 
-test('card Salvataggio: copie automatiche (numero) o non disponibili', APP_ONLY, async () => {
+test('card Salvataggio: copie automatiche, a che cosa servono e quando è stata fatta l\'ultima, o non disponibili', APP_ONLY, async () => {
   const app = loadApp({ state: STATE() }), db = fakeDb(); attach(app, db);
-  assert.match(app.ev('saveCard()'), /Copie automatiche<\/b><span class="mu">non disponibili</);
-  await boot(app); assert.match(app.ev('saveCard()'), /Copie automatiche<\/b><span class="mu">1\b/);                      // ultimo salvataggio, inizio sessione e del giorno hanno gli stessi dati: una sola voce
+  assert.match(app.ev('saveCard()'), /Copie automatiche<\/b><span class="mu">Non disponibili su questo dispositivo: scarica ogni tanto un backup</);
+  await boot(app); assert.ok(app.ev('saveCard()').includes('Copie automatiche</b><span class="mu">Per tornare indietro se sbagli. Ultima: ' + app.ev('quando(archList()[0].t)') + '<'));
   assert.match(app.ev('saveCard()'), /data-a="snaplist"/);
 });
 

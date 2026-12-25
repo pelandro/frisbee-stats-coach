@@ -103,7 +103,7 @@ test('fine in parità: si può terminare 1–1, conta come «pari» ovunque; sen
 test('numero di timeout per squadra: si cambia dalla partita, anche con la meta in corso, e vale per la regola', APP_ONLY, async () => {
   const { h } = await game();
   const lim = () => h.call('view').live.timeouts;
-  assert.equal(lim().limit.label, 'Timeout per squadra · 2');
+  assert.deepEqual([lim().limit.label, lim().limit.value], ['Timeout per squadra', '2']);
   await h.act('gtmax', '+'); await h.act('gtmax', '+'); assert.equal((await G(h)).tmax, 4); assert.ok((await G(h)).cur, 'la meta in corso resta');
   assert.match(lim().buttons[0].label, /0\/4/);
   h.lastToast = null; for (let i = 0; i < 4; i++) await h.act('tmo', 'us');

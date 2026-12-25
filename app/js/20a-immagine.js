@@ -10,7 +10,7 @@ import {stats, teamNums} from './07-statistiche.js';
 export function cardData(g) {
   const [us, them] = score(g), n = teamNums(g), ev = g.ev ? S.events.find(e => e.id === g.ev) : null;
   const top = stats(g).filter(r => r.pt).sort((a, b) => b.pm - a.pm || b.ga - a.ga || b.df - a.df || a.name.localeCompare(b.name)).slice(0, 3);
-  return {name: g.name, info: [ev ? ev.name : '', g.day ? 'Day ' + g.day : '', g.date || ''].filter(Boolean).join(' · '),
+  return {name: g.name, info: [ev ? ev.name : '', g.day ? 'Giorno ' + g.day : '', g.date || ''].filter(Boolean).join(' · '),
     result: g.tend ? {w: 'VITTORIA', l: 'SCONFITTA', d: 'PAREGGIO'}[esito(g)] : 'IN CORSO', kind: g.tend ? esito(g) : 'live', us, them,
     tiles: [['Hold', pct(n.hold, n.no), n.no ? n.hold + ' su ' + n.no : '–'], ['Break', pct(n.brk, n.nd), n.nd ? n.brk + ' su ' + n.nd : '–'], ['Turnover', String(n.tot), 'lancio ' + n.l + ' · presa ' + n.pr], ['Difese', String(n.df), 'errori loro ' + n.oe]].map(([label, value, note]) => ({label, value, note: note === '–' ? '' : note})),
     top: top.map(r => ({name: r.name, note: r.g + ' goal · ' + r.a + ' assist · ' + r.df + ' difese · ' + r.to + ' TO', value: fpm(r.pm)}))};

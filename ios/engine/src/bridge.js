@@ -152,7 +152,7 @@ const api = {
     const homeForm = !g && S.tab === 'home' && S.evId;
     const name = UI.PLY || S.nf || UI.ED !== null || homeForm ? 'document' : g ? (S.tab === 'stats' || g.tend ? 'document' : 'live') : S.tab === 'home' ? 'home' : 'document';
     const inGame = !!(g && !UI.PLY && !S.nf);
-    const screen = screenBlocks(screenHtml(false), { dropHeader: inGame, dropAccount: cloudOn(), dropRetry: !cloudOn(), games: gameCard, pinned: pinnedGame });
+    const screen = screenBlocks(screenHtml(false), { dropHeader: inGame, dropAccount: cloudOn(), games: gameCard, pinned: pinnedGame });
     /* «indietro» e «Annulla» stanno nella barra di iOS, come il tasto «Modifica» della squadra (in 32-render.js) */
     const at = screen.blocks.findIndex(b => b.t === 'back');
     const back = at >= 0 ? screen.blocks.splice(at, 1)[0].action : S.nf && !UI.PLY ? { a: 'nfx', label: 'Annulla' } : null;

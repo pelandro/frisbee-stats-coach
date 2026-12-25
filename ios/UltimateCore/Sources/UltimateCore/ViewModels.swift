@@ -327,6 +327,7 @@ public struct HelpBlock: Decodable, Equatable {
     public let title: String
     public let text: String
     public let icon: String?
+    public let tone: String?           // lo stato dei salvataggi: ok · wait · warn
 }
 public struct HeroBlock: Decodable, Equatable {
     public let name: String
@@ -478,13 +479,8 @@ public struct HomeModel: Decodable, Equatable {
 }
 
 public struct LiveModel: Decodable, Equatable {
-    public struct Limit: Decodable, Equatable {
-        public let label: String
-        public let less: ActionItem
-        public let more: ActionItem
-    }
     public struct Timeouts: Decodable, Equatable {
-        public let limit: Limit?         // quanti ne ha ogni squadra: si cambia anche a partita iniziata
+        public let limit: StepperBlock?         // quanti ne ha ogni squadra: si cambia anche a partita iniziata
         public let buttons: [ActionItem]
         public let taken: [String]
         public let undo: ActionItem?
@@ -542,7 +538,7 @@ public struct LiveModel: Decodable, Equatable {
         public let summary: String
         public let open: Bool
         public let toggle: ActionItem
-        public let steps: [Limit]
+        public let steps: [StepperBlock]
         public let caps: [ActionItem]
         public let note: String
     }

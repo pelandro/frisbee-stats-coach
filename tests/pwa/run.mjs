@@ -83,7 +83,7 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
   // usa l'app senza rete: aggiunge un giocatore, ricarica, il dato c'è ancora
   await safe('la card Salvataggio (scheda Impostazioni) mostra la versione installata (' + A.version.slice(0, 8) + ')', async () => {
     await page.evaluate(() => document.querySelector('[data-a=tab][data-v=set]').click());
-    return page.evaluate(v => document.getElementById('app').innerText.includes('Versione dell’app: 123 · ' + v), A.version.slice(0, 8));
+    return page.evaluate(v => document.getElementById('app').innerText.includes('Versione 123 (' + v + ')'), A.version.slice(0, 8));
   });
   await safe('con la configurazione di produzione la card offre «Accedi per sincronizzare» (e non fa richieste al servizio finché non si accede)', async () => {
     const reqs = []; page.on('request', r => { if (/supabase\.co/.test(r.url())) reqs.push(r.url()); });

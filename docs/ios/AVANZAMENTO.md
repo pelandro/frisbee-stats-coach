@@ -62,3 +62,10 @@ Poi: nei fogli larghi dell'iPad i nomi stanno su tre colonne (così «Annulla» 
 - Corretto: «Ricostruzione della meta» non si apriva se un passo non aveva l'orario. I «−/+» della partita dal vivo si spengono al limite, come sul sito.
 - `giro.test.mjs`: percorsi a caso che confrontano ogni comando dell'app con il sito, provano «Annulla»/«Ripristina» e la riapertura dell'app.
 - Motore più veloce nelle statistiche (calcoli ripetuti una volta sola per schermata). Misurato in Node senza JIT, **non** su un iPhone vero.
+
+## Salvataggio, coerenza e testi (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
+- «Salvataggio» ha una frase sola per situazione, con le parole di iCloud (`cloud.js`), e «Sincronizza ora» si può sempre premere. Quando la rete torna l'account iCloud si ricontrolla da solo (`AppModel`).
+- `StepperRow` anche nella partita dal vivo: nel motore `limit` e `steps` sono blocchi `StepperBlock` (etichetta, valore, meno, più).
+- Le schede non selezionate dichiarano già il titolo grande: se compariva dopo, iOS lo mostrava ridotto.
+- In «Modifica meta» il tasto «Modifica» accanto ad «Azioni» non c'è più: su iPhone «Elimina» si vede sempre.
+- Foto: 7 stati nuovi (`home-icloud`, `impostazioni-icloud`, `impostazioni-icloud-errore`, `salvataggio-copie`, `-ripristina`, `-dettagli`, `-importa`), 74 in tutto.

@@ -108,7 +108,7 @@ function periodCard(b, agg) {
   else {
     const G = (b.gm || []).filter(g => g.points.length).slice().sort((x, y) => tsg(x) - tsg(y)); if (G.length < 2) return '';
     const sum = L => ({points: [].concat(...L.map(g => g.points)), cur: null, tos: []}), last = G[G.length - 1];
-    P = [sum(G.slice(0, -1)), sum([last])]; H = [G.length === 2 ? 'Partita prima' : G.length - 1 + ' partite prima', 'Ultima partita']; t = 'Ultima partita e quelle prima'; id = last.name;
+    P = [sum(G.slice(0, -1)), sum([last])]; H = [G.length === 2 ? 'Partita precedente' : G.length - 1 + ' partite precedenti', 'Ultima partita']; t = 'Ultima partita e precedenti'; id = last.name;
   }
   if (!P) return '';
   const [x, y] = P, a = teamNums(x), c = teamNums(y), sx = score(x), sy = score(y);
@@ -169,7 +169,7 @@ export function lvPoints(g) {
   const cur = F[UI.MF] ? UI.MF : 'all', L = A.filter(F[cur]), o = recapOpen(g, null), n = teamNums(fv(g)), us = g.tos.filter(x => x.team === 'us').length;
   const chip = (k, l) => `<button class="chip ${cur === k ? 'on' : 'alt'} sm" data-a="mf" data-v="${k}" aria-pressed="${cur === k}">${l} · ${cnt(k)}</button>`;
   const list = L.length ? `<div class="recaps">${L.map(x => recapCard(g, x.p, x.i, x.i === o)).join('')}</div>` : `<div class="card mu">${cur === 'f' ? 'Nessun break fatto' : cur === 's' ? 'Nessun break subito' : 'Nessuna meta'} in questa selezione.</div>`;
-  return `<div class="chips lvc">${chip('all', 'Tutte')}${chip('f', 'Break fatti')}${chip('s', 'Break subiti')}</div><p class="mu fs13 hint">Tocca una meta per vedere gli eventi, dare ⭐ o 💀 a chi era in campo o correggerla.</p>${list}
+  return `<div class="chips lvc">${chip('all', 'Tutte')}${chip('f', 'Break fatti')}${chip('s', 'Break subiti')}</div><p class="mu fs13 hint">Tocca una meta per vedere che cosa è successo, dare ⭐ o 💀 a chi era in campo o correggerla.</p>${list}
   <h2 id="tmp">Tempi</h2><div class="card pcc">${kv('Durata media di una meta', n.avg ? fmt(n.avg) : '–')}${kv('Timeout nostri', us + ' su ' + g.tmax)}${kv('Timeout loro', g.tos.length - us + ' su ' + g.tmax)}</div>`;
 }
 

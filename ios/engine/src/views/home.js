@@ -1,12 +1,12 @@
 /* Schermata «Partite» su misura: stessi dati e stesse etichette di 08-vista-home.js, calcolati con le sue funzioni. */
-import { S, SYS } from '../../../../app/js/00a-stato.js';
+import { S } from '../../../../app/js/00a-stato.js';
 import { bilancio, bilTxt, esito, score } from '../../../../app/js/06-regole-partita.js';
 import { lineState } from '../../../../app/js/24-regole-mixed.js';
 import { livG, seasonNow, tOf } from '../../../../app/js/08-vista-home.js';
 import { tmName } from '../../../../app/js/03-stato-dati.js';
 import { fmtLabel } from '../../../../app/js/01a-formati.js';
 import { dur, nPl } from '../../../../app/js/05-helper-partita.js';
-import { cloudShort } from '../../../../app/js/30-icone-navigazione.js';
+import { svNow, svShort } from '../../../../app/js/34-persistenza-cloud.js';
 import { SY } from '../../../../app/js/34b-sync-rete.js';
 import { acctOthers } from '../../../../app/js/34d-account-multipli.js';
 
@@ -21,7 +21,7 @@ export function gameSummary(g) {
   const statusLabel = ls ? (ls.ready ? 'PRONTA' : ls.have + '/' + ls.need) : { empty: '—', live: 'IN CORSO', won: 'VINTA', lost: 'PERSA', drawn: 'PARI' }[status];
   const ev = g.ev ? S.events.find(e => e.id === g.ev) : null;
   return { id: g.id, name: g.name, mixed: g.cat === 'M', us, them, status, statusLabel,
-    meta: [ev && S.evId !== ev.id ? ev.name : '', g.day && S.evId !== g.ev ? 'Day ' + g.day : '',   /* dentro l'evento nome e giornata sono già i titoli */
+    meta: [ev && S.evId !== ev.id ? ev.name : '', g.day && S.evId !== g.ev ? 'Giorno ' + g.day : '',   /* dentro l'evento nome e giornata sono già i titoli */
       g.date || '', tOf(g) ? 'ore ' + tOf(g) : '', tmName(g), fmtLabel(g, true)].filter(Boolean),
     points: nPl(g.points.length, 'meta', 'mete'), duration: g.t0 ? dur(g) : null, startedAt: g.t0 && !g.tend ? g.t0 : null };   /* a partita aperta la durata la fa scorrere iOS */
 }
@@ -49,7 +49,7 @@ export function home() {
   const noPlayers = S.roster.length ? null : 'Prima aggiungi i giocatori in Squadra';
   const pin = livG()[0], free = S.games.filter(g => g !== pin && (!g.ev || !S.events.some(e => e.id === g.ev)));
   return {
-    status: cloudShort().replace(/<[^>]*>/g, '').trim(), statusBad: SYS.cloud === 'err' || SYS.localOk === false,
+    status: svShort(), statusBad: svNow().k === 'warn',
     account: acctOthers().length ? (SY.owner ? SY.owner.email || 'Account' : 'Dati senza account') : null,
     live: pinnedGame(), season: seasonNow(),
     /* primo avvio: la stessa guida in tre passi della PWA */

@@ -191,7 +191,7 @@ test('importazione di un solo backup in un archivio con dati: si chiede cosa far
   a.sb.__fs = [f]; await a.ev('impFiles(__fs)');
   assert.equal(a.ev('SHEET.k'), 'imp'); assert.equal(a.ev('IMP.c.games.length'), 1); assert.equal(a.ev('sheetClosable()'), true);
   const h = a.ev('sheetHtml()'); assert.match(h, /Importare il backup\?/); assert.match(h, /data-a="impmerge"/); assert.match(h, /data-a="impall"/); assert.match(h, /data-a="impno"/);
-  assert.match(h, /1 partita · 4 giocatori/); assert.match(h, /0 partite nuove/);
+  assert.match(h, /1 partita · 4 giocatori/); assert.match(h, /nessuna partita nuova/); assert.match(h, /data-a="impall"><b>Ripristina tutto<\/b>.*prima ne salvo una copia/);
   const e = stub(loadApp()); e.sb.__fs = [f]; await e.ev('impFiles(__fs)');                          // archivio vuoto: si importa senza chiedere
   assert.equal(e.ev('SHEET'), null); assert.equal(e.S().games.length, 1);
   const m = stub(loadApp({ state: STATE() })); m.sb.__fs = [f, f]; await m.ev('impFiles(__fs)');       // più file: si uniscono

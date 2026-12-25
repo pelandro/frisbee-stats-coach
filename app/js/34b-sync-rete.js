@@ -19,7 +19,7 @@ export function syErr(status,body,net){const e=new Error(net?'rete':'servizio');
  e.msg=net?'senza rete':/invalid_credentials|invalid login credentials/i.test(raw+code)?'email o password errate':/email_not_confirmed|email not confirmed/i.test(raw+code)?'account non confermato':/otp_expired|expired or is invalid|invalid.*token|token.*invalid/i.test(raw+code)&&!/jwt/i.test(raw)?'codice errato o scaduto':
   status===401||/jwt/i.test(raw)||code==='PGRST301'?'accesso scaduto':status===429||code==='over_email_send_rate_limit'||code==='over_request_rate_limit'?'troppi tentativi: riprova tra qualche minuto':
   /orologio/i.test(raw)?'l\u2019orologio del telefono non è corretto':/signups? not allowed|email_provider_disabled|otp_disabled/i.test(raw+code)?'accesso con email non abilitato nel servizio':
-  /invalid.*email|email_address_invalid|validation_failed/i.test(raw+code)?'indirizzo email non valido':status>=500?'il servizio non risponde':'errore ('+(status||'?')+')';
+  /invalid.*email|email_address_invalid|validation_failed/i.test(raw+code)?'indirizzo email non valido':status===507?'lo spazio online è finito':status>=500?'il servizio non risponde':'errore ('+(status||'?')+')';
  return e}
 /* un'unica funzione per tutte le richieste: {status, json}. Qui sotto la versione vera; nei test viene sostituita. */
 let SYNET=async(method,path,{token,body}={})=>{const c=SY.cfg;let r;

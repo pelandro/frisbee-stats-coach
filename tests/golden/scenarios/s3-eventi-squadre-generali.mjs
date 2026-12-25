@@ -85,7 +85,7 @@ export default {
     await h.act('tmdel'); await cfm(h, false); await h.act('tmdel'); await cfm(h, true); await h.snap('squadra-eliminata');
     await h.act('del', 'p9'); await cfm(h, false); await h.act('del', 'p9'); await cfm(h, true); await h.snap('giocatore-eliminato');
     await h.act('tmsel', ''); await h.snap('squadra-tutti');
-    await h.settings(true); await h.act('savenow'); await h.tick(500); await h.snap('salva-ora'); await h.act('retrydb'); await h.tick(500); await h.snap('riprova-online');
+    await h.settings(true); await h.act('savenow'); await h.tick(500); await h.snap('salva-ora'); assert.equal(await h.has('[data-a="retrydb"]'), false);   // senza sincronizzazione non c'è niente da sincronizzare: il tasto non compare (s11 lo prova con l'accesso)
     await h.set('#glassr', '85'); await h.tick(400); await h.snap('effetto-vetro');
     await h.act('fld', 'fx:1'); await h.snap('campo-ridotto'); await h.act('fld', 'hc:1'); await h.snap('campo-alto-contrasto'); await h.act('fld', 'fx:0'); await h.act('fld', 'hc:0'); await h.snap('campo-normale');
 

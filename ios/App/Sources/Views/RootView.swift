@@ -33,6 +33,7 @@ struct RootView: View {
 
 private struct MainView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let view: ViewSnapshot
 
     var body: some View {
@@ -62,7 +63,11 @@ private struct MainView: View {
             TabView(selection: Binding(get: { view.tab }, set: { model.act("tab", $0) })) {
                 ForEach(Array(view.tabs.enumerated()), id: \.offset) { _, tab in
                     NavigationStack {
-                        if tab.v == view.tab { ScreenView(view: view) } else { PageBackground() }
+                        if tab.v == view.tab { ScreenView(view: view) } else {
+                            // la barra nasce già con il titolo grande: se comparisse dopo, iOS lo mostrerebbe ridotto fino al primo scorrimento
+                            PageBackground().navigationTitle(IconText.spoken(tab.label))
+                                .navigationBarTitleDisplayMode(!view.inGame && tab.v != "all" && sizeClass != .regular ? .large : .inline)
+                        }
                     }
                     .tabItem { Label(IconText.spoken(tab.label), systemImage: Self.symbol(tab.v)) }
                     .tag(tab.v ?? "")
@@ -340,7 +345,7 @@ private struct ModalView: View {
                 Text(IconText.spoken(modal.title)).font(.jakarta(20, .bold, relativeTo: .title3)).kerning(-0.4).foregroundColor(Palette.tx)
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, 12).accessibilityAddTraits(.isHeader)
-                if modal.kind == "confirm" { confirmBody(modal) } else { BlocksView(blocks: modal.blocks) }
+                if modal.kind == "confirm" { confirmBody(modal) } else { sheetBody(modal.blocks) }
             }
             .padding(.horizontal, 18).padding(.top, 30).padding(.bottom, 14)
             .frame(maxWidth: 620).frame(maxWidth: .infinity)
@@ -360,12 +365,22 @@ private struct ModalView: View {
 
     @ViewBuilder private func confirmBody(_ modal: Modal) -> some View {
         ForEach(Array(modal.blocks.enumerated()), id: \.offset) { _, block in
-            if case .text(let text) = block {
-                iconText(text.s).font(.jakarta(15.5)).foregroundColor(Palette.mu).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-            } else {
-                BlockView(block: block)
-            }
+            if case .text(let text) = block { lead(text) } else { BlockView(block: block) }
         }
+    }
+
+    /// La frase sotto al titolo è centrata come il titolo, in ogni foglio.
+    @ViewBuilder private func sheetBody(_ blocks: [Block]) -> some View {
+        if case .text(let text)? = blocks.first {
+            lead(text)
+            BlocksView(blocks: Array(blocks.dropFirst()))
+        } else {
+            BlocksView(blocks: blocks)
+        }
+    }
+
+    private func lead(_ text: TextBlock) -> some View {
+        iconText(text.s).font(.jakarta(15.5)).foregroundColor(Palette.mu).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
     }
 
     private func full(_ modal: Modal) -> some View {

@@ -35,9 +35,9 @@ Da eseguire insieme nella **Fase 4**, con l'app installata dalla schermata Home 
 
 ## Salvataggio affidabile (Fase 3)
 Prima chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Usa dati di prova, non quelli veri.
-- [ ] Impostazioni → card **Salvataggio**: in alto lo stato («Dati salvati sul telefono»), poi le righe «Memoria del telefono · attiva», «Copie automatiche · N · spazio», «Ultimo backup · mai» e sotto il bottone **Copie automatiche** (a tutta larghezza, icona a orologio)
-- [ ] Se compare «attiva · protetta» l'iPhone ha concesso l'archiviazione persistente (se non compare non è un errore)
-- [ ] **Scarica backup** → «Salva su File» → torna nell'app: «Ultimo backup» ora mostra data e ora
+- [ ] Impostazioni → card **Salvataggio**: in alto una frase sola («Tutto salvato su questo dispositivo · L’app salva da sola a ogni tocco»), poi «In archivio · N partite · N giocatori», un tasto (**Salva ora**) e l'elenco **Scarica backup**, **Importa backup / PDF**, **Copie automatiche**, **Dettagli**, ognuno con a che cosa serve
+- [ ] **Dettagli**: se dopo «Memoria del dispositivo · funziona» c'è «non viene svuotata da sola», l'iPhone ha concesso l'archiviazione persistente (se non compare non è un errore)
+- [ ] **Scarica backup** → «Salva su File» → torna nell'app: sotto «Scarica backup» ora c'è «Ultimo: oggi alle …» (prima «Mai fatto…»)
 - [ ] **Importa backup / PDF** → scelgo il backup appena salvato → compare **«Importare il backup?»** con i conteggi → **Unisci** → «Partite già presenti: nessuna importata.»
 - [ ] Aggiungo un giocatore di prova, poi **Copie automatiche** → tocco «Inizio sessione» → «Ripristina»: il giocatore sparisce; riapro l'elenco: c'è «Prima di un ripristino» → lo ripristino e il giocatore ritorna
 - [ ] Importo di nuovo il backup → **Ripristina tutto**: i dati tornano quelli del file e nell'elenco c'è «Prima di un'importazione»
@@ -92,7 +92,7 @@ Il comportamento e la geometria ora si provano con **Playwright WebKit** (`npm r
 
 ## Moduli ES (Fase 7) — da fare con la versione nuova (versione `a43ae570`), prima di considerarla definitiva
 Chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Serve un backup recente (**Scarica backup**) prima di cominciare. Non togliere l'icona dalla Home: cancellerebbe i dati.
-- [ ] Impostazioni → Salvataggio: «Versione dell'app: xxxxxxxx» è **cambiata** rispetto a prima
+- [ ] Impostazioni, in fondo: «Versione N (xxxxxxxx)» è **cambiata** rispetto a prima
 - [ ] L'app **si apre** (non resta bianca o ferma sul fondo verde) e mostra i tuoi dati: partite, giocatori, statistiche uguali a prima
 - [ ] Apro una partita, registro un'azione (es. un goal), Annulla: funziona
 - [ ] Tema chiaro/scuro, rotazione e barra in basso come prima (nessuna differenza di aspetto)
@@ -106,13 +106,13 @@ Servono **due dispositivi** (ad esempio iPhone e un altro telefono o il computer
 - [ ] Impostazioni → Salvataggio: compare **«Accedi per sincronizzare»**
 - [ ] Scrivo **email e password** (quelle create su Supabase) → Accedi → «Accesso eseguito»; con la password sbagliata compare «Email o password errate» e il campo si svuota
 - [ ] L'iPhone propone di salvare la password; sul secondo dispositivo la propone da solo
-- [ ] Nella card: «Account: …», «ultima sincronizzazione …», in alto «☁ Salvato online»
-- [ ] Aggiungo un giocatore: dopo pochi secondi «0 modifiche in attesa»; sull'**altro dispositivo** (stessa email) compaiono i dati
-- [ ] Modifico una partita sul secondo dispositivo → sul primo **Riprova online** (o riapro l'app) → la modifica arriva
+- [ ] Nella card: «Tutto salvato · Su questo dispositivo e online · ultima sincronizzazione oggi alle …»; in cima alle Partite «☁ Tutto salvato, anche online»
+- [ ] Aggiungo un giocatore: per un attimo «1 modifica sta per partire», poi torna «Tutto salvato»; sull'**altro dispositivo** (stessa email) compaiono i dati
+- [ ] Modifico una partita sul secondo dispositivo → sul primo **Sincronizza ora** (o riapro l'app) → la modifica arriva
 - [ ] **Elimino** una partita su un dispositivo → sull'altro sparisce dopo la sincronizzazione
-- [ ] **Modalità aereo**: modifico qualcosa → la card dice «N modifiche in attesa» e «Salvataggio online non riuscito (senza rete)»; tolgo la modalità aereo → riapro l'app → parte da sola
+- [ ] **Modalità aereo**: modifico qualcosa → la card dice «Salvato su questo dispositivo · Senza rete: 1 modifica parte da sola appena torna la connessione» (grigio, non un allarme); tolgo la modalità aereo → parte da sola
 - [ ] Un dispositivo con dati propri che accede per la prima volta: compare la scelta («Collegare i dati a questo account?» se online è vuoto, «Collegare i dati online?» se ci sono già dati) e **non parte niente** finché non scelgo → **Collega / Unisci**
-- [ ] **Più account sullo stesso telefono**: con l'account A collegato, «Aggiungi o cambia account» → accedo con B → i dati di A **non** compaiono su B (archivio vuoto o quello online di B), nessuna scelta da fare; in Impostazioni → Salvataggio compare «Account su questo telefono» con A e «Passa a» → torno ad A con i suoi dati; «Rimuovi» chiede conferma e toglie solo i dati locali
+- [ ] **Più account sullo stesso telefono**: con l'account A collegato, «Aggiungi o cambia account» → accedo con B → i dati di A **non** compaiono su B (archivio vuoto o quello online di B), nessuna scelta da fare; in Impostazioni → Salvataggio compare «Account su questo dispositivo» con A e «Passa a» → torno ad A con i suoi dati; «Rimuovi» chiede conferma e toglie solo i dati locali
 - [ ] **Dati mai collegati** (telefono con dati propri, nessun account): al primo accesso compare ancora la scelta («Collega…» / «Archivio separato» / «Non collegare»); con «Archivio separato» i dati restano nell'elenco come «Dati senza account»
 - [ ] **Conflitto**: stessa partita modificata su due dispositivi (uno in modalità aereo) → dopo la rete compare «⚠ 1 elemento modificato su due dispositivi» nella Home e in Impostazioni → «Scegli cosa tenere» mostra i numeri delle due versioni → **Tieni entrambe** le tiene tutte e due
 - [ ] **Esci dall'account**: i dati restano sul telefono
@@ -171,7 +171,7 @@ Non verificato da qui: Safari/PWA installata, sole, VoiceOver, memoria, permesso
 - [ ] **Riepilogo (P2).** Le tre domande (attacco, difesa, dove perdiamo efficienza); le righe «Contro uomo e contro zona» e «Dove perdiamo il disco» si aprono; «Pochi dati» sotto 5 mete; su iPad attacco e difesa affiancati.
 - [ ] **Tabelle (P3).** tabelle dei giocatori con tutte le colonne (scorrono di lato, il nome resta fermo; niente «Altre colonne»; niente sparo/tuffo/stall/Callahan); «Azzera» nei filtri.
 - [ ] **Radar (P4).** Giocatore senza passaggi: asse «n.d.» (non 0) e nota; «Solo Handler / Solo Cutter» nella scheda giocatore.
-- [ ] **Modalità campo (P5), al sole.** Tasto ☀ in partita: contrasto alto, trasparenze ridotte, dimensione del testo (Normale / Grande / Molto grande) — con «Molto grande» niente esce dallo schermo; il testo è leggibile; VoiceOver legge «Modalità campo…».
+- [ ] **Modalità campo (P5), al sole.** Tasto ☀ in partita: contrasto alto, trasparenze ridotte, dimensione del testo (Normale / Grande / Massima) — con «Massima» niente esce dallo schermo; il testo è leggibile; VoiceOver legge «Modalità campo…».
 - [ ] **Vento (P6).** A mano: ± 5 km/h e direzione in «Modifica dati partita». «Prendi dal meteo online»: il foglio spiega cosa va fuori; «Continua» chiede il permesso di posizione; il vento compare. Senza rete o senza permesso: messaggio chiaro, dati intatti. Poi Generali → Dettagli → «Vento».
 - [ ] **Mappa «Efficienza» (P6).** Analisi → Passaggi → Heat map: % solo nelle zone con almeno 4 lanci.
 - [ ] **Chiusura improvvisa (P7).** Durante una meta: chiudi Safari/la PWA di colpo dopo un tocco, riapri: la meta e gli eventi ci sono tutti; un foglio aperto a metà non lascia eventi a metà.
@@ -179,3 +179,9 @@ Non verificato da qui: Safari/PWA installata, sole, VoiceOver, memoria, permesso
 - [ ] **Ritocchi del 31 ottobre.** «‹» sempre visibile nella scheda del giocatore scorrendo; «Passa a» (Impostazioni → account): foglio «Hai cambiato account» e riga «Account in uso» nelle Partite; legenda del radar con i nomi; «Dove perdiamo il disco» sempre aperto nel Riepilogo; heat map: assist con le frecce, turnover con le frecce (niente zone), errore di lancio arancione, efficienza con 4 colori.
 - [ ] **Restyling sportivo.** Carattere (Plus Jakarta Sans) nitido e senza «salto» all'apertura; punteggio a tabellone leggibile; Goal lime, Turnover arancione, Difesa blu, Meta subita rosso leggibili **al sole**; PERSA rossa, VINTA lime; barra delle schede scura con la scheda attiva verde, anche sopra contenuti chiari e scuri; tema chiaro e scuro; Modalità campo (contrasto alto, trasparenze ridotte, Molto grande) ancora a posto; nei tasti dei giocatori i nomi lunghi restano su una riga.
 
+## Salvataggio, coerenza e testi (dicembre) — app iPhone
+- [ ] Impostazioni → Salvataggio: con iCloud «Tutto salvato · Su questo dispositivo e su iCloud…» e **Sincronizza ora**; senza account iCloud lo dice e propone il backup
+- [ ] Modalità aereo: la card resta tranquilla («Senza rete… parte da sola»); aperta l'app senza rete, quando la rete torna l'account iCloud si ritrova senza riaprirla
+- [ ] **Partite**, **Squadra** e **Impostazioni** si aprono tutte con il titolo grande
+- [ ] Partita dal vivo: «Timeout per squadra» e «Si gioca a» hanno lo stesso comando − numero + delle altre schermate
+- [ ] Una meta con ⚠ in Statistiche → Mete, aperta, dice che cosa controllare

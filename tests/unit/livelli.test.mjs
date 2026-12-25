@@ -103,7 +103,7 @@ test('Riepilogo: andamento con i break segnati, i parziali dei due half e la ser
   assert.doesNotMatch(txt(page('r', G({}, [pt('O', [E.goal('a', 'b', 'n')])]))), /Andamento/);   // con una sola meta non c'è un andamento
 });
 
-test('Riepilogo: i due half affiancati; in Generali l\'ultima partita e quelle prima; il migliore in verde solo con cinque casi per parte', APP_ONLY, () => {
+test('Riepilogo: i due half affiancati; in Generali l\'ultima partita e le precedenti; il migliore in verde solo con cinque casi per parte', APP_ONLY, () => {
   const h = page('r', G({ half: 4 }));
   assert.match(txt(h), /I due half 1° half 2° half Mete segnate–subite 3–1 1–2 Hold 75% 3 su 4 – Break – 33% 1 su 3 Turnover per meta 0,75 3 in 4 mete 0,33 1 in 3 mete Il migliore è in verde solo con almeno 5 casi per parte/);
   assert.doesNotMatch(h.slice(h.indexOf('id="peri"')), /class="bst"/);
@@ -111,7 +111,7 @@ test('Riepilogo: i due half affiancati; in Generali l\'ultima partita e quelle p
   const L = (n, w) => Array.from({ length: n }, (_, i) => pt('O', i < w ? [E.goal('a', 'b', 'n')] : [E.to('a', 'l', 'c'), E.them()])), big = page('r', G({ half: 6 }, L(6, 3).concat(L(6, 5)))), s = big.slice(big.indexOf('id="peri"'));
   assert.match(txt(s), /Hold 50% 3 su 6 83% 5 su 6/); assert.equal((s.match(/class="bst"/g) || []).length, 2);   // 6 casi per parte: hold più alto e turnover più bassi, tutti e due nel 2° half
   const g2 = Object.assign(G({}, L(6, 6)), { id: 'g2', name: 'vs Milano' }); app.setS({ roster: ros, games: [G(), g2], events: [], teams: [], gid: null, tab: 'all' }); app.ev("UI.LV='r';S.exc=[]");
-  assert.match(txt(app.ev('allHtml()')), /Ultima partita e quelle prima vs Milano Partita prima Ultima partita Hold 75% 3 su 4 100% 6 su 6 Break 33% 1 su 3 – Turnover per meta 0,57 4 in 7 mete 0,00 0 in 6 mete/);
+  assert.match(txt(app.ev('allHtml()')), /Ultima partita e precedenti vs Milano Partita precedente Ultima partita Hold 75% 3 su 4 100% 6 su 6 Break 33% 1 su 3 – Turnover per meta 0,57 4 in 7 mete 0,00 0 in 6 mete/);
 });
 
 test('modalità campo: due interruttori nella card Aspetto, solo su questo dispositivo; «ridotte» spegne anche le animazioni scritte in JavaScript', APP_ONLY, () => {
@@ -122,9 +122,9 @@ test('modalità campo: due interruttori nella card Aspetto, solo su questo dispo
   assert.equal(app.ev('RM()'), true); app.ev('S.fxr=false;S.hic=false'); assert.equal(app.ev('RM()'), false);
 });
 
-test('modalità campo dalla partita e dimensione del testo: stessi comandi della card Aspetto, tre livelli (0 normale, 1 grande, 2 molto grande), valore sconosciuto = normale', APP_ONLY, () => {
+test('modalità campo dalla partita e dimensione del testo: stessi comandi della card Aspetto, tre livelli (0 normale, 1 grande, 2 massima), valore sconosciuto = normale', APP_ONLY, () => {
   app.ev('S.tz=0'); let h = app.ev('fieldControls()');
-  assert.match(h, /Dimensione del testo/); assert.match(h, /data-v="tz:0" class="on" aria-pressed="true">Normale/); assert.match(h, /data-v="tz:1" class="" aria-pressed="false">Grande/); assert.match(h, /data-v="tz:2" class="" aria-pressed="false">Molto grande/);
+  assert.match(h, /Dimensione del testo/); assert.match(h, /data-v="tz:0" class="on" aria-pressed="true">Normale/); assert.match(h, /data-v="tz:1" class="" aria-pressed="false">Grande/); assert.match(h, /data-v="tz:2" class="" aria-pressed="false">Massima/);
   app.ev('S.tz=2'); h = app.ev('fieldControls()'); assert.match(h, /data-v="tz:2" class="on" aria-pressed="true"/); assert.doesNotMatch(h, /data-v="tz:0" class="on"/);
   app.ev('S.tz=7'); h = app.ev('fieldControls()'); assert.match(h, /data-v="tz:0" class="on"/);                                   // valore non valido: normale
   app.ev('S.tz=0'); assert.match(app.ev('lookCard()'), /data-v="tz:1"/);                                                           // la card Aspetto ha gli stessi comandi

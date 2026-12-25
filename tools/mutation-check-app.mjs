@@ -222,7 +222,7 @@ const M = [
   ["analisi: partenza e arrivo scambiati nel play-by-play", "js/27d-avanzata-analisi.js", "st.s = t.s; st.e = t.e;", "st.s = t.e; st.e = t.s;"],
   ["analisi: la presa nel confronto non conta i drop", "js/27d-avanzata-analisi.js", "return mk(x.rc || 0, (x.rc || 0) + (x.rd || 0));", "return mk(x.rc || 0, x.rc || 0);"],
   ["analisi: i tocchi per meta si dividono per le mete di sempre", "js/27d-avanzata-analisi.js", "if (k === 'tc') return mk(x.tc || 0, x.mp || 0);", "if (k === 'tc') return mk(x.tc || 0, r.pt || 0);"],
-  ["analisi: la mappa non dice quanti eventi non hanno la posizione", "js/27e-avanzata-vista-analisi.js", "${n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}", ""],
+  ["analisi: la mappa non dice quanti eventi non hanno la posizione", "js/27e-avanzata-vista-analisi.js", "${n < h.tot ? ' (il resto è senza posizione e non sta sulla mappa)' : ''}", ""],
   ["analisi: le barre del confronto sono in proporzione al valore più basso", "js/27e-avanzata-vista-analisi.js", "const mx = Math.max(0, ...r.vals.map(x => x.v || 0));", "const mx = Math.min(...r.vals.map(x => x.v || 0));"],
   ["analisi: il radar non è in scala sul valore più alto dell'asse", "js/27e-avanzata-vista-analisi.js", "r.vals[j].v / mx[i] : 0)", "r.vals[j].v : 0)"],
   ["analisi: i passi futuri del play-by-play non sono attenuati", "js/27e-avanzata-vista-analisi.js", "${i >= st ? ' pbfut' : ''}", ""],
@@ -414,7 +414,15 @@ const M = [
   ['completa: cambiando tipo resta chi c\'era all\'altro capo', 'js/36c-completa.js', "{ delete e.f; delete e.r; }", "{}"],
   ['half segnato dopo: si riparte sempre dalla prima meta', 'js/38-azioni-modifica.js', "g.half==null?halfPt(g):h+1", "h+1"],
   ['stagione: le ultime partite al contrario', 'js/08-vista-home.js', "sort((a,b)=>a.tend-b.tend).slice(-5)", "sort((a,b)=>b.tend-a.tend).slice(-5)"],
-  ['stagione: compare già dopo una sola partita', 'js/08-vista-home.js', "if(F.length<2)return null", "if(F.length<1)return null"]
+  ['stagione: compare già dopo una sola partita', 'js/08-vista-home.js', "if(F.length<2)return null", "if(F.length<1)return null"],
+  ['salvataggi: senza rete sembra un errore', 'js/34-persistenza-cloud.js', "return e==='senza rete'?r('wait'", "return false?r('wait'"],
+  ['salvataggi: con modifiche da mandare dice «Tutto salvato»', 'js/34-persistenza-cloud.js', "if(n)return r('wait',here,(n===1", "if(false)return r('wait',here,(n===1"],
+  ['salvataggi: la scelta del collegamento non si vede', 'js/34-persistenza-cloud.js', "if(SY.ask)return r('warn'", "if(false)return r('warn'"],
+  ['salvataggi: «Scegli adesso» non riapre la scelta', 'js/36b-sync-pannelli.js', "if(SY.ask){UI.SHEET={k:'sylink',lock:1};return}", ""],
+  ['salvataggi: una sincronizzazione in corso sembra non riuscita', 'js/36b-sync-pannelli.js', "c==='sync'?'Sincronizzazione già in corso…':", ""],
+  ['salvataggi: «ieri» diventa «oggi»', 'js/36a-archivio-pannelli.js', "day(d)===day(o)?'oggi'", "d<=o?'oggi'"],
+  ['salvataggi: spazio online finito detto come guasto', 'js/34b-sync-rete.js', "status===507?'lo spazio online è finito':", ""],
+  ['salvataggi: con i dati illeggibili è in evidenza «Ricomincia da zero»', 'js/36a-archivio-pannelli.js', "${o?'cfc':'cfa ok'}\" data-a=\"rcvraw\"", "cfc\" data-a=\"rcvraw\""]
 ];
 // Prova di controllo: l'app non modificata deve passare, altrimenti i risultati non valgono.
 const ALL = fs.readdirSync(path.join(ROOT, 'tests/unit')).filter(f => f.endsWith('.test.mjs')).map(f => 'tests/unit/' + f);

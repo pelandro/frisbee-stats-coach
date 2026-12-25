@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createEngine, T0 } from './harness.mjs';
+import { actionsIn } from '../src/views/document.js';
 import { FakeSupabase } from '../../../tests/helpers/fake-supabase.mjs';
 
 process.env.TZ = 'Europe/Rome';
@@ -184,4 +185,38 @@ test('con due partite in corso il blocco schermo segue quella che si sta usando'
   await h.act('tmo', 'us');   // un'azione che si salva subito
   await h.act('back');
   assert.equal(h.call('view').activity.id, first, 'quella toccata per ultima');
+});
+
+test('la sezione «Salvataggio» con iCloud: una frase per ogni situazione, detta per iCloud, e un tasto solo', async () => {
+  const server = icloud(), net = { mode: 'ok' };
+  const onFetch = async e => (net.mode === 'ok' ? server.onFetch(e) : net.mode === 'pieno' ? { status: 507, body: '{"message":"spazio esaurito"}' } : { status: 503, body: '{"message":"non disponibile"}' });
+  const h = await device({ onFetch });
+  await addPlayers(h, ['Anna']);
+  await h.tick(2000);
+  const read = async () => {
+    await h.act('tab', 'home'); const home = h.call('view').home; await h.act('tab', 'set');
+    const all = []; (function visit(list) { for (const b of list) { all.push(b); if (b.blocks) visit(b.blocks); } })(h.call('view').blocks);
+    assert.doesNotMatch(JSON.stringify(all), /online|Online|servizio/, 'nessun testo nato per il servizio del sito');
+    return { home: [home.status, home.statusBad], state: all.find(b => b.t === 'help'), sync: actionsIn(all).find(i => i.a === 'retrydb'), save: actionsIn(all).some(i => i.a === 'savenow') };
+  };
+  let r = await read();
+  assert.deepEqual(r.home, ['☁ Tutto salvato, anche su iCloud', false]);
+  assert.deepEqual([r.state.title, r.state.tone], ['Tutto salvato', 'ok']);
+  assert.match(r.state.text, /^Su questo dispositivo e su iCloud · ultima sincronizzazione oggi alle \d\d:\d\d\.$/);
+  assert.equal(r.sync.label, '🔄 Sincronizza ora'); assert.ok(!r.sync.primary); assert.equal(r.save, false);
+
+  net.mode = 'giu'; await h.act('retrydb'); await h.tick(500); assert.equal(h.toasts.at(-1), 'Sincronizzazione non riuscita: iCloud non risponde');
+  r = await read(); assert.deepEqual([r.state.title, r.state.tone], ['Sincronizzazione non riuscita', 'warn']);
+  assert.equal(r.state.text, 'iCloud non risponde. I dati sono salvati su questo dispositivo e riprovo da solo.');
+  assert.equal(r.sync.label, '🔄 Riprova ora'); assert.equal(r.sync.primary, true); assert.equal(r.home[1], true);
+
+  net.mode = 'pieno'; await h.act('retrydb'); await h.tick(500);
+  r = await read(); assert.equal(r.state.text, 'Lo spazio su iCloud è finito. I dati sono salvati su questo dispositivo e riprovo da solo.');
+
+  h.call('online', { value: false }); await addPlayers(h, ['Bruno']); await h.tick(1500);
+  r = await read(); assert.deepEqual([r.state.title, r.state.tone, r.home[0]], ['Salvato su questo dispositivo', 'wait', '⏳ Salvato su questo dispositivo · senza rete']);
+  assert.equal(r.state.text, 'Senza rete: 1 modifica parte da sola appena torna la connessione.');
+
+  net.mode = 'ok'; h.call('online', { value: true }); await h.drain(); await h.tick(3000);
+  r = await read(); assert.equal(r.state.title, 'Tutto salvato'); assert.deepEqual(h.errors, []);
 });

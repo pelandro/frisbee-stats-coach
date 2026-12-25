@@ -195,7 +195,7 @@ const MAKERS = {
   rc(n, out) {
     const head = kid(n, 'rch'), edit = kid(n, 'rce'), chips = kid(n, 'chips'), rev = kid(n, 'rev'), score = kid(n, 'rsc'), rcm = kid(n, 'rcm'), open = head.attrs['aria-expanded'] === 'true';
     const extra = n.children.filter(x => x.tag === 'div' && has(x, 'mu') && has(x, 'mt6')).map(label).join(' · '), info = label(kid(rcm, 'mu')), tag = label(kid(n, 'rtag')), sc = score ? textOf(score).replace(/\s+/g, '') : null;
-    const toggle = action(head); toggle.label = ['Meta ' + label(kid(n, 'rcb')), tag, info, sc].filter(Boolean).join(', '); delete toggle.icon; delete toggle.detail;
+    const toggle = action(head); toggle.label = ['Meta ' + label(kid(n, 'rcb')), tag, kid(rcm, 'red') ? 'da controllare' : '', info, sc].filter(Boolean).join(', '); delete toggle.icon; delete toggle.detail;
     out.push({ t: 'recaps', items: [put({ number: label(kid(n, 'rcb')), tag, tone: has(n, 'win') ? 'win' : has(n, 'loss') ? 'loss' : 'live', strong: has(n, 'brk'), open, toggle,
       info, events: rev ? rev.children.map(label) : [], chips: chips ? buttonsIn(chips).map(action) : [] },
     { score: sc, warning: !!kid(rcm, 'red'), extra, edit: edit ? action(edit) : null })] });
@@ -275,7 +275,9 @@ const MAKERS = {
   pbg(n, out) { out.push({ t: 'heading', level: 4, s: label(n) }); },
   evsum(n, out) { const m = kid(n, 'mu'); out.push(put(Object.assign({ t: 'text', tone: 'body' }, rich(n.childNodes.filter(c => c !== m)))  , {})); if (m) out.push({ t: 'text', tone: 'mu', s: label(m) }); },
   cst(n, out) { out.push(Object.assign({ t: 'text', tone: has(n, 'bad') ? 'loss' : 'status' }, rich(n.childNodes))); },
-  sst(n, out) { out.push(Object.assign({ t: 'text', tone: 'body' }, rich(n.childNodes))); },
+  /* lo stato dei salvataggi: icona, che cosa è al sicuro, che cosa succede adesso (ok · wait · warn) */
+  svs(n, out) { const x = kid(n, 'svx'); out.push(put({ t: 'help', title: label(x.find(y => y.tag === 'b')[0]), text: label(kid(x, 'mu')) }, { icon: iconOf(n), tone: cls(n).find(c => /^(ok|wait|warn)$/.test(c)) })); },
+  ver() {},   /* la versione la scrive l'app, in fondo alla schermata */
   rlab() {},
   hdr(n, out, ctx) { walk(n, out, ctx); }
 };
@@ -349,7 +351,7 @@ function walk(node, out, ctx = {}) {
     else if (/^h[1-6]$/.test(n.tag)) {
       const b = buttonsIn(n)[0];
       const s = squash(n.childNodes.filter(c => c.tag !== 'button').map(textOf).join(''));
-      const list = buttonsIn(n).map(action);
+      const list = buttonsIn(n).filter(x => x.attrs['data-a'] !== 'edm').map(action);   /* qui «Elimina» si vede sempre: il tasto che la fa comparire non serve */
       if (s) out.push(put({ t: 'heading', level: n.tag === 'h3' ? 1 : 2, s }, { id: n.attrs.id, action: list[0] }));
       list.slice(s ? 1 : 0).forEach(i => out.push(one(i)));
     }
@@ -407,15 +409,13 @@ export const blocksOf = (html, ctx) => blocksFrom(parseHtml(html), ctx);
 const drop = n => n.parent.childNodes.splice(n.parent.childNodes.indexOf(n), 1);
 
 /* schermata intera: la pagina, più il pannello aperto (selettore, conferma, foglio, report) se c'è */
-export function screenBlocks(html, { dropHeader = false, dropAccount = false, dropRetry = false, games = null, pinned = null } = {}) {
+export function screenBlocks(html, { dropHeader = false, dropAccount = false, games = null, pinned = null } = {}) {
   const root = parseHtml(html), ctx = { games, pinned };
   /* con iCloud non ci sono account da gestire: via accesso, uscita ed elenco degli account */
   if (dropAccount) {
     for (const n of root.find(n => /^(syin|syout)$/.test(n.attrs['data-a'] || ''))) drop(n);
     for (const n of root.find(n => n.tag === 'b' && label(n) === 'Account su questo dispositivo')) { const box = n.parent; if (box.parent) drop(box); }
   }
-  /* senza iCloud non c'è nessun servizio online da riprovare */
-  if (dropRetry) for (const n of root.find(n => n.attrs['data-a'] === 'retrydb')) drop(n);
   /* l'intestazione della partita diventa la barra nativa (punteggio, «Partite», aiuto, modalità campo) */
   if (dropHeader) for (const h of root.find(n => has(n, 'hdr'))) drop(h);
   const modals = root.find(n => has(n, 'modal'));

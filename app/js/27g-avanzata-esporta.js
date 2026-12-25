@@ -7,7 +7,7 @@ import {trkStatMerge, trkStatG} from './27b-avanzata-statistiche.js';
 
 export const TRK_BOM = '﻿';
 export const TRK_EXP = ['sta', 'eve', 'pas', 'pos', 'jso'];
-export const TRK_EXPL = {sta: 'Statistiche per giocatore (CSV)', eve: 'Eventi (CSV)', pas: 'Passaggi con posizioni (CSV)', pos: 'Possessi (CSV)', jso: 'Dati strutturati (JSON)'};
+export const TRK_EXPL = {sta: 'Statistiche per giocatore (CSV)', eve: 'Azioni di gioco (CSV)', pas: 'Passaggi con posizioni (CSV)', pos: 'Possessi (CSV)', jso: 'Dati strutturati (JSON)'};
 export const TRK_EXPF = {sta: 'statistiche', eve: 'eventi', pas: 'passaggi', pos: 'possessi', jso: 'dati'};
 
 /* una cella: stringa tra virgolette se serve; i numeri col separatore decimale giusto; null/undefined/NaN = cella vuota */

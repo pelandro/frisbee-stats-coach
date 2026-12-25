@@ -28,13 +28,16 @@ final class Reminders: ObservableObject {
     func appBackgrounded(game: GameActivity?) {
         cancel()
         guard enabled, let game else { return }
-        let content = UNMutableNotificationContent()
-        content.title = "Partita ancora aperta"
-        content.body = "\(game.name): \(game.us)–\(game.them). Se è finita, chiudila: entra nelle statistiche."
-        content.sound = .default
-        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: Self.hours * 3600, repeats: false)
-        let request = UNNotificationRequest(identifier: Self.id, content: content, trigger: trigger)
-        Self.queue.async { UNUserNotificationCenter.current().add(request) }
+        let id = Self.id, delay = Self.hours * 3600
+        let body = "\(game.name): \(game.us)–\(game.them). Se è finita, chiudila: entra nelle statistiche."
+        Self.queue.async {
+            let content = UNMutableNotificationContent()
+            content.title = "Partita ancora aperta"
+            content.body = body
+            content.sound = .default
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+        }
     }
 
     /// Toglie il promemoria. A funzione spenta non si tocca il servizio notifiche.

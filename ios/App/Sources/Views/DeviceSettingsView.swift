@@ -8,6 +8,16 @@ struct DeviceSettingsView: View {
 
     var body: some View {
         DeviceSettingsCard(lock: model.lock, reminders: model.reminders, cloud: model.cloudState)
+        Text(Self.version).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu)
+            .frame(maxWidth: .infinity).padding(.top, 2)
+    }
+}
+
+extension DeviceSettingsView {
+    /// «Versione 1.0.0 (8.1)», come la scrive TestFlight.
+    static var version: String {
+        let info = Bundle.main.infoDictionary, number = info?["CFBundleShortVersionString"] as? String ?? "", build = info?["CFBundleVersion"] as? String ?? ""
+        return "Versione \(number)" + (build.isEmpty ? "" : " (\(build))")
     }
 }
 
@@ -21,24 +31,27 @@ private struct DeviceSettingsCard: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(text: "Su questo dispositivo")
             Card(spacing: 0) {
-                row("Sincronizzazione iCloud", cloudText, symbol: "icloud.fill", color: "#0a84ff").padding(.vertical, 11)
-                Separator(inset: 50)
+                // quando iCloud funziona lo dice già «Salvataggio»: qui compare solo se c'è qualcosa da sapere o da fare
+                if let (title, text) = cloudNote {
+                    row(title, text, symbol: "icloud.slash.fill").padding(.vertical, 11)
+                    Separator(inset: 50)
+                }
                 Toggle(isOn: Binding(get: { lock.enabled }, set: { on in
                     Task { problem = await lock.setEnabled(on) ? nil : "Non riesco a usare \(AppLock.biometryName): controlla che il dispositivo abbia un codice di blocco." }
                 })) {
-                    row("Blocca l’app con \(AppLock.biometryName)", "Lo chiede ogni volta che torni nell’app.", symbol: "faceid", color: "#30b46c")
+                    row("Blocca l’app con \(AppLock.biometryName)", "Lo chiede ogni volta che torni nell’app.", symbol: "faceid")
                 }
                 .padding(.vertical, 11)
                 Separator(inset: 50)
                 Toggle(isOn: Binding(get: { reminders.enabled }, set: { on in
                     Task { problem = await reminders.setEnabled(on) ? nil : "Le notifiche di Ultimate Stats sono disattivate nelle Impostazioni di iOS." }
                 })) {
-                    row("Promemoria partita aperta", "Una notifica se lasci una partita in corso per \(Int(Reminders.hours)) ore.", symbol: "bell.fill", color: "#ff375f")
+                    row("Promemoria partita aperta", "Una notifica se lasci una partita in corso per \(Int(Reminders.hours)) ore.", symbol: "bell.fill")
                 }
                 .padding(.vertical, 11)
                 Separator(inset: 50)
                 row("Punteggio sul blocco schermo", "Compare da solo quando una partita è in corso. Si disattiva nelle Impostazioni di iOS → Ultimate Stats → Attività in tempo reale.",
-                    symbol: "lock.iphone", color: "#5e5ce6").padding(.vertical, 11)
+                    symbol: "lock.iphone").padding(.vertical, 11)
                 if let problem {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(problem).font(.jakarta(14, .semibold)).foregroundColor(Palette.loss)
@@ -54,21 +67,18 @@ private struct DeviceSettingsCard: View {
         }
     }
 
-    private var cloudText: String {
+    private var cloudNote: (title: String, text: String)? {
         switch cloud {
-        case .ready: return "Attiva: le partite passano da sole fra i tuoi dispositivi con lo stesso account Apple."
-        case .signedOut: return "Spenta: accedi a iCloud nelle Impostazioni di iOS. I dati restano su questo dispositivo."
-        case .notIncluded: return "Non inclusa in questa versione dell’app: i dati restano su questo dispositivo."
-        case .unknown: return "Non riesco a controllare iCloud adesso. I dati restano su questo dispositivo."
+        case .ready: return nil
+        case .signedOut: return ("Sincronizzazione iCloud spenta", "Per ritrovare le partite anche sugli altri tuoi dispositivi accedi a iCloud nelle Impostazioni di iOS.")
+        case .notIncluded: return ("Sincronizzazione iCloud non disponibile", "Questa versione dell’app non la comprende: i dati restano su questo dispositivo.")
+        case .unknown: return ("iCloud non risponde", "Riprovo da solo. Intanto i dati sono al sicuro su questo dispositivo.")
         }
     }
 
-    private func row(_ title: String, _ detail: String, symbol: String, color: String) -> some View {
+    private func row(_ title: String, _ detail: String, symbol: String) -> some View {
         HStack(spacing: 14) {
-            Image(systemName: symbol).font(.system(size: 16, weight: .semibold)).foregroundColor(.white)
-                .frame(width: 36, height: 36)
-                .background((Palette.hex(color) ?? Palette.acFill).gradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .accessibilityHidden(true)
+            IconBadge(symbol: symbol)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.jakarta(16, .semibold)).foregroundColor(Palette.tx)
                 Text(detail).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu)

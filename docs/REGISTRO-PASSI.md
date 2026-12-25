@@ -802,3 +802,20 @@ Analisi, regole e mappa in `docs/PRESENTAZIONE-DATI.md`; formule e denominatori 
 - **Statistiche:** dentro un disegno (`perDisegno` in 01) il risultato di `stats`, `teamNums`, `trkStatG` e `trkPoss` per lo stesso oggetto si calcola una volta sola (`unaVolta`); alla fine si butta tutto, quindi non può restare vecchio. Chi lo usa non lo deve modificare (controllato congelando i risultati in tutta la suite). Nel motore iPhone senza JIT le schermate più pesanti scendono di circa il 40 %.
 - **Lasciato com'è:** il salvataggio completo a ogni tocco e la schermata costruita due volte per tocco nel motore iPhone (una per sistemare i dati come il sito, una per disegnare): evitarla richiederebbe di sapere se i dati sono cambiati nel frattempo, con il rischio di mostrare numeri vecchi per guadagnare 20-50 ms.
 - **«Prove»:** le suite WebKit non si ripetono due volte (`--senza-webkit`).
+
+## Salvataggio più chiaro, stessa grafica e stesse parole ovunque — non pubblicata (branch `claude/kind-carson-daixvf`)
+**Salvataggio** (sito e iPhone; tabella delle frasi in `docs/DATI.md`, cap. 7)
+- Prima: righe tecniche («Memoria del dispositivo · attiva · protetta», «Copie automatiche · 3 · 0,2 MB») e due tasti di cui non si capiva la differenza («Salva ora», «Riprova online»). Ora una frase dice se i dati sono al sicuro e dove, c'è un tasto solo, e ogni voce dell'elenco dice a che cosa serve e quando è stata usata l'ultima volta. Le righe tecniche sono in «Dettagli».
+- «Senza rete» non è più un allarme rosso: i dati sono già sul dispositivo e partono da soli.
+- **Corretto:** «Sincronizza ora» premuto mentre una sincronizzazione era già in corso diceva che non era riuscita; con la scelta del collegamento in sospeso diceva lo stesso, senza riaprirla. Lo spazio online finito (507) era detto «il servizio non risponde». Su iPhone, aprendo l'app senza rete, l'account iCloud restava sconosciuto finché non la si riapriva.
+- «Dati non leggibili»: in evidenza la scelta che non perde niente (ripristinare la copia o salvare i dati illeggibili); «Ricomincia da zero» è l'ultima.
+
+**Grafica dell'app iPhone** (74 schermate riviste una per una sulle foto): titolo grande anche in Squadra e Impostazioni; i − e + della partita dal vivo sono lo stesso comando delle altre schermate (`StepperRow`); tasti affiancati della stessa altezza; nelle righe degli eventi il nome ha tutta la larghezza; frase sotto al titolo centrata in tutti i fogli; icona della condizione del salvataggio.
+
+**Testi**
+- «Evento» è solo il torneo: ciò che succede in campo è un'«azione». «Day 2» è «Giorno 2». I fogli chiedono tutti qualcosa («Chi ha perso il disco?», «Chi ha difeso?», «Chi esce?»).
+- **Corretto:** in registrazione avanzata, con il disco agli avversari, il testo diceva di toccare «Turnover», ma il tasto si chiama «Loro errore».
+- Il ⚠ su una meta ora è spiegato quando la si apre («Da controllare: …»); prima lo si leggeva solo in «Modifica meta».
+- «Molto grande» è «Massima»; «Da 4 in su passaggi» è «4 o più passaggi»; l'esportazione «Eventi (CSV)» è «Azioni di gioco (CSV)» (il contenuto del file non cambia).
+
+**Prove:** `tests/unit/stato-salvataggi.test.mjs` (ogni situazione: frase, colore, tasto); 8 difetti simulati nuovi (`salvataggi:`), tutti rilevati; riletti i file Swift non ancora coperti (iCloud, blocco, promemoria, partita dal vivo, Home, grafici, immagine per la chat). Golden e foto di riferimento approvati dopo averli guardati: cambiano testi e struttura della card, nessun dato salvato.

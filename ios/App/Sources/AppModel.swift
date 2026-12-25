@@ -50,7 +50,13 @@ final class AppModel: ObservableObject, PlatformServices {
     init() {
         Typography.applyToBars()
         #if DEBUG
-        if let gallery = Gallery() { gallery.run({ [weak self] in self?.apply($0) }, root: AnyView(RootView().environmentObject(self))); return }
+        if let gallery = Gallery() {
+            gallery.run({ [weak self] name, snapshot in
+                self?.cloudState = name.contains("icloud") ? .ready("foto") : .signedOut
+                self?.apply(snapshot)
+            }, root: AnyView(RootView().environmentObject(self)))
+            return
+        }
         #endif
         start()
         NotificationCenter.default.addObserver(forName: ShortcutRequest.posted, object: nil, queue: .main) { [weak self] _ in
@@ -90,8 +96,11 @@ final class AppModel: ObservableObject, PlatformServices {
             monitor.pathUpdateHandler = { [weak self] path in
                 let online = path.status == .satisfied
                 Task { @MainActor in
-                    self?.online = online
-                    self?.controller?.perform { try $0.setOnline(online) }
+                    guard let self else { return }
+                    self.online = online
+                    self.controller?.perform { try $0.setOnline(online) }
+                    // aperta senza rete non si sapeva con quale account iCloud: appena torna si ricontrolla, senza dover riaprire l'app
+                    if online, case .unknown = self.cloudState { self.refreshCloud() }
                 }
             }
             monitor.start(queue: DispatchQueue(label: "rete"))
