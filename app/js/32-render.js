@@ -81,13 +81,12 @@ export function render(){
  iconize(app);toastFit();
  animUi(app,g);
  if(UI.XPD)UI.XPD=null;
- if(UI.LVDIR){const d=UI.LVDIR;UI.LVDIR=0;const lb=app.querySelector('.lvb');if(lb&&!RM())lb.animate([{opacity:0,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}   /* nell'Analisi la sezione nuova arriva dal lato verso cui si è scelta */
+ if(UI.LVDIR){const d=UI.LVDIR;UI.LVDIR=0;const lb=app.querySelector('.lvb');if(lb&&!RM())lb.animate([{opacity:0,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}   /* la sezione nuova arriva dal lato verso cui si è scelta */
  if(UI.SELFX){UI.SELFX=false;if(!RM())app.querySelectorAll('.ptile.on').forEach((el,j)=>el.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:MV.fast,delay:j*20,easing:'ease-out',fill:'backwards'}))}
  if(UI.ENDFX){UI.ENDFX=false;const bn=app.querySelector('.banner');if(bn){haptic(2);if(!RM())bn.animate([{transform:'scale(.94) translateY(6px)',opacity:0},{transform:'none',opacity:1}],{duration:MV.fx,easing:'cubic-bezier(.2,.8,.3,1)'})}}
  {const h=app.querySelector('.hdr'),v=h?'calc(env(safe-area-inset-top,0px) + '+h.offsetHeight+'px)':(document.getElementById('nb').offsetHeight||0)+'px';if(app.style.getPropertyValue('--stk')!==v)app.style.setProperty('--stk',v)}   /* solo se cambia: un nuovo valore ricalcola gli stili di tutta la pagina */
- if(UI.ADVGO){UI.ADVGO=false;const w=app.querySelector('.advwrap');if(w){if(!RM())w.classList.add('drop');const t=document.getElementById('advtop'),vb=app.querySelector('.vbar');if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt>innerHeight*.85||tt<off)window.scrollTo({top:tt+scrollY-off,behavior:RM()?'auto':'smooth'})}}}
  if(UI.MOREGO){const t=document.getElementById(UI.MOREGO),vb=app.querySelector('.vbar');UI.MOREGO=null;if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt<off)window.scrollTo({top:tt+scrollY-off,behavior:'auto'})}}
- if(UI.BASEGO){UI.BASEGO=false;const t=document.getElementById('plh'),vb=app.querySelector('.vbar');if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'auto'})}}Object.keys(DRAFT).forEach(k=>{const i=document.getElementById(k);if(i)i.value=DRAFT[k]});document.getElementById('rep').innerHTML=UI.REP?repHtml():'';iconize(document.getElementById('rep'))}
+ Object.keys(DRAFT).forEach(k=>{const i=document.getElementById(k);if(i)i.value=DRAFT[k]});document.getElementById('rep').innerHTML=UI.REP?repHtml():'';iconize(document.getElementById('rep'))}
 
 function navBar(){const nb=document.getElementById('nb');if(nb)nb.classList.toggle('show',!!nb.textContent&&window.scrollY>48)}
 let TBY=0,TBM=false,SCRQ=0;

@@ -2,10 +2,8 @@
    Solo disegno: i numeri vengono da 27b-avanzata-statistiche.js (formule in docs/STATISTICHE-AVANZATE.md). La scheda compare SOLO se c'è almeno un possesso tracciato:
    le partite registrate in modo semplice non cambiano. Ogni valore ha accanto il suo denominatore («x su N»); senza dati si scrive «–», mai 0 %. */
 import {UI} from './00a-stato.js';
-import {OPEN} from './26-filtri.js';
 import {dec, esc} from './01-util.js';
 import {fmt, nm} from './05-helper-partita.js';
-import {CHD} from './30-icone-navigazione.js';
 import {trkAvg, trkBands, trkPct, trkStatAll, TRK_BKMIN} from './27b-avanzata-statistiche.js';
 import {anMapsHtml} from './27e-avanzata-vista-analisi.js';
 
@@ -57,8 +55,9 @@ const PCOL = [
   ['mtl', 'm lanci', x => x.cn ? x.cf : null, x => x.cn ? vMt(x.cf) : '–'], ['mtr', 'm ric.', x => x.rn ? x.rf : null, x => x.rn ? vMt(x.rf) : '–'],
   ['mtt', 'm tot.', x => x.cn || x.rn ? x.cf + x.rf : null, x => x.cn || x.rn ? vMt(x.cf + x.rf) : '–']
 ];
-export function trkPlayersHtml(P) {
-  const S0 = UI.SORTP || { k: null, d: -1 }, col = PCOL.find(c => c[0] === S0.k);
+/* keys = le colonne da mostrare (un gruppo della tabella dei giocatori); senza, tutte */
+export function trkPlayersHtml(P, keys) {
+  const S0 = UI.SORTP || { k: null, d: -1 }, col = PCOL.find(c => c[0] === S0.k), C = PCOL.filter(c => !keys || c[0] === 'name' || keys.includes(c[0]));
   let rows = Object.keys(P).map(id => Object.assign({ id }, P[id])).filter(x => x.mp > 0 || x.lt > 0 || x.rc > 0 || x.pk > 0);
   if (!rows.length) return '';
   if (!col) rows.sort((a, b) => b.tc - a.tc || b.lt - a.lt);
@@ -67,24 +66,18 @@ export function trkPlayersHtml(P) {
     if (u == null || w == null) return u == null && w == null ? 0 : u == null ? 1 : -1;   /* senza dato: sempre in fondo, qualunque sia il verso */
     return (typeof u === 'string' ? u.localeCompare(w) : u - w) * S0.d;
   });
-  const th = PCOL.map(c => `<th class='thc${S0.k === c[0] ? ' sorted' : ''}'${S0.k === c[0] ? ` aria-sort='${S0.d > 0 ? 'ascending' : 'descending'}'` : ''}><button class='stx tdb' data-a='sort' data-v='p:${c[0]}'${PCOLN[c[0]] ? ` title='${PCOLN[c[0]]}' aria-label='${c[1]}: ${PCOLN[c[0]]}'` : ''}>${c[1]}${S0.k === c[0] ? (S0.d > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('');
-  const tr = x => '<tr>' + PCOL.map((c, i) => { const v = c[3](x); return i ? `<td${S0.k === c[0] ? " class='sorted'" : ''}>${v}</td>` : v; }).join('') + '</tr>';
-  return `<div class='card wrap pw' style='padding:6px 10px'><table class='ptab'><tr>${th}</tr>${rows.map(tr).join('')}</table></div>`;
+  const th = C.map(c => `<th class='thc${S0.k === c[0] ? ' sorted' : ''}'${S0.k === c[0] ? ` aria-sort='${S0.d > 0 ? 'ascending' : 'descending'}'` : ''}><button class='stx tdb' data-a='sort' data-v='p:${c[0]}'${PCOLN[c[0]] ? ` title='${PCOLN[c[0]]}' aria-label='${c[1]}: ${PCOLN[c[0]]}'` : ''}>${c[1]}${S0.k === c[0] ? (S0.d > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('');
+  const tr = x => '<tr>' + C.map((c, i) => { const v = c[3](x); return i ? `<td${S0.k === c[0] ? " class='sorted'" : ''}>${v}</td>` : v; }).join('') + '</tr>';
+  return `<div class='card wrap pw${keys ? ' fit' : ''}' style='padding:6px 10px'><table class='ptab'><tr>${th}</tr>${rows.map(tr).join('')}</table></div>`;
 }
 
-const LEGP = 'Mete reg. = mete con passaggi registrati in cui era in campo · Tocchi = ricezioni + riprese del disco · Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è ~14 %) · Lanci = completati/tentati (il passaggio dell\'assist conta) · Compl. = completati / tentati · Ric. = ricezioni · Drop = lanci diretti a lui non presi · Presa = ricezioni / (ricezioni + drop) · Ass.2 = assist secondari: il passaggio completato subito prima dell\'assist (lo lancia lui, lo prende chi poi fa l\'assist) · Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta) · Avanz. = avanzamento medio dei soli lanci completati con posizione: i metri guadagnati verso la end zone che attacchiamo (un lancio laterale vale 0, uno indietro è negativo) · m lanci = avanzamento TOTALE dei suoi lanci completati, m ric. = avanzamento totale delle sue ricezioni (i metri guadagnati dal disco quando lo prende), m tot. = la somma, l\'equivalente delle «yards» (solo lanci con posizione). Tocca il titolo di una colonna per riordinare. «–» = nessun dato. Formule complete: docs/STATISTICHE-AVANZATE.md';
-
-/* la tabella dei passaggi per giocatore: sta subito sotto «Avanzate · giocatori» (vedi advHtml in 27); la legenda, che spiega proprio le sue colonne, le sta subito dopo */
-export function trkPlayersSection(b) {
-  const R = trkStatAll(b.gm || [b]);
-  if (!R.T.cov.tr) return '';
-  const k = 'legp', tab = trkPlayersHtml(R.P);
-  return `<h2 class="advh" id="advtop">🎯 Avanzate · passaggi per giocatore</h2>${tab}${tab ? `<div class='lgr'><button class='lgb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}">ⓘ Legenda${CHD}</button></div>${OPEN[k] ? `<div class='legend mu'>${LEGP}</div>` : ''}` : ''}`;
-}
+/* la spiegazione delle sole colonne che si vedono */
+const LEGP = { mp: 'Mete reg. = mete con passaggi registrati in cui era in campo', tc: 'Tocchi = ricezioni + riprese del disco', uso: 'Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è circa 14%)', lt: 'Lanci = completati/tentati (il passaggio dell\'assist conta)', cmp: 'Compl. = completati / tentati', rc: 'Ric. = ricezioni', rd: 'Drop = lanci diretti a lui non presi', pre: 'Presa = ricezioni / (ricezioni + drop)', sa: 'Ass.2 = assist secondari, il passaggio completato subito prima dell\'assist', hn: 'Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta)', adv: 'Avanz. = metri guadagnati in media da un lancio completato (un lancio laterale vale 0, uno indietro è negativo)', mtl: 'm lanci / m ric. = metri guadagnati in tutto lanciando / ricevendo (solo lanci con posizione)', mtt: 'm tot. = la somma, l\'equivalente delle «yards»' };
+export const trkLegend = keys => Object.keys(LEGP).filter(k => keys.includes(k)).map(k => LEGP[k]).join(' · ') + '. «–» = nessun dato.';
 
 /* b = una partita (anche filtrata) oppure le statistiche generali (b.gm = elenco di partite filtrate); '' se non ci sono possessi tracciati */
 export function trkStatsHtml(b) {
   const R = trkStatAll(b.gm || [b]);
   if (!R.T.cov.tr) return '';
-  return `<h2 class="advh">🎯 Passaggi di squadra</h2>${trkTeamHtml(R.T)}${anMapsHtml(b)}`;
+  return trkTeamHtml(R.T) + anMapsHtml(b);
 }

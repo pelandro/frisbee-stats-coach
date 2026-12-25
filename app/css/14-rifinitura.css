@@ -68,7 +68,6 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 .vbar{pointer-events:none}.vbar>*{pointer-events:auto}
 
 /* le schede dei riepiloghi per meta fuori schermo non si disegnano finché non servono (le pagine con molte mete si aprono molto più in fretta) */
-.advwrap .card{content-visibility:auto;contain-intrinsic-size:auto 220px}
 
 /* ---- pressione uniforme anche su righe e card toccabili (i pulsanti l'hanno già) ---- */
 .li,.gc,.pinl,.card[data-a]{transition:transform var(--mv-press) ease,opacity var(--mv-press) ease}
@@ -134,14 +133,6 @@ table.grp .tdb{display:block}
 @media (max-width:430px){table.ptab th,table.ptab td{padding-left:4px;padding-right:4px}table.ptab th:first-child,table.ptab td:first-child{padding-right:8px}}
 .card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.2),transparent),linear-gradient(to left,rgba(0,0,0,.2),transparent)}
 /* M4 · «Dettagli»: titoli di sezione che si chiudono (stato in META.fold) */
-.fhb{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:0;padding:0 var(--sp-1);border:0;border-radius:var(--r-s);background:none!important;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-align:left;cursor:pointer}
-.fhb:active{transform:none;opacity:.6}
-.fhb .cv{flex:none;width:14px;height:8px;margin:0 0 0 var(--sp-2);color:var(--mu);transition:transform var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease)}
-.fhb[aria-expanded=true] .cv{transform:rotate(180deg)}
-.fhb:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
-h2.fh{display:flex;align-items:center;margin-bottom:0}h2.fh .fhb{flex:1;width:auto;min-width:0}h2.fh::before{flex:none;margin-bottom:0}.fhb>span{min-width:0}
-.fb[hidden]{display:none}
-@media (prefers-reduced-motion:reduce){.fhb .cv{transition:none}}
 /* M5 · gli errori hanno un avviso a sé: icona nel colore dell'errore, testo invariato (leggibile in chiaro, scuro e alto contrasto), annuncio immediato */
 #toast.err .ic{color:var(--rd)}
 .lbm+.chips.lnp{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0}

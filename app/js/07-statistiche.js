@@ -30,3 +30,10 @@ export function teamNums(g){const Q=g.points,O=Q.filter(p=>p.type==='O'),D=Q.fil
  allPts(g).forEach(p=>p.events.forEach(e=>{if(e.t==='goal'){if(e.s==='unk')gu++;if(e.a==='unk')au++}if(e.t==='to'){tot++;if(e.p==='unk')tu++;if(e.k==='l')l++;else if(e.k==='p')pr++;else if(e.k==='d')d++;else if(e.k==='i')ix++;else if(e.k==='s')so++}if(e.t==='pull'&&!e.x){pl++;if(e.p==='unk')pu++;if(!e.out)pin++}if(e.t==='opp')oe++;if(e.t==='def'){df++;if(e.p==='unk')dun++;if(e.k==='t')tf++;else if(e.k==='s')sd++}}));
  const du=Q.filter(p=>p.t1).map(p=>p.t1-p.t0);
  return{brk:D.filter(sc).length,nd:D.length,bc:D.reduce((s,p)=>s+bcOf(p),0),bcp:D.filter(p=>bcOf(p)>0).length,hold:O.filter(sc).length,cl:O.filter(p=>sc(p)&&!evs(p,'to').length).length,no:O.length,l,pr,d,ix,so,oe,pl,pin,tot,df,tf,sd,gu,au,tu,dun,pu,avg:du.length?du.reduce((a,b)=>a+b,0)/du.length:0}}
+/* Come nascono le mete: ogni meta CONCLUSA sta in una e una sola voce, quindi le parti sommano sempre al totale.
+   Partite in attacco: ho = segnate senza turnover · ht = segnate dopo almeno un turnover · bs = break subiti.
+   Partite in difesa: bf = break fatti · bw = disco recuperato almeno una volta ma meta subita · bn = meta subita senza mai recuperare il disco.
+   Punti nostri = ho + ht + bf · punti loro = bs + bw + bn */
+export function scoreParts(g){const r={ho:0,ht:0,bs:0,bf:0,bw:0,bn:0};
+ g.points.forEach(p=>{if(!isEnd(p))return;const w=sc(p);if(p.type==='D')r[w?'bf':bcOf(p)?'bw':'bn']++;else r[w?(evs(p,'to').length?'ht':'ho'):'bs']++});
+ return r}

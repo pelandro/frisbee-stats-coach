@@ -12,8 +12,7 @@ export const swRow=(title,desc,on,a,v)=>`<div class="swr"><div class="swt"><b>${
 /* modalità campo: gli interruttori e la dimensione del testo; stessi comandi in Impostazioni → Aspetto e nel foglio aperto dalla partita (☀) */
 export const fieldControls=()=>{const tz=S.tz===1||S.tz===2?S.tz:0,tb=(v,l)=>`<button data-a="fld" data-v="tz:${v}" class="${tz===v?'on':''}" aria-pressed="${tz===v}">${l}</button>`;
  return `<div class="swl">${swRow('Trasparenze e animazioni ridotte','Niente sfocature né vetro: superfici piene, nessuna animazione.',!!S.fxr,'fld','fx:'+(S.fxr?0:1))}${swRow('Contrasto alto','Testo nero su bianco (o bianco su nero), bordi netti, pulsanti più grandi.',!!S.hic,'fld','hc:'+(S.hic?0:1))}${swRow('Schermo sempre acceso in partita','Lo schermo non si spegne mentre una partita è aperta.',!S.nwk,'fld','wk:'+(S.nwk?1:0))}</div><div class="mu mt8 mb6"><b>Dimensione del testo</b></div><div class="row segc" role="group" aria-label="Dimensione del testo">${tb(0,'Normale')}${tb(1,'Grande')}${tb(2,'Molto grande')}</div>`};
-export function viewBar(){const on=!!UI.SHOWX;return `<div class="card">${swRow('Statistiche avanzate','Passaggi per giocatore (per le partite in registrazione avanzata)',on,'view','t')}</div>`}
-/* filtri di periodo e contesto: una riga che dice cosa è attivo; si apre per cambiarli. full = nelle tabelle di Dettagli c'è anche il filtro per genere */
+/* filtri di periodo e contesto: una riga che dice cosa è attivo; si apre per cambiarli. full = in Giocatori c'è anche il filtro per genere */
 const FLB={ao:'attacco vs uomo',az:'attacco vs zona',do:'noi a uomo',dz:'noi a zona'};
 export function filtBar(g,full,all){   /* all = {t, s, body, on}: la riga unica di Generali (quante partite, di che categoria e squadra) con dentro anche le sue scelte */
  const gs=g?[g]:inc(),zn=zoneAny(gs)||UI.CTX!=='all',mx=full&&(g?isMx(g):curCat()==='M'),gf=mx&&UI.GEN!=='all',act=UI.PER!=='all'||UI.CTX!=='all'||gf;

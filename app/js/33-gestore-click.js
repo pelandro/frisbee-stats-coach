@@ -19,12 +19,13 @@ import {effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mi
 import {linesAct} from './28a-linee-salvate.js';
 import {DRAFT, OPEN} from './26-filtri.js';
 import {fixNums, tmoH, tmoWhy} from './29-regole-varie.js';
-import {foldOpen, foldToggle, goSec} from './30-icone-navigazione.js';
 import {fxAfter, fxN, preTap, RM} from './31-effetti.js';
 import {render, shakeEl} from './32-render.js';
 import {backupDl, impApply} from './34a-backup-importa.js';
 import {SYUI} from './34b-sync-rete.js';
-import {skey} from './35-vista-tabella-giocatori.js';
+import {skey, tbSet} from './35-vista-tabella-giocatori.js';
+import {fillAct} from './36c-completa.js';
+import {recapOpen} from './25-vista-recap.js';
 import {archRestore, archWhen, rawGuard, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
 import {syUiConf, syUiLink, syUiNew, syUiNoLink, syUiOut, syUiPw, syUiRemove, syUiRemoveAsk, syUiRes, syUiResAll, syUiRetry, syUiSwitch} from './36b-sync-pannelli.js';
 import {fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak, tmoStep} from './01a-formati.js';
@@ -59,7 +60,6 @@ document.addEventListener('click',ev=>{
  if(b.classList.contains('off')){shakeEl(b);if(b.dataset.why)toast(b.dataset.why,{why:true});return}
  if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){const r=f();save();render();if(r!==null)toast(r||'Ripristinato')}return}
  if(b.dataset.a==='swo'){swToggle(b.dataset.v);return}
- if(b.dataset.a==='go'){const id=b.dataset.v;if(document.getElementById('fb-'+id)&&!foldOpen(id)){foldToggle(id);render()}goSec(id);return}   /* una sezione chiusa si apre prima di andarci */
  if(b.dataset.a==='edm'){UI.EDM=!UI.EDM;document.body.classList.toggle('edm',UI.EDM);edmInert();document.querySelectorAll('#app [data-a=edm],#nb [data-a=edm]').forEach(x=>{x.textContent=UI.EDM?'Fine':'Modifica'});if(!UI.EDM)swClose();return}
  if(b.dataset.a==='menu'){UI.LASTB={a:'menu',v:b.dataset.v};menuToggle(b,b.dataset.v);return}
  if((UI.LPD||performance.now()<UI.LPX)&&(b.dataset.a==='mclose'||b.closest('.gc,#ctxm')))return;
@@ -72,7 +72,7 @@ document.addEventListener('click',ev=>{
  const fx0=fxN(g),nev=g&&g.cur?g.cur.events.length:0;
  preTap(b);
  UI.NAV=['opg','evo','newg','pl','ed','nfc'].includes(a)?'push':['back','evx','nfx','plx','edx'].includes(a)?'pop':a==='tab'&&v!==S.tab?'fade':null;if(a==='tab'&&v===S.tab)UI.NAVSM=true;
- if(UI.P&&!['pick','popt','close','mku','mkd'].includes(a))UI.P=null;
+ if(UI.P&&!['pick','popt','close','mku','mkd','flv','fln'].includes(a))UI.P=null;
  if(UI.SHEET&&!SHEETKEEP.includes(a))UI.SHEET=null;
  if(S.nf){const i=document.getElementById('nn');if(i)S.nf.name=i.value;}
  if(['tab','back','opg','evo','evx','newg','nfx','nfc','pl','plx','tmsel','tmnew','tmdel','tmrm','tmadd'].includes(a))Object.keys(DRAFT).forEach(k=>delete DRAFT[k]);
@@ -80,8 +80,8 @@ document.addEventListener('click',ev=>{
  if(a!=='tog')UI.msg='';
  const tsn=trkSnap(g);
  if(['cat','tf','selall','selnone','exct','exev','fclr'].includes(a)||(a==='tab'&&v!=='all'))UI.GSEL=null;   /* la scelta di un evento o avversario vale solo in Generali e solo finché non se ne fa un'altra */
- if(a==='tab'){S.tab=v;UI.P=null;UI.cpy=''}
- else if(a==='back'){S.gid=null;S.tab='home';UI.P=null;UI.cpy=''}
+ if(a==='tab'){S.tab=v;UI.P=null;UI.cpy='';if(!S.gid)UI.BK=null}
+ else if(a==='back'){S.gid=null;S.tab=UI.BK||'home';UI.BK=null;UI.P=null;UI.cpy=''}
  else if(a==='add'){const n=((document.getElementById('np')||{}).value||'').trim(),nu=((document.getElementById('npn')||{}).value||'').trim();if(n){{const q={id:'p'+Date.now()+Math.floor(Math.random()*999),name:n,num:nu===''?null:+nu,role:UI.NR,line:UI.NL,gen:UI.NG};S.roster.push(q);const T=TM(S.tm);if(T){T.mem.push(q.id);if(nu!=='')T.nums[q.id]=+nu}const dm=nu===''?'':dupMsg(rosDup().filter(([k])=>+k===+nu));if(dm)setTimeout(()=>toast(dm),0)}UI.NR=null;UI.NL=null;UI.NG=null;delete DRAFT.np;delete DRAFT.npn}else toast('Scrivi prima il nome del giocatore')}
  else if(a==='tsort'){UI.TSORT=v}
  else if(a.charAt(0)==='l'&&['lnnew','lned','lntog','lndel','lnuse','lnsave'].includes(a))linesAct(a,v,g);
@@ -100,7 +100,6 @@ document.addEventListener('click',ev=>{
    S.games.forEach(g=>{if(g.team===T.id)g.roster.forEach(z=>{if(z.id===q.id)z[f]=nv})})}
   else{q[f]=q[f]===r?null:r;S.games.forEach(g=>g.roster.forEach(z=>{if(z.id===q.id)z[f]=f==='gen'?q.gen||null:tattr(TM(g.team),q,f)}))}}}
  else if(a==='del'){if(S.roster.some(p=>p.id===v))UI.CFM=mkCfm('del',v)}
- else if(a==='fold')foldToggle(v);
  else if(a==='open'){OPEN[v]=!OPEN[v];if(OPEN[v])UI.OPA=v;else if(v==='evnew'){UI.EVF={cat:null,mode:null,tmax:null,team:null};delete DRAFT.en}}
  else if(a==='newg'){const lg=S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{},lm=lg.mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='custom'&&lg.tmax!=null?lg.tmax:fmtTmax(lm),team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};if(lm==='custom'){S.nf.n=lg.maxp||5;S.nf.cap=lg.cap0||lg.cap||13;S.nf.fld=Object.assign({},fmtSpec(lg).fld);if(lg.cont)S.nf.cont=1}{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}OPEN.nfo=!S.nf.mode}
  else if(a==='per'){UI.PER=v}
@@ -117,9 +116,12 @@ document.addEventListener('click',ev=>{
  else if(a==='fld'){const[fk,fv]=v.split(':');if(fk==='fx')S.fxr=fv==='1';else if(fk==='wk')S.nwk=fv!=='1';else if(fk==='tz')S.tz=fv==='1'?1:fv==='2'?2:0;else S.hic=fv==='1'}
  else if(a==='fldm'){UI.SHEET={k:'fldm'}}
  else if(a==='lv'){if(UI.LV!==v){UI.LV=v;UI.MOREGO='lvtop'}}
- else if(a==='lvs'){const ix=k=>['at','di','gi','zo','to','pa'].indexOf(k);UI.LVDIR=ix(v)>ix(UI.LVS)?1:-1;UI.LVS=v}
+ else if(a==='lvs'||a==='lvg'||a==='lvm'){const f={lvs:'LVS',lvg:'LVG',lvm:'LVM'}[a],L=b.parentNode&&b.parentNode.children?[...b.parentNode.children]:[],on=L.findIndex(x=>x.classList.contains('on'));UI.LVDIR=L.indexOf(b)<on?-1:1;UI[f]=v;UI.MOREGO='lvtop'}
+ else if(a==='tbc')tbSet(v)
+ else if(a==='ldr'){tbSet('p');UI.SORT={k:v,d:-1};UI.LV='g';UI.LVG='ta';UI.MOREGO='lvtop'}   /* più giocatori a pari merito: la tabella ordinata per quella voce */
+ else if(a==='mf')UI.MF=v
+ else if(a==='mop'){if(g){const i=+v,o=g.tend||S.tab==='stats'?recapOpen(g,null):recapOpen(g,g.points.length-1);UI.MO={n:g.points.length,i:o===i?null:i}}}
  else if(a==='fclr'){UI.PER='all';UI.CTX='all';UI.GEN='all'}
- else if(a==='view'){const nv=v==='t'?!UI.SHOWX:v==='a';if(nv!==UI.SHOWX){if(!nv){const w=document.querySelector('#app .advwrap');if(w&&w.getBoundingClientRect().top<innerHeight*.5)UI.BASEGO=true}UI.SHOWX=nv;if(UI.SHOWX)UI.ADVGO=true}}
  else if(a==='grp'){const r=GRP[+v],o=UI.GSEL;UI.GSEL=!r||(o&&o.ids.join()===r.ids.join())?null:r}
  else if(a==='conall'){if(UI.CONALL)UI.MOREGO='conh';else UI.XPD='con';UI.CONALL=!UI.CONALL}
  else if(a==='lnall'){if(UI.LNALL)UI.MOREGO='lnh';else UI.XPD='ln';UI.LNALL=!UI.LNALL}
@@ -196,7 +198,7 @@ document.addEventListener('click',ev=>{
  else if(a==='repx'){UI.REP=null;UI.repMsg=''}
  else if(a==='copyrep'){copyRep().then(r=>{UI.repMsg=r==='ok'?'Copiato ✓ Ora incolla dove vuoi.':'Copia non riuscita: tieni premuto sul testo per selezionarlo.';render()})}
  else if(a==='pdf'){toast('Creo il PDF…');pdfDownload(v).then(toast)}
- else if(a==='opg'){S.gid=v;S.tab='game';UI.P=null;UI.cpy=''}
+ else if(a==='opg'){const st=b.dataset.st==='1';S.gid=v;S.tab=st?'stats':'game';UI.BK=st?'all':null;if(st)UI.LV='r';UI.P=null;UI.cpy=''}   /* da Generali → Storico si aprono le statistiche della partita, e «indietro» torna lì */
  else if(a==='delg'){if(S.games.some(x=>x.id===v))UI.CFM=mkCfm('delg',v)}
  else if(a.charAt(0)==='a'&&a.charAt(1)==='n'&&a.charAt(2)==='_')anAct(a,v,g)
  else if(a==='cfmgo'){if(C0){if(performance.now()-C0.t<250)UI.CFM=C0;else{cfmRun(C0);scrt=C0.k}}}
@@ -221,6 +223,7 @@ document.addEventListener('click',ev=>{
   else if(a==='close')UI.P=null;
   else if(a==='help')UI.P={k:'help'};
   else if(a==='pick')pick(g,v);
+  else if(a==='fill'||a==='flv'||a==='fln')fillAct(a,v,g);
   else if(a==='popt'){const q=String(v).split(':');if(UI.P&&['dk','ak','po','tk','tw'].includes(q[0])){UI.P[q[0]]=q[0]==='tw'&&UI.P.tw===q[1]?'':q[1];delete UI.P.hint}}   /* opzione dello stesso foglio (tipo, dove, sparo, dentro/fuori): non registra niente */
   else if(a==='mk')UI.P={k:'mk',i:+b.dataset.i,s:v};
   else if(a==='tmo'){const w=tmoWhy(g,v,g.points.length);g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length),e:g.cur?g.cur.events.length:-1});tmcStart(g,v);if(w)toast('Timeout registrato lo stesso. '+w,{undo:()=>{const i=lastTmo(g);if(i<0)return 'Usa «togli ultimo»';g.tos.splice(i,1);tmcStop();return 'Timeout tolto'}})}   /* le regole non lo prevedono: si avverte, non si blocca (regolamenti diversi, conteggio sbagliato) */
