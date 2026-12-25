@@ -1,5 +1,5 @@
 import {S, UI} from './00a-stato.js';
-import {esc} from './01-util.js';
+import {esc, perDisegno} from './01-util.js';
 import {MV, SPR} from './02-molle-ios.js';
 import {applyAcc, applyGlass} from './04-tema.js';
 import {applyField} from './31b-vetro.js';
@@ -44,7 +44,7 @@ function morph(o,n){
 /* tastiera: se il pulsante col focus è stato sostituito dal ridisegno (cambia aria-pressed/aria-expanded, quindi il nodo non è «uguale»), il focus passa al suo gemello nuovo: chi usa Tab non perde il punto */
 function focusKey(app){const a=document.activeElement;if(!a||!app.contains(a)||!a.dataset||!a.dataset.a)return null;return{a:a.dataset.a,v:a.dataset.v,i:a.dataset.i}}
 function focusBack(app,k){if(!k)return;const a=document.activeElement;if(a&&a!==document.body&&app.contains(a))return;
- try{const sel='[data-a="'+k.a+'"]'+(k.v!=null?'[data-v="'+String(k.v).replace(/["\\]/g,'\\$&')+'"]':'')+(k.i!=null?'[data-i="'+k.i+'"]':''),el=app.querySelector(sel);if(el&&el.focus)el.focus({preventScroll:true})}catch(e){}}
+ try{const sel='[data-a="'+k.a+'"]'+(k.v!=null?'[data-v="'+String(k.v).replace(/["\\]/g,'\\$&')+'"]':'')+(k.i!=null?'[data-i="'+k.i+'"]':''),el0=app.querySelector(sel),el=el0&&el0.disabled&&el0.closest('.stp')?el0.closest('.stp').querySelector('button:not([disabled])'):el0;if(el&&el.focus)el.focus({preventScroll:true})}catch(e){}}   /* «−» o «+» arrivato al limite si spegne: chi usa la tastiera resta sull'altro tasto */
 /* ridisegno mirato: a schermata invariata (e senza transizione di pagina) si sostituiscono solo i pezzi cambiati e la posizione di scorrimento resta quella di prima (le altre istruzioni di scorrimento, se ci sono, vengono dopo) */
 function paint(app,h){
  const k=[S.tab,S.gid,S.nf?1:0,S.evId,UI.ED,UI.PLY].join('|'),same=k===RSK&&!UI.NAV;RSK=k;
@@ -62,7 +62,7 @@ export function render(){
   te.innerHTML=`<div class="tb">${ai>=0?`<i id="tpill" style="left:${100/n*ai}%;width:${100/n}%"></i>`:''}${tb.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?'act':''}${S.tab===k&&UI.NAV==='fade'?' tpop':''}" aria-current="${S.tab===k?'page':'false'}">${ICN[k]||''}<span>${l}</span></button>`).join('')}</div>`;
   if(ai>=0&&UI.PILL&&UI.PILL.k===tk&&UI.PILL.i!==ai&&!RM()){const p=document.getElementById('tpill');if(p)gelMove(p,100/n*UI.PILL.i,100/n,100/n*ai,100/n,'%')}
   UI.PILL=ai>=0?{k:tk,i:ai}:null}
- let h=UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml():S.tab==='set'?lookCard()+saveCard():S.tab==='all'?allHtml():homeX();
+ let h=perDisegno(()=>UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml():S.tab==='set'?lookCard()+saveCard():S.tab==='all'?allHtml():homeX());
  if(!(g&&!UI.PLY&&!S.nf))h=svAlerts(false)+h;   /* senza intestazione della partita: avvisi sui dati in cima alla pagina (nella partita stanno nell'intestazione) */
  const LT=UI.PLY?null:S.nf?'Nuova partita':g?null:S.tab==='team'?'Squadra':S.tab==='set'?'Impostazioni':S.tab==='all'?'Generali':(S.evId&&S.events.some(e=>e.id===S.evId))?null:'Partite';
  if(LT)h=(S.nf&&!UI.PLY?'<button class="back" data-a="nfx">Annulla</button>':'')+(LT==='Squadra'?`<div class="lt ltr" data-t="Squadra"><span>Squadra</span><button data-a="edm">${UI.EDM?'Fine':'Modifica'}</button></div>`:`<div class="lt">${LT}</div>`)+h;
@@ -81,13 +81,13 @@ export function render(){
  iconize(app);toastFit();
  animUi(app,g);
  if(UI.XPD)UI.XPD=null;
- if(UI.LVDIR){const d=UI.LVDIR;UI.LVDIR=0;const lb=app.querySelector('.lvb');if(lb&&!RM())lb.animate([{opacity:0,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}   /* nell'Analisi la sezione nuova arriva dal lato verso cui si è scelta */
+ app.querySelectorAll('.secx').forEach(n=>{const o=n.querySelector('.on');if(o&&n.scrollWidth>n.clientWidth)n.scrollLeft=o.offsetLeft-(n.clientWidth-o.offsetWidth)/2});   /* la sezione scelta è sempre in vista, anche quando la riga scorre */
+ if(UI.LVDIR){const d=UI.LVDIR;UI.LVDIR=0;const lb=app.querySelector('.lvb');if(lb&&!RM())lb.animate([{opacity:0,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}   /* la sezione nuova arriva dal lato verso cui si è scelta */
  if(UI.SELFX){UI.SELFX=false;if(!RM())app.querySelectorAll('.ptile.on').forEach((el,j)=>el.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:MV.fast,delay:j*20,easing:'ease-out',fill:'backwards'}))}
  if(UI.ENDFX){UI.ENDFX=false;const bn=app.querySelector('.banner');if(bn){haptic(2);if(!RM())bn.animate([{transform:'scale(.94) translateY(6px)',opacity:0},{transform:'none',opacity:1}],{duration:MV.fx,easing:'cubic-bezier(.2,.8,.3,1)'})}}
  {const h=app.querySelector('.hdr'),v=h?'calc(env(safe-area-inset-top,0px) + '+h.offsetHeight+'px)':(document.getElementById('nb').offsetHeight||0)+'px';if(app.style.getPropertyValue('--stk')!==v)app.style.setProperty('--stk',v)}   /* solo se cambia: un nuovo valore ricalcola gli stili di tutta la pagina */
- if(UI.ADVGO){UI.ADVGO=false;const w=app.querySelector('.advwrap');if(w){if(!RM())w.classList.add('drop');const t=document.getElementById('advtop'),vb=app.querySelector('.vbar');if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt>innerHeight*.85||tt<off)window.scrollTo({top:tt+scrollY-off,behavior:RM()?'auto':'smooth'})}}}
  if(UI.MOREGO){const t=document.getElementById(UI.MOREGO),vb=app.querySelector('.vbar');UI.MOREGO=null;if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt<off)window.scrollTo({top:tt+scrollY-off,behavior:'auto'})}}
- if(UI.BASEGO){UI.BASEGO=false;const t=document.getElementById('plh'),vb=app.querySelector('.vbar');if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'auto'})}}Object.keys(DRAFT).forEach(k=>{const i=document.getElementById(k);if(i)i.value=DRAFT[k]});document.getElementById('rep').innerHTML=UI.REP?repHtml():'';iconize(document.getElementById('rep'))}
+ Object.keys(DRAFT).forEach(k=>{const i=document.getElementById(k);if(i)i.value=DRAFT[k]});document.getElementById('rep').innerHTML=UI.REP?repHtml():'';iconize(document.getElementById('rep'))}
 
 function navBar(){const nb=document.getElementById('nb');if(nb)nb.classList.toggle('show',!!nb.textContent&&window.scrollY>48)}
 let TBY=0,TBM=false,SCRQ=0;

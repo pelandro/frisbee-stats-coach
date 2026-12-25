@@ -35,7 +35,12 @@ const screens = {
   'Partite': async h => { await h.act('tab', 'home'); },
   'Partita in corso': async h => { await h.act('opg', gid(1)); await h.act('tab', 'game'); },
   'Riepilogo': async h => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'r'); },
-  'Dettagli': async h => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('view', 't'); },
+  'Riepilogo generale': async h => { await h.act('tab', 'all'); await h.act('lv', 'r'); },
+  ...Object.fromEntries([['at', 'Attacco'], ['di', 'Difesa'], ['to', 'Turnover'], ['zo', 'Zona'], ['pa', 'Passaggi']].map(([k, l]) => ['Analisi · ' + l, async h => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.act('lvs', k); }])),
+  'Giocatori': async h => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'g'); await h.act('tbc', 'x'); },
+  'Mete (una aperta)': async h => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'm'); await h.act('mop', '0'); },
+  'Storico': async h => { await h.act('tab', 'all'); await h.act('lv', 'm'); },
+  'Scheda del giocatore': async h => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'g'); await h.act('pl', roster[0].id); },
   'Squadra': async h => { await h.act('tab', 'team'); },
   'Impostazioni': async h => { await h.act('tab', 'set'); }
 };
@@ -83,6 +88,7 @@ console.log('▸ Modalità campo dalla partita');
   ok('contrasto alto e testo grande si applicano subito', await h.page.evaluate(() => document.documentElement.getAttribute('data-hc') === '1' && document.documentElement.getAttribute('data-tz') === '1'));
   await h.act('shx'); await h.tick(400);
   ok('il foglio si chiude e la partita è dov\'era', await h.page.evaluate(() => !document.querySelector('.sheet') && !!document.querySelector('.hdr')));
+  ok('contrasto alto: nella Home la riga della partita in corso è chiara su scuro', await h.page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = '<button class="pinl"><span class="pis mu">Meta 5 in corso</span></button>'; document.body.appendChild(d); const c = getComputedStyle(d.querySelector('.pis')).color.match(/[\d.]+/g).map(Number); d.remove(); return Math.min(c[0], c[1], c[2]) > 200; }));
   ok('contrasto alto: il nome di chi ha il disco resta a colore pieno', await h.page.evaluate(() => { const d = document.createElement('div'); d.className = 'avp'; d.innerHTML = '<button class="on off">#4</button><button class="off">#5</button>'; document.body.append(d); const [a, b] = [...d.children].map(x => getComputedStyle(x).opacity); d.remove(); return a === '1' && +b < 1; }));
   await h.act('fldm'); await h.act('fld', 'hc:0'); await h.act('fld', 'tz:0'); await h.tick(200);
   ok('si torna alle impostazioni di prima', await h.page.evaluate(() => !document.documentElement.hasAttribute('data-hc') && !document.documentElement.hasAttribute('data-tz')));
@@ -125,10 +131,11 @@ const audit = () => ({ fn: () => {
   const SC = {
     'Partite': async () => {}, 'Nuova partita': async () => { await h.act('newg'); }, 'Nuova partita (regole aperte)': async () => { await h.act('newg'); await h.act('open', 'nfo'); await h.act('open', 'nfx'); },
     'Squadra': async () => { await h.act('tab', 'team'); }, 'Squadra (Modifica)': async () => { await h.act('tab', 'team'); await h.act('edm'); },
-    'Generali': async () => { await h.act('tab', 'all'); }, 'Generali (Dettagli)': async () => { await h.act('tab', 'all'); await h.act('lv', 'd'); },
+    'Generali': async () => { await h.act('tab', 'all'); }, 'Generali (Storico)': async () => { await h.act('tab', 'all'); await h.act('lv', 'm'); },
     'Impostazioni': async () => { await h.act('tab', 'set'); }, 'Nuovo evento': async () => { await h.act('open', 'evnew'); },
     'Partita': async () => { await h.act('opg', gid(1)); await h.act('tab', 'game'); }, 'Statistiche partita': async () => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); },
-    'Dettagli partita': async () => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('view', 't'); }
+    ...Object.fromEntries([['a', 'Analisi'], ['g', 'Giocatori'], ['m', 'Mete']].map(([k, l]) => [l, async () => { await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', k); }])),
+    'Completa i turnover': async () => { await h.act('opg', gid(1)); await h.page.evaluate(() => { const e = G().points.flatMap(p => p.events).find(e => e.t === 'to'); delete e.k; delete e.loc; render(); }); await h.act('tab', 'stats'); await h.act('lv', 'r'); await h.act('fill'); }
   };
   for (const [k, f] of Object.entries(SC)) {
     await backHome(); await f(); await h.tick(400);
@@ -146,7 +153,7 @@ const audit = () => ({ fn: () => {
   await card.click({ position: { x: box.width / 2, y: box.height - 8 } }); await h.tick(300);   // tocco in basso nella scheda, lontano dal nome
   ok('Partite: toccare un punto qualsiasi della scheda apre la partita', await h.page.evaluate(id => S.gid === id, gid(1)));
   // tabelle: intestazioni ordinabili = pulsanti con aria-sort, nome del giocatore = pulsante
-  await backHome(); await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('view', 't'); await h.tick(400);
+  await backHome(); await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'g'); await h.tick(400);
   const sb = h.page.locator('#app th button[data-a=sort]').nth(2); await sb.focus(); await h.page.keyboard.press('Enter'); await h.tick(300);
   ok('Tabella: Invio su un’intestazione ordina e la colonna dichiara aria-sort', await h.page.evaluate(() => document.querySelectorAll('#app th[aria-sort]').length === 1));
   await h.page.keyboard.press('Space'); await h.tick(300);
@@ -175,36 +182,33 @@ const audit = () => ({ fn: () => {
   await h.close();
 }
 
-/* ---- «Dettagli»: sezioni richiudibili e tabelle dense ---- */
-console.log('▸ Dettagli: sezioni e tabelle');
+/* ---- Mete che si aprono e tabelle dense ---- */
+console.log('▸ Mete e tabelle');
 {
   const h = await createHarness({ target: 'app', seed: makeState({ roster, games: [g, gLive], teams: [team], extra: { ru: 1 } }), viewport: { width: 390, height: 844 }, colorScheme: 'light', scale: 1 });
-  const p = h.page;
-  await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.tick(400);
-  const exp = id => p.evaluate(i => { const b = document.querySelector(`[data-a=fold][data-v=${i}]`); const f = document.getElementById('fb-' + i); return b && f ? b.getAttribute('aria-expanded') + '/' + f.hidden : 'manca'; }, id);
-  ok('Recap per meta: chiuso di partenza (aria-expanded=false, contenuto nascosto ma presente)', (await exp('rch')) === 'false/true' && await p.evaluate(() => !!document.querySelector('#fb-rch .recaps')));
-  ok('Squadra e Per giocatore: aperti di partenza', (await exp('sqh')) === 'true/false' && (await exp('plh')) === 'true/false');
-  const hid = await p.evaluate(() => { const f = document.getElementById('fb-rch'); return getComputedStyle(f).display; });
-  ok('una sezione chiusa non occupa spazio (display: none)', hid === 'none');
-  await p.locator('[data-a=fold][data-v=rch]').focus(); await p.keyboard.press('Enter'); await h.tick(300);
-  ok('Invio sul titolo apre la sezione', (await exp('rch')) === 'true/false' && await p.evaluate(() => document.activeElement && document.activeElement.dataset.v === 'rch'));
-  await p.keyboard.press('Space'); await h.tick(300);
-  ok('Spazio sul titolo la richiude e il focus resta sul titolo', (await exp('rch')) === 'false/true' && await p.evaluate(() => document.activeElement && document.activeElement.dataset.v === 'rch'));
-  await h.act('fold', 'plh'); await h.tick(300);
-  ok('lo stato si salva fra le preferenze del telefono, non nei dati', await p.evaluate(() => { const m = JSON.parse(localStorage.getItem('ult-meta')); return m.fold && m.fold.plh === false && !/"fold"/.test(localStorage.getItem('ult-stats2') || ''); }));
-  await p.evaluate(() => window.scrollTo(0, 0)); await h.act('go', 'rch'); await h.tick(900);
-  ok('«Recap» nell\'indice apre la sezione chiusa e ci porta', (await exp('rch')) === 'true/false' && await p.evaluate(() => { const t = document.getElementById('rch').getBoundingClientRect().top; return t > 0 && t < innerHeight; }));
-  await p.evaluate(() => { document.documentElement.scrollWidth > innerWidth + 1 && (window.__ov = 1); });
-  ok('nessuna scorrimento orizzontale della pagina', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-  await h.act('fold', 'plh'); await h.tick(300);   // riapre «Per giocatore»
+  const p = h.page, wide = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+  await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'm'); await h.tick(400);
+  const exp = i => p.evaluate(i => { const b = document.querySelector(`[data-a=mop][data-v="${i}"]`); return b ? b.getAttribute('aria-expanded') : 'manca'; }, i), focused = i => p.evaluate(i => document.activeElement && document.activeElement.dataset.a === 'mop' && document.activeElement.dataset.v === String(i), i);
+  ok('Mete: a partita finita sono tutte chiuse, una riga per meta', await p.evaluate(() => { const L = [...document.querySelectorAll('[data-a=mop]')]; return L.length === G().points.length && L.every(b => b.getAttribute('aria-expanded') === 'false'); }));
+  await p.locator('[data-a=mop][data-v="1"]').focus(); await p.keyboard.press('Enter'); await h.tick(300);
+  ok('Invio sulla riga apre la meta e il focus resta lì', (await exp(1)) === 'true' && await focused(1));
+  await p.keyboard.press('Space'); await h.tick(300); ok('Spazio la richiude', (await exp(1)) === 'false' && await focused(1));
+  await h.act('mop', '1'); await h.act('mop', '2'); await h.tick(300); ok('una meta aperta alla volta', (await exp(1)) === 'false' && (await exp(2)) === 'true');
+  ok('nessuno scorrimento orizzontale della pagina', await wide());
+  // ogni livello e ogni sezione stanno nella larghezza del telefono
+  const fuori = []; for (const [lv, a, L] of [['r', null, ['']], ['a', 'lvs', ['at', 'di', 'to', 'zo', 'pa']], ['g', 'lvg', ['ta', 'cp', 'ln']], ['m', null, ['']]]) { await h.act('lv', lv); for (const k of L) { if (a) await h.act(a, k); await h.tick(200); if (!await wide()) fuori.push(lv + k); } }
+  ok('nessuna sezione delle statistiche esce di lato', !fuori.length, fuori.join(' '));
+  await h.act('lvg', 'ta').catch(() => {}); await h.act('lv', 'g'); await h.act('lvg', 'ta'); await h.act('tbc', 'p'); await h.tick(300);
+  ok('Giocatori: le colonne principali stanno tutte nello schermo', await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'); return w.scrollWidth <= w.clientWidth + 1; }));
+  await h.act('tbc', 'x'); await h.tick(300);
   // tabella scorsa di lato: non torna a sinistra quando la vista si ridisegna (apre la Legenda)
   const sc = await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'); if (!w) return null; w.scrollLeft = 150; return w.scrollWidth > w.clientWidth; });
-  ok('Per giocatore: la tabella è più larga dello schermo e scorre di lato', sc === true);
+  ok('Giocatori, «Tutte»: la tabella è più larga dello schermo e scorre di lato', sc === true);
   await h.settle(); await h.tick(200); await p.evaluate(() => { OPEN.leg = true; render(); }); await h.tick(300);   // settle: l'evento di scorrimento (che mette «scl») arriva al fotogramma successivo, in tempo reale
-  ok('Per giocatore: dopo un ridisegno la tabella resta dov\'era (non torna a sinistra)', await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'); return w.scrollLeft > 100 && w.classList.contains('scl'); }));
-  ok('Per giocatore: il nome resta fermo mentre la tabella scorre', await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'), c = w.querySelector('td.pname'); return getComputedStyle(c).position === 'sticky' && Math.abs(c.getBoundingClientRect().left - w.getBoundingClientRect().left) < 2; }));
-  ok('Per giocatore: le colonne abbreviate hanno il nome esteso (tooltip e nome accessibile)', await p.evaluate(() => { const b = document.querySelector('#app th button[data-v=pa]'); return !!b && /attacco/.test(b.title) && b.getAttribute('aria-label').startsWith('M.Att'); }));
-  ok('Per giocatore: la colonna ordinata è evidenziata (th e celle .sorted)', await h.act('sort', 'ga').then(() => h.tick(300)).then(() => p.evaluate(() => { const th = document.querySelector('#app th.sorted'), td = document.querySelector('#app td.sorted'); return !!th && !!td && getComputedStyle(td).backgroundColor !== 'rgba(0, 0, 0, 0)'; })));
+  ok('Giocatori, «Tutte»: dopo un ridisegno la tabella resta dov\'era (non torna a sinistra)', await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'); return w.scrollLeft > 100 && w.classList.contains('scl'); }));
+  ok('Giocatori, «Tutte»: il nome resta fermo mentre la tabella scorre', await p.evaluate(() => { const w = document.querySelector('#app .wrap.pw'), c = w.querySelector('td.pname'); return getComputedStyle(c).position === 'sticky' && Math.abs(c.getBoundingClientRect().left - w.getBoundingClientRect().left) < 2; }));
+  ok('Giocatori, «Tutte»: le colonne abbreviate hanno il nome esteso (tooltip e nome accessibile)', await p.evaluate(() => { const b = document.querySelector('#app th button[data-v=pa]'); return !!b && /attacco/.test(b.title) && b.getAttribute('aria-label').startsWith('M.Att'); }));
+  ok('Giocatori, «Tutte»: la colonna ordinata è evidenziata (th e celle .sorted)', await h.act('sort', 'ga').then(() => h.tick(300)).then(() => p.evaluate(() => { const th = document.querySelector('#app th.sorted'), td = document.querySelector('#app td.sorted'); return !!th && !!td && getComputedStyle(td).backgroundColor !== 'rgba(0, 0, 0, 0)'; })));
   await h.close();
 }
 
@@ -235,7 +239,7 @@ console.log('▸ Avviso in alto: non copre i tasti, segue la pagina, si chiude c
   const covers = () => p.evaluate(() => { const t = document.getElementById('toast').getBoundingClientRect(); return [...document.querySelectorAll('#app button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.bottom > t.top && r.top < t.bottom && r.right > t.left && r.left < t.right; }).map(e => e.innerText.trim().slice(0, 20)); });
   await h.act('opg', gLive.id); await h.tick(400);
   await p.evaluate(() => toast('Meta subita · 1–1', { undo() { return null; }, label: 'Correggi' })); await h.tick(500);
-  await h.act('ed', undefined, { i: 0 }); await p.evaluate(() => scrollTo(0, 0)); await h.tick(500);
+  await h.act('mop', '0'); await h.act('ed', undefined, { i: 0 }); await p.evaluate(() => scrollTo(0, 0)); await h.tick(500);
   const c = await covers(); ok('nella modifica di una meta l\'avviso con il tasto non copre nessun comando («Fatto» resta libero)', c.length === 0, c.join(' · '));
   const shown = () => p.evaluate(() => document.getElementById('toast').classList.contains('in'));
   ok('…ed è ancora visibile', await shown());
@@ -250,7 +254,7 @@ console.log('▸ Aree di tocco: almeno 44 punti in altezza anche per i comandi s
     return [e.innerText.trim() || e.getAttribute('aria-label'), run(-1) + run(1)]; }), sel);
   const check = async (name, sel) => { const L = await low(sel), B = L.filter(x => x[1] < 43); ok(`${name} (${L.length})`, L.length > 0 && !B.length, B.slice(0, 4).join(' · ')); };
   await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.tick(400); await check('sezioni dell\'analisi', '[data-a=lvs]');
-  await h.act('lv', 'd'); await h.tick(400); await check('scorciatoie di Dettagli', '[data-a=go]'); await check('intestazioni che ordinano la tabella', 'table.ptab [data-a=sort]'); await check('nomi nella tabella', 'table.ptab [data-a=pl]');
+  await h.act('lv', 'g'); await h.tick(400); await check('sezioni dei giocatori', '[data-a=lvg]'); await check('gruppi di colonne', '[data-a=tbc]'); await check('intestazioni che ordinano la tabella', 'table.ptab [data-a=sort]'); await check('nomi nella tabella', 'table.ptab [data-a=pl]'); await h.act('lv', 'm'); await h.tick(400); await check('filtro delle mete', '[data-a=mf]'); await check('righe delle mete', '[data-a=mop]');
   await h.act('back'); await h.act('tab', 'team'); await h.act('edm'); await h.tick(400); await check('foto dei giocatori', '[data-a=pimgt]'); await check('ruolo, linea e genere', '.rost .seg2 button');
   await h.close(); }
 await shutdown();

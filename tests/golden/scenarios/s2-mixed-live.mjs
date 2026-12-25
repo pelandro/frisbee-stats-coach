@@ -69,26 +69,25 @@ export default {
     await h.act('edm'); await h.snap('modalita-modifica'); await h.act('swo', 'e:1'); await h.snap('riga-aperta'); await h.act('edel', null, { i: 1 }); await h.snap('evento-eliminato'); await h.act('tundo'); await h.snap('evento-ripristinato'); await h.act('edm');
     await h.act('epdel'); await h.snap('elimina-meta-conferma'); await h.tick(320); await h.act('cfmx'); await h.snap('elimina-meta-annullata');
     await h.act('edx'); await h.snap('modifica-chiusa');
-    await h.act('ed', null, { i: 1 }); await h.snap('modifica-meta2'); await h.act('edx');
-    await h.act('ed', null, { i: 3 }); await h.act('epdel'); await h.tick(320); await h.act('cfmgo'); await h.snap('meta4-eliminata');
+    await h.act('mop', '1'); await h.act('ed', null, { i: 1 }); await h.snap('modifica-meta2'); await h.act('edx');
+    await h.act('mop', '3'); await h.act('ed', null, { i: 3 }); await h.act('epdel'); await h.tick(320); await h.act('cfmgo'); await h.snap('meta4-eliminata');
 
     // ---- fine partita e statistiche
     await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.tick(10000); await h.snap('partita-finita');
-    await h.act('tab', 'stats'); await h.snap('stat-riepilogo'); await h.act('lv', 'a'); await h.act('lvs', 'zo'); await h.snap('stat-analisi-zona'); await h.act('lvs', 'to'); await h.snap('stat-analisi-turnover'); await h.act('lv', 'd'); await h.snap('stat-base');
-    await h.act('view', 't'); await h.snap('stat-avanzate');
+    await h.act('tab', 'stats'); await h.snap('stat-riepilogo'); await h.act('lv', 'a'); await h.act('lvs', 'zo'); await h.snap('stat-analisi-zona'); await h.act('lvs', 'to'); await h.snap('stat-analisi-turnover'); await h.act('lvs', 'mx'); await h.snap('stat-analisi-mixed'); await h.act('lv', 'g'); await h.snap('stat-giocatori');
     await h.act('open', 'filt');
     for (const c of ['ao', 'az', 'do', 'dz', 'all']) { await h.act('ctx', c); await h.snap('stat-ctx-' + c); }
     await h.act('gen', 'M'); await h.snap('stat-uomini'); await h.act('gen', 'F'); await h.snap('stat-donne'); await h.act('gen', 'all');
     await h.act('per', 'h1'); await h.snap('stat-h1'); await h.act('per', 'h2'); await h.snap('stat-h2'); await h.act('per', 'all');
-    await h.act('open', 'lnsec'); await h.snap('stat-linee-aperte'); await h.act('lnv', 't'); await h.snap('stat-linee-terzetti'); await h.act('lnv', 'l');
-    await h.act('go', 'rch'); await h.snap('vai-ai-recap');
     await h.act('pl', P(4)); await h.snap('scheda-giocatore'); await h.act('plx');
-    await h.act('mk', P(1), { i: 0 }); await h.act('mku', 'star'); await h.act('close'); await h.snap('stella-da-recap');
+    await h.act('lvg', 'ln'); await h.snap('stat-linee'); await h.act('lnv', 't'); await h.snap('stat-linee-terzetti'); await h.act('lnv', 'l');
+    await h.act('lv', 'm'); await h.snap('stat-mete'); await h.act('mop', '0');
+    await h.act('mk', P(1), { i: 0 }); await h.act('mku', 'star'); await h.act('close'); await h.snap('stella-da-recap'); await h.act('lv', 'r');
     await h.set('#gnote', 'Buona difesa a zona.\nDa migliorare i pull.', { change: true }); await h.act('savenote'); await h.snap('note-salvate');
     await h.act('copy'); await h.tick(100); await h.snap('copia-testo'); await h.act('rep'); await h.act('copyrep'); await h.tick(300); await h.snap('report-copiato'); await h.act('repx');
 
     // ---- dati partita
-    await h.act('open', 'meta'); await h.snap('dati-partita');
+    await h.act('lv', 'm'); await h.act('open', 'meta'); await h.snap('dati-partita');
     await h.set('#gn2', 'Mixed vs Roma (rev)'); await h.set('#gd2', '2026-10-19'); await h.set('#gt2', '09:30'); await h.act('gname'); await h.snap('dati-salvati');
     await h.act('gev', ev); await h.act('gday', '+'); await h.act('gday', '-'); await h.act('gtm', (await h.state()).teams[0].id); await h.act('gtmax', '+'); await h.act('gtmax', '-'); await h.snap('dati-evento-squadra');
     await h.act('gadd', P(10)); await h.act('ghalf', '+'); await h.act('ghalf', '-'); await h.snap('dati-aggiungi-half');

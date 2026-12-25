@@ -61,10 +61,11 @@
 </div>
 </div>
 <div class="vbar">
-<div class="segc" role="tablist" aria-label="Livello di dettaglio">
-<button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
+<button data-a="lv" data-v="r" role="tab" aria-selected="true" class="on">Riepilogo</button>
 <button data-a="lv" data-v="a" role="tab" aria-selected="false" class="">Analisi</button>
-<button data-a="lv" data-v="d" role="tab" aria-selected="true" class="on">Dettagli</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="false" class="">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Mete</button>
 </div>
 </div>
 <span id="lvtop">
@@ -95,315 +96,88 @@
 <button class="chip " aria-pressed="false" data-a="ctx" data-v="do">Noi a uomo</button>
 <button class="chip " aria-pressed="false" data-a="ctx" data-v="dz">Noi a zona</button>
 </div>
-<div class="mu lbm">Giocatori nelle tabelle</div>
-<div class="chips">
-<button class="chip on" aria-pressed="true" data-a="gen" data-v="all">Tutti</button>
-<button class="chip " aria-pressed="false" data-a="gen" data-v="M">Uomini</button>
-<button class="chip " aria-pressed="false" data-a="gen" data-v="F">Donne</button>
 </div>
 </div>
-</div>
-<nav class="secx" aria-label="Vai a">
-<button class="chip alt sm" data-a="go" data-v="sqh">Squadra</button>
-<button class="chip alt sm" data-a="go" data-v="plh">Giocatori</button>
-<button class="chip alt sm" data-a="go" data-v="advtop">Avanzate</button>
-<button class="chip alt sm" data-a="go" data-v="lnh">Linee</button>
-<button class="chip alt sm" data-a="go" data-v="noh">Note</button>
-<button class="chip alt sm" data-a="go" data-v="exh">Esporta</button>
-<button class="chip alt sm" data-a="go" data-v="rch">Recap</button>
-</nav>
-<h2 id="sqh" class="fh">
-<button class="fhb" data-a="fold" data-v="sqh" aria-expanded="true" aria-controls="fb-sqh">
-<span>Squadra</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</h2>
-<div id="fb-sqh" class="fb">
+<h2 id="orig">Come è nato il risultato</h2>
 <div class="card">
-<div class="mini nomt">
-<div>
-<span>Mete giocate</span>
-<b>3</b>
-<span>1 in attacco · 2 in difesa</span>
+<div class="orh">
+<b>1 break fatto, 0 subiti</b>
+<span class="mu">saldo +1</span>
 </div>
-<div class="c-ok">
-<span>Break chance</span>
-<b>2</b>
-<span>avute su 2 mete in difesa</span>
+<div class="spg">
+<div class="spl">
+<div class="sph">
+<b class="spt">In attacco</b>
+<span class="spv">
+<b>100%</b> <small>hold · 1 su 1</small>
+</span>
 </div>
-<div class="c-to">
-<span>Turnover</span>
+  <div class="spb" role="img" aria-label="In attacco: Hold senza turnover 1, Hold dopo un turnover 0, Break subiti 0, su 1 meta">
+<i class="sg-g" style="flex:1">
+</i>
+</div>
+  <div class="spk">
+<div class="spr">
+<i class="sg-g">
+</i>
+<span>Hold senza turnover</span>
 <b>1</b>
-<span>lancio 1 · presa 0 · stall 0</span>
 </div>
-<div class="c-df">
-<span>Difese</span>
-<b>2</b>
-<span>tuffo 1 · stall 0 · err. avv. 0</span>
+<div class="spr">
+<i class="sg-h">
+</i>
+<span>Hold dopo un turnover</span>
+<b>0</b>
 </div>
-<div>
-<span>Durata media meta</span>
-<b>–</b>
-</div>
-<div>
-<span>Timeout noi / loro</span>
-<b>1 / 1</b>
-<span>max 1 a squadra</span>
+<div class="spr">
+<i class="sg-l">
+</i>
+<span>Break subiti</span>
+<b>0</b>
 </div>
 </div>
 </div>
+<div class="spl">
+<div class="sph">
+<b class="spt">In difesa</b>
+<span class="spv">
+<b>50%</b> <small>break · 1 su 2</small>
+</span>
 </div>
-<h2 id="plh" class="fh">
-<button class="fhb" data-a="fold" data-v="plh" aria-expanded="true" aria-controls="fb-plh">
-<span>Per giocatore</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</h2>
-<div id="fb-plh" class="fb">
-<div class="card wrap pw" style="padding:6px 10px">
-<table class="ptab">
-<tbody>
-<tr>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="name">Giocatore</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="pt" title="Mete giocate" aria-label="Mete: Mete giocate">Mete</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="pm" title="Goal + assist + difese − turnover" aria-label="+/−: Goal + assist + difese − turnover">+/−</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="g">Goal</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="a" title="Assist" aria-label="Ass: Assist">Ass</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="to" title="Turnover" aria-label="TO: Turnover">TO</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="df" title="Difese" aria-label="Dif: Difese">Dif</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="ga" title="Goal più assist" aria-label="G+A: Goal più assist">G+A</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="gam" title="Goal più assist per meta giocata" aria-label="G+A/meta: Goal più assist per meta giocata">G+A/meta</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="pa" title="Mete giocate partendo in attacco" aria-label="M.Att: Mete giocate partendo in attacco">M.Att</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="pd" title="Mete giocate partendo in difesa" aria-label="M.Dif: Mete giocate partendo in difesa">M.Dif</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="hp" title="Hold della squadra con il giocatore in campo" aria-label="Hold: Hold della squadra con il giocatore in campo">Hold</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="bp" title="Break della squadra con il giocatore in campo" aria-label="Break: Break della squadra con il giocatore in campo">Break</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="st" title="Giocate spettacolari" aria-label="⭐: Giocate spettacolari">⭐</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="sk" title="Giocate da dimenticare" aria-label="💀: Giocate da dimenticare">💀</button>
-</th>
-<th class="thc">
-<button class="stx tdb" data-a="sort" data-v="pl" title="Pull dentro su totali" aria-label="Pull: Pull dentro su totali">Pull</button>
-</th>
-</tr>
-<tr>
-<td class="pname">
-<button class="stx tdb" data-a="pl" data-v="p1792483200000600">#1 Anna</button>
-</td>
-<td>3</td>
-<td>+1</td>
-<td class="best">1</td>
-<td class="best">1</td>
-<td>1</td>
-<td>0</td>
-<td class="best">2</td>
-<td class="best">0,67</td>
-<td>1</td>
-<td>2</td>
-<td>–</td>
-<td>–</td>
-<td>1</td>
-<td>0</td>
-<td>–</td>
-</tr>
-<tr>
-<td class="pname">
-<button class="stx tdb" data-a="pl" data-v="p1792483200000447">#2 Bruno</button>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0,00</td>
-<td>0</td>
-<td>1</td>
-<td>–</td>
-<td>–</td>
-<td>0</td>
-<td>0</td>
-<td>0/1</td>
-</tr>
-<tr>
-<td class="pname">
-<button class="stx tdb" data-a="pl" data-v="p1792483200000851">#3 Carla</button>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0,00</td>
-<td>0</td>
-<td>1</td>
-<td>–</td>
-<td>–</td>
-<td>0</td>
-<td>0</td>
-<td>–</td>
-</tr>
-<tr>
-<td class="pname">
-<button class="stx tdb" data-a="pl" data-v="p1792483200000669">#4 Dario</button>
-</td>
-<td>3</td>
-<td class="best">+2</td>
-<td class="best">1</td>
-<td>0</td>
-<td>0</td>
-<td class="best">1</td>
-<td>1</td>
-<td>0,33</td>
-<td>1</td>
-<td>2</td>
-<td>–</td>
-<td>–</td>
-<td class="best">2</td>
-<td>0</td>
-<td>–</td>
-</tr>
-<tr>
-<td class="pname">
-<button class="stx tdb" data-a="pl" data-v="p1792483200000174">#5 Elena</button>
-</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0,00</td>
-<td>1</td>
-<td>2</td>
-<td>–</td>
-<td>–</td>
-<td>0</td>
-<td>0</td>
-<td>–</td>
-</tr>
-<tr>
-<td class="pname">
-<button class="stx tdb" data-a="pl" data-v="p1792483200000526">#6 Fabio</button>
-</td>
-<td>3</td>
-<td>+1</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td class="best">1</td>
-<td>0</td>
-<td>0,00</td>
-<td>1</td>
-<td>2</td>
-<td>–</td>
-<td>–</td>
-<td>0</td>
-<td>0</td>
-<td>–</td>
-</tr>
-<tr>
-<td class="pname">
-<button class="stx tdb" data-a="pl" data-v="p1792483200000272">#7 Giulia</button>
-</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0,00</td>
-<td>1</td>
-<td>2</td>
-<td>–</td>
-<td>–</td>
-<td>0</td>
-<td>0</td>
-<td>–</td>
-</tr>
-<tr>
-<td class="pname">
-<button class="stx tdb" data-a="pl" data-v="p1792483200000624">#8 Hugo</button>
-</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>0,00</td>
-<td>1</td>
-<td>2</td>
-<td>–</td>
-<td>–</td>
-<td>0</td>
-<td>0</td>
-<td>–</td>
-</tr>
-<tr>
-<td class="pname">
-<button class="stx tdb" data-a="pl" data-v="p1792483200000864">#9 Irene</button>
-</td>
-<td>2</td>
-<td>+1</td>
-<td>0</td>
-<td class="best">1</td>
-<td>0</td>
-<td>0</td>
-<td>1</td>
-<td>0,50</td>
-<td>1</td>
-<td>1</td>
-<td>–</td>
-<td>–</td>
-<td>0</td>
-<td>0</td>
-<td>1/1</td>
-</tr>
-</tbody>
-</table>
+  <div class="spb" role="img" aria-label="In difesa: Break fatti 1, Disco recuperato, non segnato 0, Disco mai recuperato 1, su 2 mete">
+<i class="sg-g" style="flex:1">
+</i>
+<i class="sg-n" style="flex:1">
+</i>
 </div>
+  <div class="spk">
+<div class="spr">
+<i class="sg-g">
+</i>
+<span>Break fatti</span>
+<b>1</b>
+</div>
+<div class="spr">
+<i class="sg-w">
+</i>
+<span>Disco recuperato, non segnato</span>
+<b>0</b>
+</div>
+<div class="spr">
+<i class="sg-n">
+</i>
+<span>Disco mai recuperato</span>
+<b>1</b>
+</div>
+</div>
+</div>
+</div>
+<div class="mu fs12 hint mt8">
+<b>Pochi casi: 1 meta in attacco</b> (meno di 5). Con una meta in più i numeri possono cambiare molto.</div>
+<div class="mu fs12 hint mt8">
+<b>Pochi casi: 2 mete in difesa</b> (meno di 5). Con una meta in più i numeri possono cambiare molto.</div>
 <div class="lgr">
-<button class="lgb" data-a="open" data-v="leg" aria-expanded="false">
+<button class="lgb" data-a="open" data-v="lgk" aria-expanded="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <circle cx="12" cy="12" r="9">
 </circle>
@@ -411,67 +185,153 @@
 </path>
 <circle cx="12" cy="7.8" r=".6" fill="currentColor">
 </circle>
-</svg>Legenda<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+</svg>Come si leggono<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M1.5 1.5l5.5 5 5.5-5">
 </path>
 </svg>
 </button>
-<span class="mu fs12">Tocca un’intestazione per ordinare · un nome per la scheda · scorri di lato per le altre colonne</span>
 </div>
+</div>
+<h2 id="anh">Andamento</h2>
 <div class="card">
-<div class="swr">
-<div class="swt">
-<b>Statistiche avanzate</b>
-<div class="mu fs12">Passaggi per giocatore (per le partite in registrazione avanzata)</div>
+<div class="tdl fs13">
+<span>
+<b style="color:var(--winT)">▲</b> break fatto</span> <span>
+<b style="color:var(--losT)">▼</b> break subito</span>
 </div>
-<button class="swi on" role="switch" aria-checked="true" aria-label="Statistiche avanzate" data-a="view" data-v="t">
-<i>
-</i>
-</button>
-</div>
-</div>
-<div class="advwrap">
-</div>
-<h2 class="advh" id="advtop">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
+<svg class="chart mt4" role="img" aria-label="Vantaggio dopo ogni meta. meta 1: +1 (break fatto), meta 2: +2, meta 3: +1." viewBox="0 0 328 156">
+<line x1="26" x2="298" y1="89.3" y2="89.3" stroke="currentColor" opacity=".3">
+</line>
+<line x1="116.7" x2="116.7" y1="12" y2="136" stroke="currentColor" stroke-dasharray="3 4" opacity=".35">
+</line>
+<text x="120.7" y="134.0" text-anchor="start" font-size="10" fill="currentColor" opacity=".7">half</text>
+<polyline points="26.0,89.3 116.7,52.7 207.3,16.0 298.0,52.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+</polyline>
+<path d="M116.7 46.7L122.7 57.7L110.7 57.7Z" fill="var(--ch-pos)" stroke="var(--card)" stroke-width="2">
+</path>
+<circle cx="207.3" cy="16.0" r="2.5" fill="var(--ch-neu)">
 </circle>
-<circle cx="12" cy="12" r="5">
+<circle cx="298.0" cy="52.7" r="2.5" fill="var(--ch-neu)">
 </circle>
-<circle cx="12" cy="12" r="1.3" fill="currentColor">
-</circle>
-</svg>Avanzate · passaggi per giocatore</h2>
-<div class="card mu">Nessun passaggio registrato: compaiono per le partite in registrazione avanzata.</div>
+<text x="116.7" y="150.0" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
+<text x="207.3" y="150.0" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
+<text x="298.0" y="150.0" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">3</text>
+<text x="20.0" y="20.0" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">+2</text>
+<text x="20.0" y="93.3" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">0</text>
+<text x="20.0" y="130.0" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">−1</text>
+<text x="307.0" y="56.7" font-size="13" font-weight="700" fill="currentColor">+1</text>
+</svg>
+ <div class="mu fs13 mt6">Il vantaggio dopo ogni meta: sopra lo zero siamo avanti. 1° half 1–0, 2° half 1–1.</div>
 </div>
-<h2 id="lnh">Combinazioni di linea</h2>
-<div class="card swc fold">
-<button class="hdb" data-a="open" data-v="lnsec" aria-expanded="true">
-<span>Nascondi <small class="mu">0 combinazioni</small>
+<h2 id="turn">Turnover</h2>
+<div class="card">
+<div class="kts">
+<div class="kt">
+<div class="kl">Turnover per meta</div>
+<div class="kv">
+<b>0,33</b>
+</div>
+<div class="ks">1 in 3 mete</div>
+</div>
+</div>
+<div class="mt12">
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">Errore di lancio</span>
+<span class="brv">
+<b>1</b> <small>100%</small>
 </span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-w" style="width:100.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<h2 id="lead">I migliori</h2>
+<div class="card list ldl">
+<button class="li" data-a="ldr" data-v="g">
+<span class="lic">
+<b>#1 Anna, #4 Dario</b>
+<span class="mu">Goal</span>
+</span>
+<span class="lir">
+<b>1</b>
+</span>
+</button>
+<button class="li" data-a="ldr" data-v="a">
+<span class="lic">
+<b>#1 Anna, #9 Irene</b>
+<span class="mu">Assist</span>
+</span>
+<span class="lir">
+<b>1</b>
+</span>
+</button>
+<button class="li" data-a="ldr" data-v="df">
+<span class="lic">
+<b>#4 Dario, #6 Fabio</b>
+<span class="mu">Difese</span>
+</span>
+<span class="lir">
+<b>1</b>
+</span>
+</button>
+<button class="li" data-a="pl" data-v="p1792483200000669">
+<span class="lic">
+<b>#4 Dario</b>
+<span class="mu">Plus/minus (goal + assist + difese − turnover)</span>
+</span>
+<span class="lir">
+<b>+2</b>
+</span>
 </button>
 </div>
+<h2 id="peri">I due half</h2>
 <div class="card">
-<div class="segc">
-<button data-a="lnv" data-v="l" class="on">Linee complete</button>
-<button data-a="lnv" data-v="t" class="" aria-pressed="false">Quartetti</button>
+<div class="wrap">
+<table class="cmp">
+<tbody>
+<tr>
+<th>
+</th>
+<th>1° half</th>
+<th>2° half</th>
+</tr>
+<tr>
+<td>Mete segnate–subite</td>
+<td>1–0</td>
+<td>1–1</td>
+</tr>
+<tr>
+<td>Hold</td>
+<td>–</td>
+<td>100%<small class="cvs">1 su 1</small>
+</td>
+</tr>
+<tr>
+<td>Break</td>
+<td>100%<small class="cvs">1 su 1</small>
+</td>
+<td>0%<small class="cvs">0 su 1</small>
+</td>
+</tr>
+<tr>
+<td>Turnover per meta</td>
+<td>1,00<small class="cvs">1 in 1 meta</small>
+</td>
+<td>0,00<small class="cvs">0 in 2 mete</small>
+</td>
+</tr>
+</tbody>
+</table>
 </div>
- <div class="mu" style="font-size:var(--fs-cap);margin:8px 2px 0">Stessa formazione a inizio meta, almeno 2 mete (le sostituzioni per infortunio non contano). Attacco e difesa separati.</div>
- <p class="mu" style="margin:12px 2px 2px">Nessuna formazione si è ancora ripetuta: serve la stessa linea in almeno 2 mete dello stesso tipo.</p>
- </div>
-<h2 id="noh" class="fh">
-<button class="fhb" data-a="fold" data-v="noh" aria-expanded="true" aria-controls="fb-noh">
-<span>Note sulla partita</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</h2>
-<div id="fb-noh" class="fb">
+<div class="mu fs12 mt6">Il migliore è in verde solo con almeno 5 casi per parte.</div>
+</div>
+<h2 id="noh">Note sulla partita</h2>
 <div class="card">
 <textarea id="gnote" rows="4" aria-label="Note sulla partita" placeholder="Scrivi qui le note (cosa ha funzionato, da migliorare, avversari…)" style="width:100%;border-radius:var(--r-s);padding:12px;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd)">Buona difesa a zona.
 Da migliorare i pull.</textarea>
@@ -483,17 +343,7 @@ Da migliorare i pull.</textarea>
 </path>
 </svg>Salva note</button>
 </div>
-</div>
-<h2 id="exh" class="fh">
-<button class="fhb" data-a="fold" data-v="exh" aria-expanded="true" aria-controls="fb-exh">
-<span>Esporta</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</h2>
-<div id="fb-exh" class="fb">
+<h2 id="exh">Esporta</h2>
 <div class="card">
 <button class="big pri" data-a="pdf" data-v="g1792483200000">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -529,7 +379,7 @@ Noi 2 - 1 Loro · durata 0:00
 Break (su mete partite in difesa): 1/2 (50%)
 Break chance: 2 (convertite 50%)
 Hold (su mete partite in attacco): 1/1 (100%)
-Clean hold (senza turnover, sugli hold): 1/1 (100%)
+Hold senza turnover (su mete partite in attacco): 1/1 (100%)
 Pull dentro: 1/2
 Turnover: 1 (lancio 1, presa 0, stall out 0)
 Difese: 2 (tuffo 1, stall out 0, errori avversari 0)
@@ -551,225 +401,6 @@ Meta 1 [Difesa zona magg. uomini] 0:00: #2 Bruno, #4 Dario⭐⭐, #6 Fabio, #8 H
 Meta 2 [Attacco magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giulia, #5 Elena, #9 Irene – 0 TO (goal)
 Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giulia, #5 Elena, #9 Irene – 0 TO (subita)
 </textarea>
-</div>
-<div class="card swc">
-<button class="hdb" data-a="open" data-v="meta" aria-expanded="false">
-<span>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M16.5 3.5l4 4L8 20H4v-4z">
-</path>
-<path d="M13.5 6.5l4 4">
-</path>
-</svg>Modifica dati partita</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
-</div>
-<h2 id="rch" class="fh">
-<button class="fhb" data-a="fold" data-v="rch" aria-expanded="true" aria-controls="fb-rch">
-<span>Recap per meta</span>
-<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</h2>
-<div id="fb-rch" class="fb">
-<p class="mu fs13 hint">Tocca un giocatore per ⭐/💀 · verde = break fatto · rosso = break subito</p>
- <div class="recaps">
-<div class="rc win" style="background-image:linear-gradient(rgba(25,133,92,.12),rgba(25,133,92,.12))">
-<div class="rch">
-<span class="rcb">1</span>
-<div class="rcm">
-<div>
-<span class="rtag">BREAK</span>
-</div>
-<div class="mu">
-<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
-</path>
-</svg>Difesa · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<rect x="4" y="4" width="16" height="16" rx="3">
-</rect>
-<path d="M4 12h16M12 4v16">
-</path>
-</svg>zona · più uomini · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="13.5" r="7.5">
-</circle>
-<path d="M12 9.5v4l2.5 2M9.5 3h5">
-</path>
-</svg>0:00 · break chance 2</div>
-</div>
-<div class="rsc">1<i>–</i>0</div>
-</div>
-<div class="rev">
-<div>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<ellipse cx="12" cy="13.5" rx="9" ry="3.6">
-</ellipse>
-<path d="M3 13.5C3.6 9.8 7.4 7.5 12 7.5s8.4 2.3 9 6">
-</path>
-</svg>Pull: #2 Bruno (fuori)</div>
-<div>
-<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
-</path>
-</svg>#4 Dario – difesa in tuffo</div>
-<div>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<rect x="3.5" y="7" width="17" height="12.5" rx="2.5">
-</rect>
-<path d="M9 7V5.2c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2V7M12 10.5v5.5M9.2 13.2h5.6">
-</path>
-</svg>#3 Carla → #7 Giulia</div>
-<div>
-<svg class="ic i-to" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6">
-</path>
-<path d="M20 3.5v5h-5">
-</path>
-</svg>#1 Anna – errore di lancio · zona di meta</div>
-<div>
-<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
-</path>
-</svg>#6 Fabio – difesa normale</div>
-<div>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<circle cx="12" cy="12" r="5">
-</circle>
-<circle cx="12" cy="12" r="1.3" fill="currentColor">
-</circle>
-</svg>Goal #4 Dario (assist #1 Anna, sparo)</div>
-</div>
-<div class="mu mt6">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M9 5.5v13M15 5.5v13" stroke-width="2.6">
-</path>
-</svg>timeout loro · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M9 5.5v13M15 5.5v13" stroke-width="2.6">
-</path>
-</svg>timeout noi</div>
-<div class="chips">
-<button class="chip" data-a="mk" data-i="0" data-v="p1792483200000600">#1 Anna ⭐ ↻1</button>
-<button class="chip" data-a="mk" data-i="0" data-v="p1792483200000447">#2 Bruno</button>
-<button class="chip" data-a="mk" data-i="0" data-v="p1792483200000851">#3 Carla 🩹</button>
-<button class="chip" data-a="mk" data-i="0" data-v="p1792483200000669">#4 Dario ⭐×2</button>
-<button class="chip" data-a="mk" data-i="0" data-v="p1792483200000174">#5 Elena</button>
-<button class="chip" data-a="mk" data-i="0" data-v="p1792483200000526">#6 Fabio</button>
-<button class="chip" data-a="mk" data-i="0" data-v="p1792483200000272">#7 Giulia</button>
-<button class="chip" data-a="mk" data-i="0" data-v="p1792483200000624">#8 Hugo</button>
-</div>
-<button data-a="ed" data-i="0" class="rce">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M16.5 3.5l4 4L8 20H4v-4z">
-</path>
-<path d="M13.5 6.5l4 4">
-</path>
-</svg>Modifica meta</button>
-</div>
-<div class="rc win">
-<div class="rch">
-<span class="rcb">2</span>
-<div class="rcm">
-<div>
-<span class="rtag">GOAL</span>
-</div>
-<div class="mu">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M4.5 12h14">
-</path>
-<path d="M13 6l6 6-6 6">
-</path>
-</svg>Attacco · più donne · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="13.5" r="7.5">
-</circle>
-<path d="M12 9.5v4l2.5 2M9.5 3h5">
-</path>
-</svg>0:00</div>
-</div>
-<div class="rsc">2<i>–</i>0</div>
-</div>
-<div class="rev">
-<div>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<circle cx="12" cy="12" r="5">
-</circle>
-<circle cx="12" cy="12" r="1.3" fill="currentColor">
-</circle>
-</svg>Goal #1 Anna (assist #9 Irene)</div>
-</div>
-<div class="chips">
-<button class="chip" data-a="mk" data-i="1" data-v="p1792483200000600">#1 Anna</button>
-<button class="chip" data-a="mk" data-i="1" data-v="p1792483200000669">#4 Dario</button>
-<button class="chip" data-a="mk" data-i="1" data-v="p1792483200000174">#5 Elena</button>
-<button class="chip" data-a="mk" data-i="1" data-v="p1792483200000526">#6 Fabio</button>
-<button class="chip" data-a="mk" data-i="1" data-v="p1792483200000272">#7 Giulia</button>
-<button class="chip" data-a="mk" data-i="1" data-v="p1792483200000624">#8 Hugo</button>
-<button class="chip" data-a="mk" data-i="1" data-v="p1792483200000864">#9 Irene</button>
-</div>
-<button data-a="ed" data-i="1" class="rce">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M16.5 3.5l4 4L8 20H4v-4z">
-</path>
-<path d="M13.5 6.5l4 4">
-</path>
-</svg>Modifica meta</button>
-</div>
-<div class="rc loss">
-<div class="rch">
-<span class="rcb">3</span>
-<div class="rcm">
-<div>
-<span class="rtag">SUBITA</span>
-</div>
-<div class="mu">
-<svg class="ic i-df" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z">
-</path>
-</svg>Difesa · più donne · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="13.5" r="7.5">
-</circle>
-<path d="M12 9.5v4l2.5 2M9.5 3h5">
-</path>
-</svg>0:00</div>
-</div>
-<div class="rsc">2<i>–</i>1</div>
-</div>
-<div class="rev">
-<div>
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<ellipse cx="12" cy="13.5" rx="9" ry="3.6">
-</ellipse>
-<path d="M3 13.5C3.6 9.8 7.4 7.5 12 7.5s8.4 2.3 9 6">
-</path>
-</svg>Pull: #9 Irene (dentro)</div>
-</div>
-<div class="chips">
-<button class="chip" data-a="mk" data-i="2" data-v="p1792483200000600">#1 Anna</button>
-<button class="chip" data-a="mk" data-i="2" data-v="p1792483200000669">#4 Dario</button>
-<button class="chip" data-a="mk" data-i="2" data-v="p1792483200000174">#5 Elena</button>
-<button class="chip" data-a="mk" data-i="2" data-v="p1792483200000526">#6 Fabio</button>
-<button class="chip" data-a="mk" data-i="2" data-v="p1792483200000272">#7 Giulia</button>
-<button class="chip" data-a="mk" data-i="2" data-v="p1792483200000624">#8 Hugo</button>
-<button class="chip" data-a="mk" data-i="2" data-v="p1792483200000864">#9 Irene</button>
-</div>
-<button data-a="ed" data-i="2" class="rce">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M16.5 3.5l4 4L8 20H4v-4z">
-</path>
-<path d="M13.5 6.5l4 4">
-</path>
-</svg>Modifica meta</button>
-</div>
-</div>
 </div>
 [tabs]
 <div class="tb">
@@ -828,27 +459,27 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Break (su mete partite in difesa)</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">1/2 (50%)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">50% (1 su 2)</td>
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Break chance</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">2 avute · convertite 1/2 (50%)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">2 avute · convertite 50% (1 su 2)</td>
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Mete con almeno una break chance → segnata (conta una per meta)</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">1/1 (100%)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">100% (1 su 1)</td>
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Hold (su mete partite in attacco)</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">1/1 (100%)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">100% (1 su 1)</td>
 </tr>
 <tr style="background:#fff">
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Clean hold (senza turnover, sugli hold)</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">1/1 (100%)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Hold senza turnover (su mete partite in attacco)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">100% (1 su 1)</td>
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Pull dentro il campo</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">1/2 (50%)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left">50% (1 su 2)</td>
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Mete giocate</td>
@@ -1033,7 +664,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 <tbody>
 <tr>
 <th style="border:1px solid #bbb;padding:5px;background:#0c7a55;color:#fff;text-align:left">Giocatore</th>
-<th style="border:1px solid #bbb;padding:5px;background:#0c7a55;color:#fff;text-align:center">G+A/meta</th>
+<th style="border:1px solid #bbb;padding:5px;background:#0c7a55;color:#fff;text-align:center">G+A ogni 10 mete</th>
 <th style="border:1px solid #bbb;padding:5px;background:#0c7a55;color:#fff;text-align:center">Assist di sparo</th>
 <th style="border:1px solid #bbb;padding:5px;background:#0c7a55;color:#fff;text-align:center">Difese in tuffo</th>
 <th style="border:1px solid #bbb;padding:5px;background:#0c7a55;color:#fff;text-align:center">Difese stall out</th>
@@ -1041,7 +672,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">#1 Anna</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,67</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">6,7</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">1</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
@@ -1049,7 +680,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">#2 Bruno</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
@@ -1057,7 +688,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">#3 Carla</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
@@ -1065,7 +696,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">#4 Dario</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,33</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">3,3</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">1</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
@@ -1073,7 +704,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">#5 Elena</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
@@ -1081,7 +712,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">#6 Fabio</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
@@ -1089,7 +720,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">#7 Giulia</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
@@ -1097,7 +728,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">#8 Hugo</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
@@ -1105,7 +736,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">#9 Irene</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,50</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">5,0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
@@ -1113,7 +744,7 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 </tbody>
 </table>
-<div data-k="n" style="font-size:11px;color:#555;margin-top:5px;line-height:1.5">G+A/meta = goal + assist per meta giocata · TO centro / TO in meta = dove è avvenuto il turnover.</div>
+<div data-k="n" style="font-size:11px;color:#555;margin-top:5px;line-height:1.5">G+A ogni 10 mete = goal + assist ogni 10 mete giocate.</div>
 <h3 style="margin:18px 0 6px;font-size:15px;color:#095c40;border-bottom:2px solid #0c7a55;padding-bottom:3px">Mixed · goal, assist e difese per genere</h3>
 <table data-al="c" style="border-collapse:collapse;width:100%;font-size:12px">
 <tbody>
@@ -1191,45 +822,30 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Break</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0/1 (0%)</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">
-<b>1/1 (100%)</b>
-</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0% (0 su 1)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">100% (1 su 1)</td>
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Break chance per meta</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">
-<b>2,00</b>
-</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00 (0 in 1 meta)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">2,00 (2 in 1 meta)</td>
 </tr>
 <tr style="background:#f4f6f8">
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Dischi recuperati per meta</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00 (0 in 1 meta)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">2,00 (2 in 1 meta)</td>
+</tr>
+<tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Difese per meta</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">
-<b>2,00</b>
-</td>
-</tr>
-<tr style="background:#fff">
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Turnover avversari causati per meta (difese + errori avversari)</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">
-<b>2,00</b>
-</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00 (0 in 1 meta)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">2,00 (2 in 1 meta)</td>
 </tr>
 <tr style="background:#f4f6f8">
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Nostri turnover totali</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">1</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Turnover nostri per meta</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00 (0 in 1 meta)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">1,00 (1 in 1 meta)</td>
 </tr>
 <tr style="background:#fff">
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Nostri turnover per meta</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">
-<b>0,00</b>
-</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">1,00</td>
-</tr>
-<tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Durata media meta</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">–</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">–</td>
@@ -1257,29 +873,23 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Hold</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0/0 (–)</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">1/1 (100%)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">–</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">100% (1 su 1)</td>
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Break</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">
-<b>1/1 (100%)</b>
-</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0/1 (0%)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">100% (1 su 1)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0% (0 su 1)</td>
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Turnover per meta</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">1,00</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">
-<b>0,00</b>
-</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">1,00 (1 in 1 meta)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00 (0 in 2 mete)</td>
 </tr>
 <tr style="background:#f4f6f8">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Difese per meta</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">
-<b>2,00</b>
-</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">2,00 (2 in 1 meta)</td>
+<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0,00 (0 in 2 mete)</td>
 </tr>
 <tr style="background:#fff">
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Durata media meta</td>
@@ -1305,11 +915,6 @@ Meta 3 [Difesa magg. donne] 0:00: #4 Dario, #6 Fabio, #8 Hugo, #1 Anna, #7 Giuli
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Zona di meta</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">1</td>
 <td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">100%</td>
-</tr>
-<tr style="background:#fff">
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:left;font-weight:600">Non indicato</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0</td>
-<td style="border:1px solid #ccc;padding:5px;vertical-align:top;text-align:center">0%</td>
 </tr>
 </tbody>
 </table>
@@ -1358,7 +963,7 @@ Da migliorare i pull.</div>
 </div>
 [toast] Copia automatica non riuscita: tieni premuto sul testo qui sotto per copiarlo
 [menu] 
-[body] tbm
+[body] 
 [html] 
-[scrollY] 2644
+[scrollY] 0
 [styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

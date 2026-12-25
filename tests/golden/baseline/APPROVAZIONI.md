@@ -3516,3 +3516,133 @@
 **Motivo:** tasti della stessa misura, il tempo non va a capo
 - istantanee cambiate o nuove: 23/67
 - 43_generali-riepilogo, 45_generali-open, 46_generali-avanzate, 47_vai-a-giocatori, 48_linee-terzetti-tutte, 49_connection-tutte, 50_generali-1-half, 51_generali-2-half, 52_generali-ctx-ao, 53_generali-ctx-az, 54_generali-ctx-do, 55_generali-ctx-dz, 56_generali-ordinate, 57_seleziona-partite, 58_nessuna-partita, 59_solo-evento, 60_filtro-per-gruppo, 61_filtro-squadra, 63_generali-mixed, 64_generali-mixed-donne, 65_report-generali, 66_report-copia, 67_pdf-generali
+
+## 2026-12-25 · s13-cambio-modalita
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 16/16 · rimosse: 1
+- 01_meta1-semplice, 02_dati-partita-semplice, 03_meta2-semplice-in-corso, 04_dati-partita-avanzata, 05_meta2-possesso-non-tracciato, 06_meta2-turnover-come-sempre, 07_meta2-possesso-tracciato, 08_meta2-passaggi, 09_meta2-goal, 10_meta3-iniziata, 11_meta4-pronta-semplice, 12_meta4-semplice, 13_meta5-break-semplice, 14_partita-finita, 15_statistiche, 16_giocatori-tutte-le-colonne
+
+## 2026-12-25 · s1-base
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 35/44 · rimosse: 16
+- 10_meta1-goal-assist-sparo, 11_meta2-pull, 12_meta2-break, 13_meta3-subita, 14_meta4-callahan, 15_meta5-errore-avversario, 16_meta5-goal-non-ricordo, 17_annulla, 18_meta5-goal-di-nuovo, 19_conferma-fine, 20_partita-finita, 21_statistiche-riepilogo, 22_analisi-attacco, 23_analisi-difesa, 24_analisi-zona, 25_analisi-turnover, 26_giocatori, 27_giocatori-tutte-le-colonne, 28_giocatori-linee, 29_mete, 30_mete-break-fatti, 31_mete-aperta, 32_filtri-aperti, 33_mete-1-half, 34_riepilogo-1-half, 35_riepilogo-filtro-tolto, 36_giocatori-ordinati, 37_anteprima-report, 38_copia-testo, 39_pdf-partita, 40_generali-riepilogo, 41_generali-analisi, 42_generali-giocatori, 43_generali-storico, 44_backup
+
+## 2026-12-25 · s15-archivio-compresso
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 1/4
+- 03_statistiche-di-una-partita
+
+## 2026-12-25 · s12-avanzata
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 49/77 · rimosse: 14
+- 24_meta1-goal, 25_meta2-iniziata, 26_meta2-pull, 27_meta2-difesa, 28_meta2-passaggio, 29_meta2-turnover-tipo, 30_meta2-turnover-chi-ha-sbagliato, 31_meta2-turnover-presa, 32_meta2-errore-avversario, 33_meta2-goal, 34_meta3-subita, 35_meta4-turnover-avanzato, 36_meta4-passato-a-semplice, 37_meta4-goal-semplice, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 49_meta5-tipo-lancio-riga, 50_meta5-tipo-scelto, 51_meta5-punto-in-end-zone-avversaria, 52_meta5-meta-con-un-tocco, 53_meta5-goal-con-tipo, 54_partita-finita, 55_riepilogo, 56_analisi-passaggi, 57_giocatori, 58_giocatori-passaggi, 59_giocatori-tutte-le-colonne, 60_giocatori-legenda, 61_analisi-mappa, 62_analisi-mappa-partenze-di-un-giocatore, 63_analisi-mappa-mete, 64_analisi-mappa-assist, 65_analisi-mappa-difese, 66_analisi-play-passo-2, 67_analisi-play-fine, 68_analisi-play-passo-da-elenco, …
+
+## 2026-12-25 · s19-filtri-scheda-giocatore
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 6/6
+- 01_da-squadra-tutte, 02_radar-solo-ruolo, 03_mixed, 04_senza-squadra, 05_da-squadra-mixed-b, 06_dai-generali
+
+## 2026-12-25 · s16-formati-partita
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 5/19
+- 03_indoor-goal, 10_personalizzata-goal, 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo
+
+## 2026-12-25 · s20-continuous-play
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 5/8
+- 03_meta2-prossima-continuous, 04_meta2-difesa-senza-pull, 05_modalita-campo-foglio, 06_modalita-campo-schermo-spento, 07_dati-continuous
+
+## 2026-12-25 · s21-vento
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 8/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 05_generali-vento, 06_mappa-efficienza, 07_mappa-prese, 08_confronto-radar
+
+## 2026-12-25 · s4-esporta-importa
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 10/28
+- 02_partita-conclusa-beach, 03_pdf-dalla-partita, 04_pdf-generali, 18_generali-dopo-import, 19_statistiche-dopo-import, 24_goal-1-0, 25_pari-1-1, 26_pareggio-non-termina, 27_turnover-con-disco-scelta-giocatore, 28_timeout-finiti
+
+## 2026-12-25 · s6-formato-vecchio
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 2/4
+- 03_generali-migrate, 04_statistiche-partita-migrata
+
+## 2026-12-25 · s2-mixed-live
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 45/86 · rimosse: 6
+- 07_aiuto, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 53_modifica-chiusa, 55_meta4-eliminata, 56_partita-finita, 57_stat-riepilogo, 58_stat-analisi-zona, 59_stat-analisi-turnover, 60_stat-analisi-mixed, 61_stat-giocatori, 62_stat-ctx-ao, 63_stat-ctx-az, 64_stat-ctx-do, 65_stat-ctx-dz, 66_stat-ctx-all, 67_stat-uomini, 68_stat-donne, 69_stat-h1, 70_stat-h2, 71_scheda-giocatore, 72_stat-linee, 73_stat-linee-terzetti, 74_stat-mete, 75_stella-da-recap, 76_note-salvate, 77_copia-testo, 78_report-copiato, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, …
+
+## 2026-12-25 · s3-eventi-squadre-generali
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 28/69 · rimosse: 23
+- 22_partita-conclusa, 43_generali-riepilogo, 44_generali-analisi, 45_generali-storico, 46_generali-storico-ev, 47_generali-storico-av, 48_generali-storico-cf, 49_generali-giocatori, 50_linee-terzetti-tutte, 51_connection-tutte, 52_generali-1-half, 53_generali-2-half, 54_generali-ctx-ao, 55_generali-ctx-az, 56_generali-ctx-do, 57_generali-ctx-dz, 58_generali-ordinate, 59_seleziona-partite, 60_nessuna-partita, 61_solo-evento, 62_filtro-per-gruppo, 63_filtro-squadra, 64_scheda-giocatore, 65_generali-mixed, 66_generali-mixed-donne, 67_report-generali, 68_report-copia, 69_pdf-generali
+
+## 2026-12-25 · s8-salvataggio-file
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 2/7
+- 06_pdf-condiviso, 07_pdf-annullato
+
+## 2026-12-25 · s7-half-e-tetto
+**Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
+- istantanee cambiate o nuove: 19/20
+- 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-12-25 · s12-avanzata
+**Motivo:** play-by-play: tolto il «·» finale dai tasti delle mete registrate in modo semplice (non si capiva; lo dice la riga sotto quando si apre la meta)
+- istantanee cambiate o nuove: 5/77
+- 66_analisi-play-passo-2, 67_analisi-play-fine, 68_analisi-play-passo-da-elenco, 69_analisi-play-riproduzione, 70_analisi-play-meta-2
+
+## 2026-12-25 · s3-eventi-squadre-generali
+**Motivo:** Storico, Avversari: punteggi col trattino lungo (6–8) come nel resto dell'app
+- istantanee cambiate o nuove: 1/69
+- 47_generali-storico-av
+
+## 2026-12-25 · s24-completa
+**Motivo:** scenario nuovo: «Completa» con ricaricamento della pagina
+- istantanee cambiate o nuove: 6/6
+- 01_riepilogo-da-completare, 02_primo-turnover, 03_non-ricordo-senza-tipo, 04_corretto-il-primo, 05_ne-resta-uno, 06_tutti-completi
+
+## 2026-12-25 · s13-cambio-modalita
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 3/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 15_statistiche
+
+## 2026-12-25 · s16-formati-partita
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 8/19
+- 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 16_evento-nuova-partita, 17_evento-partita-creata, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-12-25 · s21-vento
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 4/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo
+
+## 2026-12-25 · s20-continuous-play
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 3/8
+- 01_form-continuous, 07_dati-continuous, 08_evento-continuous-form
+
+## 2026-12-25 · s12-avanzata
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 11/77
+- 38_modifica-meta4, 39_modifica-passaggio-ricevitore, 40_modifica-passaggio-lanciatore, 41_modifica-passaggio-fatto, 42_modifica-passaggio-aggiunto, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio
+
+## 2026-12-25 · s2-mixed-live
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 29/86
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 23_timeout-loro-non-ammesso, 24_timeout-noi, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_eventi-aggiunti, 43_esito-meta-subita, 44_esito-goal, 45_timeout-nella-meta, 46_timeout-rimosso, 47_modalita-modifica, 48_riga-aperta, 49_evento-eliminato, 50_evento-ripristinato, 51_elimina-meta-conferma, 52_elimina-meta-annullata, 54_modifica-meta2, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta
+
+## 2026-12-25 · s4-esporta-importa
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 1/28
+- 28_timeout-finiti
+
+## 2026-12-25 · s3-eventi-squadre-generali
+**Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
+- istantanee cambiate o nuove: 10/69
+- 03_evento-impostazioni, 04_evento-modificato, 10_nuovo-evento-form, 12_elimina-evento-annullato, 19_nuova-partita-beach, 20_partita-creata, 23_partita-in-corso, 59_seleziona-partite, 60_nessuna-partita, 61_solo-evento
+
+## 2026-12-25 · s15-archivio-compresso
+**Motivo:** Con più di venti partite la Home le mette in gruppi da dieci (.gck): stesse partite, stesso ordine, disegnate solo quando servono
+- istantanee cambiate o nuove: 1/4
+- 02_partite-dopo-il-ricaricamento

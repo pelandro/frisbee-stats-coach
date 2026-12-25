@@ -163,7 +163,15 @@
    "cap": 15,
    "half": null,
    "ov": null,
-   "sel": [],
+   "sel": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
    "points": [],
    "cur": {
     "players": [

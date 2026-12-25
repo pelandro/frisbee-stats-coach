@@ -55,7 +55,7 @@ test('«Salta» fa ripartire il gioco e non entra nel conteggio dei pull', APP_O
   await line(h, ids.slice(0, 7)); await h.act('start'); assert.equal(live(h).point.possession, 'pull');
   await h.act('pskip'); assert.equal(live(h).point.possession, 'them'); assert.match(live(h).point.events[0].text, /Pull non registrato/);
   await h.act('them'); await h.act('open', 'qn');
-  assert.equal(live(h).quick.rows.find(r => r.label === 'Pull dentro').value, '0/0');
+  const pull = live(h).quick.rows.find(r => r.label === 'Pull dentro'); assert.deepEqual([pull.value, pull.note], ['0', 'su 0']);
 });
 
 test('turnover in due tocchi: basta il nome; il tipo si aggiunge dall\'avviso senza creare un altro evento', APP_ONLY, async () => {

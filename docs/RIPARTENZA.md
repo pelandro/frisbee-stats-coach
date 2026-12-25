@@ -9,6 +9,7 @@ Dove guardare:
 - Stato globale: `app/js/00a-stato.js` (`S` dati salvati, `UI` stato dell'interfaccia, `SYS`).
 - Click: `app/js/33-gestore-click.js` (attributi `data-a` / `data-v`); campi: `39-gestori-input.js`.
 - Disegno: `app/js/32-render.js` (`render`, `renderKeep`).
+- Come si mostrano i dati (regole e mappa): `docs/PRESENTAZIONE-DATI.md`; pezzi in `12a-componenti-dati.js`, pagine in `27h-statistiche-livelli.js`.
 - Statistiche di sempre: `07-statistiche.js`; avanzate (passaggi, campo, heat map): `27a…27h`, `33a…33c`, `05a`.
 - Colori, testi, angoli, durate: token in `app/css/00-token.css` (nessun valore a caso; vedi `tools/lint-css.mjs`).
 - Documenti: `docs/ARCHITETTURA.md`, `docs/STATISTICHE-AVANZATE.md` (formule), `docs/PUBBLICAZIONE.md`, `docs/TEST.md`.

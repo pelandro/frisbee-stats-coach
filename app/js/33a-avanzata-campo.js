@@ -2,9 +2,10 @@
    Solo disegno: le azioni (av_*) stanno in 33b-avanzata-azioni.js, lo stato in 05a-avanzata-stato.js, i dati in 27a-avanzata-modello.js.
    Il campo è disegnato in METRI (unità del viewBox = metri veri, dalle misure della partita), così un tocco si converte in coordinate senza deformazioni.
    Colori e tratti sono classi CSS (css/13-avanzata.css): niente colori nel codice, tema chiaro e scuro dal CSS. */
-import {esc, offA} from './01-util.js';
+import {fmtRow} from './01a-formati.js';
+import {esc, offA, stepRow} from './01-util.js';
 import {byNum, locked, nm} from './05-helper-partita.js';
-import {trkHold, trkPend} from './05a-avanzata-stato.js';
+import {HUCK_LIM, trkFldIsStd, trkHold, trkPend} from './05a-avanzata-stato.js';
 import {TRK_MAX, TRK_TIPI, TRK_YL, trkFld, trkHuckM, trkMode, trkScr, trkThrows, trkZona} from './27a-avanzata-modello.js';
 
 const n1 = v => String(Math.round(v * 10) / 10);
@@ -79,7 +80,8 @@ export function trkCard(g) {
 /* misure del campo (sempre) e, per le partite con registrazione avanzata, soglia huck e le altre scelte, dentro «Modifica dati partita» */
 export function trkFldHtml(g) {
   const adv = trkMode(g) === 'a' || g.points.concat(g.cur ? [g.cur] : []).some(p => p.ra != null);
-  const f = trkFld(g), row = (l, k, v, u) => `<div class='row' style='align-items:center;margin-top:6px'><span class="fx2">${l}</span><button data-a='av_fld' data-v='${k}-' class="stb" aria-label="${l}: meno">−</button><b style='flex:none;min-width:64px;text-align:center'>${v} ${u}</b><button data-a='av_fld' data-v='${k}+' class="stb" aria-label="${l}: più">+</button></div>`;
-  if (!adv) return `<b class="lb">Campo</b>${row('Lunghezza', 'L', f.L, 'm')}${row('Larghezza', 'W', f.W, 'm')}${row('Profondità mete', 'Z', f.Z, 'm')}<div class='mu fs13 mt4'>Le misure servono alla registrazione avanzata (distanze, huck, mappe): se ti serve, ora sono già quelle del tuo campo.</div><button data-a='av_fld' data-v='R' class='mt8'>Misure standard</button>`;
-  return `<b class="lb">Campo (registrazione avanzata)</b>${row('Lunghezza', 'L', f.L, 'm')}${row('Larghezza', 'W', f.W, 'm')}${row('End zone', 'Z', f.Z, 'm')}${row('Soglia huck', 'H', trkHuckM(g), 'm')}<b class="lb">Prima meta: segniamo nella end zone</b><div class='row segc'><button data-a='av_sl' data-v='l' class='${g.sl === 'l' ? 'on' : ''}' aria-pressed='${!!(g.sl === 'l')}'>⬅ A sinistra</button><button data-a='av_sl' data-v='r' class='${g.sl === 'l' ? '' : 'on'}'>A destra ➡</button></div><b class="lb">Tipo di lancio</b><div class='row segc'><button data-a='av_ty' data-v='0' class='${g.ty === 1 ? '' : 'on'}'>Non registrarlo</button><button data-a='av_ty' data-v='1' class='${g.ty === 1 ? 'on' : ''}' aria-pressed='${!!(g.ty === 1)}'>Chiedilo a ogni lancio</button></div><div class='mu fs13 mt4'>${f.prov ? '<b>Misure del beach provvisorie</b>: non sono verificate sul regolamento, imposta quelle del tuo campo. ' : ''}Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div><button data-a='av_fld' data-v='R' class='mt8'>Misure standard</button>`;
+  const f = trkFld(g), row = (l, k) => fmtRow('av_fld', k, l, k, f[k], f.L), dims = z => row('Lunghezza', 'L') + row('Larghezza', 'W') + row(z, 'Z'),
+    std = `<button data-a='av_fld' data-v='R' class='mt8'${trkFldIsStd(g) ? ' disabled' : ''}>Misure standard</button>`;
+  if (!adv) return `<b class="lb">Campo</b>${dims('Profondità mete')}<div class='mu fs13 mt4'>Servono solo alla registrazione avanzata: distanze, huck e mappe.</div>${std}`;
+  return `<b class="lb">Campo (registrazione avanzata)</b>${dims('End zone')}${stepRow('av_fld', 'Soglia huck', trkHuckM(g) + ' m', trkHuckM(g), ...HUCK_LIM, {vp: 'H'})}<b class="lb">Prima meta: segniamo nella end zone</b><div class='row segc'><button data-a='av_sl' data-v='l' class='${g.sl === 'l' ? 'on' : ''}' aria-pressed='${!!(g.sl === 'l')}'>⬅ A sinistra</button><button data-a='av_sl' data-v='r' class='${g.sl === 'l' ? '' : 'on'}' aria-pressed='${g.sl !== 'l'}'>A destra ➡</button></div><b class="lb">Tipo di lancio</b><div class='row segc'><button data-a='av_ty' data-v='0' class='${g.ty === 1 ? '' : 'on'}' aria-pressed='${g.ty !== 1}'>Non registrarlo</button><button data-a='av_ty' data-v='1' class='${g.ty === 1 ? 'on' : ''}' aria-pressed='${!!(g.ty === 1)}'>Chiedilo a ogni lancio</button></div><div class='mu fs13 mt4'>${f.prov ? '<b>Misure del beach provvisorie</b>: non sono verificate sul regolamento, imposta quelle del tuo campo. ' : ''}Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div>${std}`;
 }

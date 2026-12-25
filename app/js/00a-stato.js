@@ -61,15 +61,17 @@ export const UI = {
   SELFX: false,
   ENDFX: false,
   MOREGO: null,
-  SHOWX: false,
-  LV: 'r',
-  LVS: 'at',
+  LV: 'r',        /* Statistiche: livello (r Riepilogo · a Analisi · g Giocatori · m Mete/Storico) */
+  LVS: 'at',      /* sezione dell'Analisi */
+  LVG: 'ta',      /* sezione di Giocatori */
+  LVM: 'pa',      /* sezione dello Storico */
+  TB: 'p',        /* gruppo di colonne della tabella dei giocatori */
+  MF: 'all',      /* filtro delle mete: tutte · break fatti (f) · break subiti (s) */
+  MO: null,       /* la meta aperta nella cronologia: {n: quante mete c'erano, i} */
+  BK: null,       /* da quale scheda si sono aperte le statistiche di una partita (Generali → Storico, scheda di un giocatore): «indietro» torna lì */
   LVDIR: 0,
-  LVI: {},
   CONALL: false,
   SELOPEN: false,
-  ADVGO: false,
-  BASEGO: false,
   T: {x: null, s: null, h: null, y: null, ch: false, mv: false, k: null, o: 'r'},
   AN: {hk: 'arr', hw: null, hf: 'all', pi: 0, st: 0, play: false, cp: [], cm: 'b', rr: 0, sp: ';'}
 };

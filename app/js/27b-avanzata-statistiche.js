@@ -13,6 +13,7 @@
      gn lanci con posizione · cn completati con posizione · cf Σ avanzamento (m, verso la meta che attacchiamo)
      hn huck tentati · hc huck completati · ha huck assist · rn ricezioni con posizione · rf Σ avanzamento ricevuto (m)
      ga goal con assist registrati (solo squadra) · sa assist secondari: il passaggio completato subito prima dell'assist (lo lancia lui, lo riceve chi poi fa l'assist); solo goal con la catena registrata, mai inventato */
+import {unaVolta} from './01-util.js';
 import {trkCover, trkDur, trkFwd, trkHuck, trkPoss, trkThrows, TRK_TIPI} from './27a-avanzata-modello.js';
 
 const sReal = x => !!x && x !== 'unk' && x !== 'team';
@@ -41,7 +42,8 @@ const sNewT = () => Object.assign(sZero(SNT), {
 });
 
 /* statistiche di UNA partita (anche filtrata con fv()): conta solo ciò che è registrato passo per passo; i possessi (origine ed esito) valgono per ogni partita */
-export function trkStatG(g) {
+export const trkStatG = g => unaVolta('trk', g, trkStatDi);
+function trkStatDi(g) {
   const P = {}, T = sNewT(), pl = id => P[id] || (P[id] = sZero(SNP)), pts = g.points.concat(g.cur ? [g.cur] : []);
   const cov = trkCover(pts); T.cov.pt += cov.pt; T.cov.pk += cov.pk; T.cov.poss += cov.poss; T.cov.tr += cov.tr; T.cov.gm++; if (cov.tr) T.cov.gk++;
   pts.forEach(p => {

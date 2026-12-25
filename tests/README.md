@@ -14,6 +14,7 @@ Panoramica, strategia, baseline e approvazioni, errori tipici e cosa i test non 
 | `npm run test:visual` | Screenshot (telefono chiaro/scuro e schermo largo) con tolleranza per la sfocatura | ~50 s |
 | `npm run test:vetro` | Vetro liquido della barra (Chromium): livelli `refract`/`css`/`solid`, filtro SVG, allineamento della lente sui pixel, ombra gemella, cambi a caldo, nessun `url()` nei fogli di stile | ~40 s |
 | `npm run test:barra` | Barra delle schede con gesti veri (mouse e tocco, anche con «Riduci movimento»): tocco, premi e trascina, interruzione, rilascio oltre il bordo | ~25 s |
+| `npm run test:pulsanti` | Ogni tipo di pulsante premuto davvero da 8 situazioni (errori, tasti muti o coperti, «Annulla»), poi le schermate ridisegnate su 8 formati (testi tagliati o sovrapposti, tasti piccoli). `--solo=partita` per una situazione, `--elenco` per l'elenco delle azioni | ~170 s |
 | `npm run test:sql` | Schema SQL dell'archivio online provato con Postgres vero in-process (PGlite): regole per utente, vince la modifica più recente, lapidi, limiti | ~5 s |
 | `npm run test:security` | Prova di iniezione di HTML: backup malevoli importati e 19 schermate percorse; la Content-Security-Policy ferma gli script | ~10 s |
 | `npm run test:pwa` | Versione pubblicabile (`dist/`) sotto un sottopercorso: manifest, icone, installabilità, precache, uso con la rete spenta (il server fa cadere le connessioni), dati che restano, aggiornamento; profili iPhone (schermo/agente) e Android | ~40 s |

@@ -54,7 +54,7 @@ export default {
     assert.equal((await h.state()).roster.find(p => p.id === I[0]).img, mine);                                  // la foto non è sparita da A
     assert.equal(fake.userDocs(email).get('roster').data.list.find(p => p.id === I[0]).img, mine);              // ed è tornata online
     // «Rimuovi foto» invece si propaga: online arriva null e B la toglie
-    await adv(); await h.act('tab', 'all'); await h.act('lv', 'd'); await h.act('pl', I[0]); await h.act('pimgx'); await h.tick(1000); await idle(h);
+    await adv(); await h.act('tab', 'all'); await h.act('lv', 'g'); await h.act('pl', I[0]); await h.act('pimgx'); await h.tick(1000); await idle(h);
     assert.equal((await h.state()).roster.find(p => p.id === I[0]).img, null);
     assert.equal(fake.userDocs(email).get('roster').data.list.find(p => p.id === I[0]).img, null);
     await adv(); await b.act('tab', 'set'); await b.act('retrydb'); await idle(b);

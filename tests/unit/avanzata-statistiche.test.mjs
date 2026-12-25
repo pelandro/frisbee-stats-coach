@@ -181,28 +181,27 @@ const mkG = (id, points, extra = {}) => Object.assign(emptyGame({ id, name: 'Par
 const load = games => app.setS({ roster: ros, games, events: [], teams: [], gid: games[0].id, tab: 'stats' });
 const html = (fn, g) => { app.sb.__g = JSON.parse(JSON.stringify(g)); return app.ev(`${fn}(__g)`); };
 
+const tab = g => { app.sb.__g = JSON.parse(JSON.stringify(g)); return app.ev('trkPlayersHtml(trkStatAll([__g]).P)'); };
+
 test('scheda dei passaggi: i numeri della partita di prova, ognuno con il suo denominatore', APP_ONLY, () => {
   const g = mkG('g1', G1.points); load([g]);
   const h = html('trkStatsHtml', g);
   assert.match(h, /Passaggi registrati in <b>3<\/b> mete su 4 · <b>3<\/b> possessi su 4/);
   assert.match(h, /Lanci completati<\/div><div class="kv"><b>78%<\/b><\/div><div class="ks">7 su 9</);                  // 7/9
-  assert.doesNotMatch(h, /[Pp]recisione/); assert.doesNotMatch(h, /Possessi chiusi a goal|per come iniziano|Dopo un recupero/);   // niente schede che ripetono hold, break e break chance                                                                  // la «precisione» (esclusi i drop) non c'è più
-  assert.match(h, /Tocchi<\/div><div class="kv"><b>10<\/b>/);
-  assert.match(h, /Passaggi per possesso<\/div><div class="kv"><b>2,3<\/b><\/div><div class="ks">7 passaggi in 3 possessi/);
-  assert.doesNotMatch(h, /Lunghezza/);                                                                     // niente lunghezza: interessa quanto il lancio si avvicina alla meta
-  assert.match(h, /Avanzamento medio dei lanci completati <small>[^<]*<\/small><\/div><div class="kv"><b>20,0 m<\/b><\/div><div class="ks">5 completati con posizione su 7/);
-  assert.match(h, /Avanzamento totale <small>[^<]*<\/small><\/div><div class="kv"><b>100 m<\/b><\/div><div class="ks">5 lanci completati con posizione su 7/);   // le «yards»: 5 lanci per 20 m di media = 100 m
-  assert.match(h, /Huck completati<\/div><div class="kv"><b>100%<\/b><\/div><div class="ks">1 su 1 · huck assist 0/);
-  assert.doesNotMatch(h, /Durata media dei nostri possessi<\/div>/); assert.match(h, /Senza dati per ora: [^<]*durata media dei nostri possessi/);   // nessun tempo noto: niente tessera con «–» (né 0), una riga dice cosa manca
-
-
-  assert.match(h, /Per le fasce servono almeno 8 possessi chiusi[^<]*\(ora: 3\)/);                           // con 3 possessi le fasce adattive non si fanno (campione troppo piccolo)
+  assert.doesNotMatch(h, /[Pp]recisione|Possessi chiusi a goal|per come iniziano|Dopo un recupero|Lunghezza/);   // niente schede che ripetono hold, break e break chance; niente lunghezza: interessa quanto il lancio si avvicina alla meta
+  assert.match(h, /Passaggi per possesso<\/div><div class="kv"><b>2,3<\/b><\/div><div class="ks">7 in 3 possessi/);
+  assert.match(h, /Avanzamento medio di un lancio<\/div><div class="kv"><b>20,0 m<\/b><\/div><div class="ks">verso la meta · 5 lanci/);
+  assert.match(h, /Huck completati<\/div><div class="kv"><b>100%<\/b><\/div><div class="ks">1 su 1</);
+  assert.match(h, /Tocchi <small class="mu">[^<]*<\/small><\/span><b>10<\/b>/);
+  assert.match(h, /Avanzamento totale <small class="mu">5 lanci completati con posizione su 7<\/small><\/span><b>100 m<\/b>/);   // le «yards»: 5 lanci per 20 m di media = 100 m
+  assert.match(h, /Senza dati per ora: [^<]*durata media dei nostri possessi/);                              // nessun tempo noto: niente riga con «–» (né 0), una frase dice cosa manca
+  assert.match(h, /Servono almeno 8 possessi chiusi[^<]*\(ora: 3\)/);                                        // con 3 possessi le fasce adattive non si fanno (campione troppo piccolo)
   assert.doesNotMatch(h, /NaN|Infinity|undefined/);
 });
 
 test('scheda per giocatore: tocchi, uso, lanci, presa e huck; i giocatori senza dati non compaiono; ordine per tocchi', APP_ONLY, () => {
   const g = mkG('g1', G1.points); load([g]);
-  const h = html('trkPlayersSection', g), rows = [...h.matchAll(/<tr><td class='pname'><button class='stx tdb' data-a='pl' data-v='(\w)'>([^<]*)<\/button><\/td>((?:<td[^>]*>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td[^>]*>([^<]*)<\/td>/g).map(x => x.replace(/<[^>]*>/g, ''))]);   // le colonne secondarie hanno class='cx'
+  const h = tab(g), rows = [...h.matchAll(/<tr><td class='pname'><button class='stx tdb' data-a='pl' data-v='(\w)'>([^<]*)<\/button><\/td>((?:<td[^>]*>[^<]*<\/td>)+)<\/tr>/g)].map(m => [m[1], m[3].match(/<td[^>]*>([^<]*)<\/td>/g).map(x => x.replace(/<[^>]*>/g, ''))]);   // le colonne secondarie hanno class='cx'
   const by = Object.fromEntries(rows);
   // colonne: Mete, Tocchi, Uso, Lanci, Compl., Ric., Drop, Presa, Ass.2, Huck, Avanz., m lanci, m ric., m tot.
   assert.deepEqual(by.a, ['3', '3', '30%', '3/3', '100%', '1', '0', '100%', '0', '–', '13,3', '40', '–', '40']);   // lunghezza media (20 + 15,45 + 5) / 3; avanzamento (20 + 15 + 5) / 3
@@ -215,35 +214,31 @@ test('scheda per giocatore: tocchi, uso, lanci, presa e huck; i giocatori senza 
   assert.doesNotMatch(h, /NaN|Infinity|undefined/);
 });
 
-test('la scheda non compare per partite registrate in modo semplice, né senza possessi tracciati; compare solo nella vista «Avanzate»', APP_ONLY, () => {
+test('i passaggi non compaiono per partite registrate in modo semplice; con possessi tracciati sono tre gruppi di colonne nella tabella dei giocatori', APP_ONLY, () => {
   const sem = mkG('g2', [pt('O', [E.goal('a', 'b', 'n')], null), pt('D', [E.pull('c'), E.def('d'), E.goal('a', 'd', 'n')], null)]); load([sem]);
-  assert.equal(html('trkStatsHtml', sem), '');
-  const g = mkG('g1', G1.points); load([g]);
-  app.ev('UI.SHOWX=false'); assert.doesNotMatch(html('advHtml', g), /passaggi/);                      // vista «Base»: nulla di nuovo
-  app.ev('UI.SHOWX=true'); assert.match(app.ev('advHtml(__g,false)'), /Avanzate · passaggi per giocatore/);
+  assert.equal(html('trkStatsHtml', sem), ''); const keys = () => [...app.ev('ptable(__g,true,false)').matchAll(/data-a="tbc" data-v="(\w)"/g)].map(m => m[1]);
+  assert.deepEqual(keys(), ['p', 'i', 'r', 'x']);
+  const g = mkG('g1', G1.points); load([g]); app.sb.__g = JSON.parse(JSON.stringify(g)); assert.deepEqual(keys(), ['p', 'i', 'r', 't', 'c', 'm', 'x']);
+  const cols = tb => { app.ev(`UI.TB='${tb}'`); return [...app.ev('ptable(__g,true,false)').matchAll(/data-v='p:(\w+)'/g)].map(m => m[1]); };
+  assert.deepEqual(cols('t'), ['name', 'tc', 'uso', 'lt', 'cmp', 'sa']); assert.deepEqual(cols('c'), ['name', 'mp', 'rc', 'rd', 'pre']); assert.deepEqual(cols('m'), ['name', 'hn', 'adv', 'mtl', 'mtr', 'mtt']); assert.equal(cols('x').length, 15); app.ev("UI.TB='p'");
 });
 
 test('statistiche generali: più partite si sommano (mete, lanci, possessi), anche con partite semplici in mezzo', APP_ONLY, () => {
   const a = mkG('g1', G1.points), b = mkG('g2', G1.points, { name: 'Seconda' }), s = mkG('g3', [pt('O', [E.goal('a', 'b', 'n')], null)]);
-  load([a, b, s]); app.ev('UI.SHOWX=true');
+  load([a, b, s]);
   const h = app.ev('trkStatsHtml(agg())');
   assert.match(h, /Passaggi registrati in <b>6<\/b> mete su 9 · <b>6<\/b> possessi su 9 · 2 partite su 3/);
   assert.match(h, /Lanci completati<\/div><div class="kv"><b>78%<\/b><\/div><div class="ks">14 su 18</);
 
-  assert.match(app.ev('advHtml(agg(),false)'), /Avanzate · passaggi/);
+  app.ev("UI.TB='t'"); assert.match(app.ev('ptable(agg(),true,true)'), /data-v='p:tc'/); app.ev("UI.TB='p'");
 });
 
-test('legenda: si apre e si chiude con il tasto di sempre, e sta subito dopo la tabella dei passaggi per giocatore', APP_ONLY, () => {
-  const g = mkG('g1', G1.points); load([g]); app.ev('UI.SHOWX=true');
-  const adv = () => app.ev('advHtml(__g,false)');
-  app.sb.__g = JSON.parse(JSON.stringify(g)); app.ev('delete OPEN.legp'); assert.doesNotMatch(adv(), /class='legend mu'/);
-  app.ev('OPEN.legp=true'); const h = adv(); assert.match(h, /class='legend mu'>Mete reg. = mete con passaggi registrati/); app.ev('delete OPEN.legp');
-  // il tasto segue la tabella dei passaggi per giocatore (non sta in fondo dopo le analisi) e compare una volta sola
-  const iT = h.indexOf('Avanzate · passaggi per giocatore'), iL = h.indexOf("data-v='legp'");
-  assert.ok(iT > 0 && iL > iT, 'legenda dopo la tabella'); assert.equal(h.split("data-v='legp'").length, 2);
-  assert.ok(h.indexOf('</table>', iT) < iL, 'subito dopo la tabella'); assert.doesNotMatch(html('trkStatsHtml', g), /data-v='legp'/);
+test('legenda: si apre e si chiude con il tasto di sempre, sotto la tabella, e spiega solo le colonne che si vedono', APP_ONLY, () => {
+  const g = mkG('g1', G1.points); load([g]); app.sb.__g = JSON.parse(JSON.stringify(g)); app.ev("UI.TB='c';delete OPEN.leg"); const adv = () => app.ev('ptable(__g,true,false)');
+  assert.doesNotMatch(adv(), /class='legend mu'/);
+  app.ev('OPEN.leg=true'); const h = adv(); app.ev("delete OPEN.leg;UI.TB='p'"); assert.match(h, /class='legend mu'>[^<]*Mete reg\. = mete con passaggi registrati/); assert.doesNotMatch(h, /Huck =|Uso =/);
+  assert.equal(h.split("data-v='leg'").length, 2); assert.ok(h.indexOf('</table>') < h.indexOf("data-v='leg'"), 'subito dopo la tabella');
 });
-
 
 test('fasce adattive dei passaggi per possesso: quartili dei possessi registrati; poche partite o tutti uguali = nessuna fascia', () => {
   const mk = list => list.map((n, i) => [n, i % 3 === 0 ? 1 : 0]);
@@ -260,7 +255,7 @@ test('fasce adattive dei passaggi per possesso: quartili dei possessi registrati
 
 test('scheda per giocatore: ogni colonna si può usare per riordinare; senza dato va sempre in fondo', APP_ONLY, () => {
   const g = mkG('g1', G1.points); load([g]);
-  const order = k => { app.ev(`UI.SORTP=${JSON.stringify(k)}`); const h = html('trkPlayersSection', g); return [...h.matchAll(/data-a='pl' data-v='(\w)'>/g)].map(m => m[1]); };
+  const order = k => { app.ev(`UI.SORTP=${JSON.stringify(k)}`); const h = tab(g); return [...h.matchAll(/data-a='pl' data-v='(\w)'>/g)].map(m => m[1]); };
   const base = order({ k: null, d: -1 });
   assert.equal(base[0], 'a');                                                                    // di base per tocchi
   const rd = order({ k: 'rd', d: -1 }); assert.equal(rd[0], 'c');                                // più drop: c
@@ -268,8 +263,8 @@ test('scheda per giocatore: ogni colonna si può usare per riordinare; senza dat
   assert.equal(adv.length, advUp.length); assert.equal(adv[adv.length - 1], advUp[advUp.length - 1]);   // chi non ha il dato resta ultimo in entrambi i versi
   assert.deepEqual(adv.slice(0, 3).sort(), advUp.slice(0, 3).sort());                            // chi ha il dato sta sempre davanti, qualunque sia il verso
   assert.equal(order({ k: 'name', d: 1 })[0], 'a'); assert.equal(order({ k: 'name', d: -1 })[0], base.slice().sort().pop());   // per nome, in entrambi i versi
-  const h = html('trkPlayersSection', g); assert.match(h, /<th class='thc'><button class='stx tdb' data-a='sort' data-v='p:tc' title='Ricezioni più riprese del disco' aria-label='Tocchi: Ricezioni più riprese del disco'>Tocchi/); assert.doesNotMatch(h, /<th class='thc' aria-sort[^>]*><button[^>]*p:tc/);   // solo la colonna ordinata dichiara aria-sort
-  app.ev('UI.SORTP={k:"tc",d:-1}'); assert.match(html('trkPlayersSection', g), /<th class='thc sorted' aria-sort='descending'><button class='stx tdb' data-a='sort' data-v='p:tc' title='Ricezioni più riprese del disco' aria-label='Tocchi: Ricezioni più riprese del disco'>Tocchi ▼<\/button>/);
+  const h = tab(g); assert.match(h, /<th class='thc'><button class='stx tdb' data-a='sort' data-v='p:tc' title='Ricezioni più riprese del disco' aria-label='Tocchi: Ricezioni più riprese del disco'>Tocchi/); assert.doesNotMatch(h, /<th class='thc' aria-sort[^>]*><button[^>]*p:tc/);   // solo la colonna ordinata dichiara aria-sort
+  app.ev('UI.SORTP={k:"tc",d:-1}'); assert.match(tab(g), /<th class='thc sorted' aria-sort='descending'><button class='stx tdb' data-a='sort' data-v='p:tc' title='Ricezioni più riprese del disco' aria-label='Tocchi: Ricezioni più riprese del disco'>Tocchi ▼<\/button>/);
   app.ev('UI.SORTP={k:null,d:-1}');
 });
 
@@ -277,13 +272,12 @@ test('tipo di lancio nelle statistiche: solo Backhand, Forehand e «Altri» (ham
   const y = (e, t) => Object.assign(e, t ? { y: t } : {});
   const g = mkG('g1', [pt('O', [y(ps('a', 'b', [100, 500, 300, 500]), 'bh'), y(ps(null, 'c', [400, 500]), 'bh'), y(ps(null, 'd', [500, 500]), 'fh'), y(ps(null, 'e', [600, 500]), 'ha'), y(ps(null, 'a', [650, 500]), 'sc'), y(ps(null, 'b', [700, 500]), 'bl'), y(ps(null, 'c', [720, 500]), 'ot'), ps(null, 'd', [730, 500]), E.goal('e', 'd', 'n')])]); load([g]);
   const h = html('trkStatsHtml', g);
-  assert.match(h, /<b>Tipo di lancio<\/b>/);
-  assert.match(h, /Backhand<\/td><td><b>100%<\/b><\/td><td class="mu">2 su 2 lanci/); assert.match(h, /Forehand<\/td><td><b>100%<\/b><\/td><td class="mu">1 su 1 lanci/);
-  assert.match(h, /Altri <small>\(hammer, scoober, blade, altro\)<\/small><\/td><td><b>100%<\/b><\/td><td class="mu">4 su 4 lanci/);   // ha + sc + bl + ot
-  assert.doesNotMatch(h, /Hammer<|Scoober<|Blade</);
-  assert.match(h, /Solo i lanci con il tipo indicato \(7 su \d+\)/);                                                               // 7 con tipo sul totale dei lanci
+  const riga = (l, n) => new RegExp(`${l}</span><span class="brv"><b>100%</b> <small>${n} su ${n}</small>`);
+  assert.match(h, /<b>Lanci completati, per tipo<\/b>/); assert.match(h, riga('Backhand', 2)); assert.match(h, riga('Forehand', 1));
+  assert.match(h, riga('Altri <small>\\(hammer, scoober, blade, altro\\)</small>', 4));                        // ha + sc + bl + ot
+  assert.doesNotMatch(h, /Hammer<|Scoober<|Blade</); assert.match(h, /Tipo indicato in 7 lanci su \d+/);         // 7 con tipo sul totale dei lanci
   const none = mkG('g2', [pt('O', [ps('a', 'b', [100, 500, 300, 500]), E.goal('c', 'b', 'n')])]); load([none]);
-  assert.doesNotMatch(html('trkStatsHtml', none), /Tipo di lancio/);                                                                      // nessun tipo registrato: la scheda non compare
+  assert.doesNotMatch(html('trkStatsHtml', none), /per tipo/);                                                                      // nessun tipo registrato: la scheda non compare
 });
 
 // Assist secondario: il passaggio completato subito prima dell'assist, nello stesso possesso. Meta 1 di G1: a→b, b→c, c→d, d→a, assist a→e → l'assist secondario è di d (d→a).

@@ -51,3 +51,14 @@ All'avvio l'app chiedeva al servizio notifiche di iOS, sul filo principale, di t
 ## Revisione rigorosa (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
 Corretti nell'app: legenda «Hold/Break» con i colori, testi a capo, mappe di calore nel riassunto, sezione scelta sempre visibile nelle righe che scorrono, aree di tocco da 44 punti, file illeggibile che ferma l'avvio (`UnreadableFile`), conto del timeout che si chiude con «Annulla» o alla ripresa, copie automatiche più leggere con archivi grandi. Dettagli in `docs/REGISTRO-PASSI.md`.
 Poi: nei fogli larghi dell'iPad i nomi stanno su tre colonne (così «Annulla» si vede senza scorrere); un tocco sull'avviso in alto lo chiude; «Annulla» corretto dopo una meta scartata con un timeout. «Nuova partita» e «Apri la partita in corso» (Siri, Spotlight, tasto Azione) ora funzionano da qualunque schermata: prima, durante una partita, il primo tornava solo all'elenco (il secondo comando veniva preso per un doppio tocco), e con una scheda giocatore o il modulo «Nuova partita» aperti non si arrivava. Ora decide il motore (`shortcut` in `bridge.js`). Se si rinomina la partita in corso, il nome cambia anche sul blocco schermo (prima restava quello vecchio).
+
+## Presentazione dei dati (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
+- Stessa disposizione del sito su quattro livelli (`docs/PRESENTAZIONE-DATI.md`). Il motore consegna blocchi nuovi: barra divisa (`split`), barre ordinate (`bars`), conto del plus/minus (`equation`), mete che si aprono; li disegnano `BlocksView.swift` e `BlockParts.swift` con i colori di `Palette.bar`.
+- «Completa» è un foglio nativo: un tocco per il tipo, uno per il dove, e passa da solo al turnover seguente.
+- Le tabelle dei giocatori stanno nello schermo in verticale: le colonne si scelgono a gruppi e, se serve, si avvicinano (`values(gap:)` in `BlockParts.swift`). Viste sulle foto: prima `+/−` restava fuori.
+- Il testo in grassetto con un colore suo lo tiene (`runsText`): in un `Text` di SwiftUI vince il primo colore applicato, e quello del grassetto copriva gli altri (legenda dell'andamento bianca).
+
+## Pulsanti, formati e velocità (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
+- Corretto: «Ricostruzione della meta» non si apriva se un passo non aveva l'orario. I «−/+» della partita dal vivo si spengono al limite, come sul sito.
+- `giro.test.mjs`: percorsi a caso che confrontano ogni comando dell'app con il sito, provano «Annulla»/«Ripristina» e la riapertura dell'app.
+- Motore più veloce nelle statistiche (calcoli ripetuti una volta sola per schermata). Misurato in Node senza JIT, **non** su un iPhone vero.

@@ -17,12 +17,11 @@ body{padding-left:max(var(--mx),calc(8px + env(safe-area-inset-left,0px)));paddi
 .h2e .edmb{right:calc(0px - var(--sp-1))}
 .grid,.row{gap:var(--sp-2)}
 .recaps{gap:var(--sp-2)}.chips{gap:var(--sp-2) var(--sp-2);margin-top:var(--sp-2)}
-.lnr .mini{gap:var(--sp-2)}.grid>button.ptile{gap:var(--sp-2)}
+.grid>button.ptile{gap:var(--sp-2)}
 .pr .prc{gap:var(--sp-2)}
 .lb{display:block;margin:var(--sp-4) 0 6px;font-size:var(--fs-body);font-weight:700}.lb.lb0{margin-top:var(--sp-1)}
 .lbm{margin:var(--sp-3) 0 6px}
 /* contrasti e colori di sistema */
-.advh{color:var(--adv)!important}
 button[data-a=pull]{background:var(--pl);border-color:var(--pl);color:#fff}
 .ldot{background:var(--live)}
 svg.chart{width:100%;height:auto;color:var(--tx)}

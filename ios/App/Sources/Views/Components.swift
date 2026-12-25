@@ -46,8 +46,9 @@ private func meaning(of symbol: String) -> Color? {
 func runsText(_ runs: [TextRun], size: CGFloat) -> Text {
     runs.reduce(Text(verbatim: "")) { out, run in
         var piece = iconText(run.s)
-        if run.b == true { piece = piece.font(.jakarta(size, .bold)).foregroundColor(Palette.tx) }
-        if let color = Tone.color(run.c) { piece = piece.foregroundColor(color) }
+        if run.b == true { piece = piece.font(.jakarta(size, .bold)) }
+        // un colore solo per pezzo: in un Text vince il primo che si applica, quindi quello del grassetto coprirebbe quello con un significato
+        if let color = Tone.color(run.c) ?? (run.b == true ? Palette.tx : nil) { piece = piece.foregroundColor(color) }
         return out + piece
     }
 }
@@ -101,7 +102,6 @@ extension View {
 /// Un'azione del motore come tasto, con l'aspetto che si vuole. Un tasto «spento» resta toccabile: spiega perché, come nella PWA.
 struct ItemButton<Label: View>: View {
     @EnvironmentObject private var model: AppModel
-    @Environment(\.jump) private var jump
     let item: ActionItem
     var dimmed = 0.42
     @ViewBuilder let label: Label
@@ -109,7 +109,6 @@ struct ItemButton<Label: View>: View {
     var body: some View {
         Button(role: item.destructive == true ? .destructive : nil) {
             model.tap(item)
-            if item.a == "go", let target = item.v { jump(target) }
         } label: {
             label.touchArea()
         }
@@ -300,7 +299,7 @@ struct SegmentedBar: View {
                         }
                     }
                     .foregroundColor(item.isOn ? Palette.selInk : Palette.tx)
-                    .padding(.horizontal, fits ? 14 : 8)
+                    .padding(.horizontal, fits ? 14 : items.count > 3 ? 4 : 8)   // con quattro voci lo spazio serve alle parole
                     .frame(maxWidth: fits ? nil : .infinity, minHeight: (item.detail == nil ? height : height + 10) - 6)
                     .background {
                         if item.isOn {
@@ -374,6 +373,8 @@ struct StepperRow: View {
 
 /// Una riga che scorre di lato e lo fa vedere: finché a destra c'è altro, il bordo sfuma e compare una freccia.
 struct SideScroll<Content: View>: View {
+    /// in una tabella la freccia coprirebbe un numero: lì basta la sfumatura
+    var arrow = true
     @State private var content: CGRect = .zero
     @State private var width: CGFloat = 0
     @ViewBuilder let row: () -> Content
@@ -396,7 +397,7 @@ struct SideScroll<Content: View>: View {
             }
         }
         .overlay(alignment: .trailing) {
-            if more {
+            if more && arrow {
                 Image(systemName: "chevron.right").font(.system(size: 12, weight: .heavy)).foregroundColor(Palette.ac)
                     .frame(width: 24, height: 24).background(Palette.fill, in: Circle())
                     .padding(.trailing, 2)

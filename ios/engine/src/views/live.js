@@ -2,18 +2,18 @@
    (chi può fare cosa, perché un tasto è spento, quali giocatori mostrare). Il test di contratto confronta le azioni. */
 import { S, UI } from '../../../../app/js/00a-stato.js';
 import { G, byNum, nm, np, sc, locked, poss, evs, typ, fmt, dur, allPts, KL } from '../../../../app/js/05-helper-partita.js';
-import { canUndo, endWhy, score, selType } from '../../../../app/js/06-regole-partita.js';
+import { canUndo, endWhy, halfAt, score, selType } from '../../../../app/js/06-regole-partita.js';
 import { issues } from '../../../../app/js/36-regole-modifica.js';
 import { needN, isMx, lineState, genFull, mixCard, mixLine, startWhy } from '../../../../app/js/24-regole-mixed.js';
 import { pointLine, lastLineOf } from '../../../../app/js/16-aggregati-linee.js';
 import { fresh, lineGroups, lineGuide, nowHint, objInfo, quickNums } from '../../../../app/js/28-vista-linea.js';
 import { canSaveLine, linesFor } from '../../../../app/js/28a-linee-salvate.js';
-import { tmcNow } from '../../../../app/js/28b-conto-timeout.js';
+import { TMC_MAX, TMC_MIN, tmcNow } from '../../../../app/js/28b-conto-timeout.js';
 import { OPEN } from '../../../../app/js/26-filtri.js';
 import { goalShort, undoShort, evText, tOf } from '../../../../app/js/08-vista-home.js';
 import { recapSection } from '../../../../app/js/25-vista-recap.js';
 import { tmName } from '../../../../app/js/03-stato-dati.js';
-import { fmtLabel } from '../../../../app/js/01a-formati.js';
+import { FMT_LIM, fmtLabel, TMO_MAX } from '../../../../app/js/01a-formati.js';
 import { trkMode } from '../../../../app/js/27a-avanzata-modello.js';
 import { trkLive } from '../../../../app/js/05a-avanzata-stato.js';
 import { cnt } from '../../../../app/js/39-gestori-input.js';
@@ -24,6 +24,8 @@ import { blocksOf } from './document.js';
 const plain = html => parseHtml(html).textContent.replace(/\s+/g, ' ').trim();
 const btn = (label, a, extra) => Object.assign({ label, a }, extra || {});
 const gated = (label, a, why, extra) => btn(label, a, Object.assign(why ? { off: true, why } : {}, extra || {}));
+/* «−» e «+» di un numero, spenti al minimo e al massimo come sul sito (stepBtns in app/js/01-util.js) */
+const stepKeys = (label, a, cur, lo, hi, less = 'meno', more = 'più') => ({ less: btn(label + ': ' + less, a, Object.assign({ v: '-' }, cur <= lo ? { off: true } : {})), more: btn(label + ': ' + more, a, Object.assign({ v: '+' }, cur >= hi ? { off: true } : {})) });
 const POINT_EVENTS = ['pull', 'to', 'opp', 'def', 'inj'];
 
 function sections(g, st) {
@@ -37,13 +39,12 @@ function quick(g) { const q = quickNums(g); return q && { summary: q.sum, open: 
 /* il conto dopo un timeout: gli estremi in millisecondi; il tempo lo fa scorrere iOS */
 function countdown(g) {
   const c = tmcNow(g); if (!c) return null;
-  const say = 'Durata del timeout: ', now = ' (ora ' + fmt(c.len * 1000) + ')';
-  return { label: c.who, start: c.start, end: c.end, less: btn(say + 'meno 15 secondi' + now, 'tmcd', { v: '-' }), more: btn(say + 'più 15 secondi' + now, 'tmcd', { v: '+' }), close: btn('Chiudi il conto alla rovescia', 'tmcx') };
+  return { label: c.who, start: c.start, end: c.end, ...stepKeys('Durata del timeout, ora ' + fmt(c.len * 1000), 'tmcd', c.len, TMC_MIN, TMC_MAX, 'meno 15 secondi', 'più 15 secondi'), close: btn('Chiudi il conto alla rovescia', 'tmcx') };
 }
 function target(g) {
-  const o = objInfo(g), step = (label, a) => ({ label, less: btn(label + ': meno', a, { v: '-' }), more: btn(label + ': più', a, { v: '+' }) });
+  const o = objInfo(g), step = (label, value, cur, a) => ({ label: label + ' · ' + value, ...stepKeys(label, a, cur, o.next, FMT_LIM.cap[1]) });
   return { summary: o.sum, open: !!OPEN.ob, toggle: btn('Punteggio a cui si gioca', 'open', { v: 'ob' }),
-    steps: !OPEN.ob ? [] : [step('Si gioca a · ' + o.cap, 'gtcap')].concat(o.canHalf ? [step(o.half ? 'Half a · ' + o.half : 'Half: non previsto', 'ghcap')] : []),
+    steps: !OPEN.ob ? [] : [step('Si gioca a', o.cap, o.cap, 'gtcap')].concat(o.canHalf ? [step(o.half ? 'Half a' : 'Half', o.half || 'non previsto', halfAt(g), 'ghcap')] : []),
     caps: !OPEN.ob ? [] : (o.tc ? [gated('Time cap: a ' + o.next, 'gtcap', o.why, { v: 't' })] : []).concat(o.hc ? [gated('Half cap: a ' + o.next, 'ghcap', o.why, { v: 't' })] : []),
     note: 'Il time cap porta l’obiettivo al punteggio più alto + 1. Se il tuo torneo usa un’altra regola, correggilo con − e +.' };
 }
@@ -119,7 +120,7 @@ export function live() {
       buttons: [btn('Timeout noi ' + tos('us') + '/' + g.tmax, 'tmo', { v: 'us' }), btn('Timeout loro ' + tos('them') + '/' + g.tmax, 'tmo', { v: 'them' })],
       taken: g.tos.map(x => (x.team === 'us' ? 'noi' : 'loro') + ' (meta ' + (x.pt + 1) + ')'), undo: g.tos.length ? btn('Togli ultimo', 'tmundo') : null,
       countdown: countdown(g),
-      limit: { label: 'Timeout per squadra · ' + g.tmax, less: btn('Timeout per squadra: meno', 'gtmax', { v: '-' }), more: btn('Timeout per squadra: più', 'gtmax', { v: '+' }) }
+      limit: { label: 'Timeout per squadra · ' + g.tmax, ...stepKeys('Timeout per squadra', 'gtmax', g.tmax, 0, TMO_MAX) }
     },
     undo: g.tend || !canUndo(g) ? null : btn(undo ? 'Annulla · ' + undo : 'Annulla', 'undo'),
     quick: g.tend ? null : quick(g), target: g.tend ? null : target(g),

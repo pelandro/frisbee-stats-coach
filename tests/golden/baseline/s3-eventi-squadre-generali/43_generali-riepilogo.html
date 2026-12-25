@@ -1,10 +1,11 @@
 [app]
 <div class="lt">Generali</div>
 <div class="vbar">
-<div class="segc" role="tablist" aria-label="Livello di dettaglio">
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
 <button data-a="lv" data-v="r" role="tab" aria-selected="true" class="on">Riepilogo</button>
 <button data-a="lv" data-v="a" role="tab" aria-selected="false" class="">Analisi</button>
-<button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="false" class="">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Storico</button>
 </div>
 </div>
 <span id="lvtop">
@@ -31,46 +32,85 @@
 </svg>5:25:19</span>
 </div>
 </div>
-<div class="card brv">
-<b>In breve</b>
-<div class="brl">In difesa: 28 break in 54 mete.</div>
-<div class="brl">In attacco: 30 hold in 40 mete, 15 senza turnover.</div>
-<div class="brl">38 turnover su 64 sono errori di lancio.</div>
-</div>
-<div class="rsg">
-<section class="rsq">
-<h2 id="rsa">Come abbiamo attaccato?</h2>
+<h2 id="orig">Come nascono le mete</h2>
 <div class="card">
-<div class="kts">
-<div class="kt">
-<div class="kl">Hold</div>
-<div class="kv">
-<b>75%</b>
+<div class="orh">
+<b>28 break fatti, 10 subiti</b>
+<span class="mu">saldo +18</span>
 </div>
-<div class="ks">30 su 40</div>
+<div class="spg">
+<div class="spl">
+<div class="sph">
+<b class="spt">In attacco</b>
+<span class="spv">
+<b>75%</b> <small>hold · 30 su 40</small>
+</span>
 </div>
-<div class="kt">
-<div class="kl">Clean hold</div>
-<div class="kv">
-<b>50%</b>
+  <div class="spb" role="img" aria-label="In attacco: Hold senza turnover 15, Hold dopo un turnover 15, Break subiti 10, su 40 mete">
+<i class="sg-g" style="flex:15">
+</i>
+<i class="sg-h" style="flex:15">
+</i>
+<i class="sg-l" style="flex:10">
+</i>
 </div>
-<div class="ks">15 su 30</div>
+  <div class="spk">
+<div class="spr">
+<i class="sg-g">
+</i>
+<span>Hold senza turnover</span>
+<b>15</b>
 </div>
-<div class="kt">
-<div class="kl">Efficienza offensiva</div>
-<div class="kv">
-<b>48%</b>
+<div class="spr">
+<i class="sg-h">
+</i>
+<span>Hold dopo un turnover</span>
+<b>15</b>
 </div>
-<div class="ks">58 su 122</div>
+<div class="spr">
+<i class="sg-l">
+</i>
+<span>Break subiti</span>
+<b>10</b>
 </div>
 </div>
-<div class="mu fs12 mt8">40 mete in attacco · 122 possessi nostri, 58 chiusi in goal.</div>
-<div class="lgr">
-<button class="lgb" data-a="open" data-v="rsA" aria-expanded="false">Contro uomo e contro zona<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
+</div>
+<div class="spl">
+<div class="sph">
+<b class="spt">In difesa</b>
+<span class="spv">
+<b>52%</b> <small>break · 28 su 54</small>
+</span>
+</div>
+  <div class="spb" role="img" aria-label="In difesa: Break fatti 28, Disco recuperato, non segnato 7, Disco mai recuperato 19, su 54 mete">
+<i class="sg-g" style="flex:28">
+</i>
+<i class="sg-w" style="flex:7">
+</i>
+<i class="sg-n" style="flex:19">
+</i>
+</div>
+  <div class="spk">
+<div class="spr">
+<i class="sg-g">
+</i>
+<span>Break fatti</span>
+<b>28</b>
+</div>
+<div class="spr">
+<i class="sg-w">
+</i>
+<span>Disco recuperato, non segnato</span>
+<b>7</b>
+</div>
+<div class="spr">
+<i class="sg-n">
+</i>
+<span>Disco mai recuperato</span>
+<b>19</b>
+</div>
+</div>
+</div>
 </div>
 <div class="lgr">
 <button class="lgb" data-a="open" data-v="lgk" aria-expanded="false">
@@ -88,253 +128,40 @@
 </button>
 </div>
 </div>
-</section>
-<section class="rsq">
-<h2 id="rsd">Come abbiamo difeso?</h2>
-<div class="card">
-<div class="kts">
-<div class="kt">
-<div class="kl">Break</div>
-<div class="kv">
-<b>52%</b>
-</div>
-<div class="ks">28 su 54</div>
-</div>
-<div class="kt">
-<div class="kl">Break chance convertite</div>
-<div class="kv">
-<b>53%</b>
-</div>
-<div class="ks">28 su 53</div>
-</div>
-<div class="kt">
-<div class="kl">Recuperi trasformati in goal</div>
-<div class="kv">
-<b>52%</b>
-</div>
-<div class="ks">42 su 81</div>
-</div>
-</div>
-<div class="mu fs12 mt8">54 mete in difesa · 81 recuperi del disco (49 per difesa, 32 per errore avversario). Difese 49.</div>
-<div class="lgr">
-<button class="lgb" data-a="open" data-v="rsD" aria-expanded="false">A uomo e a zona<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
-<div class="lgr">
-<button class="lgb" data-a="open" data-v="lgd" aria-expanded="false">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<path d="M12 11v5.5">
-</path>
-<circle cx="12" cy="7.8" r=".6" fill="currentColor">
-</circle>
-</svg>Come si leggono<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
-</div>
-</section>
-</div>
-<h2 id="rsl">Dove abbiamo perso efficienza?</h2>
-<div class="card">
-<div class="kts">
-<div class="kt">
-<div class="kl">Possessi non convertiti</div>
-<div class="kv">
-<b>64</b>
-</div>
-<div class="ks">su 122 possessi nostri</div>
-</div>
-<div class="kt">
-<div class="kl">Mete con recupero non segnate</div>
-<div class="kv">
-<b>7</b>
-</div>
-<div class="ks">su 35 mete in difesa con un recupero</div>
-</div>
-</div>
-<b style="display:block;margin:12px 0 4px">Turnover per tipo</b>
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Turnover</th>
-<th>Sul totale (64)</th>
-</tr>
-<tr>
-<td>Lancio</td>
-<td>
-<b>38</b>
-</td>
-<td>59%</td>
-</tr>
-<tr>
-<td>Intercetto</td>
-<td>
-<b>0</b>
-</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>Presa</td>
-<td>
-<b>14</b>
-</td>
-<td>22%</td>
-</tr>
-<tr>
-<td>Stall out</td>
-<td>
-<b>12</b>
-</td>
-<td>19%</td>
-</tr>
-</tbody>
-</table>
-</div>
-<b style="display:block;margin:12px 0 4px">Dove perdiamo il disco</b>
-<div class="kts k3 mt4">
-<div class="kt">
-<div class="kl">Centro campo</div>
-<div class="kv">
-<b>15</b>
-</div>
-<div class="ks">23% dei turnover</div>
-</div>
-<div class="kt">
-<div class="kl">Zona di meta</div>
-<div class="kv">
-<b>13</b>
-</div>
-<div class="ks">20% dei turnover</div>
-</div>
-<div class="kt">
-<div class="kl">Non indicato</div>
-<div class="kv">
-<b>36</b>
-</div>
-<div class="ks">56% dei turnover</div>
-</div>
-</div>
-<div class="lgr">
-<button class="lgb" data-a="open" data-v="lgl" aria-expanded="false">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<path d="M12 11v5.5">
-</path>
-<circle cx="12" cy="7.8" r=".6" fill="currentColor">
-</circle>
-</svg>Come si leggono<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
-</div>
-<h2>Cosa è cambiato</h2>
-<div class="card">
-<div class="chg ok">
-<div class="chh">
-<b>Hold</b>
-<b class="chd">▲ +26 punti · meglio</b>
-</div>
-<div class="cdv">
-<span>
-<small>6 partite prima</small>
-<b>74%</b>
-<em>28 su 38</em>
-</span>
-<i>→</i>
-<span>
-<small>Ultima partita</small>
-<b>100%</b>
-<em>2 su 2</em>
-</span>
-</div>
-</div>
-<div class="chg ko">
-<div class="chh">
-<b>Turnover per meta</b>
-<b class="chd">▲ +0,07 · peggio</b>
-</div>
-<div class="cdv">
-<span>
-<small>6 partite prima</small>
-<b>0,68</b>
-<em>61 in 90 mete</em>
-</span>
-<i>→</i>
-<span>
-<small>Ultima partita</small>
-<b>0,75</b>
-<em>3 in 4 mete</em>
-</span>
-</div>
-</div>
-<div class="chg ko">
-<div class="chh">
-<b>Break</b>
-<b class="chd">▼ −2 punti · peggio</b>
-</div>
-<div class="cdv">
-<span>
-<small>6 partite prima</small>
-<b>52%</b>
-<em>27 su 52</em>
-</span>
-<i>→</i>
-<span>
-<small>Ultima partita</small>
-<b>50%</b>
-<em>1 su 2</em>
-</span>
-</div>
-</div>
-<div class="mu fs12 mt8">6 partite prima: 90 mete · Ultima partita: 4 mete.</div>
-</div>
-<h2 id="anh">Andamento partite</h2>
+<h2 id="anh">Partita per partita</h2>
 <div class="card">
 <b>Differenza punti</b>
-<svg class="chart mt4" role="img" aria-label="Differenza punti partita per partita, dalla più vecchia. 1: +4, 2: +9, 3: meno 1, 4: +4, 5: +6, 6: meno 2, 7: +2." viewBox="0 0 328 160">
-<line x1="36" x2="316" y1="108" y2="108" stroke="currentColor" opacity=".3">
+<svg class="chart mt4" role="img" aria-label="Differenza punti partita per partita, dalla più vecchia. vs Genova +4, vs Torino +9, vs Napoli meno 1, vs Roma +4, vs Milano +6, vs Torino meno 2, vs Verona +2." viewBox="0 0 328 140">
+<line x1="36" x2="316" y1="91.63636363636364" y2="91.63636363636364" stroke="currentColor" opacity=".3">
 </line>
-<rect x="43.6" y="68" width="24.8" height="40" rx="4" fill="var(--ch-pos)">
+<rect x="44" y="58.90909090909091" width="24" height="32.727272727272734" rx="4" fill="var(--ch-pos)">
 </rect>
-<text x="56" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+4</text>
-<rect x="83.6" y="18" width="24.8" height="90" rx="4" fill="var(--ch-pos)">
+<text x="56" y="54.90909090909091" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+4</text>
+<rect x="84" y="18" width="24" height="73.63636363636364" rx="4" fill="var(--ch-pos)">
 </rect>
 <text x="96" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+9</text>
-<rect class="neg" x="123.6" y="108" width="24.8" height="10" rx="4" fill="var(--ch-neg)">
+<rect class="neg" x="124" y="91.63636363636364" width="24" height="8.181818181818173" rx="4" fill="var(--ch-neg)">
 </rect>
-<text x="136" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">−1</text>
-<rect x="163.6" y="68" width="24.8" height="40" rx="4" fill="var(--ch-pos)">
+<text x="136" y="111.81818181818181" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">−1</text>
+<rect x="164" y="58.90909090909091" width="24" height="32.727272727272734" rx="4" fill="var(--ch-pos)">
 </rect>
-<text x="176" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+4</text>
-<rect x="203.6" y="48" width="24.8" height="60" rx="4" fill="var(--ch-pos)">
+<text x="176" y="54.90909090909091" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+4</text>
+<rect x="204" y="42.54545454545455" width="24" height="49.09090909090909" rx="4" fill="var(--ch-pos)">
 </rect>
-<text x="216" y="44" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+6</text>
-<rect class="neg" x="243.6" y="108" width="24.8" height="20" rx="4" fill="var(--ch-neg)">
+<text x="216" y="38.54545454545455" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+6</text>
+<rect class="neg" x="244" y="91.63636363636364" width="24" height="16.36363636363636" rx="4" fill="var(--ch-neg)">
 </rect>
-<text x="256" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">−2</text>
-<rect x="283.6" y="88" width="24.8" height="20" rx="4" fill="var(--ch-pos)">
+<text x="256" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">−2</text>
+<rect x="284" y="75.27272727272728" width="24" height="16.36363636363636" rx="4" fill="var(--ch-pos)">
 </rect>
-<text x="296" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+2</text>
-<text x="56" y="156" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
-<text x="96" y="156" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
-<text x="136" y="156" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">3</text>
-<text x="176" y="156" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">4</text>
-<text x="216" y="156" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">5</text>
-<text x="256" y="156" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">6</text>
-<text x="296" y="156" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">7</text>
+<text x="296" y="71.27272727272728" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+2</text>
+<text x="56" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Genova</text>
+<text x="96" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Torino</text>
+<text x="136" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Napoli</text>
+<text x="176" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Roma</text>
+<text x="216" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Milano</text>
+<text x="256" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Torino</text>
+<text x="296" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Verona</text>
 </svg>
  <div class="mt16">
 <b>Hold e Break</b> <span class="slg" style="display:inline-flex;margin:0 0 0 6px">
@@ -342,7 +169,7 @@
 <span style="--c:var(--ch-break)">Break</span>
 </span>
 </div>
-<svg class="chart mt4" role="img" aria-label="Percentuali partita per partita. 1: hold 80 per cento e break 56 per cento, 2: hold 100 per cento e break 73 per cento, 3: hold 63 per cento e break 29 per cento, 4: hold 71 per cento e break 56 per cento, 5: hold 83 per cento e break 60 per cento, 6: hold 63 per cento e break 17 per cento, 7: hold 100 per cento e break 50 per cento." viewBox="0 0 328 140">
+<svg class="chart mt4" role="img" aria-label="Percentuali partita per partita. vs Genova hold 80 per cento e break 56 per cento, vs Torino hold 100 per cento e break 73 per cento, vs Napoli hold 63 per cento e break 29 per cento, vs Roma hold 71 per cento e break 56 per cento, vs Milano hold 83 per cento e break 60 per cento, vs Torino hold 63 per cento e break 17 per cento, vs Verona hold 100 per cento e break 50 per cento." viewBox="0 0 328 140">
 <line x1="36" x2="316" y1="118" y2="118" stroke="currentColor" opacity=".13">
 </line>
 <text x="30" y="122" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">0%</text>
@@ -352,7 +179,7 @@
 <line x1="36" x2="316" y1="18" y2="18" stroke="currentColor" opacity=".13">
 </line>
 <text x="30" y="22" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">100%</text>
-<polyline points="56,38 96,18 136,55 176,47 216,35 256,55 296,18" fill="none" stroke="var(--ch-hold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="56,38 96,18 136,55 176,47 216,35 256,55 296,18" fill="none" stroke="var(--ch-hold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </polyline>
 <circle cx="56" cy="38" r="4" fill="var(--ch-hold)" stroke="var(--card)" stroke-width="2">
 </circle>
@@ -368,7 +195,7 @@
 </circle>
 <circle cx="296" cy="18" r="4" fill="var(--ch-hold)" stroke="var(--card)" stroke-width="2">
 </circle>
-<polyline points="56,62 96,45 136,89 176,62 216,58 256,101 296,68" fill="none" stroke="var(--ch-break)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="56,62 96,45 136,89 176,62 216,58 256,101 296,68" fill="none" stroke="var(--ch-break)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </polyline>
 <circle cx="56" cy="62" r="4" fill="var(--ch-break)" stroke="var(--card)" stroke-width="2">
 </circle>
@@ -384,18 +211,161 @@
 </circle>
 <circle cx="296" cy="68" r="4" fill="var(--ch-break)" stroke="var(--card)" stroke-width="2">
 </circle>
-<text x="56" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
-<text x="96" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
-<text x="136" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">3</text>
-<text x="176" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">4</text>
-<text x="216" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">5</text>
-<text x="256" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">6</text>
-<text x="296" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">7</text>
+<text x="56" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Genova</text>
+<text x="96" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Torino</text>
+<text x="136" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Napoli</text>
+<text x="176" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Roma</text>
+<text x="216" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Milano</text>
+<text x="256" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Torino</text>
+<text x="296" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Verona</text>
 </svg>
- <div class="mu fs12 mt6">Le partite in ordine cronologico. Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa.</div>
+ <div class="mu fs12 mt6">Dalla più vecchia alla più recente.</div>
 </div>
-<div class="grid g1 mt8">
-<button data-a="lv" data-v="a">Apri l’Analisi</button>
+<h2 id="turn">Turnover</h2>
+<div class="card">
+<div class="kts">
+<div class="kt">
+<div class="kl">Turnover per meta</div>
+<div class="kv">
+<b>0,68</b>
+</div>
+<div class="ks">64 in 94 mete</div>
+</div>
+</div>
+<div class="mt12">
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">Errore di lancio</span>
+<span class="brv">
+<b>38</b> <small>59%</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-w" style="width:59.4%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">Errore di presa</span>
+<span class="brv">
+<b>14</b> <small>22%</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-w" style="width:21.9%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">Stall out</span>
+<span class="brv">
+<b>12</b> <small>19%</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-w" style="width:18.8%">
+</i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<h2 id="lead">I migliori</h2>
+<div class="card list ldl">
+<button class="li" data-a="pl" data-v="p6">
+<span class="lic">
+<b>#6 Fabio</b>
+<span class="mu">Goal</span>
+</span>
+<span class="lir">
+<b>10</b>
+</span>
+</button>
+<button class="li" data-a="pl" data-v="p2">
+<span class="lic">
+<b>#2 Bruno</b>
+<span class="mu">Assist</span>
+</span>
+<span class="lir">
+<b>10</b>
+</span>
+</button>
+<button class="li" data-a="ldr" data-v="df">
+<span class="lic">
+<b>#2 Bruno, #4 Dario R.</b>
+<span class="mu">Difese</span>
+</span>
+<span class="lir">
+<b>9</b>
+</span>
+</button>
+<button class="li" data-a="pl" data-v="p2">
+<span class="lic">
+<b>#2 Bruno</b>
+<span class="mu">Plus/minus (goal + assist + difese − turnover)</span>
+</span>
+<span class="lir">
+<b>+18</b>
+</span>
+</button>
+</div>
+<h2 id="peri">Ultima partita e quelle prima</h2>
+<div class="card">
+<div class="mu mb6">vs Verona</div>
+<div class="wrap">
+<table class="cmp">
+<tbody>
+<tr>
+<th>
+</th>
+<th>6 partite prima</th>
+<th>Ultima partita</th>
+</tr>
+<tr>
+<td>Hold</td>
+<td>74%<small class="cvs">28 su 38</small>
+</td>
+<td>100%<small class="cvs">2 su 2</small>
+</td>
+</tr>
+<tr>
+<td>Break</td>
+<td>52%<small class="cvs">27 su 52</small>
+</td>
+<td>50%<small class="cvs">1 su 2</small>
+</td>
+</tr>
+<tr>
+<td>Turnover per meta</td>
+<td>0,68<small class="cvs">61 in 90 mete</small>
+</td>
+<td>0,75<small class="cvs">3 in 4 mete</small>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mu fs12 mt6">Il migliore è in verde solo con almeno 5 casi per parte.</div>
+</div>
+<h2 id="exh">Esporta</h2>
+<div class="card">
+<button class="big pri" data-a="pdf" data-v="all">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Scarica PDF</button>
+<div class="row mt8">
+<button data-a="rep" data-v="all">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z">
+</path>
+<circle cx="12" cy="12" r="3">
+</circle>
+</svg>Anteprima e copia</button>
+</div>
 </div>
 [tabs]
 <div class="tb">

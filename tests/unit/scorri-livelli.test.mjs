@@ -20,9 +20,9 @@ test('direzione: solo gesti chiaramente orizzontali, abbastanza lunghi e veloci'
 });
 test('livello successivo e precedente: niente giro ai due estremi', () => {
   assert.equal(app.ev("lvNext('r',1)"), 'a');
-  assert.equal(app.ev("lvNext('a',1)"), 'd');
-  assert.equal(app.ev("lvNext('d',1)"), null, 'Dettagli è l’ultimo');
-  assert.equal(app.ev("lvNext('d',-1)"), 'a');
+  assert.equal(app.ev("lvNext('a',1)"), 'g'); assert.equal(app.ev("lvNext('g',1)"), 'm');
+  assert.equal(app.ev("lvNext('m',1)"), null, 'Mete / Storico è l’ultimo');
+  assert.equal(app.ev("lvNext('m',-1)"), 'g'); assert.equal(app.ev("lvNext('g',-1)"), 'a');
   assert.equal(app.ev("lvNext('r',-1)"), null, 'Riepilogo è il primo');
   assert.equal(app.ev("lvNext('x',1)"), 'r', 'livello sconosciuto: si riparte dal primo');
 });

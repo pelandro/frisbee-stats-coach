@@ -2,6 +2,7 @@
    Le funzioni che costruiscono l'HTML vengono chiamate comunque (e il risultato buttato): alcune sistemano valori mancanti mentre
    disegnano, e l'app iOS deve partire dagli stessi identici dati della PWA. L'ordine segue render() di 32-render.js. */
 import { S, UI, SYS } from '../../../../app/js/00a-stato.js';
+import { perDisegno } from '../../../../app/js/01-util.js';
 import { G } from '../../../../app/js/05-helper-partita.js';
 import { cfmOk, cfmHtml, pickerHtml } from '../../../../app/js/15-conferme-selettori.js';
 import { fixP } from '../../../../app/js/29-regole-varie.js';
@@ -21,7 +22,8 @@ import { toast } from './avvisi.js';
 import { emit } from '../env.js';
 
 /* con `strict` un errore nella costruzione della schermata viene segnalato al nativo (nella PWA comparirebbe in console) */
-export function screenHtml(withReport = true) {
+export const screenHtml = (withReport = true) => perDisegno(() => buildHtml(withReport));
+function buildHtml(withReport) {
   const g = S.gid ? G() : null;
   let h = UI.PLY ? playerHtml() : S.nf ? newHtml() : g ? (hdr(g) + (UI.ED !== null ? editHtml(g) : S.tab === 'stats' ? statsHtml(g) : gameHtml(g))) : S.tab === 'team' ? teamHtml() : S.tab === 'set' ? lookCard() + saveCard() : S.tab === 'all' ? allHtml() : homeX();
   if (!(g && !UI.PLY && !S.nf)) h = svAlerts(false) + h;
@@ -36,7 +38,7 @@ export function render() {
   fixP(g);
   try { screenHtml(); } catch (e) { emit('error', { message: 'schermata: ' + (e && e.message) }); }
   UI.PENDR = false; UI.NAVY = null; UI.NAVSM = false; UI.NAV = null; UI.XPD = null; UI.LVDIR = 0; UI.SELFX = false; UI.ENTNEW = false; UI.OPA = null;
-  UI.ADVGO = false; UI.BASEGO = false; UI.MOREGO = null;
+  UI.MOREGO = null;
   if (UI.ENDFX) { UI.ENDFX = false; emit('haptic', { kind: 'success' }); }
   if (g) void score(g);
   emit('changed', {});

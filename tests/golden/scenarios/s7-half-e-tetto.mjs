@@ -27,7 +27,7 @@ export default {
     await h.act('start'); await h.snap('start-bloccato-dal-tetto');
     await h.act('undo'); await h.snap('annulla-oltre-il-tetto'); await h.act('goal'); await h.act('pick', A); await h.act('pick', B);
     await h.act('endg'); await h.tick(320); await h.act('cfmgo'); await h.snap('partita-finita');
-    await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('open', 'filt'); await h.act('per', 'h1'); await h.snap('stat-1-half'); await h.act('per', 'h2'); await h.snap('stat-2-half'); await h.act('per', 'all');
+    await h.act('tab', 'stats'); await h.act('lv', 'm'); await h.act('open', 'filt'); await h.act('per', 'h1'); await h.snap('stat-1-half'); await h.act('per', 'h2'); await h.snap('stat-2-half'); await h.act('per', 'all');
 
     // seconda partita: l'half scatta quando SIAMO NOI ad arrivare a 3 (partenza in difesa)
     await h.act('back'); await h.act('opg', gid(2));

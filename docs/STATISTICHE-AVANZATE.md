@@ -142,6 +142,7 @@ Dentro la end zone che attacchiamo **non si passa**: chi riceve lì ha segnato (
 - un `ps` che arriva, o un lancio che parte, dentro la end zone che attacchiamo è segnalato come incoerente nei controlli di «Modifica meta».
 
 ## Riepilogo in tre domande (revisione P2)
+> Dal 25 dicembre 2026 la disposizione è quella di [`PRESENTAZIONE-DATI.md`](PRESENTAZIONE-DATI.md) (quattro livelli). Le formule qui sotto restano valide; che cosa è cambiato è in fondo, in «Nuova disposizione».
 Il Riepilogo (partita, evento, Generali) è organizzato in tre domande. Nessuna formula esistente è cambiata; le definizioni nuove sono in fondo. Tutto si calcola anche in registrazione semplice (le mete concluse bastano) e sui dati storici.
 
 | Domanda | Numero | Formula | Note |
@@ -178,3 +179,13 @@ Il Riepilogo (partita, evento, Generali) è organizzato in tre domande. Nessuna 
 - **Heat map:** la barra delle zone dice «Difendiamo / Centro / **Segniamo**» (era «Attacchiamo»; è la end zone che attacchiamo, cioè dove segniamo). **Assist**: frecce dalla partenza dell'assist a dove segna chi riceve (niente zone né puntini; senza filtro riusciti/non riusciti: gli assist sono sempre riusciti). **Turnover**: se c'è almeno una freccia (partenza → dove è finito il disco) si vedono solo frecce, con il pallino arancione dove il disco è finito per drop e intercetti e un pallino arancione senza freccia dove si conosce solo l'arrivo; senza nessuna freccia restano le zone. L'**errore di lancio** è la freccia arancione (verificato con un test su dati con errori di lancio, drop e intercetti). **Efficienza**: quattro fasce, sul numero mostrato: sotto il 60 %, 60–79 %, 80–89 %, **90–100 %**.
 - **Riepilogo:** «Dove perdiamo il disco» (centro campo / in meta / non indicato, con la quota sui turnover) è sempre visibile.
 - **Efficienza di un singolo giocatore:** ogni zona con almeno **1 lancio** mostra la percentuale e colore, con scritto sotto quanti lanci sono («2 lanci»): un giocatore ha pochi lanci, quindi con 1–3 la percentuale dice poco (la legenda lo ricorda). Per la squadra la soglia resta 4 lanci per zona (sotto, solo il numero).
+
+## Nuova disposizione (25 dicembre 2026)
+Nessun dato salvato e nessuna formula di base è cambiata. Cambiano dove si leggono i numeri e, in tre casi, il denominatore mostrato.
+
+- **Mete divise per esito** (`scoreParts` in `07-statistiche.js`, solo mete concluse). In attacco: hold senza turnover + hold dopo un turnover + break subiti = mete partite in attacco. In difesa: break fatti + disco recuperato ma non segnato + disco mai recuperato = mete partite in difesa. «Recuperato» = almeno una difesa nostra o un errore loro in quella meta.
+- **Hold senza turnover** (o *clean hold*) è sempre sulle **mete partite in attacco**, anche nel PDF e nel testo. Prima in alcuni punti era sugli hold, in altri sulle mete: due percentuali diverse con lo stesso nome. La quota sugli hold resta scritta accanto, in Analisi → Attacco.
+- **Frequenze dei giocatori: ogni 10 mete giocate** («1,2» invece di «0,12 a meta»), in tabella, scheda, confronto e PDF. I file CSV e JSON non cambiano: hanno i conteggi e le frequenze per meta di prima.
+- **Tipi e posizione dei turnover:** le percentuali contano solo i turnover con quel dato; sotto c'è scritto quanti ne mancano.
+- **Media delle altre partite:** stesse squadra e categoria, partite finite e non escluse, stessi filtri, almeno due partite e almeno 5 casi.
+- **«Possessi non convertiti»** e **«Mete con recupero non segnate»** non hanno più un riquadro loro: il primo è il complemento dell'efficienza offensiva, il secondo è la parte ambra della barra della difesa.

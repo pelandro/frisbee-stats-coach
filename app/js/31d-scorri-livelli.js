@@ -1,6 +1,6 @@
 import {S,UI} from './00a-stato.js';
-import {LV_NAMES} from './27h-statistiche-livelli.js';
-/* ---- Statistiche: uno scorrimento orizzontale del dito cambia livello (Riepilogo ↔ Analisi ↔ Dettagli) ----
+import {curLv, LV_NAMES} from './27h-statistiche-livelli.js';
+/* ---- Statistiche: uno scorrimento orizzontale del dito cambia livello (Riepilogo ↔ Analisi ↔ Giocatori ↔ Mete) ----
    Serve a usare l'app con una mano: la barra dei livelli sta in alto, il pollice no. Il gesto fa lo stesso di un tocco sul livello
    (click sul bottone, così scorrimento e posizione restano quelli di sempre) e parte solo se è chiaramente orizzontale e veloce;
    non parte da: bordi dello schermo (gesto «indietro» di iOS), campi di testo, grafici, tabelle e liste che scorrono di lato, fogli aperti. */
@@ -21,5 +21,5 @@ export function init31d(){
  document.addEventListener('touchcancel',()=>{SWD=null},{passive:true});
  document.addEventListener('touchend',e=>{const g=SWD;SWD=null;if(!g||!e.changedTouches.length)return;
   const t=e.changedTouches[0],d=swipeDir(t.clientX-g.x,t.clientY-g.y,performance.now()-g.t);if(!d||UI.MENU)return;
-  const k=lvNext(UI.LV||'r',d),b=k&&document.querySelector(`#app .vbar [data-a=lv][data-v=${k}]`);if(b)b.click()},{passive:true});
+  const k=lvNext(curLv(),d),b=k&&document.querySelector(`#app .vbar [data-a=lv][data-v=${k}]`);if(b)b.click()},{passive:true});
 }

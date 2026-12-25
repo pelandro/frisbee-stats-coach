@@ -126,7 +126,7 @@ private struct ScreenView: View {
                     if view.header == nil, view.back?.label == "Annulla" { Text("Annulla") }
                     else { Image(systemName: "chevron.left").font(.system(size: 17, weight: .semibold)) }
                 }
-                .accessibilityLabel(view.header != nil ? "Partite" : view.back?.spoken ?? "Indietro")
+                .accessibilityLabel(view.back?.spoken ?? "Indietro")
             }
         }
         if let header = view.header {
@@ -165,7 +165,6 @@ private struct ScreenView: View {
 private struct DocumentView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.verticalSizeClass) private var verticalSize
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let view: ViewSnapshot
 
     var body: some View {
@@ -182,18 +181,15 @@ private struct DocumentView: View {
                 .padding(.horizontal, 16).padding(.top, 4).padding(.bottom, 24)
                 .frame(maxWidth: sizeClass == .regular || verticalSize == .compact ? 900 : 720)
                 .frame(maxWidth: .infinity)
+                .id("inizio")
             }
-            .environment(\.jump, { target in
-                // la sezione può essere chiusa: il motore la apre, poi ci si arriva
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
-                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { proxy.scrollTo(target, anchor: .top) }
-                }
-            })
+            // un altro livello o un'altra sezione è un'altra pagina: si riparte dall'inizio
+            .onChange(of: parts.place) { _ in proxy.scrollTo("inizio", anchor: .top) }
         }
         .pinned(.top) {
             if !parts.levels.isEmpty {
                 SegmentedBar(items: parts.levels, floating: true, height: verticalSize == .compact ? Metric.small : Metric.regular)
-                    .frame(maxWidth: 460).padding(.horizontal, 24).padding(.vertical, verticalSize == .compact ? 4 : 8)
+                    .frame(maxWidth: 460).padding(.horizontal, 16).padding(.vertical, verticalSize == .compact ? 4 : 8)
             }
         }
         .pinned(.bottom) {
@@ -210,6 +206,11 @@ private struct DocumentView: View {
         var levels: [ActionItem] = []
         var actions: [ActionItem] = []
         var body: [Block] = []
+        /// dove si è: il livello acceso e, dentro, la sezione accesa
+        var place: [String] {
+            let sections = body.flatMap { block -> [ActionItem] in if case .buttons("nav", let items) = block { return items } else { return [] } }
+            return (levels + sections).filter(\.isOn).map(\.label)
+        }
 
         init(_ blocks: [Block]) {
             for block in blocks {

@@ -64,7 +64,7 @@ export default {
     await h.act('back'); await h.tick(300);
 
     // dai dati della partita: si torna a «Pull ogni meta» (le mete in difesa tornano a chiedere il pull) e di nuovo continuous; fuori dalla personalizzata il flag sparisce
-    await h.act('opg', g.id); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('open', 'meta'); await h.snap('dati-continuous');
+    await h.act('opg', g.id); await h.act('tab', 'stats'); await h.act('lv', 'm'); await h.act('open', 'meta'); await h.snap('dati-continuous');
     await h.act('gcp', '0'); g = (await games())[0];
     assert.equal(g.cont, undefined); assert.equal(g.points.some(p => p.np), false);
     await h.act('gcp', '1'); g = (await games())[0];

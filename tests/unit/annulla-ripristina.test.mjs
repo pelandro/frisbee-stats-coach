@@ -148,3 +148,14 @@ test('partita già salvata con un timeout rimasto legato a una meta scartata: al
   const k = await createEngine({ seed: s }), g = (await k.state()).games[0];
   assert.deepEqual(JSON.parse(JSON.stringify(g.tos.map(x => x.e))), [0, -1], 'si corregge solo quello della meta che non c\'è più');
 });
+
+test('annullando una meta finita fino al suo inizio si ritrova la linea che era in campo', APP_ONLY, async () => {
+  const { h, ids } = await game(); const line = ids.slice(0, 7);
+  await h.act('goal'); await h.act('pick', ids[0]); await h.act('pick', ids[1]); assert.deepEqual([...(await G(h)).sel], [], 'finita la meta si sceglie una linea nuova');
+  await h.act('undo'); await h.act('undo');
+  const g = await G(h); assert.equal(g.cur, null); assert.equal(g.points.length, 0); assert.deepEqual([...g.sel], line);
+  await h.act('start'); assert.deepEqual([...(await G(h)).cur.players], line);
+  // un cambio per infortunio: torna la linea di partenza, non chi è entrato dopo
+  await h.act('inj'); await h.act('pick', ids[0]); await h.act('pick', ids[7]); await h.act('goal'); await h.act('pick', ids[1]); await h.act('pick', ids[2]);
+  await h.act('undo'); await h.act('undo'); await h.act('undo'); assert.deepEqual([...(await G(h)).sel], line);
+});

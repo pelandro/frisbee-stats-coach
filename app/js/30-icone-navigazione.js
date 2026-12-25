@@ -1,7 +1,6 @@
 import {SYS} from './00a-stato.js';
 import {RM} from './31-effetti.js';
 import {svLevel} from './02b-archivio-copie.js';
-import {META, metaWrite} from './02a-archivio-base.js';
 const SVG=(b,v='0 0 24 24')=>`<svg viewBox="${v}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
 export const ICN={home:SVG('<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8"/>'),
  all:SVG('<path d="M4 4v16h16"/><path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none"/><path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2"/>'),
@@ -11,20 +10,11 @@ export const ICN={home:SVG('<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z"/><
  set:SVG('<path class="f" fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0z"/><circle cx="12" cy="12" r="3"/>')};
 export const ICTROPHY=SVG('<path d="M7 3.8h10v5.4a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6" stroke-width="2"/>');
 export const CHD='<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l5.5 5 5.5-5"/></svg>';
-const SECX=[['sqh','Squadra'],['anh','Andamento'],['plh','Giocatori'],['mxh','Mixed'],['advtop','Avanzate'],['lnh','Linee'],['conh','Connection'],['noh','Note'],['exh','Esporta'],['rch','Recap']];
-export const secx=h=>{const L=SECX.filter(([id])=>h.includes('id="'+id+'"'));return L.length>1?`<nav class="secx" aria-label="Vai a">${L.map(([id,l])=>`<button class="chip alt sm" data-a="go" data-v="${id}">${l}</button>`).join('')}</nav>`:''};
-/* «Dettagli» è una pagina lunga: ogni blocco principale (titolo + ciò che segue fino al titolo successivo) si può chiudere con un tocco sul titolo; lo stato resta (META.fold).
-   Di partenza è aperto tutto tranne il «Recap per meta», il più lungo. Nulla viene tolto: chiuso = nascosto (hidden), non rimosso. */
-export const FOLD={sqh:1,anh:1,plh:1,mxh:1,noh:1,exh:1,rch:0};
-export const foldOpen=id=>typeof META.fold[id]==='boolean'?META.fold[id]:!!FOLD[id];
-export function foldToggle(id){if(!(id in FOLD))return;META.fold[id]=!foldOpen(id);metaWrite()}
-export const foldSecs=h=>h.split(/(?=<h2[\s>])/).map(s=>{const m=s.match(/^<h2 id="(\w+)">([\s\S]*?)<\/h2>/);if(!m||!(m[1] in FOLD))return s;
- const id=m[1],op=foldOpen(id);
- return `<h2 id="${id}" class="fh"><button class="fhb" data-a="fold" data-v="${id}" aria-expanded="${op}" aria-controls="fb-${id}"><span>${m[2]}</span>${CHD}</button></h2><div id="fb-${id}" class="fb"${op?'':' hidden'}>${s.slice(m[0].length)}</div>`}).join('');
-export function goSec(id){const t=document.getElementById(id);if(!t)return;const vb=document.querySelector('#app .vbar'),hd=document.querySelector('#app .hdr'),nb=document.getElementById('nb');const top=hd?hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0):(nb?nb.offsetHeight:0);const sx=document.querySelector('#app .secx:not(.lvc)');window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(top+(vb?vb.offsetHeight:0)+(sx?sx.offsetHeight:0)+8),behavior:RM()?'auto':'smooth'})}
 export const CHEV='<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg>';
 export const LSC={};
-
+/* porta la pagina a un punto preciso, sotto le barre fisse (dalla riga «Linea»: chi manca e in quale gruppo si trova) */
+export function goSec(id){const t=document.getElementById(id);if(!t)return;const hd=document.querySelector('#app .hdr'),nb=document.getElementById('nb'),top=hd?hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0):(nb?nb.offsetHeight:0);
+ window.scrollTo({top:t.getBoundingClientRect().top+scrollY-top-8,behavior:RM()?'auto':'smooth'})}
 
 const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
  turn:'<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3.5v5h-5"/>',

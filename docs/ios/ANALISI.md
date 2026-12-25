@@ -19,7 +19,7 @@ Fotografia della PWA di partenza (versione pubblicata v150, commit `fb82707`). P
 - Fine, riapertura, modifica a posteriori di mete ed eventi, note, vento (a mano o da meteo online), eliminazione con annulla.
 
 ### Statistiche
-- Tre livelli (Riepilogo, Analisi, Dettagli) per partita e generali; filtri per periodo e uomo/zona; categoria e squadra.
+- Quattro livelli (Riepilogo, Analisi, Giocatori, Mete o Storico) per partita e generali; filtri per periodo e uomo/zona; categoria e squadra.
 - Hold, break, clean hold, break chance, turnover e difese per meta, andamento, confronto 1º/2º tempo, uomo contro zona, connection, linee, per evento e per avversario.
 - Tabella e scheda giocatore (con foto, grafici, filtri); passaggi: percentuali, distanze, heat map, play-by-play.
 - Recap per meta e riepilogo testuale da copiare.

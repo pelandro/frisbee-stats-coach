@@ -61,10 +61,11 @@
 </div>
 </div>
 <div class="vbar">
-<div class="segc" role="tablist" aria-label="Livello di dettaglio">
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
 <button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
 <button data-a="lv" data-v="a" role="tab" aria-selected="true" class="on">Analisi</button>
-<button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="false" class="">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Mete</button>
 </div>
 </div>
 <span id="lvtop">
@@ -84,13 +85,12 @@
 <nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="at">Attacco</button>
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="di">Difesa</button>
-<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="gi">Giocatori</button>
-<button class="chip on sm" role="tab" aria-selected="true" data-a="lvs" data-v="zo">Zona</button>
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="to">Turnover</button>
+<button class="chip on sm" role="tab" aria-selected="true" data-a="lvs" data-v="zo">Zona</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="mx">Mixed</button>
 </nav>
 <div class="lvb">
-<div class="mu fs13 hint">
-<b>Meno di 5 mete in un confronto</b>: con una meta in più i numeri possono cambiare molto.</div>
+<div class="pcols two">
 <div class="card">
 <b>La nostra difesa: a uomo e a zona</b>
 <div class="wrap mt6">
@@ -109,45 +109,38 @@
 </tr>
 <tr>
 <td>Break</td>
-<td>0/1<small class="cvs">0%</small>
+<td>0%<small class="cvs">0 su 1</small>
 </td>
-<td>
-<b class="bst">1/1</b>
-<small class="cvs">100%</small>
+<td>100%<small class="cvs">1 su 1</small>
 </td>
 </tr>
 <tr>
 <td>Break chance per meta</td>
-<td>0,00</td>
-<td>
-<b class="bst">2,00</b>
+<td>0,00<small class="cvs">0 in 1 meta</small>
+</td>
+<td>2,00<small class="cvs">2 in 1 meta</small>
+</td>
+</tr>
+<tr>
+<td>Dischi recuperati per meta</td>
+<td>0,00<small class="cvs">0 in 1 meta</small>
+</td>
+<td>2,00<small class="cvs">2 in 1 meta</small>
 </td>
 </tr>
 <tr>
 <td>Difese per meta</td>
-<td>0,00</td>
-<td>
-<b class="bst">2,00</b>
+<td>0,00<small class="cvs">0 in 1 meta</small>
+</td>
+<td>2,00<small class="cvs">2 in 1 meta</small>
 </td>
 </tr>
 <tr>
-<td>Turnover avversari causati per meta (difese + errori avversari)</td>
-<td>0,00</td>
-<td>
-<b class="bst">2,00</b>
+<td>Turnover nostri per meta</td>
+<td>0,00<small class="cvs">0 in 1 meta</small>
 </td>
-</tr>
-<tr>
-<td>Nostri turnover totali</td>
-<td>0</td>
-<td>1</td>
-</tr>
-<tr>
-<td>Nostri turnover per meta</td>
-<td>
-<b class="bst">0,00</b>
+<td>1,00<small class="cvs">1 in 1 meta</small>
 </td>
-<td>1,00</td>
 </tr>
 <tr>
 <td>Durata media meta</td>
@@ -157,68 +150,8 @@
 </tbody>
 </table>
 </div>
-<div class="mu fs12 mt6">In verde il valore migliore. La durata media in difesa è quanto dura l’attacco avversario.</div>
+<div class="mu fs12 mt6">In verde il valore migliore, solo con almeno 5 casi per parte. Dischi recuperati = difese + errori avversari. La durata media in difesa è quanto dura l’attacco avversario.</div>
 </div>
-<div class="card">
-<b>Rendimento per maggioranza di genere</b>
-<div class="wrap mt6">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Più uomini</th>
-<th>Più donne</th>
-</tr>
-<tr>
-<td>Mete giocate</td>
-<td>1</td>
-<td>2</td>
-</tr>
-<tr>
-<td>In attacco / in difesa</td>
-<td>0 / 1</td>
-<td>1 / 1</td>
-</tr>
-<tr>
-<td>Hold</td>
-<td>0/0<small class="cvs">–</small>
-</td>
-<td>1/1<small class="cvs">100%</small>
-</td>
-</tr>
-<tr>
-<td>Break</td>
-<td>
-<b class="bst">1/1</b>
-<small class="cvs">100%</small>
-</td>
-<td>0/1<small class="cvs">0%</small>
-</td>
-</tr>
-<tr>
-<td>Turnover per meta</td>
-<td>1,00</td>
-<td>
-<b class="bst">0,00</b>
-</td>
-</tr>
-<tr>
-<td>Difese per meta</td>
-<td>
-<b class="bst">2,00</b>
-</td>
-<td>0,00</td>
-</tr>
-<tr>
-<td>Durata media meta</td>
-<td>–</td>
-<td>–</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu fs12 mt6">In verde il valore migliore. «Più uomini» / «Più donne» = mete giocate con quella maggioranza in campo.</div>
 </div>
 </div>
 [tabs]

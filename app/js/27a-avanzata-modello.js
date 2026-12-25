@@ -17,6 +17,7 @@
    Meta: `ra` = indice dell'evento da cui si registra in avanzato (0 = dall'inizio della meta; assente = mai) · `rz` = indice da cui si è tornati alla registrazione semplice (assente = mai).
    Un possesso è «tracciato» solo se inizia a partire da `ra` ed è finito prima di `rz`.
    Piano e decisioni: docs/MODALITA-AVANZATA-PIANO.md. */
+import {unaVolta} from './01-util.js';
 import {FORMATI} from './01a-formati.js';
 export const TRK_MAX=1000;
 export const TRK_RV=1;
@@ -94,7 +95,8 @@ export function trkNormP(p){
    from = come inizia ('start' inizio meta in attacco · 'cont' inizio meta in difesa senza pull (continuous play: lo raccoglie l'avversario) · 'pull' dopo il nostro pull · 'to' dopo un nostro turnover · 'def'/'opp' dopo un recupero · 'callahan'),
    a/b = primo e ultimo evento (b = null se in corso), n = passaggi COMPLETATI (i `ps` più l'ultimo lancio di un goal con assist), end = 'goal'|'to'|'def'|'opp'|'them'|'callahan'|null,
    tr = tracciato (solo nostri): inizia a partire da `ra` e finisce prima di `rz` (se si è tornati al semplice), quindi ogni passaggio dovrebbe essere registrato · t0/t1 = tempi (secondi dall'inizio della meta) se noti. */
-export function trkPoss(p){
+export const trkPoss=p=>unaVolta('poss',p,possDi);
+function possDi(p){
  const E=p.events,ra=p.ra==null?Infinity:p.ra,out=[];let cur=null;
  const tm=e=>isN(e.d)?e.d:null;
  const open=(di,from,a,t)=>{cur={di,from,a,b:null,n:0,end:null,tr:di==='us'&&a>=ra,t0:t,t1:null};out.push(cur)};

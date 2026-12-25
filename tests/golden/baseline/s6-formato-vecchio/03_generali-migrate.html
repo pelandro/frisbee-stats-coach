@@ -1,10 +1,11 @@
 [app]
 <div class="lt">Generali</div>
 <div class="vbar">
-<div class="segc" role="tablist" aria-label="Livello di dettaglio">
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
 <button data-a="lv" data-v="r" role="tab" aria-selected="true" class="on">Riepilogo</button>
 <button data-a="lv" data-v="a" role="tab" aria-selected="false" class="">Analisi</button>
-<button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="false" class="">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Storico</button>
 </div>
 </div>
 <span id="lvtop">
@@ -24,36 +25,84 @@
 <div class="card">
 <b>2 partite</b> · 1 vinta · 1 pari · 0 perse<div class="mu">3 mete (1 in attacco · 2 in difesa)</div>
 </div>
-<div class="rsg">
-<section class="rsq">
-<h2 id="rsa">Come abbiamo attaccato?</h2>
+<h2 id="orig">Come nascono le mete</h2>
 <div class="card">
-<div class="kts">
-<div class="kt">
-<div class="kl">Hold</div>
-<div class="kv">
-<b>100%</b>
+<div class="orh">
+<b>1 break fatto, 0 subiti</b>
+<span class="mu">saldo +1</span>
 </div>
-<div class="ks">1 su 1</div>
+<div class="spg">
+<div class="spl">
+<div class="sph">
+<b class="spt">In attacco</b>
+<span class="spv">
+<b>100%</b> <small>hold · 1 su 1</small>
+</span>
 </div>
-<div class="kt">
-<div class="kl">Clean hold</div>
-<div class="kv">
-<b>100%</b>
+  <div class="spb" role="img" aria-label="In attacco: Hold senza turnover 1, Hold dopo un turnover 0, Break subiti 0, su 1 meta">
+<i class="sg-g" style="flex:1">
+</i>
 </div>
-<div class="ks">1 su 1</div>
+  <div class="spk">
+<div class="spr">
+<i class="sg-g">
+</i>
+<span>Hold senza turnover</span>
+<b>1</b>
 </div>
-<div class="kt">
-<div class="kl">Efficienza offensiva</div>
-<div class="kv">
-<b>100%</b>
+<div class="spr">
+<i class="sg-h">
+</i>
+<span>Hold dopo un turnover</span>
+<b>0</b>
 </div>
-<div class="ks">2 su 2</div>
+<div class="spr">
+<i class="sg-l">
+</i>
+<span>Break subiti</span>
+<b>0</b>
 </div>
 </div>
-<div class="mu fs12 mt8">1 meta in attacco · 2 possessi nostri, 2 chiusi in goal.</div>
+</div>
+<div class="spl">
+<div class="sph">
+<b class="spt">In difesa</b>
+<span class="spv">
+<b>50%</b> <small>break · 1 su 2</small>
+</span>
+</div>
+  <div class="spb" role="img" aria-label="In difesa: Break fatti 1, Disco recuperato, non segnato 0, Disco mai recuperato 1, su 2 mete">
+<i class="sg-g" style="flex:1">
+</i>
+<i class="sg-n" style="flex:1">
+</i>
+</div>
+  <div class="spk">
+<div class="spr">
+<i class="sg-g">
+</i>
+<span>Break fatti</span>
+<b>1</b>
+</div>
+<div class="spr">
+<i class="sg-w">
+</i>
+<span>Disco recuperato, non segnato</span>
+<b>0</b>
+</div>
+<div class="spr">
+<i class="sg-n">
+</i>
+<span>Disco mai recuperato</span>
+<b>1</b>
+</div>
+</div>
+</div>
+</div>
 <div class="mu fs12 hint mt8">
-<b>Pochi dati: 1 meta in attacco</b> (meno di 5). Con una meta in più i numeri possono cambiare molto.</div>
+<b>Pochi casi: 1 meta in attacco</b> (meno di 5). Con una meta in più i numeri possono cambiare molto.</div>
+<div class="mu fs12 hint mt8">
+<b>Pochi casi: 2 mete in difesa</b> (meno di 5). Con una meta in più i numeri possono cambiare molto.</div>
 <div class="lgr">
 <button class="lgb" data-a="open" data-v="lgk" aria-expanded="false">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -70,187 +119,20 @@
 </button>
 </div>
 </div>
-</section>
-<section class="rsq">
-<h2 id="rsd">Come abbiamo difeso?</h2>
-<div class="card">
-<div class="kts">
-<div class="kt">
-<div class="kl">Break</div>
-<div class="kv">
-<b>50%</b>
-</div>
-<div class="ks">1 su 2</div>
-</div>
-<div class="kt">
-<div class="kl">Break chance convertite</div>
-<div class="kv">
-<b>–</b>
-</div>
-<div class="ks">nessun dato</div>
-</div>
-<div class="kt">
-<div class="kl">Recuperi trasformati in goal</div>
-<div class="kv">
-<b>–</b>
-</div>
-<div class="ks">nessun dato</div>
-</div>
-</div>
-<div class="mu fs12 mt8">2 mete in difesa · 0 recuperi del disco (0 per difesa, 0 per errore avversario). Difese 0.</div>
-<div class="mu fs12 hint mt8">
-<b>Pochi dati: 2 mete in difesa</b> (meno di 5). Con una meta in più i numeri possono cambiare molto.</div>
-<div class="lgr">
-<button class="lgb" data-a="open" data-v="lgd" aria-expanded="false">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<path d="M12 11v5.5">
-</path>
-<circle cx="12" cy="7.8" r=".6" fill="currentColor">
-</circle>
-</svg>Come si leggono<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
-</div>
-</section>
-</div>
-<h2 id="rsl">Dove abbiamo perso efficienza?</h2>
-<div class="card">
-<div class="kts">
-<div class="kt">
-<div class="kl">Possessi non convertiti</div>
-<div class="kv">
-<b>0</b>
-</div>
-<div class="ks">su 2 possessi nostri</div>
-</div>
-<div class="kt">
-<div class="kl">Mete con recupero non segnate</div>
-<div class="kv">
-<b>–</b>
-</div>
-<div class="ks">nessun dato</div>
-</div>
-</div>
-<b style="display:block;margin:12px 0 4px">Turnover per tipo</b>
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Turnover</th>
-<th>Sul totale (1)</th>
-</tr>
-<tr>
-<td>Lancio</td>
-<td>
-<b>1</b>
-</td>
-<td>100%</td>
-</tr>
-<tr>
-<td>Intercetto</td>
-<td>
-<b>0</b>
-</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>Presa</td>
-<td>
-<b>0</b>
-</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>Stall out</td>
-<td>
-<b>0</b>
-</td>
-<td>0%</td>
-</tr>
-</tbody>
-</table>
-</div>
-<b style="display:block;margin:12px 0 4px">Dove perdiamo il disco</b>
-<div class="mu fs13">Indica centro campo o meta quando registri un turnover per vedere dove si perde il disco.</div>
-<div class="lgr">
-<button class="lgb" data-a="open" data-v="lgl" aria-expanded="false">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<path d="M12 11v5.5">
-</path>
-<circle cx="12" cy="7.8" r=".6" fill="currentColor">
-</circle>
-</svg>Come si leggono<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M1.5 1.5l5.5 5 5.5-5">
-</path>
-</svg>
-</button>
-</div>
-</div>
-<h2>Cosa è cambiato</h2>
-<div class="card">
-<div class="chg ko">
-<div class="chh">
-<b>Break</b>
-<b class="chd">▼ −100 punti · peggio</b>
-</div>
-<div class="cdv">
-<span>
-<small>Partita prima</small>
-<b>100%</b>
-<em>1 su 1</em>
-</span>
-<i>→</i>
-<span>
-<small>Ultima partita</small>
-<b>0%</b>
-<em>0 su 1</em>
-</span>
-</div>
-</div>
-<div class="chg ko">
-<div class="chh">
-<b>Turnover per meta</b>
-<b class="chd">▲ +0,50 · peggio</b>
-</div>
-<div class="cdv">
-<span>
-<small>Partita prima</small>
-<b>0,00</b>
-<em>0 in 1 meta</em>
-</span>
-<i>→</i>
-<span>
-<small>Ultima partita</small>
-<b>0,50</b>
-<em>1 in 2 mete</em>
-</span>
-</div>
-</div>
-<div class="mu fs12 mt8">Partita prima: 1 meta · Ultima partita: 2 mete.</div>
-</div>
-<h2 id="anh">Andamento partite</h2>
+<h2 id="anh">Partita per partita</h2>
 <div class="card">
 <b>Differenza punti</b>
-<svg class="chart mt4" role="img" aria-label="Differenza punti partita per partita, dalla più vecchia. 1: +1, 2: 0." viewBox="0 0 328 80">
-<line x1="36" x2="316" y1="66" y2="66" stroke="currentColor" opacity=".3">
+<svg class="chart mt4" role="img" aria-label="Differenza punti partita per partita, dalla più vecchia. Amichevole +1, Partita precedente 0." viewBox="0 0 328 76">
+<line x1="36" x2="316" y1="62" y2="62" stroke="currentColor" opacity=".3">
 </line>
-<rect x="92" y="18" width="28" height="48" rx="4" fill="var(--ch-pos)">
+<rect x="94" y="18" width="24" height="44" rx="4" fill="var(--ch-pos)">
 </rect>
 <text x="106" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">+1</text>
-<rect x="232" y="66" width="28" height="2" rx="4" fill="var(--ch-neu)">
+<rect x="234" y="60" width="24" height="2" rx="4" fill="var(--ch-neu)">
 </rect>
-<text x="246" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">0</text>
-<text x="106" y="76" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
-<text x="246" y="76" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
+<text x="246" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".75">0</text>
+<text x="106" y="72" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Amichevole</text>
+<text x="246" y="72" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Partita</text>
 </svg>
  <div class="mt16">
 <b>Hold e Break</b> <span class="slg" style="display:inline-flex;margin:0 0 0 6px">
@@ -258,7 +140,7 @@
 <span style="--c:var(--ch-break)">Break</span>
 </span>
 </div>
-<svg class="chart mt4" role="img" aria-label="Percentuali partita per partita. 1: break 100 per cento, 2: hold 100 per cento e break 0 per cento." viewBox="0 0 328 140">
+<svg class="chart mt4" role="img" aria-label="Percentuali partita per partita. Amichevole break 100 per cento, Partita precedente hold 100 per cento e break 0 per cento." viewBox="0 0 328 140">
 <line x1="36" x2="316" y1="118" y2="118" stroke="currentColor" opacity=".13">
 </line>
 <text x="30" y="122" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">0%</text>
@@ -268,23 +150,132 @@
 <line x1="36" x2="316" y1="18" y2="18" stroke="currentColor" opacity=".13">
 </line>
 <text x="30" y="22" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">100%</text>
-<polyline points="246,18" fill="none" stroke="var(--ch-hold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="246,18" fill="none" stroke="var(--ch-hold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </polyline>
 <circle cx="246" cy="18" r="4" fill="var(--ch-hold)" stroke="var(--card)" stroke-width="2">
 </circle>
-<polyline points="106,18 246,118" fill="none" stroke="var(--ch-break)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="106,18 246,118" fill="none" stroke="var(--ch-break)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 </polyline>
 <circle cx="106" cy="18" r="4" fill="var(--ch-break)" stroke="var(--card)" stroke-width="2">
 </circle>
 <circle cx="246" cy="118" r="4" fill="var(--ch-break)" stroke="var(--card)" stroke-width="2">
 </circle>
-<text x="106" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
-<text x="246" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
+<text x="106" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Amichevole</text>
+<text x="246" y="136" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">Partita</text>
 </svg>
- <div class="mu fs12 mt6">Le partite in ordine cronologico. Hold = mete segnate partendo in attacco · Break = mete segnate partendo in difesa.</div>
+ <div class="mu fs12 mt6">Dalla più vecchia alla più recente.</div>
 </div>
-<div class="grid g1 mt8">
-<button data-a="lv" data-v="a">Apri l’Analisi</button>
+<h2 id="turn">Turnover</h2>
+<div class="card">
+<div class="kts">
+<div class="kt">
+<div class="kl">Turnover per meta</div>
+<div class="kv">
+<b>0,33</b>
+</div>
+<div class="ks">1 in 3 mete</div>
+</div>
+</div>
+<div class="mt12">
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">Errore di lancio</span>
+<span class="brv">
+<b>1</b> <small>100%</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-w" style="width:100.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<h2 id="lead">I migliori</h2>
+<div class="card list ldl">
+<button class="li" data-a="ldr" data-v="g">
+<span class="lic">
+<b>#1 Anna, #2 Bruno</b>
+<span class="mu">Goal</span>
+</span>
+<span class="lir">
+<b>1</b>
+</span>
+</button>
+<button class="li" data-a="ldr" data-v="a">
+<span class="lic">
+<b>#1 Anna, #2 Bruno</b>
+<span class="mu">Assist</span>
+</span>
+<span class="lir">
+<b>1</b>
+</span>
+</button>
+<button class="li" data-a="ldr" data-v="pm">
+<span class="lic">
+<b>#1 Anna, #2 Bruno</b>
+<span class="mu">Plus/minus (goal + assist + difese − turnover)</span>
+</span>
+<span class="lir">
+<b>+2</b>
+</span>
+</button>
+</div>
+<h2 id="peri">Ultima partita e quelle prima</h2>
+<div class="card">
+<div class="mu mb6">Partita precedente</div>
+<div class="wrap">
+<table class="cmp">
+<tbody>
+<tr>
+<th>
+</th>
+<th>Partita prima</th>
+<th>Ultima partita</th>
+</tr>
+<tr>
+<td>Hold</td>
+<td>–</td>
+<td>100%<small class="cvs">1 su 1</small>
+</td>
+</tr>
+<tr>
+<td>Break</td>
+<td>100%<small class="cvs">1 su 1</small>
+</td>
+<td>0%<small class="cvs">0 su 1</small>
+</td>
+</tr>
+<tr>
+<td>Turnover per meta</td>
+<td>0,00<small class="cvs">0 in 1 meta</small>
+</td>
+<td>0,50<small class="cvs">1 in 2 mete</small>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mu fs12 mt6">Il migliore è in verde solo con almeno 5 casi per parte.</div>
+</div>
+<h2 id="exh">Esporta</h2>
+<div class="card">
+<button class="big pri" data-a="pdf" data-v="all">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
+</path>
+</svg>Scarica PDF</button>
+<div class="row mt8">
+<button data-a="rep" data-v="all">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z">
+</path>
+<circle cx="12" cy="12" r="3">
+</circle>
+</svg>Anteprima e copia</button>
+</div>
 </div>
 [tabs]
 <div class="tb">

@@ -1,9 +1,9 @@
 import {S, UI} from './00a-stato.js';
 import {esc} from './01-util.js';
-import {allPts, isEnd, nm, sc} from './05-helper-partita.js';
+import {allPts, isEnd, nm, pct, sc} from './05-helper-partita.js';
+import {bars, LOW} from './12a-componenti-dati.js';
 import {catOf} from './24-regole-mixed.js';
-import {fv, OPEN} from './26-filtri.js';
-import {CHD} from './30-icone-navigazione.js';
+import {fv} from './26-filtri.js';
 
 export const curCat=()=>S.cat==='M'&&S.games.some(g=>g.cat==='M')?'M':'O';
 export function incAll(){const c=curCat();return S.games.filter(g=>!(S.exc||[]).includes(g.id)&&catOf(g)===c&&(!S.tf||g.team===S.tf))}
@@ -30,15 +30,15 @@ export function lineData(b,mode,ty){const m={},min=lnMin(b,mode);
   ks.forEach(ids=>{const k=ids.join('|'),o=m[k]||(m[k]={ids,n:0,gf:0});o.n++;if(w)o.gf++})});
  return Object.values(m).filter(o=>o.n>=min).sort((x,y)=>y.n-x.n||y.gf/y.n-x.gf/x.n)}
 export const lnName=id=>nm(id).replace(/^#\S+\s/,'');
-/* sezione che si apre con un tocco: il titolo (e il suo id per la barra «Vai a») resta, il contenuto compare solo da aperta */
-const fold=(k,id,title,hint,body)=>`<h2 id="${id}">${title}</h2><div class="card swc fold"><button class="hdb" data-a="open" data-v="${k}" aria-expanded="${!!OPEN[k]}"><span>${OPEN[k]?'Nascondi':'Mostra'} <small class="mu">${hint}</small></span>${CHD}</button></div>${OPEN[k]?body:''}`;
-export function lineSection(b){const tot=b.points.filter(isEnd).length;if(tot<2)return '';
- const pr=UI.LNV==='t',mn=lnMin(b,UI.LNV),sz=new Set(b.points.filter(isEnd).map(lnK)),WD=sz.size>1?['Terzetti e quartetti','tre o quattro giocatori','gruppo']:sz.has(4)?['Quartetti','Quattro giocatori','quartetto']:['Terzetti','Tre giocatori','terzetto'],K=UI.LNALL?1e9:2,pc=(a,c)=>c?Math.round(a/c*100)+'%':'',
+/* Giocatori → Linee: ogni combinazione è una riga (chi c'era, quante mete su quante, barra). Attacco e difesa separati: hold e break non si confrontano fra loro */
+export function lineSection(b){const tot=b.points.filter(isEnd).length;if(tot<2)return '<div class="card mu">Le linee compaiono dopo almeno due mete.</div>';
+ const pr=UI.LNV==='t',mn=lnMin(b,UI.LNV),sz=new Set(b.points.filter(isEnd).map(lnK)),WD=sz.size>1?['Terzetti e quartetti','tre o quattro giocatori','gruppo']:sz.has(4)?['Quartetti','Quattro giocatori','quartetto']:['Terzetti','Tre giocatori','terzetto'],TOP=3,K=UI.LNALL?1e9:TOP,
   A=lineData(b,UI.LNV,'O'),Dd=lineData(b,UI.LNV,'D'),nt=A.length+Dd.length,mxs=Math.max(A.length,Dd.length);
- const grp=(ty,D)=>D.length?`<div class="lnh">${ty==='O'?'🏃 Linee di attacco':'🛡 Linee di difesa'}</div>${D.slice(0,K).map((o,j)=>`<div class="lnr${UI.XPD==='ln'&&j>=2?' xtra':''}"${UI.XPD==='ln'&&j>=2?` style="animation-delay:${Math.min(j-2,8)*35}ms"`:''}><div class="lnn">${o.ids.map(i=>esc(lnName(i))).join(pr?' + ':' · ')}</div><div class="mini"><div><span>Mete giocate</span><b>${o.n}</b><span>${o.gf} segnate · ${o.n-o.gf} subite</span></div><div class="c-ok"><span>${ty==='O'?'Hold':'Break'}</span><b>${pc(o.gf,o.n)}</b><span>${o.gf} su ${o.n}</span></div></div></div>`).join('')}`:'';
- return fold('lnsec','lnh','Combinazioni di linea',nt+(nt===1?' combinazione':' combinazioni'),`<div class="card"><div class="segc"><button data-a="lnv" data-v="l" class="${pr?'':'on'}">Linee complete</button><button data-a="lnv" data-v="t" class="${pr?'on':''}" aria-pressed="${!!(pr)}">${WD[0]}</button></div>
- <div class="mu" style="font-size:var(--fs-cap);margin:8px 2px 0">${pr?WD[1][0].toUpperCase()+WD[1].slice(1)+' in campo insieme a inizio meta, almeno '+mn+' mete.':'Stessa formazione a inizio meta, almeno '+mn+' mete (le sostituzioni per infortunio non contano).'} Attacco e difesa separati.${b.gm&&mn>(pr?3:2)?' Con più partite il minimo sale.':''}</div>
- ${nt?grp('O',A)+grp('D',Dd):`<p class="mu" style="margin:12px 2px 2px">${pr?'Nessun '+WD[2]+' ha ancora giocato insieme almeno '+mn+' mete nello stesso tipo di meta.':'Nessuna formazione si è ancora ripetuta: serve la stessa linea in almeno '+mn+' mete dello stesso tipo.'}</p>`}
- ${mxs>2?`<button data-a="lnall" class="moreb${UI.LNALL?' on':''}" style="width:100%;margin-top:8px">${UI.LNALL?'Mostra solo le prime 2':'Mostra tutte ('+nt+')'}</button>`:''}</div>`)}
-export function conSection(){const C=conns();if(!C.length)return '';const sh=UI.CONALL?C:C.slice(0,5),pn=id=>esc(nm(id).replace(/^#\S+\s/,''));
- return fold('consec','conh','Migliori connection',C.length+(C.length===1?' coppia':' coppie'),`<div class='card'>${sh.map((o,i)=>`<div class='pl${UI.XPD==='con'&&i>=5?' xtra':''}'${UI.XPD==='con'&&i>=5?` style='animation-delay:${Math.min(i-5,8)*35}ms'`:''}><b>${i+1}. ${pn(o.a)} ⇄ ${pn(o.b)}</b><b style='font-size:var(--fs-t3)'>${o.n}</b></div>`).join('')}${C.length>5?`<button data-a='conall' class='moreb${UI.CONALL?" on":""}' style='width:100%;margin-top:8px'>${UI.CONALL?'Mostra solo le prime 5':'Mostra tutte ('+C.length+')'}</button>`:''}</div>`)}
+ const grp=(ty,D)=>D.length?`<h2 id="ln${ty}">${ty==='O'?'🏃 In attacco':'🛡 In difesa'}</h2><div class="card">${bars(D.slice(0,K).map(o=>({l:o.ids.map(i=>esc(lnName(i))).join(pr?' + ':' · '),v:pct(o.gf,o.n),s:(ty==='O'?'hold · ':'break · ')+o.gf+' su '+o.n,f:o.gf/o.n,k:o.n<LOW?'n':ty==='O'?'g':'d'})))}</div>`:'';
+ return `<div class="row segc" id="lnh"><button data-a="lnv" data-v="l" class="${pr?'':'on'}" aria-pressed="${!pr}">Linee complete</button><button data-a="lnv" data-v="t" class="${pr?'on':''}" aria-pressed="${pr}">${WD[0]}</button></div>
+ <p class="mu fs13 hint">${pr?WD[1][0].toUpperCase()+WD[1].slice(1)+' in campo insieme a inizio meta, almeno '+mn+' mete.':'Stessa formazione a inizio meta, almeno '+mn+' mete (le sostituzioni per infortunio non contano).'} Dalla più usata; in grigio quelle con meno di ${LOW} mete.</p>
+ ${nt?grp('O',A)+grp('D',Dd):`<div class="card mu">${pr?'Nessun '+WD[2]+' ha ancora giocato insieme almeno '+mn+' mete nello stesso tipo di meta.':'Nessuna formazione si è ancora ripetuta: serve la stessa linea in almeno '+mn+' mete dello stesso tipo.'}</div>`}
+ ${mxs>TOP?`<button data-a="lnall" class="moreb big${UI.LNALL?' on':''}">${UI.LNALL?'Mostra solo le prime '+TOP:'Mostra tutte ('+nt+')'}</button>`:''}`}
+/* Generali → Giocatori → Coppie: chi segna con chi, nei due versi */
+export function conSection(){const C=conns();if(!C.length)return '<div class="card mu">Le coppie compaiono con i primi goal con un assist.</div>';const TOP=8,sh=UI.CONALL?C:C.slice(0,TOP),pn=id=>esc(lnName(id)),mx=C[0].n;
+ return `<p class="mu fs13 hint" id="conh">Goal nati fra due giocatori, qualunque dei due abbia fatto l’assist.</p><div class="card">${bars(sh.map(o=>({l:pn(o.a)+' ⇄ '+pn(o.b),v:o.n,s:[[o.a,o.ab],[o.b,o.ba]].filter(r=>r[1]).map(r=>r[1]+' da '+pn(r[0])).join(', '),f:o.n/mx,k:'g'})))}</div>${C.length>TOP?`<button data-a="conall" class="moreb big${UI.CONALL?' on':''}">${UI.CONALL?'Mostra solo le prime '+TOP:'Mostra tutte ('+C.length+')'}</button>`:''}`}

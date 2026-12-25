@@ -30,11 +30,11 @@ async function screens(h, shot) {
   await h.act('menu', gid(7)); await shot('menu-partita'); await h.act('mclose');
   await h.act('tab', 'team'); await shot('squadra'); await h.act('tab', 'home');
   await h.act('newg'); await shot('nuova-partita'); await h.act('nfx');
-  await h.act('opg', gid(0)); await shot('partita-in-corso'); await h.act('help'); await shot('aiuto'); await h.act('close');
-  await h.act('goal').catch(() => {}); await shot('azione-live'); await h.key('Escape');
+  await h.act('opg', gid(0)); await shot('partita-in-corso'); await h.act('help'); await shot('aiuto'); await h.act('close'); await h.tick(600);
+  await h.act('def'); await shot('azione-live'); await h.key('Escape');
   await h.act('back');
-  await h.act('opg', gid(7)); await shot('partita-conclusa'); await h.act('tab', 'stats'); await shot('statistiche-riepilogo', true); await h.act('lv', 'a'); await shot('statistiche-analisi', true); await h.act('lv', 'd'); await shot('statistiche', true);
-  await h.act('view', 't'); await shot('statistiche-avanzate', true); await h.act('rep'); await shot('report'); await h.act('repx');
+  await h.act('opg', gid(7)); await shot('partita-conclusa'); await h.act('tab', 'stats'); await shot('statistiche-riepilogo', true); await h.act('rep'); await shot('report'); await h.act('repx'); await h.act('lv', 'a'); await shot('statistiche-analisi', true); await h.act('lv', 'm'); await shot('statistiche-mete', true);
+  await h.act('lv', 'g'); await shot('statistiche-giocatori', true);
   await h.act('pl', 'p2'); await shot('scheda-giocatore'); await h.act('plx');
   await h.act('back'); await h.act('tab', 'all'); await shot('generali', true);
   await h.act('tab', 'team'); await shot('squadra-completa', true);   // nell'originale include le card «Aspetto» e «Salvataggio»; nell'app stanno in Impostazioni (schermata 24)
@@ -100,15 +100,15 @@ for (const cfg of CONFIGS) {
       await h.close();
       h = await createHarness({ target, seed: sc.seed, viewport: cfg.viewport, colorScheme: cfg.colorScheme });
       const I = await h.ids();
-      await h.act('newg'); await h.set('#nn', 'vs Avanzata'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfr', 'a'); await shot('avanzata-nuova-partita', true);
+      await h.act('newg'); await h.set('#nn', 'vs Avanzata'); await h.regole(); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfr', 'a'); await shot('avanzata-nuova-partita', true);
       await h.act('nfc'); await h.tick(15000); for (const i of I.slice(0, 7)) await h.act('tog', i); await h.act('start'); await h.tick(5000);
       await shot('avanzata-inizio');
       await h.field(.12, .5); await h.act('av_p', I[0]); await h.field(.30, .35); await h.act('av_p', I[1]); await h.field(.5, .6); await h.act('av_p', I[2]); await h.field(.62, .3); await h.act('av_p', I[3]); await h.field(.8, .45);
       await shot('avanzata-passaggi');
       await h.act('av_vh'); await shot('avanzata-verticale'); await h.act('av_vh');
-      await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); await shot('avanzata-analisi-passaggi', true); await h.act('lv', 'd'); await h.act('open', 'meta'); await shot('avanzata-dati-partita', true);
-      await h.act('view', 't'); await shot('avanzata-statistiche', true);
-      await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.act('open', 'anpb'); await h.act('an_ps', 'e'); await shot('avanzata-analisi', true); await h.act('lvs', 'gi'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await shot('avanzata-confronto', true); await h.act('lv', 'd'); await h.act('view', 't'); await h.act('tab', 'game');
+      await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); await shot('avanzata-analisi-passaggi', true); await h.act('lv', 'm'); await h.act('open', 'meta'); await shot('avanzata-dati-partita', true);
+      await h.act('lv', 'g'); await h.act('tbc', 't'); await shot('avanzata-statistiche', true);
+      await h.act('lv', 'a'); await h.act('lvs', 'pa'); await h.act('open', 'anpb'); await h.act('an_ps', 'e'); await shot('avanzata-analisi', true); await h.act('lv', 'g'); await h.act('lvg', 'cp'); await h.act('an_cp', I[0]); await h.act('an_cp', I[1]); await shot('avanzata-confronto', true); await h.act('tab', 'game');
       await h.act('goal'); await h.act('pick', I[4]); await shot('avanzata-tipo-assist');
     } catch (e) { failed++; console.log(`✗ [${cfg.name}] errore: ${e.message.split('\n')[0]}`); }
   }

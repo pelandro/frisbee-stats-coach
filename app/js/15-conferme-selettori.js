@@ -14,6 +14,7 @@ import {haptic} from './31-effetti.js';
 import {typing} from './32-render.js';
 import {retype} from './36-regole-modifica.js';
 import {cnt} from './39-gestori-input.js';
+import {fillHtml} from './36c-completa.js';
 
 export function mkCfm(k,id){const g=S.gid?G():null,q=x=>esc(String(x==null?'':x));let c=null;
  if(k==='endg'&&g){const sc2=score(g);c={title:'Terminare la partita?',msg:'Risultato finale '+sc2[0]+'\u2013'+sc2[1]+(sc2[0]===sc2[1]?', pareggio':'')+'. Potrai riaprirla quando vuoi.',warn:g.cur?'La meta in corso verrà scartata.':'',label:'Termina partita',danger:!!g.cur}}
@@ -42,7 +43,7 @@ export function focusSync(md,om){
   if(sh){sh.setAttribute('tabindex','-1');if(!sh.contains(document.activeElement)){const f=UI.CFM?sh.querySelector('.cfc'):null;try{(f||sh).focus({preventScroll:true})}catch(e){}}}}
  else if(om&&UI.FOCO){const o=UI.FOCO;UI.FOCO=null;if(typing())return;
   try{const el=document.querySelector('#app [data-a="'+o.a+'"]'+(o.v!=null?'[data-v="'+String(o.v).replace(/["\\]/g,'\\$&')+'"]':'')+(o.i!=null?'[data-i="'+o.i+'"]':''));if(el&&!el.classList.contains('swpa')&&el.focus)el.focus({preventScroll:true})}catch(e){}}}
-export function pickerHtml(g){if(UI.P.k==='help')return helpHtml();const f=UI.P.ed?allPts(g)[UI.P.ed.pi].players:(g.cur?g.cur.field:[]);let t='',o='',sub='',opts='';
+export function pickerHtml(g){if(UI.P.k==='help')return helpHtml();if(UI.P.k==='fil')return fillHtml(g);const f=UI.P.ed?allPts(g)[UI.P.ed.pi].players:(g.cur?g.cur.field:[]);let t='',o='',sub='',opts='';
  /* opzioni dello stesso foglio (si scelgono prima del nome, con il valore di partenza già evidenziato): chip che non registrano niente (azione popt) */
  const DEFP={dk:'n',ak:'n',po:'in'};   /* valori di partenza (difesa normale, passaggio normale, pull dentro): evidenziati, si cambiano con un tocco */
  const ch=(f,lb,L)=>`<div class="mu fs12 mt4">${lb}</div><div class="chips pop" role="group" aria-label="${lb}">${L.map(([v,l])=>{const on=(UI.P[f]==null?DEFP[f]:UI.P[f])===v;return `<button class="chip ${on?'on':'alt'}" data-a="popt" data-v="${f}:${v}" aria-pressed="${on}">${l}</button>`}).join('')}</div>`;

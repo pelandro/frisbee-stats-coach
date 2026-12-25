@@ -69,10 +69,11 @@
 </div>
 </div>
 <div class="vbar">
-<div class="segc" role="tablist" aria-label="Livello di dettaglio">
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
 <button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
 <button data-a="lv" data-v="a" role="tab" aria-selected="true" class="on">Analisi</button>
-<button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="false" class="">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Mete</button>
 </div>
 </div>
 <span id="lvtop">
@@ -92,21 +93,11 @@
 <nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="at">Attacco</button>
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="di">Difesa</button>
-<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="gi">Giocatori</button>
-<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="zo">Zona</button>
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="to">Turnover</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="zo">Zona</button>
 <button class="chip on sm" role="tab" aria-selected="true" data-a="lvs" data-v="pa">Passaggi</button>
 </nav>
 <div class="lvb">
-<h2 class="advh">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="9">
-</circle>
-<circle cx="12" cy="12" r="5">
-</circle>
-<circle cx="12" cy="12" r="1.3" fill="currentColor">
-</circle>
-</svg>Passaggi di squadra</h2>
 <div class="card avst">
 <div class="mu mb6">Passaggi registrati in <b>9</b> mete su 10 · <b>14</b> possessi su 14</div>
 <div class="kts">
@@ -118,117 +109,112 @@
 <div class="ks">42 su 50</div>
 </div>
 <div class="kt">
-<div class="kl">Tocchi</div>
-<div class="kv">
-<b>56</b>
-</div>
-<div class="ks">ricezioni + riprese</div>
-</div>
-<div class="kt">
 <div class="kl">Passaggi per possesso</div>
 <div class="kv">
 <b>3,0</b>
 </div>
-<div class="ks">42 passaggi in 14 possessi</div>
+<div class="ks">42 in 14 possessi</div>
 </div>
 <div class="kt">
-<div class="kl">Avanzamento medio dei lanci completati <small>(metri guadagnati verso la meta)</small>
-</div>
+<div class="kl">Avanzamento medio di un lancio</div>
 <div class="kv">
 <b>10,0 m</b>
 </div>
-<div class="ks">42 completati con posizione su 42</div>
-</div>
-<div class="kt">
-<div class="kl">Avanzamento totale <small>(metri guadagnati verso la meta con i lanci completati)</small>
-</div>
-<div class="kv">
-<b>420 m</b>
-</div>
-<div class="ks">42 lanci completati con posizione su 42</div>
+<div class="ks">verso la meta · 42 lanci</div>
 </div>
 <div class="kt">
 <div class="kl">Huck completati</div>
 <div class="kv">
 <b>100%</b>
 </div>
-<div class="ks">1 su 1 · huck assist 1</div>
-</div>
-<div class="kt">
-<div class="kl">Assist secondari <small>(il passaggio prima dell'assist)</small>
-</div>
-<div class="kv">
-<b>4</b>
-</div>
-<div class="ks">su 4 goal con assist registrati</div>
-</div>
-<div class="kt">
-<div class="kl">Durata media dei nostri possessi</div>
-<div class="kv">
-<b>0:19</b>
-</div>
-<div class="ks">8 possessi con i tempi su 14</div>
-</div>
-<div class="kt">
-<div class="kl">Durata media dei possessi avversari</div>
-<div class="kv">
-<b>0:05</b>
-</div>
-<div class="ks">14 possessi con i tempi su 14</div>
+<div class="ks">1 su 1 · 1 assist</div>
 </div>
 </div>
 </div>
   <div class="card avst">
-<b>Goal in base ai passaggi del possesso</b>
-<div class="mu fs12 mb6">Fasce adattate ai tuoi possessi (circa un quarto ciascuna, su 14 possessi da 0 a 6 passaggi). Sono frequenze osservate, non previsioni.</div>
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>A goal</th>
-<th>Su quanti</th>
-</tr>
-<tr>
-<td>Fino a 2 passaggi</td>
-<td>
-<b>20%</b>
-</td>
-<td class="mu">1 su 5</td>
-</tr>
-<tr>
-<td>3 passaggi</td>
-<td>
-<b>67%</b>
-</td>
-<td class="mu">2 su 3</td>
-</tr>
-<tr>
-<td>4 passaggi</td>
-<td>
-<b>0%</b>
-</td>
-<td class="mu">0 su 4</td>
-</tr>
-<tr>
-<td>Da 5 in su passaggi</td>
-<td>
-<b>50%</b>
-</td>
-<td class="mu">1 su 2</td>
-</tr>
-</tbody>
-</table>
+<b>Possessi finiti in goal, per numero di passaggi</b>
+<div class="mt8">
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">Fino a 2 passaggi</span>
+<span class="brv">
+<b>20%</b> <small>1 su 5</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-g" style="width:20.0%">
+</i>
 </div>
 </div>
-<h2 class="advh">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z">
-</path>
-<path d="M9 4.5v13M15 6.5v13">
-</path>
-</svg>Analisi sul campo</h2>
+<div class="brr">
+<div class="brh">
+<span class="brn">3 passaggi</span>
+<span class="brv">
+<b>67%</b> <small>2 su 3</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-n" style="width:66.7%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">4 passaggi</span>
+<span class="brv">
+<b>0%</b> <small>0 su 4</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-n" style="width:0.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">Da 5 in su passaggi</span>
+<span class="brv">
+<b>50%</b> <small>1 su 2</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-n" style="width:50.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="mu fs12 mt8">Le fasce dividono i tuoi 14 possessi in gruppi simili. In grigio quelle con meno di 5 possessi. Sono frequenze osservate, non previsioni.</div>
+</div>
+<div class="card pcc avst">
+<div class="pcr pci">
+<span class="pcl">Tocchi <small class="mu">ricezioni + riprese del disco</small>
+</span>
+<b>56</b>
+</div>
+<div class="pcr pci">
+<span class="pcl">Avanzamento totale <small class="mu">42 lanci completati con posizione su 42</small>
+</span>
+<b>420 m</b>
+</div>
+<div class="pcr pci">
+<span class="pcl">Assist secondari <small class="mu">il passaggio prima dell’assist, su 4 goal</small>
+</span>
+<b>4</b>
+</div>
+<div class="pcr pci">
+<span class="pcl">Durata media dei nostri possessi <small class="mu">8 con i tempi su 14</small>
+</span>
+<b>0:19</b>
+</div>
+<div class="pcr pci">
+<span class="pcl">Durata media dei possessi avversari <small class="mu">14 con i tempi su 14</small>
+</span>
+<b>0:05</b>
+</div>
+</div>
+<h2>Sul campo</h2>
   <div class="card swc">
 <button class="hdb" data-a="open" data-v="anhm" aria-expanded="true">
 <span>
@@ -243,60 +229,8 @@
 </button>
 <div class="mt8">
 <div class="hmk hk-arr">
-<div class="mu mb6">Prese: dove viene preso il disco (arrivo dei lanci completati). Per un giocatore, dove prende il disco lui.</div>
-<div class="mu fs12">Cosa mostrare</div>
-<div class="chips avy avw hmc">
-<button class="chip hk-arr on" data-a="an_hk" data-v="arr" aria-pressed="true">
-<i class="hkd">
-</i>Prese</button>
-<button class="chip hk-dep alt" data-a="an_hk" data-v="dep" aria-pressed="false">
-<i class="hkd">
-</i>Partenze</button>
-<button class="chip hk-lanci alt" data-a="an_hk" data-v="lanci" aria-pressed="false">
-<i class="hkd">
-</i>Lanci</button>
-<button class="chip hk-goal alt" data-a="an_hk" data-v="goal" aria-pressed="false">
-<i class="hkd">
-</i>Mete</button>
-<button class="chip hk-ass alt" data-a="an_hk" data-v="ass" aria-pressed="false">
-<i class="hkd">
-</i>Assist</button>
-<button class="chip hk-to alt" data-a="an_hk" data-v="to" aria-pressed="false">
-<i class="hkd">
-</i>Turnover</button>
-<button class="chip hk-blk alt" data-a="an_hk" data-v="blk" aria-pressed="false">
-<i class="hkd">
-</i>Difese</button>
-<button class="chip hk-hk alt" data-a="an_hk" data-v="hk" aria-pressed="false">
-<i class="hkd">
-</i>Huck</button>
-<button class="chip hk-pull alt" data-a="an_hk" data-v="pull" aria-pressed="false">
-<i class="hkd">
-</i>Pull</button>
-<button class="chip hk-eff alt" data-a="an_hk" data-v="eff" aria-pressed="false">
-<i class="hkd">
-</i>Efficienza</button>
-</div>
-<div class="mu fs12 mt6">Di chi</div>
-<div class="chips avy avw">
-<button class="chip on" data-a="an_hw" data-v="" aria-pressed="true">Squadra</button>
-<button class="chip alt" data-a="an_hw" data-v="p5" aria-pressed="false">#5 Elena</button>
-<button class="chip alt" data-a="an_hw" data-v="p8" aria-pressed="false">#8 Hugo</button>
-<button class="chip alt" data-a="an_hw" data-v="p3" aria-pressed="false">#3 Carla</button>
-<button class="chip alt" data-a="an_hw" data-v="p9" aria-pressed="false">#9 Irene</button>
-<button class="chip alt" data-a="an_hw" data-v="p10" aria-pressed="false">#10 Luca</button>
-<button class="chip alt" data-a="an_hw" data-v="p1" aria-pressed="false">#1 Anna</button>
-<button class="chip alt" data-a="an_hw" data-v="p4" aria-pressed="false">#4 Dario</button>
-<button class="chip alt" data-a="an_hw" data-v="p2" aria-pressed="false">#2 Bruno</button>
-<button class="chip alt" data-a="an_hw" data-v="p6" aria-pressed="false">#6 Fabio</button>
-<button class="chip alt" data-a="an_hw" data-v="p7" aria-pressed="false">#7 Giulia</button>
-</div>
-  
-  <div class="mu fs12 mt6">Come mostrarli</div>
-<div class="chips avy avw">
-<button class="chip on" data-a="an_hv" data-v="z" aria-pressed="true">Zone</button>
-<button class="chip alt" data-a="an_hv" data-v="p" aria-pressed="false">Punti esatti</button>
-</div>
+<b>Prese</b>
+<div class="mu fs13 mb6">Prese: dove viene preso il disco (arrivo dei lanci completati). Per un giocatore, dove prende il disco lui.</div>
   <svg class="fld" viewBox="0 0 100 37" style="width:min(100%,162.2vh);aspect-ratio:100/37" role="img" aria-label="Prese: 42 eventi con posizione su 42. End zone dove segniamo 10%, zona centrale 88%, end zone che difendiamo 2%">
 <defs>
 <marker id="fah" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
@@ -399,6 +333,59 @@
 </div>
   <div class="mu fs13 mt4">
 <b>42</b> eventi con posizione su <b>42</b>. Attacchiamo sempre verso destra.</div>
+  <div class="mu fs12 mt12">Cosa mostrare</div>
+<div class="chips avy avw hmc">
+<button class="chip hk-arr on" data-a="an_hk" data-v="arr" aria-pressed="true">
+<i class="hkd">
+</i>Prese</button>
+<button class="chip hk-dep alt" data-a="an_hk" data-v="dep" aria-pressed="false">
+<i class="hkd">
+</i>Partenze</button>
+<button class="chip hk-lanci alt" data-a="an_hk" data-v="lanci" aria-pressed="false">
+<i class="hkd">
+</i>Lanci</button>
+<button class="chip hk-goal alt" data-a="an_hk" data-v="goal" aria-pressed="false">
+<i class="hkd">
+</i>Mete</button>
+<button class="chip hk-ass alt" data-a="an_hk" data-v="ass" aria-pressed="false">
+<i class="hkd">
+</i>Assist</button>
+<button class="chip hk-to alt" data-a="an_hk" data-v="to" aria-pressed="false">
+<i class="hkd">
+</i>Turnover</button>
+<button class="chip hk-blk alt" data-a="an_hk" data-v="blk" aria-pressed="false">
+<i class="hkd">
+</i>Difese</button>
+<button class="chip hk-hk alt" data-a="an_hk" data-v="hk" aria-pressed="false">
+<i class="hkd">
+</i>Huck</button>
+<button class="chip hk-pull alt" data-a="an_hk" data-v="pull" aria-pressed="false">
+<i class="hkd">
+</i>Pull</button>
+<button class="chip hk-eff alt" data-a="an_hk" data-v="eff" aria-pressed="false">
+<i class="hkd">
+</i>Efficienza</button>
+</div>
+  
+  <div class="mu fs12 mt6">Come</div>
+<div class="chips avy avw">
+<button class="chip on" data-a="an_hv" data-v="z" aria-pressed="true">Zone</button>
+<button class="chip alt" data-a="an_hv" data-v="p" aria-pressed="false">Punti esatti</button>
+</div>
+  <div class="mu fs12 mt6">Di chi</div>
+<div class="chips avy avw">
+<button class="chip on" data-a="an_hw" data-v="" aria-pressed="true">Squadra</button>
+<button class="chip alt" data-a="an_hw" data-v="p5" aria-pressed="false">#5 Elena</button>
+<button class="chip alt" data-a="an_hw" data-v="p8" aria-pressed="false">#8 Hugo</button>
+<button class="chip alt" data-a="an_hw" data-v="p3" aria-pressed="false">#3 Carla</button>
+<button class="chip alt" data-a="an_hw" data-v="p9" aria-pressed="false">#9 Irene</button>
+<button class="chip alt" data-a="an_hw" data-v="p10" aria-pressed="false">#10 Luca</button>
+<button class="chip alt" data-a="an_hw" data-v="p1" aria-pressed="false">#1 Anna</button>
+<button class="chip alt" data-a="an_hw" data-v="p4" aria-pressed="false">#4 Dario</button>
+<button class="chip alt" data-a="an_hw" data-v="p2" aria-pressed="false">#2 Bruno</button>
+<button class="chip alt" data-a="an_hw" data-v="p6" aria-pressed="false">#6 Fabio</button>
+<button class="chip alt" data-a="an_hw" data-v="p7" aria-pressed="false">#7 Giulia</button>
+</div>
 </div>
 </div>
 </div>

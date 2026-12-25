@@ -90,21 +90,20 @@ export default {
     await h.act('fld', 'fx:1'); await h.snap('campo-ridotto'); await h.act('fld', 'hc:1'); await h.snap('campo-alto-contrasto'); await h.act('fld', 'fx:0'); await h.act('fld', 'hc:0'); await h.snap('campo-normale');
 
     // ---- generali
-    await h.act('tab', 'all'); await h.snap('generali-riepilogo'); await h.act('lv', 'a'); await h.snap('generali-analisi'); await h.act('lv', 'd'); await h.snap('generali-open');
-    await h.act('view', 't'); await h.snap('generali-avanzate');
-    await h.act('go', 'plh'); await h.snap('vai-a-giocatori');
-    await h.act('open', 'lnsec'); await h.act('open', 'consec'); await h.act('lnv', 't'); await h.act('lnall'); await h.snap('linee-terzetti-tutte'); await h.act('lnall'); await h.act('lnv', 'l');
-    await h.act('conall'); await h.snap('connection-tutte'); await h.act('conall');
+    await h.act('tab', 'all'); await h.snap('generali-riepilogo'); await h.act('lv', 'a'); await h.snap('generali-analisi'); await h.act('lv', 'm'); await h.snap('generali-storico');
+    for (const k of ['ev', 'av', 'cf']) { await h.act('lvm', k); await h.snap('generali-storico-' + k); }
+    await h.act('lv', 'g'); await h.snap('generali-giocatori'); await h.act('lvg', 'ln'); await h.act('lnv', 't'); await h.act('lnall'); await h.snap('linee-terzetti-tutte'); await h.act('lnall'); await h.act('lnv', 'l');
+    await h.act('lvg', 'co'); await h.act('conall'); await h.snap('connection-tutte'); await h.act('conall'); await h.act('lvg', 'ta');
     await h.act('open', 'filt'); await h.act('per', 'h1'); await h.snap('generali-1-half'); await h.act('per', 'h2'); await h.snap('generali-2-half'); await h.act('per', 'all');
     for (const c of ['ao', 'az', 'do', 'dz']) { await h.act('ctx', c); await h.snap('generali-ctx-' + c); } await h.act('ctx', 'all');
-    await h.act('sort', 'ga'); await h.act('sort', 'ga'); await h.act('sort', 'name'); await h.snap('generali-ordinate');
+    await h.act('tbc', 'r'); await h.act('sort', 'ga'); await h.act('sort', 'ga'); await h.act('sort', 'name'); await h.snap('generali-ordinate');
     await h.act('selopen'); await h.act('exct', gid(1)); await h.snap('seleziona-partite'); await h.act('selnone'); await h.snap('nessuna-partita'); await h.act('selall');
     await h.act('exev', eid(2)); await h.snap('solo-evento'); await h.act('selall'); await h.act('selopen');
-    await h.act('grp', 1); await h.snap('filtro-per-gruppo'); await h.act('selopen'); await h.act('selall'); await h.act('selopen');
+    await h.act('lv', 'm'); await h.act('lvm', 'ev'); await h.act('grp', 1); await h.snap('filtro-per-gruppo'); await h.act('selopen'); await h.act('selall'); await h.act('selopen');
     await h.act('tf', tid(1)); await h.snap('filtro-squadra'); await h.act('tf', '');
-    await h.act('pl', 'p2'); await h.snap('scheda-giocatore'); await h.act('plx');
+    await h.act('lv', 'g'); await h.act('pl', 'p2'); await h.snap('scheda-giocatore'); await h.act('plx');
     await h.act('cat', 'M'); await h.snap('generali-mixed'); await h.act('gen', 'F'); await h.snap('generali-mixed-donne'); await h.act('gen', 'M'); await h.act('gen', 'all'); await h.act('cat', 'O');
-    await h.act('rep', 'all'); await h.snap('report-generali'); await h.act('copyrep'); await h.tick(300); await h.snap('report-copia'); await h.act('repx');
+    await h.act('lv', 'r'); await h.act('rep', 'all'); await h.snap('report-generali'); await h.act('copyrep'); await h.tick(300); await h.snap('report-copia'); await h.act('repx');
     await h.act('pdf', 'all'); await h.tick(400); await h.snap('pdf-generali');
   }
 };

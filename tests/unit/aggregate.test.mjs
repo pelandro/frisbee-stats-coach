@@ -99,8 +99,8 @@ test('grpRows per avversario: "vs", "vs." e maiuscole si equivalgono; Open/Mixed
   assert.equal(r.name, 'Torino'); assert.equal(r.np, 3);
   assert.equal(r.w, 3); assert.equal(r.l, 0);
   assert.equal(r.gf, 3 + 2 + 1); assert.equal(r.ga, 2);
-  assert.equal(r.sc, '3-2 · 2-0 · 1-0');
-  assert.equal(r.hold, '83%'); assert.equal(r.brk, '50%'); assert.equal(r.cl, '80%');   // 5/6 · 1/2 · 4/5
+  assert.equal(r.sc, '3-2 · 2-0 · 1-0');   // nel PDF col trattino breve; a schermo col trattino lungo, come ogni altro punteggio
+  assert.equal(r.hold, '83%'); assert.equal(r.brk, '50%'); assert.equal(r.cl, '67%');   // 5/6 · 1/2 · 4/6 (hold senza turnover: su tutte le mete in attacco)
 });
 
 test('grpRows per avversario: nomi generici ("Partita 3") e vuoti non formano un avversario', () => {

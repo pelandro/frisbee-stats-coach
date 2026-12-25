@@ -73,9 +73,9 @@ export function persistLocal(verify){if(SYS.SAVELOCK)return false;
  else{if(!SV.fails)SV.since=Date.now();SV.fails++;svRetry();if(SV.hook&&SV.fails===1)SV.hook('fail')}
  return ok}
 /* informazioni sul dispositivo (non fanno parte dei dati): per ora la data dell'ultimo backup scaricato */
-export const META={lb:0,fold:{}};   /* lb = ultimo backup scaricato; fold = sezioni di «Dettagli» aperte (true) o chiuse (false): solo preferenze di questo telefono, non fanno parte dei dati né dei backup */
-function metaRead(){try{const o=JSON.parse(localStorage.getItem(KEY_META)||'null');if(o&&typeof o==='object'){if(typeof o.lb==='number'&&isFinite(o.lb))META.lb=o.lb;if(o.fold&&typeof o.fold==='object')Object.keys(o.fold).forEach(k=>{if(typeof o.fold[k]==='boolean'&&/^\w{1,12}$/.test(k))META.fold[k]=o.fold[k]})}}catch(e){}}
-export function metaWrite(){try{localStorage.setItem(KEY_META,JSON.stringify({lb:META.lb,fold:META.fold}))}catch(e){}}
+export const META={lb:0};   /* lb = ultimo backup scaricato: informazione di questo telefono, non fa parte dei dati né dei backup */
+function metaRead(){try{const o=JSON.parse(localStorage.getItem(KEY_META)||'null');if(o&&typeof o==='object'&&typeof o.lb==='number'&&isFinite(o.lb))META.lb=o.lb}catch(e){}}
+export function metaWrite(){try{localStorage.setItem(KEY_META,JSON.stringify({lb:META.lb}))}catch(e){}}
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */
 export function init02a(){

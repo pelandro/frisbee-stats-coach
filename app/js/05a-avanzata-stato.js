@@ -4,6 +4,7 @@
      UI.T.x  posizione toccata, in attesa del giocatore o dell'evento · UI.T.s  posizione del disco quando si è scelto a mano chi lo ha · UI.T.h  chi ha il disco, scelto a mano · UI.T.y  tipo di lancio scelto, per il prossimo evento
      UI.T.ch  «scegli chi ha il disco» attivo · UI.T.k  stato a cui si riferiscono · UI.T.o  orientamento del campo sullo schermo (solo visualizzazione) */
 import {UI} from './00a-stato.js';
+import {fmtStep} from './01a-formati.js';
 import {trkDisc, trkFld, trkHuck, trkHuckM, trkMode, trkZona, TRK_RV} from './27a-avanzata-modello.js';
 
 const realId = x => !!x && x !== 'unk' && x !== 'team';
@@ -69,14 +70,15 @@ export function trkClamp(p) { ['ra', 'rz'].forEach(k => { if (p[k] != null && p[
 export function trkShift(p, i, d) { ['ra', 'rz'].forEach(k => { if (p[k] != null && i < p[k]) p[k] = Math.max(0, p[k] + d); }); }
 /* misure del campo e soglia dell'huck (v: 'L-' 'L+' lunghezza, 'W-' 'W+' larghezza, 'Z-' 'Z+' end zone, 'H-' 'H+' soglia huck, 'R' = misure standard). Le posizioni salvate sono PROPORZIONI del campo:
    cambiando le misure le distanze si ricalcolano, i dati non si toccano. Le misure vengono sempre riportate dentro i limiti accettati dal modello (trkFld). */
+export const HUCK_LIM = [5, 100];   /* metri */
+/* le misure (e la soglia huck) sono già quelle di partenza del formato: «Misure standard» non cambierebbe nulla */
+export const trkFldIsStd = g => { const q = {mode: g.mode}, a = trkFld(g), b = trkFld(q); return 'LWZ'.split('').every(k => a[k] === b[k]) && trkHuckM(g) === trkHuckM(q); };
 export function trkFldSet(g, v) {
   if (v === 'R') { delete g.fld; delete g.hk; return; }
   const a = v.charAt(0), d = v.charAt(1) === '+' ? 1 : -1, f = trkFld(g), n = { L: f.L, W: f.W, Z: f.Z };
-  if (a === 'H') { g.hk = Math.max(5, Math.min(100, trkHuckM(g) + 5 * d)); return; }
-  if (a === 'L') n.L = Math.max(20, Math.min(200, n.L + 5 * d));
-  else if (a === 'W') n.W = Math.max(10, Math.min(100, n.W + d));
-  else if (a === 'Z') n.Z = Math.max(0, n.Z + d);
-  else return;
+  if (a === 'H') { g.hk = Math.max(HUCK_LIM[0], Math.min(HUCK_LIM[1], trkHuckM(g) + 5 * d)); return; }
+  if (!(a in n)) return;
+  n[a] = fmtStep(a, n[a], d, n.L);
   n.Z = Math.min(n.Z, Math.floor(n.L / 3));
   g.fld = n;
 }

@@ -43,17 +43,17 @@ test('confronto: partite o eventi, stessi numeri del Riepilogo, scelte che resta
   const app = boot([G('g3000000000000', 'vs Tre', [P('O', them), P('D', them)]), G('g2000000000000', 'vs Due', [P('O', goal('a', 'b')), P('O', { t: 'to', p: 'a', k: 'l' }, them), P('D', { t: 'def', p: 'b' }, goal('b', 'a'))], { ev: 'e1' }), G('g1000000000000', 'vs <Uno>', [P('O', goal('a', 'b'))])], { events: [{ id: 'e1', name: 'Coppa' }], tab: 'all' });
   assert.deepEqual(J(app, 'cfItems().map(x=>x.id)'), ['e:e1', 'g:g3000000000000', 'g:g2000000000000', 'g:g1000000000000']);
   assert.deepEqual(J(app, 'cfPick(cfItems()).map(x=>x.name)'), ['vs Due', 'vs Tre']);
-  assert.deepEqual(J(app, 'cfNums(cfItems()[2].gs)').rows, [['Mete segnate–subite', '2–1'], ['Hold', '1/2 (50%)'], ['Clean hold', '1/1 (100%)'], ['Break', '1/1 (100%)'], ['Break chance convertite', '1/1 (100%)'], ['Efficienza offensiva', '2/3 (67%)'], ['Turnover per meta', '0,33 (1 in 3 mete)'], ['Difese per meta', '0,33 (1 in 3 mete)']]);
+  assert.deepEqual(J(app, 'cfNums(cfItems()[2].gs)').rows, [['Mete segnate–subite', '2–1'], ['Hold', '50% (1 su 2)'], ['Hold senza turnover', '50% (1 su 2)'], ['Break', '100% (1 su 1)'], ['Break chance convertite', '100% (1 su 1)'], ['Efficienza offensiva', '67% (2 su 3)'], ['Turnover per meta', '0,33 (1 in 3 mete)'], ['Difese per meta', '0,33 (1 in 3 mete)']]);
   app.ev("cfAct('cfo','a');cfAct('cfv','g:g1000000000000')"); const h = app.ev('cfHtml()'); assert.match(h, /vs &lt;Uno&gt;/); assert.doesNotMatch(h, /<Uno>/);
   assert.deepEqual(J(app, 'cfPick(cfItems()).map(x=>x.name)'), ['vs <Uno>', 'vs Tre']);
-  app.ev("UI.LV='a';UI.LVS='cf'"); assert.match(app.ev('allHtml()'), /Efficienza offensiva/);
-  assert.ok(!J(boot([G('g1', 'Una', [P('O', goal('a', 'b'))])], { tab: 'all' }), 'anSecs(agg()).map(x=>x[0])').includes('cf'), 'con una sola partita la voce non c\'è');
+  app.ev("UI.LV='m';UI.LVM='cf'"); assert.match(app.ev('allHtml()'), /Efficienza offensiva/);
+  assert.match(boot([G('g1', 'Una', [P('O', goal('a', 'b'))])], { tab: 'all' }).ev('cfHtml()'), /Serve almeno un’altra partita/);
 });
 
 test('immagine per la chat: risultato, quattro numeri, i tre migliori per plus/minus', APP_ONLY, () => {
   const app = boot([G('g1', 'vs Uno', [P('O', goal('a', 'b')), P('O', goal('a', 'c')), P('D', them), P('O', { t: 'to', p: 'c', k: 'p' }, them)])]);
   const d = J(app, 'cardData(S.games[0])');
-  assert.deepEqual([d.result, d.us, d.them], ['PAREGGIO', 2, 2]); assert.deepEqual(d.tiles.map(t => t.label + ' ' + t.value), ['Hold 2/3', 'Break 0/1', 'Turnover 1', 'Difese 0']);
+  assert.deepEqual([d.result, d.us, d.them], ['PAREGGIO', 2, 2]); assert.deepEqual(d.tiles.map(t => t.label + ' ' + t.value), ['Hold 67%', 'Break 0%', 'Turnover 1', 'Difese 0']);
   assert.deepEqual(d.top.map(t => t.value), ['+2', '+1', '0']);
 });
 

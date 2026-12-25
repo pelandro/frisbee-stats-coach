@@ -64,12 +64,10 @@ test('statistiche generali: partite con vento per fascia, numeri calcolati a man
   const sen = mk('g5', undefined, [pt('O', [E.goal('a', 'b', 'n')])]);
   app.setS({ roster: ros, games: [calm, mod, f1, f2, sen], events: [], teams: [], gid: null, tab: 'all', exc: [] }); R('normS()');
   const t = txt(R('windHtmlAll()'));
-  assert.match(t, /Come cambiano le partite con il vento 4 partite/); assert.equal(R('OPEN.wnd'), undefined); assert.doesNotMatch(t, /Hold/);   // chiusa di partenza
-  R('OPEN.wnd=true'); const o = txt(R('windHtmlAll()'));
+  assert.match(t, /Hold/); const o = t;   // ha una sezione sua (Storico → Vento): niente da aprire
   assert.match(o, /Calmo meno di 10 km\/h 1 2 mete 100% 1 su 1 100% 1 su 1 0,00 0 in 2 pochi dati/);
   assert.match(o, /Moderato 10–24 km\/h 1 2 mete 50% 1 su 2 – 0 su 0 0,50 1 in 2 pochi dati/);
   assert.match(o, /Forte 25 km\/h o più 2 4 mete 0% 0 su 2 0% 0 su 2 0,50 2 in 4 pochi dati/);
   assert.match(o, /4 partite su 5 hanno il vento indicato/); assert.match(o, /non entra nei confronti/);
-  R('delete OPEN.wnd');
   app.setS({ roster: ros, games: [sen], events: [], teams: [], gid: null, tab: 'all', exc: [] }); assert.equal(R('windHtmlAll()'), '');
 });

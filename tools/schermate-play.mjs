@@ -41,7 +41,7 @@ const scroll = (h, sel, off = 70) => h.page.evaluate(([s, o]) => { const e = doc
 
 // facce di fantasia (sagoma su sfondo colorato): mai foto di persone vere
 async function avatar(h, id, hue) {
-  await h.act('tab', 'all'); await h.act('lv', 'd'); await h.act('pl', id);
+  await h.act('tab', 'all'); await h.act('lv', 'g'); await h.act('pl', id);
   const b64 = await h.page.evaluate(hu => { const c = document.createElement('canvas'); c.width = c.height = 320; const x = c.getContext('2d');
     const g = x.createLinearGradient(0, 0, 320, 320); g.addColorStop(0, `hsl(${hu} 70% 62%)`); g.addColorStop(1, `hsl(${hu + 40} 65% 38%)`); x.fillStyle = g; x.fillRect(0, 0, 320, 320);
     x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.arc(160, 128, 58, 0, 7); x.fill(); x.beginPath(); x.ellipse(160, 320, 112, 128, 0, Math.PI, 0); x.fill();
@@ -92,8 +92,8 @@ if (which !== 'tablet') await run('telefono', async (h, shot) => {
   await h.act('opg', gid(7)); await h.act('tab', 'stats'); await shot('riepilogo');
   await h.act('lv', 'a'); await h.act('lvs', 'to'); await shot('turnover');
   await h.act('lvs', 'pa'); await shot('passaggi-di-squadra');
-  await h.act('lv', 'd'); await h.act('pl', I[1]); await shot('scheda-giocatore'); await h.act('plx');
-  await home(h); await h.act('tab', 'all'); await h.act('lv', 'd'); await scroll(h, '#plh', 165); await shot('generali-giocatori');
+  await h.act('lv', 'g'); await h.act('pl', I[1]); await shot('scheda-giocatore'); await h.act('plx');
+  await home(h); await h.act('tab', 'all'); await h.act('lv', 'g'); await scroll(h, '#plh', 165); await shot('generali-giocatori');
   await h.act('tab', 'team'); await scroll(h, '.card.rost', 110); await shot('squadra');
 });
 if (which !== 'telefono') await run('tablet', async (h, shot) => {
@@ -102,6 +102,6 @@ if (which !== 'telefono') await run('tablet', async (h, shot) => {
   await liveAvanzata(h, I, async () => { await live(h, 3); await shot('registrazione-avanzata'); }); await home(h);
   await h.act('opg', gid(7)); await h.act('tab', 'stats'); await shot('riepilogo');
   await h.act('lv', 'a'); await h.act('lvs', 'pa'); await scroll(h, 'svg.fld', 158); await shot('mappa-di-calore');
-  await h.act('lv', 'd'); await h.act('pl', I[1]); await shot('scheda-giocatore');
+  await h.act('lv', 'g'); await h.act('pl', I[1]); await shot('scheda-giocatore');
 });
 await shutdown();
