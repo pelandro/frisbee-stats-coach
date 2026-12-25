@@ -34,5 +34,5 @@ jobs:
         run: npx playwright install --with-deps webkit chromium
       - name: iPhone su WebKit (priorità)
         run: npm run -s test:webkit
-      - name: Suite rapida (lint, unitari, golden, SQL, sicurezza, PWA, barra, vetro, accessibilità, WebKit)
-        run: npm run -s test:quick
+      - name: Suite rapida (lint, unitari, golden, SQL, sicurezza, PWA, barra, vetro, pulsanti, accessibilità; WebKit è già fatto sopra)
+        run: npm run -s test:quick -- --senza-webkit

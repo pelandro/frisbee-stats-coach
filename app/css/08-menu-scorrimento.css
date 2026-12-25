@@ -14,6 +14,9 @@
 .swp.shw,.swp.opn,.swp.swd{overflow:hidden}
 .swp.gsw{margin-bottom:12px;}
 .swp.gsw .card{margin-bottom:0}
+/* gruppi di dieci partite (solo quando sono tante): fuori schermo non si disegnano. Lo spazio attorno, ripreso dal margine negativo, lascia passare le ombre delle schede */
+.gck{content-visibility:auto;contain-intrinsic-size:auto 1300px;padding:0 24px 40px;margin:0 -24px -40px;pointer-events:none}
+.gck>*{pointer-events:auto}
 .swp>.swpc{position:relative;background:var(--card);transition:transform var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease),margin-right var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease)}
 .swp.gsw>.swpc{background:none}
 .swp.swd>.swpc,.swp.swd>.swpa{transition:none}

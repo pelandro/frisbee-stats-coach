@@ -3641,3 +3641,8 @@
 **Motivo:** Revisione V1: tutti i «−/+» sono un componente solo, spento al minimo e al massimo; «Misure standard», «Tutte» e «Nessuna» spenti quando non cambierebbero nulla; evento scelto evidenziato in Generali; «Uomo» dice se è scelto; annullando una meta finita si ritrova la linea scelta
 - istantanee cambiate o nuove: 10/69
 - 03_evento-impostazioni, 04_evento-modificato, 10_nuovo-evento-form, 12_elimina-evento-annullato, 19_nuova-partita-beach, 20_partita-creata, 23_partita-in-corso, 59_seleziona-partite, 60_nessuna-partita, 61_solo-evento
+
+## 2026-12-25 · s15-archivio-compresso
+**Motivo:** Con più di venti partite la Home le mette in gruppi da dieci (.gck): stesse partite, stesso ordine, disegnate solo quando servono
+- istantanee cambiate o nuove: 1/4
+- 02_partite-dopo-il-ricaricamento

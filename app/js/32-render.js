@@ -1,5 +1,5 @@
 import {S, UI} from './00a-stato.js';
-import {esc} from './01-util.js';
+import {esc, perDisegno} from './01-util.js';
 import {MV, SPR} from './02-molle-ios.js';
 import {applyAcc, applyGlass} from './04-tema.js';
 import {applyField} from './31b-vetro.js';
@@ -62,7 +62,7 @@ export function render(){
   te.innerHTML=`<div class="tb">${ai>=0?`<i id="tpill" style="left:${100/n*ai}%;width:${100/n}%"></i>`:''}${tb.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?'act':''}${S.tab===k&&UI.NAV==='fade'?' tpop':''}" aria-current="${S.tab===k?'page':'false'}">${ICN[k]||''}<span>${l}</span></button>`).join('')}</div>`;
   if(ai>=0&&UI.PILL&&UI.PILL.k===tk&&UI.PILL.i!==ai&&!RM()){const p=document.getElementById('tpill');if(p)gelMove(p,100/n*UI.PILL.i,100/n,100/n*ai,100/n,'%')}
   UI.PILL=ai>=0?{k:tk,i:ai}:null}
- let h=UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml():S.tab==='set'?lookCard()+saveCard():S.tab==='all'?allHtml():homeX();
+ let h=perDisegno(()=>UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml():S.tab==='set'?lookCard()+saveCard():S.tab==='all'?allHtml():homeX());
  if(!(g&&!UI.PLY&&!S.nf))h=svAlerts(false)+h;   /* senza intestazione della partita: avvisi sui dati in cima alla pagina (nella partita stanno nell'intestazione) */
  const LT=UI.PLY?null:S.nf?'Nuova partita':g?null:S.tab==='team'?'Squadra':S.tab==='set'?'Impostazioni':S.tab==='all'?'Generali':(S.evId&&S.events.some(e=>e.id===S.evId))?null:'Partite';
  if(LT)h=(S.nf&&!UI.PLY?'<button class="back" data-a="nfx">Annulla</button>':'')+(LT==='Squadra'?`<div class="lt ltr" data-t="Squadra"><span>Squadra</span><button data-a="edm">${UI.EDM?'Fine':'Modifica'}</button></div>`:`<div class="lt">${LT}</div>`)+h;
