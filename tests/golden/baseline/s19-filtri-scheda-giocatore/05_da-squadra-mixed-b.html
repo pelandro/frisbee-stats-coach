@@ -37,37 +37,41 @@
 <button class="chip alt sm" data-a="pft" data-v="none" aria-pressed="false">Senza squadra · 1</button>
 </div>
 </div>
-<h2>Per meta</h2>
 <div class="card">
-<div class="mu">1 partita · 1 mete (1 in attacco · 0 in difesa)</div>
-<div class="kts mt12">
-<div class="kt">
-<div class="kl">Goal</div>
-<div class="kv">
+<div class="eqn">
+<span>
 <b>0</b>
-</div>
-<div class="ks">0,00 a meta</div>
-</div>
-<div class="kt">
-<div class="kl">Assist</div>
-<div class="kv">
+<small>Goal</small>
+</span>
+<i>+</i>
+<span>
 <b>0</b>
-</div>
-<div class="ks">0,00 a meta</div>
-</div>
-<div class="kt">
-<div class="kl">Goal + assist</div>
-<div class="kv">
+<small>Assist</small>
+</span>
+<i>+</i>
+<span>
 <b>0</b>
+<small>Difese</small>
+</span>
+<i>−</i>
+<span>
+<b>0</b>
+<small>Turnover</small>
+</span>
+<i>=</i>
+<span class="eqt">
+<b>0</b>
+<small>+/−</small>
+</span>
 </div>
-<div class="ks">0,00 a meta</div>
-</div>
+<div class="mt12">
+<div class="kts">
 <div class="kt">
-<div class="kl">G+A per partita</div>
+<div class="kl">Mete giocate</div>
 <div class="kv">
-<b>0,00</b>
+<b>1</b>
 </div>
-<div class="ks">in 1 partita</div>
+<div class="ks">1 in attacco · 0 in difesa</div>
 </div>
 <div class="kt">
 <div class="kl">Mete per partita</div>
@@ -76,188 +80,106 @@
 </div>
 <div class="ks">in 1 partita</div>
 </div>
-<div class="kt">
-<div class="kl">Difese</div>
-<div class="kv">
-<b>0</b>
-</div>
-<div class="ks">0,00 a meta</div>
-</div>
-<div class="kt">
-<div class="kl">Turnover</div>
-<div class="kv">
-<b>0</b>
-</div>
-<div class="ks">0,00 a meta</div>
-</div>
-<div class="kt">
-<div class="kl">Pull dentro</div>
-<div class="kv">
-<b>–</b>
-</div>
-</div>
-<div class="kt">
-<div class="kl">⭐ / 💀</div>
-<div class="kv">
-<b>0 / 0</b>
-</div>
 </div>
 </div>
 </div>
 <div class="pcols two">
 <div>
-<h2>Plus/minus</h2>
-<div class="card pcc">
-<div class="pcr pci">
-<span class="pcl">Partite</span>
-<b>1</b>
+<h2>Rispetto ai compagni</h2>
+<div class="card">
+<div class="row segc mt8">
+<button data-a="an_cm" data-v="b" class="on" aria-pressed="true">Barre</button>
+<button data-a="an_cm" data-v="r" class="" aria-pressed="false">Radar</button>
 </div>
-<div class="pcr pci">
-<span class="pcl">Mete giocate</span>
-<b>1</b>
+<div class="row segc mt8">
+<button data-a="an_rr" data-v="0" class="on" aria-pressed="true">Tutti i compagni</button>
+<button data-a="an_rr" data-v="1" class="" aria-pressed="false">Solo Handler</button>
 </div>
-<div class="pcr pci">
-<span class="pcl">In attacco</span>
-<b>1</b>
+<div class="mt12">
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">Goal ogni 10 mete</span>
+<span class="brv">
+<b>0,0</b> <small>4° su 10 · media 1,4</small>
+</span>
 </div>
-<div class="pcr pci">
-<span class="pcl">In difesa</span>
-<b>0</b>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+<u style="left:13.9%">
+</u>
 </div>
-<div class="pcs">
 </div>
-<div class="pcr">
-<span class="pcw up">+1</span>
-<span class="pcl">Goal</span>
-<b>0</b>
+<div class="brr">
+<div class="brh">
+<span class="brn">Assist ogni 10 mete</span>
+<span class="brv">
+<b>0,0</b> <small>3° su 10 · media 0,3</small>
+</span>
 </div>
-<div class="pcr">
-<span class="pcw up">+1</span>
-<span class="pcl">Assist</span>
-<b>0</b>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+<u style="left:22.2%">
+</u>
 </div>
-<div class="pcr">
-<span class="pcw up">+1</span>
-<span class="pcl">Difese</span>
-<b>0</b>
 </div>
-<div class="pcr">
-<span class="pcw dn">−1</span>
-<span class="pcl">Turnover per errore di lancio</span>
-<b>0</b>
+<div class="brr">
+<div class="brh">
+<span class="brn">Difese ogni 10 mete</span>
+<span class="brv">
+<b>0,0</b> <small>5° su 10 · media 0,8</small>
+</span>
 </div>
-<div class="pcr">
-<span class="pcw dn">−1</span>
-<span class="pcl">Turnover per errore di presa</span>
-<b>0</b>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+<u style="left:31.1%">
+</u>
 </div>
-<div class="pcr pct">
-<span class="pcw">=</span>
-<span class="pcl">Plus/minus</span>
-<b>0</b>
 </div>
+<div class="brr">
+<div class="brh">
+<span class="brn">Turnover ogni 10 mete (meno è meglio)</span>
+<span class="brv">
+<b>0,0</b> <small>1° su 10 · media 1,8</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+<u style="left:48.8%">
+</u>
+</div>
+</div>
+</div>
+</div>
+<div class="mu fs12 mt8">La tacca è la media dei compagni nelle partite incluse, su 10 giocatori con almeno una meta. La barra piena è il valore più alto.</div>
+<div class="mu fs12 mt8">Pochi dati: 1 meta (meno di 5). Con una meta in più i valori possono cambiare molto.</div>
 </div>
 </div>
 <div>
-<h2>Rispetto ai compagni</h2>
-<div class="card">
-<div class="row segc mb6">
-<button data-a="an_rr" data-v="0" class="on">Tutti i compagni</button>
-<button data-a="an_rr" data-v="1" class="" aria-pressed="false">Solo Handler</button>
-</div>
-<div class="mu fs13 mb6">Il giocatore (pieno) e la media dei compagni (tratteggio) nelle partite incluse, su 10 giocatori con almeno una meta. Ogni asse va da 0 al valore più alto dei compagni. Sul turnover (quelli fatti dal giocatore) meno è meglio.</div>
-  <svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar del giocatore rispetto ai compagni nelle partite incluse">
-<polygon class="rg" points="50.0,34.0 66.0,50.0 50.0,66.0 34.0,50.0">
-</polygon>
-<polygon class="rg" points="50.0,18.0 82.0,50.0 50.0,82.0 18.0,50.0">
-</polygon>
-<line class="rg" x1="50" y1="50" x2="50.0" y2="18.0">
-</line>
-<text class="rl" x="50.0" y="10.3">Goal</text>
-<line class="rg" x1="50" y1="50" x2="82.0" y2="50.0">
-</line>
-<text class="rl" x="89.7" y="50.0">Assist</text>
-<line class="rg" x1="50" y1="50" x2="50.0" y2="82.0">
-</line>
-<text class="rl" x="50.0" y="89.7">Difese</text>
-<line class="rg" x1="50" y1="50" x2="18.0" y2="50.0">
-</line>
-<text class="rl" x="10.3" y="50.0">Turnover</text>
-<polygon class="rpa" points="50.0,45.6 57.1,50.0 50.0,60.0 34.4,50.0">
-</polygon>
-<polygon class="rp rp0" points="50.0,50.0 50.0,50.0 50.0,50.0 50.0,50.0">
-</polygon>
-</svg>
-  <div class="mu fs13 tc">
-<span class="rk0">■</span> #1 Anna · <span class="rka">┄</span> media dei compagni</div>
-  <div class="wrap mt6">
-<table class="cmp rdt">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Valore</th>
-<th>Compagni</th>
-<th>Posto</th>
-</tr>
-<tr>
-<td>Goal per meta</td>
-<td>
-<b>0,00</b>
-</td>
-<td class="mu">0,14</td>
-<td class="mu">4° su 10</td>
-</tr>
-<tr>
-<td>Assist per meta</td>
-<td>
-<b>0,00</b>
-</td>
-<td class="mu">0,03</td>
-<td class="mu">3° su 10</td>
-</tr>
-<tr>
-<td>Difese per meta</td>
-<td>
-<b>0,00</b>
-</td>
-<td class="mu">0,08</td>
-<td class="mu">5° su 10</td>
-</tr>
-<tr>
-<td>Turnover per meta (meno è meglio)</td>
-<td>
-<b class="bst">0,00</b>
-</td>
-<td class="mu">0,18</td>
-<td class="mu">1° su 10</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="mu fs12 mt6">In verde dove fa meglio della media dei compagni.</div>
-<div class="mu fs13 mt4">Pochi dati: 1 meta (meno di 5); i valori per meta possono cambiare molto.</div>
-</div>
 </div>
 </div>
  <h2>Per partita</h2>
-<div class="card wrap">
-<table>
+<div class="card wrap" style="padding:6px 10px">
+<table class="ptab">
 <tbody>
 <tr>
 <th>Partita</th>
 <th>Mete</th>
 <th>Goal</th>
 <th>Ass</th>
-<th>G+A</th>
-<th>TO</th>
 <th>Dif</th>
+<th>TO</th>
 <th>+/−</th>
 </tr>
 <tr>
-<td>Partita 3</td>
+<td class="pname">
+<button class="stx tdb" data-a="opg" data-r="s" data-v="g1792224000000">1. Partita 3</button>
+</td>
 <td>1</td>
-<td>0</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>

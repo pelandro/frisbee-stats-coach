@@ -62,10 +62,11 @@
 </div>
 </div>
 <div class="vbar">
-<div class="segc" role="tablist" aria-label="Livello di dettaglio">
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
 <button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
 <button data-a="lv" data-v="a" role="tab" aria-selected="true" class="on">Analisi</button>
-<button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="false" class="">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Mete</button>
 </div>
 </div>
 <span id="lvtop">
@@ -85,87 +86,99 @@
 <nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="at">Attacco</button>
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="di">Difesa</button>
-<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="gi">Giocatori</button>
-<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="zo">Zona</button>
 <button class="chip on sm" role="tab" aria-selected="true" data-a="lvs" data-v="to">Turnover</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="zo">Zona</button>
 </nav>
 <div class="lvb">
 <div class="card">
 <div class="kts">
 <div class="kt">
-<div class="kl">Turnover per meta</div>
+<div class="kl">Nelle mete in attacco</div>
 <div class="kv">
-<b>0,60</b>
+<b>1,00</b>
 </div>
-<div class="ks">3 in 5 mete</div>
+<div class="ks">2 in 2 mete</div>
 </div>
+<div class="kt">
+<div class="kl">Nelle mete in difesa</div>
+<div class="kv">
+<b>0,33</b>
 </div>
-<b style="display:block;margin:12px 0 4px">Per tipo</b>
-<div class="wrap">
-<table class="cmp">
-<tbody>
-<tr>
-<th>
-</th>
-<th>Turnover</th>
-<th>Sul totale (3)</th>
-</tr>
-<tr>
-<td>Lancio</td>
-<td>
-<b>1</b>
-</td>
-<td>33%</td>
-</tr>
-<tr>
-<td>Intercetto</td>
-<td>
-<b>0</b>
-</td>
-<td>0%</td>
-</tr>
-<tr>
-<td>Presa</td>
-<td>
-<b>2</b>
-</td>
-<td>67%</td>
-</tr>
-<tr>
-<td>Stall out</td>
-<td>
-<b>0</b>
-</td>
-<td>0%</td>
-</tr>
-</tbody>
-</table>
+<div class="ks">1 in 3 mete</div>
 </div>
 </div>
+<div class="mu fs12 mt8">Turnover nostri per meta giocata: 3 turnover in 5 mete.</div>
+</div>
+  <div class="pcols two">
 <div class="card">
-<b>Turnover per zona di campo</b>
-<div class="kts k3 mt8">
-<div class="kt">
-<div class="kl">Centro campo</div>
-<div class="kv">
-<b>1</b>
+<b>Come perdiamo il disco</b>
+<div class="mt8">
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">Errore di presa</span>
+<span class="brv">
+<b>2</b> <small>67%</small>
+</span>
 </div>
-<div class="ks">33%</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-w" style="width:66.7%">
+</i>
 </div>
-<div class="kt">
-<div class="kl">Zona di meta</div>
-<div class="kv">
-<b>1</b>
 </div>
-<div class="ks">33%</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">Errore di lancio</span>
+<span class="brv">
+<b>1</b> <small>33%</small>
+</span>
 </div>
-<div class="kt">
-<div class="kl">Non indicato</div>
-<div class="kv">
-<b>1</b>
+<div class="brt" aria-hidden="true">
+<i class="sg-w" style="width:33.3%">
+</i>
 </div>
-<div class="ks">33%</div>
 </div>
+</div>
+</div>
+</div>
+  <div class="card">
+<b>Dove perdiamo il disco</b>
+<div class="mt8">
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">Centro campo</span>
+<span class="brv">
+<b>1</b> <small>50%</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-w" style="width:50.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">Zona di meta</span>
+<span class="brv">
+<b>1</b> <small>50%</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-w" style="width:50.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="mu fs13 mt8">Posizione indicata in 2 su 3. Le percentuali contano solo quelli.</div>
+<button class="big mt12" data-a="fill">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M16.5 3.5l4 4L8 20H4v-4z">
+</path>
+<path d="M13.5 6.5l4 4">
+</path>
+</svg>Completa 1 turnover</button>
 </div>
 </div>
 </div>

@@ -1,10 +1,11 @@
 [app]
 <div class="lt">Generali</div>
 <div class="vbar">
-<div class="segc" role="tablist" aria-label="Livello di dettaglio">
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
 <button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
 <button data-a="lv" data-v="a" role="tab" aria-selected="true" class="on">Analisi</button>
-<button data-a="lv" data-v="d" role="tab" aria-selected="false" class="">Dettagli</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="false" class="">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Storico</button>
 </div>
 </div>
 <span id="lvtop">
@@ -24,10 +25,8 @@
 <nav class="secx lvc" role="tablist" aria-label="Sezione dell’analisi">
 <button class="chip on sm" role="tab" aria-selected="true" data-a="lvs" data-v="at">Attacco</button>
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="di">Difesa</button>
-<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="gi">Giocatori</button>
-<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="zo">Zona</button>
 <button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="to">Turnover</button>
-<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="cf">Confronto</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvs" data-v="zo">Zona</button>
 </nav>
 <div class="lvb">
 <div class="card">
@@ -40,18 +39,18 @@
 <div class="ks">30 su 40</div>
 </div>
 <div class="kt">
-<div class="kl">Clean hold sugli hold</div>
-<div class="kv">
-<b>50%</b>
-</div>
-<div class="ks">15 su 30</div>
-</div>
-<div class="kt">
-<div class="kl">Clean hold sulle mete in attacco</div>
+<div class="kl">Hold senza turnover</div>
 <div class="kv">
 <b>38%</b>
 </div>
-<div class="ks">15 su 40</div>
+<div class="ks">15 su 40 · 50% degli hold</div>
+</div>
+<div class="kt">
+<div class="kl">Efficienza offensiva</div>
+<div class="kv">
+<b>48%</b>
+</div>
+<div class="ks">58 su 122 possessi</div>
 </div>
 <div class="kt">
 <div class="kl">Turnover per meta in attacco</div>

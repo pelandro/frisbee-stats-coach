@@ -30,8 +30,8 @@ async function screens(h, shot) {
   await h.act('menu', gid(7)); await shot('menu-partita'); await h.act('mclose');
   await h.act('tab', 'team'); await shot('squadra'); await h.act('tab', 'home');
   await h.act('newg'); await shot('nuova-partita'); await h.act('nfx');
-  await h.act('opg', gid(0)); await shot('partita-in-corso'); await h.act('help'); await shot('aiuto'); await h.act('close');
-  await h.act('goal').catch(() => {}); await shot('azione-live'); await h.key('Escape');
+  await h.act('opg', gid(0)); await shot('partita-in-corso'); await h.act('help'); await shot('aiuto'); await h.act('close'); await h.tick(600);
+  await h.act('def'); await shot('azione-live'); await h.key('Escape');
   await h.act('back');
   await h.act('opg', gid(7)); await shot('partita-conclusa'); await h.act('tab', 'stats'); await shot('statistiche-riepilogo', true); await h.act('rep'); await shot('report'); await h.act('repx'); await h.act('lv', 'a'); await shot('statistiche-analisi', true); await h.act('lv', 'm'); await shot('statistiche-mete', true);
   await h.act('lv', 'g'); await shot('statistiche-giocatori', true);
@@ -100,7 +100,7 @@ for (const cfg of CONFIGS) {
       await h.close();
       h = await createHarness({ target, seed: sc.seed, viewport: cfg.viewport, colorScheme: cfg.colorScheme });
       const I = await h.ids();
-      await h.act('newg'); await h.set('#nn', 'vs Avanzata'); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfr', 'a'); await shot('avanzata-nuova-partita', true);
+      await h.act('newg'); await h.set('#nn', 'vs Avanzata'); await h.regole(); await h.act('nfm', 'grass'); await h.act('nff', 'O'); await h.act('nfr', 'a'); await shot('avanzata-nuova-partita', true);
       await h.act('nfc'); await h.tick(15000); for (const i of I.slice(0, 7)) await h.act('tog', i); await h.act('start'); await h.tick(5000);
       await shot('avanzata-inizio');
       await h.field(.12, .5); await h.act('av_p', I[0]); await h.field(.30, .35); await h.act('av_p', I[1]); await h.field(.5, .6); await h.act('av_p', I[2]); await h.field(.62, .3); await h.act('av_p', I[3]); await h.field(.8, .45);

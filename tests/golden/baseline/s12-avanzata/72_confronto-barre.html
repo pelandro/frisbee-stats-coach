@@ -1,0 +1,527 @@
+[app]
+<div class="hdr">
+<div class="hrow">
+<button class="back bkc" data-a="back" aria-label="Partite">
+<svg class="chv" viewBox="0 0 11 19" aria-hidden="true">
+<path d="M9.2 1.7L1.9 9.5l7.3 7.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</button>
+<div class="htitle">
+<b>vs Avanzata</b>
+<div class="mu">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19.5C5 11 10.5 5 20 4.5c0 9.5-6 15-14.5 15">
+</path>
+<path d="M5 19.5l7.5-7.5">
+</path>
+</svg>Grass 7v7 · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<circle cx="12" cy="12" r="5">
+</circle>
+<circle cx="12" cy="12" r="1.3" fill="currentColor">
+</circle>
+</svg>Avanzata</div>
+</div>
+<div class="hscore">
+<small>NOI</small>
+<span class="lead">4</span>
+<i>–</i>
+<span class="">1</span>
+<small>LORO</small>
+</div>
+</div>
+<div class="mu hinfo">
+<span class="hit">
+<span class="hst">Terminata</span>
+<span class="hst" title="Durata della partita">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="13.5" r="7.5">
+</circle>
+<path d="M12 9.5v4l2.5 2M9.5 3h5">
+</path>
+</svg>
+<span id="gt">0:00</span>
+</span>
+<span class="hst" title="Si gioca a 15">a 15</span>
+</span>
+<span class="hbtns">
+<button class="gbtn icon-only" data-a="fldm" aria-label="Modalità campo: contrasto, trasparenze e dimensione del testo">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4">
+</path>
+</svg>
+</button>
+<button class="gbtn icon-only" data-a="help" aria-label="Come funziona">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M12 11v5.5">
+</path>
+<circle cx="12" cy="7.8" r=".6" fill="currentColor">
+</circle>
+</svg>
+</button>
+</span>
+</div>
+</div>
+<div class="vbar">
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
+<button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
+<button data-a="lv" data-v="a" role="tab" aria-selected="false" class="">Analisi</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="true" class="on">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Mete</button>
+</div>
+</div>
+<span id="lvtop">
+</span>
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="false">
+<span>Filtri <small class="mu">nessuno</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+</div>
+<nav class="secx lvc" role="tablist" aria-label="Sezione dei giocatori">
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvg" data-v="ta">Tabella</button>
+<button class="chip on sm" role="tab" aria-selected="true" data-a="lvg" data-v="cp">Confronto</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvg" data-v="ln">Linee</button>
+</nav>
+<div class="lvb">
+<div class="card">
+<b>Chi vuoi confrontare?</b>
+<div class="mu mb6">3 di 4 scelti</div>
+<div class="chips avy avw">
+<button class="chip on" data-a="an_cp" data-v="p1" aria-pressed="true">#1 Anna</button>
+<button class="chip on" data-a="an_cp" data-v="p2" aria-pressed="true">#2 Bruno</button>
+<button class="chip on" data-a="an_cp" data-v="p3" aria-pressed="true">#3 Carla</button>
+<button class="chip alt" data-a="an_cp" data-v="p4" aria-pressed="false">#4 Dario</button>
+<button class="chip alt" data-a="an_cp" data-v="p5" aria-pressed="false">#5 Elena</button>
+<button class="chip alt" data-a="an_cp" data-v="p6" aria-pressed="false">#6 Fabio</button>
+<button class="chip alt" data-a="an_cp" data-v="p7" aria-pressed="false">#7 Giulia</button>
+<button class="chip alt" data-a="an_cp" data-v="p8" aria-pressed="false">#8 Hugo</button>
+</div>
+</div>
+<div class="row segc mt8">
+<button data-a="an_cm" data-v="b" class="on" aria-pressed="true">Barre</button>
+<button data-a="an_cm" data-v="r" class="" aria-pressed="false">Radar</button>
+</div>
+<div class="card">
+<div class="bgr">
+<b class="bgt">Goal ogni 10 mete</b>
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">#1 Anna</span>
+<span class="brv">
+<b>4,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#2 Bruno</span>
+<span class="brv">
+<b>0,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#3 Carla</span>
+<span class="brv">
+<b>2,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:50.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="bgr">
+<b class="bgt">Assist ogni 10 mete</b>
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">#1 Anna</span>
+<span class="brv">
+<b>0,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#2 Bruno</span>
+<span class="brv">
+<b>2,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#3 Carla</span>
+<span class="brv">
+<b>0,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="bgr">
+<b class="bgt">Difese ogni 10 mete</b>
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">#1 Anna</span>
+<span class="brv">
+<b>0,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#2 Bruno</span>
+<span class="brv">
+<b>0,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#3 Carla</span>
+<span class="brv">
+<b>0,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="bgr">
+<b class="bgt">Turnover ogni 10 mete <small class="mu">meno è meglio</small>
+</b>
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">#1 Anna</span>
+<span class="brv">
+<b>2,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#2 Bruno</span>
+<span class="brv">
+<b>2,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#3 Carla</span>
+<span class="brv">
+<b>0,0</b> <small>in 5 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="bgr">
+<b class="bgt">Tocchi ogni 10 mete</b>
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">#1 Anna</span>
+<span class="brv">
+<b>12,5</b> <small>in 4 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#2 Bruno</span>
+<span class="brv">
+<b>5,0</b> <small>in 4 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:40.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#3 Carla</span>
+<span class="brv">
+<b>5,0</b> <small>in 4 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:40.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="bgr">
+<b class="bgt">Assist secondari ogni 10 mete</b>
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">#1 Anna</span>
+<span class="brv">
+<b>2,5</b> <small>in 4 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#2 Bruno</span>
+<span class="brv">
+<b>0,0</b> <small>in 4 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#3 Carla</span>
+<span class="brv">
+<b>0,0</b> <small>in 4 mete</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="bgr">
+<b class="bgt">Lanci completati</b>
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">#1 Anna</span>
+<span class="brv">
+<b>100%</b> <small>3 su 3</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#2 Bruno</span>
+<span class="brv">
+<b>67%</b> <small>2 su 3</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:66.7%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#3 Carla</span>
+<span class="brv">
+<b>100%</b> <small>1 su 1</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="bgr">
+<b class="bgt">Presa (ricezioni su lanci diretti a lui)</b>
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">#1 Anna</span>
+<span class="brv">
+<b>67%</b> <small>2 su 3</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:66.7%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#2 Bruno</span>
+<span class="brv">
+<b>100%</b> <small>2 su 2</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#3 Carla</span>
+<span class="brv">
+<b>100%</b> <small>2 su 2</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+<div class="bgr">
+<b class="bgt">Avanzamento medio di un lancio completato</b>
+<div class="bars">
+<div class="brr">
+<div class="brh">
+<span class="brn">#1 Anna</span>
+<span class="brv">
+<b>18,0 m</b> <small>in 1 lancio</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:100.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#2 Bruno</span>
+<span class="brv">
+<b>–</b> <small>nessun dato</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+<div class="brr">
+<div class="brh">
+<span class="brn">#3 Carla</span>
+<span class="brv">
+<b>–</b> <small>nessun dato</small>
+</span>
+</div>
+<div class="brt" aria-hidden="true">
+<i class="sg-d" style="width:0.0%">
+</i>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mu fs12 hint">In ogni gruppo la barra piena è il valore più alto fra i giocatori scelti.</div>
+</div>
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:50%;width:50%">
+</i>
+<button data-a="tab" data-v="game" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="12" cy="12" r="8.6">
+</circle>
+<circle cx="12" cy="12" r="5.4">
+</circle>
+<path d="M9.6 9.8a3.4 3.4 0 0 1 4.6-.2">
+</path>
+</svg>
+<span>Partita</span>
+</button>
+<button data-a="tab" data-v="stats" class="act" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect class="f" x="4" y="12.5" width="3.8" height="7.5" rx="1.1">
+</rect>
+<rect class="f" x="10.1" y="8" width="3.8" height="12" rx="1.1">
+</rect>
+<rect class="f" x="16.2" y="3.8" width="3.8" height="16.2" rx="1.1">
+</rect>
+</svg>
+<span>Statistiche</span>
+</button>
+</div>
+[nb]
+
+[rep]
+
+[toast] 
+[menu] 
+[body] 
+[html] 
+[scrollY] 0
+[styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

@@ -88,6 +88,7 @@ console.log('▸ Modalità campo dalla partita');
   ok('contrasto alto e testo grande si applicano subito', await h.page.evaluate(() => document.documentElement.getAttribute('data-hc') === '1' && document.documentElement.getAttribute('data-tz') === '1'));
   await h.act('shx'); await h.tick(400);
   ok('il foglio si chiude e la partita è dov\'era', await h.page.evaluate(() => !document.querySelector('.sheet') && !!document.querySelector('.hdr')));
+  ok('contrasto alto: nella Home la riga della partita in corso è chiara su scuro', await h.page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = '<button class="pinl"><span class="pis mu">Meta 5 in corso</span></button>'; document.body.appendChild(d); const c = getComputedStyle(d.querySelector('.pis')).color.match(/[\d.]+/g).map(Number); d.remove(); return Math.min(c[0], c[1], c[2]) > 200; }));
   ok('contrasto alto: il nome di chi ha il disco resta a colore pieno', await h.page.evaluate(() => { const d = document.createElement('div'); d.className = 'avp'; d.innerHTML = '<button class="on off">#4</button><button class="off">#5</button>'; document.body.append(d); const [a, b] = [...d.children].map(x => getComputedStyle(x).opacity); d.remove(); return a === '1' && +b < 1; }));
   await h.act('fldm'); await h.act('fld', 'hc:0'); await h.act('fld', 'tz:0'); await h.tick(200);
   ok('si torna alle impostazioni di prima', await h.page.evaluate(() => !document.documentElement.hasAttribute('data-hc') && !document.documentElement.hasAttribute('data-tz')));

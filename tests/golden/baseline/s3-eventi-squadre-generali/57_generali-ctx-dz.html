@@ -1,0 +1,264 @@
+[app]
+<div class="lt">Generali</div>
+<div class="vbar">
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
+<button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
+<button data-a="lv" data-v="a" role="tab" aria-selected="false" class="">Analisi</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="true" class="on">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Storico</button>
+</div>
+</div>
+<span id="lvtop">
+</span>
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="true">
+<span class="fl2">7 partite<small class="fon">Open · tutte le squadre · noi a zona</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<button class="chip alt sm" data-a="fclr">Azzera</button>
+</div>
+<div class="flb">
+<div class="flc">
+<div class="mu mb6">Categoria (Open e Mixed non si mescolano mai)</div>
+<div class="row segc">
+<button data-a="cat" data-v="O" class="on" aria-pressed="true">Open</button>
+<button data-a="cat" data-v="M" class="" aria-pressed="false">Mixed</button>
+</div>
+<div class="mu" style="margin:12px 0 6px">Squadra</div>
+<div class="chips">
+<button class="chip on" aria-pressed="true" data-a="tf" data-v="">Tutte</button>
+<button class="chip" aria-pressed="false" data-a="tf" data-v="t1792396800000">Open A</button>
+</div>
+</div>
+<div class="fls">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+<b>Partite incluse: 7/7</b>
+<button data-a="selopen" style="min-height:38px;padding:4px 12px;flex:none">Scegli partite</button>
+</div>
+</div>
+<div class="mu lbm">Periodo</div>
+<div class="row segc">
+<button data-a="per" data-v="all" class="on" aria-pressed="true">Tutta</button>
+<button data-a="per" data-v="h1" class="" aria-pressed="false">1° half</button>
+<button data-a="per" data-v="h2" class="" aria-pressed="false">2° half</button>
+</div>
+<div class="mu lbm">Contesto (difesa a uomo o a zona)</div>
+<div class="chips">
+<button class="chip " aria-pressed="false" data-a="ctx" data-v="all">Tutto</button>
+<button class="chip " aria-pressed="false" data-a="ctx" data-v="ao">Attacco vs uomo</button>
+<button class="chip " aria-pressed="false" data-a="ctx" data-v="az">Attacco vs zona</button>
+<button class="chip " aria-pressed="false" data-a="ctx" data-v="do">Noi a uomo</button>
+<button class="chip on" aria-pressed="true" data-a="ctx" data-v="dz">Noi a zona</button>
+</div>
+<div class="mu fs13 mt8">I filtri valgono per tutte le statistiche; PDF e testo restano completi. Vittorie, sconfitte e risultati sono sempre della partita intera.</div>
+</div>
+</div>
+<nav class="secx lvc" role="tablist" aria-label="Sezione dei giocatori">
+<button class="chip on sm" role="tab" aria-selected="true" data-a="lvg" data-v="ta">Tabella</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvg" data-v="cp">Confronto</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvg" data-v="ln">Linee</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvg" data-v="co">Coppie</button>
+</nav>
+<div class="lvb">
+<div class="chips tbg" role="group" aria-label="Colonne della tabella">
+<button class="chip on sm" data-a="tbc" data-v="p" aria-pressed="true">Principali</button>
+<button class="chip alt sm" data-a="tbc" data-v="i" aria-pressed="false">Impiego</button>
+<button class="chip alt sm" data-a="tbc" data-v="r" aria-pressed="false">Altro</button>
+<button class="chip alt sm" data-a="tbc" data-v="x" aria-pressed="false">Tutte</button>
+</div>
+<div class="card wrap pw fit" style="padding:6px 10px" id="plh">
+<table class="ptab">
+<tbody>
+<tr>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="name">Giocatore</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pt" title="Mete giocate" aria-label="Mete: Mete giocate">Mete</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="g">Goal</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="a" title="Assist" aria-label="Ass: Assist">Ass</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="df" title="Difese" aria-label="Dif: Difese">Dif</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="to" title="Turnover" aria-label="TO: Turnover">TO</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pm" title="Goal + assist + difese − turnover" aria-label="+/−: Goal + assist + difese − turnover">+/−</button>
+</th>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1">#1 Anna</button>
+</td>
+<td>11</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p2">#2 Bruno</button>
+</td>
+<td>12</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>+2</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p3">#3 Carla</button>
+</td>
+<td>17</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>+3</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p4">#4 Dario R.</button>
+</td>
+<td>17</td>
+<td>2</td>
+<td>1</td>
+<td class="best">4</td>
+<td>3</td>
+<td>+4</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p5">#5 Elena</button>
+</td>
+<td>16</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td class="best">+5</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p6">#6 Fabio</button>
+</td>
+<td>17</td>
+<td>2</td>
+<td class="best">3</td>
+<td>0</td>
+<td>1</td>
+<td>+4</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p7">#7 Giulia</button>
+</td>
+<td>11</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>+2</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p8">#8 Hugo</button>
+</td>
+<td>12</td>
+<td class="best">3</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td class="best">+5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="lgr">
+<button class="lgb" data-a="open" data-v="leg" aria-expanded="false">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M12 11v5.5">
+</path>
+<circle cx="12" cy="7.8" r=".6" fill="currentColor">
+</circle>
+</svg>Legenda<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<span class="mu fs12">Tocca un’intestazione per ordinare, un nome per la scheda</span>
+</div>
+</div>
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:25%;width:25%">
+</i>
+<button data-a="tab" data-v="home" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z">
+</path>
+<path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8">
+</path>
+</svg>
+<span>Partite</span>
+</button>
+<button data-a="tab" data-v="all" class="act" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 4v16h16">
+</path>
+<path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none">
+</path>
+<path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2">
+</path>
+</svg>
+<span>Generali</span>
+</button>
+<button data-a="tab" data-v="team" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="9" cy="8" r="3.4">
+</circle>
+<path class="f" d="M2.8 19.6c0-3.6 2.8-6 6.2-6s6.2 2.4 6.2 6z">
+</path>
+<circle cx="16.8" cy="8.6" r="2.6">
+</circle>
+<path d="M17.2 13.7c2.4.3 4.2 2.4 4.2 5.4">
+</path>
+</svg>
+<span>Squadra</span>
+</button>
+<button data-a="tab" data-v="set" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path class="f" fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0z">
+</path>
+<circle cx="12" cy="12" r="3">
+</circle>
+</svg>
+<span>Impostazioni</span>
+</button>
+</div>
+[nb]
+<span>Generali</span>
+[rep]
+
+[toast] 
+[menu] 
+[body] 
+[html] 
+[scrollY] 0
+[styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.830);--

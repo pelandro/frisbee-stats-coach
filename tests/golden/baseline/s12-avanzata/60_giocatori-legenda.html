@@ -1,0 +1,583 @@
+[app]
+<div class="hdr">
+<div class="hrow">
+<button class="back bkc" data-a="back" aria-label="Partite">
+<svg class="chv" viewBox="0 0 11 19" aria-hidden="true">
+<path d="M9.2 1.7L1.9 9.5l7.3 7.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+</path>
+</svg>
+</button>
+<div class="htitle">
+<b>vs Avanzata</b>
+<div class="mu">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 19.5C5 11 10.5 5 20 4.5c0 9.5-6 15-14.5 15">
+</path>
+<path d="M5 19.5l7.5-7.5">
+</path>
+</svg>Grass 7v7 · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<circle cx="12" cy="12" r="5">
+</circle>
+<circle cx="12" cy="12" r="1.3" fill="currentColor">
+</circle>
+</svg>Avanzata</div>
+</div>
+<div class="hscore">
+<small>NOI</small>
+<span class="lead">4</span>
+<i>–</i>
+<span class="">1</span>
+<small>LORO</small>
+</div>
+</div>
+<div class="mu hinfo">
+<span class="hit">
+<span class="hst">Terminata</span>
+<span class="hst" title="Durata della partita">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="13.5" r="7.5">
+</circle>
+<path d="M12 9.5v4l2.5 2M9.5 3h5">
+</path>
+</svg>
+<span id="gt">0:00</span>
+</span>
+<span class="hst" title="Si gioca a 15">a 15</span>
+</span>
+<span class="hbtns">
+<button class="gbtn icon-only" data-a="fldm" aria-label="Modalità campo: contrasto, trasparenze e dimensione del testo">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="4">
+</circle>
+<path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4">
+</path>
+</svg>
+</button>
+<button class="gbtn icon-only" data-a="help" aria-label="Come funziona">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M12 11v5.5">
+</path>
+<circle cx="12" cy="7.8" r=".6" fill="currentColor">
+</circle>
+</svg>
+</button>
+</span>
+</div>
+</div>
+<div class="vbar">
+<div class="segc" role="tablist" aria-label="Statistiche: cosa guardare">
+<button data-a="lv" data-v="r" role="tab" aria-selected="false" class="">Riepilogo</button>
+<button data-a="lv" data-v="a" role="tab" aria-selected="false" class="">Analisi</button>
+<button data-a="lv" data-v="g" role="tab" aria-selected="true" class="on">Giocatori</button>
+<button data-a="lv" data-v="m" role="tab" aria-selected="false" class="">Mete</button>
+</div>
+</div>
+<span id="lvtop">
+</span>
+<div class="card flt">
+<div class="flh">
+<button class="hdb" data-a="open" data-v="filt" aria-expanded="false">
+<span>Filtri <small class="mu">nessuno</small>
+</span>
+<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+</div>
+</div>
+<nav class="secx lvc" role="tablist" aria-label="Sezione dei giocatori">
+<button class="chip on sm" role="tab" aria-selected="true" data-a="lvg" data-v="ta">Tabella</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvg" data-v="cp">Confronto</button>
+<button class="chip alt sm" role="tab" aria-selected="false" data-a="lvg" data-v="ln">Linee</button>
+</nav>
+<div class="lvb">
+<div class="chips tbg" role="group" aria-label="Colonne della tabella">
+<button class="chip alt sm" data-a="tbc" data-v="p" aria-pressed="false">Principali</button>
+<button class="chip alt sm" data-a="tbc" data-v="i" aria-pressed="false">Impiego</button>
+<button class="chip alt sm" data-a="tbc" data-v="r" aria-pressed="false">Altro</button>
+<button class="chip alt sm" data-a="tbc" data-v="t" aria-pressed="false">Passaggi</button>
+<button class="chip alt sm" data-a="tbc" data-v="c" aria-pressed="false">Ricezioni</button>
+<button class="chip alt sm" data-a="tbc" data-v="m" aria-pressed="false">Metri</button>
+<button class="chip on sm" data-a="tbc" data-v="x" aria-pressed="true">Tutte</button>
+</div>
+<div class="card wrap pw" style="padding:6px 10px" id="plh">
+<table class="ptab">
+<tbody>
+<tr>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="name">Giocatore</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pt" title="Mete giocate" aria-label="Mete: Mete giocate">Mete</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="g">Goal</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="a" title="Assist" aria-label="Ass: Assist">Ass</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="df" title="Difese" aria-label="Dif: Difese">Dif</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="to" title="Turnover" aria-label="TO: Turnover">TO</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pm" title="Goal + assist + difese − turnover" aria-label="+/−: Goal + assist + difese − turnover">+/−</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pa" title="Mete giocate partendo in attacco" aria-label="M.Att: Mete giocate partendo in attacco">M.Att</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pd" title="Mete giocate partendo in difesa" aria-label="M.Dif: Mete giocate partendo in difesa">M.Dif</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="hp" title="Hold della squadra con il giocatore in campo" aria-label="Hold: Hold della squadra con il giocatore in campo">Hold</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="bp" title="Break della squadra con il giocatore in campo" aria-label="Break: Break della squadra con il giocatore in campo">Break</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="ga" title="Goal più assist" aria-label="G+A: Goal più assist">G+A</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="gam" title="Goal più assist ogni 10 mete giocate" aria-label="G+A/10: Goal più assist ogni 10 mete giocate">G+A/10</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="st" title="Giocate spettacolari" aria-label="⭐: Giocate spettacolari">⭐</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="sk" title="Giocate da dimenticare" aria-label="💀: Giocate da dimenticare">💀</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="pl" title="Pull dentro su totali" aria-label="Pull: Pull dentro su totali">Pull</button>
+</th>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1">#1 Anna</button>
+</td>
+<td>5</td>
+<td class="best">2</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>+1</td>
+<td>2</td>
+<td>3</td>
+<td>–</td>
+<td>–</td>
+<td class="best">2</td>
+<td>4,0</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p2">#2 Bruno</button>
+</td>
+<td>5</td>
+<td>0</td>
+<td class="best">1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>3</td>
+<td>–</td>
+<td>–</td>
+<td>1</td>
+<td>2,0</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p3">#3 Carla</button>
+</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>+1</td>
+<td>2</td>
+<td>3</td>
+<td>–</td>
+<td>–</td>
+<td>1</td>
+<td>2,0</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p4">#4 Dario</button>
+</td>
+<td>5</td>
+<td>0</td>
+<td class="best">1</td>
+<td>1</td>
+<td>0</td>
+<td>+2</td>
+<td>2</td>
+<td>3</td>
+<td>–</td>
+<td>–</td>
+<td>1</td>
+<td>2,0</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p5">#5 Elena</button>
+</td>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+<td class="best">2</td>
+<td>0</td>
+<td class="best">+3</td>
+<td>2</td>
+<td>3</td>
+<td>–</td>
+<td>–</td>
+<td>1</td>
+<td>2,0</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p6">#6 Fabio</button>
+</td>
+<td>5</td>
+<td>0</td>
+<td class="best">1</td>
+<td>0</td>
+<td>0</td>
+<td>+1</td>
+<td>2</td>
+<td>3</td>
+<td>–</td>
+<td>–</td>
+<td>1</td>
+<td>2,0</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p7">#7 Giulia</button>
+</td>
+<td>2</td>
+<td>0</td>
+<td class="best">1</td>
+<td>0</td>
+<td>0</td>
+<td>+1</td>
+<td>2</td>
+<td>0</td>
+<td>–</td>
+<td>–</td>
+<td>1</td>
+<td class="best">5,0</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p8">#8 Hugo</button>
+</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>–</td>
+<td>–</td>
+<td>0</td>
+<td>0,0</td>
+<td>0</td>
+<td>0</td>
+<td>3/3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="lgr">
+<button class="lgb" data-a="open" data-v="leg" aria-expanded="true">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9">
+</circle>
+<path d="M12 11v5.5">
+</path>
+<circle cx="12" cy="7.8" r=".6" fill="currentColor">
+</circle>
+</svg>Legenda<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M1.5 1.5l5.5 5 5.5-5">
+</path>
+</svg>
+</button>
+<span class="mu fs12 drop">Tocca un’intestazione per ordinare, un nome per la scheda</span>
+</div>
+<div class="legend mu">Mete = mete giocate · Goal: il Callahan vale come goal e come assist · Ass = assist · Dif = difese · TO = turnover · +/− = goal + assist + difese − turnover · M.Att / M.Dif = mete partite in attacco / in difesa · Hold / Break = quanto la squadra ha segnato con il giocatore in campo, partendo in attacco / in difesa (sotto le 5 mete c’è «–») · G+A = goal + assist · G+A/10 = goal + assist ogni 10 mete giocate · ⭐ / 💀 = giocate spettacolari / da dimenticare · Pull = dentro / totali</div>
+<div class="card wrap pw" style="padding:6px 10px">
+<table class="ptab">
+<tbody>
+<tr>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:name">Giocatore</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:mp" title="Mete con passaggi registrati" aria-label="Mete reg.: Mete con passaggi registrati">Mete reg.</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:tc" title="Ricezioni più riprese del disco" aria-label="Tocchi: Ricezioni più riprese del disco">Tocchi</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:uso" title="Quota dei tocchi della squadra" aria-label="Uso: Quota dei tocchi della squadra">Uso</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:lt" title="Lanci completati su tentati" aria-label="Lanci: Lanci completati su tentati">Lanci</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:cmp" title="Lanci completati" aria-label="Compl.: Lanci completati">Compl.</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:rc" title="Ricezioni" aria-label="Ric.: Ricezioni">Ric.</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:rd" title="Lanci diretti a lui non presi" aria-label="Drop: Lanci diretti a lui non presi">Drop</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:pre" title="Ricezioni su ricezioni più drop" aria-label="Presa: Ricezioni su ricezioni più drop">Presa</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:sa" title="Assist secondari" aria-label="Ass.2: Assist secondari">Ass.2</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:hn" title="Huck completati su tentati" aria-label="Huck: Huck completati su tentati">Huck</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:adv" title="Avanzamento medio dei lanci completati" aria-label="Avanz.: Avanzamento medio dei lanci completati">Avanz.</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:mtl" title="Metri guadagnati con i lanci" aria-label="m lanci: Metri guadagnati con i lanci">m lanci</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:mtr" title="Metri guadagnati con le ricezioni" aria-label="m ric.: Metri guadagnati con le ricezioni">m ric.</button>
+</th>
+<th class="thc">
+<button class="stx tdb" data-a="sort" data-v="p:mtt" title="Metri totali" aria-label="m tot.: Metri totali">m tot.</button>
+</th>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p1">#1 Anna</button>
+</td>
+<td>4</td>
+<td>5</td>
+<td>28%</td>
+<td>3/3</td>
+<td>100%</td>
+<td>2</td>
+<td>1</td>
+<td>67%</td>
+<td>1</td>
+<td>–</td>
+<td>18,0</td>
+<td>18</td>
+<td>30</td>
+<td>48</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p6">#6 Fabio</button>
+</td>
+<td>4</td>
+<td>3</td>
+<td>17%</td>
+<td>2/3</td>
+<td>67%</td>
+<td>3</td>
+<td>0</td>
+<td>100%</td>
+<td>1</td>
+<td>–</td>
+<td>-20,0</td>
+<td>−20</td>
+<td>−10</td>
+<td>−30</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p2">#2 Bruno</button>
+</td>
+<td>4</td>
+<td>2</td>
+<td>11%</td>
+<td>2/3</td>
+<td>67%</td>
+<td>2</td>
+<td>0</td>
+<td>100%</td>
+<td>0</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>18</td>
+<td>18</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p5">#5 Elena</button>
+</td>
+<td>4</td>
+<td>2</td>
+<td>11%</td>
+<td>3/3</td>
+<td>100%</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+<td>1</td>
+<td>–</td>
+<td>-10,0</td>
+<td>−10</td>
+<td>–</td>
+<td>−10</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p3">#3 Carla</button>
+</td>
+<td>4</td>
+<td>2</td>
+<td>11%</td>
+<td>1/1</td>
+<td>100%</td>
+<td>2</td>
+<td>0</td>
+<td>100%</td>
+<td>0</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p7">#7 Giulia</button>
+</td>
+<td>2</td>
+<td>2</td>
+<td>20%</td>
+<td>1/1</td>
+<td>100%</td>
+<td>2</td>
+<td>0</td>
+<td>100%</td>
+<td>0</td>
+<td>–</td>
+<td>30,0</td>
+<td>30</td>
+<td>−20</td>
+<td>10</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p4">#4 Dario</button>
+</td>
+<td>4</td>
+<td>1</td>
+<td>6%</td>
+<td>1/1</td>
+<td>100%</td>
+<td>1</td>
+<td>0</td>
+<td>100%</td>
+<td>0</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td class="pname">
+<button class="stx tdb" data-a="pl" data-v="p8">#8 Hugo</button>
+</td>
+<td>2</td>
+<td>0</td>
+<td>0%</td>
+<td>0/0</td>
+<td>–</td>
+<td>0</td>
+<td>0</td>
+<td>–</td>
+<td>0</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+[tabs]
+<div class="tb">
+<i id="tpill" style="left:50%;width:50%">
+</i>
+<button data-a="tab" data-v="game" class="" aria-current="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle class="f" cx="12" cy="12" r="8.6">
+</circle>
+<circle cx="12" cy="12" r="5.4">
+</circle>
+<path d="M9.6 9.8a3.4 3.4 0 0 1 4.6-.2">
+</path>
+</svg>
+<span>Partita</span>
+</button>
+<button data-a="tab" data-v="stats" class="act" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect class="f" x="4" y="12.5" width="3.8" height="7.5" rx="1.1">
+</rect>
+<rect class="f" x="10.1" y="8" width="3.8" height="12" rx="1.1">
+</rect>
+<rect class="f" x="16.2" y="3.8" width="3.8" height="16.2" rx="1.1">
+</rect>
+</svg>
+<span>Statistiche</span>
+</button>
+</div>
+[nb]
+
+[rep]
+
+[toast] 
+[menu] 
+[body] 
+[html] 
+[scrollY] 0
+[styles] 1208::root{--spr-snappy:linear(0,0.0376,0.126 | 963::root{--ac:#0c7a55;--acf:#0c7a55;--sortb | 376::root{--glass:rgba(249,249,251,0.650);--

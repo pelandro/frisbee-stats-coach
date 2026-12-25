@@ -137,12 +137,12 @@ function secTurnover(b) {
   let half = '';
   if (H) { const x = teamNums(H[0]), y = teamNums(H[1]), mx = x.no + x.nd, my = y.no + y.nd; half = `<div class="card"><b>Nei due half</b><div class="mt6">${table2(['1° half', '2° half'], [vsRow('Turnover per meta', freq(x.tot, mx), freq(y.tot, my), quo(x.tot, mx), quo(y.tot, my), -1)])}</div></div>`; }
   return `<div class="card">${tiles(per('Nelle mete in attacco', O.tot, O.no) + per('Nelle mete in difesa', D.tot, D.nd))}<div class="mu fs12 mt8">Turnover nostri per meta giocata: ${nPl(n.tot, 'turnover', 'turnover')} in ${mete(m)}.</div></div>
-  <div class="card"><b>Come perdiamo il disco</b>${T.h ? `<div class="mt8">${T.h}</div>` : ''}${missNote(b, T.k, n.tot, 'Tipo')}</div>
-  <div class="card"><b>Dove perdiamo il disco</b>${d.k ? `<div class="mt8">${bars([['Centro campo', d.c], ['Zona di meta', d.m]].filter(r => r[1]).sort((x, y) => y[1] - x[1]).map(([l, v]) => ({l, v, s: pct(v, d.k), f: v / d.k, k: 'w'})))}</div>` : ''}${missNote(b, d.k, d.t, 'Posizione')}</div>${fillBtn(b)}${half}`;
+  <div class="pcols two"><div class="card"><b>Come perdiamo il disco</b>${T.h ? `<div class="mt8">${T.h}</div>` : ''}${missNote(b, T.k, n.tot, 'Tipo')}</div>
+  <div class="card"><b>Dove perdiamo il disco</b>${d.k ? `<div class="mt8">${bars([['Centro campo', d.c], ['Zona di meta', d.m]].filter(r => r[1]).sort((x, y) => y[1] - x[1]).map(([l, v]) => ({l, v, s: pct(v, d.k), f: v / d.k, k: 'w'})))}</div>` : ''}${missNote(b, d.k, d.t, 'Posizione')}${fillBtn(b)}</div></div>${half}`;
 }
 function secZone(nc) {
   if (!nc.points.some(p => p.z)) return '<div class="card"><b>Nessuna meta segnata come “Zona”</b><div class="mu mt4">Segna “Zona” nelle mete in cui la usate, voi o loro: il confronto fra uomo e zona compare qui.</div></div>';
-  return cmpHtml(nc);
+  return `<div class="pcols two">${cmpHtml(nc)}</div>`;
 }
 const secMixed = b => genCard(b) + majHtml(b) || '<div class="card mu">Indica il genere dei giocatori in Squadra: qui compaiono goal, assist, difese e turnover di uomini e donne.</div>';
 /* nc = come b, ma senza il filtro uomo/zona (serve al confronto fra le due) */

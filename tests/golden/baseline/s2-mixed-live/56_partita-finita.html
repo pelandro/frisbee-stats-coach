@@ -74,9 +74,9 @@
 </path>
 </svg>Break</div>
 <div class="kv">
-<b>1/2</b>
+<b>50%</b>
 </div>
-<div class="ks">50% delle mete partite in difesa</div>
+<div class="ks">1 su 2</div>
 </div>
 <div class="kt">
 <div class="kl">
@@ -87,9 +87,9 @@
 </path>
 </svg>Hold</div>
 <div class="kv">
-<b>1/1</b>
+<b>100%</b>
 </div>
-<div class="ks">100% delle mete in attacco</div>
+<div class="ks">1 su 1</div>
 </div>
 <div class="kt">
 <div class="kl">
@@ -102,7 +102,7 @@
 <div class="kv">
 <b>1</b>
 </div>
-<div class="ks">lancio 1 · presa 0 · stall 0</div>
+<div class="ks">0,33 per meta</div>
 </div>
 <div class="kt">
 <div class="kl">
@@ -113,58 +113,45 @@
 <div class="kv">
 <b>2</b>
 </div>
-<div class="ks">tuffo 1 · stall 0 · err. avv. 0</div>
+<div class="ks">0 errori avversari</div>
 </div>
 </div>
 </div>
- <h2>Andamento gara</h2>
-<div class="card">
-<div style="display:flex;gap:14px;font-weight:700;margin-bottom:6px">
-<span style="color:var(--winT)">● Noi 2</span>
-<span style="color:var(--losT)">● Loro 1</span>
-</div>
-<svg class="chart" role="img" aria-label="Punteggio dopo ogni meta. 1: 1 a 0, 2: 2 a 0, 3: 2 a 1." viewBox="0 0 328 190">
-<line x1="30" x2="314" y1="164" y2="164" stroke="currentColor" opacity=".13">
-</line>
-<text x="24" y="168" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">0</text>
-<line x1="30" x2="314" y1="90" y2="90" stroke="currentColor" opacity=".13">
-</line>
-<text x="24" y="94" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">1</text>
-<line x1="30" x2="314" y1="16" y2="16" stroke="currentColor" opacity=".13">
-</line>
-<text x="24" y="20" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">2</text>
-<line x1="124.66666666666667" x2="124.66666666666667" y1="16" y2="164" stroke="currentColor" opacity=".45" stroke-dasharray="4 4">
-</line>
-<text x="128.66666666666669" y="160" text-anchor="start" font-size="10" fill="currentColor" opacity=".7">half</text>
-<polygon points="30,164 30,164 124.66666666666667,90 219.33333333333334,16 314,16 314,164" fill="var(--ch-pos)" opacity=".13">
-</polygon>
-<polyline points="30,164 124.66666666666667,164 219.33333333333334,164 314,90" fill="none" stroke="var(--ch-neg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-</polyline>
-<polyline points="30,164 124.66666666666667,90 219.33333333333334,16 314,16" fill="none" stroke="var(--ch-pos)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-</polyline>
-<circle cx="124.66666666666667" cy="90" r="4.5" fill="var(--ch-pos)" stroke="var(--card)" stroke-width="2">
-</circle>
-<circle cx="219.33333333333334" cy="16" r="4.5" fill="var(--ch-pos)" stroke="var(--card)" stroke-width="2">
-</circle>
-<circle cx="314" cy="90" r="4.5" fill="var(--ch-neg)" stroke="var(--card)" stroke-width="2">
-</circle>
-<text x="124.66666666666667" y="81" text-anchor="middle" font-size="14" fill="var(--ch-pos)">★</text>
-<text x="124.66666666666667" y="182" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
-<text x="219.33333333333334" y="182" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
-<text x="314" y="182" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">3</text>
-</svg>
-<div class="mt12">
-<span class="tl bf">1<small>DIF</small>
-</span>
-<span class="tl gl">2<small>ATT</small>
-</span>
-<span class="tl ls">3<small>DIF</small>
-</span>
-</div>
-<div class="mu mt8">★ break fatto · <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M6 6l12 12M18 6L6 18">
+ <button class="big pri" data-a="tab" data-v="stats">
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M5 20v-8M12 20V5M19 20v-5">
 </path>
-</svg>break subito · tratteggio: half.</div>
+</svg>Apri le statistiche</button>
+ <h2 id="anh">Andamento</h2>
+<div class="card">
+<div class="tdl fs13">
+<span>
+<b style="color:var(--winT)">▲</b> break fatto</span> <span>
+<b style="color:var(--losT)">▼</b> break subito</span>
+</div>
+<svg class="chart mt4" role="img" aria-label="Vantaggio dopo ogni meta. meta 1: +1 (break fatto), meta 2: +2, meta 3: +1." viewBox="0 0 328 156">
+<line x1="26" x2="298" y1="89.3" y2="89.3" stroke="currentColor" opacity=".3">
+</line>
+<line x1="116.7" x2="116.7" y1="12" y2="136" stroke="currentColor" stroke-dasharray="3 4" opacity=".35">
+</line>
+<text x="120.7" y="134.0" text-anchor="start" font-size="10" fill="currentColor" opacity=".7">half</text>
+<polyline points="26.0,89.3 116.7,52.7 207.3,16.0 298.0,52.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+</polyline>
+<path d="M116.7 46.7L122.7 57.7L110.7 57.7Z" fill="var(--ch-pos)" stroke="var(--card)" stroke-width="2">
+</path>
+<circle cx="207.3" cy="16.0" r="2.5" fill="var(--ch-neu)">
+</circle>
+<circle cx="298.0" cy="52.7" r="2.5" fill="var(--ch-neu)">
+</circle>
+<text x="116.7" y="150.0" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">1</text>
+<text x="207.3" y="150.0" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">2</text>
+<text x="298.0" y="150.0" text-anchor="middle" font-size="10" fill="currentColor" opacity=".6">3</text>
+<text x="20.0" y="20.0" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">+2</text>
+<text x="20.0" y="93.3" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">0</text>
+<text x="20.0" y="130.0" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">−1</text>
+<text x="307.0" y="56.7" font-size="13" font-weight="700" fill="currentColor">+1</text>
+</svg>
+ <div class="mu fs13 mt6">Il vantaggio dopo ogni meta: sopra lo zero siamo avanti. 1° half 1–0, 2° half 1–1.</div>
 </div>
  <h2 id="noh">Note sulla partita</h2>
 <div class="card">
@@ -178,7 +165,9 @@
 </path>
 </svg>Salva note</button>
 </div>
-<button class="big pri" data-a="pdf" data-v="g1792483200000">
+<h2>Condividi</h2>
+<div class="card">
+<button class="big" data-a="pdf" data-v="g1792483200000">
 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14">
 </path>
@@ -190,11 +179,7 @@
 <circle cx="12" cy="13.3" r="3.3">
 </circle>
 </svg>Immagine per la chat</button>
-<button class="big mt8" data-a="tab" data-v="stats">
-<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M5 20v-8M12 20V5M19 20v-5">
-</path>
-</svg>Statistiche complete e modifica</button>
+</div>
 <button class="big mt8" data-a="reopen">Riapri partita</button>
 [tabs]
 <div class="tb">
