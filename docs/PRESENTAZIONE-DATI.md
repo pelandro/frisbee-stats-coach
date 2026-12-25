@@ -71,6 +71,6 @@ Dati salvati, formule, sincronizzazione, backup, PDF importabile, file CSV e JSO
 - [x] Inventario e progetto
 - [x] Sito e motore: Riepilogo, Analisi, Giocatori, Mete/Storico
 - [x] Sito e motore: scheda del giocatore, «Completa»
-- [ ] App iPhone/iPad: componenti nuovi (barre divise, barre ordinate, righe delle mete)
-- [ ] Prove aggiornate e nuove, documenti, foto mirate
+- [x] App iPhone/iPad: componenti nuovi (barre divise, barre ordinate, righe delle mete)
+- [x] Prove aggiornate e nuove, documenti, foto mirate
 - [ ] Pull request verso `main` (si unisce solo con l'autorizzazione)

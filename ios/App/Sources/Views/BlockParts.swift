@@ -334,10 +334,12 @@ struct TableView: View {
             .frame(maxWidth: sizeClass == .regular ? 260 : 150, alignment: .leading)
             .fixedSize(horizontal: true, vertical: false)
             Rectangle().fill(Palette.sep).frame(width: 0.75)
-            // se ci sta, la tabella occupa tutta la larghezza; altrimenti scorre di lato
+            // se ci sta, la tabella occupa tutta la larghezza, anche con le colonne un po' più vicine; altrimenti scorre di lato
             ViewThatFits(in: .horizontal) {
-                values
-                SideScroll(arrow: false) { values }.onAppear { cut = true }.onDisappear { cut = false }
+                values(gap: 11)
+                values(gap: 8)
+                values(gap: 5.5)
+                SideScroll(arrow: false) { values(gap: 11) }.onAppear { cut = true }.onDisappear { cut = false }
             }
         }
         // le righe che separano vanno da un bordo all'altro
@@ -352,13 +354,14 @@ struct TableView: View {
         }
     }
 
-    private var values: some View {
+    /// Le colonne dei valori. `gap`: spazio ai lati di ogni valore.
+    private func values(gap: CGFloat) -> some View {
         ColumnsLayout(spans: table.rows.map { $0.cells.dropFirst().map { $0.span ?? 1 } }) {
             ForEach(Array(table.rows.enumerated()), id: \.offset) { _, row in
                 ForEach(Array(row.cells.dropFirst().enumerated()), id: \.offset) { _, cell in
                     cellView(cell, head: row.head, first: false, action: nil)
                         .lineLimit(1).fixedSize()
-                        .padding(.horizontal, 11)
+                        .padding(.horizontal, gap)
                         .frame(maxWidth: .infinity, alignment: .trailing)
                         .frame(height: row.head ? headHeight : rowHeight)
                 }

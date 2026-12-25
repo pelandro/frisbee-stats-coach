@@ -70,6 +70,8 @@ test('Riepilogo: il riferimento è la media delle altre partite finite della ste
   assert.match(t, /Nelle altre 2 partite 0,31 media per meta/);                                    // 4 turnover in 13 mete
   assert.doesNotMatch(t, /altre 2 partite: break/);                                               // le mete in difesa delle altre sono 3: troppo poche
   assert.doesNotMatch(set([other('g2', {}, six), other('g3', { cat: 'M' }, null), other('g4', { team: 't9' }, null), other('g5', { tend: null }, null)]), /altre \d partite/);   // altra categoria, altra squadra, partita aperta
+  const L = [G(), other('g2', {}, six), other('g3', {}, null), other('g4', {}, six)]; app.setS({ roster: ros, games: L, events: [], teams: [], gid: 'g1', tab: 'stats', exc: ['g4'] });
+  assert.match(txt(page('r')), /Media delle altre 2 partite: hold 90%/);                          // la partita esclusa dai totali non entra nella media
 });
 
 test('Riepilogo: i migliori per goal, assist, difese e plus/minus; a pari merito tutti i nomi e la tabella ordinata', APP_ONLY, () => {
@@ -149,7 +151,9 @@ test('Mete: filtro per break, una meta aperta alla volta, tempi e timeout', APP_
   assert.match(txt(h), /Tutte · 7 Break fatti · 1 Break subiti · 1/); assert.equal((h.match(/data-a="mop"/g) || []).length, 7); assert.equal((h.match(/data-a="ed"/g) || []).length, 0);
   assert.match(txt(h), /6 SUBITA 🛡 🔷 zona · disco mai recuperato 4 – 2/); assert.match(txt(h), /3 BREAK SUBITO ⚠ 🏃 🔷 zona · 2 turnover nostri 2 – 1/);
   assert.match(txt(h), /Tempi Durata media di una meta 1:00 Timeout nostri 0 su 2 Timeout loro 0 su 2/);
-  app.ev("UI.MF='f'"); h = page('m'); assert.equal((h.match(/data-a="mop"/g) || []).length, 1); assert.match(txt(h), /5 BREAK/); app.ev("UI.MF='all'");
+  app.ev("UI.MF='f'"); h = page('m'); assert.equal((h.match(/data-a="mop"/g) || []).length, 1); assert.match(txt(h), /5 BREAK/);
+  app.ev("UI.MF='s'"); h = page('m'); assert.equal((h.match(/data-a="mop"/g) || []).length, 1); assert.match(txt(h), /3 BREAK SUBITO/); app.ev("UI.MF='all'");
+  app.ev('UI.MO={n:7,i:2}'); assert.equal(app.ev('recapOpen(G(),null)'), 2); assert.equal(app.ev('recapOpen({points:G().points.concat(G().points[0])},null)'), null); app.ev('UI.MO=null');   // con una meta in più la riga aperta prima non conta
   assert.equal(app.ev("UI.MF='f';lvPoints({...G(),points:G().points.slice(0,2)}).includes('Nessun break fatto')"), true); app.ev("UI.MF='all'");
 });
 
@@ -218,6 +222,7 @@ test('tabelle dei giocatori: colonne a gruppi, il primo è il conto del plus/min
   assert.ok(!['sp', 'tf', 'sd', 'cal'].some(k => all.includes(k)), 'sparo, tuffo, stall e Callahan non sono colonne');
   const h = (app.ev("UI.TB='p'"), app.ev('ptable(G(),true,false)')); assert.equal((h.match(/<tr>/g) || []).length, 1 + app.ev('stats(G()).filter(r=>r.pt).length'));   // intestazione + una riga per ogni giocatore che ha giocato
   app.ev("OPEN.leg=true;UI.TB='r'"); const lg = txt(app.ev('ptable(G(),true,false)')); app.ev('delete OPEN.leg'); assert.match(lg, /ogni 10 mete/); assert.doesNotMatch(lg, /TO = turnover/);   // la legenda spiega solo le colonne che si vedono
+  app.ev("UI.TB='r'"); const row = app.ev('ptable(G(),true,false)').split('<tr>').find(r => r.includes("data-v='b'")); assert.match(txt(row), /Giocatore B 4 5,7 /);   // 3 goal e 1 assist in 7 mete = 5,7 ogni 10 mete
   // cambiando gruppo, un ordine su una colonna che non si vede più si toglie
   app.ev('UI.SORT={k:"gam",d:-1}'); assert.match(app.ev('ptable(G(),true,false)'), /aria-sort='descending'><button class='stx tdb' data-a='sort' data-v='gam'/);
   app.ev("tbSet('p')"); assert.equal(app.ev('UI.SORT.k'), null); app.ev("UI.SORT={k:'name',d:1};tbSet('i')"); assert.equal(app.ev('UI.SORT.k'), 'name'); app.ev("UI.SORT={k:null,d:-1};UI.TB='p'");

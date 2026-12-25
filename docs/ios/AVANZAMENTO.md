@@ -55,4 +55,5 @@ Poi: nei fogli larghi dell'iPad i nomi stanno su tre colonne (così «Annulla» 
 ## Presentazione dei dati (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
 - Stessa disposizione del sito su quattro livelli (`docs/PRESENTAZIONE-DATI.md`). Il motore consegna blocchi nuovi: barra divisa (`split`), barre ordinate (`bars`), conto del plus/minus (`equation`), mete che si aprono; li disegnano `BlocksView.swift` e `BlockParts.swift` con i colori di `Palette.bar`.
 - «Completa» è un foglio nativo: un tocco per il tipo, uno per il dove, e passa da solo al turnover seguente.
-- Le tabelle dei giocatori stanno nello schermo in verticale: le colonne si scelgono a gruppi.
+- Le tabelle dei giocatori stanno nello schermo in verticale: le colonne si scelgono a gruppi e, se serve, si avvicinano (`values(gap:)` in `BlockParts.swift`). Viste sulle foto: prima `+/−` restava fuori.
+- Il testo in grassetto con un colore suo lo tiene (`runsText`): in un `Text` di SwiftUI vince il primo colore applicato, e quello del grassetto copriva gli altri (legenda dell'andamento bianca).

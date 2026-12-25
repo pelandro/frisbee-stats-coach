@@ -3586,3 +3586,13 @@
 **Motivo:** Nuova disposizione dei dati: quattro livelli, percentuali con il conteggio, mete apribili (docs/PRESENTAZIONE-DATI.md)
 - istantanee cambiate o nuove: 19/20
 - 02_1-0, 03_1-1, 04_1-2, 05_2-2, 06_2-3-half-automatico, 07_half-annullato, 08_half-ripristinato, 09_3-3-dopo-half, 10_4-3, 11_5-3-tetto-raggiunto, 12_start-bloccato-dal-tetto, 13_annulla-oltre-il-tetto, 14_partita-finita, 15_stat-1-half, 16_stat-2-half, 17_b-1-0, 18_b-1-1, 19_b-2-1, 20_b-3-1-half-nostro
+
+## 2026-12-25 · s12-avanzata
+**Motivo:** play-by-play: tolto il «·» finale dai tasti delle mete registrate in modo semplice (non si capiva; lo dice la riga sotto quando si apre la meta)
+- istantanee cambiate o nuove: 5/77
+- 66_analisi-play-passo-2, 67_analisi-play-fine, 68_analisi-play-passo-da-elenco, 69_analisi-play-riproduzione, 70_analisi-play-meta-2
+
+## 2026-12-25 · s3-eventi-squadre-generali
+**Motivo:** Storico, Avversari: punteggi col trattino lungo (6–8) come nel resto dell'app
+- istantanee cambiate o nuove: 1/69
+- 47_generali-storico-av

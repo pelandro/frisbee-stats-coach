@@ -46,8 +46,9 @@ private func meaning(of symbol: String) -> Color? {
 func runsText(_ runs: [TextRun], size: CGFloat) -> Text {
     runs.reduce(Text(verbatim: "")) { out, run in
         var piece = iconText(run.s)
-        if run.b == true { piece = piece.font(.jakarta(size, .bold)).foregroundColor(Palette.tx) }
-        if let color = Tone.color(run.c) { piece = piece.foregroundColor(color) }
+        if run.b == true { piece = piece.font(.jakarta(size, .bold)) }
+        // un colore solo per pezzo: in un Text vince il primo che si applica, quindi quello del grassetto coprirebbe quello con un significato
+        if let color = Tone.color(run.c) ?? (run.b == true ? Palette.tx : nil) { piece = piece.foregroundColor(color) }
         return out + piece
     }
 }

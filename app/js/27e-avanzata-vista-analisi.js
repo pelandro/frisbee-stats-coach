@@ -107,7 +107,7 @@ export function anPlayHtml(g) {
   const A = UI.AN, pts = g.points.concat(g.cur ? [g.cur] : []);
   if (!pts.length) return '';
   if (A.pi >= pts.length) A.pi = pts.length - 1;
-  const list = pts.map((p, i) => { const pl = trkPlay(g, i), r = pl.end === 'goal' ? 'win' : pl.end === 'them' ? 'lose' : 'open'; return `<button class="chip pbm ${A.pi === i ? 'on' : 'alt'}" data-a="an_pp" data-v="${i}" aria-pressed="${A.pi === i}"><i class="pbd ${r}"></i>Meta ${i + 1}${pl.after ? ' · ' + pl.after[0] + '–' + pl.after[1] : ''}${pl.tr ? '' : ' ·'}</button>`; }).join('');
+  const list = pts.map((p, i) => { const pl = trkPlay(g, i), r = pl.end === 'goal' ? 'win' : pl.end === 'them' ? 'lose' : 'open'; return `<button class="chip pbm ${A.pi === i ? 'on' : 'alt'}" data-a="an_pp" data-v="${i}" aria-pressed="${A.pi === i}"><i class="pbd ${r}"></i>Meta ${i + 1}${pl.after ? ' · ' + pl.after[0] + '–' + pl.after[1] : ''}</button>`; }).join('');
   const m = trkPlay(g, A.pi), N = m.steps.length, st = Math.max(0, Math.min(A.st, N)), G = trkGeom(g, trkAnOri(UI.T.o));
   let s = trkZoneLabels(G), cur = null;
   m.steps.slice(0, st).forEach((x, i) => {
