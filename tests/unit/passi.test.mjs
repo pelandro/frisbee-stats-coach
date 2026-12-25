@@ -51,5 +51,10 @@ test('Generali, «Scegli partite»: «Tutte» e «Nessuna» si spengono quando n
 test('Generali, «Solo un evento»: un tocco tiene solo quelle partite, ritoccandolo tornano tutte', APP_ONLY, async () => {
   const h = await createEngine({ seed: pieno() }), ev = pieno().events[0].id, fuori = async () => (await h.state()).exc.length;
   await h.act('tab', 'all'); await h.act('open', 'filt'); await h.act('selopen');
-  await h.act('exev', ev); assert.equal(await fuori(), 4); await h.act('exev', ev); assert.equal(await fuori(), 0);
+  assert.match(h.call('screenHtml'), /data-a='exev'/); await h.act('exev', ev); assert.equal(await fuori(), 4); await h.act('exev', ev); assert.equal(await fuori(), 0);
+});
+
+test('Generali, «Solo un evento»: non compare se tutte le partite sono di quell\'evento', APP_ONLY, async () => {
+  const st = pieno(); st.games.forEach(g => { g.ev = st.events[0].id; }); const h = await createEngine({ seed: st });
+  await h.act('tab', 'all'); await h.act('open', 'filt'); await h.act('selopen'); assert.doesNotMatch(h.call('screenHtml'), /exev|Solo un evento/);
 });
