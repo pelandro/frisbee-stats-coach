@@ -26,8 +26,6 @@ private struct TileView: View {
     @Environment(\.fieldHighContrast) private var highContrast
     let tile: TileItem
     let mini: Bool
-    /// meglio (verde) o peggio (rosso) di prima
-    var tint: Color? = nil
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Metric.tile, style: .continuous)
@@ -35,7 +33,7 @@ private struct TileView: View {
             iconText(tile.label, tint: Palette.ac).font(.jakarta(13, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
                 .fixedSize(horizontal: false, vertical: true)
             Text(tile.value).font(.jakarta(mini ? 21 : 31, .bold, relativeTo: .title)).kerning(mini ? -0.3 : -0.9).monospacedDigit()
-                .foregroundColor(tint ?? Palette.tx).lineLimit(1).minimumScaleFactor(0.6)
+                .foregroundColor(Palette.tx).lineLimit(1).minimumScaleFactor(0.6)
             if let sub = tile.sub {
                 iconText(sub).font(.jakarta(12.5, relativeTo: .caption)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true)
             }
@@ -53,13 +51,149 @@ private struct TileView: View {
     }
 
     private var ground: Color {
-        if let tint { return tint.opacity(0.13) }
-        return tile.on == true ? Palette.acFill.opacity(0.14) : Palette.card2
+        tile.on == true ? Palette.acFill.opacity(0.14) : Palette.card2
     }
     private var border: Color {
         if highContrast { return Palette.sep }
-        if let tint { return tint.opacity(0.5) }
         return tile.on == true ? Palette.ac.opacity(0.6) : Palette.edge
+    }
+}
+
+/// Un totale nelle sue parti: la percentuale in grande, una barra divisa e una riga per parte, con lo stesso colore e il suo numero.
+/// La tacca è il valore di riferimento (le altre partite della squadra).
+struct SplitView: View {
+    let split: SplitBlock
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(split.title).font(.jakarta(16, .semibold)).foregroundColor(Palette.tx)
+                Spacer(minLength: 4)
+                Text(split.value).font(.jakarta(27, .bold, relativeTo: .title2)).kerning(-0.7).monospacedDigit().foregroundColor(Palette.tx)
+                Text(split.sub).font(.jakarta(13, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
+            }
+            .accessibilityElement(children: .combine)
+            bar
+            VStack(spacing: 6) { ForEach(Array(split.parts.enumerated()), id: \.offset) { _, part in row(part) } }
+            if let note = split.note {
+                HStack(spacing: 8) {
+                    Capsule().fill(Palette.tx).frame(width: 3, height: 13).frame(width: 11)
+                    Text(note).font(.jakarta(12.5, relativeTo: .caption)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var bar: some View {
+        let shown = split.parts.filter { $0.value > 0 }
+        return GeometryReader { space in
+            let free = max(0, space.size.width - 2 * CGFloat(max(0, shown.count - 1)))
+            HStack(spacing: 2) {
+                ForEach(Array(shown.enumerated()), id: \.offset) { _, part in
+                    RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Palette.bar(part.kind))
+                        .frame(width: free * CGFloat(part.value) / CGFloat(max(1, split.total)))
+                }
+            }
+            .overlay(alignment: .leading) { if let mark = split.mark { Mark(height: 20).offset(x: space.size.width * mark - 2.5, y: 0) } }
+        }
+        .frame(height: 12)
+        .padding(.vertical, 4)
+        .accessibilityHidden(true)   // ogni parte ha già la sua riga, con il numero
+    }
+
+    private func row(_ part: SplitBlock.Part) -> some View {
+        HStack(spacing: 8) {
+            RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Palette.bar(part.kind)).frame(width: 11, height: 11).accessibilityHidden(true)
+            Text(part.label).font(.jakarta(14.5, relativeTo: .subheadline)).foregroundColor(Palette.tx).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 8)
+            Text(String(part.value)).font(.jakarta(15, .bold, relativeTo: .subheadline)).monospacedDigit().foregroundColor(Palette.tx)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// La tacca di riferimento: scura, con un bordo del colore del riquadro, così si vede su ogni barra.
+private struct Mark: View {
+    var height: CGFloat
+    var body: some View {
+        Capsule().fill(Palette.tx).frame(width: 3, height: height).padding(1).background(Palette.card, in: Capsule())
+    }
+}
+
+/// Voci a confronto: nome e numero sopra, barra sotto; tutte partono dallo stesso punto, quindi si leggono a occhio.
+struct BarsView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let items: [BarItem]
+
+    var body: some View {
+        VStack(spacing: 13) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                VStack(alignment: .leading, spacing: 5) {
+                    title(item)
+                    track(item).accessibilityHidden(true)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    @ViewBuilder private func title(_ item: BarItem) -> some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 1) { name(item); numbers(item) }
+        } else {
+            HStack(alignment: .firstTextBaseline, spacing: 10) { name(item).frame(maxWidth: .infinity, alignment: .leading); numbers(item).layoutPriority(1) }
+        }
+    }
+
+    private func name(_ item: BarItem) -> some View {
+        iconText(item.label).font(.jakarta(15, .medium, relativeTo: .subheadline)).foregroundColor(Palette.tx).fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func numbers(_ item: BarItem) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+            Text(item.value).font(.jakarta(15.5, .bold, relativeTo: .subheadline)).foregroundColor(Palette.tx)
+            if let sub = item.sub { iconText(sub).font(.jakarta(12.5, relativeTo: .caption)).foregroundColor(Palette.mu) }
+        }
+        .monospacedDigit()
+    }
+
+    private func track(_ item: BarItem) -> some View {
+        GeometryReader { space in
+            Capsule().fill(Palette.fill)
+                .overlay(alignment: .leading) {
+                    if item.frac > 0 { Capsule().fill(Palette.bar(item.kind)).frame(width: max(6, space.size.width * min(1, item.frac))) }
+                }
+                .overlay(alignment: .leading) { if let mark = item.mark { Mark(height: 14).offset(x: min(space.size.width - 5, max(0, space.size.width * mark - 2.5))) } }
+        }
+        .frame(height: 7)
+        .padding(.vertical, 3)
+    }
+}
+
+/// Goal + Assist + Difese − Turnover = +/−: il conto intero, in una riga.
+struct EquationView: View {
+    let items: [EquationItem]
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 2) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                if let sign = item.sign {
+                    Text(sign).font(.jakarta(18, relativeTo: .title3)).foregroundColor(Palette.mu).padding(.top, 5)
+                }
+                VStack(spacing: 1) {
+                    Text(item.value).font(.jakarta(26, item.total == true ? .heavy : .semibold, relativeTo: .title2)).kerning(-0.6).monospacedDigit().foregroundColor(Palette.tx)
+                    Text(item.label).font(.jakarta(12, .medium, relativeTo: .caption)).foregroundColor(Palette.mu)
+                }
+                .lineLimit(1).minimumScaleFactor(0.6)
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(items.map { $0.label + " " + $0.value }.joined(separator: ", "))
     }
 }
 
@@ -72,18 +206,12 @@ struct PairsView: View {
             ForEach(Array(items.enumerated()), id: \.offset) { index, item in
                 if index > 0 { Separator() }
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    if let sign = item.sign {
-                        Text(sign).font(.jakarta(13, .bold, relativeTo: .footnote)).monospacedDigit()
-                            .foregroundColor(Tone.color(item.tone) ?? Palette.mu)
-                            .frame(minWidth: 26, alignment: .leading)
-                    }
                     VStack(alignment: .leading, spacing: 2) {
-                        iconText(item.label).font(.jakarta(15.5, item.total == true ? .bold : .medium)).foregroundColor(Palette.tx)
+                        iconText(item.label).font(.jakarta(15.5, .medium)).foregroundColor(Palette.tx)
                         if let detail = item.detail { iconText(detail).font(.jakarta(12.5, relativeTo: .caption)).foregroundColor(Palette.mu) }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(item.text).font(.jakarta(item.total == true ? 20 : 15.5, .bold)).monospacedDigit()
-                        .foregroundColor(Tone.color(item.tone) ?? Palette.tx).multilineTextAlignment(.trailing)
+                    Text(item.text).font(.jakarta(15.5, .bold)).monospacedDigit().foregroundColor(Palette.tx).multilineTextAlignment(.trailing)
                 }
                 .padding(.vertical, 11)
                 .accessibilityElement(children: .combine)
@@ -209,7 +337,7 @@ struct TableView: View {
             // se ci sta, la tabella occupa tutta la larghezza; altrimenti scorre di lato
             ViewThatFits(in: .horizontal) {
                 values
-                SideScroll { values }.onAppear { cut = true }.onDisappear { cut = false }
+                SideScroll(arrow: false) { values }.onAppear { cut = true }.onDisappear { cut = false }
             }
         }
         // le righe che separano vanno da un bordo all'altro
@@ -347,76 +475,72 @@ struct BannerView: View {
     }
 }
 
-/// Le mete una per una: chi le ha fatte e se partivamo in attacco o in difesa.
-struct StripView: View {
-    let items: [StripItem]
+/// La cronologia: una riga per meta, che si apre con un tocco.
+struct RecapsView: View {
+    let items: [RecapItem]
 
     var body: some View {
-        FlowLayout(spacing: 6) {
-            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                let strong = item.kind == "break" || item.kind == "broken"
-                let won = item.kind == "goal" || item.kind == "break"
-                let fill = won ? Palette.winFill : Palette.lossFill
-                VStack(spacing: 0) {
-                    Text(item.n).font(.jakarta(14, .bold, relativeTo: .footnote)).monospacedDigit()
-                    Text(item.s).font(.jakarta(9.5, .bold, relativeTo: .caption2)).opacity(0.85)
-                }
-                .foregroundColor(strong ? .white : won ? Palette.win : Palette.loss)
-                .frame(minWidth: 38, minHeight: 42)
-                .background(fill.opacity(strong ? 1 : 0.18), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Meta \(item.n): \(["goal": "segnata", "break": "break fatto", "broken": "break subito"][item.kind] ?? "subita")")
-            }
-        }
+        VStack(spacing: 8) { ForEach(items, id: \.number) { RecapView(recap: $0) } }
     }
 }
 
-struct RecapView: View {
-    let recap: RecapBlock
+private struct RecapView: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let recap: RecapItem
+
+    private var color: Color { recap.tone == "win" ? Palette.winFill : recap.tone == "loss" ? Palette.lossFill : Palette.liveFill }
 
     var body: some View {
-        let color = recap.tone == "win" ? Palette.winFill : recap.tone == "loss" ? Palette.lossFill : Palette.liveFill
-        let ink = Tone.color(recap.tone) ?? Palette.tx
-        Card(tone: .init(recap.tone), padding: 16, spacing: 10) {
-            HStack(spacing: 12) {
-                Text(recap.number).font(.jakarta(16, .bold)).monospacedDigit().foregroundColor(.white)
-                    .frame(width: Metric.small, height: Metric.small).background(color, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                VStack(alignment: .leading, spacing: 1) {
-                    HStack(spacing: 6) {
-                        Text(recap.tag).font(.jakarta(14, .heavy, relativeTo: .subheadline)).kerning(0.3)
-                            .foregroundColor(recap.strong ? .white : ink)
-                            .padding(.horizontal, recap.strong ? 9 : 0).padding(.vertical, recap.strong ? 3 : 0)
-                            .background { if recap.strong { Capsule().fill(color) } }
-                        if recap.warning == true { Image(systemName: "exclamationmark.triangle.fill").foregroundColor(Palette.to).font(.system(size: 13)).accessibilityLabel("Dati da controllare") }
-                    }
-                    iconText(recap.info).font(.jakarta(13, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
+        Card(tone: .init(recap.tone), padding: 12, spacing: 10) {
+            Button { model.tap(recap.toggle) } label: { head.contentShape(Rectangle()) }
+                .buttonStyle(PressStyle(scale: 0.99))
+                .accessibilityLabel(IconText.spoken(recap.toggle.label) + (recap.warning == true ? ", dati da controllare" : ""))
+                .accessibilityValue(recap.open ? "Aperta" : "Chiusa")
+            if recap.open { details }
+        }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: recap.open)
+    }
+
+    private var head: some View {
+        HStack(spacing: 12) {
+            Text(recap.number).font(.jakarta(16, .bold)).monospacedDigit().foregroundColor(.white)
+                .frame(minWidth: Metric.small, minHeight: Metric.small).background(color, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            VStack(alignment: .leading, spacing: 1) {
+                HStack(spacing: 6) {
+                    Text(recap.tag).font(.jakarta(13.5, .heavy, relativeTo: .subheadline)).kerning(0.3)
+                        .foregroundColor(recap.strong ? .white : Tone.color(recap.tone) ?? Palette.tx)
+                        .padding(.horizontal, recap.strong ? 9 : 0).padding(.vertical, recap.strong ? 2 : 0)
+                        .background { if recap.strong { Capsule().fill(color) } }
+                    if recap.warning == true { Image(systemName: "exclamationmark.triangle.fill").foregroundColor(Palette.to).font(.system(size: 13)) }
                 }
-                Spacer(minLength: 4)
-                if let score = recap.score { Text(score).font(.jakarta(20, .bold, relativeTo: .title3)).monospacedDigit().foregroundColor(Palette.tx).fixedSize() }
-                if let edit = recap.edit {
-                    ItemButton(item: edit) {
-                        Image(systemName: "pencil").font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
-                            .frame(width: Metric.small, height: Metric.small).background(Palette.fill, in: Circle())
-                    }
-                }
+                iconText(recap.info).font(.jakarta(13.5, .medium, relativeTo: .footnote)).monospacedDigit().foregroundColor(Palette.mu)
+                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
             }
-            if !recap.events.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(Array(recap.events.enumerated()), id: \.offset) { _, event in EventLine(text: event) }
-                }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if let score = recap.score { Text(score).font(.jakarta(19, .bold, relativeTo: .title3)).monospacedDigit().foregroundColor(Palette.tx).fixedSize() }
+            Chevron(open: recap.open)
+        }
+    }
+
+    @ViewBuilder private var details: some View {
+        if !recap.events.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(Array(recap.events.enumerated()), id: \.offset) { _, event in EventLine(text: event) }
             }
-            if let extra = recap.extra { iconText(extra).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu) }
-            if !recap.chips.isEmpty {
-                FlowLayout(spacing: 6) {
-                    ForEach(Array(recap.chips.enumerated()), id: \.offset) { _, chip in
-                        ItemButton(item: chip) {
-                            iconText(chip.label).font(.jakarta(13, .semibold, relativeTo: .footnote)).foregroundColor(Palette.tx)
-                                .padding(.horizontal, 11).frame(minHeight: 34).background(Palette.fill, in: Capsule())
-                        }
+        }
+        if let extra = recap.extra { iconText(extra).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu) }
+        if !recap.chips.isEmpty {
+            FlowLayout(spacing: 6) {
+                ForEach(Array(recap.chips.enumerated()), id: \.offset) { _, chip in
+                    ItemButton(item: chip) {
+                        iconText(chip.label).font(.jakarta(13, .semibold, relativeTo: .footnote)).foregroundColor(Palette.tx)
+                            .padding(.horizontal, 11).frame(minHeight: 34).background(Palette.fill, in: Capsule())
                     }
                 }
             }
         }
+        if let edit = recap.edit { ActionButton(item: edit, look: .link) }
     }
 }
 
@@ -584,48 +708,7 @@ struct HeroView: View {
     }
 }
 
-struct LineupView: View {
-    let lineup: LineupBlock
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            FlowLayout(spacing: 6) {
-                ForEach(Array(lineup.names.enumerated()), id: \.offset) { _, name in
-                    iconText(name).font(.jakarta(13.5, .semibold, relativeTo: .footnote)).foregroundColor(Palette.tx)
-                        .padding(.horizontal, 11).padding(.vertical, 6).background(Palette.fill, in: Capsule())
-                }
-            }
-            TilesView(tiles: lineup.tiles)
-        }
-    }
-}
-
-private extension LineupBlock {
-    var tiles: TilesBlock { TilesBlock(style: "mini", columns: nil, items: items) }
-}
-
 // MARK: analisi
-
-struct CompareView: View {
-    let compare: CompareBlock
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                iconText(compare.title).font(.jakarta(16, .bold)).foregroundColor(Palette.tx)
-                Spacer()
-                Pill(text: compare.delta, fill: (Tone.color(compare.tone) ?? Palette.mu).opacity(0.15), ink: Tone.color(compare.tone) ?? Palette.mu)
-            }
-            HStack(alignment: .top, spacing: 8) {
-                ForEach(Array(compare.items.enumerated()), id: \.offset) { index, side in
-                    TileView(tile: TileItem(label: side.label, value: side.value, sub: side.sub), mini: false, tint: index == compare.items.count - 1 ? Tone.color(compare.tone) : nil)
-                }
-            }
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.vertical, 4)
-    }
-}
 
 /// L'azione passo per passo: un filo verticale con il tempo e ciò che è successo.
 struct StepsView: View {

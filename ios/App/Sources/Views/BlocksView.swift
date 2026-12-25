@@ -39,7 +39,10 @@ struct BlockView: View {
         case .pairs(let items): PairsView(items: items)
         case .list(let items): ListView(items: items)
         case .stepper(let stepper): StepperRow(block: stepper)
-        case .recap(let recap): RecapView(recap: recap)
+        case .split(let split): SplitView(split: split)
+        case .bars(let items): BarsView(items: items)
+        case .equation(let items): EquationView(items: items)
+        case .recaps(let items): RecapsView(items: items)
         case .banner(let banner): BannerView(banner: banner)
         case .player(let player): PlayerRow(player: player, first: first)
         case .entry(let entry): EntryRow(entry: entry, first: first)
@@ -48,11 +51,8 @@ struct BlockView: View {
         case .zones(let zones): ZonesView(zones: zones)
         case .scale(let scale): ScaleView(scale: scale)
         case .legend(let items): LegendView(items: items)
-        case .compare(let compare): CompareView(compare: compare)
         case .help(let help): HelpRow(help: help)
         case .hero(let hero): HeroView(hero: hero)
-        case .lineup(let lineup): LineupView(lineup: lineup)
-        case .strip(let items): StripView(items: items)
         case .game(let game): GameCard(game: game)
         case .pinned(let game): PinnedGame(game: game)
         case .progress(let value): ProgressView(value: min(1, max(0, value))).tint(Palette.ac)
@@ -317,12 +317,6 @@ private struct SectionView: View {
 
     var body: some View {
         switch section.style {
-        case "fold":
-            VStack(alignment: .leading, spacing: 12) {
-                header(size: 20, padding: 4)
-                if section.open { BlocksView(blocks: section.blocks) }
-            }
-            .padding(.top, 14)
         case "legend":
             VStack(alignment: .leading, spacing: 10) {
                 Button { model.tap(section.action) } label: {
@@ -340,14 +334,14 @@ private struct SectionView: View {
         default:
             let nested = section.style == "plain"
             Card(padding: 16) {
-                header(size: nested ? 15.5 : 16.5, padding: 0)
+                header(size: nested ? 15.5 : 16.5)
                 if section.open { BlocksView(blocks: section.blocks) }
             }
             .environment(\.depth, nested ? max(1, depth) : depth)
         }
     }
 
-    private func header(size: CGFloat, padding: CGFloat) -> some View {
+    private func header(size: CGFloat) -> some View {
         Button { model.tap(section.action) } label: {
             HStack(spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -359,7 +353,6 @@ private struct SectionView: View {
                 Spacer(minLength: 8)
                 Chevron(open: section.open).frame(width: 30, height: 30).background(Palette.fill, in: Circle())
             }
-            .padding(.horizontal, padding)
             .frame(minHeight: 36)
             .contentShape(Rectangle())
         }

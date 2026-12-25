@@ -126,6 +126,11 @@ const game = (n, ctx) => (ctx.games ? ctx.games(n.attrs['data-v']) : null);
 const cutValue = s => { const m = /^(.*) · ([^·]+)$/.exec(s); return m ? [m[1], m[2]] : [s, '']; };
 const isMinus = b => /^[−-]$/.test(label(b)), isPlus = b => label(b) === '+';
 
+/* barre: colore (`sg-…`), lunghezza e tacca di riferimento (0…1) */
+const tint = n => (cls(n).find(c => c.startsWith('sg-')) || 'sg-d').slice(3);
+const pctOf = (n, prop) => { const m = n && new RegExp('(?:^|;)\\s*' + prop + ':([\\d.]+)%').exec(n.attrs.style || ''); return m ? Math.round(m[1] * 10) / 1000 : null; };
+const markOf = n => pctOf(n.children.find(x => x.tag === 'u'), 'left');
+
 /* titolo cliccabile con dentro il resto (filtri, altre impostazioni, legende, sezioni) */
 function disclosure(button, blocks, style, extra) {
   const i = action(button);
@@ -155,15 +160,45 @@ const MAKERS = {
   h2r(n, out) { const h = n.find(x => x.tag === 'h2')[0], b = buttonsIn(n)[0]; out.push(put({ t: 'heading', level: 2, s: label(h || n) }, { action: b ? action(b) : null })); },
   kts(n, out) { out.push(put({ t: 'tiles', style: 'big', items: n.children.filter(x => has(x, 'kt')).map(tile) }, { columns: has(n, 'k3') ? 3 : null })); },
   mini(n, out) { out.push({ t: 'tiles', style: 'mini', items: minis(n) }); },
-  lnr(n, out) { const m = kid(n, 'mini'); out.push({ t: 'lineup', names: label(kid(n, 'lnn')).split(' · '), items: m ? minis(m) : [] }); },
-  lnh(n, out) { out.push({ t: 'heading', level: 3, s: label(n) }); },
+  /* titolo di un riquadro con il suo riassunto a destra («3 break fatti, 2 subiti» · «saldo +1») */
+  orh(n, out) { const b = n.find(x => x.tag === 'b')[0], m = kid(n, 'mu'); out.push(put({ t: 'heading', level: 3, s: label(b || n) }, { trailing: m ? label(m) : null })); },
+  /* un totale diviso nelle sue parti (12a, splitBar) */
+  spl(n, out) {
+    const v = kid(n, 'spv'), b = v.find(x => x.tag === 'b')[0], sm = v.find(x => x.tag === 'small')[0], bar = kid(n, 'spb'), note = kid(n, 'spm');
+    out.push(put({ t: 'split', title: label(kid(n, 'spt')), value: label(b), sub: sm ? label(sm) : '', label: bar.attrs['aria-label'] || '',
+      parts: n.find(x => has(x, 'spr')).map(r => ({ label: label(r.find(x => x.tag === 'span')[0]), value: +label(r.find(x => x.tag === 'b')[0]), kind: tint(r.children[0]) })) },
+    { mark: markOf(bar), note: note ? label(note) : null }));
+  },
+  /* confronto fra voci: ogni riga ha nome, numero e barra che parte dallo stesso punto (12a, bars) */
+  brr(n, out) {
+    const name = kid(n, 'brn'), v = kid(n, 'brv'), sm = v.find(x => x.tag === 'small')[0], t = kid(n, 'brt'), fill = t.children.find(x => x.tag === 'i');
+    out.push({ t: 'bars', items: [put({ label: label(name), value: label(v.find(x => x.tag === 'b')[0]), frac: pctOf(fill, 'width') || 0, kind: tint(fill) }, { sub: sm ? label(sm) : null, mark: markOf(t) })] });
+  },
+  /* un gruppo di barre con il suo titolo (confronto fra giocatori: una voce per volta) */
+  bgr(n, out, ctx) {
+    const h = kid(n, 'bgt'), sm = h.find(x => x.tag === 'small')[0];
+    if (out.length) out.push({ t: 'divider' });
+    out.push(put({ t: 'heading', level: 3, s: squash(h.childNodes.filter(c => c !== sm).map(textOf).join('')) }, { detail: sm ? label(sm) : null }));
+    walk({ childNodes: n.childNodes.filter(c => c !== h) }, out, ctx);
+  },
+  /* il conto del plus/minus: Goal + Assist + Difese − Turnover = +/− (12a, equation) */
+  eqn(n, out) {
+    let sign = null; const items = [];
+    for (const c of n.children) {
+      if (c.tag === 'i') { sign = label(c); continue; }
+      items.push(put({ value: label(c.find(x => x.tag === 'b')[0]), label: label(c.find(x => x.tag === 'small')[0]) }, { sign, total: has(c, 'eqt') })); sign = null;
+    }
+    out.push({ t: 'equation', items });
+  },
   banner(n, out) { out.push({ t: 'banner', title: label(kid(n, 'bt')), score: label(kid(n, 'bs')), info: label(kid(n, 'bi')), won: /vittoria/i.test(label(kid(n, 'bt'))), drawn: /pareggio/i.test(label(kid(n, 'bt'))) || undefined }); },
+  /* una meta della cronologia: chiusa è una riga, aperta ha gli eventi e chi era in campo (25, recapCard) */
   rc(n, out) {
-    const edit = kid(n, 'rce'), chips = kid(n, 'chips'), rev = kid(n, 'rev'), score = kid(n, 'rsc'), rcm = kid(n, 'rcm');
-    const extra = n.children.filter(x => x.tag === 'div' && has(x, 'mu') && has(x, 'mt6')).map(label).join(' · ');
-    out.push(put({ t: 'recap', number: label(kid(n, 'rcb')), tag: label(kid(n, 'rtag')), tone: has(n, 'win') ? 'win' : has(n, 'loss') ? 'loss' : 'live', strong: /background-image/.test(n.attrs.style || ''),
-      info: label(kid(rcm, 'mu')), events: rev ? rev.children.map(label) : [], chips: chips ? buttonsIn(chips).map(action) : [] },
-    { score: score ? textOf(score).replace(/\s+/g, '') : null, warning: !!kid(rcm, 'red'), extra, edit: edit ? action(edit) : null }));
+    const head = kid(n, 'rch'), edit = kid(n, 'rce'), chips = kid(n, 'chips'), rev = kid(n, 'rev'), score = kid(n, 'rsc'), rcm = kid(n, 'rcm'), open = head.attrs['aria-expanded'] === 'true';
+    const extra = n.children.filter(x => x.tag === 'div' && has(x, 'mu') && has(x, 'mt6')).map(label).join(' · '), info = label(kid(rcm, 'mu')), tag = label(kid(n, 'rtag')), sc = score ? textOf(score).replace(/\s+/g, '') : null;
+    const toggle = action(head); toggle.label = ['Meta ' + label(kid(n, 'rcb')), tag, info, sc].filter(Boolean).join(', '); delete toggle.icon; delete toggle.detail;
+    out.push({ t: 'recaps', items: [put({ number: label(kid(n, 'rcb')), tag, tone: has(n, 'win') ? 'win' : has(n, 'loss') ? 'loss' : 'live', strong: has(n, 'brk'), open, toggle,
+      info, events: rev ? rev.children.map(label) : [], chips: chips ? buttonsIn(chips).map(action) : [] },
+    { score: sc, warning: !!kid(rcm, 'red'), extra, edit: edit ? action(edit) : null })] });
   },
   stpr(n, out) { const b = n.find(x => x.tag === 'b')[0], bs = buttonsIn(n), [l, v] = cutValue(label(b)); out.push({ t: 'stepper', label: l, value: v, minus: action(bs[0]), plus: action(bs[1]) }); },
   swr(n, out) {
@@ -172,9 +207,8 @@ const MAKERS = {
   },
   kvr(n, out) { const k = solid(n); out.push({ t: 'kv', items: [{ label: label(k[0]), text: k.slice(1).map(label).join(' ') }] }); },
   pcr(n, out) {
-    const w = kid(n, 'pcw'), l = kid(n, 'pcl'), v = n.children.filter(x => x.tag === 'b').pop(), d = l.find(x => x.tag === 'small')[0];
-    const name = squash(l.childNodes.filter(c => c !== d).map(textOf).join(''));
-    out.push({ t: 'kv', items: [put({ label: name, text: label(v) }, { sign: w ? label(w) : null, tone: w ? (has(w, 'up') ? 'win' : has(w, 'dn') ? 'loss' : null) : null, detail: d ? label(d) : null, total: has(n, 'pct') })] });
+    const l = kid(n, 'pcl'), v = n.children.filter(x => x.tag === 'b').pop(), d = l.find(x => x.tag === 'small')[0];
+    out.push({ t: 'kv', items: [put({ label: squash(l.childNodes.filter(c => c !== d).map(textOf).join('')), text: label(v) }, { detail: d ? label(d) : null })] });
   },
   pcs(n, out) { out.push({ t: 'divider' }); },
   li(n, out) {
@@ -232,11 +266,6 @@ const MAKERS = {
   },
   hml(n, out) { const k = n.children, sw = kid(n, 'hms'); out.push(put({ t: 'scale', from: label(k[0]), to: label(k[2] || k[0]), steps: sw ? sw.children.map(i => +((/opacity:([\d.]+)/.exec(i.attrs.style || '') || [])[1] || 1)) : [] }, { note: k[3] ? label(k[3]) : null, dot: heatOf(n) })); },
   hefk(n, out) { out.push({ t: 'legend', items: n.children.map(s => ({ label: label(s), color: (cls(s.children[0] || s).find(c => /^hef\d$/.test(c)) || '') })) }); },
-  chg(n, out) {
-    const d = kid(n, 'chd'), v = n.find(x => has(x, 'cdv'))[0], side = s => ({ label: label(s.find(x => x.tag === 'small')[0] || s), value: label(s.find(x => x.tag === 'b')[0] || s), sub: label(s.find(x => x.tag === 'em')[0] || { tag: '#text', text: '' }) });
-    const s = v ? v.children.filter(x => x.tag === 'span').map(side) : [], t = d ? label(d) : '';
-    out.push(put({ t: 'compare', title: label(n.find(x => x.tag === 'b')[0]), items: s, delta: t }, { tone: has(n, 'ok') ? 'win' : has(n, 'ko') ? 'loss' : null }));
-  },
   hs(n, out) { const b = n.find(x => x.tag === 'b')[0], p = n.find(x => x.tag === 'p')[0]; out.push(put(Object.assign({ t: 'help', title: b ? label(b) : '' }, { text: p ? label(p) : '' }), { icon: iconOf(n) })); },
   hero(n, out) {
     const p = kid(n, 'pav'), m = kid(n, 'mu'), x = kid(n, 'pimx'), num = kid(n, 'pn') || kid(n, 'pnb');
@@ -302,12 +331,6 @@ function walk(node, out, ctx = {}) {
     }
     const maker = cls(n).find(c => Object.prototype.hasOwnProperty.call(MAKERS, c) && !(c === 'pr' && !kid(n, 'pnm')) && !(c === 'mini' && !n.children.some(x => x.tag === 'div')));
     if (maker) { flush(); if (MAKERS[maker](n, out, ctx) !== false) continue; }
-    /* «tl»: la striscia delle mete, una casella per ogni meta */
-    if (n.children.length && n.children.every(x => has(x, 'tl'))) {
-      flush();
-      out.push({ t: 'strip', items: n.children.map(x => { const s = x.find(y => y.tag === 'small')[0]; return { n: squash(x.childNodes.filter(y => y !== s).map(textOf).join('')), s: s ? label(s) : '', kind: has(x, 'bf') ? 'break' : has(x, 'bs2') ? 'broken' : has(x, 'gl') ? 'goal' : 'lost' }; }) });
-      continue;
-    }
     if (INLINE.has(n.tag) && !hasControls(n)) { inline.push(n); continue; }
     flush();
     if (n.tag === 'button') {
@@ -325,12 +348,6 @@ function walk(node, out, ctx = {}) {
     else if (n.tag === 'table') { const t = table(n); if (t) out.push(t); }
     else if (/^h[1-6]$/.test(n.tag)) {
       const b = buttonsIn(n)[0];
-      if (b && has(b, 'fhb')) {
-        const body = kids.slice(at + 1).find(x => x.tag !== '#text'), inner = [], open = b.attrs['aria-expanded'] === 'true';
-        if (body && has(body, 'fb')) { if (open) walk(body, inner, ctx); at = kids.indexOf(body); }
-        out.push(disclosure(b, inner, 'fold', { id: n.attrs.id }));
-        continue;
-      }
       const s = squash(n.childNodes.filter(c => c.tag !== 'button').map(textOf).join(''));
       const list = buttonsIn(n).map(action);
       if (s) out.push(put({ t: 'heading', level: n.tag === 'h3' ? 1 : 2, s }, { id: n.attrs.id, action: list[0] }));
@@ -378,7 +395,7 @@ function group(blocks) {
     if (b.t === 'buttons' && b.style === 'row' && b.items.length > 1 && b.items.length < 4 && b.items.every(x => x.a === b.items[0].a && !x.look) && b.items.some(x => x.on)) b.style = 'segmented';
     /* una parola grigia sopra dei comandi è la loro etichetta */
     if (b.t === 'text' && next && (next.t === 'field' || (next.t === 'buttons' && ['segmented', 'chips', 'grid'].includes(next.style))) && b.s.length <= 40 && !b.s.endsWith('.')) { const { tone, runs, ...rest } = b; if (tone === 'mu' || (runs && runs.length === 1)) b = Object.assign(rest, { t: 'heading', level: 4 }); }
-    if (last && last.t === b.t && (b.t === 'list' || b.t === 'kv')) last.items.push(...b.items);
+    if (last && last.t === b.t && ['list', 'kv', 'bars', 'recaps'].includes(b.t)) last.items.push(...b.items);
     else if (last && b.t === 'buttons' && last.t === 'buttons' && b.style === 'stack' && last.style === 'stack' && b.items[0].toggle && last.items[0].toggle) last.items.push(...b.items);
     else out.push(b);
   });

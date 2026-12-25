@@ -32,9 +32,13 @@ test('ogni disegno delle statistiche e della scheda giocatore si traduce', async
   };
   const openAll = async where => { for (const v of parseHtml(h.call('screenHtml')).find(n => n.attrs['data-a'] === 'open' && n.attrs['aria-expanded'] === 'false').map(n => n.attrs['data-v'])) await h.act('open', v); scan(where); };
   const tour = async where => {
-    for (const lv of ['r', 'a', 'd']) {
+    for (const [lv, act, secs] of [['r', null, [null]], ['a', 'lvs', ['at', 'di', 'to', 'zo', 'pa']], ['g', 'lvg', ['ta', 'cp', 'ln']], ['m', null, [null]]]) {
       await h.act('lv', lv);
-      for (const sec of lv === 'a' ? ['at', 'di', 'gi', 'zo', 'to', 'pa'] : [null]) { if (sec) await h.act('lvs', sec); scan(where); await openAll(where + ' ' + lv + ' ' + sec); }
+      for (const sec of secs) {
+        if (sec) await h.act(act, sec);
+        if (sec === 'cp') { for (const p of roster.slice(0, 3)) await h.act('an_cp', p.id); await h.act('an_cm', 'r'); }
+        scan(where); await openAll(where + ' ' + lv + ' ' + sec);
+      }
     }
   };
   await h.act('tab', 'all'); await tour('generali');

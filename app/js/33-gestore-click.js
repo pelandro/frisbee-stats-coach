@@ -19,6 +19,7 @@ import {effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mi
 import {linesAct} from './28a-linee-salvate.js';
 import {DRAFT, OPEN} from './26-filtri.js';
 import {fixNums, tmoH, tmoWhy} from './29-regole-varie.js';
+import {goSec} from './30-icone-navigazione.js';
 import {fxAfter, fxN, preTap, RM} from './31-effetti.js';
 import {render, shakeEl} from './32-render.js';
 import {backupDl, impApply} from './34a-backup-importa.js';
@@ -60,6 +61,7 @@ document.addEventListener('click',ev=>{
  if(b.classList.contains('off')){shakeEl(b);if(b.dataset.why)toast(b.dataset.why,{why:true});return}
  if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){const r=f();save();render();if(r!==null)toast(r||'Ripristinato')}return}
  if(b.dataset.a==='swo'){swToggle(b.dataset.v);return}
+ if(b.dataset.a==='go'){goSec(b.dataset.v);return}
  if(b.dataset.a==='edm'){UI.EDM=!UI.EDM;document.body.classList.toggle('edm',UI.EDM);edmInert();document.querySelectorAll('#app [data-a=edm],#nb [data-a=edm]').forEach(x=>{x.textContent=UI.EDM?'Fine':'Modifica'});if(!UI.EDM)swClose();return}
  if(b.dataset.a==='menu'){UI.LASTB={a:'menu',v:b.dataset.v};menuToggle(b,b.dataset.v);return}
  if((UI.LPD||performance.now()<UI.LPX)&&(b.dataset.a==='mclose'||b.closest('.gc,#ctxm')))return;
@@ -198,7 +200,7 @@ document.addEventListener('click',ev=>{
  else if(a==='repx'){UI.REP=null;UI.repMsg=''}
  else if(a==='copyrep'){copyRep().then(r=>{UI.repMsg=r==='ok'?'Copiato ✓ Ora incolla dove vuoi.':'Copia non riuscita: tieni premuto sul testo per selezionarlo.';render()})}
  else if(a==='pdf'){toast('Creo il PDF…');pdfDownload(v).then(toast)}
- else if(a==='opg'){const st=b.dataset.st==='1';UI.BK=st?S.tab:null;S.gid=v;S.tab=st?'stats':'game';if(st)UI.LV='r';UI.P=null;UI.cpy=''}   /* da Generali → Storico e dalla scheda di un giocatore si aprono le statistiche della partita, e «indietro» torna alla pagina di prima */
+ else if(a==='opg'){const st=b.dataset.r==='s';UI.BK=st?S.tab:null;S.gid=v;S.tab=st?'stats':'game';if(st)UI.LV='r';UI.P=null;UI.cpy=''}   /* da Generali → Storico e dalla scheda di un giocatore si aprono le statistiche della partita, e «indietro» torna alla pagina di prima */
  else if(a==='delg'){if(S.games.some(x=>x.id===v))UI.CFM=mkCfm('delg',v)}
  else if(a.charAt(0)==='a'&&a.charAt(1)==='n'&&a.charAt(2)==='_')anAct(a,v,g)
  else if(a==='cfmgo'){if(C0){if(performance.now()-C0.t<250)UI.CFM=C0;else{cfmRun(C0);scrt=C0.k}}}

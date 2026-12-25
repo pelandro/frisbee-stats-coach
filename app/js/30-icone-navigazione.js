@@ -12,7 +12,9 @@ export const ICTROPHY=SVG('<path d="M7 3.8h10v5.4a5 5 0 0 1-10 0z" fill="current
 export const CHD='<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l5.5 5 5.5-5"/></svg>';
 export const CHEV='<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg>';
 export const LSC={};
-
+/* porta la pagina a un punto preciso, sotto le barre fisse (dalla riga «Linea»: chi manca e in quale gruppo si trova) */
+export function goSec(id){const t=document.getElementById(id);if(!t)return;const hd=document.querySelector('#app .hdr'),nb=document.getElementById('nb'),top=hd?hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0):(nb?nb.offsetHeight:0);
+ window.scrollTo({top:t.getBoundingClientRect().top+scrollY-top-8,behavior:RM()?'auto':'smooth'})}
 
 const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
  turn:'<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3.5v5h-5"/>',

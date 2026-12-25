@@ -63,21 +63,25 @@ export async function states(save) {
   await h.act('tab', 'all');
   await h.act('lv', 'r'); snap('generali-riepilogo');
   await h.act('lv', 'a'); snap('generali-analisi');
-  await h.act('lvs', 'cf'); snap('generali-confronto'); await h.act('lvs', 'at');
-  await h.act('lv', 'd'); snap('generali-dettagli');
+  await h.act('lv', 'g'); snap('generali-giocatori'); await h.act('lvg', 'co'); snap('generali-coppie'); await h.act('lvg', 'ta');
+  await h.act('lv', 'm'); snap('generali-storico');
+  for (const [v, n] of [['ev', 'eventi'], ['av', 'avversari'], ['cf', 'confronto']]) { await h.act('lvm', v); snap('generali-' + n); }
+  await h.act('lvm', 'pa');
   await h.act('open', 'filt'); snap('generali-filtri'); await h.act('open', 'filt');
 
   /* una partita finita */
   await h.act('tab', 'home'); await h.act('opg', G[0]); snap('partita-finita');
   await h.act('tab', 'stats');
   await h.act('lv', 'r'); snap('stat-riepilogo');
+  await h.act('fill'); snap('completa-turnover'); await h.act('close');
   await h.act('lv', 'a');
-  for (const [v, n] of [['at', 'attacco'], ['di', 'difesa'], ['gi', 'giocatori'], ['zo', 'zona'], ['to', 'turnover'], ['pa', 'passaggi']]) {
+  for (const [v, n] of [['at', 'attacco'], ['di', 'difesa'], ['to', 'turnover'], ['zo', 'zona'], ['pa', 'passaggi']]) {
     await h.act('lvs', v); if (v === 'pa') await openAll(); snap('stat-' + n);
   }
-  await h.act('lv', 'd'); snap('stat-dettagli'); await openAll();
-  for (const i of actionsIn(h.call('view').blocks).filter(i => i.a === 'fold' && i.v === 'rch')) await h.act('fold', i.v);
-  snap('stat-dettagli-aperti');
+  await h.act('lv', 'g'); snap('stat-giocatori'); await h.act('tbc', 'x'); snap('stat-tutte-le-colonne'); await h.act('tbc', 'p');
+  await h.act('lvg', 'cp'); for (const p of (await h.ids()).slice(0, 3)) await h.act('an_cp', p); snap('stat-confronto'); await h.act('an_cm', 'r'); snap('stat-confronto-radar'); await h.act('an_cm', 'b');
+  await h.act('lvg', 'ln'); snap('stat-linee'); await h.act('lvg', 'ta');
+  await h.act('lv', 'm'); snap('stat-mete'); await h.act('mop', '2'); snap('stat-meta-aperta'); await h.act('mop', '2');
   await h.act('rep', G[0]); snap('report'); await h.act('repx');
   await h.act('tab', 'game'); await h.act('back');
 

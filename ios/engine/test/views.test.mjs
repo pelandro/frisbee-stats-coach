@@ -223,7 +223,7 @@ test('tutte le schermate: ogni azione resta raggiungibile e ogni componente è c
     for (const k of onScreen(h).keys()) { const a = k.split('|')[0]; if (!nav.has(a) && !(view.modal && view.modal.dismiss === a)) assert.ok(have.has(k), `${name}: manca ${k}`); }
   });
   assert.ok(count > 50, 'schermate: ' + count);
-  for (const t of ['tiles', 'recap', 'player', 'section', 'stepper', 'table', 'banner', 'hero', 'steps', 'zones', 'scale', 'strip', 'lineup', 'list', 'kv', 'help', 'empty', 'game', 'compare', 'entry']) assert.ok(kinds.has(t), 'manca un esempio di ' + t);
+  for (const t of ['tiles', 'recaps', 'player', 'section', 'stepper', 'table', 'banner', 'hero', 'steps', 'zones', 'scale', 'split', 'bars', 'equation', 'list', 'kv', 'help', 'empty', 'game', 'entry']) assert.ok(kinds.has(t), 'manca un esempio di ' + t);
 });
 
 test('testi e disegni: a capo come nella PWA, legenda con i colori, mappe del riassunto, provenienza delle regole', () => {

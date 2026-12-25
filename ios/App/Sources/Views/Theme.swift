@@ -56,6 +56,18 @@ enum Palette {
         }
     }
 
+    /// Le barre delle statistiche: gli stessi colori della PWA (`--sg-…`), distinguibili anche da chi confonde rosso e verde.
+    static func bar(_ kind: String) -> Color {
+        switch kind {
+        case "g": return color("#0b7350", "#167a56")
+        case "h": return color("#38aa7f", "#49a982")
+        case "l": return color("#d63323", "#ef6b5b")
+        case "w": return color("#d9801a", "#dc8526")
+        case "n": return color("#a7abb3", "#5a5f6b")
+        default: return color("#2b6cb0", "#5b96dd")
+        }
+    }
+
     static func hex(_ value: String?) -> Color? { value.map { Color(uiColor: UIColor(hex: $0)) } }
 
     static func color(_ light: String, _ dark: String, high: (String, String)? = nil) -> Color {
@@ -151,8 +163,6 @@ private struct ReducedEffectsKey: EnvironmentKey { static let defaultValue = fal
 private struct DepthKey: EnvironmentKey { static let defaultValue = 0 }
 private struct InSheetKey: EnvironmentKey { static let defaultValue = false }
 private struct WideSheetKey: EnvironmentKey { static let defaultValue = false }
-/// Porta la pagina a una sezione (le scorciatoie «Squadra · Giocatori · Linee…»).
-private struct JumpKey: EnvironmentKey { static let defaultValue: (String) -> Void = { _ in } }
 /// Il titolo che la pagina mostra da sé (iPad); nullo quando sta nella barra di iOS.
 private struct PageTitleKey: EnvironmentKey { static let defaultValue: String? = nil }
 
@@ -181,10 +191,6 @@ extension EnvironmentValues {
     var pageTitle: String? {
         get { self[PageTitleKey.self] }
         set { self[PageTitleKey.self] = newValue }
-    }
-    var jump: (String) -> Void {
-        get { self[JumpKey.self] }
-        set { self[JumpKey.self] = newValue }
     }
 }
 

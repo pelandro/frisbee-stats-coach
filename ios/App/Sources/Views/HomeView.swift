@@ -173,13 +173,17 @@ private struct EventRow: View {
 /// La partita in corso, sempre in cima.
 struct PinnedGame: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.verticalSizeClass) private var verticalSize
     let game: GameSummary
+
+    /// iPhone di lato: lo schermo è basso, «Riprendi» va accanto e non sotto, dove finirebbe dietro la barra delle schede.
+    private var low: Bool { verticalSize == .compact }
 
     var body: some View {
         Button {
             if let open = game.open { model.tap(open) }
         } label: {
-            VStack(spacing: 10) {
+            VStack(spacing: low ? 8 : 10) {
                 HStack(spacing: 7) {
                     LiveDot(color: BoardLook.green)
                     Text("IN CORSO").font(.jakarta(12.5, .heavy, relativeTo: .caption)).kerning(0.8).foregroundColor(BoardLook.green)
@@ -191,7 +195,7 @@ struct PinnedGame: View {
                 Text(game.name).font(.jakarta(21, .bold, relativeTo: .title3)).kerning(-0.4).lineLimit(1).minimumScaleFactor(0.75)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 HStack(alignment: .center, spacing: 8) {
-                    BoardTeam(score: score, ours: true, size: 50)
+                    BoardTeam(score: score, ours: true, size: low ? 42 : 50)
                     Spacer(minLength: 0)
                     VStack(spacing: 6) {
                         BoardStatus(score: score, size: 13.5)
@@ -199,19 +203,14 @@ struct PinnedGame: View {
                     }
                     .minimumScaleFactor(0.75)
                     Spacer(minLength: 0)
-                    BoardTeam(score: score, ours: false, size: 50)
+                    BoardTeam(score: score, ours: false, size: low ? 42 : 50)
+                    if low { resume.frame(width: 170).padding(.leading, 16) }
                 }
                 BoardProgress(score: score)
-                HStack(spacing: 7) {
-                    Image(systemName: "play.fill").font(.system(size: 13, weight: .bold))
-                    Text("Riprendi").font(.jakarta(16, .bold))
-                }
-                .foregroundColor(BoardLook.limeInk)
-                .frame(maxWidth: .infinity, minHeight: Metric.regular).background(BoardLook.lime, in: Capsule())
-                .padding(.top, 2)
+                if !low { resume.padding(.top, 2) }
             }
             .foregroundColor(.white)
-            .padding(18)
+            .padding(low ? 14 : 18)
             .background(BoardBackground(side: score.side))
             .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.14), lineWidth: 1))
@@ -233,6 +232,15 @@ struct PinnedGame: View {
                 .accessibilityLabel("Altre azioni per \(game.name)")
             }
         }
+    }
+
+    private var resume: some View {
+        HStack(spacing: 7) {
+            Image(systemName: "play.fill").font(.system(size: 13, weight: .bold))
+            Text("Riprendi").font(.jakarta(16, .bold))
+        }
+        .foregroundColor(BoardLook.limeInk)
+        .frame(maxWidth: .infinity, minHeight: Metric.regular).background(BoardLook.lime, in: Capsule())
     }
 
     private var detail: String { ([score.status, score.possession] + [others]).filter { !$0.isEmpty }.joined(separator: ", ") }

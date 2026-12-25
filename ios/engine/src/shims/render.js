@@ -36,7 +36,7 @@ export function render() {
   fixP(g);
   try { screenHtml(); } catch (e) { emit('error', { message: 'schermata: ' + (e && e.message) }); }
   UI.PENDR = false; UI.NAVY = null; UI.NAVSM = false; UI.NAV = null; UI.XPD = null; UI.LVDIR = 0; UI.SELFX = false; UI.ENTNEW = false; UI.OPA = null;
-  UI.ADVGO = false; UI.BASEGO = false; UI.MOREGO = null;
+  UI.MOREGO = null;
   if (UI.ENDFX) { UI.ENDFX = false; emit('haptic', { kind: 'success' }); }
   if (g) void score(g);
   emit('changed', {});

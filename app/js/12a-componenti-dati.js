@@ -2,7 +2,7 @@
    Un formato solo per ogni tipo di numero (regole in docs/PRESENTAZIONE-DATI.md):
    tessera (un valore), barra divisa (un totale nelle sue parti), barre ordinate (confronto fra voci), riga «Goal + assist… = +/−».
    Ogni disegno ha accanto i suoi numeri: il colore non è mai l'unica informazione. */
-import {dec, esc} from './01-util.js';
+import {dec} from './01-util.js';
 import {nPl, pct} from './05-helper-partita.js';
 
 export const LOW = 5;   /* sotto questo numero di casi una percentuale può cambiare molto: si dichiara e non si colora */
@@ -27,10 +27,10 @@ export function splitBar(o) {
 }
 
 /* barre ordinate: una riga per voce, nome e numero sopra, barra sotto. Tutte partono dallo stesso punto, quindi si confrontano a occhio.
-   R = [{l, v, s, f: 0–1, m: riferimento 0–1, k: colore (g, l, w, d, n), pl: id del giocatore da aprire}] */
+   R = [{l, v, s, f: 0–1, m: riferimento 0–1, k: colore (g, l, w, d, n)}] */
 export const bars = R => `<div class="bars">${R.map(r => {
   const w = Math.max(0, Math.min(100, (r.f || 0) * 100)), m = r.m == null ? '' : `<u style="left:${Math.max(0, Math.min(100, r.m * 100)).toFixed(1)}%"></u>`;
-  return `<div class="brr"><div class="brh"><span class="brn">${r.pl ? `<button class="lnk brp" data-a="pl" data-v="${esc(r.pl)}">${r.l}</button>` : r.l}</span><span class="brv"><b>${r.v}</b>${r.s ? ` <small>${r.s}</small>` : ''}</span></div><div class="brt" aria-hidden="true"><i class="sg-${r.k || 'd'}" style="width:${w.toFixed(1)}%"></i>${m}</div></div>`;
+  return `<div class="brr"><div class="brh"><span class="brn">${r.l}</span><span class="brv"><b>${r.v}</b>${r.s ? ` <small>${r.s}</small>` : ''}</span></div><div class="brt" aria-hidden="true"><i class="sg-${r.k || 'd'}" style="width:${w.toFixed(1)}%"></i>${m}</div></div>`;
 }).join('')}</div>`;
 
 /* il conto del plus/minus in una riga: Goal + Assist + Difese − Turnover = +/− */

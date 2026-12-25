@@ -153,7 +153,7 @@ public struct CardBlock: Decodable, Equatable {
 }
 /// Un titolo che si apre e si chiude con dentro il suo contenuto.
 public struct SectionBlock: Decodable, Equatable {
-    public let style: String           // card · plain · legend · fold
+    public let style: String           // card · plain · legend
     public let title: String
     public let detail: String?
     public let open: Bool
@@ -180,10 +180,7 @@ public struct TilesBlock: Decodable, Equatable {
 public struct PairItem: Decodable, Equatable {
     public let label: String
     public let text: String
-    public let sign: String?
-    public let tone: String?
     public let detail: String?
-    public let total: Bool?
 }
 public struct ListItem: Decodable, Equatable {
     public let title: String
@@ -200,11 +197,46 @@ public struct StepperBlock: Decodable, Equatable {
     public let minus: ActionItem
     public let plus: ActionItem
 }
-public struct RecapBlock: Decodable, Equatable {
+/// Un totale diviso nelle sue parti: una barra sola e, sotto, il numero di ogni parte.
+public struct SplitBlock: Decodable, Equatable {
+    public struct Part: Decodable, Equatable {
+        public let label: String
+        public let value: Int
+        public let kind: String        // g riuscito · h riuscito dopo un errore · l perso · w occasione mancata · n neutro
+    }
+    public let title: String
+    public let value: String           // la percentuale, in grande
+    public let sub: String             // «hold · 5 su 8»
+    public let label: String           // tutto a parole, per VoiceOver
+    public let parts: [Part]
+    public let mark: Double?           // la tacca di riferimento, da 0 a 1
+    public let note: String?           // che cosa dice la tacca
+    public var total: Int { parts.reduce(0) { $0 + $1.value } }
+}
+/// Una riga di un confronto: nome, numero e barra. Le barre partono tutte dallo stesso punto.
+public struct BarItem: Decodable, Equatable {
+    public let label: String
+    public let value: String
+    public let sub: String?
+    public let frac: Double            // lunghezza, da 0 a 1
+    public let mark: Double?
+    public let kind: String
+}
+/// Un termine del conto Goal + Assist + Difese − Turnover = +/−.
+public struct EquationItem: Decodable, Equatable {
+    public let value: String
+    public let label: String
+    public let sign: String?           // il segno che lo precede
+    public let total: Bool?
+}
+/// Una meta della cronologia: chiusa è una riga, aperta mostra gli eventi e chi era in campo.
+public struct RecapItem: Decodable, Equatable {
     public let number: String
     public let tag: String
     public let tone: String            // win · loss · live
-    public let strong: Bool
+    public let strong: Bool            // break fatto o subito
+    public let open: Bool
+    public let toggle: ActionItem
     public let info: String
     public let events: [String]
     public let extra: String?
@@ -291,17 +323,6 @@ public struct LegendItem: Decodable, Equatable {
     public let label: String
     public let color: String
 }
-public struct CompareBlock: Decodable, Equatable {
-    public struct Side: Decodable, Equatable {
-        public let label: String
-        public let value: String
-        public let sub: String
-    }
-    public let title: String
-    public let delta: String
-    public let tone: String?           // win = meglio · loss = peggio · assente = uguale
-    public let items: [Side]
-}
 public struct HelpBlock: Decodable, Equatable {
     public let title: String
     public let text: String
@@ -314,16 +335,6 @@ public struct HeroBlock: Decodable, Equatable {
     public let photo: ActionItem?
     public let remove: ActionItem?
 }
-public struct LineupBlock: Decodable, Equatable {
-    public let names: [String]
-    public let items: [TileItem]
-}
-public struct StripItem: Decodable, Equatable {
-    public let n: String
-    public let s: String
-    public let kind: String            // break · broken · goal · lost
-}
-
 /// I componenti di una schermata, come li descrive `ios/engine/src/views/document.js`.
 public indirect enum Block: Decodable, Equatable {
     case heading(HeadingBlock)
@@ -340,7 +351,10 @@ public indirect enum Block: Decodable, Equatable {
     case pairs([PairItem])
     case list([ListItem])
     case stepper(StepperBlock)
-    case recap(RecapBlock)
+    case split(SplitBlock)
+    case bars([BarItem])
+    case equation([EquationItem])
+    case recaps([RecapItem])
     case banner(BannerBlock)
     case player(PlayerBlock)
     case entry(EntryBlock)
@@ -349,11 +363,8 @@ public indirect enum Block: Decodable, Equatable {
     case zones(ZonesBlock)
     case scale(ScaleBlock)
     case legend([LegendItem])
-    case compare(CompareBlock)
     case help(HelpBlock)
     case hero(HeroBlock)
-    case lineup(LineupBlock)
-    case strip([StripItem])
     case game(GameSummary)
     case pinned(GameSummary)
     case progress(Double)
@@ -378,7 +389,10 @@ public indirect enum Block: Decodable, Equatable {
         case "kv": self = .pairs(try c.decode([PairItem].self, forKey: .items))
         case "list": self = .list(try c.decode([ListItem].self, forKey: .items))
         case "stepper": self = .stepper(try StepperBlock(from: decoder))
-        case "recap": self = .recap(try RecapBlock(from: decoder))
+        case "split": self = .split(try SplitBlock(from: decoder))
+        case "bars": self = .bars(try c.decode([BarItem].self, forKey: .items))
+        case "equation": self = .equation(try c.decode([EquationItem].self, forKey: .items))
+        case "recaps": self = .recaps(try c.decode([RecapItem].self, forKey: .items))
         case "banner": self = .banner(try BannerBlock(from: decoder))
         case "player": self = .player(try PlayerBlock(from: decoder))
         case "entry": self = .entry(try EntryBlock(from: decoder))
@@ -387,11 +401,8 @@ public indirect enum Block: Decodable, Equatable {
         case "zones": self = .zones(try ZonesBlock(from: decoder))
         case "scale": self = .scale(try ScaleBlock(from: decoder))
         case "legend": self = .legend(try c.decode([LegendItem].self, forKey: .items))
-        case "compare": self = .compare(try CompareBlock(from: decoder))
         case "help": self = .help(try HelpBlock(from: decoder))
         case "hero": self = .hero(try HeroBlock(from: decoder))
-        case "lineup": self = .lineup(try LineupBlock(from: decoder))
-        case "strip": self = .strip(try c.decode([StripItem].self, forKey: .items))
         case "game": self = .game(try c.decode(GameSummary.self, forKey: .game))
         case "pinned": self = .pinned(try c.decode(GameSummary.self, forKey: .game))
         case "progress": self = .progress(try c.decode(Double.self, forKey: .value))
