@@ -182,3 +182,11 @@ test('needN: giocatori in campo = min(tetto, rosa)', () => {
   assert.equal(app.call('needN', mkGame({ maxp: 7 })), 4);                 // rosa da 4
   assert.equal(app.call('needN', mkGame({ maxp: 3 })), 3);
 });
+
+test('half segnato dopo («Half dopo la meta»): il primo «+» propone il punto giusto secondo il punteggio, poi si sposta di uno', { skip: process.env.APP_TARGET !== 'app' && 'riguarda l\'app' }, () => {
+  const pts = [...many(7, goalPt), ...many(3, themPt), ...many(4, goalPt)], at = (o, v) => { const g = mkGame({ id: 'g1', first: 'O', cap: 15, ...o }); app.setS({ roster: [], games: [g], events: [], teams: [], gid: 'g1', tab: 'stats' }); app.ev(`act2({dataset:{a:'ghalf',v:'${v}'}})`); return app.ev('G().half'); };
+  assert.equal(at({ points: pts }, '+'), 11);                    // 7–3, poi l'ottavo punto è l'undicesima meta
+  assert.equal(at({ points: pts, hc: 7 }, '+'), 7);              // half a un punteggio diverso
+  assert.equal(at({ points: pts.slice(0, 5) }, '+'), 1);         // non ci è arrivata nessuna squadra: si parte dalla prima
+  assert.equal(at({ points: pts, half: 11 }, '+'), 12); assert.equal(at({ points: pts, half: 11 }, '-'), 10); assert.equal(at({ points: pts, half: 1 }, '-'), null);
+});

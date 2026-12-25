@@ -781,3 +781,24 @@ Analisi, regole e mappa in `docs/PRESENTAZIONE-DATI.md`; formule e denominatori 
 - **Tolti** perché sostituiti: `27i-in-breve.js`, `META.fold` (sezioni chiuse di «Dettagli»; la voce nei dati del dispositivo, se c'è, viene ignorata).
 - **Corretti strada facendo:** il confronto fra giocatori lasciava fuori chi non ha passaggi registrati; con «Molto grande» i titoli dentro le schede non crescevano; con «Contrasto alto» nel tema chiaro la riga «Meta 5 in corso» della Home era scura su scuro (1,3:1).
 - **Prove:** unitari riscritti con una partita calcolata a mano; 25 difetti simulati nuovi (`livelli:`, `completa:`); golden approvati dopo il confronto (dati salvati identici, a parte gli orari `u`; nei PDF cambiano solo formato delle percentuali, «Hold senza turnover» e «G+A ogni 10 mete»); **immagini di `tests/visual` rigenerate per intero**: erano ferme al 2 novembre, prima del restyling, e la prova falliva sempre.
+
+## Ogni pulsante, ogni formato, velocità e sequenze a caso — non pubblicata (branch `claude/kind-carson-daixvf`)
+**Come è stato controllato**
+- **Pulsanti:** `tests/pulsanti` preme davvero ogni tipo di pulsante (oltre 5.000 tocchi, 192 azioni) da 8 situazioni di partenza e controlla errori, tasti che non fanno niente, tasti coperti e «Annulla». Le stesse schermate vengono poi ridisegnate su 8 formati, con testo molto grande e nomi lunghi, cercando testi tagliati o sovrapposti, tasti piccoli e scorrimento di lato. Le azioni che lì non si raggiungono (sincronizzazione, recupero, importazione) sono nei golden.
+- **iPhone:** `ios/engine/test/giro.test.mjs` gira a caso nel motore: ogni comando del sito c'è anche nell'app, acceso o spento allo stesso modo; nessun testo rotto; «Annulla» + «Ripristina» riportano la partita esattamente com'era; chiudere e riaprire non cambia nessuna partita.
+- **Dita veloci** (prova una tantum, non nella suite): tocchi in punti a caso con rotazioni, rete che va e viene, sfondo, tastiera.
+
+**Corretto**
+- **App iPhone, «Ricostruzione della meta»:** con un passo senza orario la schermata non si costruiva. Ora un pezzo facoltativo che manca vale testo vuoto (`textOf` in `document.js`).
+- **«Completa»:** cambiando un turnover in «Stall out» restavano le posizioni del lancio, scartate poi alla riapertura. Ora valgono le regole di «Modifica» (`trkKeep`).
+- **«Annulla»** fino all'inizio di una meta finita ritrova la linea che era in campo.
+- **«−» e «+»:** un componente solo (`stepBtns`/`stepRow` in 01), spento al minimo e al massimo, con lo stesso aspetto ovunque. «Misure standard», «Tutte», «Nessuna» sono spenti quando non cambierebbero nulla.
+- **Generali, «Solo un evento»:** l'evento scelto è evidenziato; ritoccandolo tornano tutte le partite.
+- **«Half dopo la meta»:** se non era segnato, il primo «+» propone la meta giusta secondo il punteggio (`halfPt` in 06), invece di ripartire da 1.
+- **Impaginazione:** telefoni da 320 px, testo molto grande, nomi lunghi, tablet: niente più testi tagliati o tasti fuori dai riquadri.
+
+**Più veloce** (150 partite, CPU rallentata 4 volte)
+- **Home:** da circa 1 s a 0,2 s. Oltre le venti partite le schede stanno in gruppi da dieci (`.gck`) che il browser disegna solo quando servono; lo spazio attorno al gruppo lascia passare le ombre. L'altezza provvisoria vale solo finché il gruppo non è stato visto.
+- **Statistiche:** dentro un disegno (`perDisegno` in 01) il risultato di `stats`, `teamNums`, `trkStatG` e `trkPoss` per lo stesso oggetto si calcola una volta sola (`unaVolta`); alla fine si butta tutto, quindi non può restare vecchio. Chi lo usa non lo deve modificare (controllato congelando i risultati in tutta la suite). Nel motore iPhone senza JIT le schermate più pesanti scendono di circa il 40 %.
+- **Lasciato com'è:** il salvataggio completo a ogni tocco e la schermata costruita due volte per tocco nel motore iPhone (una per sistemare i dati come il sito, una per disegnare): evitarla richiederebbe di sapere se i dati sono cambiati nel frattempo, con il rischio di mostrare numeri vecchi per guadagnare 20-50 ms.
+- **«Prove»:** le suite WebKit non si ripetono due volte (`--senza-webkit`).

@@ -33,6 +33,11 @@ export function fillAct(a, v, g) {
   if (a === 'fln') { go(v === 'p' ? -1 : 1); return; }
   const e = evAt(g, UI.P.L[UI.P.at]), [f, x] = String(v).split(':'), T = f === 'k' ? KIND : f === 'loc' ? WHERE : null;
   if (!e || !T || !T.some(r => r[0] === x)) return;
-  const was = open(e); e[f] = x;
+  const was = open(e);
+  if (f === 'k' && e.k !== x) {   /* come in «Modifica» (trkKeep, 27a): uno stall non è un lancio, quindi le posizioni non passano dall'uno all'altro; chi c'era all'altro capo del lancio valeva per il tipo di prima */
+    if ((e.k === 's') !== (x === 's')) { delete e.c; delete e.y; }
+    if (e.k) { delete e.f; delete e.r; }
+  }
+  e[f] = x;
   if (was && !open(e)) go(1);   /* appena è completo si passa al prossimo; se era già completo (si sta correggendo) si resta qui */
 }

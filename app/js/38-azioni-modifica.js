@@ -5,6 +5,7 @@ import {gattr, gnum, TM, tnum} from './03-stato-dati.js';
 import {curCat} from './16-aggregati-linee.js';
 import {allPts, G, isEnd, npSet, sc} from './05-helper-partita.js';
 import {trkShift} from './05a-avanzata-stato.js';
+import {halfPt} from './06-regole-partita.js';
 import {defDay} from './08-vista-home.js';
 import {EVN} from './14-scorrimento-menu.js';
 import {mkCfm} from './15-conferme-selettori.js';
@@ -60,7 +61,7 @@ export function act2(b){
   else if(a==='gmaxp'&&g.mode==='custom')g.maxp=fmtStep('n',g.maxp||5,v==='+'?1:-1);
   else if(a==='gcap'&&g.mode==='custom')g.cap=fmtStep('cap',g.cap||13,v==='+'?1:-1);
   else if(a==='gfirst'){g.first=v;if(g.points[0])g.points[0].type=v;else if(g.cur)g.cur.type=v;retype(g)}
-  else if(a==='ghalf'){const n=g.points.length;let h=g.half==null?0:g.half;h=v==='+'?Math.min(n,h+1):h-1;g.half=h>0?h:null;retype(g)}
+  else if(a==='ghalf'){const n=g.points.length;let h=g.half==null?0:g.half;h=v==='+'?Math.min(n,g.half==null?halfPt(g):h+1):h-1;g.half=h>0?h:null;retype(g)}
   else if((a==='mku'||a==='mkd')&&UI.P&&UI.P.k==='mk'){const pt=allPts(g)[UI.P.i];pt.marks=pt.marks||{};const l=(pt.marks[UI.P.s]||[]).slice();if(a==='mku')l.push(v);else{const k=l.lastIndexOf(v);if(k>=0)l.splice(k,1)}pt.marks[UI.P.s]=l}
   else if(a==='reopen'){if(g.tend)UI.CFM=mkCfm('reopen',g.id)}
  }

@@ -41,3 +41,12 @@ test('un valore che non esiste non si salva, e senza il foglio aperto non succed
   boot(); act('flv', 'k:l'); assert.equal(ev(0, 0).k, undefined);
   act('fill'); for (const v of ['k:x', 'loc:z', 'p:b', '', 'k', '__proto__:c']) act('flv', v); assert.deepEqual(ev(0, 0), J(GAME().points[0].events[0])); assert.equal(P().at, 0);
 });
+
+test('cambiare il tipo segue le stesse regole di «Modifica»: uno stall non tiene le posizioni di un lancio, e al riavvio non cambia più nulla', APP_ONLY, () => {
+  const to = { t: 'to', p: A, k: 'p', f: B, c: 'e68al55c', y: 'bh', q: 1, d: 4 }, put = e => { boot(); app.ev(`G().rec='a';G().points[0].ra=0;G().points[0].events[0]=${JSON.stringify(e)}`); act('fill'); };
+  const same = () => { const p = J(app.ev('G().points[0].events[0]')); app.setS(J(app.ev('S'))); app.ev('normS()'); assert.deepEqual(J(app.ev('G().points[0].events[0]')), p, 'dopo il riavvio è uguale'); return p; };
+  put(to); act('flv', 'k:s'); assert.deepEqual(same(), { t: 'to', p: A, k: 's', q: 1, d: 4 });
+  put(to); act('flv', 'k:l'); assert.deepEqual(same(), { t: 'to', p: A, k: 'l', c: 'e68al55c', y: 'bh', q: 1, d: 4 });
+  put(to); act('flv', 'k:p'); assert.deepEqual(same(), to, 'lo stesso tipo: non cambia niente');
+  const { k, f, ...senza } = to; put(senza); act('flv', 'k:i'); assert.deepEqual(same(), { ...senza, k: 'i' }, 'tipo aggiunto dopo: la posizione resta');
+});

@@ -15,13 +15,23 @@ const flat = (x, out = []) => { if (Array.isArray(x)) x.forEach(v => flat(v, out
 const key = x => [x.a, x.v ?? '', x.i ?? '', x.r ?? ''].join('|');
 const nome = x => (/^(open|menu|tab|lv\w?)$/.test(x.a) ? x.a + ':' + x.v : x.a);
 const nascosto = n => { for (let p = n; p; p = p.parent) if (p.attrs && p.attrs.hidden !== undefined) return true; return false; };
-const usate = {};
+const usate = {}, dati = g => JSON.stringify(g, (k, v) => (k === 'u' || k === 'wn' ? undefined : v)), di = async (h, id) => (await h.state()).games.find(g => g.id === id);   // u e wn: versione e fogli già visti
 
 async function giro(seme, passi, seed) {
   let r = seme; const caso = () => (r = (r * 1664525 + 1013904223) >>> 0) / 4294967296, h = await createEngine({ seed }), ultimi = [];
   for (let n = 0; n < passi; n++) {
     const dove = () => ` · seme ${seme}, passo ${n}, dopo ${ultimi.join(' > ')}`;
     let view; try { view = h.call('view'); } catch (e) { assert.fail('la schermata non si costruisce: ' + e.message.split('\n').slice(0, 5).join(' | ') + dove()); }
+    /* testi: mai un valore che manca al posto di una parola */
+    const rotto = /.{0,40}(\bundefined\b|\bNaN\b|\bInfinity\b|\[object).{0,20}/.exec(h.call('screenHtml').replace(/<[^>]*>/g, ' ') + JSON.stringify(view)); assert.equal(rotto && rotto[0], null, 'testo rotto' + dove());
+    const S = await h.state(), partita = S.games.find(g => g.id === S.gid);
+    /* «Annulla» e poi «Ripristina» riportano la partita esattamente com'era */
+    if (partita && n % 6 === 0 && flat(view).some(x => x.a === 'undo' && !x.off)) {
+      await h.act('undo'); assert.notEqual(dati(await di(h, S.gid)), dati(partita), 'Annulla non fa niente' + dove());
+      await h.act('tundo'); assert.equal(dati(await di(h, S.gid)), dati(partita), 'Ripristina non riporta la partita com’era' + dove()); await h.tick(6000); continue;
+    }
+    /* chiudere e riaprire l'app non cambia nessuna partita */
+    if (n % 100 === 99) { const riaperta = await (await createEngine({ seedRaw: h.store.get('ult-stats2') })).state(); assert.deepEqual(riaperta.games.map(dati), S.games.map(dati), 'dopo la riapertura i dati sono diversi' + dove()); }
     const sito = new Map(parseHtml(h.call('screenHtml')).find(e => e.attrs['data-a'] !== undefined && !nascosto(e)).map(e => { const a = e.attrs, x = { a: a['data-a'], v: a['data-v'], i: a['data-i'], r: a['data-r'] }; return [key(x), { ...x, off: a.disabled !== undefined || /(^|\s)off(\s|$)/.test(a.class || '') }]; }));
     const app = new Map(flat(view).map(x => [key(x), x])); for (const s of (view.live && view.live.setup && view.live.setup.sections) || []) for (const p of s.players) app.set('tog|' + p.id + '||', null);
     for (const [k, s] of sito) assert.ok(app.has(k) || NATIVI.has(s.a), `manca nell'app ${k}` + dove());

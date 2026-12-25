@@ -20,6 +20,8 @@ const topOf=g=>Math.max(...score(g));
 /* cambia il punteggio a cui si gioca durante la partita (time cap, regole del torneo). v: '+' '-' di un punto · 't' = time cap, punteggio più alto + 1. L'half resta dov'era: abbassare l'obiettivo non lo fa scattare da solo */
 export function capSet(g,v){const top=topOf(g),c=v==='t'?top+1:capOf(g)+(v==='+'?1:-1),n=Math.max(top+1,Math.min(FMT_LIM.cap[1],c));if(n===capOf(g))return;if(g.half==null&&!g.hc)g.hc=halfAt(g);if(g.cap0==null)g.cap0=capOf(g);g.cap=n}
 export function halfSet(g,v){const top=topOf(g);if(g.half==null)g.hc=v==='t'?top+1:Math.max(top+1,Math.min(FMT_LIM.cap[1],halfAt(g)+(v==='+'?1:-1)))}
+/* l'half non segnato di una partita già giocata: la prima meta dopo cui una squadra è arrivata al punteggio dell'half (1 se non ci è arrivata nessuna) */
+export const halfPt=g=>{let u=0,t=0;const i=g.points.findIndex(p=>{sc(p)?u++:t++;return Math.max(u,t)>=halfAt(g)});return i<0?1:i+1};
 function startType(g){const n=g.points.length;if(n===0)return g.first||null;if(g.half===n)return g.first==='O'?'D':'O';return sc(g.points[n-1])?'D':'O'}
 export const selType=g=>g.ov||startType(g);
 export function endCheck(g){if(isEnd(g.cur)){g.cur.t1=Date.now();g.points.push(g.cur);g.cur=null;g.sel=[];const[u,t]=score(g);if(g.half==null&&Math.max(u,t)>=halfAt(g))g.half=g.points.length}}

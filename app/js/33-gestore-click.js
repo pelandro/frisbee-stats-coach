@@ -241,7 +241,7 @@ document.addEventListener('click',ev=>{
  trkAfter(g,tsn);
  save();
  if((UI.NAV==='push'||UI.NAV==='pop')&&document.startViewTransition&&!window.__noVT&&!RM()&&!document.querySelector('#app .modal')){const dir=UI.NAV,de=document.documentElement;UI.NAV='vt';de.classList.add('vt-'+dir);UI.LOCKT=performance.now()+420;
-  try{const vt=document.startViewTransition(()=>{render()});vt.finished.finally(()=>de.classList.remove('vt-'+dir))}catch(e){de.classList.remove('vt-'+dir);render()}return}
+  try{const vt=document.startViewTransition(()=>{render()});vt.ready.catch(()=>{});vt.finished.finally(()=>de.classList.remove('vt-'+dir))}catch(e){de.classList.remove('vt-'+dir);render()}return}
  render();
  {const f1=fxN(g);if(skey()!==k0||((a==='to'||a==='tmo')&&fx0&&f1&&(f1.e>fx0.e||f1.t>fx0.t)))UI.LOCKT=performance.now()+260}   /* un secondo tocco nello stesso punto non deve registrare altro: né sul foglio appena aperto, né un errore avversario o un timeout doppio */
  fxAfter(fx0);

@@ -57,3 +57,8 @@ Poi: nei fogli larghi dell'iPad i nomi stanno su tre colonne (così «Annulla» 
 - «Completa» è un foglio nativo: un tocco per il tipo, uno per il dove, e passa da solo al turnover seguente.
 - Le tabelle dei giocatori stanno nello schermo in verticale: le colonne si scelgono a gruppi e, se serve, si avvicinano (`values(gap:)` in `BlockParts.swift`). Viste sulle foto: prima `+/−` restava fuori.
 - Il testo in grassetto con un colore suo lo tiene (`runsText`): in un `Text` di SwiftUI vince il primo colore applicato, e quello del grassetto copriva gli altri (legenda dell'andamento bianca).
+
+## Pulsanti, formati e velocità (branch `claude/kind-carson-daixvf`, non ancora in TestFlight)
+- Corretto: «Ricostruzione della meta» non si apriva se un passo non aveva l'orario. I «−/+» della partita dal vivo si spengono al limite, come sul sito.
+- `giro.test.mjs`: percorsi a caso che confrontano ogni comando dell'app con il sito, provano «Annulla»/«Ripristina» e la riapertura dell'app.
+- Motore più veloce nelle statistiche (calcoli ripetuti una volta sola per schermata). Misurato in Node senza JIT, **non** su un iPhone vero.
