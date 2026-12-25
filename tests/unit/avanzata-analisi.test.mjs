@@ -198,7 +198,7 @@ test('mappa di calore: una cella per ogni evento con posizione, i numeri, il tot
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anhm=true');
   let h = hh();
   assert.ok(rects(h) >= 1 && rects(h) <= 5, 'densità a 5 livelli netti'); assert.match(h, /<filter id="hmb"/); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
-  assert.match(h, /<b>6<\/b> azioni con posizione su <b>7<\/b> \(gli altri non hanno la posizione/);
+  assert.match(h, /<b>6<\/b> azioni con posizione su <b>7<\/b> \(il resto è senza posizione/);
   assert.match(h, /aria-label="End zone dove segniamo 17%, zona centrale 67%, end zone che difendiamo 17%"/); assert.match(h, /Segniamo <b>[^<]*<\/b>/); assert.doesNotMatch(h, /Attacchiamo <b>/); assert.match(h, /Difendiamo <b>17%<\/b><\/span><span>Centro <b>67%<\/b><\/span><span>Segniamo <b>17%<\/b>/);   // barra delle zone
   assert.match(h, /<span>meno<\/span><span class="hms">(<i style="opacity:[\d.]+"><\/i>){5}<\/span><span>più azioni<\/span>/); assert.doesNotMatch(h, /i numeri sono le azioni del riquadro/);
   assert.match(h, /data-a="an_hk" data-v="arr" aria-pressed="true"/); assert.match(h, /data-a="an_hw" data-v="" aria-pressed="true"/);

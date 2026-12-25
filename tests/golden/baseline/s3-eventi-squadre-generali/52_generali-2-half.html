@@ -13,7 +13,7 @@
 <div class="card flt">
 <div class="flh">
 <button class="hdb" data-a="open" data-v="filt" aria-expanded="true">
-<span class="fl2">7 partite<small class="fon">Open · tutte le squadre · attacco vs zona</small>
+<span class="fl2">7 partite<small class="fon">Open · tutte le squadre · 2° half</small>
 </span>
 <svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M1.5 1.5l5.5 5 5.5-5">
@@ -43,15 +43,15 @@
 </div>
 <div class="mu lbm">Periodo</div>
 <div class="row segc">
-<button data-a="per" data-v="all" class="on" aria-pressed="true">Tutta</button>
+<button data-a="per" data-v="all" class="" aria-pressed="false">Tutta</button>
 <button data-a="per" data-v="h1" class="" aria-pressed="false">1° half</button>
-<button data-a="per" data-v="h2" class="" aria-pressed="false">2° half</button>
+<button data-a="per" data-v="h2" class="on" aria-pressed="true">2° half</button>
 </div>
 <div class="mu lbm">Contesto (difesa a uomo o a zona)</div>
 <div class="chips">
-<button class="chip " aria-pressed="false" data-a="ctx" data-v="all">Tutto</button>
+<button class="chip on" aria-pressed="true" data-a="ctx" data-v="all">Tutto</button>
 <button class="chip " aria-pressed="false" data-a="ctx" data-v="ao">Attacco vs uomo</button>
-<button class="chip on" aria-pressed="true" data-a="ctx" data-v="az">Attacco vs zona</button>
+<button class="chip " aria-pressed="false" data-a="ctx" data-v="az">Attacco vs zona</button>
 <button class="chip " aria-pressed="false" data-a="ctx" data-v="do">Noi a uomo</button>
 <button class="chip " aria-pressed="false" data-a="ctx" data-v="dz">Noi a zona</button>
 </div>
@@ -101,10 +101,10 @@
 <td class="pname">
 <button class="stx tdb" data-a="pl" data-v="p1">#1 Anna</button>
 </td>
-<td>8</td>
+<td>6</td>
+<td>0</td>
 <td>0</td>
 <td>1</td>
-<td>0</td>
 <td>1</td>
 <td>0</td>
 </tr>
@@ -112,78 +112,78 @@
 <td class="pname">
 <button class="stx tdb" data-a="pl" data-v="p2">#2 Bruno</button>
 </td>
-<td>9</td>
+<td>13</td>
+<td>2</td>
+<td>2</td>
+<td class="best">5</td>
 <td>0</td>
-<td>1</td>
-<td class="best">2</td>
-<td>1</td>
-<td>+2</td>
+<td class="best">+9</td>
 </tr>
 <tr>
 <td class="pname">
 <button class="stx tdb" data-a="pl" data-v="p3">#3 Carla</button>
 </td>
-<td>10</td>
+<td>15</td>
 <td>1</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
 <td>0</td>
-<td>0</td>
-<td>2</td>
-<td>−1</td>
 </tr>
 <tr>
 <td class="pname">
 <button class="stx tdb" data-a="pl" data-v="p4">#4 Dario R.</button>
 </td>
-<td>11</td>
-<td class="best">2</td>
+<td>15</td>
 <td>0</td>
-<td class="best">2</td>
-<td>1</td>
-<td class="best">+3</td>
+<td class="best">3</td>
+<td>2</td>
+<td>4</td>
+<td>+1</td>
 </tr>
 <tr>
 <td class="pname">
 <button class="stx tdb" data-a="pl" data-v="p5">#5 Elena</button>
 </td>
-<td>11</td>
+<td>14</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
 <td>1</td>
-<td class="best">2</td>
-<td>0</td>
-<td>1</td>
-<td>+2</td>
+<td>+5</td>
 </tr>
 <tr>
 <td class="pname">
 <button class="stx tdb" data-a="pl" data-v="p6">#6 Fabio</button>
 </td>
-<td>11</td>
-<td class="best">2</td>
-<td>0</td>
-<td>1</td>
+<td>15</td>
+<td class="best">3</td>
 <td>2</td>
-<td>+1</td>
+<td>0</td>
+<td>3</td>
+<td>+2</td>
 </tr>
 <tr>
 <td class="pname">
 <button class="stx tdb" data-a="pl" data-v="p7">#7 Giulia</button>
 </td>
-<td>5</td>
-<td class="best">2</td>
+<td>8</td>
+<td class="best">3</td>
+<td>1</td>
 <td>1</td>
 <td>0</td>
-<td>1</td>
-<td>+2</td>
+<td>+5</td>
 </tr>
 <tr>
 <td class="pname">
 <button class="stx tdb" data-a="pl" data-v="p8">#8 Hugo</button>
 </td>
-<td>8</td>
+<td>11</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
 <td>0</td>
-<td class="best">2</td>
-<td>0</td>
-<td>3</td>
-<td>−1</td>
+<td>+4</td>
 </tr>
 </tbody>
 </table>
@@ -204,7 +204,6 @@
 </button>
 <span class="mu fs12">Tocca un’intestazione per ordinare, un nome per la scheda</span>
 </div>
-<div class="mu fs12 mt8">Non assegnati a un giocatore («non ricordo»): assist 1.</div>
 </div>
 [tabs]
 <div class="tb">
@@ -257,7 +256,7 @@
 <span>Generali</span>
 [rep]
 
-[toast] Sincronizzazione online non configurata
+[toast] Salvato sul dispositivo ✓
 [menu] 
 [body] 
 [html] 

@@ -35,7 +35,10 @@ test('sincronizzazione: ogni situazione ha la sua frase, il suo colore e il suo 
   assert.match(card(app), /<button class="pri" data-a="retrydb">🔄 Riprova ora/);
   now("SY.known={roster:S.ru};SYS.cloud='';SYS.cloudErr=''", 'ok', /^Salvato su questo dispositivo$/, /^Ultima sincronizzazione oggi alle/);
   now('SY.last=0', 'ok', /^Salvato su questo dispositivo$/, /parte da sola tra poco/);
-  now("SY.conf=[{id:'roster',kind:'roster',l:{u:1},r:{u:2}}]", 'warn', /^1 elemento modificato su due dispositivi$/, /non sovrascrivo niente/);
+  now('SY.ask={}', 'warn', /^Salvato su questo dispositivo$/, /^Scegli come collegare i dati di questo dispositivo a quelli online\.$/);
+  assert.match(card(app), /<button class="pri" data-a="retrydb">🔄 Scegli adesso/);
+  app.ev('syUiRetry()'); assert.deepEqual(J(app, 'UI.SHEET'), { k: 'sylink', lock: 1 }, 'il tasto riapre la scelta'); app.ev('UI.SHEET=null');
+  now("SY.ask=null;SY.conf=[{id:'roster',kind:'roster',l:{u:1},r:{u:2}}]", 'warn', /^1 elemento modificato su due dispositivi$/, /non sovrascrivo niente/);
   assert.match(card(app), /<button class="pri" data-a="syconf">Scegli cosa tenere<\/button><button data-a="retrydb">🔄 Sincronizza ora/);
 });
 

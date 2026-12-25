@@ -3646,3 +3646,138 @@
 **Motivo:** Con più di venti partite la Home le mette in gruppi da dieci (.gck): stesse partite, stesso ordine, disegnate solo quando servono
 - istantanee cambiate o nuove: 1/4
 - 02_partite-dopo-il-ricaricamento
+
+## 2026-12-25 · s13-cambio-modalita
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 4/16
+- 02_dati-partita-semplice, 04_dati-partita-avanzata, 06_meta2-turnover-come-sempre, 15_statistiche
+
+## 2026-12-25 · s11-sincronizzazione
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 33/33
+- 01_card-senza-accesso-off-senza-accesso-in-attesa-0, 02_foglio-accesso, 03_email-non-valida, 04_password-mancante, 05_password-errata, 06_primo-collegamento-online-vuoto, 07_collegato-ok-accesso-in-attesa-0, 08_dati-online-g_g1792310400000+g_g1792396800000+roster, 09_modifica-in-attesa-ok-accesso-in-attesa-1, 10_modifica-inviata-ok-accesso-in-attesa-0, 11_giocatori-online-9, 12_secondo-dispositivo-partite-2-giocatori-9, 13_riprova-online-giocatori-10, 14_senza-rete-err-accesso-in-attesa-1, 15_rete-tornata-ok-accesso-in-attesa-0, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude, 18_uniti-partite-3-giocatori-11, 19_uscito-off-senza-accesso-in-attesa-0, 20_secondo-account-archivio-separato-nessun-foglio-partite-0-giocatori-0-online-luca-0, 21_elenco-account-su-questo-telefono, 22_passa-ad-anna-syin-partite-3-giocatori-11, 23_elenco-dopo-il-cambio, 24_passa-a-luca-acok-home, 25_home-con-account-in-uso, 26_togliere-i-dati-di-luca-dal-telefono, 27_dati-di-luca-tolti-0, 28_non-collegato-off-senza-accesso-in-attesa-0-partite-1-online-invariato-true, 29_conflitto-avviso-1-roster-in-attesa-1, 30_conflitto-scelta, 31_conflitto-risolto-giocatori-13-in-conflitto-0-in-attesa-0, 32_unione-arrivata-su-E-giocatori-13, 33_uscito-dati-restano-off-senza-accesso-in-attesa-0-partite-3
+
+## 2026-12-25 · s1-base
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 7/44
+- 01_home-vuota, 29_mete, 30_mete-break-fatti, 31_mete-aperta, 32_filtri-aperti, 33_mete-1-half, 44_backup
+
+## 2026-12-25 · s10-memoria-piena
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 10/12
+- 01_avvio-cur-8g1-lok-copie-avvio+giorno, 04_dettagli-salvataggio, 05_salva-ora-non-riesce, 06_backup-ancora-possibile, 07_copia-aggiornata-cur-9g1-NOlok-copie-avvio+giorno, 08_dati-piu-recenti-trovati, 09_tocco-fuori-non-chiude, 10_usati-i-dati-piu-recenti-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno, 11_di-nuovo-dati-piu-recenti, 12_tenuti-i-dati-del-telefono-giocatori-9-cur-9g1-lok-copie-avvio+avvio+giorno+prima-scelta
+
+## 2026-12-25 · s12-avanzata
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 32/77
+- 26_meta2-pull, 31_meta2-turnover-presa, 35_meta4-turnover-avanzato, 38_modifica-meta4, 39_modifica-passaggio-ricevitore, 40_modifica-passaggio-lanciatore, 41_modifica-passaggio-fatto, 42_modifica-passaggio-aggiunto, 43_dati-partita-semplice, 44_dati-partita-avanzata, 45_dati-partita-campo-modificato, 46_dati-partita-campo-standard, 47_dati-partita-lato-sinistra, 48_dati-partita-tipo-lancio, 49_meta5-tipo-lancio-riga, 50_meta5-tipo-scelto, 51_meta5-punto-in-end-zone-avversaria, 52_meta5-meta-con-un-tocco, 53_meta5-goal-con-tipo, 55_riepilogo, 56_analisi-passaggi, 61_analisi-mappa, 63_analisi-mappa-mete, 65_analisi-mappa-difese, 66_analisi-play-passo-2, 67_analisi-play-fine, 68_analisi-play-passo-da-elenco, 69_analisi-play-riproduzione, 70_analisi-play-meta-2, 74_analisi-esporta, 75_analisi-esporta-internazionale, 76_analisi-esporta-fatto
+
+## 2026-12-25 · s17-ruolo-per-squadra
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 4/8
+- 04_squadra-a-modifica, 05_squadra-a-eccezioni, 06_squadra-b-predefiniti, 08_fine
+
+## 2026-12-25 · s18-foto-sincronizzazione
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 1/1
+- 01_foto-inviata
+
+## 2026-12-25 · s15-archivio-compresso
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 3/4
+- 01_salvato-ora, 02_partite-dopo-il-ricaricamento, 03_statistiche-di-una-partita
+
+## 2026-12-25 · s16-formati-partita
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 9/19
+- 11_dati-personalizzata, 12_dati-personalizzata-cambiata, 13_dati-beach-semplice-campo, 14_evento-regole-personalizzate-form, 15_evento-creato, 16_evento-nuova-partita, 17_evento-partita-creata, 18_evento-grass, 19_evento-grass-campo
+
+## 2026-12-25 · s23-versione-piu-recente
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 4/4
+- 01_foglio-dati-piu-recenti, 02_controllo-aggiornamenti, 03_consultazione-con-avviso, 04_impostazioni-con-avviso
+
+## 2026-12-25 · s21-vento
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 6/8
+- 01_vento-non-indicato, 02_vento-a-mano, 03_vento-foglio, 04_vento-dal-meteo, 06_mappa-efficienza, 07_mappa-prese
+
+## 2026-12-25 · s20-continuous-play
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 4/8
+- 05_modalita-campo-foglio, 06_modalita-campo-schermo-spento, 07_dati-continuous, 08_evento-continuous-form
+
+## 2026-12-25 · s5-casi-limite
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 6/8
+- 01_avvio-con-archivio-corrotto, 02_tocco-fuori-non-chiude, 03_dopo-copia-dati-illeggibili, 04_dopo-ricomincia-da-zero, 07_import-id-malevolo, 08_esito-a3-sicuro
+
+## 2026-12-25 · s6-formato-vecchio
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 2/4
+- 01_home-migrata, 03_generali-migrate
+
+## 2026-12-25 · s8-salvataggio-file
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 5/7
+- 01_impostazioni, 02_backup-download-normale, 03_backup-condiviso, 04_backup-annullato, 05_backup-ripiego-download
+
+## 2026-12-25 · s4-esporta-importa
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 18/28
+- 01_backup-json, 04_pdf-generali, 05_archivio-vuoto, 06_scegli-file, 07_importato-json, 08_scelta-importazione, 09_importazione-annullata, 10_ripristina-tutto, 11_json-gia-presente, 12_importato-pdf-partita, 13_importato-pdf-generali, 14_pdf-non-valido, 15_json-non-valido, 16_json-senza-partite, 17_importa-piu-file, 18_generali-dopo-import, 19_statistiche-dopo-import, 27_turnover-con-disco-scelta-giocatore
+
+## 2026-12-25 · s3-eventi-squadre-generali
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 60/68 · rimosse: 32
+- 01_home, 02_evento, 03_evento-impostazioni, 04_evento-modificato, 05_evento-con-partita-aggiunta, 06_menu-partita, 07_partita-tolta-dall-evento, 08_annulla-toast, 09_menu-pressione-lunga, 10_nuovo-evento-form, 11_evento-creato, 12_elimina-evento-annullato, 13_evento-eliminato, 14_elimina-partita-annullato, 15_partita-eliminata, 18_nuova-partita-evento, 19_nuova-partita-beach, 20_partita-creata, 21_nuova-partita-annullata, 23_partita-in-corso, 25_squadra-open-a, 27_squadra-con-tutti, 28_squadra-giocatore-tolto, 29_squadra-annulla-togli, 30_numeri-ripetuti, 31_ordina-numero, 32_giocatore-ruolo-linea-genere, 33_squadra-modifica, 37_salva-ora, 38_effetto-vetro, 39_campo-ridotto, 40_campo-alto-contrasto, 41_campo-normale, 42_generali-riepilogo, 43_generali-analisi, 44_generali-storico, 45_generali-storico-ev, 46_generali-storico-av, 47_generali-storico-cf, 48_generali-giocatori, …
+
+## 2026-12-25 · s2-mixed-live
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 83/86
+- 03_home-con-giocatori, 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 06_partita-mixed-creata, 07_aiuto, 08_inizia-meta-non-valido, 09_troppi-giocatori, 10_svuota-linea, 11_donne-al-completo, 12_donna-in-piu-bloccata, 13_linea-mixed-ok, 14_meta1-iniziata, 15_goal-bloccato-prima-del-pull, 16_pull-scelta-giocatore, 17_pull-dove-fuori, 18_pull-registrato, 19_zona, 20_infortunio-chi-entra, 21_infortunio-fatto, 22_stelle-teschi, 23_timeout-loro-non-ammesso, 24_timeout-noi, 25_picker-chiuso-con-esc, 26_meta1-break, 27_half-segnato, 28_half-annullato, 29_stessa-linea-non-valida, 30_rapporto-genere-errato, 31_linea-3-uomini-4-donne, 32_meta2-hold, 33_meta3-subita, 34_meta4-goal-non-ricordo, 35_annulla-goal, 36_meta4-goal, 37_modifica-meta4, 38_modifica-tipo-zona-linea, 39_evento-su, 40_evento-giu, 41_modifica-evento, 42_eventi-aggiunti, …
+
+## 2026-12-25 · s7-half-e-tetto
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 2/20
+- 15_stat-1-half, 16_stat-2-half
+
+## 2026-12-25 · s9-copie-automatiche
+**Motivo:** Salvataggio rifatto (una frase per situazione, un tasto, ultimo backup e copie) e testi uniformi: azioni al posto di eventi in campo, Giorno N, titoli dei fogli, avvisi spiegati
+- istantanee cambiate o nuove: 15/15
+- 01_avvio-ok1-ready1-cur-8g2-copie-avvio+giorno, 02_card-salvataggio, 03_elenco-copie, 04_elenco-chiuso, 05_dopo-modifica-ok1-ready1-cur-9g2-copie-avvio+giorno, 06_conferma-ripristino, 07_annulla-torna-all-elenco, 08_dopo-ripristino-giocatori-8-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude, 11_ripristinato-da-copia-quarantena-1-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripristino, 12_telefono-vuoto-con-copia, 13_ripartito-da-zero-ok1-ready1-cur-8g2-copie-avvio+avvio+giorno+prima-ripartenza+prima-ripristino, 14_richiamata-la-copia-giocatori-8, 15_copia-alterata-non-ripristinata
+
+## 2026-12-25 · s16-formati-partita
+**Motivo:** Testi: «il resto è senza posizione», «Giorno del torneo · 2», azioni nell'aiuto
+- istantanee cambiate o nuove: 1/19
+- 16_evento-nuova-partita
+
+## 2026-12-25 · s12-avanzata
+**Motivo:** Testi: «il resto è senza posizione», «Giorno del torneo · 2», azioni nell'aiuto
+- istantanee cambiate o nuove: 11/77
+- 56_analisi-passaggi, 61_analisi-mappa, 62_analisi-mappa-partenze-di-un-giocatore, 63_analisi-mappa-mete, 64_analisi-mappa-assist, 65_analisi-mappa-difese, 66_analisi-play-passo-2, 67_analisi-play-fine, 68_analisi-play-passo-da-elenco, 69_analisi-play-riproduzione, 70_analisi-play-meta-2
+
+## 2026-12-25 · s2-mixed-live
+**Motivo:** Testi: «il resto è senza posizione», «Giorno del torneo · 2», azioni nell'aiuto
+- istantanee cambiate o nuove: 11/86
+- 04_nuova-mixed-con-zed, 05_nuova-mixed-senza-zed, 07_aiuto, 79_dati-partita, 80_dati-salvati, 81_dati-evento-squadra, 82_dati-aggiungi-half, 83_dati-inizio-attacco, 84_dati-beach, 85_dati-open, 86_partita-riaperta
+
+## 2026-12-25 · s3-eventi-squadre-generali
+**Motivo:** Testi: «il resto è senza posizione», «Giorno del torneo · 2», azioni nell'aiuto
+- istantanee cambiate o nuove: 2/68
+- 18_nuova-partita-evento, 19_nuova-partita-beach
+
+## 2026-12-25 · s5-casi-limite
+**Motivo:** Dati illeggibili: in evidenza la scelta che non perde niente, «Ricomincia da zero» per ultima
+- istantanee cambiate o nuove: 3/8
+- 01_avvio-con-archivio-corrotto, 02_tocco-fuori-non-chiude, 03_dopo-copia-dati-illeggibili
+
+## 2026-12-25 · s9-copie-automatiche
+**Motivo:** Dati illeggibili: in evidenza la scelta che non perde niente, «Ricomincia da zero» per ultima
+- istantanee cambiate o nuove: 2/15
+- 09_archivio-illeggibile-con-copia, 10_tocco-fuori-non-chiude
+
+## 2026-12-25 · s11-sincronizzazione
+**Motivo:** Scelta del collegamento in sospeso: il tasto dice «Scegli adesso» e la riapre
+- istantanee cambiate o nuove: 3/33
+- 06_primo-collegamento-online-vuoto, 16_primo-collegamento-scelta, 17_tocco-fuori-non-chiude

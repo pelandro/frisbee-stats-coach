@@ -185,6 +185,19 @@ Tabella **`docs`** (`docs/supabase/schema.sql`):
 - **Ripristino:** sostituisce i dati (restano nome/logo del PDF e la schermata Partite) dopo aver salvato lo stato attuale come copia di sicurezza. Se quella copia non si riesce a scrivere (memoria piena) il ripristino non parte e lo si dice.
 - **Frequenza:** 1,5 secondi dopo un salvataggio; con un archivio grande si aspetta in proporzione al tempo che serve a prepararla (`archWait`, al massimo 15 secondi). Quando l'app va in secondo piano si scrive subito. L'archivio principale è scritto a ogni tocco.
 
+### Che cosa legge l'utente (`svNow` in `34-persistenza-cloud.js`)
+Una frase sola per ogni situazione, la stessa nella card «Salvataggio», in cima alle Partite e nell'app iPhone (che al posto di «online» dice «iCloud»: `ios/engine/src/cloud.js`).
+
+| Colore | Quando | Frase | Tasto |
+|---|---|---|---|
+| verde | tutto scritto, senza account | Tutto salvato su questo dispositivo | Salva ora |
+| verde | tutto scritto e sincronizzato | Tutto salvato (con l'ora dell'ultima sincronizzazione) | Sincronizza ora |
+| grigio | sincronizzazione in corso, senza rete, modifiche che stanno per partire | dove sono già i dati e che cosa parte da solo | Sincronizza ora |
+| arancio | non riuscita, conflitto, scelta del collegamento in sospeso | che cosa non va e che cosa fare | Riprova ora · Scegli cosa tenere · Scegli adesso |
+| arancio | la memoria non salva | dove sono al sicuro i dati, oppure che non lo sono | Riprova a salvare |
+
+Il tasto è in evidenza solo se c'è davvero qualcosa da fare: l'app salva da sola a ogni tocco. Le date passano sempre da `quando()` («oggi alle 9:17», «ieri alle…», «12/12 alle…»).
+
 ## 8. Dati sintetici nei test
 
 I test usano solo dati inventati (`tests/fixtures/builders.mjs`: `makeRoster`, `genGame`, `makeState`, `mkGame`): le partite generate rispettano le regole dell'app (possesso, pull, alternanza, half). **I dati veri dell'utente non sono mai stati letti né messi nel repository.**

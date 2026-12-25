@@ -83,6 +83,7 @@ export async function syUiResAll(){let last='ok';
 export function syUiNoLink(){SY.ask=null;syLogout();SY.expired=false;SYS.cloud='off';SYS.cloudErr='accedi per attivarlo';toast('Non collegato: i dati restano sul dispositivo')}
 export function syUiRetry(){if(!syOn()){toast('Sincronizzazione online non configurata');return}
  if(!syIn()){SYUI.err='';UI.SHEET={k:'syin'};return}
+ if(SY.ask){UI.SHEET={k:'sylink',lock:1};return}   /* finché non si sceglie non parte niente: si riapre la scelta */
  svSaveNow();   /* prima si riscrive (e si rilegge) sul dispositivo, poi si sincronizza */
  syncNow('full').then(()=>{const c=SYS.cloud,lk=SYS.localOk===false;
   toast(c==='ok'?(lk?'Sincronizzato, ma la memoria di questo dispositivo non salva':SY.conf.length?'Sincronizzato: resta da scegliere cosa tenere':'Tutto salvato e sincronizzato ✓'):c==='sync'?'Sincronizzazione già in corso…':SYS.cloudErr==='senza rete'?'Senza rete: sincronizzo appena torna la connessione':'Sincronizzazione non riuscita: '+(SYS.cloudErr||'errore'),{err:c==='ok'?lk:c!=='sync'&&SYS.cloudErr!=='senza rete'});syRender()})}

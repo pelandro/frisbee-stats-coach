@@ -124,7 +124,7 @@ test('archivio illeggibile + copia presente: il foglio la offre; ripristinando, 
   const src = loadApp({ state: STATE() }), db = fakeDb(); attach(src, db); await boot(src);
   const app = loadApp({ raw: RAW }); attach(app, db, T0 + DAY); await boot(app);
   assert.equal(app.ev('SHEET.k'), 'rcv'); assert.equal(app.ev('RECOVER.copy.id') != null, true); assert.equal(app.ev('SAVELOCK'), true);
-  const html = app.ev('sheetHtml()'); assert.match(html, /Ripristina la copia automatica/); assert.match(html, /Ricomincia da zero/); assert.match(html, /rcvraw/);
+  const html = app.ev('sheetHtml()'); assert.deepEqual([...html.matchAll(/data-a="(rcv(?!no")\w+)"/g)].map(m => m[1]), ['rcvidb', 'rcvraw', 'rcvnew'], 'ripartire da zero è l’ultima scelta'); assert.match(html, /cfa ok" data-a="rcvidb"/);
   assert.equal(await app.ev('archRestore(RECOVER.copy.id)'), true);
   assert.equal(app.S().games.length, 1); assert.equal(app.ev('SAVELOCK'), false); assert.equal(app.ev('RECOVER'), null);
   assert.deepEqual([...app.store.keys()].filter(k => k.startsWith('ult-stats2.corrupt-')).map(k => app.store.get(k)), [RAW]);
@@ -133,6 +133,7 @@ test('archivio illeggibile + copia presente: il foglio la offre; ripristinando, 
 test('archivio illeggibile senza copie: nessuna offerta, il blocco resta finché non si sceglie; poi si scrive anche la seconda copia', APP_ONLY, async () => {
   const app = loadApp({ raw: RAW }), db = fakeDb(); attach(app, db); await boot(app);
   assert.equal(app.ev('ARCH.offer'), null); assert.equal(app.ev('SAVELOCK'), true); assert.equal(app.ev('ARCH.ready'), true);
+  assert.match(app.ev('sheetHtml()'), /cfa ok" data-a="rcvraw"[^]*cfc" data-a="rcvnew"/, 'in evidenza c’è la scelta che non perde niente');
   assert.doesNotMatch(app.ev('sheetHtml()'), /rcvidb/);
   app.ev("S.roster.push({id:'x',name:'X'}); archFlush()"); await app.ev('archIdle()'); assert.equal(db.puts, 0);   // SAVELOCK blocca anche questa
   app.ev('recoverNew()');

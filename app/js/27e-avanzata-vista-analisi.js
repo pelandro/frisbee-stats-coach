@@ -80,7 +80,7 @@ export function anHeatHtml(gl, P, rows) {
   return `<div class="hmk hk-${hk}"><b>${TRK_HKL[hk]}${who ? ' di ' + esc(nm(who)) : ''}</b><div class="mu fs13 mb6">${TRK_HKD[hk]}</div>
   ${G.wrap(cs + ef + nums + dots + ar + trkZoneLabels(G), '', esc(sum) + (zs ? '. ' + esc(zs) : ''))}
   ${legend}${zbar}
-  <div class="mu fs13 mt4"><b>${n}</b> ${what} su <b>${h.tot}</b>${n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}. Attacchiamo sempre verso ${o === 'u' ? 'l\'alto' : 'destra'}.</div>
+  <div class="mu fs13 mt4"><b>${n}</b> ${what} su <b>${h.tot}</b>${n < h.tot ? ' (il resto è senza posizione e non sta sulla mappa)' : ''}. Attacchiamo sempre verso ${o === 'u' ? 'l\'alto' : 'destra'}.</div>
   <div class="mu fs12 mt12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div>
   ${TRK_HKF.includes(hk) ? `<div class="mu fs12 mt6">Quali</div><div class="chips avy avw">${[['all', 'Tutti'], ['ok', 'Riusciti'], ['ko', 'Non riusciti']].map(([v, l]) => `<button class="chip ${fl === v ? 'on' : 'alt'}" data-a="an_hf" data-v="${v}" aria-pressed="${fl === v}">${l}</button>`).join('')}</div>` : ''}
   ${arrow || point || eff ? '' : `<div class="mu fs12 mt6">Come</div><div class="chips avy avw"><button class="chip ${exact ? 'alt' : 'on'}" data-a="an_hv" data-v="z" aria-pressed="${!exact}">Zone</button><button class="chip ${exact ? 'on' : 'alt'}" data-a="an_hv" data-v="p" aria-pressed="${exact}">Punti esatti</button></div>`}
