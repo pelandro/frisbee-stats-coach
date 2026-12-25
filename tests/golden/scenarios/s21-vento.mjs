@@ -15,7 +15,7 @@ export default {
     const w = async id => (await games()).find(x => x.id === id).wind;
 
     // a mano: + e − di 5 km/h, direzione, «Togli»; si parte da «non indicato»
-    await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('open', 'meta');
+    await h.act('opg', gid(1)); await h.act('tab', 'stats'); await h.act('lv', 'm'); await h.act('open', 'meta');
     assert.equal(await w(gid(1)), undefined); await h.snap('vento-non-indicato');
     await h.act('wd_s', '+'); await h.act('wd_s', '+'); await h.act('wd_s', '+'); await h.act('wd_d', '315');
     assert.deepEqual(await w(gid(1)), { s: 15, d: 315, src: 'm' }); await h.snap('vento-a-mano');
@@ -44,14 +44,14 @@ export default {
 
     // statistiche generali: due partite con vento di fasce diverse; la terza senza vento non entra
     await h.act('wd_s', '+'); await h.act('wd_s', '+');       // g1: 10 km/h → moderato
-    await h.act('back'); await h.tick(300); await h.act('opg', gid(2)); await h.act('tab', 'stats'); await h.act('lv', 'd'); if (!(await h.page.evaluate(() => !!OPEN.meta))) await h.act('open', 'meta');   // la scheda «dati partita» resta aperta da una partita all'altra
+    await h.act('back'); await h.tick(300); await h.act('opg', gid(2)); await h.act('tab', 'stats'); await h.act('lv', 'm'); if (!(await h.page.evaluate(() => !!OPEN.meta))) await h.act('open', 'meta');   // la scheda «dati partita» resta aperta da una partita all'altra
     for (let i = 0; i < 6; i++) await h.act('wd_s', '+');     // g2: 30 km/h → forte
     assert.equal((await w(gid(2))).s, 30);
-    await h.act('back'); await h.tick(300); await h.act('tab', 'all'); await h.act('lv', 'd'); await h.act('open', 'wnd'); await h.snap('generali-vento');
-    assert.match(await h.page.evaluate(() => document.getElementById('wndh') ? document.getElementById('wndh').nextElementSibling.innerText : ''), /Moderato[\s\S]*Forte/);
+    await h.act('back'); await h.tick(300); await h.act('tab', 'all'); await h.act('lv', 'm'); await h.act('lvm', 've'); await h.snap('generali-vento');
+    assert.match(await h.page.evaluate(() => document.querySelector('.lvb').innerText), /Moderato[\s\S]*Forte/);
 
     // mappa «Efficienza» dei lanci (partita avanzata): percentuali con campione sufficiente
-    await h.act('tab', 'home'); await h.act('opg', adv.id); await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.act('lvs', 'pa'); if (!(await h.page.evaluate(() => !!OPEN.anhm))) await h.act('open', 'anhm');   // la mappa si apre da sola nell'analisi dei passaggi
+    await h.act('tab', 'home'); await h.act('opg', adv.id); await h.act('tab', 'stats'); await h.act('lv', 'a'); await h.act('lvs', 'pa');   // la mappa è già aperta nell'analisi dei passaggi
     await h.act('an_hk', 'eff'); await h.snap('mappa-efficienza');
     assert.ok(await h.page.evaluate(() => document.querySelectorAll('.hep').length > 0));
 
@@ -60,7 +60,7 @@ export default {
     await h.act('an_hk', 'lanci'); await h.act('an_hf', 'ko'); await h.act('an_hf', 'all');
     const P = await h.page.evaluate(() => { const R = trkStatAll([G()]); return Object.keys(R.P).filter(i => R.P[i].mp > 0); });
     await h.act('an_hw', P[0]); await h.act('an_hk', 'arr'); await h.act('an_hv', 'p'); await h.act('an_hv', 'z'); await h.act('an_hw', ''); await h.snap('mappa-prese');
-    await h.act('lvs', 'gi'); if (!(await h.page.evaluate(() => !!OPEN.ancp))) await h.act('open', 'ancp');
+    await h.act('lv', 'g'); await h.act('lvg', 'cp');
     await h.act('an_cp', P[0]); await h.act('an_cp', P[1]); await h.act('an_cm', 'r'); await h.snap('confronto-radar'); await h.act('an_cm', 'b');
     assert.deepEqual((await games()).map(x => x.id + ':' + x.points.length), prima);
   }

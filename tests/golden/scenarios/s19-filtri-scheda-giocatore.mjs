@@ -44,7 +44,7 @@ export default {
     await h.act('plx'); await h.act('tmsel', '');
 
     // dai Generali: parte dai filtri dei Generali (categoria in uso)
-    await h.act('tab', 'all'); await h.act('lv', 'd'); await h.act('pl', a);
+    await h.act('tab', 'all'); await h.act('lv', 'g'); await h.act('pl', a);
     const f = await PF(); assert.equal(f.tf, 'all'); assert.ok(f.cat === 'O' || f.cat === 'M');
     await h.snap('dai-generali');
   }

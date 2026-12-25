@@ -70,7 +70,6 @@ export const UI = {
   MO: null,       /* la meta aperta nella cronologia: {n: quante mete c'erano, i} */
   BK: null,       /* da quale scheda si sono aperte le statistiche di una partita (Generali → Storico, scheda di un giocatore): «indietro» torna lì */
   LVDIR: 0,
-  LVI: {},
   CONALL: false,
   SELOPEN: false,
   T: {x: null, s: null, h: null, y: null, ch: false, mv: false, k: null, o: 'r'},

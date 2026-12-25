@@ -2,7 +2,7 @@ import {S, UI} from './00a-stato.js';
 import {CHD} from './30-icone-navigazione.js';
 import {curCat, inc} from './16-aggregati-linee.js';
 import {isMx} from './24-regole-mixed.js';
-export const OPEN={},DRAFT={};
+export const OPEN={anhm:true},DRAFT={};   /* le righe che si aprono: di base solo la mappa del campo in Analisi → Passaggi */
 export const inPer=(g,i)=>UI.PER==='all'||(UI.PER==='h1'?(g.half==null||i<g.half):(g.half!=null&&i>=g.half));
 export const ctxOk=p=>UI.CTX==='all'||(UI.CTX==='ao'?p.type==='O'&&!p.z:UI.CTX==='az'?p.type==='O'&&!!p.z:UI.CTX==='do'?p.type==='D'&&!p.z:p.type==='D'&&!!p.z);
 export function fv(g,nc){if(UI.PER==='all'&&(nc||UI.CTX==='all'))return g;const ci=g.points.length,ok=(p,i)=>inPer(g,i)&&(nc||ctxOk(p));return Object.assign({},g,{points:g.points.filter((p,i)=>ok(p,i)),cur:g.cur&&ok(g.cur,ci)?g.cur:null,tos:g.tos.filter(x=>inPer(g,x.pt))})}

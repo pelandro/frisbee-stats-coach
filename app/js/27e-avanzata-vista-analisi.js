@@ -147,15 +147,15 @@ const cmpVal = (r, v) => v == null ? '–' : r.kind === 'pct' ? aPc(v) : r.kind 
 const viewTog = mode => `<div class="row segc mt8"><button data-a="an_cm" data-v="b" class="${mode === 'b' ? 'on' : ''}" aria-pressed="${mode === 'b'}">Barre</button><button data-a="an_cm" data-v="r" class="${mode === 'r' ? 'on' : ''}" aria-pressed="${mode === 'r'}">Radar</button></div>`;
 const viewCur = () => UI.AN.cm === 'r' ? 'r' : 'b';
 export function anCompareHtml(rows, P) {
-  const A = UI.AN, adv = Object.keys(P).filter(id => P[id].mp > 0), ids = adv.length ? adv : rows.filter(r => r.pt > 0).map(r => r.id), sel = A.cp.filter(id => ids.includes(id));   /* senza passaggi registrati (partite in semplice) si confrontano goal, assist, difese e turnover di tutti */
+  const A = UI.AN, ids = rows.filter(r => r.pt > 0).map(r => r.id), sel = A.cp.filter(id => ids.includes(id));   /* tutti quelli che hanno giocato: chi non ha passaggi registrati ha comunque goal, assist, difese e turnover */
   const chips = ids.map(id => `<button class="chip ${sel.includes(id) ? 'on' : 'alt'}" data-a="an_cp" data-v="${esc(id)}" aria-pressed="${sel.includes(id)}">${esc(nm(id))}</button>`).join('');
-  const hd = `<div class="card"><b>Chi vuoi confrontare?</b><div class="mu mb6">${sel.length ? sel.length + ' di ' + ANCP_N + ' scelti' : 'Scegli da 2 a ' + ANCP_N + ' giocatori'}</div><div class="chips avy avw">${chips}</div></div>`;
+  const hd = `<div class="card"><b>Chi vuoi confrontare?</b><div class="mu mb6">${sel.length > 1 ? sel.length + ' di ' + ANCP_N + ' scelti' : sel.length ? 'Scegline almeno un altro, fino a ' + ANCP_N : 'Scegli da 2 a ' + ANCP_N + ' giocatori'}</div><div class="chips avy avw">${chips}</div></div>`;
   if (sel.length < 2) return hd;
   const R = trkCmp(rows, P, sel), mode = viewCur();
   if (mode === 'r') return `${hd}${viewTog(mode)}<div class="card">${anRadar(R, sel, rows)}</div>`;
   const small = (r, x) => r.kind === 'per' ? 'in ' + nPl(x.den, 'meta', 'mete') : r.kind === 'pct' ? x.num + ' su ' + x.den : 'in ' + nPl(x.den, 'lancio', 'lanci');
-  const groups = R.filter(r => r.vals.some(x => x.v != null)).map(r => { const mx = Math.max(0, ...r.vals.map(x => x.v || 0));
-    return `<div class="bgr"><b class="bgt">${r.label}${r.k === 'to' ? ' <small class="mu">meno è meglio</small>' : ''}</b>${bars(r.vals.map((x, i) => ({l: esc(nm(sel[i])), v: cmpVal(r, x.v), s: x.den > 0 ? small(r, x) : '', f: mx > 0 && x.v != null ? Math.max(0, x.v) / mx : 0})))}</div>`; }).join('');
+  const groups = R.filter(r => ['g', 'a', 'df', 'to'].includes(r.k) || r.vals.some(x => x.v)).map(r => { const mx = Math.max(0, ...r.vals.map(x => x.v || 0));
+    return `<div class="bgr"><b class="bgt">${r.label}${r.k === 'to' ? ' <small class="mu">meno è meglio</small>' : ''}</b>${bars(r.vals.map((x, i) => ({l: esc(nm(sel[i])), v: cmpVal(r, x.v), s: x.den > 0 ? small(r, x) : 'nessun dato', f: mx > 0 && x.v != null ? Math.max(0, x.v) / mx : 0})))}</div>`; }).join('');
   return `${hd}${viewTog(mode)}<div class="card">${groups}</div><div class="mu fs12 hint">In ogni gruppo la barra piena è il valore più alto fra i giocatori scelti.</div>`;
 }
 const ANLOW = 5;   /* sotto questo numero di mete i valori «per meta» sono segnalati come poco affidabili */
@@ -202,12 +202,12 @@ export function anPlayerRadar(id, b) {
   s += poly(a => a.avg == null ? 0 : Math.max(0, a.avg) / a.mx, 'rpa') + poly(a => a.mine == null ? 0 : Math.max(0, a.mine) / a.mx, 'rp rp0');
   /* dato mancante ≠ zero: il punto resta al centro ma l'asse porta «n.d.» (e la nota lo dice) */
   const nd = axes.filter(a => a.mine == null); axes.forEach((a, i) => { if (a.mine == null) { const q = pt(i, 0.3); s += `<text class="rnd rk0" x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}">n.d.</text>`; } });
-  const tr = axes.map(a => `<tr><td>${RLB[a.r.k]}</td><td>${bestOf(a.mine, a.avg, a.r.k === 'to' ? -1 : 1) === 0 ? bst(cmpVal(a.r, a.mine)) : `<b>${cmpVal(a.r, a.mine)}</b>`}</td><td class="mu">${cmpVal(a.r, a.avg)}</td><td class="mu">${a.rank == null ? '–' : a.rank + '° su ' + a.n}</td></tr>`).join('');
+  const tr = axes.map(a => `<tr><td>${RLB[a.r.k]}</td><td>${!low && bestOf(a.mine, a.avg, a.r.k === 'to' ? -1 : 1) === 0 ? bst(cmpVal(a.r, a.mine)) : `<b>${cmpVal(a.r, a.mine)}</b>`}</td><td class="mu">${cmpVal(a.r, a.avg)}</td><td class="mu">${a.rank == null ? '–' : a.rank + '° su ' + a.n}</td></tr>`).join('');
   const notes = (nd.length ? `<div class="mu fs13 mt4">n.d. = dato non disponibile (non è zero): ${nd.map(a => RLB[a.r.k].replace(/ \(.*\)/, '')).join(', ')}.</div>` : '') + low;
   return `<h2>Rispetto ai compagni</h2><div class="card">${tog}<div class="mu fs13 mb6 mt8">Il giocatore (pieno) e la media ${who} (tratteggio), su ${nPl(rows.length,'giocatore','giocatori')} con almeno una meta. Ogni asse va da 0 al valore più alto dei compagni.${axes.some(a => a.r.k === 'to') ? ' Sul turnover (quelli fatti dal giocatore) meno è meglio.' : ''}</div>
   <svg class="radar" viewBox="0 0 100 100" role="img" aria-label="Radar del giocatore rispetto ai compagni ${where}">${s}</svg>
   <div class="mu fs13 tc"><span class="rk0">■</span> ${esc(nm(id))} · <span class="rka">┄</span> media dei compagni</div>
-  <div class="wrap mt6"><table class="cmp rdt"><tr><th></th><th>Valore</th><th>Compagni</th><th>Posto</th></tr>${tr}</table></div><div class="mu fs12 mt6">In verde dove fa meglio della media dei compagni.</div>${notes}</div>`;
+  <div class="wrap mt6"><table class="cmp rdt"><tr><th></th><th>Valore</th><th>Compagni</th><th>Posto</th></tr>${tr}</table></div><div class="mu fs12 mt6">${low ? '' : 'In verde dove fa meglio della media dei compagni.'}</div>${notes}</div>`;
 }
 
 /* ---- esportazioni: un file per tocco (il foglio di condivisione di iPhone vuole il gesto dell'utente) ---- */

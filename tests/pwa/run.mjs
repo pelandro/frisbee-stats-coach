@@ -116,8 +116,8 @@ async function profile(label, ctxOpts, { canonicalIndex = false } = {}) {
     await page.reload(); await page.waitForLoadState('load'); const a = await adv(); if (!a || a.ps !== 1 || a.pos !== 1) return false;
     const gid = await page.evaluate(() => JSON.parse(localStorage.getItem('ult-stats2')).games.find(x => x.name === 'vs Offline').id);
     if (await page.evaluate(q => !!document.querySelector(q), `[data-a=opg][data-v="${gid}"]`)) { await click(`[data-a=opg][data-v="${gid}"]`); await sleep(700); }   // la partita in corso si riapre da sola
-    await click('[data-a=tab][data-v=stats]'); await click('[data-a=lv][data-v=d]'); await click('[data-a=view][data-v=t]');
-    return page.evaluate(() => /Dati per analisi/.test(document.getElementById('app').innerText) && /Passaggi/.test(document.getElementById('app').innerText));
+    await click('[data-a=tab][data-v=stats]'); await click('[data-a=lv][data-v=a]'); await click('[data-a=lvs][data-v=pa]'); const pa = await page.evaluate(() => /Passaggi registrati in/.test(document.getElementById('app').innerText)); await click('[data-a=lv][data-v=r]');
+    return pa && await page.evaluate(() => /Dati per analisi/.test(document.getElementById('app').innerText));
   });
   await safe('DUE SCHEDE: quella rimasta indietro non cancella ciò che si è scritto nell\'altra', async () => {
     const other = await ctx.newPage(); other.on('pageerror', e => errs.push(e.message)); await other.goto(base); await other.waitForLoadState('load');

@@ -187,11 +187,11 @@ test('riproduzione: un passo per scatto fino alla fine; si ferma da sola; ripart
 });
 
 test('schede: compaiono solo con possessi tracciati; chiuse non mostrano nulla; le partite semplici non cambiano', APP_ONLY, () => {
-  load([mkG('g2', [pt('O', [E.goal('a', 'b', 'n')], null)])]); reset(); assert.equal(app.ev('anMapsHtml(G())'), ''); assert.match(app.ev('anCmpHtml(G())'), /Confronto giocatori/);   // senza passaggi: niente mappe, ma il confronto fra giocatori c'è
+  load([mkG('g2', [pt('O', [E.goal('a', 'b', 'n')], null)])]); reset(); assert.equal(app.ev('anMapsHtml(G())'), ''); assert.match(app.ev('anCmpHtml(G())'), /Chi vuoi confrontare\?/);   // senza passaggi: niente mappe, ma il confronto fra giocatori c'è
   load([mkG('g1', G1.points)]); reset();
   const h = hh();
-  ['anhm', 'anpb', 'ancp'].forEach(k => assert.match(h, new RegExp(`data-a='open' data-v='${k}' aria-expanded="false"`)));
-  assert.doesNotMatch(h, /class="fld"|class="chip/);                                                    // chiuse: nessun contenuto
+  ['anhm', 'anpb'].forEach(k => assert.match(h, new RegExp(`data-a='open' data-v='${k}' aria-expanded="false"`)));
+  assert.doesNotMatch(app.ev('anMapsHtml(G())'), /class="fld"|class="chip/);                                                    // chiuse: nessun contenuto
 });
 
 test('mappa di calore: una cella per ogni evento con posizione, i numeri, il totale, le zone; per giocatore e per tipo', APP_ONLY, () => {
@@ -243,31 +243,34 @@ test('play-by-play: elenco delle mete, testo di ogni passo, passi futuri attenua
 
 test('play-by-play: nelle statistiche generali la voce non c\'è (solo dalla singola partita)', APP_ONLY, () => {
   load([mkG('g1', G1.points), mkG('g2', G1.points)]); reset(); app.ev('OPEN.anpb=true');
-  const h = app.ev('(anMapsHtml(agg())+anCmpHtml(agg()))'); assert.doesNotMatch(h, /Play-by-play/); assert.match(h, /Heat map/); assert.match(h, /Confronto giocatori/);
+  const h = app.ev('(anMapsHtml(agg())+anCmpHtml(agg()))'); assert.doesNotMatch(h, /Play-by-play/); assert.match(h, /Heat map/); assert.match(h, /Chi vuoi confrontare\?/);
   load([mkG('g1', G1.points)]); reset(); assert.match(app.ev('(anMapsHtml(G())+anCmpHtml(G()))'), /Play-by-play/);
 });
 
 test('radar del giocatore rispetto ai compagni: sulla partita singola o sulle partite incluse; scala dal migliore dei compagni, media degli altri, posto in classifica', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset();
-  const h = app.ev("anPlayerRadar('a',fv(G()))");
+  // di base barre ordinate: valore, posto e media degli altri; il radar è l'altra vista
+  const b0 = app.ev("anPlayerRadar('a',fv(G()))"); assert.doesNotMatch(b0, /<svg class="radar"/); assert.match(b0, /<span class="brn">Tocchi ogni 10 mete<\/span><span class="brv"><b>10,0<\/b> <small>1° su \d · media [\d,]+<\/small>/); assert.match(b0, /<u style="left:[\d.]+%"><\/u>/);
+  act('an_cm', 'r'); const h = app.ev("anPlayerRadar('a',fv(G()))");
   assert.match(h, /Rispetto ai compagni/); assert.match(h, /in questa partita/); assert.match(h, /<svg class="radar"/);
   assert.match(h, /<polygon class="rpa"/); assert.match(h, /<polygon class="rp rp0"/);                       // media dei compagni tratteggiata e giocatore pieno
   assert.match(h, /<text class="rl"[^>]*>Goal</); assert.match(h, /<text class="rl"[^>]*>Tocchi</); assert.match(h, /<text class="rl"[^>]*>Avanz\.</);
-  assert.match(h, /<td>Tocchi per meta<\/td><td><b class="bst">1,00<\/b><\/td>/); assert.match(h, /\d° su \d/);
+  assert.match(h, /<td>Tocchi ogni 10 mete<\/td><td><b>10,0<\/b><\/td><td class="mu">3,9/); assert.match(h, /\d° su \d/);
   assert.doesNotMatch(h, /NaN|Infinity|undefined/);
   assert.equal(app.ev("anPlayerRadar('zzz',fv(G()))"), '');                                                // giocatore che non c'è: niente
   load([mkG('g1', G1.points), mkG('g2', G1.points)]); reset();
   const g2 = app.ev("anPlayerRadar('a',agg())"); assert.match(g2, /nelle partite incluse/);                // statistiche generali: tutte le partite incluse
   load([mkG('g3', [pt('O', [E.goal('a', 'b', 'n')], null)])]); reset();
-  assert.equal(app.ev("anPlayerRadar('a',fv(G()))"), '');                                                  // partita semplice con un solo goal: meno di 3 categorie con dati → niente radar
+  act('an_cm', 'r'); const due = app.ev("anPlayerRadar('a',fv(G()))"); assert.doesNotMatch(due, /<svg class="radar"|data-a="an_cm"/); assert.match(due, /Goal ogni 10 mete/);   // partita semplice con un solo goal: meno di 3 voci → restano le barre, senza scelta
   load([mkG('g1', G1.points)]); reset(); app.ev("UI.PLY='a'"); assert.match(app.ev('playerHtml()'), /Rispetto ai compagni/);   // la scheda del giocatore ha il radar
-  assert.match(app.ev('playerHtml()'), /Avanzamento totale<\/div><div class='kv'><b>40 m<\/b><\/div><div class='ks'>lanci 40 m · ricezioni 0 m/);   // e l'avanzamento totale (le «yards»: lanciando e ricevendo)
-  app.ev("UI.PLY='b'"); const hb = app.ev('playerHtml()'); assert.match(hb, /Avanzamento totale/); assert.doesNotMatch(hb, /NaN|undefined/); app.ev('UI.PLY=null');
+  assert.match(app.ev('playerHtml()'), /Avanzamento <small class='mu'>lanci 40 m · ricezioni 0 m<\/small><\/span><b>40 m<\/b>/);   // e l'avanzamento totale (le «yards»: lanciando e ricevendo)
+  app.ev("UI.PLY='b'"); const hb = app.ev('playerHtml()'); assert.match(hb, /Avanzamento/); assert.doesNotMatch(hb, /NaN|undefined/); app.ev('UI.PLY=null');
 });
 
 test('radar: dove manca il dato l\'asse porta «n.d.» e non vale zero; poche mete = avviso; per ruolo si confronta solo con i compagni dello stesso ruolo', APP_ONLY, () => {
   load([mkG('g1', G1.points)]); reset(); app.ev('S.roster.concat(G().roster).forEach(p=>{p.role=null})');   // senza ruoli
-  const h = app.ev("anPlayerRadar('e',fv(G()))");                                                           // e non ha lanciato né ricevuto: nessun dato di passaggi
+  assert.match(app.ev("anPlayerRadar('e',fv(G()))"), /Lanci completati<\/span><span class="brv"><b>n\.d\.<\/b> <small>nessun dato/);   // nelle barre, lo stesso: «n.d.», mai 0%
+  act('an_cm', 'r'); const h = app.ev("anPlayerRadar('e',fv(G()))");                                                           // e non ha lanciato né ricevuto: nessun dato di passaggi
   assert.match(h, /<text class="rnd rk0"[^>]*>n\.d\.</); assert.match(h, /n\.d\. = dato non disponibile \(non è zero\): [^<]*Lanci completati/);
   assert.match(h, /<td>Lanci completati<\/td><td><b>–<\/b>/);                                               // nella tabella il valore resta «–», mai 0%
   assert.match(h, /Pochi dati: 4 mete \(meno di 5\)/);                                                       // e il campione è segnalato
@@ -287,18 +290,19 @@ test('confronto: scelta, barre con valori e campione, radar con una forma per gi
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.ancp=true');
   let h = hh(); assert.match(h, /Scegli da 2 a \d+ giocatori/);
   act('an_cp', 'a'); act('an_cp', 'c'); h = hh();
-  assert.match(h, /Assist per meta<\/b>.*?Giocatore A<small>4 mete<\/small><\/div><div class="kv"><b>0,25<\/b>/);              // a: 1 assist su 4 mete giocate
-  assert.match(h, /Turnover per meta<\/b>.*?Giocatore C<small>4 mete<\/small><\/div><div class="kv"><b>0,25<\/b>/);
-  assert.match(h, /Tocchi per meta<\/b>.*?Giocatore A<small>3 mete<\/small><\/div><div class="kv"><b>1,00<\/b>.*?Giocatore C<small>3 mete<\/small><\/div><div class="kv"><b>0,67<\/b>/);
-  assert.match(h, /<b>1,00<\/b><span><\/span><\/div><div class="bar"><i style="width:100%"><\/i><\/div><\/div><div class="kpi"><div class="kl">#3 Giocatore C<small>3 mete<\/small><\/div><div class="kv"><b>0,67<\/b><span><\/span><\/div><div class="bar"><i style="width:67%">/);   // barre: il più alto 100 %, l'altro in proporzione   // tocchi su mete CON passaggi registrati assert.match(h, /Lanci completati<\/b>.*?<b>100%<\/b><span>3 su 3<\/span>/);
-  assert.match(h, /Presa \(ricezioni su ricezioni \+ drop\)<\/b>.*?<b>50%<\/b><span>1 su 2<\/span>/); assert.match(h, /3 lanci</); assert.match(h, /1 lancio diretto a lui</); assert.doesNotMatch(h, /pochi dati/);
-  assert.match(h, /in proporzione al valore più alto/); assert.doesNotMatch(h, /NaN|Infinity|undefined|punteggio complessivo:|indice/i);
+  const row = (t, who, v, n) => new RegExp(`${t}(?: <small class="mu">meno è meglio</small>)?</b><div class="bars">(?:(?!class="bgr").)*?${who}</span><span class="brv"><b>${v}</b> <small>${n}</small>`);
+  assert.match(h, row('Assist ogni 10 mete', 'Giocatore A', '2,5', 'in 4 mete'));                              // a: 1 assist su 4 mete giocate
+  assert.match(h, row('Turnover ogni 10 mete', 'Giocatore C', '2,5', 'in 4 mete'));
+  assert.match(h, row('Tocchi ogni 10 mete', 'Giocatore A', '10,0', 'in 3 mete')); assert.match(h, row('Tocchi ogni 10 mete', 'Giocatore C', '6,7', 'in 3 mete'));   // tocchi su mete CON passaggi registrati
+  assert.match(h, /6,7<\/b> <small>in 3 mete<\/small><\/span><\/div><div class="brt" aria-hidden="true"><i class="sg-d" style="width:66\.7%">/);   // barre: il più alto 100 %, l'altro in proporzione
+  assert.match(h, row('Lanci completati', 'Giocatore A', '100%', '3 su 3')); assert.match(h, row('Presa \\(ricezioni su lanci diretti a lui\\)', 'Giocatore C', '50%', '1 su 2'));
+  assert.match(h, /In ogni gruppo la barra piena è il valore più alto/); assert.doesNotMatch(h, /NaN|Infinity|undefined|punteggio complessivo:|indice/i);
   act('an_cm', 'r'); h = hh();
   assert.equal((h.match(/<polygon class="rp rp\d"/g) || []).length, 2);
   assert.match(h, /<span class="rk rk0">■<\/span> #1 Giocatore A · <span class="rk rk1">■<\/span> #3 Giocatore C/);   // legenda dei colori: numero E nome
   assert.match(h, /class="rp rp0" points="[^"]*79\.4,33\.0[^"]*"/); assert.match(h, /class="rp rp1" points="[^"]*79\.4,33\.0[^"]*"/);   // asse «assist»: entrambi pari al massimo (0,25) → sul bordo esterno (raggio 34) assert.match(h, /Ogni asse va da 0 al valore più alto fra i giocatori scelti/); assert.match(h, /class="radar"/);
   assert.equal((h.match(/<text class="rl"/g) || []).length, 6);
-  act('an_cp', 'a'); assert.match(hh(), /Scegli da 2 a \d+ giocatori/);
+  act('an_cp', 'a'); assert.match(hh(), /Scegline almeno un altro, fino a 4/);
 });
 
 test('PDF di fine partita: mappa di calore di turnover e difese solo per la singola partita avanzata con posizioni (non per «tutte» né senza posizioni)', async () => {
@@ -344,17 +348,17 @@ test('mappa di calore più precisa: macchie strette; «Punti esatti» = un palli
 test('rispetto ai compagni: «Turnover» (quelli fatti dal giocatore) al posto della presa, anche senza statistiche avanzate; il 1° posto è chi ne fa meno', APP_ONLY, () => {
   const simple = mkG('g4', [pt('O', [E.to('a', 'l'), E.def('b', 'n'), E.goal('a', 'b', 'n')], null), pt('O', [E.goal('b', 'a', 'n')], null), pt('D', [E.pull('c'), E.def('a', 'n'), E.goal('c', 'a', 'n')], null), pt('O', [E.to('d', 'p'), E.def('a', 'n'), E.to('a', 'l'), E.them()], null)]);
   load([simple]); reset();
-  const h = app.ev("anPlayerRadar('a',fv(G()))");
+  act('an_cm', 'r'); const h = app.ev("anPlayerRadar('a',fv(G()))");
   assert.match(h, /<text class="rl"[^>]*>Turnover</); assert.doesNotMatch(h, /<text class="rl"[^>]*>Presa</);
-  assert.match(h, /<td>Turnover per meta \(meno è meglio\)<\/td>/); assert.match(h, /Sul turnover \(quelli fatti dal giocatore\) meno è meglio/);
+  assert.match(h, /<td>Turnover ogni 10 mete \(meno è meglio\)<\/td>/); assert.match(h, /Sul turnover \(quelli fatti dal giocatore\) meno è meglio/);
   assert.doesNotMatch(h, /NaN|Infinity|undefined/);
-  // 'a' ha 2 turnover in 4 mete (0,50), 'd' 1 in 4 (0,25), gli altri nessuno: 'a' è ultimo, 'b' primo a pari merito
-  const rank = id => app.ev(`anPlayerRadar('${id}',fv(G()))`).match(/Turnover per meta \(meno è meglio\)<\/td><td><b(?: class="bst")?>[^<]*<\/b><\/td><td class="mu">[^<]*<\/td><td class="mu">(\d)° su (\d)/);
+  // 'a' ha 2 turnover in 4 mete (5,0 ogni 10), 'd' 1 in 4 (2,5), gli altri nessuno: 'a' è ultimo, 'b' primo a pari merito
+  const rank = id => app.ev(`anPlayerRadar('${id}',fv(G()))`).match(/Turnover ogni 10 mete \(meno è meglio\)<\/td><td><b(?: class="bst")?>[^<]*<\/b><\/td><td class="mu">[^<]*<\/td><td class="mu">(\d)° su (\d)/);
   const nb = rank('b')[2]; assert.equal(rank('b')[1], '1'); assert.equal(rank('a')[1], nb);   // b: primo (nessun turnover); a: ultimo di nb
   // il confronto fra giocatori c'è anche in semplice: nomi da scegliere e, scelti due, le righe con dati (turnover per meta sì, passaggi no)
   const c = app.ev('anCmpHtml(fv(G()))'); app.ev('OPEN.ancp=true');
-  app.ev("UI.AN.cp=['a','d']"); const c2 = app.ev('anCmpHtml(fv(G()))');
-  assert.match(c2, /data-a="an_cp" data-v="a"/); assert.match(c2, /Turnover per meta/); assert.doesNotMatch(c2, /Tocchi per meta|Lanci completati/);
+  app.ev("UI.AN.cp=['a','d'];UI.AN.cm='b'"); const c2 = app.ev('anCmpHtml(fv(G()))');
+  assert.match(c2, /data-a="an_cp" data-v="a"/); assert.match(c2, /Turnover ogni 10 mete/); assert.doesNotMatch(c2, /Tocchi ogni 10 mete|Lanci completati/);
   assert.ok(c.length > 0);
 });
 

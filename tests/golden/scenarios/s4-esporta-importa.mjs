@@ -20,7 +20,7 @@ export default {
     // ---- esportazione
     await h.settings(); await h.act('bkdl'); await h.tick(300); await h.snap('backup-json');
     await h.act('tab', 'home'); await h.act('opg', gid(3)); await h.snap('partita-conclusa-beach'); await h.act('pdf', gid(3)); await h.tick(400); await h.snap('pdf-dalla-partita');
-    await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('pdf', gid(3)); await h.tick(400); await h.act('back');
+    await h.act('tab', 'stats'); await h.act('lv', 'r'); await h.act('pdf', gid(3)); await h.tick(400); await h.act('back');
     await h.act('tab', 'all'); await h.act('pdf', 'all'); await h.tick(400); await h.snap('pdf-generali');
     const F = await h.files();                    // [backup, pdf partita, pdf partita, pdf generali]
     // ---- importazione in un archivio vuoto

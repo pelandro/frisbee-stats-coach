@@ -8,22 +8,17 @@ const APP_ONLY = { skip: process.env.APP_TARGET === 'app' ? false : 'riguarda l\
 const app = loadApp();
 const J = x => JSON.parse(JSON.stringify(x));
 const nums = o => Object.assign({ hold: 0, no: 0, brk: 0, nd: 0, tot: 0 }, o);
-const rows = (a, b) => Object.fromEntries(J(app.call('changeRows', { a, b, ma: a.no + a.nd, mb: b.no + b.nd })).map(r => [r.t, r]));
+/* quale colonna è in verde nelle tre righe Hold, Break, Turnover per meta: 0 la prima, 1 la seconda, null nessuna */
+const green = (a, b) => J(app.call('periodRows', a, b)).map(r => { const i = r.split('<td>').slice(2).findIndex(c => c.includes('class="bst"')); return i < 0 ? null : i; });
 
-test('cosa è cambiato: meno turnover è meglio, più hold e più break sono meglio; uguale non è né l\'uno né l\'altro', APP_ONLY, () => {
-  const up = rows(nums({ hold: 5, no: 10, brk: 2, nd: 10, tot: 12 }), nums({ hold: 8, no: 10, brk: 5, nd: 10, tot: 6 }));
-  assert.deepEqual([up.Hold.ok, up.Break.ok, up['Turnover per meta'].ok], [true, true, true]);
-  assert.ok(up['Turnover per meta'].d < 0, 'il numero scende, ma è un bene');
-  const down = rows(nums({ hold: 8, no: 10, brk: 5, nd: 10, tot: 6 }), nums({ hold: 5, no: 10, brk: 2, nd: 10, tot: 12 }));
-  assert.deepEqual([down.Hold.ok, down.Break.ok, down['Turnover per meta'].ok], [false, false, false]);
-  const same = rows(nums({ hold: 5, no: 10, tot: 3 }), nums({ hold: 5, no: 10, tot: 3 }));
-  assert.equal(same.Hold.ok, null); assert.equal(same['Turnover per meta'].ok, null);
+test('due periodi a confronto: più hold e più break sono meglio, meno turnover è meglio; uguale non è né l\'uno né l\'altro', APP_ONLY, () => {
+  const lo = nums({ hold: 5, no: 10, brk: 2, nd: 10, tot: 12 }), hi = nums({ hold: 8, no: 10, brk: 5, nd: 10, tot: 6 });
+  assert.deepEqual(green(lo, hi), [1, 1, 1]); assert.deepEqual(green(hi, lo), [0, 0, 0]); assert.deepEqual(green(lo, lo), [null, null, null]);
 });
 
-test('cosa è cambiato: la differenza è fra i numeri che si leggono (75% → 71% fa −4, non −3)', APP_ONLY, () => {
-  const r = rows(nums({ hold: 149, no: 200 }), nums({ hold: 71, no: 100 }));   // 74,5% (si legge 75%) → 71%
-  assert.equal(r.Hold.d, -4);
-  assert.equal(rows(nums({ hold: 711, no: 1000 }), nums({ hold: 709, no: 1000 })).Hold.ok, null, '71% e 71%: si legge uguale, niente giudizio');
+test('due periodi a confronto: sotto i cinque casi per parte nessun verde', APP_ONLY, () => {
+  assert.deepEqual(green(nums({ hold: 4, no: 4, brk: 1, nd: 6, tot: 9 }), nums({ hold: 5, no: 10, brk: 3, nd: 6, tot: 2 })), [null, 1, 1]);   // hold: 4 mete contro 10
+  assert.deepEqual(green(nums({ hold: 5, no: 5 }), nums({})), [null, null, null]);                                                             // un periodo vuoto
 });
 
 test('il valore migliore di due: verso e dati mancanti', APP_ONLY, () => {

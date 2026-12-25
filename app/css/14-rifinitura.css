@@ -132,7 +132,6 @@ table.grp .tdb{display:block}
 /* M4 · tabelle dense: su telefono le colonne stanno più vicine (restano tutte, il nome resta fermo), l'ombra a destra è un po' più marcata */
 @media (max-width:430px){table.ptab th,table.ptab td{padding-left:4px;padding-right:4px}table.ptab th:first-child,table.ptab td:first-child{padding-right:8px}}
 .card .wrap,.card.wrap{background-image:linear-gradient(to right,var(--card),var(--card)),linear-gradient(to left,var(--card),var(--card)),linear-gradient(to right,rgba(0,0,0,.2),transparent),linear-gradient(to left,rgba(0,0,0,.2),transparent)}
-/* M4 · «Dettagli»: titoli di sezione che si chiudono (stato in META.fold) */
 /* M5 · gli errori hanno un avviso a sé: icona nel colore dell'errore, testo invariato (leggibile in chiaro, scuro e alto contrasto), annuncio immediato */
 #toast.err .ic{color:var(--rd)}
 .lbm+.chips.lnp{flex-wrap:wrap;overflow:visible;margin-left:0;margin-right:0;padding:0}

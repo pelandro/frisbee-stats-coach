@@ -58,7 +58,7 @@ export default {
     await h.act('back'); await h.tick(300);
 
     // cambio di formato dai dati della partita: personalizzata → beach (valori e campo del beach), poi di nuovo personalizzata (porta il campo di prima)
-    await h.act('opg', g.id); await h.act('tab', 'stats'); await h.act('lv', 'd'); await h.act('open', 'meta'); await h.snap('dati-personalizzata');
+    await h.act('opg', g.id); await h.act('tab', 'stats'); await h.act('lv', 'm'); await h.act('open', 'meta'); await h.snap('dati-personalizzata');
     await h.act('gmode', 'beach'); g = (await games())[0];
     assert.equal(g.mode, 'beach'); assert.equal(g.maxp, 5); assert.equal(g.cap, 13); assert.equal(g.fld, undefined);
     await h.act('gmode', 'custom'); g = (await games())[0];
@@ -72,7 +72,7 @@ export default {
     await h.act('newg'); await h.regole(); await h.set('#nn', 'Beach semplice'); await h.act('nfm', 'beach'); await h.act('nff', 'O'); await h.act('nfc'); await h.tick(15000);
     const gb = (await games())[0];
     await sel(5); await h.act('start'); await h.tick(5000); await h.act('goal'); await pick(I[0]); await pick(I[1]); await h.tick(5000);
-    await h.act('back'); await h.act('opg', gb.id); await h.act('tab', 'stats'); await h.act('lv', 'd'); if (!(await h.page.evaluate(() => !!document.querySelector('[data-a="av_fld"]')))) await h.act('open', 'meta'); await h.snap('dati-beach-semplice-campo');
+    await h.act('back'); await h.act('opg', gb.id); await h.act('tab', 'stats'); await h.act('lv', 'm'); if (!(await h.page.evaluate(() => !!document.querySelector('[data-a="av_fld"]')))) await h.act('open', 'meta'); await h.snap('dati-beach-semplice-campo');
     await stepM('av_fld', 'L-', 1); await stepM('av_fld', 'Z+', 1);
     assert.deepEqual((await games())[0].fld, { L: 70, W: 25, Z: 16 });
     await h.act('av_fld', 'R'); assert.equal((await games())[0].fld, undefined);

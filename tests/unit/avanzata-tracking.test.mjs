@@ -475,7 +475,7 @@ test('intercetto avversario: una causa di turnover in più (errore del lanciator
   const e = cur().events.at(-1); assert.deepEqual([e.t, e.p, e.k, e.loc], ['to', A, 'i', 'c']);
   assert.equal(J('teamNums(G())').ix, 1); assert.equal(J('teamNums(G())').tot, 1);
   assert.match(R('evText(G().cur.events[0])'), /intercetto avversario/);
-  R("UI.LV='d'"); assert.match(R('statsHtml(G())'), /intercetto 1/); R("UI.LV='r'");
+  R("UI.LV='a';UI.LVS='to'"); assert.match(R('statsHtml(G())'), /Intercetto avversario<\/span><span class="brv"><b>1</); R("UI.LV='r'");
   assert.equal(J('trkThrows(G().cur)').filter(t => t.kind === 'to')[0].err, 't');   // è il lancio a essere sbagliato, non la presa
 });
 

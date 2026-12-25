@@ -15,7 +15,7 @@ test('textExport della partita di riferimento', () => {
   assert.ok(t.includes('Break (su mete partite in difesa): 1/2 (50%)'));
   assert.ok(t.includes('Break chance: 1 (convertite 100%)'));
   assert.ok(t.includes('Hold (su mete partite in attacco): 2/3 (67%)'));
-  assert.ok(t.includes('Clean hold (senza turnover, sugli hold): 1/2 (50%)'));
+  assert.ok(t.includes('Hold senza turnover (su mete partite in attacco): 1/3 (33%)'));
   assert.ok(t.includes('Pull dentro: 1/2'));
   assert.ok(t.includes('Turnover: 2 (lancio 1, presa 1, stall out 0)'));
   assert.ok(t.includes('Difese: 2 (tuffo 0, stall out 0, errori avversari 0)'));
