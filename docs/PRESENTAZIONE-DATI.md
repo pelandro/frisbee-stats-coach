@@ -32,7 +32,7 @@ Metodo: ho guardato a tutta altezza ogni pagina di dati (partita in corso, finit
 ## 3. Le regole (valgono anche per il futuro)
 
 1. **Prima la risposta, poi il dettaglio.** In cima a ogni pagina c'è ciò che risponde alla domanda; il resto si apre.
-2. **Ogni numero ha una casa sola.** Altrove si mette un collegamento, non una copia.
+2. **Ogni numero ha una casa sola.** Altrove si mette un collegamento, non una copia. Unica eccezione: i tipi di turnover, che stanno nel Riepilogo (come è andata) e in Analisi → Turnover (dove si aggiungono posizione, attacco o difesa e i due half).
 3. **Le sezioni hanno il nome di ciò che contengono**: Riepilogo, Analisi (il gioco di squadra), Giocatori, Mete (nella partita) o Storico (in Generali).
 4. **Un formato per ogni tipo di dato**
    - quota: percentuale in grande e «7 su 12» in piccolo;
@@ -69,8 +69,8 @@ Dati salvati, formule, sincronizzazione, backup, PDF importabile, file CSV e JSO
 
 ## 7. Stato dei lavori (per riprendere)
 - [x] Inventario e progetto
-- [ ] Sito e motore: Riepilogo, Analisi, Giocatori, Mete/Storico
-- [ ] Sito e motore: scheda del giocatore, «Completa»
+- [x] Sito e motore: Riepilogo, Analisi, Giocatori, Mete/Storico
+- [x] Sito e motore: scheda del giocatore, «Completa»
 - [ ] App iPhone/iPad: componenti nuovi (barre divise, barre ordinate, righe delle mete)
 - [ ] Prove aggiornate e nuove, documenti, foto mirate
 - [ ] Pull request verso `main` (si unisce solo con l'autorizzazione)

@@ -7,14 +7,14 @@
 | Creazione partita e formati | componenti | selettori iOS per data e ora | parità s1, s16, s20 | vista (foto) | |
 | Linea, meta, eventi, timeout, annulla | vista su misura | | parità s1, s2, s5, s7; contratto; Swift | vista (foto) | |
 | Conto alla rovescia del timeout | vista su misura | il tempo lo fa scorrere iOS | prove del motore e Swift | da verificare | |
-| Confronto, «In breve», linee salvate | componenti | | contratto; parità | da verificare | |
+| Confronto fra partite, «Completa», linee salvate | componenti | | contratto; parità | da verificare | |
 | Immagine per la chat | disegnata da SwiftUI | stesso contenuto, disegno proprio | Swift (dati) | da verificare | |
 | Siri, Spotlight, tasto Azione | **solo iOS** | assente nel sito | — | da verificare | |
 | Tasti di gioco di lato | **iPad e iPhone in orizzontale** | nel sito restano in basso | — | da verificare | |
 | Mixed | vista su misura | | parità s2; contratto | vista (foto) | |
 | Registrazione avanzata e campo | dati + `Canvas` toccabile | | parità s12, s13; contratto | vista (foto) | precisione del tocco |
 | Modifica a posteriori, fine, riapertura | componenti | | parità s1, s5, s7 | vista (foto) | |
-| Statistiche a tre livelli, filtri | componenti + `Canvas` | tabelle a scorrimento orizzontale | parità s3, s12, s19; disegni | vista (foto) | |
+| Statistiche a quattro livelli, filtri | componenti + `Canvas`, barre divise e ordinate native | colonne a gruppi; solo «Tutte» scorre di lato | parità s3, s12, s19; disegni | vista (foto) | |
 | Scheda giocatore e foto | componenti; selettore foto di iOS | ritaglio 128 px come nella PWA | parità s19; contratto | vista (foto) | |
 | Rosa, squadre, eventi | componenti | | parità s3, s17; contratto | vista (foto) | |
 | Elimina partita | scorrimento / menu contestuale | gesto di iOS | contratto | vista (foto) | |

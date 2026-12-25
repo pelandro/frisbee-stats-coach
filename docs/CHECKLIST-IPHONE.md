@@ -19,7 +19,7 @@ Da eseguire insieme nella **Fase 4**, con l'app installata dalla schermata Home 
 - [ ] B3 Tabelle giocatori: altezza corretta (`100vh`), scorrimento fluido
 - [ ] B4 **Schermo sempre acceso** (`31c-schermo-acceso.js`, Screen Wake Lock): apro una partita in corso e lascio il telefono fermo oltre il tempo di blocco automatico: lo schermo **resta acceso**; torno alle Partite o la finisco: dopo il solito tempo si spegne di nuovo. **Da verificare con l'app installata:** su iOS la funzione nelle app dalla schermata Home è affidabile solo da iOS 18.4; con versioni precedenti può non funzionare (l'app non dà errori, semplicemente lo schermo si spegne come prima)
 - [ ] B4b Impostazioni → Aspetto → «Schermo sempre acceso in partita»: se lo spengo, lo schermo si spegne come prima; l'impostazione resta su questo telefono (non si sincronizza e non è nel backup)
-- [ ] Statistiche (Riepilogo/Analisi/Dettagli): **scorro il dito di lato** sul contenuto e il livello cambia (verso sinistra = successivo, verso destra = precedente); non cambia se parto dal bordo dello schermo, da un grafico, da una tabella che scorre di lato o con un foglio aperto; il gesto «indietro» di iOS dal bordo sinistro funziona ancora
+- [ ] Statistiche (Riepilogo/Analisi/Giocatori/Mete): **scorro il dito di lato** sul contenuto e il livello cambia (verso sinistra = successivo, verso destra = precedente); non cambia se parto dal bordo dello schermo, da un grafico, da una tabella che scorre di lato o con un foglio aperto; il gesto «indietro» di iOS dal bordo sinistro funziona ancora
 - [ ] B5 «Copia come testo» e «Copia» dal report funzionano
 - [ ] Tema chiaro/scuro seguono l'impostazione del telefono
 - [ ] Rotazione orizzontale: layout a due colonne nella partita
@@ -72,8 +72,8 @@ Il comportamento e la geometria ora si provano con **Playwright WebKit** (`npm r
 - [ ] **Intestazione in alto** e **pulsante indietro** (tondo): la lista che scorre sotto si vede sfocata; il pulsante ha un filo di luce; nessuno sfarfallio scorrendo
 - [ ] **Reattività**: registro goal, turnover e difese di fila: ogni tasto risponde subito (pressione visibile), nessuna onda a schermo intero, la targhetta «Disco nostro / avversario» cambia e pulsa, il punteggio scorre in breve; i selettori si aprono subito e non perdono tocchi se ne faccio due di fila
 - [ ] **Modalità campo** (Impostazioni → Aspetto): «Trasparenze e animazioni: Ridotte» → niente vetro né movimenti; «Contrasto: Alto» → leggibile sotto il sole, pulsanti più grandi; entrambe valgono solo su questo telefono e restano dopo la chiusura dell'app
-- [ ] **Statistiche su tre livelli**: aprendo *Statistiche* compare il **Riepilogo** (sei tessere con «x su N», andamento, «Cosa è cambiato», e, con mete a zona, «Contro zona o contro uomo?»); la riga **Filtri** si apre per cambiare periodo e contesto e ha «Togli»; «Analisi» ha la barra Attacco · Difesa · Giocatori · Zona · Turnover · Passaggi (scorre di lato) e mostra una sezione alla volta; «Dettagli» ha tabelle, linee, esportazioni e recap; aprendo la heat map o il confronto la pagina non salta; nessuna statistica compare due volte
-- [ ] **Interruttore «Statistiche avanzate»** in Dettagli (acceso/spento, anche con contrasto alto) e **pulsanti principali** («Crea partita», «Goal», «Pull»): riflesso in alto a sinistra e filo luminoso, stessi colori e stesse misure di prima; i pulsanti disattivati restano come prima
+- [ ] **Statistiche su quattro livelli**: aprendo *Statistiche* compare il **Riepilogo** (mete in attacco e in difesa divise per esito, andamento, turnover, i migliori, i due half); la riga **Filtri** si apre per cambiare periodo e contesto e ha «Togli»; **Analisi** ha Attacco · Difesa · Turnover · Zona · Passaggi e mostra una sezione alla volta; **Giocatori** ha Tabella · Confronto · Linee e i gruppi di colonne; **Mete** ha una riga per meta che si apre con un tocco; in Generali l'ultima voce è **Storico**. Aprendo e chiudendo la pagina non salta
+- [ ] **Pulsanti principali** («Crea partita», «Goal», «Pull»): riflesso in alto a sinistra e filo luminoso, stessi colori e stesse misure di prima; i pulsanti disattivati restano come prima
 - [ ] **Tabelle, statistiche, grafici e righe** NON sono cambiati e restano leggibili
 - [ ] **Aiuto per le prove:** aggiungendo all'indirizzo `?vetro=css`, `?vetro=refract` o `?vetro=solid` si forza un livello (in Safari `refract` viene ignorato); la versione dell'app è in Impostazioni → Salvataggio
 
@@ -88,7 +88,7 @@ Il comportamento e la geometria ora si provano con **Playwright WebKit** (`npm r
 - [ ] **Tastiera aperta** (nome giocatore, note): la barra delle schede non resta a metà schermo sopra la tastiera e il campo resta visibile
 - [ ] **Orizzontale** (tacca a sinistra e a destra): barra e contenuto dentro i margini, nessun angolo tagliato; tornando in verticale tutto torna al suo posto
 - [ ] **Riduci trasparenza / Aumenta contrasto / Riduci movimento** di iOS: barra piena e leggibile, niente animazioni di passaggio fra schede
-- [ ] **Fluidità** su un iPhone non recente: scorrimento lungo in Statistiche → Dettagli senza scatti con barra e bordi sfumati
+- [ ] **Fluidità** su un iPhone non recente: scorrimento lungo in Statistiche → Mete senza scatti con barra e bordi sfumati
 
 ## Moduli ES (Fase 7) — da fare con la versione nuova (versione `a43ae570`), prima di considerarla definitiva
 Chiudi e riapri l'app **due volte** (la versione nuova si scarica alla prima riapertura e parte alla seconda). Serve un backup recente (**Scarica backup**) prima di cominciare. Non togliere l'icona dalla Home: cancellerebbe i dati.
@@ -161,7 +161,8 @@ Anche qui: finora provate solo in Chromium simulato.
 - [ ] Home: «Crea partita» in alto, «Nuovo evento» piccolo accanto a «Eventi», «Importa PDF» in fondo; su iPad/desktop due colonne.
 - [ ] Squadra: righe compatte (numero, nome, ruolo · linea · genere in piccolo); «Modifica» mostra per tutti i selettori; Impostazioni → Modalità campo con due interruttori; Salvataggio a elenco.
 - [ ] Nuova partita: blocchi Partita / Gioco (tipo, registrazione, inizio e timeout sempre visibili) / Giocatori; il tipo di partita parte da quello dell'ultima partita.
-- [ ] Statistiche: valore e denominatore sotto (es. «0,50» / «1 in 2 mete»), fine partita con 4 numeri, «Combinazioni di linea» e «Migliori connection» si aprono con un tocco, «Vai a» resta sotto la barra dei livelli, sfumatura sul bordo delle tabelle larghe, mappa di calore gialla.
+- [ ] Statistiche: valore e denominatore sotto (es. «0,50» / «1 in 2 mete»), fine partita con 4 numeri, tabella dei giocatori intera senza scorrere di lato (con «Tutte» scorre e il nome resta fermo), mappa di calore gialla.
+- [ ] **«Completa»** (Riepilogo, Turnover o fine partita): scorre i turnover senza tipo o posizione; con due tocchi si passa da solo al prossimo; «Precedente» permette di correggere.
 
 ### Revisione P1–P7 — da provare con il dito vero (iPhone **e** iPad), prima di fidarsi della versione 138 in partita
 Non verificato da qui: Safari/PWA installata, sole, VoiceOver, memoria, permesso di posizione.

@@ -771,3 +771,13 @@ Analisi e stato di ogni punto in `docs/REVISIONE-COMPLETA.md`. Le scelte tecnich
 - **Home:** la partita in corso è un tabellone scuro; da due partite finite in poi compaiono vinte, perse e ultimi cinque risultati (`seasonNow` in 08).
 - **Prove:** `tests/unit/significato-guida.test.mjs`; 13 difetti nuovi introdotti apposta, tutti rilevati. I confronti pagina per pagina cambiano solo in testi, colori e struttura: nessun dato salvato o file esportato è diverso.
 - **Tasti:** tre misure in tutto il sito e nell'app (56 azioni e tasto principale, 46 normali, 40 scelte brevi: `--h-main`, `--h-reg`, `--h-sm` in 14a), sempre a capsula; prima ce n'erano una dozzina. In orizzontale, durante la meta, i quattro tasti di gioco del sito restano più alti.
+
+## Presentazione dei dati: quattro livelli — non pubblicata (branch `claude/kind-carson-daixvf`)
+Analisi, regole e mappa in `docs/PRESENTAZIONE-DATI.md`; formule e denominatori in `docs/STATISTICHE-AVANZATE.md` («Nuova disposizione»).
+- **Riepilogo:** risponde a «come è nato il risultato» con le mete in attacco e in difesa divise per esito. I **break subiti**, che non comparivano da nessuna parte, ora sono in prima riga.
+- **Analisi, Giocatori, Mete/Storico:** ogni voce ha il nome di ciò che contiene; «Dettagli» non c'è più e nessuna funzione è stata tolta. Tabella dei giocatori a gruppi di colonne, cronologia a una riga per meta (una partita di 24 mete passa da circa 8000 a 2500 px).
+- **«Completa»** (`36c-completa.js`): tipo e posizione dei turnover registrati in fretta. Scrive solo i campi facoltativi `k` e `loc` già esistenti.
+- **Numeri:** percentuale grande e «7 su 12» piccolo ovunque; giocatori ogni 10 mete; niente verde sotto i 5 casi.
+- **Tolti** perché sostituiti: `27i-in-breve.js`, `META.fold` (sezioni chiuse di «Dettagli»; la voce nei dati del dispositivo, se c'è, viene ignorata).
+- **Corretti strada facendo:** il confronto fra giocatori lasciava fuori chi non ha passaggi registrati; con «Molto grande» i titoli dentro le schede non crescevano; con «Contrasto alto» nel tema chiaro la riga «Meta 5 in corso» della Home era scura su scuro (1,3:1).
+- **Prove:** unitari riscritti con una partita calcolata a mano; 25 difetti simulati nuovi (`livelli:`, `completa:`); golden approvati dopo il confronto (dati salvati identici, a parte gli orari `u`; nei PDF cambiano solo formato delle percentuali, «Hold senza turnover» e «G+A ogni 10 mete»); **immagini di `tests/visual` rigenerate per intero**: erano ferme al 2 novembre, prima del restyling, e la prova falliva sempre.
