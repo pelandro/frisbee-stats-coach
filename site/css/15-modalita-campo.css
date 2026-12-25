@@ -14,18 +14,19 @@
 :root[data-hc="1"] button{min-height:58px;border:2px solid var(--bd);font-weight:700;background-image:none!important;box-shadow:none!important}
 :root[data-hc="1"] .grid>button{min-height:64px}
 :root[data-hc="1"] button.pri,:root[data-hc="1"] button[data-a=goal],:root[data-hc="1"] button[data-a=pull],:root[data-hc="1"] .grid>button.on,:root[data-hc="1"] .chip.on,:root[data-hc="1"] .seg2 button.on,:root[data-hc="1"] .segc>button.on,:root[data-hc="1"] .pill.us{background:var(--acf)!important;color:var(--acx)!important;border-color:var(--bd)}
-:root[data-hc="1"] button.off,:root[data-hc="1"] button:disabled{opacity:.45}
+:root[data-hc="1"] button.off:not(.on),:root[data-hc="1"] button:disabled{opacity:.45}
 :root[data-hc="1"] .segc{background:transparent;gap:6px}
 :root[data-hc="1"] .mu,:root[data-hc="1"] h2{color:var(--mu)}
+:root[data-hc="1"] .pinl{--mu:#e8e8ed}   
 :root[data-hc="1"] .tabs button{min-height:60px}
 :root[data-hc="1"] input,:root[data-hc="1"] textarea,:root[data-hc="1"] select{border:2px solid var(--bd);font-size:var(--fs-body)}
-:root[data-hc="1"] .kpi .bar{height:10px;background:var(--fill)}
 :root[data-hc="1"] .swi{min-height:0;width:56px;height:34px;border:2px solid var(--bd)}
 :root[data-hc="1"] .swi i{width:26px;height:26px;background:var(--bd)}
 :root[data-hc="1"] .swi.on{background:var(--acf)}:root[data-hc="1"] .swi.on i{transform:translateX(22px);background:var(--acx)}
 
 :root[data-tz="1"]{--tz:1.12}
 :root[data-tz="2"]{--tz:1.25}
+:root[data-tz] body{font-size:calc(16px * var(--tz))}   
 :root[data-tz] .hit{flex-wrap:wrap;white-space:normal;row-gap:2px;overflow:visible}
 :root[data-tz] .row>button,:root[data-tz] .grid>button{min-width:0;white-space:normal;overflow-wrap:anywhere}
 :root[data-tz] .hscore{flex:none}
@@ -33,4 +34,11 @@
 :root[data-hc="1"] button.li{min-height:58px;border:0;border-bottom:1px solid var(--bd);font-weight:inherit}
 :root[data-hc="1"] button.li:last-child{border-bottom:0}
 :root[data-hc="1"] button.pinl{min-height:0;font-weight:inherit}
-:root[data-hc="1"] button.fhb{min-height:44px;border:0;font-weight:inherit}
+:root[data-hc="1"] button.mre{width:44px;min-width:44px;height:44px;min-height:44px}
+:root[data-hc="1"] button.xs{min-height:44px}
+.tabs button span{max-height:1.4em}
+@media (max-width:699px){.tabs:not(.two) button{font-size:min(var(--fs-th),3.3vw)}}
+:root[data-tz] .lic b{white-space:normal;overflow-wrap:break-word}:root[data-tz] .li .lir{flex:0 1 auto;max-width:38%;text-align:right}
+:root[data-hc="1"] .tabs:not(.two) button{padding-left:0;padding-right:0;letter-spacing:-.02em}
+@media (max-width:430px){:root[data-tz="2"] .hrow{flex-wrap:wrap;row-gap:6px}:root[data-tz="2"] .hrow .htitle{flex:1 0 calc(100% - 60px)}:root[data-tz="2"] .hrow .hscore{margin:0 auto;padding-top:4px;padding-bottom:4px}}
+@media (max-width:360px){:root[data-tz="1"] .hrow{flex-wrap:wrap;row-gap:6px}:root[data-tz="1"] .hrow .htitle{flex:1 0 calc(100% - 60px)}:root[data-tz="1"] .hrow .hscore{margin:0 auto;padding-top:4px;padding-bottom:4px}}

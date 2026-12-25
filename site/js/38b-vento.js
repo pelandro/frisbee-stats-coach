@@ -1,18 +1,17 @@
 import {S, UI} from './00a-stato.js';
-import {esc} from './01-util.js';
+import {esc, stepRow} from './01-util.js';
 import {nPl, save} from './05-helper-partita.js';
 import {windNorm, windOk} from './03-stato-dati.js';
 import {teamNums} from './07-statistiche.js';
 import {inc} from './16-aggregati-linee.js';
-import {OPEN} from './26-filtri.js';
-import {CHD} from './30-icone-navigazione.js';
+import {fv} from './26-filtri.js';
 import {toast} from './21-avvisi.js';
 import {render} from './32-render.js';
 
 export const WIND_BANDS = [['c', 'Calmo', 'meno di 10 km/h', 0, 10], ['m', 'Moderato', '10–24 km/h', 10, 25], ['f', 'Forte', '25 km/h o più', 25, 1e9]];
 const WIND_PTS = ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'], WIND_LOW = 3;   
 export const WIND_URL = 'https://api.open-meteo.com/v1/forecast';
-export const WIND_DAYS = 30;
+export const WIND_DAYS = 30, WIND_MAX = 100;   
 
 export const windPoint = d => WIND_PTS[Math.round(((d % 360) + 360) % 360 / 45) % 8];
 export const windBand = s => WIND_BANDS.find(b => s >= b[3] && s < b[4]) || WIND_BANDS[2];
@@ -29,7 +28,7 @@ export function windPick(j, ts) {
   const d = Array.isArray(h.wind_direction_10m) ? h.wind_direction_10m[bi] : null;
   return windNorm({s: h.wind_speed_10m[bi], d, src: 'o', t: Date.now()});
 }
-const WERR = {pos: 'Non riesco a leggere la posizione: concedila al sito nelle impostazioni del telefono, oppure inserisci il vento a mano.', net: 'Non riesco a collegarmi al meteo (sei offline?). Puoi inserire il vento a mano.', old: 'Il meteo online arriva fino a ' + WIND_DAYS + ' giorni fa: per questa partita inserisci il vento a mano.', none: 'Il meteo non ha un valore per l’ora di questa partita. Inserisci il vento a mano.'};
+const WERR = {pos: 'Non riesco a leggere la posizione: concedila al sito nelle impostazioni del dispositivo, oppure inserisci il vento a mano.', net: 'Non riesco a collegarmi al meteo (sei offline?). Puoi inserire il vento a mano.', old: 'Il meteo online arriva fino a ' + WIND_DAYS + ' giorni fa: per questa partita inserisci il vento a mano.', none: 'Il meteo non ha un valore per l’ora di questa partita. Inserisci il vento a mano.'};
 export async function windFetch(ts) {
   if (ts < Date.now() - WIND_DAYS * 86400000) throw new Error(WERR.old);
   const pos = await new Promise((ok, ko) => { try { navigator.geolocation.getCurrentPosition(p => ok(p.coords), () => ko(new Error(WERR.pos)), {timeout: 12000, maximumAge: 600000}); } catch (e) { ko(new Error(WERR.pos)); } });
@@ -46,16 +45,16 @@ export function windCard(g) {
   const src = w ? (w.src === 'o' ? 'preso dal meteo online' + (w.t ? ' alle ' + new Date(w.t).toTimeString().slice(0, 5) : '') : 'inserito a mano') : '';
   return `<div class="card windc"><div class="flh"><b>💨 Vento</b>${w ? '<button class="chip alt sm" data-a="wd_x">Togli</button>' : ''}</div>
    <div class="mu fs13 mt4">Facoltativo. Direzione = da dove soffia il vento. ${w ? esc(windText(w)) + ' · ' + src + '.' : 'Non indicato.'}</div>
-   <div class="row" style="align-items:center;margin:8px 0"><span class="fx2">Velocità (km/h)</span><button data-a="wd_s" data-v="-" class="stb" aria-label="Meno vento">−</button><b style="flex:none;min-width:48px;text-align:center">${w ? w.s : '–'}</b><button data-a="wd_s" data-v="+" class="stb" aria-label="Più vento">+</button></div>
+   ${stepRow('wd_s', 'Velocità', w ? w.s + ' km/h' : '–', w ? w.s : 0, 0, WIND_MAX, {cls: 'mt8', al: 'Vento'})}
    ${w ? `<div class="mu fs12">Da dove soffia</div><div class="chips avy avw" role="group" aria-label="Direzione del vento">${dirs}</div>` : ''}
    <button class="big mt8" data-a="wd_q"${busy ? ' disabled aria-busy="true"' : ''}>${busy ? 'Cerco il vento…' : '🌐 Prendi dal meteo online'}</button></div>`;
 }
-export const windConsent = () => ({title: 'Leggere il vento dal meteo?', msg: 'Per trovare il vento mando a <b>open-meteo.com</b> la tua posizione <b>approssimata</b> (arrotondata a circa 10 km) e nient’altro: né nomi, né dati della partita. La posizione non viene salvata. Dopo il tocco il telefono ti chiede il permesso di leggere la posizione.'});
+export const windConsent = () => ({title: 'Leggere il vento dal meteo?', msg: 'Per trovare il vento mando a <b>open-meteo.com</b> la tua posizione <b>approssimata</b> (arrotondata a circa 10 km) e nient’altro: né nomi, né dati della partita. La posizione non viene salvata. Dopo il tocco il dispositivo ti chiede il permesso di leggere la posizione.'});
 
 export function windAct(a, v, g) {
   if (!g) return;
   const w = windOk(g.wind) ? g.wind : null;
-  if (a === 'wd_s') { const s = Math.max(0, Math.min(100, (w ? w.s : 0) + (v === '+' ? 5 : -5))); g.wind = windNorm(Object.assign({}, w || {}, {s, src: 'm', t: null})); }
+  if (a === 'wd_s') { const s = Math.max(0, Math.min(WIND_MAX, (w ? w.s : 0) + (v === '+' ? 5 : -5))); g.wind = windNorm(Object.assign({}, w || {}, {s, src: 'm', t: null})); }
   else if (a === 'wd_d' && w) { const d = +v; g.wind = windNorm(Object.assign({}, w, {d: w.d === d ? null : d, src: 'm', t: null})); if (g.wind && g.wind.d == null) delete g.wind.d; }
   else if (a === 'wd_x') delete g.wind;
   else if (a === 'wd_q') UI.SHEET = {k: 'wind'};
@@ -72,7 +71,7 @@ async function windRead(g) {
 }
 
 export function windHtmlAll() {
-  const L = inc(), W = L.filter(g => windOk(g.wind) && g.points.length);
+  const L = inc().map(g => fv(g)), W = L.filter(g => windOk(g.wind) && g.points.length);
   if (!W.length) return '';
   const rows = WIND_BANDS.map(b => {
     const gs = W.filter(g => windBand(g.wind.s)[0] === b[0]);
@@ -80,7 +79,6 @@ export function windHtmlAll() {
     const n = teamNums({points: [].concat(...gs.map(g => g.points)), cur: null, tos: []}), mete = n.no + n.nd, pc = (a, d) => d ? Math.round(a / d * 100) + '%' : '–', low = gs.length < WIND_LOW;
     return `<tr><td>${b[1]}<div class="mu fs12">${b[2]}</div></td><td>${gs.length}<div class="mu fs12">${nPl(mete,'meta','mete')}</div></td><td>${pc(n.hold, n.no)}<div class="mu fs12">${n.hold} su ${n.no}</div></td><td>${pc(n.brk, n.nd)}<div class="mu fs12">${n.brk} su ${n.nd}</div></td><td>${mete ? (n.tot / mete).toFixed(2).replace('.', ',') : '–'}<div class="mu fs12">${n.tot} in ${mete}</div>${low ? '<div class="fs12 wlow">pochi dati</div>' : ''}</td></tr>`;
   }).join('');
-  const body = OPEN.wnd ? `<div class="wrap mt6"><table class="cmp"><tr><th></th><th>Partite</th><th>Hold</th><th>Break</th><th>TO/meta</th></tr>${rows}</table></div>
-   <div class="mu fs12 mt6">${W.length} partite su ${L.length} hanno il vento indicato. Hold = mete segnate partendo in attacco; Break = mete segnate partendo in difesa; TO/meta = turnover per meta giocata. Con meno di ${WIND_LOW} partite per fascia sono «pochi dati»: non sono conclusioni. La direzione è registrata ma non entra nei confronti (non si conosce come è orientato il campo).</div>` : '';
-  return `<h2 id="wndh">💨 Vento</h2><div class="card"><button class="hdb" data-a="open" data-v="wnd" aria-expanded="${!!OPEN.wnd}"><span>Come cambiano le partite con il vento <small class="mu">${nPl(W.length,'partita','partite')}</small></span>${CHD}</button>${body}</div>`;
+  return `<div class="card"><b>Come cambiano le partite con il vento</b><div class="wrap mt6"><table class="cmp"><tr><th></th><th>Partite</th><th>Hold</th><th>Break</th><th>TO/meta</th></tr>${rows}</table></div>
+   <div class="mu fs12 mt6">${W.length} partite su ${L.length} hanno il vento indicato. Hold = mete segnate partendo in attacco; Break = mete segnate partendo in difesa; TO/meta = turnover per meta giocata. Con meno di ${WIND_LOW} partite per fascia sono «pochi dati»: non sono conclusioni. La direzione è registrata ma non entra nei confronti (non si conosce come è orientato il campo).</div></div>`;
 }

@@ -1,7 +1,4 @@
-import {SYS} from './00a-stato.js';
 import {RM} from './31-effetti.js';
-import {svLevel} from './02b-archivio-copie.js';
-import {META, metaWrite} from './02a-archivio-base.js';
 const SVG=(b,v='0 0 24 24')=>`<svg viewBox="${v}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
 export const ICN={home:SVG('<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8"/>'),
  all:SVG('<path d="M4 4v16h16"/><path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none"/><path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2"/>'),
@@ -11,18 +8,10 @@ export const ICN={home:SVG('<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z"/><
  set:SVG('<path class="f" fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0z"/><circle cx="12" cy="12" r="3"/>')};
 export const ICTROPHY=SVG('<path d="M7 3.8h10v5.4a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6" stroke-width="2"/>');
 export const CHD='<svg class="cv" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l5.5 5 5.5-5"/></svg>';
-const SECX=[['sqh','Squadra'],['anh','Andamento'],['plh','Giocatori'],['mxh','Mixed'],['advtop','Avanzate'],['lnh','Linee'],['conh','Connection'],['noh','Note'],['exh','Esporta'],['rch','Recap']];
-export const secx=h=>{const L=SECX.filter(([id])=>h.includes('id="'+id+'"'));return L.length>1?`<nav class="secx" aria-label="Vai a">${L.map(([id,l])=>`<button class="chip alt sm" data-a="go" data-v="${id}">${l}</button>`).join('')}</nav>`:''};
-export const FOLD={sqh:1,anh:1,plh:1,mxh:1,noh:1,exh:1,rch:0};
-export const foldOpen=id=>typeof META.fold[id]==='boolean'?META.fold[id]:!!FOLD[id];
-export function foldToggle(id){if(!(id in FOLD))return;META.fold[id]=!foldOpen(id);metaWrite()}
-export const foldSecs=h=>h.split(/(?=<h2[\s>])/).map(s=>{const m=s.match(/^<h2 id="(\w+)">([\s\S]*?)<\/h2>/);if(!m||!(m[1] in FOLD))return s;
- const id=m[1],op=foldOpen(id);
- return `<h2 id="${id}" class="fh"><button class="fhb" data-a="fold" data-v="${id}" aria-expanded="${op}" aria-controls="fb-${id}"><span>${m[2]}</span>${CHD}</button></h2><div id="fb-${id}" class="fb"${op?'':' hidden'}>${s.slice(m[0].length)}</div>`}).join('');
-export function goSec(id){const t=document.getElementById(id);if(!t)return;const vb=document.querySelector('#app .vbar'),hd=document.querySelector('#app .hdr'),nb=document.getElementById('nb');const top=hd?hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0):(nb?nb.offsetHeight:0);const sx=document.querySelector('#app .secx:not(.lvc)');window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(top+(vb?vb.offsetHeight:0)+(sx?sx.offsetHeight:0)+8),behavior:RM()?'auto':'smooth'})}
 export const CHEV='<svg class="chev" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5l5 5-5 5"/></svg>';
 export const LSC={};
-
+export function goSec(id){const t=document.getElementById(id);if(!t)return;const hd=document.querySelector('#app .hdr'),nb=document.getElementById('nb'),top=hd?hd.offsetHeight+(parseFloat(getComputedStyle(hd).top)||0):(nb?nb.offsetHeight:0);
+ window.scrollTo({top:t.getBoundingClientRect().top+scrollY-top-8,behavior:RM()?'auto':'smooth'})}
 
 const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
  turn:'<path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3.5v5h-5"/>',
@@ -68,11 +57,12 @@ const ICP={target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/
  map:'<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
  flame:'<path d="M12 3c.5 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-2 1-3.2 2-4.2.2 1.2.8 2 1.6 2.4C11 8.5 11 5.5 12 3z"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>'};
-const EMI2={'⚙':'sliders','☀':'sun','🏟':'zone','🎯':'target','↻':'turn','🛡':'shield','🏃':'run','🩹':'med','✖':'xc','🥏':'disc','↩':'undo','✏':'pen','✎':'pen','💾':'save','⬇':'down','⬆':'up','👁':'eye','📋':'copy','📊':'chart','📈':'trend','🌱':'leaf','🏖':'sun','⏸':'pause','🔄':'sync','🔢':'hash','✕':'x','✓':'check','ⓘ':'info','👥':'people','☁':'cloud','⚠':'warn','⚡':'bolt','✨':'spark','⏱':'timer','🔷':'zone','🕘':'hist','📍':'pin','💨':'wind','👤':'person','🌐':'globe','🗺':'map','🔥':'flame'};
-export const svgI=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[k]+'</svg>';
+const EMI2={'🖼':'camera','⚙':'sliders','☀':'sun','🏟':'zone','🎯':'target','↻':'turn','🛡':'shield','🏃':'run','🩹':'med','✖':'xc','🥏':'disc','↩':'undo','✏':'pen','✎':'pen','💾':'save','⬇':'down','⬆':'up','👁':'eye','📋':'copy','📊':'chart','📈':'trend','🌱':'leaf','🏖':'sun','⏸':'pause','🔄':'sync','🔢':'hash','✕':'x','✓':'check','ⓘ':'info','👥':'people','☁':'cloud','⚠':'warn','⚡':'bolt','✨':'spark','⏱':'timer','🔷':'zone','🕘':'hist','📍':'pin','💨':'wind','👤':'person','🌐':'globe','🗺':'map','🔥':'flame'};
+const ICK={turn:' i-to',shield:' i-df',xc:' i-ko'};
+export const svgI=k=>'<svg class="ic'+(ICK[k]||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICP[k]+'</svg>';
 const EMK=Object.keys(EMI2).join('|');
 const EMRX=new RegExp('^\\s*('+EMK+')[\\uFE0E\\uFE0F]?\\s*','u'),EMG=new RegExp('('+EMK+')[\\uFE0E\\uFE0F]?\\s*','gu');
-const EMSEL='.mu,.rcm,.rev,.pt,.pch>b,.hst,.hit,.pbg';
+const EMSEL='.nxh,.mu,.rcm,.rev,.pt,.pch>b,.hst,.hit,.pbg';
 const CHV='<svg class="chv" viewBox="0 0 11 19" aria-hidden="true"><path d="M9.2 1.7L1.9 9.5l7.3 7.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export function iconize(root){if(!root)return;root.querySelectorAll('button.back,button.nbb').forEach(b=>{if(b.classList.contains('bkc'))return;const t=b.textContent.trim();if(t[0]!=='‹')return;b.setAttribute('aria-label',t.slice(1).trim()||'Indietro');b.innerHTML=CHV;b.classList.add('bkc')});root.querySelectorAll('button,h2,.pill,.cst,.hdb>span,button>span:first-child,.kt>.kl,.lnh,.flh>b,.sst').forEach(b=>{const n=b.firstChild;if(!n||n.nodeType!==3)return;const m=EMRX.exec(n.nodeValue);if(!m)return;const k=EMI2[m[1]];if(!k)return;
  n.nodeValue=n.nodeValue.slice(m[0].length);const t=document.createElement('template');t.innerHTML=svgI(k);b.insertBefore(t.content.firstChild,n);
@@ -81,4 +71,3 @@ export function iconize(root){if(!root)return;root.querySelectorAll('button.back
 function inl(n){const v=n.nodeValue;EMG.lastIndex=0;if(!EMG.test(v))return;EMG.lastIndex=0;const f=document.createDocumentFragment();let i=0;for(let m;(m=EMG.exec(v));){if(m.index>i)f.append(v.slice(i,m.index));const t=document.createElement('template');t.innerHTML=svgI(EMI2[m[1]]);f.append(t.content.firstChild);i=m.index+m[0].length}if(i<v.length)f.append(v.slice(i));n.replaceWith(f)}
 export const toISO=d=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(d||'').trim());return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
 export const fromISO=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:String(v||'').trim()};
-export const cloudShort=()=>SYS.cloud==='ok'?'☁ Salvato online':SYS.cloud==='sync'?'☁ Salvataggio…':SYS.cloud==='err'?'⚠ Salvataggio online non riuscito: i dati restano sul telefono':SYS.localOk===false?(svLevel()==='retry'?'⏳ Salvataggio non riuscito: riprovo…':svLevel()==='copies'?'⚠ La memoria del telefono non salva: i dati sono nelle copie automatiche':'⚠ Nessun salvataggio attivo: scarica un backup da Impostazioni'):'☁ Salvato sul telefono';

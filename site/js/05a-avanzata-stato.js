@@ -1,4 +1,5 @@
 import {UI} from './00a-stato.js';
+import {fmtStep} from './01a-formati.js';
 import {trkDisc, trkFld, trkHuck, trkHuckM, trkMode, trkZona, TRK_RV} from './27a-avanzata-modello.js';
 
 const realId = x => !!x && x !== 'unk' && x !== 'team';
@@ -47,14 +48,14 @@ export function trkToP(g) { const h = trkAssist(g, null); return h ? { k: 'to2',
 export function trkTySet(g, v) { if (v === '1') g.ty = 1; else delete g.ty; }
 export function trkClamp(p) { ['ra', 'rz'].forEach(k => { if (p[k] != null && p[k] > p.events.length) p[k] = p.events.length; }); }
 export function trkShift(p, i, d) { ['ra', 'rz'].forEach(k => { if (p[k] != null && i < p[k]) p[k] = Math.max(0, p[k] + d); }); }
+export const HUCK_LIM = [5, 100];   
+export const trkFldIsStd = g => { const q = {mode: g.mode}, a = trkFld(g), b = trkFld(q); return 'LWZ'.split('').every(k => a[k] === b[k]) && trkHuckM(g) === trkHuckM(q); };
 export function trkFldSet(g, v) {
   if (v === 'R') { delete g.fld; delete g.hk; return; }
   const a = v.charAt(0), d = v.charAt(1) === '+' ? 1 : -1, f = trkFld(g), n = { L: f.L, W: f.W, Z: f.Z };
-  if (a === 'H') { g.hk = Math.max(5, Math.min(100, trkHuckM(g) + 5 * d)); return; }
-  if (a === 'L') n.L = Math.max(20, Math.min(200, n.L + 5 * d));
-  else if (a === 'W') n.W = Math.max(10, Math.min(100, n.W + d));
-  else if (a === 'Z') n.Z = Math.max(0, n.Z + d);
-  else return;
+  if (a === 'H') { g.hk = Math.max(HUCK_LIM[0], Math.min(HUCK_LIM[1], trkHuckM(g) + 5 * d)); return; }
+  if (!(a in n)) return;
+  n[a] = fmtStep(a, n[a], d, n.L);
   n.Z = Math.min(n.Z, Math.floor(n.L / 3));
   g.fld = n;
 }

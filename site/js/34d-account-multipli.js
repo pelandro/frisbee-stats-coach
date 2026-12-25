@@ -24,7 +24,7 @@ export function acctSave(keepSess,force,metaOnly){
  const o=SY.owner,uid=o?o.uid:LOCAL;
  if(!o&&!(force&&hasData()))return true;
  const live=!!o&&SY.uid===uid,prev=slotRead(uid);
- const sync=live?{linked:SY.linked,last:SY.last,known:SY.known,del:SY.del}:(prev&&prev.sync)||null;
+ const sync=live?{linked:SY.linked,last:SY.last,known:SY.known,del:SY.del,sent:SY.sent}:(prev&&prev.sync)||null;
  return slotWrite(uid,{v:1,uid,email:o?o.email:'',t:Date.now(),games:metaOnly?0:S.games.length,roster:metaOnly?0:S.roster.length,sync,sess:live&&keepSess&&SY.sess?SY.sess:null,state:metaOnly?'':statePack(S)})}
 
 function activate(uid,email,rec){
@@ -38,8 +38,8 @@ function activate(uid,email,rec){
  SY.owner=uid===LOCAL?null:{uid,email:String(email||'').slice(0,254)};syOwnerSave();
  SY.conf=[];SY.ask=null;
  lsRebuild();persistLocal();archSched()}
-function restoreSync(m){if(m&&typeof m==='object'){SY.linked=!!m.linked;SY.last=+m.last||0;SY.known=m.known&&typeof m.known==='object'?m.known:{};SY.del=m.del&&typeof m.del==='object'?m.del:{}}
- else{SY.linked=false;SY.last=0;SY.known={};SY.newer={};SY.del={}}}
+function restoreSync(m){if(m&&typeof m==='object'){SY.linked=!!m.linked;SY.last=+m.last||0;SY.known=m.known&&typeof m.known==='object'?m.known:{};SY.del=m.del&&typeof m.del==='object'?m.del:{};SY.sent=m.sent&&typeof m.sent==='object'?m.sent:{}}
+ else{SY.linked=false;SY.last=0;SY.known={};SY.newer={};SY.del={};SY.sent={}}}
 
 export function acctSwitch(uid){
  if(SY.busy||SYS.SAVELOCK||SY.ask)return 'busy';
@@ -59,7 +59,7 @@ export function acctRemove(uid){if(SY.owner&&SY.owner.uid===uid)return false;if(
 export function acctOnLogout(){if(SY.owner&&SY.uid===SY.owner.uid)acctSave(false,false,true)}
 
 async function before(uid){const o=SY.owner;if(!o||o.uid===uid)return;
- if(!acctSave(true)){const e=new Error('spazio');e.msg='non c’è abbastanza spazio sul telefono per tenere separati i dati dei due account';throw e}}
+ if(!acctSave(true)){const e=new Error('spazio');e.msg='non c’è abbastanza spazio sul dispositivo per tenere separati i dati dei due account';throw e}}
 function after(uid,email){const o=SY.owner;if(!o)return;   
  const rec=slotRead(uid);
  if(o.uid===uid){if(rec)restoreSync(rec.sync);sySave();return}

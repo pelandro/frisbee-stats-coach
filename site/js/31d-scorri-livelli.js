@@ -1,5 +1,5 @@
 import {S,UI} from './00a-stato.js';
-import {LV_NAMES} from './27h-statistiche-livelli.js';
+import {curLv, LV_NAMES} from './27h-statistiche-livelli.js';
 const MIN=72,MAXY=60,MAXT=700,EDGE=24;
 let SWD=null;
 export const swipeDir=(dx,dy,dt)=>Math.abs(dx)>=MIN&&Math.abs(dy)<=MAXY&&Math.abs(dy)<=Math.abs(dx)*.5&&dt<=MAXT?(dx<0?1:-1):0;
@@ -15,5 +15,5 @@ export function init31d(){
  document.addEventListener('touchcancel',()=>{SWD=null},{passive:true});
  document.addEventListener('touchend',e=>{const g=SWD;SWD=null;if(!g||!e.changedTouches.length)return;
   const t=e.changedTouches[0],d=swipeDir(t.clientX-g.x,t.clientY-g.y,performance.now()-g.t);if(!d||UI.MENU)return;
-  const k=lvNext(UI.LV||'r',d),b=k&&document.querySelector(`#app .vbar [data-a=lv][data-v=${k}]`);if(b)b.click()},{passive:true});
+  const k=lvNext(curLv(),d),b=k&&document.querySelector(`#app .vbar [data-a=lv][data-v=${k}]`);if(b)b.click()},{passive:true});
 }

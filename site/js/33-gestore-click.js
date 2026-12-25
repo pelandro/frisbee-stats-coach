@@ -4,34 +4,49 @@ import {ARCH, archResume} from './02b-archivio-copie.js';
 import {svSaveNow} from './34-persistenza-cloud.js';
 import {updCheck, updGo} from './41-pwa.js';
 import {applyTm, dupMsg, rosDup, tattr, TM, tnum} from './03-stato-dati.js';
-import {fmt, G, locked, npSet, poss, save} from './05-helper-partita.js';
+import {fmt, G, last, locked, nm, npSet, poss, save, toOpen} from './05-helper-partita.js';
 import {trkSideStart, trkToP} from './05a-avanzata-stato.js';
-import {endCheck, pick, score, selType, undo, undoLabel} from './06-regole-partita.js';
-import {applyEv, defDay, evTarget, livG} from './08-vista-home.js';
+import {capSet, endCheck, endWhy, halfSet, lastTmo, pick, score, selType, undoPrev, undoStep} from './06-regole-partita.js';
+import {applyEv, defDay, evTarget, goalShort, livG, undoShort} from './08-vista-home.js';
 import {textExport} from './12-vista-statistiche.js';
 import {edmInert, menuClose, menuToggle, swClose, swToggle} from './14-scorrimento-menu.js';
 import {cfmRun, mkCfm} from './15-conferme-selettori.js';
-import {curCat, pointLine} from './16-aggregati-linee.js';
-import {GRP} from './19-vista-generali.js';
+import {pointLine} from './16-aggregati-linee.js';
+import {GRP, onlyEv} from './19-vista-generali.js';
 import {toast, toastHide} from './21-avvisi.js';
 import {copyRep, pdfDownload} from './22-esporta-pdf.js';
-import {catOf, effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mixed.js';
+import {effMaj, genFull, gOf, isMx, majLocked, mxOk, needN} from './24-regole-mixed.js';
+import {linesAct} from './28a-linee-salvate.js';
 import {DRAFT, OPEN} from './26-filtri.js';
-import {fixNums, tmoCan, tmoH, tmoOk} from './29-regole-varie.js';
-import {foldOpen, foldToggle, goSec} from './30-icone-navigazione.js';
+import {fixNums, tmoH, tmoWhy} from './29-regole-varie.js';
+import {goSec} from './30-icone-navigazione.js';
 import {fxAfter, fxN, preTap, RM} from './31-effetti.js';
 import {render, shakeEl} from './32-render.js';
 import {backupDl, impApply} from './34a-backup-importa.js';
 import {SYUI} from './34b-sync-rete.js';
-import {skey} from './35-vista-tabella-giocatori.js';
-import {archRestore, archWhen, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
+import {skey, tbSet} from './35-vista-tabella-giocatori.js';
+import {fillAct} from './36c-completa.js';
+import {recapOpen} from './25-vista-recap.js';
+import {archRestore, quando, rawGuard, recoverNew, recoverRaw, recoverSkip} from './36a-archivio-pannelli.js';
 import {syUiConf, syUiLink, syUiNew, syUiNoLink, syUiOut, syUiPw, syUiRemove, syUiRemoveAsk, syUiRes, syUiResAll, syUiRetry, syUiSwitch} from './36b-sync-pannelli.js';
-import {fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak} from './01a-formati.js';
+import {DAY_MAX, fmtFldStd, fmtSpec, fmtSwitch, fmtTmax, fmtTweak, tmoStep} from './01a-formati.js';
 import {TRK_RV} from './27a-avanzata-modello.js';
 import {trkAct, trkAfter, trkSnap} from './33b-avanzata-azioni.js';
 import {anAct} from './33c-analisi-azioni.js';
-import {act2} from './38-azioni-modifica.js';
+import {cfAct} from './19a-confronto.js';
+import {shareCard} from './20a-immagine.js';
+import {tmcAct, tmcStart, tmcStop, tmcTick} from './28b-conto-timeout.js';
+import {act2, editPicker} from './38-azioni-modifica.js';
 
+
+function undoTap(g){const s=undoStep(g,UI.REDO&&undoPrev(g,{prev:UI.REDO}));UI.REDO=s;if(s.m)redoToast(g,s.m,s)}
+function redoToast(g,m,s){toast(m,{label:'Ripristina',undo:()=>{const e=s.redo();if(e)return e;const p=undoPrev(g,s);UI.REDO=p;if(!p)return 'Ripristinato';redoToast(g,'Ripristinato: '+undoShort(g),p);return null}})}
+function pointToast(g){const pi=g.points.length-1,p=g.points[pi],e=last(p),[u,t]=score(g),id=g.id,same=()=>S.gid===id&&!g.tend&&g.points.length===pi+1&&last(g.points[pi])===e&&!g.cur;
+ const gone='Nel frattempo la partita è cambiata: usa «Modifica ultima meta»';
+ if(e.t==='them')toast('Meta subita · '+u+'–'+t,{label:'Annulla',undo:()=>{if(!same())return gone;undoTap(g);return null}});
+ else toast(goalShort(e)+' · '+u+'–'+t,{label:'Correggi',undo:()=>{if(!same())return gone;UI.P=editPicker(e,pi,p.events.length-1);return null}})}
+
+function typeToast(g){const c=g.cur,i=c.events.length-1,e=c.events[i];toast('Turnover '+nm(e.p)+' registrato',{label:'Aggiungi il tipo',undo:()=>{if(g.cur!==c||c.events[i]!==e||S.gid!==g.id)return 'Usa «Modifica» per aggiungere il tipo';UI.P={k:'to2',p:e.p,tw:e.loc||'',ed:{pi:g.points.length,ei:i}};return null}})}
 
 export function init33(){
 document.addEventListener('click',ev=>{
@@ -40,9 +55,9 @@ document.addEventListener('click',ev=>{
  if(b.dataset.ne&&UI.EDM)return;   
  if(ev.isTrusted&&performance.now()<UI.LOCKT)return;
  if(b.classList.contains('off')){shakeEl(b);if(b.dataset.why)toast(b.dataset.why,{why:true});return}
- if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){f();save();render();toast('Ripristinato')}return}
+ if(b.dataset.a==='tundo'){const f=UI.TOASTUNDO;UI.TOASTUNDO=null;toastHide();if(f){const r=f();save();render();if(r!==null)toast(r||'Ripristinato')}return}
  if(b.dataset.a==='swo'){swToggle(b.dataset.v);return}
- if(b.dataset.a==='go'){const id=b.dataset.v;if(document.getElementById('fb-'+id)&&!foldOpen(id)){foldToggle(id);render()}goSec(id);return}   
+ if(b.dataset.a==='go'){goSec(b.dataset.v);return}
  if(b.dataset.a==='edm'){UI.EDM=!UI.EDM;document.body.classList.toggle('edm',UI.EDM);edmInert();document.querySelectorAll('#app [data-a=edm],#nb [data-a=edm]').forEach(x=>{x.textContent=UI.EDM?'Fine':'Modifica'});if(!UI.EDM)swClose();return}
  if(b.dataset.a==='menu'){UI.LASTB={a:'menu',v:b.dataset.v};menuToggle(b,b.dataset.v);return}
  if((UI.LPD||performance.now()<UI.LPX)&&(b.dataset.a==='mclose'||b.closest('.gc,#ctxm')))return;
@@ -52,20 +67,22 @@ document.addEventListener('click',ev=>{
  UI.SWP=null;
  const k0=skey();
  const a=b.dataset.a,v=b.dataset.v,g=S.gid?G():null,st0=g?(g.cur?1:0)+'|'+g.points.length:null;
- const fx0=fxN(g);
+ const fx0=fxN(g),nev=g&&g.cur?g.cur.events.length:0;
  preTap(b);
  UI.NAV=['opg','evo','newg','pl','ed','nfc'].includes(a)?'push':['back','evx','nfx','plx','edx'].includes(a)?'pop':a==='tab'&&v!==S.tab?'fade':null;if(a==='tab'&&v===S.tab)UI.NAVSM=true;
- if(UI.P&&!['pick','popt','close','mku','mkd'].includes(a))UI.P=null;
+ if(UI.P&&!['pick','popt','close','mku','mkd','flv','fln'].includes(a))UI.P=null;
  if(UI.SHEET&&!SHEETKEEP.includes(a))UI.SHEET=null;
  if(S.nf){const i=document.getElementById('nn');if(i)S.nf.name=i.value;}
  if(['tab','back','opg','evo','evx','newg','nfx','nfc','pl','plx','tmsel','tmnew','tmdel','tmrm','tmadd'].includes(a))Object.keys(DRAFT).forEach(k=>delete DRAFT[k]);
  const C0=UI.CFM;UI.CFM=null;if(mnuId)UI.LASTB={a:'menu',v:mnuId};else if(!b.closest('.modal'))UI.LASTB={a,v,i:b.dataset.i};let scrt=null;if(['tab','back','opg','ed','edx','pl','plx','evo','evx','newg','nfx','nfc'].includes(a))UI.EDM=false;
  if(a!=='tog')UI.msg='';
  const tsn=trkSnap(g);
- if(a==='tab'){S.tab=v;UI.P=null;UI.cpy=''}
- else if(a==='back'){S.gid=null;S.tab='home';UI.P=null;UI.cpy=''}
+ if(['cat','tf','selall','selnone','exct','exev','fclr'].includes(a)||(a==='tab'&&v!=='all'))UI.GSEL=null;   
+ if(a==='tab'){S.tab=v;UI.P=null;UI.cpy='';if(!S.gid)UI.BK=null}
+ else if(a==='back'){S.gid=null;S.tab=UI.BK||'home';UI.BK=null;UI.P=null;UI.cpy=''}
  else if(a==='add'){const n=((document.getElementById('np')||{}).value||'').trim(),nu=((document.getElementById('npn')||{}).value||'').trim();if(n){{const q={id:'p'+Date.now()+Math.floor(Math.random()*999),name:n,num:nu===''?null:+nu,role:UI.NR,line:UI.NL,gen:UI.NG};S.roster.push(q);const T=TM(S.tm);if(T){T.mem.push(q.id);if(nu!=='')T.nums[q.id]=+nu}const dm=nu===''?'':dupMsg(rosDup().filter(([k])=>+k===+nu));if(dm)setTimeout(()=>toast(dm),0)}UI.NR=null;UI.NL=null;UI.NG=null;delete DRAFT.np;delete DRAFT.npn}else toast('Scrivi prima il nome del giocatore')}
  else if(a==='tsort'){UI.TSORT=v}
+ else if(a.charAt(0)==='l'&&['lnnew','lned','lntog','lndel','lnuse','lnsave'].includes(a))linesAct(a,v,g);
  else if(a==='tmsel'){S.tm=v||null}
  else if(a==='tmnew'){const t={id:'t'+Date.now(),name:'Squadra '+(S.teams.length+1),cat:'O',mode:null,mem:[],nums:{},ov:{}};S.teams.push(t);S.tm=t.id}
  else if(a==='tmcat'){const t=TM(S.tm);if(t)t.cat=v}
@@ -81,9 +98,8 @@ document.addEventListener('click',ev=>{
    S.games.forEach(g=>{if(g.team===T.id)g.roster.forEach(z=>{if(z.id===q.id)z[f]=nv})})}
   else{q[f]=q[f]===r?null:r;S.games.forEach(g=>g.roster.forEach(z=>{if(z.id===q.id)z[f]=f==='gen'?q.gen||null:tattr(TM(g.team),q,f)}))}}}
  else if(a==='del'){if(S.roster.some(p=>p.id===v))UI.CFM=mkCfm('del',v)}
- else if(a==='fold')foldToggle(v);
  else if(a==='open'){OPEN[v]=!OPEN[v];if(OPEN[v])UI.OPA=v;else if(v==='evnew'){UI.EVF={cat:null,mode:null,tmax:null,team:null};delete DRAFT.en}}
- else if(a==='newg'){const lg=S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{},lm=lg.mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='custom'&&lg.tmax!=null?lg.tmax:fmtTmax(lm),team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};if(lm==='custom'){S.nf.n=lg.maxp||5;S.nf.cap=lg.cap||13;S.nf.fld=Object.assign({},fmtSpec(lg).fld);if(lg.cont)S.nf.cont=1}{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}}
+ else if(a==='newg'){const lg=S.games.slice().sort((x,y)=>x.id<y.id?1:-1).find(x=>x.mode)||{},lm=lg.mode||null;S.nf={name:'',cat:'O',first:null,mode:lm,tmax:lm==='custom'&&lg.tmax!=null?lg.tmax:fmtTmax(lm),team:null,ev:S.evId||null,day:S.evId?defDay(S.evId):1,sel:S.roster.map(p=>p.id)};if(lm==='custom'){S.nf.n=lg.maxp||5;S.nf.cap=lg.cap0||lg.cap||13;S.nf.fld=Object.assign({},fmtSpec(lg).fld);if(lg.cont)S.nf.cont=1}{const e0=S.events.find(e=>e.id===S.evId);if(e0&&e0.team&&TM(e0.team)){S.nf.team=e0.team;applyTm(S.nf,TM(e0.team))}applyEv(S.nf,e0)}OPEN.nfo=!S.nf.mode}
  else if(a==='per'){UI.PER=v}
  else if(a==='ctx'){UI.CTX=v}
  else if(a==='savenote'){const el=document.getElementById('gnote');if(g&&el){g.notes=el.value;toast('Note salvate ✓')}}
@@ -94,14 +110,17 @@ document.addEventListener('click',ev=>{
  else if(a==='selall'){S.exc=[]}
  else if(a==='selnone'){S.exc=S.games.map(g=>g.id)}
  else if(a==='exct'){const e=S.exc||[];S.exc=e.includes(v)?e.filter(x=>x!==v):e.concat([v])}
- else if(a==='exev'){S.exc=S.games.filter(g=>g.ev!==v).map(g=>g.id)}
+ else if(a==='exev'){S.exc=onlyEv(v)?[]:S.games.filter(g=>g.ev!==v).map(g=>g.id)}   
  else if(a==='fld'){const[fk,fv]=v.split(':');if(fk==='fx')S.fxr=fv==='1';else if(fk==='wk')S.nwk=fv!=='1';else if(fk==='tz')S.tz=fv==='1'?1:fv==='2'?2:0;else S.hic=fv==='1'}
  else if(a==='fldm'){UI.SHEET={k:'fldm'}}
  else if(a==='lv'){if(UI.LV!==v){UI.LV=v;UI.MOREGO='lvtop'}}
- else if(a==='lvs'){const ix=k=>['at','di','gi','zo','to','pa'].indexOf(k);UI.LVDIR=ix(v)>ix(UI.LVS)?1:-1;UI.LVS=v}
+ else if(a==='lvs'||a==='lvg'||a==='lvm'){const f={lvs:'LVS',lvg:'LVG',lvm:'LVM'}[a],L=b.parentNode&&b.parentNode.children?[...b.parentNode.children]:[],on=L.findIndex(x=>x.classList.contains('on'));UI.LVDIR=L.indexOf(b)<on?-1:1;UI[f]=v;UI.MOREGO='lvtop'}
+ else if(a==='tbc')tbSet(v)
+ else if(a==='ldr'){tbSet('p');UI.SORT={k:v,d:-1};UI.LV='g';UI.LVG='ta';UI.MOREGO='lvtop'}   
+ else if(a==='mf')UI.MF=v
+ else if(a==='mop'){if(g){const i=+v,o=g.tend||S.tab==='stats'?recapOpen(g,null):recapOpen(g,g.points.length-1);UI.MO={n:g.points.length,i:o===i?null:i}}}
  else if(a==='fclr'){UI.PER='all';UI.CTX='all';UI.GEN='all'}
- else if(a==='view'){const nv=v==='t'?!UI.SHOWX:v==='a';if(nv!==UI.SHOWX){if(!nv){const w=document.querySelector('#app .advwrap');if(w&&w.getBoundingClientRect().top<innerHeight*.5)UI.BASEGO=true}UI.SHOWX=nv;if(UI.SHOWX)UI.ADVGO=true}}
- else if(a==='grp'){const ids=GRP[+v]||[],c=curCat(),cg=S.games.filter(x=>catOf(x)===c).map(x=>x.id);S.exc=(S.exc||[]).filter(id=>!cg.includes(id)).concat(cg.filter(id=>!ids.includes(id)))}
+ else if(a==='grp'){const r=GRP[+v],o=UI.GSEL;UI.GSEL=!r||(o&&o.ids.join()===r.ids.join())?null:r}
  else if(a==='conall'){if(UI.CONALL)UI.MOREGO='conh';else UI.XPD='con';UI.CONALL=!UI.CONALL}
  else if(a==='lnall'){if(UI.LNALL)UI.MOREGO='lnh';else UI.XPD='ln';UI.LNALL=!UI.LNALL}
  else if(a==='lnv'){UI.LNV=v;UI.LNALL=false}
@@ -116,13 +135,13 @@ document.addEventListener('click',ev=>{
  else if(a==='rcvnew'){recoverNew()}
  else if(a==='rcvraw'){recoverRaw()}
  else if(a==='rcvskip'){recoverSkip()}
- else if(a==='rcvidb'){const o=ARCH.offer;if(o)archRestore(o.id).then(ok=>{if(ok)toast('Dati ripristinati dalla copia del '+archWhen(o.t)+' ✓');else{ARCH.offer=null;if(SYS.RECOVER){delete SYS.RECOVER.copy;UI.SHEET={k:'rcv',lock:1}}else{SYS.SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia',{err:1})}render()})}
+ else if(a==='rcvidb'){const o=ARCH.offer;if(o&&!rawGuard())archRestore(o.id).then(ok=>{if(ok===true)toast('Dati ripristinati ✓ · copia: '+quando(o.t));else{ARCH.offer=null;if(SYS.RECOVER){delete SYS.RECOVER.copy;UI.SHEET={k:'rcv',lock:1}}else{SYS.SAVELOCK=false;archResume()}toast('Non riesco a leggere la copia',{err:1})}render()})}
  else if(a==='snaplist'){UI.SHEET={k:'snaps'}}
  else if(a==='impmerge'){impApply('merge')}
  else if(a==='impall'){impApply('restore')}
  else if(a==='impno'){SYS.IMP=null}
  else if(a==='snapq'){UI.SHEET={k:'snapq',id:v}}
- else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok?'Copia ripristinata ✓':'Non riesco a leggere questa copia',{err:!ok});render()})}
+ else if(a==='snapgo'){archRestore(v).then(ok=>{toast(ok===true?'Copia ripristinata ✓':ok?'Non ripristinata: manca lo spazio per mettere da parte i dati di adesso. Non è cambiato nulla.':'Non riesco a leggere questa copia',{err:ok!==true});render()})}
  else if(a==='retrydb'){syUiRetry()}
  else if(a==='syin'){SYUI.err='';UI.SHEET={k:'syin'}}
  else if(a==='sypw'){syUiPw()}
@@ -137,14 +156,14 @@ document.addEventListener('click',ev=>{
  else if(a==='syres'){syUiRes(v)}
  else if(a==='syresall'){syUiResAll()}
  else if(a==='sybk'){}
- else if(a==='bkdl'){backupDl().then(m=>{toast(m);if(m==='Backup pronto ✓')render()})}
+ else if(a==='bkdl'){backupDl().then(m=>{toast(m);if(m.startsWith('Backup pronto ✓'))render()})}
  else if(a==='nfe'){S.nf.ev=v||null;S.nf.day=v?defDay(v):1;{const e1=S.events.find(e=>e.id===v);if(e1&&e1.team&&TM(e1.team)){S.nf.team=e1.team;applyTm(S.nf,TM(e1.team))}applyEv(S.nf,e1)}}
- else if(a==='nfd')S.nf.day=Math.max(1,Math.min(30,(S.nf.day||1)+(v==='+'?1:-1)));
+ else if(a==='nfd')S.nf.day=Math.max(1,Math.min(DAY_MAX,(S.nf.day||1)+(v==='+'?1:-1)));
  else if(a==='evo'){S.evId=v}
  else if(a==='evx'){S.evId=null}
  else if(a==='egadd'){const x=S.games.find(y=>y.id===v);if(x&&S.evId){const d=defDay(S.evId);x.ev=S.evId;x.day=d}}
  else if(a==='egx'){const x=S.games.find(y=>y.id===v);if(x){const e0=x.ev,d0=x.day;x.ev=null;x.day=null;toast(x.name+' tolta dall\u2019evento',{undo:()=>{x.ev=e0;x.day=d0}})}}
- else if(a==='evcat'||a==='evmode'||a==='evtmo'){const o=evTarget();if(a==='evtmo')o.tmax=Math.max(0,Math.min(2,(o.tmax==null?2:o.tmax)+(v==='+'?1:-1)));else if(a==='evcat')o.cat=o.cat===v?null:v;else{if(o.mode===v){o.mode=null;delete o.n;delete o.cap;delete o.fld}else{fmtSwitch(o,v);if(v!=='custom'||o.tmax==null)o.tmax=fmtTmax(v)}}}
+ else if(a==='evcat'||a==='evmode'||a==='evtmo'){const o=evTarget();if(a==='evtmo')o.tmax=tmoStep(o.tmax==null?2:o.tmax,v);else if(a==='evcat')o.cat=o.cat===v?null:v;else{if(o.mode===v){o.mode=null;delete o.n;delete o.cap;delete o.fld}else{fmtSwitch(o,v);if(v!=='custom'||o.tmax==null)o.tmax=fmtTmax(v)}}}
  else if(a==='evn'||a==='evk'||a==='evl')fmtTweak(evTarget(),a==='evn'?'n':a==='evk'?'cap':v.charAt(0),(a==='evl'?v.charAt(1):v)==='+'?1:-1);
  else if(a==='evtm'){const o=evTarget();o.team=v||null;const T=TM(v);if(T){if(T.cat)o.cat=T.cat;if(T.mode){fmtSwitch(o,T.mode);o.tmax=fmtTmax(T.mode)}}if(!o.team&&o!==UI.EVF)delete o.team}
  else if(a==='evcp'){const o=evTarget();if(o.mode==='custom'){if(v==='1')o.cont=1;else delete o.cont}}
@@ -159,7 +178,7 @@ document.addEventListener('click',ev=>{
  else if(a==='nfcp'){const f=S.nf;if(f.mode==='custom'){if(v==='1')f.cont=1;else delete f.cont}}
  else if(a==='nfr'){if(v==='a')S.nf.rec='a';else delete S.nf.rec}
  else if(a==='nfsl')S.nf.sl=v==='l'?'l':'r';
- else if(a==='nft')S.nf.tmax=Math.max(0,Math.min(2,S.nf.tmax+(v==='+'?1:-1)));
+ else if(a==='nft')S.nf.tmax=tmoStep(S.nf.tmax,v);
  else if(a==='nfs')S.nf.sel=S.nf.sel.includes(v)?S.nf.sel.filter(i=>i!==v):S.nf.sel.concat([v]);
  else if(a==='nfx')S.nf=null;
  else if(a==='nfc'){const f=S.nf;let dt='';try{dt=new Date().toLocaleDateString('it-IT')}catch(e){}
@@ -171,11 +190,13 @@ document.addEventListener('click',ev=>{
  else if(a==='impick'){document.getElementById('pdfin').click()}
  else if(a==='pimg'||a==='pimgt'){UI.PIMG=a==='pimgt'?v:null;document.getElementById('pimgin').click();return}
  else if(a==='pimgx'){const p=S.roster.find(x=>x.id===UI.PLY);if(p){p.img=null;save();toast('Foto rimossa ✓')}  }
+ else if(a==='cfo'||a==='cfv')cfAct(a,v);
+ else if(a==='img'){const x=S.games.find(q=>q.id===v);if(x)shareCard(x).then(r=>toast(r.status==='declined'?'Condivisione annullata':'Immagine pronta ✓'),()=>toast('Immagine non riuscita',{err:1}))}
  else if(a==='rep'){UI.REP=v;UI.repMsg=''}
  else if(a==='repx'){UI.REP=null;UI.repMsg=''}
  else if(a==='copyrep'){copyRep().then(r=>{UI.repMsg=r==='ok'?'Copiato ✓ Ora incolla dove vuoi.':'Copia non riuscita: tieni premuto sul testo per selezionarlo.';render()})}
  else if(a==='pdf'){toast('Creo il PDF…');pdfDownload(v).then(toast)}
- else if(a==='opg'){S.gid=v;S.tab='game';UI.P=null;UI.cpy=''}
+ else if(a==='opg'){const st=b.dataset.r==='s';UI.BK=st?S.tab:null;S.gid=v;S.tab=st?'stats':'game';if(st)UI.LV='r';UI.P=null;UI.cpy=''}   
  else if(a==='delg'){if(S.games.some(x=>x.id===v))UI.CFM=mkCfm('delg',v)}
  else if(a.charAt(0)==='a'&&a.charAt(1)==='n'&&a.charAt(2)==='_')anAct(a,v,g)
  else if(a==='cfmgo'){if(C0){if(performance.now()-C0.t<250)UI.CFM=C0;else{cfmRun(C0);scrt=C0.k}}}
@@ -191,30 +212,36 @@ document.addEventListener('click',ev=>{
   else if(a==='to'){if(g.cur&&!locked(g.cur)){if(poss(g.cur))UI.P=trkToP(g);else{g.cur.events.push({t:'opp'});toast('Errore avversario registrato ✓')}}}
   else if(a==='goal'){if(g.cur&&!locked(g.cur))UI.P={k:'g1'}}
   else if(a==='pull')UI.P={k:'pl1'};
+  else if(a==='pskip'){if(g.cur&&locked(g.cur)){g.cur.events.push({t:'pull',p:'unk',out:false,x:1});toast('Pull saltato: non entra nelle statistiche')}}   
+  else if(a==='gtcap'||a==='ghcap'){const c0=g.cap,h0=g.hc,k0=g.cap0;(a==='gtcap'?capSet:halfSet)(g,v);if(v==='t')toast(a==='gtcap'?'Time cap: si gioca a '+g.cap:'Half a '+g.hc,{label:'Annulla',undo:()=>{g.cap=c0;[['hc',h0],['cap0',k0]].forEach(([k,x])=>{if(x==null)delete g[k];else g[k]=x});return 'Obiettivo di prima: a '+g.cap}})}
   else if(a==='inj')UI.P={k:'in1'};
   else if(a==='def'){if(g.cur&&!locked(g.cur)&&!poss(g.cur))UI.P={k:'d1'}}
   else if(a==='them'){if(g.cur&&!locked(g.cur)&&!poss(g.cur)){g.cur.events.push({t:'them'});endCheck(g)}}
-  else if(a==='undo'){const m=undoLabel(g);undo(g);if(m)toast(m)}
+  else if(a==='undo')undoTap(g)
   else if(a==='close')UI.P=null;
   else if(a==='help')UI.P={k:'help'};
   else if(a==='pick')pick(g,v);
+  else if(a==='fill'||a==='flv'||a==='fln')fillAct(a,v,g);
   else if(a==='popt'){const q=String(v).split(':');if(UI.P&&['dk','ak','po','tk','tw'].includes(q[0])){UI.P[q[0]]=q[0]==='tw'&&UI.P.tw===q[1]?'':q[1];delete UI.P.hint}}   
   else if(a==='mk')UI.P={k:'mk',i:+b.dataset.i,s:v};
-  else if(a==='tmo'){if(tmoCan(g,v,g.points.length)&&tmoOk(g,v))g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length)})}
-  else if(a==='tmundo')g.tos.pop();
-  else if(a==='endg'){if(!g.tend&&score(g)[0]!==score(g)[1])UI.CFM=mkCfm('endg',g.id)}
+  else if(a==='tmo'){const w=tmoWhy(g,v,g.points.length);g.tos.push({team:v,pt:g.points.length,h:tmoH(g,g.points.length),e:g.cur?g.cur.events.length:-1});tmcStart(g,v);if(w)toast('Timeout registrato lo stesso. '+w,{undo:()=>{const i=lastTmo(g);if(i<0)return 'Usa «togli ultimo»';g.tos.splice(i,1);tmcStop();return 'Timeout tolto'}})}   
+  else if(a==='tmundo'){g.tos.pop();tmcStop()}
+  else if(a==='tmcx'||a==='tmcd')tmcAct(a,v);
+  else if(a==='endg'){if(!g.tend&&!endWhy(g))UI.CFM=mkCfm('endg',g.id)}
   else if(a.charAt(0)==='a'&&a.charAt(1)==='v'&&a.charAt(2)==='_')trkAct(a,v,b,ev,g);
   else if(a==='copy'){UI.cpy=textExport(g);const no=()=>toast('Copia automatica non riuscita: tieni premuto sul testo qui sotto per copiarlo',{err:1});try{navigator.clipboard.writeText(UI.cpy).then(()=>toast('Testo copiato ✓'),no)}catch(e){no()}}
  }
  act2(b);
+ if(g&&!g.tend&&S.gid===g.id&&UI.ED===null&&g.points.length>+st0.split('|')[1])pointToast(g);
+ if(a==='pick'&&g&&g.cur&&UI.ED===null&&!UI.P&&g.cur.events.length>nev&&toOpen(last(g.cur)))typeToast(g);
  trkAfter(g,tsn);
  save();
  if((UI.NAV==='push'||UI.NAV==='pop')&&document.startViewTransition&&!window.__noVT&&!RM()&&!document.querySelector('#app .modal')){const dir=UI.NAV,de=document.documentElement;UI.NAV='vt';de.classList.add('vt-'+dir);UI.LOCKT=performance.now()+420;
-  try{const vt=document.startViewTransition(()=>{render()});vt.finished.finally(()=>de.classList.remove('vt-'+dir))}catch(e){de.classList.remove('vt-'+dir);render()}return}
+  try{const vt=document.startViewTransition(()=>{render()});vt.ready.catch(()=>{});vt.finished.finally(()=>de.classList.remove('vt-'+dir))}catch(e){de.classList.remove('vt-'+dir);render()}return}
  render();
- if(skey()!==k0)UI.LOCKT=performance.now()+260;
+ {const f1=fxN(g);if(skey()!==k0||((a==='to'||a==='tmo')&&fx0&&f1&&(f1.e>fx0.e||f1.t>fx0.t)))UI.LOCKT=performance.now()+260}   
  fxAfter(fx0);
  {const g1=S.gid?G():null;if(g&&g1===g&&S.tab==='game'&&UI.ED===null&&!UI.PLY&&!UI.P&&(st0!==(g.cur?1:0)+'|'+g.points.length||scrt==='reopen'||(scrt==='endg'&&g.tend))&&window.scrollY>4)window.scrollTo({top:0,behavior:RM()?'auto':'smooth'})}
 });
-setInterval(()=>{const pn=document.getElementById('pint');if(pn&&!S.gid){const L=livG();if(L[0]&&L[0].t0)pn.textContent=fmt(Date.now()-L[0].t0)}const g=S.gid&&G();if(!g||g.tend)return;const a=document.getElementById('gt'),b=document.getElementById('pt');if(a&&g.t0)a.textContent=fmt(Date.now()-g.t0);if(b&&g.cur)b.textContent=fmt(Date.now()-g.cur.t0)},1000);
+if(!SYS.NATIVE)setInterval(()=>{const pn=document.getElementById('pint');if(pn&&!S.gid){const L=livG();if(L[0]&&L[0].t0)pn.textContent=fmt(Date.now()-L[0].t0)}const g=S.gid&&G();if(!g||g.tend)return;tmcTick(g);const a=document.getElementById('gt'),b=document.getElementById('pt');if(a&&g.t0)a.textContent=fmt(Date.now()-g.t0);if(b&&g.cur)b.textContent=fmt(Date.now()-g.cur.t0)},1000);
 }

@@ -14,6 +14,7 @@ export function windNorm(w){if(!windOk(w))return null;const o={s:Math.round(w.s)
 function normG(g){if(!g||typeof g!=='object'||!g.id)return null;
  g.roster=Array.isArray(g.roster)?g.roster.filter(p=>p&&p.id):[];g.points=(Array.isArray(g.points)?g.points:[]).filter(p=>p&&typeof p==='object').map(normP);
  g.cur=g.cur&&typeof g.cur==='object'?normP(g.cur):null;g.tos=Array.isArray(g.tos)?g.tos.filter(x=>x&&(x.team==='us'||x.team==='them')&&typeof x.pt==='number'):[];
+ if(!g.cur)g.tos.forEach(x=>{if(x.pt>=g.points.length&&x.e>=0)x.e=-1});   
  g.sel=Array.isArray(g.sel)?g.sel.filter(id=>g.roster.some(p=>p.id===id)):[];if(g.tmax==null||isNaN(+g.tmax))g.tmax=2;if(!g.name)g.name='Partita';
  if(g.half!=null&&(typeof g.half!=='number'||g.half<1))g.half=null;
  if(g.wind!=null){const w=windNorm(g.wind);if(w)g.wind=w;else delete g.wind}return trkNormG(g)}
@@ -22,6 +23,7 @@ export const pimg=p=>p&&typeof p.img==='string'&&IMG_OK.test(p.img)?p.img:null;
 export function normS(){['roster','games','events','teams'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
  S.roster=S.roster.filter(p=>p&&p.id);S.roster.forEach(p=>{if(p.img!=null&&!pimg(p))delete p.img});S.games=S.games.map(normG).filter(Boolean);S.events=S.events.filter(e=>e&&e.id);
  S.teams=S.teams.filter(t=>t&&t.id).map(t=>{t.mem=Array.isArray(t.mem)?t.mem:[];t.nums=t.nums&&typeof t.nums==='object'?t.nums:{};t.ov=t.ov&&typeof t.ov==='object'&&!Array.isArray(t.ov)?t.ov:{};return t});
+ if(S.lines!=null)S.lines=(Array.isArray(S.lines)?S.lines:[]).filter(l=>l&&l.id&&typeof l.name==='string'&&Array.isArray(l.ids)).slice(0,20);
  if(!Array.isArray(S.exc))S.exc=[];if(!Array.isArray(S.dels))S.dels=[];if(!['home','all','team','set','game','stats'].includes(S.tab))S.tab='home'}
 export const TM=id=>id?S.teams.find(t=>t.id===id)||null:null;
 export const dupNums=(L,f)=>{const m={};L.forEach(p=>{const v=f(p);if(v==null||v==='')return;(m[+v]=m[+v]||[]).push(p)});return Object.keys(m).filter(k=>m[k].length>1).map(k=>[k,m[k]])};

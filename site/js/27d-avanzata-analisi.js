@@ -97,8 +97,8 @@ export function trkPlay(g, pi) {
 }
 
 export const TRK_CM = [
-  ['g', 'Goal per meta', 'per', 'La'], ['a', 'Assist per meta', 'per', 'La'], ['df', 'Difese per meta', 'per', 'La'], ['to', 'Turnover per meta', 'per', 'La'],
-  ['tc', 'Tocchi per meta', 'per', 'Av'], ['sa', 'Assist secondari per meta', 'per', 'Av'], ['cmp', 'Lanci completati', 'pct', 'Av'], ['ric', 'Presa (ricezioni su ricezioni + drop)', 'pct', 'Av'], ['adv', 'Avanzamento medio dei lanci completati (m)', 'avg', 'Av']
+  ['g', 'Goal ogni 10 mete', 'per', 'La'], ['a', 'Assist ogni 10 mete', 'per', 'La'], ['df', 'Difese ogni 10 mete', 'per', 'La'], ['to', 'Turnover ogni 10 mete', 'per', 'La'],
+  ['tc', 'Tocchi ogni 10 mete', 'per', 'Av'], ['sa', 'Assist secondari ogni 10 mete', 'per', 'Av'], ['cmp', 'Lanci completati', 'pct', 'Av'], ['ric', 'Presa (ricezioni su lanci diretti a lui)', 'pct', 'Av'], ['adv', 'Avanzamento medio di un lancio completato', 'avg', 'Av']
 ];
 export function trkCmp(rows, P, ids) {
   const by = {}; rows.forEach(r => { by[r.id] = r; });

@@ -1,8 +1,7 @@
 import {UI} from './00a-stato.js';
-import {OPEN} from './26-filtri.js';
 import {dec, esc} from './01-util.js';
-import {fmt, nm} from './05-helper-partita.js';
-import {CHD} from './30-icone-navigazione.js';
+import {fmt, nm, nPl} from './05-helper-partita.js';
+import {bars, LOW, tile, tiles} from './12a-componenti-dati.js';
 import {trkAvg, trkBands, trkPct, trkStatAll, TRK_BKMIN} from './27b-avanzata-statistiche.js';
 import {anMapsHtml} from './27e-avanzata-vista-analisi.js';
 
@@ -10,31 +9,30 @@ const vPc = (a, b) => { const v = trkPct(a, b); return v == null ? '–' : Math.
 const vAv = (s, n, d) => { const v = trkAvg(s, n); return v == null ? '–' : dec(v, d); };
 const vM1 = (s, n) => n > 0 ? vAv(s, n, 1) + ' m' : '–';
 export const vMt = s => (Math.round(s) < 0 ? '\u2212' : '') + Math.abs(Math.round(s));
-const vTr = (l, v, n) => `<tr><td>${l}</td><td><b>${v}</b></td><td class="mu">${n}</td></tr>`;
-const vTile = (l, v, n) => `<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div><div class="ks">${n}</div></div>`;   
 const VTY = [['bh', 'Backhand', ['bh']], ['fh', 'Forehand', ['fh']], ['ot', 'Altri <small>(hammer, scoober, blade, altro)</small>', ['ha', 'sc', 'bl', 'ot']]];
-const vBk = b => b.b == null ? 'Da ' + b.a + ' in su' : b.a === b.b ? b.a : b.a === 0 ? 'Fino a ' + b.b : b.a + '–' + b.b;   
+const vBk = b => b.b == null ? b.a + ' o più passaggi' : b.a === b.b ? nPl(b.a, 'passaggio', 'passaggi') : b.a === 0 ? 'Fino a ' + nPl(b.b, 'passaggio', 'passaggi') : b.a + '–' + b.b + ' passaggi';   
 
 export function trkTeamHtml(T) {
-  const c = T.cov, tp = T.tp, pc = (a, b) => b > 0 ? a + ' su ' + b : 'nessun dato';
-  const T1 = [
-    ['Lanci completati', vPc(T.lc, T.lt), pc(T.lc, T.lt)],
-    ['Tocchi', T.tc, 'ricezioni + riprese'],
-    ['Passaggi per possesso', vAv(tp.pass, tp.n, 1), pc(tp.pass, tp.n).replace(' su ', ' passaggi in ') + (tp.n ? ' possessi' : '')],
-    ['Avanzamento medio dei lanci completati <small>(metri guadagnati verso la meta)</small>', vM1(T.cf, T.cn), T.cn + ' completati con posizione su ' + T.lc],
-    ['Avanzamento totale <small>(metri guadagnati verso la meta con i lanci completati)</small>', T.cn ? vMt(T.cf) + ' m' : '–', T.cn + ' lanci completati con posizione su ' + T.lc],
-    ['Huck completati', vPc(T.hc, T.hn), pc(T.hc, T.hn) + ' · huck assist ' + T.ha],
-    ['Assist secondari <small>(il passaggio prima dell\'assist)</small>', T.ga ? T.sa : '–', T.ga ? 'su ' + T.ga + ' goal con assist registrati' : ''],
-    ['Durata media dei nostri possessi', tp.durN ? fmt(tp.dur / tp.durN * 1000) : '–', tp.durN + ' possessi con i tempi su ' + tp.n],
-    ['Durata media dei possessi avversari', T.op.durN ? fmt(T.op.dur / T.op.durN * 1000) : '–', T.op.durN + ' possessi con i tempi su ' + T.op.n]
+  const c = T.cov, tp = T.tp, su = (a, b) => b > 0 ? a + ' su ' + b : 'nessun dato', dr = o => o.durN ? fmt(o.dur / o.durN * 1000) : '–';
+  const top = [
+    ['Lanci completati', vPc(T.lc, T.lt), su(T.lc, T.lt)],
+    ['Passaggi per possesso', vAv(tp.pass, tp.n, 1), tp.n ? tp.pass + ' in ' + nPl(tp.n, 'possesso', 'possessi') : 'nessun dato'],
+    ['Avanzamento medio di un lancio', vM1(T.cf, T.cn), 'verso la meta · ' + nPl(T.cn, 'lancio', 'lanci')],
+    ['Huck completati', vPc(T.hc, T.hn), su(T.hc, T.hn) + (T.ha ? ' · ' + T.ha + ' assist' : '')]
+  ], more = [
+    ['Tocchi', T.tc, 'ricezioni + riprese del disco'],
+    ['Avanzamento totale', T.cn ? vMt(T.cf) + ' m' : '–', T.cn + ' lanci completati con posizione su ' + T.lc],
+    ['Assist secondari', T.ga ? T.sa : '–', 'il passaggio prima dell’assist' + (T.ga ? ', su ' + T.ga + ' goal' : '')],
+    ['Durata media dei nostri possessi', dr(tp), tp.durN + ' con i tempi su ' + tp.n],
+    ['Durata media dei possessi avversari', dr(T.op), T.op.durN + ' con i tempi su ' + T.op.n]
   ];
-  const t1 = T1.filter(x => x[1] !== '–').map(x => vTile(...x)).join(''), manca = T1.filter(x => x[1] === '–').map(x => x[0].replace(/<small>[\s\S]*?<\/small>/g, '').trim().toLowerCase());
-  const bk = trkBands(tp.ps), t3 = bk.map(b => vTr(vBk(b) + ' passaggi', vPc(b.g, b.n), pc(b.g, b.n))).join('');
-  const yk = VTY.map(([, l, ks]) => ({l, n: ks.reduce((a, y) => a + (T.ty[y] ? T.ty[y].n : 0), 0), c: ks.reduce((a, y) => a + (T.ty[y] ? T.ty[y].c : 0), 0)})).filter(y => y.n), yn = yk.reduce((a, y) => a + y.n, 0), t4 = yk.map(y => vTr(y.l, vPc(y.c, y.n), pc(y.c, y.n) + ' lanci')).join('');
-  const cov = `Passaggi registrati in <b>${c.pk}</b> mete su ${c.pt} · <b>${c.tr}</b> possessi su ${c.poss}${c.gm > 1 ? ' · ' + c.gk + ' partite su ' + c.gm : ''}`;
-  return `<div class="card avst"><div class="mu mb6">${cov}</div>${t1 ? `<div class="kts">${t1}</div>` : ''}${manca.length ? `<div class="mu fs13${t1 ? ' mt8' : ''}">Senza dati per ora: ${manca.join(', ')}.</div>` : ''}</div>
-  <div class="card avst"><b>Goal in base ai passaggi del possesso</b>${bk.length ? `<div class="mu fs12 mb6">Fasce adattate ai tuoi possessi (circa un quarto ciascuna, su ${tp.ps.length} possessi da ${bk[0].a} a ${tp.ps.reduce((m, x) => Math.max(m, x[0]), 0)} passaggi). Sono frequenze osservate, non previsioni.</div><div class="wrap"><table class="cmp"><tr><th></th><th>A goal</th><th>Su quanti</th></tr>${t3}</table></div>` : `<div class="mu fs12">Per le fasce servono almeno ${TRK_BKMIN} possessi chiusi con un numero di passaggi diverso (ora: ${tp.ps.length}).</div>`}</div>${yk.length ? `
-  <div class="card avst"><b>Tipo di lancio</b><div class="mu fs12 mb6">Solo i lanci con il tipo indicato (${yn} su ${T.lt}).</div><div class="wrap"><table class="cmp"><tr><th></th><th>Compl.</th><th>Su quanti</th></tr>${t4}</table></div></div>` : ''}`;
+  const has = x => x[1] !== '–', tl = top.filter(has).map(x => tile(...x)).join(''), rw = more.filter(has).map(([l, v, n]) => `<div class="pcr pci"><span class="pcl">${l} <small class="mu">${n}</small></span><b>${v}</b></div>`).join(''), manca = top.concat(more).filter(x => !has(x)).map(x => x[0].toLowerCase());
+  const bk = trkBands(tp.ps), t3 = bars(bk.map(b => ({l: vBk(b), v: vPc(b.g, b.n), s: su(b.g, b.n), f: b.n ? b.g / b.n : 0, k: b.n < LOW ? 'n' : 'g'})));
+  const yk = VTY.map(([, l, ks]) => ({l, n: ks.reduce((a, y) => a + (T.ty[y] ? T.ty[y].n : 0), 0), c: ks.reduce((a, y) => a + (T.ty[y] ? T.ty[y].c : 0), 0)})).filter(y => y.n), yn = yk.reduce((a, y) => a + y.n, 0);
+  const cov = `Passaggi registrati in <b>${c.pk}</b> ${c.pk === 1 ? 'meta' : 'mete'} su ${c.pt} · <b>${c.tr}</b> ${c.tr === 1 ? 'possesso' : 'possessi'} su ${c.poss}${c.gm > 1 ? ' · ' + c.gk + ' partite su ' + c.gm : ''}`;
+  return `<div class="card avst"><div class="mu mb6">${cov}</div>${tl ? tiles(tl) : ''}${manca.length ? `<div class="mu fs12 mt8">Senza dati per ora: ${manca.join(', ')}.</div>` : ''}</div>
+  <div class="card avst"><b>Possessi finiti in goal, per numero di passaggi</b>${bk.length ? `<div class="mt8">${t3}</div><div class="mu fs12 mt8">Le fasce dividono i tuoi ${tp.ps.length} possessi in gruppi simili. In grigio quelle con meno di ${LOW} possessi. Sono frequenze osservate, non previsioni.</div>` : `<div class="mu fs12 mt4">Servono almeno ${TRK_BKMIN} possessi chiusi con un numero di passaggi diverso (ora: ${tp.ps.length}).</div>`}</div>${yk.length ? `
+  <div class="card avst"><b>Lanci completati, per tipo</b><div class="mt8">${bars(yk.map(y => ({l: y.l, v: vPc(y.c, y.n), s: su(y.c, y.n), f: y.c / y.n})))}</div><div class="mu fs12 mt8">Tipo indicato in ${yn} lanci su ${T.lt}.</div></div>` : ''}${rw ? `<div class="card pcc avst">${rw}</div>` : ''}`;
 }
 
 const rat = (a, b) => b > 0 ? a / b : null;
@@ -49,8 +47,8 @@ const PCOL = [
   ['mtl', 'm lanci', x => x.cn ? x.cf : null, x => x.cn ? vMt(x.cf) : '–'], ['mtr', 'm ric.', x => x.rn ? x.rf : null, x => x.rn ? vMt(x.rf) : '–'],
   ['mtt', 'm tot.', x => x.cn || x.rn ? x.cf + x.rf : null, x => x.cn || x.rn ? vMt(x.cf + x.rf) : '–']
 ];
-export function trkPlayersHtml(P) {
-  const S0 = UI.SORTP || { k: null, d: -1 }, col = PCOL.find(c => c[0] === S0.k);
+export function trkPlayersHtml(P, keys) {
+  const S0 = UI.SORTP || { k: null, d: -1 }, col = PCOL.find(c => c[0] === S0.k), C = PCOL.filter(c => !keys || c[0] === 'name' || keys.includes(c[0]));
   let rows = Object.keys(P).map(id => Object.assign({ id }, P[id])).filter(x => x.mp > 0 || x.lt > 0 || x.rc > 0 || x.pk > 0);
   if (!rows.length) return '';
   if (!col) rows.sort((a, b) => b.tc - a.tc || b.lt - a.lt);
@@ -59,22 +57,16 @@ export function trkPlayersHtml(P) {
     if (u == null || w == null) return u == null && w == null ? 0 : u == null ? 1 : -1;   
     return (typeof u === 'string' ? u.localeCompare(w) : u - w) * S0.d;
   });
-  const th = PCOL.map(c => `<th class='thc${S0.k === c[0] ? ' sorted' : ''}'${S0.k === c[0] ? ` aria-sort='${S0.d > 0 ? 'ascending' : 'descending'}'` : ''}><button class='stx tdb' data-a='sort' data-v='p:${c[0]}'${PCOLN[c[0]] ? ` title='${PCOLN[c[0]]}' aria-label='${c[1]}: ${PCOLN[c[0]]}'` : ''}>${c[1]}${S0.k === c[0] ? (S0.d > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('');
-  const tr = x => '<tr>' + PCOL.map((c, i) => { const v = c[3](x); return i ? `<td${S0.k === c[0] ? " class='sorted'" : ''}>${v}</td>` : v; }).join('') + '</tr>';
-  return `<div class='card wrap pw' style='padding:6px 10px'><table class='ptab'><tr>${th}</tr>${rows.map(tr).join('')}</table></div>`;
+  const th = C.map(c => `<th class='thc${S0.k === c[0] ? ' sorted' : ''}'${S0.k === c[0] ? ` aria-sort='${S0.d > 0 ? 'ascending' : 'descending'}'` : ''}><button class='stx tdb' data-a='sort' data-v='p:${c[0]}'${PCOLN[c[0]] ? ` title='${PCOLN[c[0]]}' aria-label='${c[1]}: ${PCOLN[c[0]]}'` : ''}>${c[1]}${S0.k === c[0] ? (S0.d > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('');
+  const tr = x => '<tr>' + C.map((c, i) => { const v = c[3](x); return i ? `<td${S0.k === c[0] ? " class='sorted'" : ''}>${v}</td>` : v; }).join('') + '</tr>';
+  return `<div class='card wrap pw${keys ? ' fit' : ''}' style='padding:6px 10px'><table class='ptab'><tr>${th}</tr>${rows.map(tr).join('')}</table></div>`;
 }
 
-const LEGP = 'Mete reg. = mete con passaggi registrati in cui era in campo · Tocchi = ricezioni + riprese del disco · Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è ~14 %) · Lanci = completati/tentati (il passaggio dell\'assist conta) · Compl. = completati / tentati · Ric. = ricezioni · Drop = lanci diretti a lui non presi · Presa = ricezioni / (ricezioni + drop) · Ass.2 = assist secondari: il passaggio completato subito prima dell\'assist (lo lancia lui, lo prende chi poi fa l\'assist) · Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta) · Avanz. = avanzamento medio dei soli lanci completati con posizione: i metri guadagnati verso la end zone che attacchiamo (un lancio laterale vale 0, uno indietro è negativo) · m lanci = avanzamento TOTALE dei suoi lanci completati, m ric. = avanzamento totale delle sue ricezioni (i metri guadagnati dal disco quando lo prende), m tot. = la somma, l\'equivalente delle «yards» (solo lanci con posizione). Tocca il titolo di una colonna per riordinare. «–» = nessun dato. Formule complete: docs/STATISTICHE-AVANZATE.md';
-
-export function trkPlayersSection(b) {
-  const R = trkStatAll(b.gm || [b]);
-  if (!R.T.cov.tr) return '';
-  const k = 'legp', tab = trkPlayersHtml(R.P);
-  return `<h2 class="advh" id="advtop">🎯 Avanzate · passaggi per giocatore</h2>${tab}${tab ? `<div class='lgr'><button class='lgb' data-a='open' data-v='${k}' aria-expanded="${!!OPEN[k]}">ⓘ Legenda${CHD}</button></div>${OPEN[k] ? `<div class='legend mu'>${LEGP}</div>` : ''}` : ''}`;
-}
+const LEGP = { mp: 'Mete reg. = mete con passaggi registrati in cui era in campo', tc: 'Tocchi = ricezioni + riprese del disco', uso: 'Uso = tocchi / tocchi della squadra in quelle mete (con 7 in campo la media è circa 14%)', lt: 'Lanci = completati/tentati (il passaggio dell\'assist conta)', cmp: 'Compl. = completati / tentati', rc: 'Ric. = ricezioni', rd: 'Drop = lanci diretti a lui non presi', pre: 'Presa = ricezioni / (ricezioni + drop)', sa: 'Ass.2 = assist secondari, il passaggio completato subito prima dell\'assist', hn: 'Huck = completati/tentati (lancio che guadagna almeno la soglia verso la meta)', adv: 'Avanz. = metri guadagnati in media da un lancio completato (un lancio laterale vale 0, uno indietro è negativo)', mtl: 'm lanci / m ric. = metri guadagnati in tutto lanciando / ricevendo (solo lanci con posizione)', mtt: 'm tot. = la somma, l\'equivalente delle «yards»' };
+export const trkLegend = keys => Object.keys(LEGP).filter(k => keys.includes(k)).map(k => LEGP[k]).join(' · ') + '. «–» = nessun dato.';
 
 export function trkStatsHtml(b) {
   const R = trkStatAll(b.gm || [b]);
   if (!R.T.cov.tr) return '';
-  return `<h2 class="advh">🎯 Passaggi di squadra</h2>${trkTeamHtml(R.T)}${anMapsHtml(b)}`;
+  return trkTeamHtml(R.T) + anMapsHtml(b);
 }

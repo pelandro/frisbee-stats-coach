@@ -1,6 +1,7 @@
-import {esc, offA} from './01-util.js';
-import {locked, nm} from './05-helper-partita.js';
-import {trkHold, trkPend} from './05a-avanzata-stato.js';
+import {fmtRow} from './01a-formati.js';
+import {esc, offA, stepRow} from './01-util.js';
+import {byNum, locked, nm} from './05-helper-partita.js';
+import {HUCK_LIM, trkFldIsStd, trkHold, trkPend} from './05a-avanzata-stato.js';
 import {TRK_MAX, TRK_TIPI, TRK_YL, trkFld, trkHuckM, trkMode, trkScr, trkThrows, trkZona} from './27a-avanzata-modello.js';
 
 const n1 = v => String(Math.round(v * 10) / 10);
@@ -45,7 +46,7 @@ export function trkCard(g) {
   const c = g.cur, T = trkPend(g), k = trkHold(g), lock = locked(c);
   const ok = k.us && k.tr;
   const st = lock ? 'Pull da fare: tocca il campo dove arriva (facoltativo), poi «Registra pull»'
-    : !k.us ? 'Disco avversario: se lo recuperate, tocca il campo dove succede (facoltativo), poi «Difesa» o «Turnover»'
+    : !k.us ? 'Disco avversario: se lo recuperate, tocca il campo dove succede (facoltativo), poi «Difesa» o «Loro errore»'
     : !k.tr ? 'Possesso già iniziato prima di passare alla registrazione avanzata: i passaggi di questo possesso non si registrano. Dal prossimo sì.'
     : ok && !T.ch && T.x && trkZona(g, T.x[0]) === 'att' ? '🎯 End zone avversaria: tocca chi ha segnato'
     : ok && T.ch ? '✎ Tocca chi ha il disco adesso. Se hai perso dei passaggi, restano non registrati: non vengono inventati'
@@ -56,7 +57,7 @@ export function trkCard(g) {
     : 'Chi ha il disco? Tocca il punto sul campo (facoltativo) e il giocatore';
   const hold = ok && k.h, wH = 'Ha già il disco';
   const yr = g.ty === 1 && ok ? `<div class="chips avy" role="group" aria-label="Tipo di lancio (facoltativo)">${TRK_TIPI.map(t => `<button class="chip ${T.y === t ? 'on' : 'alt'}" data-a="av_y" data-v="${t}" aria-pressed="${T.y === t}">${TRK_YL[t]}</button>`).join('')}</div>` : '';
-  const pl = ok ? `<div class="avp">${c.field.map(id => `<button data-a="av_p" data-v="${id}"${hold && id === k.h ? offA(wH, 'on') : ''}>${hold && id === k.h ? '🥏 ' : ''}${esc(nm(id))}</button>`).join('')}${hold ? '<button data-a="av_p" data-v="unk" class="alt">Non ricordo</button>' : ''}</div>` : '';
+  const pl = ok ? `<div class="avp">${byNum(c.field).map(id => `<button data-a="av_p" data-v="${id}"${hold && id === k.h ? offA(wH, 'on') : ''}>${hold && id === k.h ? '🥏 ' : ''}${esc(nm(id))}</button>`).join('')}${hold ? '<button data-a="av_p" data-v="unk" class="alt">Non ricordo</button>' : ''}</div>` : '';
   const vert = T.o === 'u' || T.o === 'd', ib = (a, ic, lb, on, sh) => `<button class="ib${on ? ' on' : ''}" data-a="${a}" title="${lb}" aria-label="${lb}"${on ? ' aria-pressed="true"' : ''}><span class="ibi">${ic}</span><span class="ibl">${sh}</span></button>`;
   const ch = `<div class="avc2" role="group" aria-label="Comandi del campo">${ok && ((!k.h && k.from) || k.man) ? ib('av_mv', '✥', 'Sposta il disco', T.mv, 'Sposta disco') : ''}${ok && k.h ? ib('av_ch', '✎', T.ch ? 'Tocca chi ha il disco' : 'Chi ha il disco?', T.ch, 'Chi ha il disco') : ''}${T.x ? ib('av_cx', '⌖', 'Togli punto', false, 'Togli punto') : ''}${ib('av_fl', '⇄', 'Cambia lato', false, 'Cambia lato')}${ib('av_vh', '⟳', vert ? 'Orizzontale' : 'Verticale', false, vert ? 'Orizzontale' : 'Verticale')}</div>`;
   return `<div class="card avc"><div class="pch"><b>🎯 Passaggi</b><span class="pill ${k.us ? 'us' : 'them'}">${lock ? '🥏 Pull' : k.us ? (k.h ? '🥏 ' + esc(nm(k.h)) : '🥏 Disco nostro') : 'Disco avversario'}</span></div><div class="mu mt4 avs">${st}</div>${trkSvg(g, c)}${yr}${pl}${ch}</div>`;
@@ -64,7 +65,8 @@ export function trkCard(g) {
 
 export function trkFldHtml(g) {
   const adv = trkMode(g) === 'a' || g.points.concat(g.cur ? [g.cur] : []).some(p => p.ra != null);
-  const f = trkFld(g), row = (l, k, v, u) => `<div class='row' style='align-items:center;margin-top:6px'><span class="fx2">${l}</span><button data-a='av_fld' data-v='${k}-' class="stb" aria-label="${l}: meno">−</button><b style='flex:none;min-width:64px;text-align:center'>${v} ${u}</b><button data-a='av_fld' data-v='${k}+' class="stb" aria-label="${l}: più">+</button></div>`;
-  if (!adv) return `<b class="lb">Campo</b>${row('Lunghezza', 'L', f.L, 'm')}${row('Larghezza', 'W', f.W, 'm')}${row('Profondità mete', 'Z', f.Z, 'm')}<div class='mu fs13 mt4'>Le misure servono alla registrazione avanzata (distanze, huck, mappe): se ti serve, ora sono già quelle del tuo campo.</div><button data-a='av_fld' data-v='R' class='mt8'>Misure standard</button>`;
-  return `<b class="lb">Campo (registrazione avanzata)</b>${row('Lunghezza', 'L', f.L, 'm')}${row('Larghezza', 'W', f.W, 'm')}${row('End zone', 'Z', f.Z, 'm')}${row('Soglia huck', 'H', trkHuckM(g), 'm')}<b class="lb">Prima meta: segniamo nella end zone</b><div class='row segc'><button data-a='av_sl' data-v='l' class='${g.sl === 'l' ? 'on' : ''}' aria-pressed='${!!(g.sl === 'l')}'>⬅ A sinistra</button><button data-a='av_sl' data-v='r' class='${g.sl === 'l' ? '' : 'on'}'>A destra ➡</button></div><b class="lb">Tipo di lancio</b><div class='row segc'><button data-a='av_ty' data-v='0' class='${g.ty === 1 ? '' : 'on'}'>Non registrarlo</button><button data-a='av_ty' data-v='1' class='${g.ty === 1 ? 'on' : ''}' aria-pressed='${!!(g.ty === 1)}'>Chiedilo a ogni lancio</button></div><div class='mu fs13 mt4'>${f.prov ? '<b>Misure del beach provvisorie</b>: non sono verificate sul regolamento, imposta quelle del tuo campo. ' : ''}Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div><button data-a='av_fld' data-v='R' class='mt8'>Misure standard</button>`;
+  const f = trkFld(g), row = (l, k) => fmtRow('av_fld', k, l, k, f[k], f.L), dims = z => row('Lunghezza', 'L') + row('Larghezza', 'W') + row(z, 'Z'),
+    std = `<button data-a='av_fld' data-v='R' class='mt8'${trkFldIsStd(g) ? ' disabled' : ''}>Misure standard</button>`;
+  if (!adv) return `<b class="lb">Campo</b>${dims('Profondità mete')}<div class='mu fs13 mt4'>Servono solo alla registrazione avanzata: distanze, huck e mappe.</div>${std}`;
+  return `<b class="lb">Campo (registrazione avanzata)</b>${dims('End zone')}${stepRow('av_fld', 'Soglia huck', trkHuckM(g) + ' m', trkHuckM(g), ...HUCK_LIM, {vp: 'H'})}<b class="lb">Prima meta: segniamo nella end zone</b><div class='row segc'><button data-a='av_sl' data-v='l' class='${g.sl === 'l' ? 'on' : ''}' aria-pressed='${!!(g.sl === 'l')}'>⬅ A sinistra</button><button data-a='av_sl' data-v='r' class='${g.sl === 'l' ? '' : 'on'}' aria-pressed='${g.sl !== 'l'}'>A destra ➡</button></div><b class="lb">Tipo di lancio</b><div class='row segc'><button data-a='av_ty' data-v='0' class='${g.ty === 1 ? '' : 'on'}' aria-pressed='${g.ty !== 1}'>Non registrarlo</button><button data-a='av_ty' data-v='1' class='${g.ty === 1 ? 'on' : ''}' aria-pressed='${!!(g.ty === 1)}'>Chiedilo a ogni lancio</button></div><div class='mu fs13 mt4'>${f.prov ? '<b>Misure del beach provvisorie</b>: non sono verificate sul regolamento, imposta quelle del tuo campo. ' : ''}Un huck è un lancio che guadagna almeno la soglia verso la meta. Le posizioni sono salvate in proporzione al campo: se cambi le misure, le distanze si ricalcolano.</div>${std}`;
 }

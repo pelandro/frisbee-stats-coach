@@ -3,7 +3,7 @@ import {trkStatMerge, trkStatG} from './27b-avanzata-statistiche.js';
 
 export const TRK_BOM = '﻿';
 export const TRK_EXP = ['sta', 'eve', 'pas', 'pos', 'jso'];
-export const TRK_EXPL = {sta: 'Statistiche per giocatore (CSV)', eve: 'Eventi (CSV)', pas: 'Passaggi con posizioni (CSV)', pos: 'Possessi (CSV)', jso: 'Dati strutturati (JSON)'};
+export const TRK_EXPL = {sta: 'Statistiche per giocatore (CSV)', eve: 'Azioni di gioco (CSV)', pas: 'Passaggi con posizioni (CSV)', pos: 'Possessi (CSV)', jso: 'Dati strutturati (JSON)'};
 export const TRK_EXPF = {sta: 'statistiche', eve: 'eventi', pas: 'passaggi', pos: 'possessi', jso: 'dati'};
 
 export function trkCell(v, o) {
@@ -45,7 +45,7 @@ export function trkRowsEve(ctx) {
       const f = e.t === 'goal' ? e.a : e.t === 'ps' ? (t ? t.f : e.f) : e.t === 'to' ? (t ? t.f : e.p) : null;
       out.push([g.name, g.id, pi + 1, p.type, ei + 1, e.q == null ? null : e.q, e.d == null ? null : e.d, eName[e.t] || e.t, who && who !== 'unk' && who !== 'team' ? ctx.name(who) : who === 'unk' ? 'non ricordo' : who === 'team' ? 'non attribuibile' : null,
         f && f !== 'unk' ? ctx.name(f) : f === 'unk' ? 'non ricordo' : null, e.t === 'to' && e.k === 'p' && t ? ctx.name(t.r) : e.t === 'ps' && e.r && e.r !== 'unk' ? ctx.name(e.r) : null,
-        e.t === 'to' ? ({l: 'errore di lancio', p: 'errore di presa', d: 'grande difesa avversaria', i: 'intercetto avversario', s: 'stall out'}[e.k] || '') : e.t === 'def' ? ({n: 'normale', t: 'in tuffo', s: 'stall out'}[e.k] || '') : e.t === 'goal' ? (e.a ? (e.k === 's' ? 'assist di sparo' : 'assist') : 'Callahan') : e.t === 'pull' ? (e.out ? 'fuori' : 'dentro') : null,
+        e.t === 'to' ? ({l: 'errore di lancio', p: 'errore di presa', d: 'grande difesa avversaria', i: 'intercetto avversario', s: 'stall out'}[e.k] || '') : e.t === 'def' ? ({n: 'normale', t: 'in tuffo', s: 'stall out'}[e.k] || '') : e.t === 'goal' ? (e.a ? (e.k === 's' ? 'assist di sparo' : 'assist') : 'Callahan') : e.t === 'pull' ? (e.x ? 'non registrato' : e.out ? 'fuori' : 'dentro') : null,
         e.y || null, t ? t.tr : null, c4 ? c[0] : null, c4 ? c[1] : null, c4 ? c[2] : c2 ? c[0] : null, c4 ? c[3] : c2 ? c[1] : null]);
     });
   }));

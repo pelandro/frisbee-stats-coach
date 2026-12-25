@@ -5,7 +5,7 @@ import {docNewer, normS, pimg, TM} from './03-stato-dati.js';
 import {score} from './06-regole-partita.js';
 import {renderKeep} from './32-render.js';
 import {lsRebuild} from './34-persistenza-cloud.js';
-import {impClean, impOkId} from './34a-backup-importa.js';
+import {impClean, impOkId, linesAdd, linesClean} from './34a-backup-importa.js';
 import {SY, syAuthed, syErr, syIn, syNextU, syOn, syOwnerSet, sySave} from './34b-sync-rete.js';
 import {syRender} from './36b-sync-pannelli.js';
 
@@ -15,7 +15,7 @@ const syIdOk=id=>/^(roster|g_[A-Za-z0-9_-]{1,64})$/.test(id);
 const syHas=()=>S.games.length>0||S.roster.length>0;
 function syLocal(){const L={};
  if(S.ru||S.roster.length||S.events.length||S.teams.length)L.roster={u:S.ru||0,del:false};
- S.games.forEach(g=>{const k=syGid(g.id);if(syIdOk(k))L[k]={u:g.u||0,del:false}});
+ S.games.forEach(g=>{const k=syGid(g.id);if(syIdOk(k)){L[k]={u:g.u||0,del:false};delete SY.del[k]}});   
  (S.dels||[]).forEach(id=>{const k=syGid(id);if(!syIdOk(k)||L[k])return;if(!SY.del[k])SY.del[k]=syNextU(0,k);L[k]={u:SY.del[k],del:true}});
  return L}
 function syPlan(L,R,K){K=K||{};const pull=[],push=[],same=[],conf=[];
@@ -27,11 +27,12 @@ function syPlan(L,R,K){K=K||{};const pull=[],push=[],same=[],conf=[];
   if(!lc&&!rc)same.push(id);else if(lc&&!rc)push.push(id);else if(!lc&&rc)pull.push(id);
   else if(l.del&&r.del)same.push(id);else conf.push(id)});
  return{pull,push,same,conf}}
+export function syForget(){const L=syLocal();Object.keys(L).forEach(id=>{if(SY.known[id]>L[id].u)delete SY.known[id]});sySave()}
 export const syPending=()=>{const L=syLocal();return Object.keys(L).filter(id=>L[id].u>(SY.known[id]||0))};
-const syFree=()=>{const c=new Set(SY.conf.map(x=>x.id));return syPending().filter(id=>!c.has(id))};
+export const syFree=()=>{const c=new Set(SY.conf.map(x=>x.id));return syPending().filter(id=>!c.has(id))};
 function syDoc(id){const L=syLocal()[id];if(!L)return null;
  if(L.del)return{id,u:L.u,deleted:true};
- if(id==='roster')return{id,u:L.u,data:{list:S.roster,ev:S.events,tm:S.teams,u:L.u,sch:SCHEMA}};   
+ if(id==='roster')return{id,u:L.u,data:Object.assign({list:S.roster,ev:S.events,tm:S.teams,u:L.u,sch:SCHEMA},S.lines?{ln:S.lines}:{})};   
  const g=S.games.find(x=>syGid(x.id)===id);return g?{id,u:L.u,data:Object.assign({},g,{sch:SCHEMA})}:null}
 
 async function syList(){const out={};
@@ -51,7 +52,9 @@ async function syFetch(ids){const out=[];
 function syKeepPhotos(list,old){let k=0;const by={};(old||[]).forEach(p=>{if(p&&p.id&&pimg(p))by[p.id]=p.img});
  list.forEach(p=>{if(p&&!Object.prototype.hasOwnProperty.call(p,'img')&&by[p.id]){p.img=by[p.id];k++}});return k}
 function syCleanRoster(d){const st={fields:0},cl=a=>(Array.isArray(a)?a:[]).map(v=>impClean(v,'',0,st));
- return{list:cl(d&&d.list).filter(impOkId),ev:cl(d&&d.ev).filter(impOkId),tm:cl(d&&d.tm).filter(t=>impOkId(t)&&Array.isArray(t.mem))}}
+ const o={list:cl(d&&d.list).filter(impOkId),ev:cl(d&&d.ev).filter(impOkId),tm:cl(d&&d.tm).filter(t=>impOkId(t)&&Array.isArray(t.mem))};
+ if(d&&Array.isArray(d.ln))o.ln=linesClean(d.ln);   
+ return o}
 function syCleanGame(d,id){const g=impClean(d,'',0,{fields:0});if(g)delete g.sch;return impOkId(g)&&syGid(g.id)===id&&Array.isArray(g.points)&&Array.isArray(g.roster)?g:null}
 async function syBackupFirst(why){if(!syHas())return;
  if(ARCH.ok)try{await Promise.race([archSnapshot('prima-sync',why,JSON.stringify(S)),new Promise(r=>setTimeout(r,2500))])}catch(e){}
@@ -63,28 +66,31 @@ async function syApply(rows,force){if(!rows.length)return 0;
  rows.forEach(r=>{
   if(!r.deleted&&docNewer(r.data)){SY.newer[r.id]=+r.u;return}   
   const lu=r.id==='roster'?S.ru||0:(S.games.find(x=>syGid(x.id)===r.id)||{u:SY.del[r.id]||0}).u||0;
-  if(!force&&lu>r.u)return;   
-  if(r.id==='roster'){if(r.deleted||!r.data)return;const d=syCleanRoster(r.data);if(syKeepPhotos(d.list,S.roster))photosKept=true;S.roster=d.list;S.events=d.ev;S.teams=d.tm;S.ru=r.u;SY.known.roster=r.u;n++;return}
+  if(!force&&(lu>r.u||(SY.known[r.id]!=null&&lu>SY.known[r.id])))return;   
+  if(r.id==='roster'){if(r.deleted||!r.data)return;const d=syCleanRoster(r.data);if(syKeepPhotos(d.list,S.roster))photosKept=true;S.roster=d.list;S.events=d.ev;S.teams=d.tm;if(d.ln)S.lines=d.ln;S.ru=r.u;SY.known.roster=r.u;n++;return}
   const gid=r.id.slice(2),i=S.games.findIndex(g=>g.id===gid);
-  if(r.deleted){if(i>=0){S.games.splice(i,1);if(S.gid===gid){S.gid=null;S.tab='home'}}
+  if(r.deleted){if(i>=0){S.games.splice(i,1);if(S.gid===gid){S.gid=null;S.tab='home';UI.P=null;UI.ED=null;SY.redraw=true}}
    if(!(S.dels||[]).includes(gid))(S.dels=S.dels||[]).push(gid);SY.del[r.id]=r.u;SY.known[r.id]=r.u;gamesTouched=true;n++;return}
   const g=syCleanGame(r.data,r.id);if(!g)return;g.u=r.u;
-  if(i>=0)S.games[i]=g;else S.games.push(g);S.dels=(S.dels||[]).filter(x=>x!==gid);delete SY.del[r.id];SY.known[r.id]=r.u;gamesTouched=true;n++});
+  if(i>=0)S.games[i]=g;else S.games.push(g);if(S.gid===gid){SY.redraw=true;UI.P=null;UI.ED=null}   
+  S.dels=(S.dels||[]).filter(x=>x!==gid);delete SY.del[r.id];SY.known[r.id]=r.u;gamesTouched=true;n++});
  if(gamesTouched)S.games.sort((a,b)=>syTs(b)-syTs(a));
  normS();if(S.tm&&!TM(S.tm))S.tm=null;if(S.tf&&!TM(S.tf))S.tf=null;if(S.evId&&!S.events.some(e=>e.id===S.evId))S.evId=null;
  lsRebuild();if(photosKept)S.ru=syNextU(S.ru,'roster');   
  persistLocal();archSched();return n}
 
+function syOwn(R){Object.keys(SY.sent).forEach(id=>{if(R[id]&&R[id].u===SY.sent[id]){SY.known[id]=R[id].u;delete SY.sent[id]}})}
 async function syPush(ids,checked){let conflict=false;
- if(!checked&&ids.length){const V=await syVers(ids);
+ if(!checked&&ids.length){const V=await syVers(ids);syOwn(V);
   ids=ids.filter(id=>{const r=V[id];if(!r||r.u===(SY.known[id]||0))return true;conflict=true;return false})}
  const docs=ids.map(syDoc).filter(Boolean).map(d=>Object.assign(d,{base:SY.known[d.id]||0}));
  for(let i=0,chunk=[],size=0;i<=docs.length;i++){
   const d=docs[i],len=d?JSON.stringify(d).length:0;
   if(chunk.length&&(!d||chunk.length>=20||size+len>1500000)){
+   chunk.forEach(c=>{SY.sent[c.id]=c.u});sySave();   
    const res=await syAuthed('POST','/rest/v1/rpc/put_docs',{p_docs:chunk});
    if(!Array.isArray(res))throw syErr(0,{msg:'risposta inattesa'});
-   res.forEach(x=>{if(!x||typeof x.id!=='string')return;const mine=chunk.find(c=>c.id===x.id);
+   res.forEach(x=>{if(!x||typeof x.id!=='string')return;const mine=chunk.find(c=>c.id===x.id);delete SY.sent[x.id];
     if(mine&&(x.ok===true||+x.u===mine.u))SY.known[x.id]=mine.u;     
     else if(mine)conflict=true});   
    chunk=[];size=0}
@@ -117,7 +123,7 @@ async function syConflicts(ids,R){const out=[],need=[];
  return out}
 export const syConfName=c=>(c.l.info&&c.l.info.name)||(c.r.info&&c.r.info.name)||'Partita';
 const syUnion=d=>{d.list.forEach(p=>{if(!S.roster.some(x=>x.id===p.id))S.roster.push(p)});d.ev.forEach(e=>{if(!S.events.some(x=>x.id===e.id))S.events.push(e)});
- d.tm.forEach(t=>{if(!S.teams.some(x=>x.id===t.id))S.teams.push(Object.assign({nums:{}},t))});normS()};
+ d.tm.forEach(t=>{if(!S.teams.some(x=>x.id===t.id))S.teams.push(Object.assign({nums:{}},t))});linesAdd(d.ln);normS()};
 export async function syResolve(id,choice){
  const c=SY.conf.find(x=>x.id===id);if(!c)return 'ok';
  if(SY.busy)return 'busy';
@@ -144,7 +150,7 @@ export async function syResolve(id,choice){
  }finally{SY.busy=false}}
 
 async function syFull(){
- const R=await syList(),L=syLocal();
+ const R=await syList(),L=syLocal();syOwn(R);
  if(!SY.linked){
   const rIds=Object.keys(R).filter(id=>!R[id].del),own=!!SY.owner&&SY.owner.uid===SY.uid;
   if(syHas()&&(!own||rIds.length)){
@@ -176,18 +182,18 @@ export async function syLinkMerge(){
 async function syShelve(why){const raw=JSON.stringify(S);
  if(ARCH.ok){try{if(await archSnapshot('prima-account',why,raw))return true}catch(e){}}
  try{localStorage.setItem(KEY_STATE+'.account',raw);return localStorage.getItem(KEY_STATE+'.account')===raw}catch(e){return false}}
-export const SYDATA=['roster','games','events','teams','exc','dels','ru','tm','tf','evId','gid','nf','tab'];
+export const SYDATA=['roster','games','events','teams','lines','exc','dels','ru','tm','tf','evId','gid','nf','tab'];
 export async function syLinkNew(){
  if(!(await syShelve('Prima di cambiare archivio')))return false;
  const keep={};Object.keys(S).forEach(k=>{if(!SYDATA.includes(k))keep[k]=S[k]});
  setS(Object.assign(keep,{roster:[],games:[],events:[],teams:[],exc:[],dels:[],evId:null,gid:null,nf:null,tab:'home'}));
  normS();UI.P=null;UI.CFM=null;UI.MENU=null;
- SY.linked=true;SY.ask=null;SY.known={};SY.newer={};SY.del={};SY.conf=[];syOwnerSet();if(UI.SHEET&&UI.SHEET.k==='sylink')UI.SHEET=null;
+ SY.linked=true;SY.ask=null;SY.known={};SY.newer={};SY.del={};SY.sent={};SY.conf=[];syOwnerSet();if(UI.SHEET&&UI.SHEET.k==='sylink')UI.SHEET=null;
  lsRebuild();persistLocal();archSched();sySave();return true}
 
 const syVisible=()=>typeof document==='undefined'||!document.visibilityState||document.visibilityState==='visible';
 const syOnline=()=>typeof navigator==='undefined'||navigator.onLine!==false;
-function syRedraw(force){try{if(force||(!S.gid&&!S.nf&&(S.tab==='home'||S.tab==='team'||S.tab==='set')&&!UI.P&&!UI.CFM&&!UI.SHEET))renderKeep()}catch(e){}}
+function syRedraw(force){if(SY.redraw){SY.redraw=false;force=true}try{if(force||(!S.gid&&!S.nf&&(S.tab==='home'||S.tab==='team'||S.tab==='set')&&!UI.P&&!UI.CFM&&!UI.SHEET))renderKeep()}catch(e){}}
 function syStatus(){if(syOn()&&!syIn()){SYS.cloud='off';SYS.cloudErr=SY.expired?'accesso scaduto: accedi di nuovo':'accedi per attivarlo'}}   
 export async function syncNow(mode){
  if(!syIn()||SYS.SAVELOCK||SY.ask)return;

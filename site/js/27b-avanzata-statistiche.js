@@ -1,3 +1,4 @@
+import {unaVolta} from './01-util.js';
 import {trkCover, trkDur, trkFwd, trkHuck, trkPoss, trkThrows, TRK_TIPI} from './27a-avanzata-modello.js';
 
 const sReal = x => !!x && x !== 'unk' && x !== 'team';
@@ -22,7 +23,8 @@ const sNewT = () => Object.assign(sZero(SNT), {
   cov: { pt: 0, pk: 0, poss: 0, tr: 0, gm: 0, gk: 0 }
 });
 
-export function trkStatG(g) {
+export const trkStatG = g => unaVolta('trk', g, trkStatDi);
+function trkStatDi(g) {
   const P = {}, T = sNewT(), pl = id => P[id] || (P[id] = sZero(SNP)), pts = g.points.concat(g.cur ? [g.cur] : []);
   const cov = trkCover(pts); T.cov.pt += cov.pt; T.cov.pk += cov.pk; T.cov.poss += cov.poss; T.cov.tr += cov.tr; T.cov.gm++; if (cov.tr) T.cov.gk++;
   pts.forEach(p => {
@@ -79,6 +81,7 @@ export function trkStatMerge(list) {
   return out;
 }
 export const trkStatAll = games => trkStatMerge(games.map(trkStatG));
+export const trkAny = games => games.some(g => trkCover(g.points.concat(g.cur ? [g.cur] : [])).tr > 0);
 
 export const trkPct = (a, b) => b > 0 ? a / b : null;
 export const trkAvg = (s, n) => n > 0 ? s / n : null;

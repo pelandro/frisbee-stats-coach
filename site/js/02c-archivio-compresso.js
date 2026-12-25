@@ -4,26 +4,31 @@ const ZOFF = 32, ZBITS = 15, ZBASE = 32768;
 const zW = m => m < 512 ? 9 : 32 - Math.clz32(m);
 
 export function zEnc(s) {
-  const b = new TextEncoder().encode(String(s));
-  if (b.length > ZMAXIN) return null;
-  const out = []; let acc = 0, nb = 0, n = 0;
-  const put = (code, w) => {
-    acc = acc * 2 ** w + code; nb += w;
-    while (nb >= ZBITS) { nb -= ZBITS; const p = 2 ** nb, v = Math.floor(acc / p); acc -= v * p; out.push(String.fromCharCode(ZOFF + v)); }
+  const b = new TextEncoder().encode(String(s)), N = b.length;
+  if (N > ZMAXIN) return null;
+  const out = []; let acc = 0, nb = 0, n = 0, w = 9, lim = 512;
+  const emit = c => {
+    while (256 + n >= lim) { w++; lim *= 2; }
+    n++; let k = w;
+    while (nb + k >= ZBITS) { const t = ZBITS - nb; k -= t; out.push(ZOFF + ((acc << t) | (c >>> k))); c &= (1 << k) - 1; acc = 0; nb = 0; }
+    acc = (acc << k) | c; nb += k;
   };
-  const emit = c => { put(c, zW(256 + n)); n++; };
-  const d = new Map(); let next = 257;
-  if (b.length) {
-    let w = b[0];
-    for (let k = 1; k < b.length; k++) {
-      const c = b[k], key = w * 256 + c, v = d.get(key);
-      if (v !== undefined) w = v; else { emit(w); d.set(key, next++); w = c; }
+  let bits = 10; while ((1 << bits) < N * 2) bits++;
+  const M = (1 << bits) - 1, K = new Int32Array(M + 1), V = new Int32Array(M + 1); let next = 257;
+  if (N) {
+    let p = b[0];
+    for (let k = 1; k < N; k++) {
+      const c = b[k], key = p * 256 + c + 1;
+      let h = (key ^ (key >>> 7) ^ (p << 4)) & M;
+      while (K[h] !== 0 && K[h] !== key) h = (h + 1) & M;
+      if (K[h] === key) p = V[h]; else { emit(p); K[h] = key; V[h] = next++; p = c; }
     }
-    emit(w);
+    emit(p);
   }
   emit(256);
-  if (nb > 0) out.push(String.fromCharCode(ZOFF + Math.floor(acc * 2 ** (ZBITS - nb))));
-  return out.join('');
+  if (nb > 0) out.push(ZOFF + (acc << (ZBITS - nb)));
+  let r = ''; for (let i = 0; i < out.length; i += 8192) r += String.fromCharCode.apply(null, out.slice(i, i + 8192));
+  return r;
 }
 
 export function zDec(z) {

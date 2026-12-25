@@ -1,3 +1,4 @@
+import {unaVolta} from './01-util.js';
 import {FORMATI} from './01a-formati.js';
 export const TRK_MAX=1000;
 export const TRK_RV=1;
@@ -62,7 +63,8 @@ export function trkNormP(p){
   if(e.d!=null&&!(Number.isInteger(e.d)&&e.d>=0))delete e.d});
  return p}
 
-export function trkPoss(p){
+export const trkPoss=p=>unaVolta('poss',p,possDi);
+function possDi(p){
  const E=p.events,ra=p.ra==null?Infinity:p.ra,out=[];let cur=null;
  const tm=e=>isN(e.d)?e.d:null;
  const open=(di,from,a,t)=>{cur={di,from,a,b:null,n:0,end:null,tr:di==='us'&&a>=ra,t0:t,t1:null};out.push(cur)};
@@ -99,7 +101,7 @@ export function trkThrows(p,g){const E=p.events,Q=trkPoss(p),out=[];
     else out.push(Object.assign(base,{kind:'to',ok:false,err:'t',ek:e.k||'l',f:e.p,r:e.r||null},geo(e.p,h),{y:e.y||null,prev:h}))}}});
  return out}
 
-export function trkIssues(p,g){const o=[],E=p.events,Q=trkPoss(p),n=i=>'Evento '+(i+1)+': ';
+export function trkIssues(p,g){const o=[],E=p.events,Q=trkPoss(p),n=i=>'Azione '+(i+1)+': ';
  E.forEach((e,i)=>{const bad=trkEvOk(e);if(bad)o.push(n(i)+bad);
   if(e.t==='ps'&&!Q.some(q=>q.di==='us'&&i>=q.a&&(q.b==null||i<=q.b)))o.push(n(i)+'passaggio senza avere il disco')});
  trkThrows(p,g).forEach(t=>{if(!t.tr)return;const e=E[t.ei];

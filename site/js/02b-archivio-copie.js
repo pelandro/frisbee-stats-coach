@@ -32,14 +32,15 @@ const archIdle=()=>ARCH.q;
 export const archEmpty=()=>!((S.games&&S.games.length)||(S.roster&&S.roster.length));
 const archClass=k=>k==='avvio'?'avvio':k==='giorno'?'giorno':'prima';
 const archDay=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const archData=()=>h53(JSON.stringify([S.roster,S.games,S.events,S.teams]));
-async function archPutCur(){if(archEmpty())return false;const json=JSON.stringify(S),h=h53(json),lok=SYS.localOk!==false;if(h===ARCH.lastH&&ARCH.cur&&ARCH.cur.lok===lok)return false;
- const rec={t:Date.now(),h,json,games:S.games.length,roster:S.roster.length,lok,hd:archData()};await ARCHDB.putCur(rec);ARCH.lastH=h;ARCH.cur={t:rec.t,h,games:rec.games,roster:rec.roster,lok,hd:rec.hd};return true}
+const archSig=o=>h53(JSON.stringify([o.roster,o.games,o.events,o.teams].concat(o.lines?[o.lines]:[])));   
+const archData=()=>archSig(S);
+async function archPutCur(){if(archEmpty())return false;const t0=Date.now(),json=JSON.stringify(S),h=h53(json),lok=SYS.localOk!==false;if(h===ARCH.lastH&&ARCH.cur&&ARCH.cur.lok===lok)return false;
+ const rec={t:Date.now(),h,json,games:S.games.length,roster:S.roster.length,lok,hd:archData()};ARCH.ms=Date.now()-t0;await ARCHDB.putCur(rec);ARCH.lastH=h;ARCH.cur={t:rec.t,h,games:rec.games,roster:rec.roster,lok,hd:rec.hd};return true}
 async function archSnapNow(kind,why,json){if(!ARCH.ok)return null;
  const j=json!=null?json:JSON.stringify(S),h=h53(j),last=ARCH.snaps.find(s=>s.kind===kind);if(last&&last.h===h)return last.id;
  let o;try{o=JSON.parse(j)}catch(e){return null}
  const t=Date.now(),id=t.toString(36)+'-'+kind+'-'+h.toString(36).slice(0,6);
- const meta={id,t,kind,why:why||'',h,hd:h53(JSON.stringify([o.roster,o.games,o.events,o.teams])),games:(o.games||[]).length,roster:(o.roster||[]).length,size:j.length,day:archDay(t)};
+ const meta={id,t,kind,why:why||'',h,hd:archSig(o),games:(o.games||[]).length,roster:(o.roster||[]).length,size:j.length,day:archDay(t)};
  try{await ARCHDB.putSnap(id,meta,j)}
  catch(e){const old=ARCH.snaps.filter(s=>archClass(s.kind)!=='prima').slice(-1)[0];if(!old)throw e;   
   await ARCHDB.delSnap(old.id);ARCH.snaps=ARCH.snaps.filter(x=>x.id!==old.id);await ARCHDB.putSnap(id,meta,j)}
@@ -56,7 +57,8 @@ export const archSnapshot=(kind,why,json)=>archRun(()=>archSnapNow(kind,why,json
 async function archAuto(){if(archEmpty())return;await archPutCur();
  await archSnapNow('avvio','Inizio sessione');
  if(!ARCH.snaps.some(s=>s.kind==='giorno'&&s.day===archDay(Date.now())))await archSnapNow('giorno','Copia del giorno')}
-export function archSched(){if(!ARCH.ok||!ARCH.ready||SYS.SAVELOCK||ARCH.tm)return;ARCH.tm=setTimeout(archFlush,1500)}
+export const archWait=()=>Math.max(1500,Math.min(15000,40*(ARCH.ms||0)));
+export function archSched(){if(!ARCH.ok||!ARCH.ready||SYS.SAVELOCK||ARCH.tm)return;ARCH.tm=setTimeout(archFlush,archWait())}
 export function archFlush(){clearTimeout(ARCH.tm);ARCH.tm=0;if(!ARCH.ok||!ARCH.ready||SYS.SAVELOCK)return ARCH.q;
  return archRun(async()=>{await archPutCur();if(!archEmpty()&&!ARCH.snaps.some(s=>s.kind==='giorno'&&s.day===archDay(Date.now())))await archSnapNow('giorno','Copia del giorno')}).catch(()=>{})}
 export async function archLoadJson(id){try{

@@ -7,11 +7,11 @@ import {G, save} from './05-helper-partita.js';
 import {menuClose} from './14-scorrimento-menu.js';
 import {toast} from './21-avvisi.js';
 import {DRAFT} from './26-filtri.js';
+import {lineName} from './28a-linee-salvate.js';
 import {fixNums} from './29-regole-varie.js';
 import {fromISO} from './30-icone-navigazione.js';
 import {RM} from './31-effetti.js';
 import {render, renderKeep, typing} from './32-render.js';
-import {fixTies} from './37-vista-modifica.js';
 export const cnt=(l,k)=>l.filter(x=>x===k).length;
 let GLT=0;
 let PRS=null;
@@ -29,7 +29,7 @@ function sdEnd(){const d=SDR;sdStop();if(!d||!d.on)return;d.sh.classList.remove(
  try{d.sh.animate([{transform:from},{transform:'translateY(0px)'}],{duration:SPR.bouncyD,easing:SPR.bouncy})}catch(e){}}
 
 export function init39(){
-if(fixNums()+fixTies())save();
+if(fixNums())save();
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&UI.MENU){const o=UI.MENU.id;menuClose();try{const el=document.querySelector('#app [data-a="menu"][data-v="'+o+'"]');if(el)el.focus({preventScroll:true})}catch(x){}return}
  if(UI.MENU&&e.key==='Tab'){menuClose();return}
@@ -58,6 +58,7 @@ document.getElementById('pimgin').addEventListener('change',async e=>{const f=e.
 document.addEventListener('change',ev=>{const t=ev.target;if(!t||!t.id)return;
  if(t.id==='gnote'){const g=S.gid&&G();if(g){g.notes=t.value;save()}}
  else if(t.id==='gd2'||t.id==='gt2'){const g=S.gid&&G();if(g){const v=String(t.value||'').trim();if(t.id==='gd2')g.date=fromISO(v);else g.time=v||null;delete DRAFT[t.id];save();toast('Dati partita salvati ✓');renderKeep()}}
+ else if(t.id==='lnn'){const o=lineName(UI.LNE,t.value);delete DRAFT.lnn;if(o)save();renderKeep()}
  else if(t.id==='tmn'){const T=TM(S.tm),nv=String(t.value||'').trim();if(T&&nv){T.name=nv;delete DRAFT.tmn;save();renderKeep()}else if(T)t.value=T.name}
  else if(t.id.indexOf('rnm_')===0){const p=S.roster.find(x=>'rnm_'+x.id===t.id),nv=String(t.value||'').trim();if(p&&nv){p.name=nv;S.games.forEach(g=>g.roster.forEach(r=>{if(r.id===p.id)r.name=nv}));delete DRAFT[t.id];save()}else if(p)t.value=p.name}
  else if(t.id.indexOf('rn_')===0){const p=S.roster.find(x=>'rn_'+x.id===t.id);if(p){const DUP0=rosDup();const v=String(t.value||'').trim(),T=TM(S.tm);if(T){if(v==='')delete T.nums[p.id];else T.nums[p.id]=+v}else p.num=v===''?null:+v;S.games.forEach(g=>g.roster.forEach(r=>{if(r.id===p.id)r.num=gnum(g,p)}));delete DRAFT[t.id];const D1=rosDup(),dm=v===''?'':dupMsg(D1.filter(([k])=>+k===+v));if(dm)toast(dm);if((T&&v==='')||dupSig(D1)!==dupSig(DUP0))renderKeep();save()}}});

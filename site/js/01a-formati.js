@@ -1,3 +1,4 @@
+import {stepRow} from './01-util.js';
 export const FORMATI = {
   grass:  {nome: 'Grass',          ico: '🌱', n: 7, cap: 15, tmax: 2, fld: {L: 100, W: 37, Z: 18}, huck: 35},
   beach:  {nome: 'Beach',          ico: '🏖', n: 5, cap: 13, tmax: 1, fld: {L: 75, W: 25, Z: 15}, huck: 35},
@@ -6,6 +7,8 @@ export const FORMATI = {
 };
 export const FMT_ORD = ['grass', 'beach', 'indoor', 'custom'];
 export const FMT_LIM = {n: [3, 9], cap: [3, 25], L: [20, 200, 5], W: [10, 100, 1], Z: [0, 30, 1]};
+export const TMO_MAX = 9;
+export const tmoStep = (n, v) => Math.max(0, Math.min(TMO_MAX, n + (v === '+' ? 1 : -1)));
 export const fmtTmax = mode => (FORMATI[mode] || FORMATI.grass).tmax;
 export function fmtSpec(o) {
   const b = FORMATI[o && o.mode] || FORMATI.grass;
@@ -21,10 +24,13 @@ export function fmtLabel(g, corto) {
 }
 export const fmtInfo = (o, senzaCampo) => { const s = fmtSpec(o); return s.n + 'v' + s.n + ' · fino a ' + s.cap + (s.cont ? ' · continuous play' : '') + (senzaCampo ? '' : ' · campo ' + s.fld.L + ' × ' + s.fld.W + ' m, mete ' + s.fld.Z + ' m'); };
 export const fmtContHtml = (a, on) => `<div class="mu fs12 mt8">Come si riparte dopo una meta</div><div class="row segc mt4" role="group" aria-label="Come si riparte dopo una meta"><button data-a="${a}" data-v="0" class="${on ? '' : 'on'}" aria-pressed="${!on}">Pull ogni meta</button><button data-a="${a}" data-v="1" class="${on ? 'on' : ''}" aria-pressed="${!!on}">Continuous play</button></div>${on ? '<div class="mu fs12 mt4">Il pull c\u2019è solo alla prima meta. Poi chi segna lascia il disco a terra e lo raccoglie l\u2019altra squadra: si riparte subito, a ruoli invertiti.</div>' : ''}`;
+export const fmtLim = (k, L) => [FMT_LIM[k][0], k === 'Z' ? Math.min(FMT_LIM.Z[1], Math.floor((L || 100) / 3)) : FMT_LIM[k][1]];
 export function fmtStep(k, cur, dir, L) {
-  const [lo, hi, st] = FMT_LIM[k], max = k === 'Z' ? Math.min(hi, Math.floor((L || 100) / 3)) : hi;
-  return Math.max(lo, Math.min(max, cur + dir * (st || 1)));
+  const [lo, max] = fmtLim(k, L);
+  return Math.max(lo, Math.min(max, cur + dir * (FMT_LIM[k][2] || 1)));
 }
+export const fmtRow = (a, vp, lab, k, cur, L) => stepRow(a, lab, cur + ('LWZ'.includes(k) ? ' m' : ''), cur, ...fmtLim(k, L), {vp});
+export const DAY_MAX = 30;   
 export function fmtTweak(o, k, dir) {
   if (!o || !o.mode) return;
   const b = fmtSpec(o);

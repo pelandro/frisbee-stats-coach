@@ -15,13 +15,15 @@ export function mxOk(g){if(!isMx(g)||needN(g)<(g.maxp||5))return{ok:true};
  return{ok:c.m===wm&&c.f===wf,msg:c.m===wm&&c.f===wf?'':'Servono '+wm+' uomini e '+wf+' donne',wm,wf,c,mj}}
 export const genFull=g=>{const r=mxOk(g);return r.c&&!r.c.x?{M:r.c.m>=r.wm,F:r.c.f>=r.wf,wm:r.wm,wf:r.wf}:{}};
 export const majLocked=g=>isMx(g)&&!!g.A&&g.points.length>0;
+export function mixLine(g){if(!majLocked(g))return null;const r=mxOk(g);if(!r.c||r.c.x)return null;return{maj:r.mj==='M'?'Più uomini':'Più donne',m:r.c.m,wm:r.wm,f:r.c.f,wf:r.wf}}
 export function mixCard(g){if(!isMx(g))return '';const r=mxOk(g),sg=suggMaj(g),[b,sm]=ratio(g),mj=effMaj(g),lk=majLocked(g);
  const bt=(v,l)=>`<button data-a="maj" data-v="${v}" class="${mj===v?'on':''}" aria-pressed="${!!(mj===v)}">${l}</button>`;
  const cnt=r.c?`<div class="mu mt12">In campo: <b style="color:${r.c.m===r.wm?'var(--ac)':'var(--rd)'}">Uomini ${r.c.m}/${r.wm}</b> · <b style="color:${r.c.f===r.wf?'var(--ac)':'var(--rd)'}">Donne ${r.c.f}/${r.wf}</b></div>`:'';
+ if(mixLine(g))return '';
  const head=`<div class="pch"><b>Mixed · rapporto ${b}-${sm}</b>${sg?`<span class="pill">ABBA · ${lk?'fissa':'suggerita'}: ${sg==='M'?'uomini':'donne'}</span>`:''}</div>`;
  const pick=lk?`<div class="mu" style="margin:4px 0 8px">Maggioranza in campo in questa meta: <b>${sg==='M'?'più uomini':'più donne'}</b> (${b}-${sm}). L’ABBA si può cambiare solo durante la prima meta.</div>`
   :`<div class="mu" style="margin:4px 0 8px">${g.points.length||g.A?'Maggioranza in campo in questa meta':'Prima meta: scegli la maggioranza (poi l’app propone A-B-B-A). Si può cambiare solo fino alla fine della prima meta.'}</div><div class="row segc">${bt('M','Più uomini ('+b+'-'+sm+')')}${bt('F','Più donne ('+b+'-'+sm+')')}</div>`;
- return `<div class="card">${head}${pick}${cnt}${r.ok?'':`<p class="red mt8 fs14">${r.msg}</p>`}</div>`}
+ return `<div class="card">${head}${pick}${cnt}${r.ok||r.c&&!r.c.x&&r.c.m+r.c.f<r.wm+r.wf?'':`<p class="red mt8 fs14">${r.msg}</p>`}</div>`}
 
 export const needN=g=>Math.min(g.maxp||5,g.roster.length);
 export function lineState(g){const need=needN(g),have=g.sel.length,missing=Math.max(0,need-have),mx=mxOk(g),items=[];
@@ -31,5 +33,14 @@ export function lineState(g){const need=needN(g),have=g.sel.length,missing=Math.
  const lineOk=have===need&&mx.ok,type=selType(g),cap=score(g).some(x=>x>=(g.cap||15));
  if(lineOk&&!type&&!cap)items.push('scegli se si inizia in attacco o in difesa');
  return{need,have,missing,lineOk,ready:lineOk&&!!type&&!cap,items}}
+export function startWhy(g){const need=needN(g),have=g.sel.length,mx=mxOk(g),c=mx.c&&!mx.c.x?mx.c:null,q=(n,a,b)=>n+' '+(n===1?a:b);
+ if(score(g).some(x=>x>=(g.cap||15)))return 'Punteggio massimo raggiunto';
+ if(isMx(g)&&!mx.ok&&!mx.c)return 'Scegli la maggioranza di questa meta';
+ if(c){const L=[[mx.wm-c.m,'uomo','uomini'],[mx.wf-c.f,'donna','donne']],f=s=>L.filter(x=>x[0]*s>0).map(x=>q(Math.abs(x[0]),x[1],x[2])).join(' e '),add=f(1),rem=f(-1);
+  if(rem)return 'Togli '+rem+(add?', scegli '+add:'');
+  if(add)return 'Scegli ancora '+add}
+ if(have!==need)return have<need?'Scegli ancora '+q(need-have,'giocatore','giocatori'):'Togli '+q(have-need,'giocatore','giocatori');
+ if(!mx.ok)return 'Giocatori senza genere: impostalo in Squadra';
+ return selType(g)?'':'Scegli se si inizia in attacco o in difesa'}
 export function mixFeasible(n,gens){let m=0,f=0,x=0;gens.forEach(q=>{if(q==='M')m++;else if(q==='F')f++;else x++});const b=Math.ceil(n/2),sm=n-b;
  return{m,f,x,b,sm,ok:(m>=b&&f>=sm)||(m>=sm&&f>=b)}}

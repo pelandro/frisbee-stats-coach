@@ -1,19 +1,22 @@
 import {S} from './00a-stato.js';
-import {esc} from './01-util.js';
-import {allPts, dur, pct} from './05-helper-partita.js';
-import {score} from './06-regole-partita.js';
+import {dec, esc} from './01-util.js';
+import {allPts, dur, nPl} from './05-helper-partita.js';
+import {esito, score} from './06-regole-partita.js';
 import {teamNums} from './07-statistiche.js';
 import {tOf} from './08-vista-home.js';
-import {trendHtml} from './25-vista-recap.js';
+import {kpi, tile, tiles} from './12a-componenti-dati.js';
+import {matchTrend} from './18-vista-andamento.js';
+import {fillList} from './36c-completa.js';
 import {notesCard} from './37-vista-modifica.js';
 export function finishedHtml(g){
  const[u,t]=score(g),n=teamNums(g),A=allPts(g);
- const res=u>t?'VITTORIA':'SCONFITTA',col=u>t?'#17845b':'#d0362a',col2=u>t?'#0e6545':'#a8261b';
+ const[res,col,col2]={l:['SCONFITTA','#d0362a','#a8261b'],d:['PAREGGIO','#4a5a6a','#33404d']}[esito(g)]||['VITTORIA','#17845b','#0e6545'];
  const evn=g.ev?(S.events.find(e=>e.id===g.ev)||{name:''}).name:'';
- const sub=[evn,g.day?'Day '+g.day:'',g.date||'',tOf(g)?'ore '+tOf(g):'',g.t0?'durata '+dur(g):'',A.length+' mete'].filter(Boolean).map(esc).join(' · ');
- const tile=(l,v,sb)=>`<div class="kt"><div class="kl">${l}</div><div class="kv"><b>${v}</b></div>${sb?`<div class="ks">${sb}</div>`:''}</div>`;
- const tiles=[tile('⚡ Break',n.brk+'/'+n.nd,pct(n.brk,n.nd)+' delle mete partite in difesa'),tile('🏃 Hold',n.hold+'/'+n.no,pct(n.hold,n.no)+' delle mete in attacco'),tile('↻ Turnover',n.tot,'lancio '+n.l+(n.ix?' · intercetto '+n.ix:'')+' · presa '+n.pr+' · stall '+n.so),tile('🛡 Difese',n.df,'tuffo '+n.tf+' · stall '+n.sd+' · err. avv. '+n.oe)].join('');
+ const sub=[evn,g.day?'Giorno '+g.day:'',g.date||'',tOf(g)?'ore '+tOf(g):'',g.t0?'durata '+dur(g):'',A.length+' mete'].filter(Boolean).map(esc).join(' · ');
+ const m=n.no+n.nd,todo=fillList(g.id).length;
+ const T=tiles(kpi('⚡ Break',n.brk,n.nd)+kpi('🏃 Hold',n.hold,n.no)+tile('↻ Turnover',n.tot,m?dec(n.tot/m,2)+' per meta':'')+tile('🛡 Difese',n.df,nPl(n.oe,'errore avversario','errori avversari')));
  return `<div class="banner" style="background:linear-gradient(135deg,${col},${col2})"><div class="bt">${res}</div><div class="bs">${u} – ${t}</div><div class="bi">${sub}</div></div>
- <div class="card"><div class="kts">${tiles}</div></div>
- <h2>Andamento gara</h2><div class="card">${trendHtml(g)}</div>
- ${notesCard(g)}<button class="big pri" data-a="pdf" data-v="${g.id}">⬇ Scarica PDF</button><button class="big mt8" data-a="tab" data-v="stats">📊 Statistiche complete e modifica</button><button class="big mt8" data-a="reopen">Riapri partita</button>`}
+ <div class="card">${T}</div>
+ <button class="big pri" data-a="tab" data-v="stats">📊 Apri le statistiche</button>${todo?`<button class="big mt8" data-a="fill">✏ Completa ${nPl(todo,'turnover','turnover')} <small class="mu">tipo e posizione</small></button>`:''}
+ ${matchTrend(g)}
+ ${notesCard(g)}<h2>Condividi</h2><div class="card"><button class="big" data-a="pdf" data-v="${g.id}">⬇ Scarica PDF</button><button class="big mt8" data-a="img" data-v="${g.id}">🖼 Immagine per la chat</button></div><button class="big mt8" data-a="reopen">Riapri partita</button>`}

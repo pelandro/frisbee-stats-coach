@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Frisbee Stats",
-  "short_name": "Frisbee Stats",
+  "name": "Ultimate Stats",
+  "short_name": "Ultimate Stats",
   "description": "Statistiche di Ultimate Frisbee meta per meta, anche senza internet",
   "lang": "it",
   "start_url": "./?source=pwa",

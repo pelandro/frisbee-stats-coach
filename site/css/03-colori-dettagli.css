@@ -7,7 +7,7 @@ button.big.pri:disabled,button.big.pri.off{box-shadow:none}
 
 .bar{background:var(--fill)}
 
-.mini>div{border-left:3px solid var(--ac)}
+.mini>div{border-left:3px solid var(--sep)}.mini>.c-ok{border-left-color:var(--ac)}.mini>.c-to{border-left-color:var(--to)}.mini>.c-df{border-left-color:var(--df)}
 
 .gc{background-image:radial-gradient(130% 120% at 0% 0%,var(--gt) 0%,transparent 62%);}
 .pn.rH{background:rgba(10,132,255,.14);color:var(--df)}.pn.rC{background:rgba(255,149,0,.17);color:var(--to)}

@@ -1,5 +1,5 @@
 import {S, UI} from './00a-stato.js';
-import {esc} from './01-util.js';
+import {esc, perDisegno} from './01-util.js';
 import {MV, SPR} from './02-molle-ios.js';
 import {applyAcc, applyGlass} from './04-tema.js';
 import {applyField} from './31b-vetro.js';
@@ -20,7 +20,7 @@ import {ICN, iconize} from './30-icone-navigazione.js';
 import {animUi, gelMove, haptic, numFx, RM} from './31-effetti.js';
 import {lookCard, saveCard, svAlerts} from './34-persistenza-cloud.js';
 import {SV} from './02a-archivio-base.js';
-import {toast} from './21-avvisi.js';
+import {toast, toastFit} from './21-avvisi.js';
 import {sheetHtml} from './36a-archivio-pannelli.js';
 import {editHtml, playerHtml} from './37-vista-modifica.js';
 export const typing=()=>{const ae=document.activeElement;return !!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='file'&&ae.closest&&ae.closest('#app'))};
@@ -39,7 +39,7 @@ function morph(o,n){
  o.parentNode.replaceChild(n,o)}
 function focusKey(app){const a=document.activeElement;if(!a||!app.contains(a)||!a.dataset||!a.dataset.a)return null;return{a:a.dataset.a,v:a.dataset.v,i:a.dataset.i}}
 function focusBack(app,k){if(!k)return;const a=document.activeElement;if(a&&a!==document.body&&app.contains(a))return;
- try{const sel='[data-a="'+k.a+'"]'+(k.v!=null?'[data-v="'+String(k.v).replace(/["\\]/g,'\\$&')+'"]':'')+(k.i!=null?'[data-i="'+k.i+'"]':''),el=app.querySelector(sel);if(el&&el.focus)el.focus({preventScroll:true})}catch(e){}}
+ try{const sel='[data-a="'+k.a+'"]'+(k.v!=null?'[data-v="'+String(k.v).replace(/["\\]/g,'\\$&')+'"]':'')+(k.i!=null?'[data-i="'+k.i+'"]':''),el0=app.querySelector(sel),el=el0&&el0.disabled&&el0.closest('.stp')?el0.closest('.stp').querySelector('button:not([disabled])'):el0;if(el&&el.focus)el.focus({preventScroll:true})}catch(e){}}   
 function paint(app,h){
  const k=[S.tab,S.gid,S.nf?1:0,S.evId,UI.ED,UI.PLY].join('|'),same=k===RSK&&!UI.NAV;RSK=k;
  if(same){const y=window.scrollY,t=document.createElement('template');t.innerHTML=h;iconize(t.content);const nn=t.content.childNodes,oo=app.childNodes;   
@@ -56,7 +56,7 @@ export function render(){
   te.innerHTML=`<div class="tb">${ai>=0?`<i id="tpill" style="left:${100/n*ai}%;width:${100/n}%"></i>`:''}${tb.map(([k,l])=>`<button data-a="tab" data-v="${k}" class="${S.tab===k?'act':''}${S.tab===k&&UI.NAV==='fade'?' tpop':''}" aria-current="${S.tab===k?'page':'false'}">${ICN[k]||''}<span>${l}</span></button>`).join('')}</div>`;
   if(ai>=0&&UI.PILL&&UI.PILL.k===tk&&UI.PILL.i!==ai&&!RM()){const p=document.getElementById('tpill');if(p)gelMove(p,100/n*UI.PILL.i,100/n,100/n*ai,100/n,'%')}
   UI.PILL=ai>=0?{k:tk,i:ai}:null}
- let h=UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml():S.tab==='set'?lookCard()+saveCard():S.tab==='all'?allHtml():homeX();
+ let h=perDisegno(()=>UI.PLY?playerHtml():S.nf?newHtml():g?(hdr(g)+(UI.ED!==null?editHtml(g):S.tab==='stats'?statsHtml(g):gameHtml(g))):S.tab==='team'?teamHtml():S.tab==='set'?lookCard()+saveCard():S.tab==='all'?allHtml():homeX());
  if(!(g&&!UI.PLY&&!S.nf))h=svAlerts(false)+h;   
  const LT=UI.PLY?null:S.nf?'Nuova partita':g?null:S.tab==='team'?'Squadra':S.tab==='set'?'Impostazioni':S.tab==='all'?'Generali':(S.evId&&S.events.some(e=>e.id===S.evId))?null:'Partite';
  if(LT)h=(S.nf&&!UI.PLY?'<button class="back" data-a="nfx">Annulla</button>':'')+(LT==='Squadra'?`<div class="lt ltr" data-t="Squadra"><span>Squadra</span><button data-a="edm">${UI.EDM?'Fine':'Modifica'}</button></div>`:`<div class="lt">${LT}</div>`)+h;
@@ -72,16 +72,16 @@ export function render(){
  if(md&&ob&&pk===UI.PKEY)md.querySelectorAll('.sheet .row>b').forEach((b,i)=>{if(ob[i]!=null&&ob[i]!==b.textContent)numFx(b,+ob[i],+b.textContent)});
  UI.MODAL=!!md;UI.PKEY=pk;focusSync(md,om);swRestore();if(!md)focusBack(app,fk);
  if(UI.NAV){app.classList.remove('push','pop','fade','enter','rise');void app.offsetWidth;if(UI.NAV!=='vt')app.classList.add(UI.NAV);app.classList.add('enter');if(UI.NAV==='fade')app.classList.add('rise');UI.NAV=null;UI.ENTNEW=true;clearTimeout(UI.ENT);UI.ENT=setTimeout(()=>app.classList.remove('enter','rise'),500)}else app.classList.remove('enter','rise');
- iconize(app);
+ iconize(app);toastFit();
  animUi(app,g);
  if(UI.XPD)UI.XPD=null;
+ app.querySelectorAll('.secx').forEach(n=>{const o=n.querySelector('.on');if(o&&n.scrollWidth>n.clientWidth)n.scrollLeft=o.offsetLeft-(n.clientWidth-o.offsetWidth)/2});   
  if(UI.LVDIR){const d=UI.LVDIR;UI.LVDIR=0;const lb=app.querySelector('.lvb');if(lb&&!RM())lb.animate([{opacity:0,transform:'translateX('+d*18+'px)'},{opacity:1,transform:'none'}],{duration:MV.base,easing:'cubic-bezier(.2,.8,.3,1)'})}   
  if(UI.SELFX){UI.SELFX=false;if(!RM())app.querySelectorAll('.ptile.on').forEach((el,j)=>el.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:MV.fast,delay:j*20,easing:'ease-out',fill:'backwards'}))}
  if(UI.ENDFX){UI.ENDFX=false;const bn=app.querySelector('.banner');if(bn){haptic(2);if(!RM())bn.animate([{transform:'scale(.94) translateY(6px)',opacity:0},{transform:'none',opacity:1}],{duration:MV.fx,easing:'cubic-bezier(.2,.8,.3,1)'})}}
  {const h=app.querySelector('.hdr'),v=h?'calc(env(safe-area-inset-top,0px) + '+h.offsetHeight+'px)':(document.getElementById('nb').offsetHeight||0)+'px';if(app.style.getPropertyValue('--stk')!==v)app.style.setProperty('--stk',v)}   
- if(UI.ADVGO){UI.ADVGO=false;const w=app.querySelector('.advwrap');if(w){if(!RM())w.classList.add('drop');const t=document.getElementById('advtop'),vb=app.querySelector('.vbar');if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt>innerHeight*.85||tt<off)window.scrollTo({top:tt+scrollY-off,behavior:RM()?'auto':'smooth'})}}}
  if(UI.MOREGO){const t=document.getElementById(UI.MOREGO),vb=app.querySelector('.vbar');UI.MOREGO=null;if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8,tt=t.getBoundingClientRect().top;if(tt<off)window.scrollTo({top:tt+scrollY-off,behavior:'auto'})}}
- if(UI.BASEGO){UI.BASEGO=false;const t=document.getElementById('plh'),vb=app.querySelector('.vbar');if(t){const off=(vb?vb.offsetHeight:0)+(app.querySelector('.hdr')?app.querySelector('.hdr').offsetHeight:document.getElementById('nb').offsetHeight)+8;window.scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:'auto'})}}Object.keys(DRAFT).forEach(k=>{const i=document.getElementById(k);if(i)i.value=DRAFT[k]});document.getElementById('rep').innerHTML=UI.REP?repHtml():'';iconize(document.getElementById('rep'))}
+ Object.keys(DRAFT).forEach(k=>{const i=document.getElementById(k);if(i)i.value=DRAFT[k]});document.getElementById('rep').innerHTML=UI.REP?repHtml():'';iconize(document.getElementById('rep'))}
 
 function navBar(){const nb=document.getElementById('nb');if(nb)nb.classList.toggle('show',!!nb.textContent&&window.scrollY>48)}
 let TBY=0,TBM=false,SCRQ=0;

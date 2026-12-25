@@ -14,11 +14,10 @@ body{padding-left:max(var(--mx),calc(8px + env(safe-area-inset-left,0px)));paddi
 .h2e .edmb{right:calc(0px - var(--sp-1))}
 .grid,.row{gap:var(--sp-2)}
 .recaps{gap:var(--sp-2)}.chips{gap:var(--sp-2) var(--sp-2);margin-top:var(--sp-2)}
-.lnr .mini{gap:var(--sp-2)}.grid>button.ptile{gap:var(--sp-2)}
+.grid>button.ptile{gap:var(--sp-2)}
 .pr .prc{gap:var(--sp-2)}
 .lb{display:block;margin:var(--sp-4) 0 6px;font-size:var(--fs-body);font-weight:700}.lb.lb0{margin-top:var(--sp-1)}
 .lbm{margin:var(--sp-3) 0 6px}
-.advh{color:var(--adv)!important}
 button[data-a=pull]{background:var(--pl);border-color:var(--pl);color:#fff}
 .ldot{background:var(--live)}
 svg.chart{width:100%;height:auto;color:var(--tx)}
@@ -41,6 +40,6 @@ svg.chart{width:100%;height:auto;color:var(--tx)}
 :root[data-hc="1"] .grid>button.ptile.dim{opacity:.5;border-style:dashed}
 .xs{position:relative;min-height:36px;padding:0 var(--sp-3);font-size:var(--fs-note);font-weight:600;border-radius:var(--r-full)}
 .xs::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
-.h2r{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-2)}.h2r h2{margin-bottom:var(--sp-2)}.h2r .xs{margin-bottom:var(--sp-1);flex:none}
+.h2r{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.h2r h2{margin-bottom:var(--sp-2)}.h2r .xs{margin-bottom:var(--sp-1);flex:none}
 .ctr{text-align:center}
 .evsum{margin:var(--sp-2) var(--sp-2) var(--sp-3);font-size:var(--fs-sub)}.evsum b{font-size:var(--fs-body)}

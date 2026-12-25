@@ -7,6 +7,8 @@ import {schedSync} from './34c-sync-motore.js';
 export const save=()=>{stamp();persistLocal();archSched();schedSync()};
 export const G=()=>S.games.find(g=>g.id===S.gid);
 export const nm=id=>id==='team'?'Non attribuibile':id==='unk'?'Non ricordo':dn((((G()||{}).roster||[]).find(p=>p.id===id)||S.roster.find(p=>p.id===id)||[].concat(...S.games.map(x=>x.roster)).find(p=>p.id===id)||{name:'?'}));
+export function byNum(ids){const g=G(),f=id=>((g||{}).roster||[]).find(p=>p.id===id)||S.roster.find(p=>p.id===id)||{},n=p=>p.num==null||p.num===''?1e6:+p.num,m=new Map(ids.map(id=>[id,f(id)]));
+ return ids.slice().sort((a,b)=>n(m.get(a))-n(m.get(b))||String(m.get(a).name||'').localeCompare(String(m.get(b).name||''),'it'))}
 export const last=p=>p.events[p.events.length-1];
 export const isEnd=p=>{const e=last(p);return !!e&&(e.t==='goal'||e.t==='them')};
 export const sc=p=>{const e=last(p);return !!e&&e.t==='goal'};
@@ -23,5 +25,6 @@ const pad=n=>String(n).padStart(2,'0');
 export const nPl=(n,s,p)=>n+' '+(n===1?s:p);
 export const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+pad(m):m)+':'+pad(s%60)};
 export const dur=g=>fmt((g.tend>1?g.tend:Date.now())-g.t0);
+export const toOpen=e=>!!e&&e.t==='to'&&!e.k&&e.p!=='unk'&&e.p!=='team';
 export const KL={l:'errore di lancio',p:'errore di presa',d:'grande difesa avversaria',i:'intercetto avversario',s:'stall out'};
 export const typ=p=>p.type==='D'?'🛡 Difesa':p.type==='O'?'🏃 Attacco':'';
