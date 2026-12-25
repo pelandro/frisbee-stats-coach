@@ -198,7 +198,7 @@ document.addEventListener('click',ev=>{
  else if(a==='repx'){UI.REP=null;UI.repMsg=''}
  else if(a==='copyrep'){copyRep().then(r=>{UI.repMsg=r==='ok'?'Copiato ✓ Ora incolla dove vuoi.':'Copia non riuscita: tieni premuto sul testo per selezionarlo.';render()})}
  else if(a==='pdf'){toast('Creo il PDF…');pdfDownload(v).then(toast)}
- else if(a==='opg'){const st=b.dataset.st==='1';S.gid=v;S.tab=st?'stats':'game';UI.BK=st?'all':null;if(st)UI.LV='r';UI.P=null;UI.cpy=''}   /* da Generali → Storico si aprono le statistiche della partita, e «indietro» torna lì */
+ else if(a==='opg'){const st=b.dataset.st==='1';UI.BK=st?S.tab:null;S.gid=v;S.tab=st?'stats':'game';if(st)UI.LV='r';UI.P=null;UI.cpy=''}   /* da Generali → Storico e dalla scheda di un giocatore si aprono le statistiche della partita, e «indietro» torna alla pagina di prima */
  else if(a==='delg'){if(S.games.some(x=>x.id===v))UI.CFM=mkCfm('delg',v)}
  else if(a.charAt(0)==='a'&&a.charAt(1)==='n'&&a.charAt(2)==='_')anAct(a,v,g)
  else if(a==='cfmgo'){if(C0){if(performance.now()-C0.t<250)UI.CFM=C0;else{cfmRun(C0);scrt=C0.k}}}

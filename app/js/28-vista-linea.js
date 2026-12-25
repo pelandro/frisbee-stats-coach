@@ -40,8 +40,8 @@ export function lineup(g,st){const DU=dupNums(g.roster,p=>p.num),n=g.points.leng
   return `${x.title?`<div class="mu lb lnt k${x.line}" id="ls${i}">${x.title}${on?` · ${on} scelt${on===1?'o':'i'}`:''}</div>`:''}<div class="grid lng${x.count?' mx':''}">${x.players.map(tile).join('')}</div>`}).join('')}
 /* i numeri della partita senza uscirne: una riga chiusa che già dice i tre più utili; toccandola si apre */
 export function quickNums(g){if(!g.points.length)return null;const q=teamNums(g);
- return{sum:'Hold '+q.hold+'/'+q.no+' · Break '+q.brk+'/'+q.nd+' · Turnover '+q.tot,
-  rows:[['Clean hold',q.cl+'/'+q.hold,'hold senza turnover','c-ok'],['Break chance',q.bc,'in '+nPl(q.nd,'meta','mete')+' in difesa','c-ok'],['Turnover nostri',q.tot,'lancio '+q.l+' · presa '+q.pr+(q.ix?' · intercetto '+q.ix:'')+(q.so?' · stall '+q.so:''),'c-to'],['Difese',q.df,'errori avversari '+q.oe,'c-df'],['Pull dentro',q.pin+'/'+q.pl,''],['Mete senza turnover',g.points.filter(p=>sc(p)&&!evs(p,'to').length).length,'su '+nPl(g.points.length,'meta','mete')]]}}
+ return{sum:'Hold '+q.hold+' su '+q.no+' · Break '+q.brk+' su '+q.nd+' · Turnover '+q.tot,
+  rows:[['Hold senza turnover',q.cl,'su '+nPl(q.no,'meta','mete')+' in attacco','c-ok'],['Break chance',q.bc,'in '+nPl(q.nd,'meta','mete')+' in difesa','c-ok'],['Turnover nostri',q.tot,'lancio '+q.l+' · presa '+q.pr+(q.ix?' · intercetto '+q.ix:'')+(q.so?' · stall '+q.so:''),'c-to'],['Difese',q.df,'errori avversari '+q.oe,'c-df'],['Pull dentro',q.pin,'su '+q.pl],['Mete senza turnover',g.points.filter(p=>sc(p)&&!evs(p,'to').length).length,'su '+nPl(g.points.length,'meta','mete')]]}}
 export function quickRow(g){const q=quickNums(g);if(!q)return '';
  return rowFold('qn',q.sum,()=>`<div class="mini nomt">${q.rows.map(([l,v,s,k])=>`<div${k?` class="${k}"`:''}><span>${l}</span><b>${v}</b>${s?`<span>${s}</span>`:''}</div>`).join('')}</div>`)}
 /* a quanto si gioca: si cambia durante la partita (time cap, half cap o regole diverse da quelle scelte all'inizio) */

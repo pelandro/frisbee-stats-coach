@@ -24,7 +24,7 @@ export function grpRows(kind,games){
  return [...M.values()].map(g=>{let gf=0,ga=0;const sc2=[],{w,l,d}=bilancio(g.gs),F=g.gs.map(x=>fv(x));
   F.forEach(x=>{const[u,t]=score(x);gf+=u;ga+=t});g.gs.forEach(x=>sc2.push(score(x).join('-')));
   const n=teamNums({points:[].concat(...F.map(x=>x.points)),cur:null,tos:[]});
-  return{key:g.k,name:g.name,ids:g.gs.map(x=>x.id),np:g.gs.length,w,l,d,gf,ga,sc:sc2.join(' · '),hold:pct(n.hold,n.no),brk:pct(n.brk,n.nd),cl:pct(n.cl,n.hold),n}}).sort((a,b)=>b.np-a.np||a.name.localeCompare(b.name))}
+  return{key:g.k,name:g.name,ids:g.gs.map(x=>x.id),np:g.gs.length,w,l,d,gf,ga,sc:sc2.join(' · '),hold:pct(n.hold,n.no),brk:pct(n.brk,n.nd),cl:pct(n.cl,n.no),n}}).sort((a,b)=>b.np-a.np||a.name.localeCompare(b.name))}
 /* Storico → Eventi e Storico → Avversari: un tocco sul nome tiene solo quelle partite in tutte le pagine di Generali */
 function grpHtml(){
  const cur=UI.GSEL?UI.GSEL.ids.slice().sort().join(','):null,flt=UI.PER!=='all'||UI.CTX!=='all'?' Con i filtri attivi Mete, Hold e Break contano solo le mete scelte; V–P e risultati sono della partita intera.':'';

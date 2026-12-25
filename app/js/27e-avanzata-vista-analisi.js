@@ -76,12 +76,15 @@ export function anHeatHtml(gl, P, rows) {
     : exact ? (n ? '<div class="hml"><i class="hpt hptl"></i><span class="hlt">ogni pallino è un evento nel suo punto esatto: dove si sovrappongono più pallini il colore è più intenso</span></div>' : '')
     : h.max ? (h.arrows.length ? lgFail : '') + `<div class="hml"><span>meno</span><span class="hms">${HM_OP.map(q => `<i style="opacity:${q}"></i>`).join('')}</span><span>più eventi</span>${h.max >= 2 ? '<span class="mu">Nei riquadri: numero di eventi</span>' : ''}</div>` : '';
   cs = cs ? `<filter id="hmb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".3"/></filter><g filter="url(#hmb)">${cs}</g>` : '';
-  return `<div class="hmk hk-${hk}"><div class="mu mb6">${TRK_HKD[hk]}</div><div class="mu fs12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div><div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div>
-  ${TRK_HKF.includes(hk) ? `<div class="mu fs12 mt6">Mostra</div><div class="chips avy avw">${[['all', 'Tutti'], ['ok', 'Riusciti'], ['ko', 'Non riusciti']].map(([v, l]) => `<button class="chip ${fl === v ? 'on' : 'alt'}" data-a="an_hf" data-v="${v}" aria-pressed="${fl === v}">${l}</button>`).join('')}</div>` : ''}
-  ${arrow || point || eff ? '' : `<div class="mu fs12 mt6">Come mostrarli</div><div class="chips avy avw"><button class="chip ${exact ? 'alt' : 'on'}" data-a="an_hv" data-v="z" aria-pressed="${!exact}">Zone</button><button class="chip ${exact ? 'on' : 'alt'}" data-a="an_hv" data-v="p" aria-pressed="${exact}">Punti esatti</button></div>`}
+  /* prima la mappa con ciò che mostra, poi i comandi: cambiando una scelta il risultato resta sotto gli occhi */
+  return `<div class="hmk hk-${hk}"><b>${TRK_HKL[hk]}${who ? ' di ' + esc(nm(who)) : ''}</b><div class="mu fs13 mb6">${TRK_HKD[hk]}</div>
   ${G.wrap(cs + ef + nums + dots + ar + trkZoneLabels(G), '', esc(sum) + (zs ? '. ' + esc(zs) : ''))}
   ${legend}${zbar}
-  <div class="mu fs13 mt4"><b>${n}</b> ${what} su <b>${h.tot}</b>${n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}. Attacchiamo sempre verso ${o === 'u' ? 'l\'alto' : 'destra'}.</div></div>`;
+  <div class="mu fs13 mt4"><b>${n}</b> ${what} su <b>${h.tot}</b>${n < h.tot ? ' (gli altri non hanno la posizione e non sono sulla mappa)' : ''}. Attacchiamo sempre verso ${o === 'u' ? 'l\'alto' : 'destra'}.</div>
+  <div class="mu fs12 mt12">Cosa mostrare</div><div class="chips avy avw hmc">${kinds}</div>
+  ${TRK_HKF.includes(hk) ? `<div class="mu fs12 mt6">Quali</div><div class="chips avy avw">${[['all', 'Tutti'], ['ok', 'Riusciti'], ['ko', 'Non riusciti']].map(([v, l]) => `<button class="chip ${fl === v ? 'on' : 'alt'}" data-a="an_hf" data-v="${v}" aria-pressed="${fl === v}">${l}</button>`).join('')}</div>` : ''}
+  ${arrow || point || eff ? '' : `<div class="mu fs12 mt6">Come</div><div class="chips avy avw"><button class="chip ${exact ? 'alt' : 'on'}" data-a="an_hv" data-v="z" aria-pressed="${!exact}">Zone</button><button class="chip ${exact ? 'on' : 'alt'}" data-a="an_hv" data-v="p" aria-pressed="${exact}">Punti esatti</button></div>`}
+  <div class="mu fs12 mt6">Di chi</div><div class="chips avy avw">${pl}</div></div>`;
 }
 
 /* ---- play-by-play ---- */
@@ -224,7 +227,7 @@ export function anMapsHtml(b) {
   const gl = (b.gm || [b]).filter(g => g.points.length || g.cur);
   if (!trkAny(gl)) return '';
   const single = !b.gm && S.gid && b.id === S.gid;
-  return `<h2 class="advh">🗺 Analisi sul campo</h2>
+  return `<h2>Sul campo</h2>
   <div class="card swc">${aHd('anhm', '🔥 Heat map')}${OPEN.anhm ? `<div class="mt8">${anHeatHtml(gl, trkStatAll(gl).P, stats(b))}</div>` : ''}</div>
   ${single ? `<div class="card swc">${aHd('anpb', '▶ Play-by-play')}${OPEN.anpb ? `<div class="mt8">${anPlayHtml(b)}</div>` : ''}</div>` : ''}`;
 }

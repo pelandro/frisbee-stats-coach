@@ -24,7 +24,7 @@ export function matchTrend(g){const T=trendData(g);if(!T)return '';
  const tri=(x,y,s)=>`<path d="M${n1(x)} ${n1(y-6*s)}L${n1(x+6)} ${n1(y+5*s)}L${n1(x-6)} ${n1(y+5*s)}Z" fill="var(--ch-${s>0?'pos':'neg'})" stroke="var(--card)" stroke-width="2"/>`;
  const dots=T.D.map((x,i)=>x.k==='f'?tri(X(i+1),Y(x.d),1):x.k==='s'?tri(X(i+1),Y(x.d),-1):`<circle cx="${n1(X(i+1))}" cy="${n1(Y(x.d))}" r="2.5" fill="var(--ch-neu)"/>`).join('');
  const st=N<=12?1:N<=24?2:4,tx=(x,y,a,s,o)=>`<text x="${n1(x)}" y="${n1(y)}" text-anchor="${a}" font-size="10" fill="currentColor" opacity="${o||'.6'}">${s}</text>`;
- const xl=T.D.map((x,i)=>i===0||(i+1)%st===0?tx(X(i+1),H-6,'middle',i+1):'').join(''),yl=[top,0,-bot].map(v=>tx(L0-6,Y(v)+4,'end',fpm(v))).join('');
+ const xl=T.D.map((x,i)=>(i+1)%st===0||i===0&&st!==2?tx(X(i+1),H-6,'middle',i+1):'').join(''),yl=[top,0,-bot].map(v=>tx(L0-6,Y(v)+4,'end',fpm(v))).join('');
  const h=T.half,hl=h?`<line x1="${n1(X(h.at))}" x2="${n1(X(h.at))}" y1="12" y2="${H-20}" stroke="currentColor" stroke-dasharray="3 4" opacity=".35"/>${tx(X(h.at)+4,H-22,'start','half','.7')}`:'';
  const end=T.D[N-1].d,B=T.D.filter(x=>x.k).length,say=T.D.map((x,i)=>`meta ${i+1}: ${x.d>0?'+'+x.d:x.d<0?'meno '+-x.d:'pari'}${x.k==='f'?' (break fatto)':x.k==='s'?' (break subito)':''}`).join(', ');
  const r=!T.lose||(T.win&&T.win.len>=T.lose.len)?T.win:T.lose,ser=r&&r.len>=3?`Serie più lunga${r===T.win?'':' subita'}: ${nPl(r.len,'meta','mete')} di fila, dalla ${r.a}ª alla ${r.b}ª.`:'';

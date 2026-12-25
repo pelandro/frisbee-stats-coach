@@ -85,7 +85,7 @@ table.cmp .cvs{display:block;font-size:var(--fs-cap);font-weight:400;color:var(-
 .pcr{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0;font-size:var(--fs-sub)}
 .pcl{flex:1;min-width:0}.pcl small{display:block;font-size:var(--fs-cap);font-weight:400}
 .pcr>b{flex:none;font-variant-numeric:tabular-nums}
-.pci .pcl{color:var(--mu)}.pci{padding:var(--sp-1) 0;font-size:var(--fs-note)}.pci>b{color:var(--tx)}
+.pci{padding:6px 0}
 .pcs{height:0;border-top:.5px solid var(--sep);margin:var(--sp-2) 0}
 /* foto del giocatore: tondo toccabile (scegli o cambia la foto); senza foto resta il numero, con la foto il numero sta in un cartellino */
 .hero .pav{position:relative;flex:none;width:72px;height:72px;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;overflow:visible}
@@ -140,7 +140,7 @@ body:not(.edm) .rost .prt::after{content:"";flex:none;width:8px;height:8px;margi
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sg-g:#167a56;--sg-h:#49a982;--sg-l:#ef6b5b;--sg-w:#dc8526;--sg-n:#5a5f6b;--sg-d:#5b96dd}}
 :root[data-theme="dark"]{--sg-g:#167a56;--sg-h:#49a982;--sg-l:#ef6b5b;--sg-w:#dc8526;--sg-n:#5a5f6b;--sg-d:#5b96dd}
 .sg-g{background:var(--sg-g)}.sg-h{background:var(--sg-h)}.sg-l{background:var(--sg-l)}.sg-w{background:var(--sg-w)}.sg-n{background:var(--sg-n)}.sg-d{background:var(--sg-d)}
-.orh{font-size:var(--fs-body);padding-bottom:var(--sp-3);margin-bottom:var(--sp-3);border-bottom:.5px solid var(--sep)}
+.orh{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);font-size:var(--fs-body);padding-bottom:var(--sp-3);margin-bottom:var(--sp-3);border-bottom:.5px solid var(--sep)}
 .spg{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-5) var(--sp-6)}
 @media (min-width:760px){.spg{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
 .spl{min-width:0}
@@ -168,6 +168,13 @@ button.rch{width:100%;min-height:44px;margin:0;padding:0;border:0;border-radius:
 .rch .cv{flex:none;width:14px;height:8px;color:var(--mu);transition:transform var(--spr-smooth-d,var(--mv-fx)) var(--spr-smooth,ease)}.rc.op .rch .cv{transform:rotate(180deg)}
 .rc:not(.op){padding-top:8px;padding-bottom:8px}
 @media (prefers-reduced-motion:reduce){.rch .cv{transition:none}}
+/* tessere: se restano dispari l'ultima occupa la riga (niente buchi) */
+@media (max-width:699px){.kts .kt:last-child:nth-child(odd){grid-column:1/-1}}
+.kts .kt:only-child{grid-column:1/-1}.kts .kt:only-child .kl{min-height:0}
+/* i livelli sono quattro: la barra usa tutta la larghezza e ogni voce prende lo spazio del suo nome */
+.vbar .segc{max-width:420px}.vbar .segc>button{flex:1 1 auto;padding:4px 8px}
+/* foglio «Completa»: la scelta già registrata resta evidenziata */
+.sheet .grid>button[data-a=flv].on{background:var(--acf);color:var(--acx)}
 /* legenda del grafico dell'andamento, elenco dei migliori, gruppi di colonne della tabella */
 .tdl{display:flex;flex-wrap:wrap;gap:2px var(--sp-4)}
 .card.ldl .li:last-child{border-bottom:0}.ldl .lic .mu{display:block;font-size:var(--fs-note)}.ldl .lir b{font-size:var(--fs-t3);font-variant-numeric:tabular-nums}

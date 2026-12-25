@@ -68,7 +68,7 @@ export const UI = {
   TB: 'p',        /* gruppo di colonne della tabella dei giocatori */
   MF: 'all',      /* filtro delle mete: tutte · break fatti (f) · break subiti (s) */
   MO: null,       /* la meta aperta nella cronologia: {n: quante mete c'erano, i} */
-  BK: null,       /* da dove si è aperta la partita, se non dalla Home: 'all' = da Generali → Storico (il tasto indietro ci torna) */
+  BK: null,       /* da quale scheda si sono aperte le statistiche di una partita (Generali → Storico, scheda di un giocatore): «indietro» torna lì */
   LVDIR: 0,
   LVI: {},
   CONALL: false,

@@ -28,7 +28,7 @@ export function cfNums(gs) {
   const [u, t] = F.reduce((s, g) => { const [x, y] = score(g); return [s[0] + x, s[1] + y]; }, [0, 0]);
   const q2 = (x, y) => y >= LOW ? x / y : null;
   /* cmp = il valore da confrontare e il verso: sul turnover meno è meglio */
-  return {m, cmp: [[m >= LOW ? (u - t) / gs.length : null, 1], [q2(n.hold, n.no), 1], [q2(n.cl, n.hold), 1], [q2(n.brk, n.nd), 1], [q2(n.brk, n.bc), 1], [q2(q.go, q.np), 1], [q2(n.tot, m), -1], [q2(n.df, m), 1]], rows: [['Mete segnate–subite', u + '–' + t], ['Hold', p(n.hold, n.no)], ['Clean hold', p(n.cl, n.hold)], ['Break', p(n.brk, n.nd)], ['Break chance convertite', p(n.brk, n.bc)], ['Efficienza offensiva', p(q.go, q.np)], ['Turnover per meta', per(n.tot)], ['Difese per meta', per(n.df)]]};
+  return {m, cmp: [[m >= LOW ? (u - t) / gs.length : null, 1], [q2(n.hold, n.no), 1], [q2(n.cl, n.no), 1], [q2(n.brk, n.nd), 1], [q2(n.brk, n.bc), 1], [q2(q.go, q.np), 1], [q2(n.tot, m), -1], [q2(n.df, m), 1]], rows: [['Mete segnate–subite', u + '–' + t], ['Hold', p(n.hold, n.no)], ['Hold senza turnover', p(n.cl, n.no)], ['Break', p(n.brk, n.nd)], ['Break chance convertite', p(n.brk, n.bc)], ['Efficienza offensiva', p(q.go, q.np)], ['Turnover per meta', per(n.tot)], ['Difese per meta', per(n.df)]]};
 }
 export function cfHtml() {
   const I = cfItems(); if (I.length < 2) return '<div class="card"><b>Serve almeno un’altra partita</b><div class="mu mt4">Il confronto mette due partite o due eventi uno accanto all’altro.</div></div>';

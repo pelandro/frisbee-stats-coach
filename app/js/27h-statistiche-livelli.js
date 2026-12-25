@@ -59,7 +59,7 @@ function originCard(b, agg) {
     m: r && r.n.no >= LOW ? r.n.hold / r.n.no : null, mt: r ? refText(r, 'hold', r.n.hold, r.n.no) : ''}) : '';
   const dif = nd ? splitBar({t: 'In difesa', v: pct(s.bf, nd), s: `break · ${s.bf} su ${nd}`, P: [{l: 'Break fatti', n: s.bf, k: 'g'}, {l: 'Disco recuperato, non segnato', n: s.bw, k: 'w'}, {l: 'Disco mai recuperato', n: s.bn, k: 'n'}],
     m: r && r.n.nd >= LOW ? r.n.brk / r.n.nd : null, mt: r ? refText(r, 'break', r.n.brk, r.n.nd) : ''}) : '';
-  const head = no && nd ? `<div class="orh"><b>${nPl(s.bf, 'break fatto', 'break fatti')}, ${nPl(s.bs, 'subito', 'subiti')}: ${fpm(s.bf - s.bs)}</b></div>` : '';
+  const head = no && nd ? `<div class="orh"><b>${nPl(s.bf, 'break fatto', 'break fatti')}, ${nPl(s.bs, 'subito', 'subiti')}</b><span class="mu">${s.bf === s.bs ? 'in pari' : 'saldo ' + fpm(s.bf - s.bs)}</span></div>` : '';
   return `<h2 id="orig">${agg ? 'Come nascono le mete' : 'Come è nato il risultato'}</h2><div class="card">${head}<div class="spg">${att}${dif}</div>${lowNote(no, 'in attacco')}${lowNote(nd, 'in difesa')}${legend('lgk', 'Hold = meta segnata partendo in attacco · Break = meta segnata partendo in difesa · Break subito = meta persa partendo in attacco · Disco recuperato, non segnato = abbiamo ripreso il disco almeno una volta, poi hanno segnato loro. Ogni meta sta in una sola voce: hold e break sono i nostri punti, il resto sono i loro.')}</div>`;
 }
 /* i tipi di turnover, dal più frequente: le quote si calcolano solo su quelli con il tipo indicato, e si dice quanti mancano */
@@ -69,7 +69,7 @@ function turnTypes(n) {
 }
 /* quanti turnover hanno il dato, e il tasto per completarli (solo in una partita) */
 const missNote = (b, k, tot, what) => k < tot ? `<div class="mu fs13 mt8">${k ? `${what} indicat${what === 'Tipo' ? 'o' : 'a'} in ${k} su ${tot}` : `${what} non ancora indicat${what === 'Tipo' ? 'o' : 'a'}`}.${b.gm ? '' : ' Le percentuali contano solo quelli.'}</div>` : '';
-const fillBtn = b => { if (b.gm) return ''; const n = fillList(b.id).length; return n ? `<button class="big mt8" data-a="fill">✏ Completa ${nPl(n, 'turnover', 'turnover')}</button>` : ''; };
+const fillBtn = b => { if (b.gm) return ''; const n = fillList(b.id).length; return n ? `<button class="big mt12" data-a="fill">✏ Completa ${nPl(n, 'turnover', 'turnover')}</button>` : ''; };
 function turnCard(b, agg) {
   const n = teamNums(b), m = n.no + n.nd, r = agg ? null : refNums(b), rm = r ? r.n.no + r.n.nd : 0, T = turnTypes(n);
   if (!n.tot) return `<h2 id="turn">Turnover</h2><div class="card mu">Nessun turnover registrato in ${mete(m)}.</div>`;
@@ -123,7 +123,7 @@ export function lvSummary(b, agg) {
 /* ---- Analisi: una sezione alla volta ---- */
 function secAttack(b) {
   const n = teamNums(b), O = sub(b, p => p.type === 'O'), q = possNums(b);
-  return `<div class="card">${tiles(kpi('Hold', n.hold, n.no) + tile('Hold senza turnover', pct(n.cl, n.no), n.no ? `${n.cl} su ${n.no}${n.hold ? ' · ' + pct(n.cl, n.hold) + ' degli hold' : ''}` : 'nessun dato') + kpi('Efficienza offensiva', q.go, q.np, 'possessi') + per('Turnover per meta in attacco', O.tot, O.no))}${lowNote(n.no, 'in attacco')}${legend('lga', 'Hold = mete segnate partendo in attacco · Hold senza turnover (clean hold) = mete in attacco chiuse in goal senza perdere il disco · Efficienza offensiva = possessi nostri chiusi in goal, in tutte le mete: un possesso comincia con il disco a inizio meta o quando lo recuperiamo, e finisce con un nostro goal o un nostro turnover · Turnover per meta in attacco = solo le mete partite in attacco.')}</div>`;
+  return `<div class="card">${tiles(kpi('Hold', n.hold, n.no) + tile('Hold senza turnover', pct(n.cl, n.no), n.no ? `${n.cl} su ${n.no}${n.hold ? ' · ' + pct(n.cl, n.hold) + ' degli hold' : ''}` : 'nessun dato') + kpi('Efficienza offensiva', q.go, q.np, 'possessi') + per('Turnover per meta in attacco', O.tot, O.no))}${lowNote(n.no, 'in attacco')}${legend('lga', 'Hold = mete segnate partendo in attacco · Hold senza turnover (detto anche clean hold) = mete in attacco chiuse in goal senza perdere il disco · Efficienza offensiva = possessi nostri chiusi in goal, in tutte le mete: un possesso comincia con il disco a inizio meta o quando lo recuperiamo, e finisce con un nostro goal o un nostro turnover · Turnover per meta in attacco = solo le mete partite in attacco.')}</div>`;
 }
 function secDefence(b) {
   const n = teamNums(b), D = sub(b, p => p.type === 'D'), q = possNums(b), rec = n.df + n.oe, ot = n.df - n.tf - n.sd;
@@ -163,14 +163,14 @@ export function lvPlayers(b, agg) {
 }
 
 /* ---- Mete (una partita) ---- */
-const kv = (l, v, s) => `<div class="pcr pci"><span class="pcl">${l}${s ? ` <small class="mu">${s}</small>` : ''}</span><b>${v}</b></div>`;
+const kv = (l, v) => `<div class="pcr pci"><span class="pcl">${l}</span><b>${v}</b></div>`;
 export function lvPoints(g) {
   const A = allPts(g).map((p, i) => ({p, i})).filter(x => inPer(g, x.i) && ctxOk(x.p)), F = {all: () => true, f: x => bk(x.p) === 'f', s: x => bk(x.p) === 's'}, cnt = k => A.filter(F[k]).length;
   const cur = F[UI.MF] ? UI.MF : 'all', L = A.filter(F[cur]), o = recapOpen(g, null), n = teamNums(fv(g)), us = g.tos.filter(x => x.team === 'us').length;
   const chip = (k, l) => `<button class="chip ${cur === k ? 'on' : 'alt'} sm" data-a="mf" data-v="${k}" aria-pressed="${cur === k}">${l} · ${cnt(k)}</button>`;
   const list = L.length ? `<div class="recaps">${L.map(x => recapCard(g, x.p, x.i, x.i === o)).join('')}</div>` : `<div class="card mu">${cur === 'f' ? 'Nessun break fatto' : cur === 's' ? 'Nessun break subito' : 'Nessuna meta'} in questa selezione.</div>`;
   return `<div class="chips lvc">${chip('all', 'Tutte')}${chip('f', 'Break fatti')}${chip('s', 'Break subiti')}</div><p class="mu fs13 hint">Tocca una meta per vedere gli eventi, dare ⭐ o 💀 a chi era in campo o correggerla.</p>${list}
-  <h2 id="tmp">Tempi</h2><div class="card pcc">${kv('Durata media di una meta', n.avg ? fmt(n.avg) : '–')}${kv('Timeout nostri', us, 'su ' + g.tmax)}${kv('Timeout loro', g.tos.length - us, 'su ' + g.tmax)}</div>`;
+  <h2 id="tmp">Tempi</h2><div class="card pcc">${kv('Durata media di una meta', n.avg ? fmt(n.avg) : '–')}${kv('Timeout nostri', us + ' su ' + g.tmax)}${kv('Timeout loro', g.tos.length - us + ' su ' + g.tmax)}</div>`;
 }
 
 /* ---- Storico (Generali) ---- */
