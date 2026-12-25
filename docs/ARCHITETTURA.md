@@ -124,7 +124,7 @@ Una barra fissa **Riepilogo · Analisi · Giocatori · Mete** (in Generali l'ult
 - **Pochi casi:** sotto `LOW` = 5 niente verde e un avviso (`lowNote`, `quo`). La media di confronto compare solo con almeno due altre partite finite della stessa squadra e categoria, non escluse.
 - **Colori** `--sg-g` segnata, `--sg-h` segnata dopo un turnover, `--sg-l` break subito, `--sg-w` occasione non sfruttata, `--sg-d` e `--sg-n` neutri: stessi valori in `Palette.bar` su iOS. Il numero è sempre scritto accanto.
 - **iOS:** il motore riconosce questi pezzi e li consegna come blocchi (`split`, `bars`, `equation`, mete apribili) in `ios/engine/src/views/document.js`; li disegna `BlocksView.swift`.
-- **Test:** `tests/unit/livelli.test.mjs` (partita di 7 mete calcolata a mano), `completa.test.mjs`, `colonne-giocatori.test.mjs`, golden, `tests/visual`, difetti simulati `livelli:` e `completa:`.
+- **Test:** `tests/unit/livelli.test.mjs` (partita di 7 mete calcolata a mano), `completa.test.mjs`, scenario `s24-completa` (con ricaricamento della pagina), `colonne-giocatori.test.mjs`, golden, `tests/visual`, difetti simulati `livelli:` e `completa:`.
 
 ## 5. Salvataggio a strati
 

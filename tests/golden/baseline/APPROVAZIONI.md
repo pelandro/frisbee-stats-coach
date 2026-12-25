@@ -3596,3 +3596,8 @@
 **Motivo:** Storico, Avversari: punteggi col trattino lungo (6–8) come nel resto dell'app
 - istantanee cambiate o nuove: 1/69
 - 47_generali-storico-av
+
+## 2026-12-25 · s24-completa
+**Motivo:** scenario nuovo: «Completa» con ricaricamento della pagina
+- istantanee cambiate o nuove: 6/6
+- 01_riepilogo-da-completare, 02_primo-turnover, 03_non-ricordo-senza-tipo, 04_corretto-il-primo, 05_ne-resta-uno, 06_tutti-completi

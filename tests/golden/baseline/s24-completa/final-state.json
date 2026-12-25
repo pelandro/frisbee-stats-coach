@@ -1,0 +1,308 @@
+{
+ "roster": [
+  {
+   "id": "p1",
+   "name": "Anna",
+   "num": 1,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p2",
+   "name": "Bruno",
+   "num": 2,
+   "role": "C",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p3",
+   "name": "Carla",
+   "num": 3,
+   "role": null,
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p4",
+   "name": "Dario",
+   "num": 4,
+   "role": "C",
+   "line": "D",
+   "gen": null
+  },
+  {
+   "id": "p5",
+   "name": "Elena",
+   "num": 5,
+   "role": "H",
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p6",
+   "name": "Fabio",
+   "num": 6,
+   "role": null,
+   "line": "O",
+   "gen": null
+  },
+  {
+   "id": "p7",
+   "name": "Giulia",
+   "num": 7,
+   "role": "H",
+   "line": "D",
+   "gen": null
+  }
+ ],
+ "games": [
+  {
+   "id": "g1",
+   "name": "vs Torino",
+   "date": "20/10/2026",
+   "team": null,
+   "roster": [
+    {
+     "id": "p1",
+     "name": "Anna",
+     "num": 1,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p2",
+     "name": "Bruno",
+     "num": 2,
+     "role": "C",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p3",
+     "name": "Carla",
+     "num": 3,
+     "role": null,
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p4",
+     "name": "Dario",
+     "num": 4,
+     "role": "C",
+     "line": "D",
+     "gen": null
+    },
+    {
+     "id": "p5",
+     "name": "Elena",
+     "num": 5,
+     "role": "H",
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p6",
+     "name": "Fabio",
+     "num": 6,
+     "role": null,
+     "line": "O",
+     "gen": null
+    },
+    {
+     "id": "p7",
+     "name": "Giulia",
+     "num": 7,
+     "role": "H",
+     "line": "D",
+     "gen": null
+    }
+   ],
+   "cat": "O",
+   "first": "O",
+   "ev": null,
+   "day": null,
+   "time": null,
+   "mode": "grass",
+   "maxp": 7,
+   "cap": 15,
+   "half": null,
+   "ov": null,
+   "sel": [],
+   "points": [
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "to",
+       "p": "p1",
+       "k": "l",
+       "loc": "c"
+      },
+      {
+       "t": "def",
+       "p": "p2",
+       "k": "n"
+      },
+      {
+       "t": "goal",
+       "s": "p3",
+       "a": "p2",
+       "k": "n"
+      }
+     ],
+     "type": "O",
+     "t0": 1000,
+     "t1": 61000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "to",
+       "p": "p4",
+       "k": "l",
+       "loc": "c"
+      },
+      {
+       "t": "them"
+      }
+     ],
+     "type": "O",
+     "t0": 1000,
+     "t1": 61000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "to",
+       "p": "unk",
+       "loc": "c"
+      },
+      {
+       "t": "them"
+      }
+     ],
+     "type": "O",
+     "t0": 1000,
+     "t1": 61000
+    },
+    {
+     "players": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "field": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7"
+     ],
+     "events": [
+      {
+       "t": "pull",
+       "p": "p1",
+       "out": false
+      },
+      {
+       "t": "def",
+       "p": "p5",
+       "k": "n"
+      },
+      {
+       "t": "to",
+       "p": "p6",
+       "k": "p",
+       "loc": "m"
+      },
+      {
+       "t": "them"
+      }
+     ],
+     "type": "D",
+     "t0": 1000,
+     "t1": 61000
+    }
+   ],
+   "cur": null,
+   "tmax": 2,
+   "tos": [],
+   "t0": 1000,
+   "tend": 1792483200000,
+   "u": 1792483211340
+  }
+ ],
+ "events": [],
+ "evId": null,
+ "gid": "g1",
+ "tab": "stats",
+ "nf": null,
+ "teams": [],
+ "tmv": 1,
+ "exc": [],
+ "dels": [],
+ "schema": 3
+}
