@@ -114,8 +114,8 @@ final class ViewModelTests: XCTestCase {
         }
         try engine.act("tab", "game")
         // il numero di timeout si cambia da qui; la partita si può chiudere anche in parità, dopo conferma
-        try engine.perform(try XCTUnwrap(try engine.snapshot().live?.timeouts?.limit?.more))
-        XCTAssertEqual(try engine.snapshot().live?.timeouts?.limit?.label, "Timeout per squadra · 3")
+        try engine.perform(try XCTUnwrap(try engine.snapshot().live?.timeouts?.limit?.plus))
+        XCTAssertEqual(try engine.snapshot().live?.timeouts?.limit?.value, "3")
         let end = try XCTUnwrap(try engine.snapshot().live?.end)
         XCTAssertFalse(end.isOff)
         try engine.perform(end)

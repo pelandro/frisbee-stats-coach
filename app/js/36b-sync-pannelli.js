@@ -4,9 +4,10 @@ import {esc} from './01-util.js';
 import {toast} from './21-avvisi.js';
 import {render} from './32-render.js';
 import {SY, syEmailOk, syIn, syLoginPw, syLogout, syOn, SYUI} from './34b-sync-rete.js';
-import {syConfName, syLinkMerge, syLinkNew, syResolve, syncNow, syPending} from './34c-sync-motore.js';
+import {syConfName, syLinkMerge, syLinkNew, syResolve, syncNow} from './34c-sync-motore.js';
 import {acctOthers, acctOnLogout, acctRemove, acctSave, acctSwitch} from './34d-account-multipli.js';
-import {archCount, archWhen, cfmSheet} from './36a-archivio-pannelli.js';
+import {svSaveNow} from './34-persistenza-cloud.js';
+import {archCount, cfmSheet, quando} from './36a-archivio-pannelli.js';
 
 const syInp=(id,attrs,val,lab)=>`<input id="${id}" ${attrs} aria-label="${lab}"${SYUI.err?' aria-invalid="true"':''} value="${esc(val)}" class="mb8">`;
 const syNote=()=>SYUI.err?`<br><b role="alert">${esc(SYUI.err)}</b>`:'';
@@ -25,7 +26,7 @@ export function sySheetHtml(sh){
   return cfmSheet('Togliere questi dati dal dispositivo?','<b>'+acName(a)+'</b>: '+acN(a)+'.<br>Vengono cancellati da questo dispositivo. <b>Online non cambia niente</b>: se l’account esiste, li ritrovi accedendo di nuovo.'+(a.uid==='local'?'<br><b>Questi dati non sono online: si perdono.</b>':''),{back:'shx',html:`<button class="big cfa dng" data-a="acrmgo" data-v="${esc(a.uid)}">Togli dal dispositivo</button><button class="big cfc" data-a="shx">Annulla</button>`})}
  return ''}
 /* ---- conflitti: la stessa partita (o la rosa) cambiata su due dispositivi ---- */
-const syWhen=u=>u>1e12?' · modificata '+archWhen(u):'';
+const syWhen=u=>u>1e12?' · modificata '+quando(u):'';
 const syGl=i=>i?`${i.points} ${i.points===1?'meta':'mete'} · ${i.us}–${i.them}`:'';
 const syRl=i=>i?`${i.players} ${i.players===1?'giocatore':'giocatori'} · ${i.events} ${i.events===1?'evento':'eventi'} · ${i.teams} ${i.teams===1?'squadra':'squadre'}`:'';
 function syConfSheet(){const c=SY.conf[0];if(!c)return '';const n=SY.conf.length,nm=esc(syConfName(c)),dt=(c.l.info&&c.l.info.date)||(c.r.info&&c.r.info.date)||'';
@@ -48,7 +49,7 @@ function syConfSheet(){const c=SY.conf[0];if(!c)return '';const n=SY.conf.length
   btns=btn('both','Tieni entrambe','la mia resta com’è e quella online diventa una partita a parte',1)+btn('mine','Tieni quella di questo dispositivo','quella online viene sostituita')+btn('theirs','Usa quella online','quella di questo dispositivo viene sostituita (prima salvo una copia)')}
  return cfmSheet(title+(n>1?' <span class="mu fs13">(1 di '+n+')</span>':''),msg,{back:'shx',html:btns+(n>1?`<button class="big cfc" data-a="syresall">Per tutte le ${n}: tieni la più recente</button>`:'')+`<button class="big cfc" data-a="shx">Decido dopo</button>`})}
 /* avvisi: scheda nella Home, riga nella card Salvataggio */
-const syConfTxt=()=>{const n=SY.conf.length;return n+(n===1?' elemento modificato':' elementi modificati')+' su due dispositivi'};
+export const syConfTxt=()=>{const n=SY.conf.length;return n+(n===1?' elemento modificato':' elementi modificati')+' su due dispositivi'};
 export const syConfNote=()=>SY.conf.length?`<div class="card warnc" role="status"><b>⚠ ${syConfTxt()}</b><div class="mu mt4">Scegli quale versione tenere. Finché non decidi non sovrascrivo niente e queste modifiche non vengono inviate.</div><button class="big mt8" data-a="syconf">Scegli cosa tenere</button></div>`:'';
 export const syRender=()=>{try{render()}catch(e){}};
 function syInputs(){const a=document.getElementById('syem'),c=document.getElementById('sypwd');if(a)SYUI.email=a.value.trim();if(c)SYUI.pw=c.value}
@@ -82,17 +83,17 @@ export async function syUiResAll(){let last='ok';
 export function syUiNoLink(){SY.ask=null;syLogout();SY.expired=false;SYS.cloud='off';SYS.cloudErr='accedi per attivarlo';toast('Non collegato: i dati restano sul dispositivo')}
 export function syUiRetry(){if(!syOn()){toast('Sincronizzazione online non configurata');return}
  if(!syIn()){SYUI.err='';UI.SHEET={k:'syin'};return}
- syncNow('full').then(()=>{toast(SYS.cloud==='ok'?'Sincronizzato ✓':'Sincronizzazione non riuscita: '+(SYS.cloudErr||'errore'),{err:SYS.cloud!=='ok'});syRender()})}
-/* righe e bottone della card Salvataggio */
+ svSaveNow();   /* prima si riscrive (e si rilegge) sul dispositivo, poi si sincronizza */
+ syncNow('full').then(()=>{const c=SYS.cloud,lk=SYS.localOk===false;
+  toast(c==='ok'?(lk?'Sincronizzato, ma la memoria di questo dispositivo non salva':SY.conf.length?'Sincronizzato: resta da scegliere cosa tenere':'Tutto salvato e sincronizzato ✓'):c==='sync'?'Sincronizzazione già in corso…':SYS.cloudErr==='senza rete'?'Senza rete: sincronizzo appena torna la connessione':'Sincronizzazione non riuscita: '+(SYS.cloudErr||'errore'),{err:c==='ok'?lk:c!=='sync'&&SYS.cloudErr!=='senza rete'});syRender()})}
+/* account e bottoni della card Salvataggio (lo stato è in svNow, 34) */
 /* più account sullo stesso telefono: ognuno ha i suoi dati; «Passa a» cambia archivio senza mescolare niente */
 const acN=a=>a.games+(a.games===1?' partita':' partite')+(a.roster?' · '+a.roster+(a.roster===1?' giocatore':' giocatori'):'');
 const acName=a=>a.uid==='local'?'Dati senza account':esc(a.email||'Account');
-const acRows=()=>{const L=acctOthers(),o=SY.owner;if(!L.length&&!o)return '';
+const acRows=()=>{const L=acctOthers(),o=SY.owner||(syIn()?{email:SY.email}:null);if(!L.length&&!o)return '';
  const mine=o?`<div class="kvr"><span><b>${esc(o.email||'Account')}</b></span><span class="mu">${syIn()?'attivo':'non connesso'}</span></div>`:(L.length?`<div class="kvr"><span><b>Dati senza account</b></span><span class="mu">attivi</span></div>`:'');
  const rest=L.map(a=>`<div class="kvr"><span>${acName(a)}<br><span class="mu fs13">${acN(a)}${a.sess||a.uid==='local'?'':' · da accedere'}</span></span><span class="acb"><button class="chip" data-a="acsw" data-v="${esc(a.uid)}">Passa a</button><button class="chip alt" data-a="acrm" data-v="${esc(a.uid)}" aria-label="Rimuovi dal dispositivo: ${esc(a.email||'dati senza account')}">Rimuovi</button></span></div>`).join('');
  return `<div class="mt8"><b>Account su questo dispositivo</b><div class="mu fs13 mt4">Ogni account ha i suoi dati: passando dall’uno all’altro non si mescolano.</div><div class="kvl mt4">${mine}${rest}</div></div>`};
-export const syLines=()=>{if(!syOn())return '';const p=syIn()?syPending().length:0;
- return (SY.conf.length?`<div class="mt4"><b>⚠ ${syConfTxt()}</b></div><div class="grid g1 mt8"><button data-a="syconf">Scegli cosa tenere</button></div>`:'')+`<div class="mu mt4">${syIn()?'Account: '+esc(SY.email)+(SY.last?' · ultima sincronizzazione '+archWhen(SY.last):'')+(p?' · '+p+(p===1?' modifica in attesa':' modifiche in attesa'):''):'Online: non hai ancora fatto l’accesso'}</div>`};
 export const syBtn=()=>syOn()?acRows()+`<div class="grid g1 mt8">${syIn()?'<button data-a="syin">＋ Aggiungi o cambia account</button><button data-a="syout">Esci dall’account</button>':'<button data-a="syin">☁ Accedi per sincronizzare</button>'}</div>`:'';
 
 /* istruzioni di avvio di questo file: eseguite da js/main.js dopo il caricamento di tutti i moduli, nell'ordine degli script originali */

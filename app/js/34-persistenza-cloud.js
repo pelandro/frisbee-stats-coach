@@ -3,19 +3,44 @@ import {esc} from './01-util.js';
 import {META, persistLocal, SPACEWARN, spacePct, SV} from './02a-archivio-base.js';
 import {ARCH, archFlush, archList, STOR, storPersist, storRefresh, svLevel} from './02b-archivio-copie.js';
 import {glassLbl} from './04-tema.js';
-import {archWhen} from './36a-archivio-pannelli.js';
-import {SY, syNextU} from './34b-sync-rete.js';
-import {syBtn, syLines} from './36b-sync-pannelli.js';
+import {archCount, quando} from './36a-archivio-pannelli.js';
+import {SY, syIn, syNextU, syOn} from './34b-sync-rete.js';
+import {syFree} from './34c-sync-motore.js';
+import {syBtn, syConfTxt} from './36b-sync-pannelli.js';
 import {fieldControls} from './26-filtri.js';
 import {CHEV, svgI} from './30-icone-navigazione.js';
 const LS={};
-const cloudTxt=()=>SYS.cloud==='ok'?'☁ Salvataggio online attivo'+(SYS.localOk===false?' (memoria del dispositivo non disponibile)':''):SYS.cloud==='sync'?'☁ Salvataggio in corso…':SYS.cloud==='err'?'⚠ Salvataggio online non riuscito'+(SYS.cloudErr?' ('+SYS.cloudErr+')':'')+(SYS.localOk===false?'':': i dati restano sul dispositivo'):SYS.localOk===false?(svLevel()==='copies'?'⚠ La memoria del dispositivo non salva: i dati sono nelle copie automatiche':svLevel()==='retry'?'⏳ Salvataggio non riuscito: riprovo…':'⚠ Nessun salvataggio attivo'+(SYS.cloudErr?' ('+SYS.cloudErr+')':'')+': scarica un backup'):'Dati salvati sul dispositivo'+(SYS.cloudErr?' · online non attivo ('+SYS.cloudErr+')':'');
+/* LO STATO DEI SALVATAGGI IN UNA FRASE SOLA: t = che cosa è al sicuro e dove · s = che cosa succede adesso o che cosa serve fare · k = ok · wait (in corso, o in attesa della rete) · warn (serve attenzione).
+   Senza rete non è un errore: in campo è normale, e i dati partono da soli appena torna. I testi con «online» hanno la loro frase per iCloud in ios/engine/src/cloud.js. */
+export function svNow(){const L=svLevel(),r=(k,t,s)=>({k,t,s}),here='Salvato su questo dispositivo',e=SYS.cloudErr||'';
+ if(SYS.NEWER)return r('warn','Solo consultazione','I dati sono di una versione più recente dell’app: aggiornala per modificarli.');
+ if(SYS.SAVELOCK)return r('warn','Salvataggio sospeso','Prima scegli che cosa fare dei dati che non si riescono a leggere.');
+ const n=syIn()?syFree().length:0;
+ if(SYS.localOk===false){
+  if(syIn()&&SYS.cloud==='ok'&&!n)return r('warn','Salvato solo online','La memoria di questo dispositivo non funziona: scarica anche un backup.');
+  if(L==='retry')return r('wait','Salvataggio non riuscito','Riprovo da solo: aspetta un attimo prima di chiudere l’app.');
+  if(L==='copies')return r('warn','La memoria del dispositivo non salva','I dati sono al sicuro nelle copie automatiche. Scarica comunque un backup.');
+  return r('warn','I dati non vengono salvati','Scarica subito un backup: chiudendo l’app li perderesti.')}
+ if(!syOn())return r('ok','Tutto salvato su questo dispositivo','L’app salva da sola a ogni tocco.');
+ if(!syIn())return SY.expired?r('warn',here,'L’accesso è scaduto: accedi di nuovo per ritrovare i dati anche sugli altri dispositivi.')
+  :r('ok','Tutto salvato su questo dispositivo','L’app salva da sola a ogni tocco. Accedi per ritrovare i dati anche sugli altri dispositivi.');
+ if(SY.conf.length)return r('warn',syConfTxt(),'Scegli quale versione tenere: finché non decidi non sovrascrivo niente.');
+ if(SY.ask)return r('warn',here,'Scegli come collegare i dati di questo dispositivo a quelli online.');
+ if(SYS.cloud==='sync')return r('wait','Sincronizzazione in corso…','I dati sono già salvati su questo dispositivo.');
+ if(SYS.cloud==='err')return e==='senza rete'?r('wait',here,n?'Senza rete: '+(n===1?'1 modifica parte da sola':n+' modifiche partono da sole')+' appena torna la connessione.':'Senza rete: la sincronizzazione riparte da sola appena torna la connessione.')
+  :r('warn','Sincronizzazione non riuscita',(e?e.charAt(0).toUpperCase()+e.slice(1)+'. ':'')+'I dati sono salvati su questo dispositivo e riprovo da solo.');
+ if(n)return r('wait',here,(n===1?'1 modifica sta':n+' modifiche stanno')+' per partire.');
+ return SYS.cloud==='ok'?r('ok','Tutto salvato','Su questo dispositivo e online'+(SY.last?' · ultima sincronizzazione '+quando(SY.last):'')+'.')
+  :r('ok',here,SY.last?'Ultima sincronizzazione '+quando(SY.last)+'.':'La sincronizzazione parte da sola tra poco.')}
+/* la stessa cosa in poche parole, per la riga in cima alla Home */
+export const svShort=()=>{const n=svNow();return n.k==='ok'?(syIn()&&SYS.cloud==='ok'?'☁ Tutto salvato, anche online':'✓ '+n.t):(n.k==='wait'?'⏳ ':'⚠ ')+n.t+(n.k==='wait'&&SYS.cloud==='err'?' · senza rete':'')};
 /* modalità campo: scelte indipendenti (S.fxr, S.hic, S.nwk = schermo acceso in partita spento), solo su questo dispositivo */
 const fieldCard=()=>`<div class="card"><b>Modalità campo</b><div class="mu fs13 mt4">Per giocare all\u2019aperto, sotto il sole. Solo su questo dispositivo.</div>${fieldControls()}</div>`;
 export const lookCard=()=>{const v=S.glass==null?55:+S.glass;return `<h2>Aspetto</h2><div class="card"><div class="pch"><b>Effetto vetro</b><span class="mu" id="glassv">${glassLbl()}</span></div><input id="glassr" type="range" min="0" max="100" step="1" value="${v}" style="--rv:${v}%" aria-label="Trasparenza dell'effetto vetro"><div class="rlab mu"><span>Più trasparente</span><span>Più colorato</span></div><div class="mu fs12 mt8">Quanto si vede attraverso barra, pulsanti e avvisi in vetro.</div></div>${fieldCard()}`};
 const fmtBytes=n=>n<1e6?Math.max(1,Math.round(n/1e3))+' KB':(n/1e6).toFixed(1).replace('.',',')+' MB';
-const copTxt=()=>ARCH.ok?archList().length+(STOR.usage?' · '+fmtBytes(STOR.usage):''):'non disponibili';
-const bkTxt=()=>META.lb?archWhen(META.lb):'mai';
+/* che cosa sono e quando è stata fatta l'ultima: «3» o «mai» da soli non dicono niente */
+const copTxt=()=>{if(!ARCH.ok)return 'Non disponibili su questo dispositivo: scarica ogni tanto un backup';const L=archList();return 'Per tornare indietro se sbagli. '+(L.length?'Ultima: '+quando(L[0].t):'La prima arriva da sola')};
+const bkTxt=()=>'Un file con tutti i dati, da conservare fuori dall’app. '+(META.lb?'Ultimo: '+quando(META.lb):syIn()?'Ultimo: mai':'Mai fatto: senza, se perdi il dispositivo perdi anche i dati');
 export const spaceNote=()=>spacePct()>=SPACEWARN?`<div class="card spw" role="status"><b>⚠ Archivio pieno al ${spacePct()} %</b><div class="mu mt4">Scarica un backup ed elimina le partite delle stagioni vecchie: le ritrovi con «Importa» quando servono.</div><button class="big mt8" data-a="bkdl">⬇ Scarica backup</button></div>`:'';
 const kvr=(k,v)=>`<div class="kvr"><span>${k}</span><span>${v}</span></div>`;   /* riga etichetta · valore, come nelle Impostazioni di iOS */
 const sRow=(a,ic,t,sub)=>`<button class="li" data-a="${a}"><span class="ico">${svgI(ic)}</span><span class="lic"><b>${t}</b><span class="mu">${sub}</span></span><span class="lir mu">${CHEV}</span></button>`;
@@ -42,15 +67,19 @@ export function svSaveNow(){
  return ok?(was===false?'':'Salvato sul dispositivo ✓'):'Salvataggio non riuscito'+(svLevel()==='copies'?': i dati sono nelle copie automatiche, scarica comunque un backup':': scarica subito un backup')}
 /* testo del foglio «Dettagli» (uno per riga: cosa, stato) */
 export function svDetails(){const L=svLevel(),rows=[];
- const lv={ok:'salva',retry:'ha appena fallito: sto riprovando',copies:'non salva (ci sono le copie automatiche)',critical:'non salva e non ci sono copie'}[L];
- rows.push(['Memoria del dispositivo',lv+(SYS.localOk===false&&SV.err?' · '+SV.err:'')+(SV.since&&SYS.localOk===false?' · dalle '+hhmm(SV.since):'')]);
- rows.push(['Copie automatiche',ARCH.ok?(ARCH.err?'errore: '+ARCH.err:ARCH.cur?'ultima alle '+hhmm(ARCH.cur.t)+' ('+ARCH.cur.games+(ARCH.cur.games===1?' partita':' partite')+')':'ancora nessuna'):'non disponibili su questo dispositivo']);
- rows.push(['Spazio usato',spacePct()+' %']);
- if(SYS.cloud)rows.push(['Online',SYS.cloud==='ok'?'allineato':SYS.cloud==='sync'?'in corso':SYS.cloud==='err'?'non riuscito'+(SYS.cloudErr?' ('+SYS.cloudErr+')':''):'non attivo']);
- if(SYS.NEWER)rows.push(['Dati di questo dispositivo','scritti da una versione più recente dell’app (schema '+SYS.NEWER.schema+'): non li modifico']);
+ const lv={ok:'funziona',retry:'ha appena fallito: sto riprovando',copies:'non salva (ci sono le copie automatiche)',critical:'non salva e non ci sono copie'}[L];
+ rows.push(['Memoria del dispositivo',lv+(SYS.localOk===false&&SV.err?' · '+SV.err:'')+(SV.since&&SYS.localOk===false?' · dalle '+hhmm(SV.since):'')+(L==='ok'&&STOR.persisted?' · non viene svuotata da sola':'')]);
+ rows.push(['Copie automatiche',ARCH.ok?(ARCH.err?'errore: '+ARCH.err:ARCH.cur?'ultima '+quando(ARCH.cur.t)+' ('+ARCH.cur.games+(ARCH.cur.games===1?' partita':' partite')+')':'ancora nessuna'):'non disponibili su questo dispositivo']);
+ rows.push(['Spazio usato',spacePct()+' % del massimo'+(STOR.usage?' · '+fmtBytes(STOR.usage)+' con le copie':'')]);
+ if(syOn())rows.push(['Online',!syIn()?'accesso non fatto':SYS.cloud==='ok'?'sincronizzato'+(SY.last?' '+quando(SY.last):''):SYS.cloud==='sync'?'sincronizzazione in corso':SYS.cloud==='err'?'non riuscito'+(SYS.cloudErr?' ('+SYS.cloudErr+')':''):'in attesa']);
+ if(SYS.NEWER)rows.push(['Dati di questo dispositivo','scritti da una versione più recente dell’app: non li modifico']);
  if(SY&&SY.newer&&Object.keys(SY.newer).length)rows.push(['Dati online',Object.keys(SY.newer).length+' elementi di una versione più recente: non li tocco']);
  return rows}
-export const saveCard=()=>`<h2>Salvataggio</h2><div class="card"><div class="sst">${cloudTxt()}</div><div class="kvl">${kvr('Memoria del dispositivo',SYS.localOk===false?'non disponibile':'attiva'+(STOR.persisted?' · protetta':''))}${kvr('Ultimo backup',bkTxt())}</div>${spaceNote()}${syLines()}<div class="grid mt12"><button class="pri" data-a="savenow">💾 Salva ora</button><button data-a="retrydb">🔄 Riprova online</button></div><div class="lst">${sRow('bkdl','down','Scarica backup','Un file .json con tutti i dati, da reimportare quando vuoi')}${sRow('impick','up','Importa backup / PDF','Ripristina da un backup o da un PDF di partita')}${sRow('snaplist','hist','Copie automatiche',copTxt())}</div>${syBtn()}${SYS.APPVER?`<div class="mu fs12">Versione dell\u2019app: ${SYS.BUILD?esc(SYS.BUILD)+' · ':''}${esc(SYS.APPVER)}</div>`:''}</div>`;
+const SVI={ok:'check',wait:'sync',warn:'warn'};
+/* La sezione «Salvataggio»: lo stato in una frase, quanti dati ci sono, UN tasto (sincronizza se si può, altrimenti salva), poi backup, importazione, copie e dettagli, ognuno con a che cosa serve.
+   Il tasto è verde solo quando c'è davvero qualcosa da fare: l'app salva da sola, non deve sembrare che senza toccarlo i dati si perdano. */
+export function saveCard(){const n=svNow(),conf=SY.conf.length&&syIn(),bad=n.k==='warn';
+ return `<h2>Salvataggio</h2><div class="card"><div class="svs ${n.k}" role="status"><span class="ico">${svgI(SVI[n.k])}</span><span class="svx"><b>${esc(n.t)}</b><span class="mu">${esc(n.s)}</span></span></div><div class="kvl">${kvr('In archivio',archCount({games:S.games.length,roster:S.roster.length}))}</div>${spaceNote()}<div class="grid g1 mt8">${conf?'<button class="pri" data-a="syconf">Scegli cosa tenere</button>':''}${syIn()?`<button${bad&&!conf?' class="pri"':''} data-a="retrydb">🔄 ${bad&&!conf?'Riprova ora':'Sincronizza ora'}</button>`:`<button${bad?' class="pri"':''} data-a="savenow">💾 ${bad?'Riprova a salvare':'Salva ora'}</button>`}</div><div class="lst">${sRow('bkdl','down','Scarica backup',bkTxt())}${sRow('impick','up','Importa backup / PDF','Riprende i dati da un backup, o una partita dal suo PDF')}${sRow('snaplist','hist','Copie automatiche',copTxt())}${sRow('svd','info','Dettagli','Memoria, copie e spazio usato')}</div>${syBtn()}</div>${SYS.APPVER?`<div class="mu fs12 ver">Versione ${SYS.BUILD?esc(SYS.BUILD)+' ('+esc(SYS.APPVER)+')':esc(SYS.APPVER)}</div>`:''}`}
 const sig=x=>JSON.stringify(Object.assign({},x,{u:0}));
 /* a ogni modifica la partita (o la rosa) riceve una versione nuova, sempre più alta della precedente e di quella online già nota (syNextU in 34b) */
 const rosSig=()=>JSON.stringify([S.roster,S.events,S.teams].concat(S.lines?[S.lines]:[]));

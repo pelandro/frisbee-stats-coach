@@ -60,7 +60,7 @@ export function trkCard(g) {
   const c = g.cur, T = trkPend(g), k = trkHold(g), lock = locked(c);
   const ok = k.us && k.tr;
   const st = lock ? 'Pull da fare: tocca il campo dove arriva (facoltativo), poi «Registra pull»'
-    : !k.us ? 'Disco avversario: se lo recuperate, tocca il campo dove succede (facoltativo), poi «Difesa» o «Turnover»'
+    : !k.us ? 'Disco avversario: se lo recuperate, tocca il campo dove succede (facoltativo), poi «Difesa» o «Loro errore»'
     : !k.tr ? 'Possesso già iniziato prima di passare alla registrazione avanzata: i passaggi di questo possesso non si registrano. Dal prossimo sì.'
     : ok && !T.ch && T.x && trkZona(g, T.x[0]) === 'att' ? '🎯 End zone avversaria: tocca chi ha segnato'
     : ok && T.ch ? '✎ Tocca chi ha il disco adesso. Se hai perso dei passaggi, restano non registrati: non vengono inventati'

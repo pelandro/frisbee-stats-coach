@@ -154,9 +154,9 @@ test('copertura: mete e possessi nostri tracciati su totali', () => {
 
 test('coerenza: la catena dei passaggi (il ricevitore è il lanciatore successivo) si controlla solo nei possessi tracciati', () => {
   assert.deepEqual(T.trkIssues(pt('O', [ps('a', 'b'), ps('b', 'c'), E.goal('d', 'c', 'n')])), []);
-  assert.match(T.trkIssues(pt('O', [ps('a', 'b'), ps('c', 'd'), E.goal('a', 'd', 'n')]))[0], /Evento 2: il lanciatore non è chi ha ricevuto/);
-  assert.match(T.trkIssues(pt('O', [ps('a', 'b'), E.goal('d', 'c', 'n')]))[0], /Evento 2: chi fa assist/);
-  assert.match(T.trkIssues(pt('O', [ps('a', 'b'), E.to('c', 'l')]))[0], /Evento 2: chi lancia/);
+  assert.match(T.trkIssues(pt('O', [ps('a', 'b'), ps('c', 'd'), E.goal('a', 'd', 'n')]))[0], /Azione 2: il lanciatore non è chi ha ricevuto/);
+  assert.match(T.trkIssues(pt('O', [ps('a', 'b'), E.goal('d', 'c', 'n')]))[0], /Azione 2: chi fa assist/);
+  assert.match(T.trkIssues(pt('O', [ps('a', 'b'), E.to('c', 'l')]))[0], /Azione 2: chi lancia/);
   assert.deepEqual(T.trkIssues(pt('O', [ps('a', 'b'), Object.assign(E.to('c', 'p'), { f: 'b' })])), []);   // drop: chi lancia (f) è il ricevitore precedente, `p` è chi ha lasciato cadere
   assert.match(T.trkIssues(pt('O', [ps('a', 'b'), Object.assign(E.to('c', 'p'), { f: 'a' })]))[0], /chi lancia/);
   assert.deepEqual(T.trkIssues(pt('O', [ps('a', 'b'), ps('c', 'd'), E.goal('a', 'd', 'n')], null)), []);   // meta non tracciata: nessun controllo sulla catena

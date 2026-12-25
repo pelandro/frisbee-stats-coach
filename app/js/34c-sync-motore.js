@@ -43,7 +43,7 @@ function syPlan(L,R,K){K=K||{};const pull=[],push=[],same=[],conf=[];
 export function syForget(){const L=syLocal();Object.keys(L).forEach(id=>{if(SY.known[id]>L[id].u)delete SY.known[id]});sySave()}
 export const syPending=()=>{const L=syLocal();return Object.keys(L).filter(id=>L[id].u>(SY.known[id]||0))};
 /* in attesa e NON in conflitto: solo queste partono da sole */
-const syFree=()=>{const c=new Set(SY.conf.map(x=>x.id));return syPending().filter(id=>!c.has(id))};
+export const syFree=()=>{const c=new Set(SY.conf.map(x=>x.id));return syPending().filter(id=>!c.has(id))};
 /* corpo di un documento da inviare */
 function syDoc(id){const L=syLocal()[id];if(!L)return null;
  if(L.del)return{id,u:L.u,deleted:true};

@@ -15,7 +15,7 @@ const vM1 = (s, n) => n > 0 ? vAv(s, n, 1) + ' m' : '–';
 export const vMt = s => (Math.round(s) < 0 ? '\u2212' : '') + Math.abs(Math.round(s));
 /* tipi di lancio nelle statistiche: solo backhand e forehand, tutti gli altri insieme (la registrazione resta dettagliata) */
 const VTY = [['bh', 'Backhand', ['bh']], ['fh', 'Forehand', ['fh']], ['ot', 'Altri <small>(hammer, scoober, blade, altro)</small>', ['ha', 'sc', 'bl', 'ot']]];
-const vBk = b => b.b == null ? 'Da ' + b.a + ' in su' : b.a === b.b ? b.a : b.a === 0 ? 'Fino a ' + b.b : b.a + '–' + b.b;   /* nome di una fascia adattiva */
+const vBk = b => b.b == null ? b.a + ' o più passaggi' : b.a === b.b ? nPl(b.a, 'passaggio', 'passaggi') : b.a === 0 ? 'Fino a ' + nPl(b.b, 'passaggio', 'passaggi') : b.a + '–' + b.b + ' passaggi';   /* nome di una fascia adattiva */
 
 /* prima come si muove il disco (quattro numeri), poi quando i passaggi portano al goal, il tipo di lancio e il resto in righe */
 export function trkTeamHtml(T) {
@@ -34,7 +34,7 @@ export function trkTeamHtml(T) {
   ];
   /* ciò che non ha dati (–) non si disegna: una riga sola dice cosa manca */
   const has = x => x[1] !== '–', tl = top.filter(has).map(x => tile(...x)).join(''), rw = more.filter(has).map(([l, v, n]) => `<div class="pcr pci"><span class="pcl">${l} <small class="mu">${n}</small></span><b>${v}</b></div>`).join(''), manca = top.concat(more).filter(x => !has(x)).map(x => x[0].toLowerCase());
-  const bk = trkBands(tp.ps), t3 = bars(bk.map(b => ({l: vBk(b) + ' passaggi', v: vPc(b.g, b.n), s: su(b.g, b.n), f: b.n ? b.g / b.n : 0, k: b.n < LOW ? 'n' : 'g'})));
+  const bk = trkBands(tp.ps), t3 = bars(bk.map(b => ({l: vBk(b), v: vPc(b.g, b.n), s: su(b.g, b.n), f: b.n ? b.g / b.n : 0, k: b.n < LOW ? 'n' : 'g'})));
   const yk = VTY.map(([, l, ks]) => ({l, n: ks.reduce((a, y) => a + (T.ty[y] ? T.ty[y].n : 0), 0), c: ks.reduce((a, y) => a + (T.ty[y] ? T.ty[y].c : 0), 0)})).filter(y => y.n), yn = yk.reduce((a, y) => a + y.n, 0);
   const cov = `Passaggi registrati in <b>${c.pk}</b> ${c.pk === 1 ? 'meta' : 'mete'} su ${c.pt} · <b>${c.tr}</b> ${c.tr === 1 ? 'possesso' : 'possessi'} su ${c.poss}${c.gm > 1 ? ' · ' + c.gk + ' partite su ' + c.gm : ''}`;
   return `<div class="card avst"><div class="mu mb6">${cov}</div>${tl ? tiles(tl) : ''}${manca.length ? `<div class="mu fs12 mt8">Senza dati per ora: ${manca.join(', ')}.</div>` : ''}</div>

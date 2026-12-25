@@ -53,7 +53,7 @@ test('senza configurazione la sincronizzazione è spenta e la card non dice null
 test('accesso: email e password, errori comprensibili, sessione salvata e riletta', APP_ONLY, async () => {
   const fake = new FakeSupabase(), d = device(fake);
   assert.equal(d.ev('syOn()'), true); assert.equal(d.ev('syIn()'), false);
-  assert.match(d.ev('saveCard()'), /Online: non hai ancora fatto l’accesso/); assert.match(d.ev('saveCard()'), /data-a="syin"/);
+  assert.match(d.ev('saveCard()'), /Accedi per ritrovare i dati anche sugli altri dispositivi/); assert.match(d.ev('saveCard()'), /data-a="syin"/);
   fake.addUser('anna@esempio.it', 'una-password-lunga');
   await assert.rejects(d.ev("syLoginPw('anna@esempio.it','sbagliata')"), e => /email o password errate/.test(e.msg));
   fake.pwLimit = true; await assert.rejects(d.ev("syLoginPw('anna@esempio.it','una-password-lunga')"), e => /troppi tentativi/.test(e.msg)); fake.pwLimit = false;
@@ -63,7 +63,7 @@ test('accesso: email e password, errori comprensibili, sessione salvata e rilett
   // riavvio: la sessione si rilegge
   const again = loadApp({ globals: Object.assign({}, CFG), preStore: { 'ult-auth': d.app.store.get('ult-auth'), 'ult-sync': d.app.store.get('ult-sync') || '' } });
   assert.equal(again.ev('syIn()'), true); assert.equal(again.ev('SY.email'), 'anna@esempio.it');
-  assert.match(d.ev('saveCard()'), /Account: anna@esempio.it/); assert.match(d.ev('saveCard()'), /data-a="syout"/);
+  assert.match(d.ev('saveCard()'), /anna@esempio.it<\/b><\/span><span class="mu">attivo/); assert.match(d.ev('saveCard()'), /data-a="syout"/);
 });
 
 test('piano: scaricare / inviare / già allineati / conflitto, con lapidi e versioni note', APP_ONLY, () => {
@@ -496,7 +496,7 @@ test('senza rete: le modifiche restano in attesa, lo stato lo dice, al ritorno d
   a.edit(`S.games.find(g=>g.id==='${gid(1)}').name='Offline 1'`); a.edit("S.roster.push({id:'z',name:'Z'})");
   await a.sync('push');
   assert.equal(a.ev('cloud'), 'err'); assert.equal(a.ev('cloudErr'), 'senza rete'); assert.equal(a.pending(), 2);
-  assert.match(a.ev('cloudTxt()'), /Salvataggio online non riuscito \(senza rete\)/); assert.match(a.ev('saveCard()'), /2 modifiche in attesa/);
+  assert.match(a.ev('saveCard()'), /class="svs wait".*Salvato su questo dispositivo<\/b>.*Senza rete: 2 modifiche partono da sole appena torna la connessione/);
   assert.ok(a.app.sb.__q.some(x => x[1] >= 5000));                                                           // un nuovo tentativo è in programma
   assert.equal(a.S().games[0].name !== undefined, true);                                                     // i dati sul telefono sono intatti
   fake.offline = false; await a.sync('full');
@@ -528,7 +528,7 @@ test('sessione revocata: si chiede di accedere di nuovo, i dati restano; dopo il
   fake.revokeAll(); fake.expireAccess();
   a.edit(`S.games[0].name='solo sul telefono'`); await a.sync('push');
   assert.equal(a.ev('syIn()'), false); assert.equal(a.ev('SY.expired'), true); assert.equal(a.ev('cloud'), 'off'); assert.equal(a.ev('cloudErr'), 'accesso scaduto: accedi di nuovo');
-  assert.match(a.ev('cloudTxt()'), /online non attivo \(accesso scaduto: accedi di nuovo\)/); assert.match(a.ev('saveCard()'), /data-a="syin"/);
+  assert.match(a.ev('saveCard()'), /class="svs warn".*L’accesso è scaduto: accedi di nuovo/); assert.match(a.ev('saveCard()'), /data-a="syin"/);
   assert.equal(a.S().games[0].name, 'solo sul telefono'); assert.equal(a.app.store.get('ult-auth'), undefined);
   assert.ok(Object.keys(JSON.parse(a.app.store.get('ult-sync')).known).length >= 2);                          // ciò che era allineato resta annotato
   await a.login(); a.ev('SY.expired=false');
@@ -582,10 +582,10 @@ test('modifiche appena fatte non si sincronizzano se non ce ne sono in attesa (n
 
 test('stato in intestazione e nella card durante e dopo la sincronizzazione', APP_ONLY, async () => {
   const fake = new FakeSupabase(), a = device(fake, { state: mkState(1) }); await a.join();
-  assert.match(a.ev('cloudShort()'), /Salvato online/); assert.match(a.ev('cloudTxt()'), /Salvataggio online attivo/);
-  assert.match(a.ev('saveCard()'), /ultima sincronizzazione \d\d\/\d\d\/2026 \d\d:\d\d/); assert.doesNotMatch(a.ev('saveCard()'), /in attesa/);
+  assert.equal(a.ev('svShort()'), '☁ Tutto salvato, anche online'); assert.match(a.ev('saveCard()'), /class="svs ok".*Tutto salvato<\/b>/);
+  assert.match(a.ev('saveCard()'), /Su questo dispositivo e online · ultima sincronizzazione (oggi|\d\d\/\d\d(\/\d{4})?) alle \d\d:\d\d/); assert.match(a.ev('saveCard()'), /data-a="retrydb">🔄 Sincronizza ora</); assert.doesNotMatch(a.ev('saveCard()'), /savenow/);   // un tasto solo
   fake.offline = true; a.edit(`S.games[0].name='y'`); await a.sync('push');
-  assert.match(a.ev('cloudShort()'), /Salvataggio online non riuscito/); assert.match(a.ev('saveCard()'), /1 modifica in attesa/);
+  assert.equal(a.ev('svShort()'), '⏳ Salvato su questo dispositivo · senza rete'); assert.match(a.ev('saveCard()'), /1 modifica parte da sola/);   // senza rete non è un allarme
 });
 
 test('una partita eliminata qui e mai arrivata online non resta «in attesa»', APP_ONLY, async () => {

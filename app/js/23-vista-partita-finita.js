@@ -12,7 +12,7 @@ export function finishedHtml(g){
  const[u,t]=score(g),n=teamNums(g),A=allPts(g);
  const[res,col,col2]={l:['SCONFITTA','#d0362a','#a8261b'],d:['PAREGGIO','#4a5a6a','#33404d']}[esito(g)]||['VITTORIA','#17845b','#0e6545'];
  const evn=g.ev?(S.events.find(e=>e.id===g.ev)||{name:''}).name:'';
- const sub=[evn,g.day?'Day '+g.day:'',g.date||'',tOf(g)?'ore '+tOf(g):'',g.t0?'durata '+dur(g):'',A.length+' mete'].filter(Boolean).map(esc).join(' · ');
+ const sub=[evn,g.day?'Giorno '+g.day:'',g.date||'',tOf(g)?'ore '+tOf(g):'',g.t0?'durata '+dur(g):'',A.length+' mete'].filter(Boolean).map(esc).join(' · ');
  const m=n.no+n.nd,todo=fillList(g.id).length;
  /* quattro numeri, nel formato di tutta l'app (percentuale e «x su N»); come è nato il risultato e chi ha inciso sono in Statistiche */
  const T=tiles(kpi('⚡ Break',n.brk,n.nd)+kpi('🏃 Hold',n.hold,n.no)+tile('↻ Turnover',n.tot,m?dec(n.tot/m,2)+' per meta':'')+tile('🛡 Difese',n.df,nPl(n.oe,'errore avversario','errori avversari')));

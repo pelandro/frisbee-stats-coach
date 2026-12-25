@@ -59,7 +59,7 @@ export const spacePct=()=>Math.round((SYS.stored||0)/SPACECAP*100);
    SV.fails = errori di fila · SV.retries = nuovi tentativi già fatti · SV.since = quando è cominciato l'errore · SV.err = motivo (testo breve) · SV.hook(evento) = chi ridisegna (impostato da 33).
    Durante la registrazione non si dice nulla finché un nuovo tentativo può ancora andare a buon fine (errore temporaneo): se il problema dura, vedi svLevel in 02b. */
 export const SV={fails:0,retries:0,since:0,err:'',tm:0,okAt:0,hook:null},SV_MAXRETRY=3;
-const svErrTxt=e=>{const n=String(e&&e.name||'Errore'),m=String(e&&e.message||'');return(/quota/i.test(n+m)?'memoria piena (QuotaExceededError)':n)+(m&&!/quota/i.test(n+m)?': '+m.slice(0,100):'')};
+const svErrTxt=e=>{const n=String(e&&e.name||'Errore'),m=String(e&&e.message||'');return(/quota/i.test(n+m)?'memoria piena':n)+(m&&!/quota/i.test(n+m)?': '+m.slice(0,100):'')};
 const svRetry=()=>{if(SV.tm||SV.retries>=SV_MAXRETRY)return;
  SV.tm=setTimeout(()=>{SV.tm=0;SV.retries++;persistLocal(true);if(SV.hook)SV.hook('retry')},1500*Math.pow(2,SV.retries))};   /* dopo 1,5 s, 3 s, 6 s */
 /* verify = dopo la scrittura si rilegge: il successo si dichiara solo se il testo salvato è proprio quello (Riprova, Salva ora, primo salvataggio dopo un errore) */

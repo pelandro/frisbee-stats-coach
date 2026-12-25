@@ -231,9 +231,7 @@ struct ListView: View {
                 ItemButton(item: item.action) {
                     HStack(spacing: 14) {
                         if let symbol = item.icon.flatMap({ IconText.symbols[$0] }) {
-                            Image(systemName: symbol).font(.system(size: 16, weight: .semibold)).foregroundColor(item.color == nil ? Palette.ac : .white)
-                                .frame(width: 36, height: 36)
-                                .background(Palette.hex(item.color) ?? Palette.acFill.opacity(0.15), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            IconBadge(symbol: symbol, ink: item.color == nil ? Palette.ac : .white, fill: Palette.hex(item.color) ?? Palette.acFill.opacity(0.15))
                         }
                         VStack(alignment: .leading, spacing: 2) {
                             iconText(item.title).font(.jakarta(16, .semibold)).foregroundColor(item.action.destructive == true ? Palette.loss : Palette.tx)
@@ -830,11 +828,18 @@ struct LegendView: View {
 struct HelpRow: View {
     let help: HelpBlock
 
+    /// lo stato dei salvataggi: verde a posto, grigio in corso, arancione se serve attenzione
+    private var ink: Color {
+        switch help.tone {
+        case "wait": return Palette.mu
+        case "warn": return Palette.to
+        default: return Palette.ac
+        }
+    }
+
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: help.icon.flatMap { IconText.symbols[$0] } ?? "info.circle").font(.system(size: 16, weight: .semibold)).foregroundColor(Palette.ac)
-                .frame(width: 36, height: 36).background(Palette.acFill.opacity(0.15), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-                .accessibilityHidden(true)
+            IconBadge(symbol: help.icon.flatMap { IconText.symbols[$0] } ?? "info.circle", ink: ink, fill: help.tone == nil || help.tone == "ok" ? Palette.acFill.opacity(0.15) : ink.opacity(0.14))
             VStack(alignment: .leading, spacing: 3) {
                 Text(help.title).font(.jakarta(16.5, .bold)).foregroundColor(Palette.tx).accessibilityAddTraits(.isHeader)
                 iconText(help.text).font(.jakarta(14.5, relativeTo: .subheadline)).foregroundColor(Palette.mu).lineSpacing(2).fixedSize(horizontal: false, vertical: true)

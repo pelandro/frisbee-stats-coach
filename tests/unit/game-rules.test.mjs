@@ -5,6 +5,8 @@ import { loadApp } from './helpers/load-original.mjs';
 import { E, mkPoint, mkGame } from '../fixtures/builders.mjs';
 
 const app = loadApp();
+const APP = process.env.APP_TARGET === 'app', N = APP ? 'Azione ' : 'Evento ';   // nell'app «evento» è solo il torneo
+const PULL = N + '1: in difesa il pull deve essere ' + (APP ? 'la prima azione' : 'il primo evento');
 const goalPt = () => mkPoint('O', [E.goal('a', 'b', 'n')]);
 const themPt = () => mkPoint('O', [E.them()]);
 const many = (n, f) => Array.from({ length: n }, f);
@@ -160,22 +162,22 @@ test('Mixed: quote raggiunte (nomi in ombra) e ABBA fissa dopo la prima meta', (
 test('issues: segnala le incoerenze di una meta', () => {
   const I = p => app.call('issues', p);
   assert.deepEqual(I(mkPoint('O', [E.goal('a', 'b', 'n')])), []);
-  assert.deepEqual(I(mkPoint('D', [E.def('b')])), ['Evento 1: in difesa il pull deve essere il primo evento']);
-  assert.deepEqual(I(mkPoint('O', [E.to('a', 'l'), E.to('b', 'l')])), ['Evento 2: turnover senza avere il disco']);
-  assert.deepEqual(I(mkPoint('O', [E.def('a')])), ['Evento 1: difesa avendo il disco']);
-  assert.deepEqual(I(mkPoint('O', [E.goal('a', 'a', 'n')])), ['Evento 1: chi segna e chi fa assist coincidono']);
-  assert.deepEqual(I(mkPoint('O', [E.goal('a', 'b', 'n')], { players: ['a'] })), ['Evento 1: giocatore non in linea in questa meta']);
-  assert.deepEqual(I(mkPoint('O', [E.callahan('a')])), ['Evento 1: goal senza assist (Callahan) avendo il disco']);
+  assert.deepEqual(I(mkPoint('D', [E.def('b')])), [PULL]);
+  assert.deepEqual(I(mkPoint('O', [E.to('a', 'l'), E.to('b', 'l')])), [N + '2: turnover senza avere il disco']);
+  assert.deepEqual(I(mkPoint('O', [E.def('a')])), [N + '1: difesa avendo il disco']);
+  assert.deepEqual(I(mkPoint('O', [E.goal('a', 'a', 'n')])), [N + '1: chi segna e chi fa assist coincidono']);
+  assert.deepEqual(I(mkPoint('O', [E.goal('a', 'b', 'n')], { players: ['a'] })), [N + '1: giocatore non in linea in questa meta']);
+  assert.deepEqual(I(mkPoint('O', [E.callahan('a')])), [N + '1: goal senza assist (Callahan) avendo il disco']);
   assert.deepEqual(I(mkPoint('O', [E.goal('a', 'b', 'n'), E.goal('c', 'd', 'n')])), ['Ci sono più esiti finali nella stessa meta']);
-  assert.deepEqual(I(mkPoint('D', [E.pull('a'), E.pull('b')])), ['Evento 2: pull duplicato']);
-  assert.deepEqual(I(mkPoint('O', [E.pull('a')])), ['Evento 1: pull in una meta in attacco']);
+  assert.deepEqual(I(mkPoint('D', [E.pull('a'), E.pull('b')])), [N + '2: pull duplicato']);
+  assert.deepEqual(I(mkPoint('O', [E.pull('a')])), [N + '1: pull in una meta in attacco']);
   assert.deepEqual(I(mkPoint('O', [E.goal('a', 'unk')])), []);   // "non ricordo" non è un'incoerenza
 });
 
 test('issues: pull di giocatore fuori maggioranza di genere (Mixed)', () => {
   const a = loadApp({ state: { roster: [], games: [mkGame({ id: 'gx', cat: 'M', roster: MROSTER })], gid: 'gx', tab: 'game' } });
   const msg = a.call('issues', mkPoint('D', [E.pull('f1')], { players: ['m1', 'f1'], maj: 'M' }));
-  assert.deepEqual(msg, ['Evento 1: pull fatto da un giocatore non della maggioranza di genere']);
+  assert.deepEqual(msg, [N + '1: pull fatto da un giocatore non della maggioranza di genere']);
 });
 
 test('needN: giocatori in campo = min(tetto, rosa)', () => {

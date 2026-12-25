@@ -140,7 +140,11 @@ private struct EventRow: View {
     @EnvironmentObject private var model: AppModel
     let event: EventSummary
 
-    private var detail: String { ((event.tags ?? []) + [event.record]).filter { !$0.isEmpty }.joined(separator: " · ") }
+    private var results: String {
+        guard let games = event.games, games > 0 else { return "Nessuna partita" }
+        return [games == 1 ? "1 partita" : "\(games) partite", event.record].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+    private var tags: String { (event.tags ?? []).filter { !$0.isEmpty }.joined(separator: " · ") }
 
     var body: some View {
         Button {
@@ -153,11 +157,11 @@ private struct EventRow: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(event.name).font(.jakarta(16.5, .semibold)).foregroundColor(Palette.tx)
-                    if !detail.isEmpty { Text(detail).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu) }
+                    Text(results).font(.jakarta(13.5, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu)
+                    if !tags.isEmpty { Text(tags).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu) }
                 }
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                if let games = event.games { Text(games == 0 ? "Nessuna partita" : games == 1 ? "1 partita" : "\(games) partite").font(.jakarta(13.5, .medium, relativeTo: .footnote)).foregroundColor(Palette.mu).fixedSize() }
                 Chevron()
             }
             .padding(.horizontal, 16).padding(.vertical, 14)

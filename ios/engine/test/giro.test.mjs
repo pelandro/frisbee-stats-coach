@@ -7,8 +7,8 @@ import { parseHtml } from '../src/minidom.js';
 import { pieno } from '../../../tests/fixtures/archivio.mjs';
 import { makeState } from '../../../tests/fixtures/builders.mjs';
 
-/* comandi del sito che su iPhone sono fatti con elementi di sistema: menu ⋯, scorrimento della riga, barra in alto, campo toccabile, «riprova» dell'archivio online */
-const NATIVI = new Set(['menu', 'swo', 'back', 'fldm', 'help', 'av_f', 'retrydb']);
+/* comandi del sito che su iPhone sono fatti con elementi di sistema: menu ⋯, scorrimento della riga, barra in alto, campo toccabile, e, in «Modifica meta», «Modifica»: lì «Elimina» si vede sempre */
+const NATIVI = new Set(['menu', 'swo', 'back', 'fldm', 'help', 'av_f']);
 /* comandi che l'app mostra sempre nella barra in alto o in basso, o nei menu delle schede: sul sito compaiono da un'altra parte */
 const BARRE = new Set(['tab', 'delg', 'nfx', 'edm', 'egx', 'undo']);
 const flat = (x, out = []) => { if (Array.isArray(x)) x.forEach(v => flat(v, out)); else if (x && typeof x === 'object') { if (typeof x.a === 'string') out.push(x); Object.values(x).forEach(v => flat(v, out)); } return out; };
@@ -34,7 +34,7 @@ async function giro(seme, passi, seed) {
     if (n % 100 === 99) { const riaperta = await (await createEngine({ seedRaw: h.store.get('ult-stats2') })).state(); assert.deepEqual(riaperta.games.map(dati), S.games.map(dati), 'dopo la riapertura i dati sono diversi' + dove()); }
     const sito = new Map(parseHtml(h.call('screenHtml')).find(e => e.attrs['data-a'] !== undefined && !nascosto(e)).map(e => { const a = e.attrs, x = { a: a['data-a'], v: a['data-v'], i: a['data-i'], r: a['data-r'] }; return [key(x), { ...x, off: a.disabled !== undefined || /(^|\s)off(\s|$)/.test(a.class || '') }]; }));
     const app = new Map(flat(view).map(x => [key(x), x])); for (const s of (view.live && view.live.setup && view.live.setup.sections) || []) for (const p of s.players) app.set('tog|' + p.id + '||', null);
-    for (const [k, s] of sito) assert.ok(app.has(k) || NATIVI.has(s.a), `manca nell'app ${k}` + dove());
+    for (const [k, s] of sito) assert.ok(app.has(k) || NATIVI.has(s.a) || (s.a === 'edm' && view.name === 'document' && view.inGame), `manca nell'app ${k}` + dove());
     for (const [k, x] of app) if (x) { if (!sito.has(k)) assert.ok(BARRE.has(x.a), `solo nell'app: ${k} «${x.label}»` + dove()); else assert.equal(!!x.off, sito.get(k).off, `${k} «${x.label}»: acceso o spento diverso dal sito` + dove()); }
     const L = flat(view.modal || view).filter(x => !x.off && !['updgo', 'wd_go'].includes(x.a));   // «aggiorna» ricarica la pagina, il meteo chiede internet
     if (!L.length || caso() < .04) { for (let q = 0; q < 4 && h.call('view').modal; q++) await h.act('close'); await h.act('tab', ['home', 'all', 'team', 'set'][Math.floor(caso() * 4)]); continue; }

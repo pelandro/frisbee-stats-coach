@@ -33,15 +33,17 @@ export const cloudLinking = () => linking;
 /* I testi nati per il servizio online, detti per iCloud. Solo frasi intere dell'app (mai la parola «online» da sola):
    così nomi di partite, giocatori e note scritti dall'utente non cambiano. */
 const PHRASES = [
-  ['Salvato online', 'Salvato su iCloud'],
-  ['Salvataggio online', 'Salvataggio su iCloud'],
-  [' · online non attivo (', ' · iCloud non attivo ('],
+  ['Tutto salvato, anche online', 'Tutto salvato, anche su iCloud'],
+  ['Salvato solo online', 'Salvato solo su iCloud'],
+  ['Su questo dispositivo e online', 'Su questo dispositivo e su iCloud'],
+  ['di questo dispositivo a quelli online.', 'di questo dispositivo a quelli su iCloud.'],
+  ['o spazio online è finito', 'o spazio su iCloud è finito'],
+  ['Il servizio non risponde', 'iCloud non risponde'],
   ['Online ci sono', 'Su iCloud ci sono'],
   ['Online questo account è ancora vuoto.', 'iCloud è ancora vuoto.'],
   ['Online non cambia niente', 'Su iCloud non cambia niente'],
   ['Online è cambiato di nuovo', 'Su iCloud è cambiato di nuovo'],
   ['Dati online', 'Dati su iCloud'],
-  ['Riprova online', 'Riprova con iCloud'],
   ['Collegare i dati online?', 'Collegare i dati su iCloud?'],
   ['Usa solo i dati online', 'Usa solo i dati su iCloud'],
   ['dati non sono online', 'dati non sono su iCloud'],
@@ -60,7 +62,6 @@ const PHRASES = [
   ['Sincronizzazione online', 'Sincronizzazione iCloud'],
   ['il servizio non risponde', 'iCloud non risponde'],
   ['Hai fatto l’accesso come iCloud. ', ''],
-  ['Account: iCloud', 'iCloud'],
   ['collegati all’account iCloud', 'di un altro account Apple'],
   ['li carico su questo account', 'li carico su iCloud']
 ];

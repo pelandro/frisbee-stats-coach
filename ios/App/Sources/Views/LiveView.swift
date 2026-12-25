@@ -99,13 +99,7 @@ struct LiveView: View {
                     .padding(.horizontal, 6)
                 }
                 if let limit = timeouts.limit {
-                    HStack(spacing: 2) {
-                        Text(limit.label).font(.jakarta(15, .semibold)).foregroundColor(Palette.tx).monospacedDigit()
-                        Spacer()
-                        StepKey(item: limit.less, symbol: "minus")
-                        StepKey(item: limit.more, symbol: "plus")
-                    }
-                    .padding(.horizontal, 6)
+                    StepperRow(block: limit).padding(.horizontal, 6)
                 }
             }
         }
@@ -258,19 +252,6 @@ private struct CountdownRow: View {
     }
 }
 
-private struct StepKey: View {
-    let item: ActionItem
-    let symbol: String
-
-    var body: some View {
-        ItemButton(item: item) {
-            Image(systemName: symbol).font(.system(size: 15, weight: .semibold)).foregroundColor(Palette.ac)
-                .frame(width: 48, height: Metric.regular).background(Palette.fill, in: Capsule())
-        }
-        .accessibilityLabel(item.label)
-    }
-}
-
 /// Una riga chiusa che dice già l'essenziale; si apre con un tocco.
 private struct FoldRow<Content: View>: View {
     let summary: String
@@ -311,16 +292,9 @@ private struct TargetView: View {
 
     var body: some View {
         FoldRow(summary: target.summary, open: target.open, toggle: target.toggle) {
-            ForEach(Array(target.steps.enumerated()), id: \.offset) { _, step in
-                HStack(spacing: 2) {
-                    Text(step.label).font(.jakarta(15, .semibold)).monospacedDigit().foregroundColor(Palette.tx)
-                    Spacer()
-                    StepKey(item: step.less, symbol: "minus")
-                    StepKey(item: step.more, symbol: "plus")
-                }
-            }
+            ForEach(Array(target.steps.enumerated()), id: \.offset) { StepperRow(block: $0.element) }
             if !target.caps.isEmpty {
-                HStack(spacing: 8) { ForEach(Array(target.caps.enumerated()), id: \.offset) { ActionButton(item: $0.element, look: .pill) } }
+                HStack(spacing: 8) { ForEach(Array(target.caps.enumerated()), id: \.offset) { ActionButton(item: $0.element, look: .pill, fillsRow: true) } }.fixedSize(horizontal: false, vertical: true)
             }
             Text(target.note).font(.jakarta(13, relativeTo: .footnote)).foregroundColor(Palette.mu).fixedSize(horizontal: false, vertical: true)
         }

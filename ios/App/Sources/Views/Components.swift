@@ -135,6 +135,8 @@ struct ActionButton: View {
     @ScaledMetric(relativeTo: .body) private var unit: CGFloat = 1
     let item: ActionItem
     var look: Look = .automatic
+    /// Accanto a un altro tasto: prende tutta l'altezza della riga, così i due restano alti uguali anche se una scritta va a capo.
+    var fillsRow = false
 
     var body: some View {
         if item.toggle == true {
@@ -177,7 +179,7 @@ struct ActionButton: View {
         case .pill:
             title(15.5, .semibold, tint: strong || item.destructive == true ? nil : Palette.ac)
                 .padding(.horizontal, 14).padding(.vertical, 8)
-                .frame(maxWidth: .infinity, minHeight: Metric.regular * min(unit, 1.3) + extra)
+                .frame(maxWidth: .infinity, minHeight: Metric.regular * min(unit, 1.3) + extra, maxHeight: fillsRow ? .infinity : nil)
                 .modifier(Paint(item: item, shape: Capsule(), depth: depth))
         case .chip:
             HStack(spacing: 7) {
@@ -198,7 +200,7 @@ struct ActionButton: View {
                 title(15.5, .semibold)
             }
             .padding(.horizontal, 8).padding(.vertical, 8)
-            .frame(maxWidth: .infinity, minHeight: (inSheet ? Metric.main : Metric.regular) * min(unit, 1.3) + extra)   // nei fogli si sceglie in fretta: più alti
+            .frame(maxWidth: .infinity, minHeight: (inSheet ? Metric.main : Metric.regular) * min(unit, 1.3) + extra, maxHeight: fillsRow ? .infinity : nil)   // nei fogli si sceglie in fretta: più alti
             .modifier(Paint(item: item, shape: Capsule(), depth: depth))
         case .tool:
             VStack(spacing: 6) {
@@ -288,7 +290,7 @@ struct SegmentedBar: View {
     var fits = false
 
     var body: some View {
-        HStack(spacing: 2) {
+        SegmentsLayout(stretch: !fits) {
             ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                 ItemButton(item: item) {
                     VStack(spacing: 1) {
@@ -327,6 +329,53 @@ struct SegmentedBar: View {
                     .overlay(Capsule().strokeBorder(highContrast ? Palette.sep : Palette.edge, lineWidth: 1))
             }
         }
+    }
+}
+
+/// Segmenti larghi uguali finché ogni parola ci sta; altrimenti ognuno quanto gli serve. Così le scritte restano tutte della stessa grandezza
+/// (con le caselle tutte uguali si rimpiccioliva solo la voce più lunga).
+private struct SegmentsLayout: Layout {
+    var spacing: CGFloat = 2
+    var stretch = true
+
+    private func widths(_ subviews: Subviews, in total: CGFloat?) -> [CGFloat] {
+        let natural = subviews.map { $0.sizeThatFits(.unspecified).width }
+        let sum = natural.reduce(0, +)
+        guard let total, total.isFinite, !natural.isEmpty else { return natural }
+        let room = max(0, total - spacing * CGFloat(natural.count - 1))
+        if sum > room { return natural.map { $0 * room / max(sum, 1) } }
+        guard stretch else { return natural }
+        let even = room / CGFloat(natural.count)
+        if (natural.max() ?? 0) <= even { return natural.map { _ in even } }
+        return natural.map { $0 + (room - sum) / CGFloat(natural.count) }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let widths = widths(subviews, in: proposal.width)
+        let height = zip(subviews, widths).map { $0.sizeThatFits(ProposedViewSize(width: $1, height: nil)).height }.max() ?? 0
+        return CGSize(width: widths.reduce(0, +) + spacing * CGFloat(max(0, widths.count - 1)), height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        for (view, width) in zip(subviews, widths(subviews, in: bounds.width)) {
+            view.place(at: CGPoint(x: x, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: width, height: bounds.height))
+            x += width + spacing
+        }
+    }
+}
+
+/// L'icona di una riga (elenchi, aiuto, impostazioni del dispositivo): sempre lo stesso quadretto.
+struct IconBadge: View {
+    let symbol: String
+    var ink = Palette.ac
+    var fill = Palette.acFill.opacity(0.15)
+
+    var body: some View {
+        Image(systemName: symbol).font(.system(size: 16, weight: .semibold)).foregroundColor(ink)
+            .frame(width: 36, height: 36)
+            .background(fill, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .accessibilityHidden(true)
     }
 }
 

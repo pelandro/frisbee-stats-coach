@@ -27,7 +27,7 @@ test('la cartella da pubblicare: build.json c\'è sempre (n = 0 se non si passa 
   assert.match(fs.readFileSync(path.join(tmp, 'B', 'sw.js'), 'utf8'), /build\.json/);
   fs.rmSync(tmp, { recursive: true, force: true });
 });
-test('l\'app mostra «numero · codice» solo se ha letto il numero', () => {
+test('l\'app mostra «Versione numero (codice)» solo se ha letto il numero, altrimenti il codice', () => {
   const src = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../app/js/34-persistenza-cloud.js'), 'utf8');
-  assert.match(src, /Versione dell\\u2019app: \$\{SYS\.BUILD\?esc\(SYS\.BUILD\)\+' · ':''\}\$\{esc\(SYS\.APPVER\)\}/);
+  assert.match(src, /Versione \$\{SYS\.BUILD\?esc\(SYS\.BUILD\)\+' \('\+esc\(SYS\.APPVER\)\+'\)':esc\(SYS\.APPVER\)\}/);
 });

@@ -198,16 +198,16 @@ test('mappa di calore: una cella per ogni evento con posizione, i numeri, il tot
   load([mkG('g1', G1.points)]); reset(); app.ev('OPEN.anhm=true');
   let h = hh();
   assert.ok(rects(h) >= 1 && rects(h) <= 5, 'densità a 5 livelli netti'); assert.match(h, /<filter id="hmb"/); assert.equal((h.match(/class="ht"/g) || []).length, 0);   // i numeri si scrivono solo dove ci sono almeno 2 eventi nel riquadro
-  assert.match(h, /<b>6<\/b> eventi con posizione su <b>7<\/b> \(gli altri non hanno la posizione/);
+  assert.match(h, /<b>6<\/b> azioni con posizione su <b>7<\/b> \(gli altri non hanno la posizione/);
   assert.match(h, /aria-label="End zone dove segniamo 17%, zona centrale 67%, end zone che difendiamo 17%"/); assert.match(h, /Segniamo <b>[^<]*<\/b>/); assert.doesNotMatch(h, /Attacchiamo <b>/); assert.match(h, /Difendiamo <b>17%<\/b><\/span><span>Centro <b>67%<\/b><\/span><span>Segniamo <b>17%<\/b>/);   // barra delle zone
-  assert.match(h, /<span>meno<\/span><span class="hms">(<i style="opacity:[\d.]+"><\/i>){5}<\/span><span>più eventi<\/span>/); assert.doesNotMatch(h, /i numeri sono gli eventi del riquadro/);
+  assert.match(h, /<span>meno<\/span><span class="hms">(<i style="opacity:[\d.]+"><\/i>){5}<\/span><span>più azioni<\/span>/); assert.doesNotMatch(h, /i numeri sono le azioni del riquadro/);
   assert.match(h, /data-a="an_hk" data-v="arr" aria-pressed="true"/); assert.match(h, /data-a="an_hw" data-v="" aria-pressed="true"/);
   act('an_hk', 'ass'); act('an_hw', 'a'); h = hh();
   assert.equal(rects(h), 0); assert.match(h, /<line class="fp fpa/); assert.match(h, /<b>1<\/b> assist con partenza e arrivo su <b>1<\/b>/); assert.doesNotMatch(h, /gli altri non hanno|class="zb"|data-a="an_hf"|class="ht"/);   // assist: la freccia, niente zone né numeri né barra delle zone, niente filtro riusciti/non riusciti
   act('an_hk', 'pull'); act('an_hw', ''); h = hh(); assert.equal(rects(h), 0); assert.match(h, /<b>0<\/b> pull con posizione su <b>1<\/b>/); assert.doesNotMatch(h, /class="zb"/);   // nessuna mappa, nessuna percentuale
   app.ev('UI.T.o="u"'); act('an_hk', 'arr'); h = hh(); assert.match(h, /viewBox="0 0 37 100"/);          // il campo si gira come nel resto dell'app
   app.ev('UI.T.o="r"'); act('an_hk', 'goal'); act('an_hw', ''); h = hh();                                   // mete: dove si segna
-  assert.ok(rects(h) > 0); assert.match(h, /<b>1<\/b> eventi con posizione su <b>2<\/b>/);
+  assert.ok(rects(h) > 0); assert.match(h, /<b>1<\/b> azioni con posizione su <b>2<\/b>/);
   act('an_hk', 'dep'); act('an_hw', 'a'); h = hh();                                                          // un giocatore: «Lanci (partenze)» diventa «Lanci», con le frecce
   assert.match(h, /data-a="an_hk" data-v="lanci" aria-pressed="true"><i class="hkd"><\/i>Lanci</); assert.doesNotMatch(h, /data-v="dep"/);
   assert.equal(rects(h), 0); assert.match(h, /<line class="fp fpa/); assert.match(h, /lanci con partenza e arrivo su <b>\d+<\/b>/);

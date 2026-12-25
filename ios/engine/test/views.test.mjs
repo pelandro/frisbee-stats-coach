@@ -187,7 +187,11 @@ test('Impostazioni: un interruttore per riga, con la spiegazione, e voci e valor
     assert.ok(t.detail, `«${t.label}» senza spiegazione`);
     assert.ok(!texts.some(s => s.startsWith(t.label)), `«${t.label}» ripetuto come testo`);
   }
-  assert.ok(all.some(b => b.t === 'kv' && b.items.some(i => i.label === 'Memoria del dispositivo' && i.text === 'attiva')));
+  assert.ok(all.some(b => b.t === 'kv' && b.items.some(i => i.label === 'In archivio' && i.text === '0 partite · 0 giocatori')));
+  /* lo stato dei salvataggi: icona, frase, spiegazione e tono */
+  const { t, title, text, icon, tone } = all.find(b => b.t === 'help');
+  assert.deepEqual({ t, title, text, icon, tone }, { t: 'help', title: 'Tutto salvato su questo dispositivo', text: 'L’app salva da sola a ogni tocco.', icon: 'check', tone: 'ok' });
+  assert.ok(!JSON.stringify(all).includes('Versione '), 'la versione la scrive l’app nativa');
 });
 
 test('Barra nativa della partita: Aiuto, Modalità campo e ritorno alle partite', async () => {
@@ -217,7 +221,7 @@ test('tutte le schermate: ogni azione resta raggiungibile e ogni componente è c
   await states((name, view, h) => {
     count++;
     (function visit(x) { if (Array.isArray(x)) x.forEach(visit); else if (x && typeof x === 'object') { if (x.t) kinds.add(x.t); Object.values(x).forEach(visit); } })([view.blocks, view.modal, view.live]);
-    const nav = new Set(['swo', 'menu', 'back', 'fldm', 'help', 'tab', 'repx', 'av_f', 'nfx', 'edm', 'retrydb']);   // stanno nella barra di iOS, o non servono
+    const nav = new Set(['swo', 'menu', 'back', 'fldm', 'help', 'tab', 'repx', 'av_f', 'nfx', 'edm', 'syin', 'syout']);   // stanno nella barra di iOS, o non servono (con iCloud non c'è un accesso)
     if (view.name === 'live') return;                          // provata sopra, passo per passo
     const have = new Set(actionsIn([view.blocks, view.home, view.modal, view.back, view.edit]).map(key));
     for (const k of onScreen(h).keys()) { const a = k.split('|')[0]; if (!nav.has(a) && !(view.modal && view.modal.dismiss === a)) assert.ok(have.has(k), `${name}: manca ${k}`); }

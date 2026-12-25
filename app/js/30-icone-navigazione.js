@@ -1,6 +1,4 @@
-import {SYS} from './00a-stato.js';
 import {RM} from './31-effetti.js';
-import {svLevel} from './02b-archivio-copie.js';
 const SVG=(b,v='0 0 24 24')=>`<svg viewBox="${v}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
 export const ICN={home:SVG('<path class="f" d="M7 3.8h10v5.4a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.4a2.6 2.6 0 0 0 3 4.3M17 5.8h2.6a2.6 2.6 0 0 1-3 4.3M12 14.2v3.6M8.2 20.2h7.6M9.6 17.8h4.8"/>'),
  all:SVG('<path d="M4 4v16h16"/><path class="f" d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2v12.2H7.5z" stroke="none"/><path d="M7.5 15.5l3.6-4.2 3.2 2.6 4.6-6.2"/>'),
@@ -76,4 +74,3 @@ export function iconize(root){if(!root)return;root.querySelectorAll('button.back
 function inl(n){const v=n.nodeValue;EMG.lastIndex=0;if(!EMG.test(v))return;EMG.lastIndex=0;const f=document.createDocumentFragment();let i=0;for(let m;(m=EMG.exec(v));){if(m.index>i)f.append(v.slice(i,m.index));const t=document.createElement('template');t.innerHTML=svgI(EMI2[m[1]]);f.append(t.content.firstChild);i=m.index+m[0].length}if(i<v.length)f.append(v.slice(i));n.replaceWith(f)}
 export const toISO=d=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(d||'').trim());return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''};
 export const fromISO=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:String(v||'').trim()};
-export const cloudShort=()=>SYS.cloud==='ok'?'☁ Salvato online':SYS.cloud==='sync'?'☁ Salvataggio…':SYS.cloud==='err'?'⚠ Salvataggio online non riuscito: i dati restano sul dispositivo':SYS.localOk===false?(svLevel()==='retry'?'⏳ Salvataggio non riuscito: riprovo…':svLevel()==='copies'?'⚠ La memoria del dispositivo non salva: i dati sono nelle copie automatiche':'⚠ Nessun salvataggio attivo: scarica un backup da Impostazioni'):'☁ Salvato sul dispositivo';

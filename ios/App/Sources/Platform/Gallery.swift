@@ -18,7 +18,7 @@ final class Gallery {
         folder = URL(fileURLWithPath: path, isDirectory: true)
     }
 
-    func run(_ show: @escaping (ViewSnapshot) -> Void, root: AnyView) {
+    func run(_ show: @escaping (String, ViewSnapshot) -> Void, root: AnyView) {
         self.root = root
         // l'immagine per la chat, disegnata da SwiftUI con i dati del motore
         if let data = try? Data(contentsOf: folder.appendingPathComponent("immagine.dati")), let png = StaffCardView.png(from: data) {
@@ -40,13 +40,13 @@ final class Gallery {
         }
     }
 
-    private func perform(name: String, page: Int, dark: Bool, _ show: (ViewSnapshot) -> Void) async {
+    private func perform(name: String, page: Int, dark: Bool, _ show: (String, ViewSnapshot) -> Void) async {
         window?.overrideUserInterfaceStyle = dark ? .dark : .light
         var pages = 0
         if page == 0 {
             do {
                 let data = try Data(contentsOf: folder.appendingPathComponent(name + ".json"))
-                show(try JSONDecoder().decode(ViewSnapshot.self, from: data))
+                show(name, try JSONDecoder().decode(ViewSnapshot.self, from: data))
             } catch { pages = -1 }
             try? await Task.sleep(nanoseconds: 650_000_000)
             scroll?.setContentOffset(CGPoint(x: 0, y: -(scroll?.adjustedContentInset.top ?? 0)), animated: false)

@@ -39,7 +39,11 @@ button.big[data-a=impick],button.big[data-a=open][data-v=evnew]{min-height:48px;
 @media (prefers-reduced-motion:reduce){button,button:active{transition:none}}
 
 /* Impostazioni → Salvataggio: stato in evidenza, poi righe etichetta · valore separate da linee sottili */
-.sst{font-size:var(--fs-body);font-weight:600;line-height:1.3}
+/* lo stato dei salvataggi: icona, che cosa è al sicuro, che cosa succede adesso */
+.svs{display:flex;gap:12px;align-items:flex-start}.svs .ico{background:var(--ok-b);color:var(--ac)}
+.svs.wait .ico{background:var(--fill);color:var(--mu)}.svs.warn .ico{background:var(--warn-b);color:var(--warn)}
+.svx{flex:1;min-width:0}.svx b{display:block;font-size:var(--fs-body);font-weight:700;line-height:1.3}.svx .mu{display:block;margin-top:2px;font-size:var(--fs-sub);line-height:1.4}
+.ver{margin-top:var(--sp-3);text-align:center}
 .kvl{margin:8px 0 2px}
 .kvr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:.5px solid var(--sep);font-size:var(--fs-sub)}
 .kvr>span:last-child{color:var(--mu);text-align:right;font-variant-numeric:tabular-nums}

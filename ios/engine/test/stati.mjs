@@ -7,6 +7,7 @@ import { createEngine } from './harness.mjs';
 import { actionsIn } from '../src/views/document.js';
 import { makeRoster, makeState, genGame, gid, eid, tid, BASE_TS } from '../../../tests/fixtures/builders.mjs';
 import { toAvanzata } from '../../../tests/fixtures/avanzata.mjs';
+import { FakeSupabase } from '../../../tests/helpers/fake-supabase.mjs';
 
 process.env.TZ = 'Europe/Rome';
 
@@ -137,6 +138,20 @@ export async function states(save) {
   for (const i of actionsIn(h.call('view').blocks).filter(i => i.toggle && /Contrasto/.test(i.label))) await h.act(i.a, i.v);
   await h.act('tab', 'home'); snap('home-contrasto');
   if (h.errors.length) throw new Error(h.errors.join('\n'));
+
+  /* Salvataggio: con iCloud a posto, senza rete, con un errore; le copie automatiche, i dettagli e la scelta all'importazione */
+  {
+    const fake = new FakeSupabase(); fake.access.set('icloud', { uid: 'apple-1', exp: Infinity });
+    let down = false;
+    const onFetch = async e => { if (down) return { status: 503, body: '{}' }; const url = new URL(e.url), r = await fake.handle(e.method, url.pathname + url.search, { token: 'icloud', body: e.body ? JSON.parse(e.body) : undefined }); return { status: r.status, body: JSON.stringify(r.json) }; };
+    const c = await createEngine({ seed: season(), cloud: { user: 'apple-1' }, onFetch }), snap = name => save(name, c.call('view'), c);
+    await c.tick(4000); await c.act('tab', 'home'); snap('home-icloud'); await c.act('tab', 'set'); snap('impostazioni-icloud');
+    await c.act('snaplist'); snap('salvataggio-copie'); await c.act('snapq', actionsIn(c.call('view').modal.blocks).find(i => i.a === 'snapq').v); snap('salvataggio-ripristina'); await c.act('snaplist'); await c.act('shx');
+    await c.act('svd'); snap('salvataggio-dettagli'); await c.act('shx');
+    await c.act('bkdl'); const file = c.files.at(-1); c.call('importFiles', { files: [{ name: file.filename, mime: file.type, b64: file.buf.toString('base64') }] }); await c.drain(); await c.tick(300); snap('salvataggio-importa'); await c.act('impno'); await c.act('tab', 'set');
+    down = true; await c.act('retrydb'); await c.tick(500); snap('impostazioni-icloud-errore');
+    if (c.errors.length) throw new Error(c.errors.join('\n'));
+  }
 }
 
 if (process.argv[2]) {

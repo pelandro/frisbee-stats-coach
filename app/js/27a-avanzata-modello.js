@@ -143,7 +143,7 @@ export function trkThrows(p,g){const E=p.events,Q=trkPoss(p),out=[];
  return out}
 
 /* ---- coerenza (si aggiunge ai controlli di issues() in 36-regole-modifica.js) ---- */
-export function trkIssues(p,g){const o=[],E=p.events,Q=trkPoss(p),n=i=>'Evento '+(i+1)+': ';
+export function trkIssues(p,g){const o=[],E=p.events,Q=trkPoss(p),n=i=>'Azione '+(i+1)+': ';
  E.forEach((e,i)=>{const bad=trkEvOk(e);if(bad)o.push(n(i)+bad);
   if(e.t==='ps'&&!Q.some(q=>q.di==='us'&&i>=q.a&&(q.b==null||i<=q.b)))o.push(n(i)+'passaggio senza avere il disco')});
  trkThrows(p,g).forEach(t=>{if(!t.tr)return;const e=E[t.ei];
